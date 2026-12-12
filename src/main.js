@@ -7,6 +7,7 @@ import { buildTiles, showTilesPage } from './city/tiles.js';
 import { loadPhotoFacades, creditLine } from './city/landmarks.js';
 import { loadModels, modelCreditLine } from './city/models.js';
 import { buildProto } from './city/proto.js';
+import { applyLook } from './city/looks.js';
 import { CollisionWorld, KIND } from './vehicle/collision.js';
 import { TukTukPhysics, TUNING, ARCADE } from './vehicle/physics.js';
 import { Arcade } from './game/arcade.js';
@@ -259,6 +260,7 @@ const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles,
 scene.add(cityGroup);
 // distance culling of the chunked meshes (buildings, ground): from the castle the whole city is in view
 const cullable = cityGroup.children.filter((m) => /^(buildings|ground) /.test(m.name)).map((m) => ({ m, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius }));
+if (params.get('look')) console.log('look:', JSON.stringify(applyLook(params.get('look'), { renderer, scene, city, groundY })));   // look prototypes (src/city/looks.js), off by default
 if (params.get('proto') === '1') { const pr = buildProto(city, groundY); scene.add(pr.group); if (pr.notes.length) console.warn('proto:', pr.notes.join('; ')); }   // look prototype (docs/plan-missions-and-look.md §4), off by default
 if (models) { scene.add(models.group); Object.assign(cityStats, { models: models.stats.models, modelTris: models.stats.tris }); }
 
