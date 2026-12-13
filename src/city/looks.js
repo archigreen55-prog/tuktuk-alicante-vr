@@ -139,7 +139,71 @@ function night({ scene, renderer, city, groundY }) {
   return { bulbs: pts.length, mat };
 }
 
+
+// Christmas in the centre (after the city's real decoration, alicante.es 18.11.2025): ONE warm-white tone in the centre,
+// arches of lights across the main streets, an 18 m tree on Avinguda de la Constitució, giant gifts and baubles on the
+// Explanada (3), at the tree (2) and on Plaça de la Muntanyeta (1). Over a dusk sky. Bulbs are unlit (cheap on a phone).
+function navidad(ctx) {
+  const { scene, renderer, city, groundY } = ctx;
+  const { hemi, sun } = lights(scene);
+  if (sun) { sun.color.set(0xff9a5a); sun.intensity = 2.2; sun.position.set(-0.85, 0.16, 0.3).multiplyScalar(100); }
+  if (hemi) { hemi.color.set(0xb39ad8); hemi.groundColor.set(0x5a3a40); hemi.intensity = 1.0; }
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+  scene.background = skyGradient(['#1b2456', '#4a3f86', '#b25e86', '#f39a6a']);
+  if (scene.fog) { scene.fog.color.set(0xb7728a); scene.fog.near = 140; scene.fog.far = 950; }
+  const WARM = 0xfff0c8;
+  const streets = /^(Rambla de Méndez Núñez|Avinguda de Maisonnave|Avinguda Alfons el Savi|Avinguda de la Constitució|Carrer de Castaños|Carrer de Sant Francesc|Avinguda del Doctor Gadea|Carrer Major|Passeig dels Màrtirs de la Llibertat)$/;
+  const bulbs = [], motifs = [];
+  for (const r of city.roads) {
+    if (!r.n || !streets.test(r.n)) continue;
+    let carry = 0;
+    for (let i = 2; i < r.p.length; i += 2) {
+      const ax = r.p[i - 2], az = r.p[i - 1], bx = r.p[i], bz = r.p[i + 1], L = Math.hypot(bx - ax, bz - az); if (L < 1) continue;
+      const nx = -(bz - az) / L, nz = (bx - ax) / L, half = r.w / 2 + 2;
+      for (let s = carry; s < L; s += 14) {
+        const x = ax + (bx - ax) * s / L, z = az + (bz - az) * s / L, y0 = groundY(x, z) + 6;
+        for (let k = -10; k <= 10; k++) { const f = k / 10; bulbs.push([x + nx * half * f, y0 + 1.2 * (1 - f * f), z + nz * half * f]); }   // an arch, highest in the middle
+        motifs.push([x, y0 + 0.4, z, Math.atan2(nx, nz)]);
+        carry = s + 14 - L;
+      }
+    }
+  }
+  const bulbMat = new THREE.MeshBasicMaterial({ color: WARM, toneMapped: false });
+  const inst = (geo, list, mat, place) => { const m = new THREE.InstancedMesh(geo, mat, list.length), M = new THREE.Matrix4(); list.forEach((p, i) => { place(M, p); m.setMatrixAt(i, M); }); m.frustumCulled = false; scene.add(m); return m; };
+  inst(new THREE.SphereGeometry(0.11, 5, 3), bulbs, bulbMat, (M, p) => M.makeTranslation(p[0], p[1], p[2]));
+  // the motif in the middle of each arch: a ring of light (a bauble) hanging under it
+  const q = new THREE.Quaternion(), e = new THREE.Euler(), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
+  inst(new THREE.TorusGeometry(0.75, 0.07, 4, 20), motifs, bulbMat, (M, p) => M.compose(v.set(p[0], p[1], p[2]), q.setFromEuler(e.set(0, p[3] + Math.PI / 2, 0)), one));
+  // the tree, 18 m, on Avinguda de la Constitució
+  const road = city.roads.find((r) => r.n === 'Avinguda de la Constitució');
+  const tx = road ? (road.p[0] + road.p[road.p.length - 2]) / 2 : -10, tz = road ? (road.p[1] + road.p[road.p.length - 1]) / 2 : -220, ty = groundY(tx, tz);
+  const tree = new THREE.Group(); tree.position.set(tx, ty, tz); scene.add(tree);
+  const green = new THREE.MeshLambertMaterial({ color: 0x1f4a2e });
+  for (const [r, y, h] of [[5.2, 2, 7], [4.2, 6, 6.5], [3.1, 9.5, 6], [2.0, 13, 5]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, h, 18), green); c.position.y = y + h / 2; tree.add(c); }
+  const tb = [];
+  for (let k = 0; k < 420; k++) { const t = k / 420, y = 2.2 + t * 15.3, r = 5.3 * (1 - t) + 0.25, a = t * Math.PI * 2 * 11; tb.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+  const tbm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.13, 5, 3), bulbMat, tb.length), M = new THREE.Matrix4();
+  tb.forEach((p, i) => { M.makeTranslation(p[0], p[1], p[2]); tbm.setMatrixAt(i, M); }); tree.add(tbm);
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.9), new THREE.MeshBasicMaterial({ color: 0xffd27a, toneMapped: false })); star.position.y = 18.4; tree.add(star);
+  // giant gifts and baubles (ground figures)
+  const giftMat = [0xb3202a, 0xd8a531, 0x1f5f8b].map((c) => new THREE.MeshLambertMaterial({ color: c })), ribbon = new THREE.MeshLambertMaterial({ color: 0xf4e3b0 });
+  const gift = (x, z, s, k) => { const y = groundY(x, z), g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = k;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(s, s, s), giftMat[Math.round(k * 10) % 3]); b.position.y = s / 2; g.add(b);
+    for (const [w, d] of [[s * 1.02, s * 0.14], [s * 0.14, s * 1.02]]) { const r = new THREE.Mesh(new THREE.BoxGeometry(w, s * 1.02, d), ribbon); r.position.y = s / 2; g.add(r); }
+    scene.add(g); };
+  const bauble = (x, z, s, c) => { const y = groundY(x, z), m = new THREE.Mesh(new THREE.SphereGeometry(s, 20, 14), new THREE.MeshLambertMaterial({ color: c, emissive: c, emissiveIntensity: 0.25 })); m.position.set(x, y + s, z); scene.add(m);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.22, s * 0.22, s * 0.25, 12), giftMat[1]); cap.position.set(x, y + 2 * s + s * 0.08, z); scene.add(cap); };
+  gift(tx + 8, tz + 4, 2.4, 0.3); bauble(tx - 8, tz - 3, 1.6, 0xc0182a);
+  const esp = city.tour.places.explanada ? city.tour.places.explanada.p : [198, 326];
+  gift(esp[0] + 12, esp[1] - 18, 3, 1.1); bauble(esp[0] + 40, esp[1] - 32, 2, 0xd8a531); gift(esp[0] + 70, esp[1] - 46, 2.6, 2.2);
+  const mun = (city.plazas || []).find((p) => p.n === 'Plaça de la Muntanyeta');
+  if (mun) { let x = 0, z = 0, n = mun.p.length / 2; for (let i = 0; i < mun.p.length; i += 2) { x += mun.p[i]; z += mun.p[i + 1]; } bauble(x / n, z / n, 2, 0xc0182a); }
+  if (ctx.glow) postPass(renderer, scene, GLOW_FS, { uGain: { value: 1.6 } });
+  return { bulbs: bulbs.length + tb.length, arches: motifs.length, tree: [Math.round(tx), Math.round(tz)] };
+}
+
 export function applyLook(name, ctx) {
+  if (name === 'navidad') return { look: name, ...navidad(ctx) };
   if (name === 'postcard') { postPass(ctx.renderer, ctx.scene, POSTCARD_FS); return { look: name }; }
   if (name === 'sunset') { sunset(ctx); return { look: name }; }
   if (name === 'night') return { look: name, ...night(ctx) };
