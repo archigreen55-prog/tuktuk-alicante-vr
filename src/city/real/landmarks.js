@@ -7,12 +7,13 @@ import { Kit, Wall, CELL, col } from './kit.js';
 import { MARKET, market } from './market.js';
 import { CHURCH, CHURCH_TOWERS, church } from './church.js';
 import { THEATRE, theatre } from './theatre.js';
+import { CIVIC_IDS, CIVIC_BUILD, CIVIC_FRONTS } from './civic.js';
 import { CATHEDRAL, CLOISTER, cathedral, cloister } from './cathedral.js';
 import { RAMBLA_IDS, RAMBLA_FRONTS, RAMBLA_BUILD, ramblaBays } from './rambla.js';
 import { CENTRE_IDS, CENTRE_FRONTS, CENTRE_BUILD, centreBays } from './centre.js';
 
 const CARBONELL = 'relation/21053576', TOWN_HALL = 'way/265207919', TOWN_TOWER = 'way/265207929';   // the last one is the clock tower, drawn with the town hall
-const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS, THEATRE, CATHEDRAL, CLOISTER, ...RAMBLA_IDS, ...CENTRE_IDS]);
+const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS, THEATRE, CATHEDRAL, CLOISTER, ...RAMBLA_IDS, ...CENTRE_IDS, ...CIVIC_IDS]);
 export const landmarkIds = () => IDS;
 
 const IRON = col('#17181a'), BRONZE = col('#4a3a24'), BLACK = col('#0c0d0e');
@@ -206,9 +207,9 @@ function townHall(k, b, base) {
   k.polygon('stone', [p[0], p[1], p[2], p[3], p[4], p[5]], base + H2, col('#d9c8ae'));
 }
 
-const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church, [THEATRE]: theatre, [CATHEDRAL]: cathedral, [CLOISTER]: cloister, ...RAMBLA_BUILD, ...CENTRE_BUILD };
+const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church, [THEATRE]: theatre, [CATHEDRAL]: cathedral, [CLOISTER]: cloister, ...RAMBLA_BUILD, ...CENTRE_BUILD, ...CIVIC_BUILD };
 // the street in front of a landmark decides where its ground floor is
-const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]], [THEATRE]: [[4, 3]], [CATHEDRAL]: [[0, 29]], [CLOISTER]: [[12, 9]], ...RAMBLA_FRONTS, ...CENTRE_FRONTS };
+const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]], [THEATRE]: [[4, 3]], [CATHEDRAL]: [[0, 29]], [CLOISTER]: [[12, 9]], ...RAMBLA_FRONTS, ...CENTRE_FRONTS, ...CIVIC_FRONTS };
 function baseOf(b, H) { const p = pairs(b.p), [[i, j]] = FRONTS[b.id], n = [-(p[j][1] - p[i][1]), p[j][0] - p[i][0]], l = Math.hypot(...n), ys = (b.id === CHURCH ? [0.45, 0.49, 0.53] : [0.1, 0.3, 0.5, 0.7, 0.9]).map((t) => H(p[i][0] + (p[j][0] - p[i][0]) * t + (n[0] / l) * 1.6, p[i][1] + (p[j][1] - p[i][1]) * t + (n[1] / l) * 1.6)).sort((a, c) => a - c); return ys[ys.length >> 1] + 0.08; }
 
 // real shops stand inside the arches of Casa Carbonell: bays for shops.js, set back into the opening

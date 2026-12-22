@@ -100,6 +100,12 @@
 - Оновити дані: `NODE_USE_ENV_PROXY=1 node tools/fetch-signs.mjs`, потім `node tools/build-signs.mjs`.
 - Малюється квадратами по 200 м, один матеріал; далі 130 м (`low`) знаки сховані.
 
+## Рух на вулицях, Diputación, El Corte Inglés, Hospes Amérigo (22.12.2026)
+- `src/game/traffic.js` (без three.js) + `trafficView.js`: 12 машин на телефоні, 20 на комп'ютері, лише у вільній їзді. Тримаються правого боку й одностороннього руху, стоять на червоному й на STOP, гальмують перед тук-туком, пішоходом і одна перед одною. Удар відкидає тук-тук. Перевірка: `node tools/test-traffic.mjs`.
+- Пішоходів-перехожих на зебрах машини поки не пропускають, у перегонах, турі й місії машин немає.
+- `civic.js`: палац Diputación (relation/1209621), El Corte Inglés біля Glorieta de la Estrella (way/20929405), Hospes Amérigo (relation/1256496). Назви написані звичайним шрифтом, логотипів немає. Висоти на око; задні боки, північний фасад Amérigo і друга вежа палацу за симетрією є припущенням. Друга будівля El Corte Inglés (way/20929398) не намальована: за фото не визначено, який це бік.
+- Зразки (Wikimedia Commons): Joanbanjo «Palau de la Diputació - Alacant», «Palau de la Diputació provincial d'Alacant des dels jardins»; Zarateman «Alicante - El Corte Inglés 1, 4»; Keizers «El Corte Inglés Alicante 2023-12-26» (CC BY-SA 4.0); Zarateman «Alicante - Hospes Amérigo 1, 3». Місце магазину підтверджують координати фото Keizers.
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
