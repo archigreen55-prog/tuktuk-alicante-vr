@@ -1,0 +1,89 @@
+{
+ "schema": 1,
+ "id": "race-barrio",
+ "smash": "short",
+ "title": {
+  "uk": "Спринт старим містом",
+  "en": "Old Town Sprint",
+  "es": "Sprint del casco antiguo"
+ },
+ "type": "standard",
+ "start": {
+  "place": "melia"
+ },
+ "time": {
+  "mode": "auto",
+  "par": null
+ },
+ "items": [
+  {
+   "k": "via",
+   "p": [
+    585,
+    123
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "casaCarbonell"
+  },
+  {
+   "k": "via",
+   "p": [
+    493,
+    83
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "townHall"
+  },
+  {
+   "k": "gate",
+   "place": "santaMaria"
+  },
+  {
+   "k": "gate",
+   "place": "postiguet"
+  },
+  {
+   "k": "via",
+   "p": [
+    530,
+    119
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    457,
+    49
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "townHall"
+  },
+  {
+   "k": "via",
+   "p": [
+    457,
+    49
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    530,
+    119
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "melia",
+   "finish": true
+  }
+ ],
+ "rules": {},
+ "extras": {}
+}

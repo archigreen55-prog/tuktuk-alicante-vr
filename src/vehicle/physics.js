@@ -139,7 +139,9 @@ export class TukTukPhysics {
     this.slip = 0;        // arcade: angle between the heading and the path (rad, + = the path is to the right of the nose)
     this.slipSpeed = 0;   // arcade: sideways speed (m/s) of the tuk-tuk in its own frame, for the smoke / marks / squeal
     // nitro: active burst, seconds burnt, charge 0..1 (1 = ready), uses (count, for the tour), button edge
-    this.nitro = { active: false, t: 0, charge: 1, uses: 0, held: false };
+    this.nitro = { active: false, t: 0, charge: 1, uses: 0, held: false, dry: false };
+    // a race (src/game/contact.js): spin left from a knock (rad/s), s of sliding after it, lying on the side
+    this.spin = 0; this.loose = 0; this.down = false;
     this.crash = false;   // set by a hard wall hit above crashSpeed; main clears it after the reset
     this.safe = { x: this.x, z: this.z, heading: this.heading };
     this.prev = { x: this.x, z: this.z, heading: this.heading };
@@ -154,6 +156,8 @@ export class TukTukPhysics {
     let vr = this.vx * rx + this.vz * rz;
     const vf0 = vf;
     this.sampleGround(fx, fz, rx, rz);
+    this.loose = Math.max(0, this.loose - dt); this.spin *= Math.exp(-dt * 3.2); if (Math.abs(this.spin) < 0.02) this.spin = 0;
+    if (this.down) { this.slideDown(dt, fx, fz, vf0); return; }
 
     // --- nitro state (button held = burn, a new press needed after the recharge) ---
     const N = this.nitro, press = !!input.nitro && !N.held;
@@ -161,8 +165,10 @@ export class TukTukPhysics {
     if (T.nitroTank) {
       // arcade: a tank 0..1 burnt while the button is held (nitroDrain per s), refilled slowly by itself (nitroPassive
       // per s) and by the game's events (arcade.js adds to `charge`); no fixed burst length, no cooldown
-      if (input.nitro && N.charge > 0 && this.reversing) this.reversing = false;   // the nitro takes the tuk-tuk out of reverse
-      const can = !!input.nitro && N.charge > 0 && vf >= T.nitroMinSpeed && !this.reversing;
+      if (input.nitro && !N.dry && N.charge > 0 && this.reversing) this.reversing = false;   // the nitro takes the tuk-tuk out of reverse
+      // an empty tank ends the burst for good until the button is let go: otherwise the slow refill lights it again for a frame, many times a second
+      if (!input.nitro) N.dry = false; else if (N.charge <= 0) N.dry = true;
+      const can = !!input.nitro && !N.dry && vf >= T.nitroMinSpeed && !this.reversing;
       if (can && !N.active) { N.active = true; N.t = 0; N.uses++; }
       if (!can) N.active = false;
       if (N.active) { N.t += dt; N.charge = Math.max(0, N.charge - T.nitroDrain * dt); }
@@ -238,11 +244,12 @@ export class TukTukPhysics {
       const wantLoose = !!input.handbrake && vf > T.driftMinSpeed && !this.reversing;
       this.grip = wantLoose ? Math.max(0, this.grip - T.driftEnter * dt) : Math.min(1, this.grip + T.gripRecover * dt);
       const vr0 = vr;
+      if (this.loose > 0) this.grip = Math.min(this.grip, 0.3);
       if (this.contactTimer > 0) vr *= Math.pow(T.wallSlideKeep, dt * 60);
       else {
         const held = vr * Math.pow(T.gripKeep, dt * 60);
         if (this.grip < 1) {
-          const slid = Math.sign(vr) * Math.max(0, Math.abs(vr) - T.driftFriction * (boosted ? T.driftBoostFriction : 1) * dt);   // bounded side force
+          const slid = Math.sign(vr) * Math.max(0, Math.abs(vr) - T.driftFriction * (boosted ? T.driftBoostFriction : 1) * (this.loose > 0 ? 0.3 : 1) * dt);   // bounded side force
           vr = slid + (held - slid) * this.grip;
         } else vr = held;
         // the tyres rotate the path instead of killing the speed: what vanished sideways turns (mostly) into forward speed
@@ -284,6 +291,7 @@ export class TukTukPhysics {
       const yawCap = T.maxYawRate * Math.min(1, T.maxForward / Math.max(1e-3, Math.abs(vf)));
       yaw = Math.max(-yawCap, Math.min(yawCap, yaw));
     }
+    if (this.spin) yaw += this.spin;
     this.yawRate = yaw;
 
     // velocity stays on the old axes, heading turns: next step's projection yields the slip.
@@ -333,6 +341,20 @@ export class TukTukPhysics {
     this.accel = (this.forwardSpeed - vf0) / dt;
     // (slopeHit stays separate from lastImpact: a verge is not a wall for the tourists' mood; the
     // vignette takes both, see main.js)
+  }
+
+  // on its side after a knock: it slides on, turns slowly, answers no control
+  slideDown(dt, fx, fz, vf0) {
+    const v = Math.hypot(this.vx, this.vz), k = v > 0 ? Math.max(0, v - 8 * dt) / v : 0;
+    this.vx *= k; this.vz *= k; this.nitro.active = false; this.reversing = false; this.wheel = 0; this.slip = 0; this.slipSpeed = 0; this.yawRate = this.spin; this.slopeHit = 0;
+    this.heading += this.spin * dt; this.x += this.vx * dt; this.z += this.vz * dt; this.collide();
+    this.forwardSpeed = this.vx * fx + this.vz * fz; this.accel = (this.forwardSpeed - vf0) / dt;
+  }
+  // a knock from another tuk-tuk: p = { vx, vz, w, x, z }
+  shove(p) {
+    this.x += p.x; this.z += p.z; this.vx += p.vx; this.vz += p.vz; this.spin = Math.max(-5, Math.min(5, this.spin + p.w));
+    const size = Math.hypot(p.vx, p.vz); if (size > 0.8) this.loose = Math.max(this.loose, Math.min(0.7, size * 0.12));
+    const hit = this.hit; this.collide(); this.hit = hit;
   }
 
   // Crazy Tuk (A.2): a steep slope ahead does not stop the tuk-tuk dead: the part of the velocity that goes uphill is taken away and
@@ -447,6 +469,6 @@ export class TukTukPhysics {
     this.z = this.prev.z = this.safe.z = z;
     this.heading = this.prev.heading = this.safe.heading = heading;
     this.vx = this.vz = 0; this.wheel = 0; this.forwardSpeed = 0; this.reversing = false;
-    this.nitro.active = false; this.crash = false;
+    this.nitro.active = false; this.crash = false; this.spin = 0; this.loose = 0; this.down = false;
   }
 }

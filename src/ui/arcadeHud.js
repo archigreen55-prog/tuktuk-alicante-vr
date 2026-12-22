@@ -83,7 +83,7 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
     // s: { timeLeft, pocket, stake, combo, kmh, gateIndex, gateCount, gateTitle, off (outside the road of a stay-on-road level), card: { id, title, text } | null }
     update(s) {
       const tl = Math.max(0, s.timeLeft);
-      set(clockEl, isFinite(tl) ? `${Math.floor(tl / 60)}:${String(Math.floor(tl % 60)).padStart(2, '0')}` : '--:--');
+      set(clockEl, s.clock != null ? s.clock : isFinite(tl) ? `${Math.floor(tl / 60)}:${String(Math.floor(tl % 60)).padStart(2, '0')}` : '--:--');
       clockEl.classList.toggle('low', tl < 10 && isFinite(tl));
       if (off.classList.contains('on') !== !!s.off) { off.classList.toggle('on', !!s.off); offTxt.classList.toggle('on', !!s.off); }
       set(pocket, euro(s.pocket)); set(stake, s.stake > 0.5 ? t('hud.atStake', { v: euro(s.stake) }) : ''); set(combo, s.combo > 1 ? `×${s.combo}` : '');
