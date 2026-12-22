@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText, ghostAt, STEP, TRACKS } from '../src/game/ghost.js';
 import { Race, RaceLine, RACE } from '../src/game/race.js';
-import { garage, tuned, cleanName, UP_PRICE } from '../src/vehicle/style.js';
+import { garage, tuned, CLASSES, cleanName, UP_PRICE } from '../src/vehicle/style.js';
 import { ARCADE } from '../src/vehicle/physics.js';
 import { Arcade } from '../src/game/arcade.js';
 import { validateLevel } from '../src/game/levels.js';
@@ -13,7 +13,7 @@ const read = (f) => JSON.parse(readFileSync(new URL(`../data/${f}`, import.meta.
 const bots = read('races/bots.json'), city = read('city.json'), spec = await loadSpec(), graph = new RoadGraph(city.tour.graph);
 
 // --- the codec ---
-const src = decodeGhost(bots[TRACKS[0]].pro);
+const src = decodeGhost(bots[TRACKS[0]][0].pro);
 const g = { track: TRACKS[0], name: 'Юрєц 🛺', style: { body: 3, roof: 2, livery: 4, neon: 1, topper: 5, rims: 2 }, ups: { motor: 3, nitro: 1, tyres: 2 }, time: 131.4, pts: src.pts };
 const code = encodeGhost(g), d = decodeGhost(code);
 check(d && d.name === g.name && d.time === g.time && JSON.stringify(d.style) === JSON.stringify(g.style) && JSON.stringify(d.ups) === JSON.stringify(g.ups), 'name, time, style and upgrades survive the link');
@@ -27,9 +27,10 @@ check([null, '', 'abc', '<script>', 'A'.repeat(9000)].every((x) => decodeGhost(x
 check(cleanName(' <b>Лола</b>\u0000 дуже довге імʼя ').length <= 12 && !/[<>]/.test(cleanName('<b>x')), 'names are cut and cleaned');
 
 // --- the race: the player is one of the recordings, driven through the real Arcade gates ---
-for (const id of TRACKS) {
-  const wrong = validateLevel(read(`races/${id}.json`), { places: city.tour.places }); check(!wrong.length, `${id}: the game accepts the track`, wrong.join('; '));
-  const level = read(`races/${id}.json`), of = (k) => decodeGhost(bots[id][k]);
+for (const track of TRACKS) for (let cls = 0; cls < CLASSES.length; cls++) {
+  const id = `${track} ${CLASSES[cls].id}`;
+  const wrong = validateLevel(read(`races/${track}.json`), { places: city.tour.places }); check(!wrong.length, `${id}: the game accepts the track`, wrong.join('; '));
+  const level = read(`races/${track}.json`), of = (k) => decodeGhost(bots[track][cls][k]);
   const drive = (me, rate, rivals, opts) => {
     const run = new Arcade(level, { places: city.tour.places, spec, graph }, { useRoute: false }), line = new RaceLine(of('pro').pts, run.gates), race = new Race(run, line, rivals, opts);
     let pos0 = race.position, back = 0, prev = 0; run.begin(run.start.p[0], run.start.p[1]); let hits = 0;
@@ -46,7 +47,7 @@ for (const id of TRACKS) {
   check(fast.line.gateS.every((s, i, a) => !i || s > a[i - 1]), `${id}: the gates follow one another along the line`, fast.line.gateS.map(Math.round).join(' '));
   check(fast.pos0 === 4, `${id}: the player starts last on the grid`);
   check(fast.back === 0 && slow.back === 0, `${id}: the progress never jumps back`);
-  check(fast.res.place === 1 && fast.res.prize === RACE.prize[0], `${id}: a perfect drive wins against "fast"`, fast.res.rows.map((r) => `${r.name || 'me'} ${r.time.toFixed(1)}`).join(', '));
+  check(fast.res.place === 1 && fast.res.prize === RACE.prize[0] + fast.res.knocks * RACE.knockPrize, `${id}: a perfect drive wins against "fast"`, fast.res.rows.map((r) => `${r.name || 'me'} ${r.time.toFixed(1)}`).join(', '));
   check(slow.res.place === 4, `${id}: a slow one is last against "crazy"`, slow.res.rows.map((r) => `${r.name || 'me'} ${r.time.toFixed(1)}`).join(', '));
   console.log('     ', `${id}: an average drive against "easy": place ${human.res.place},`, human.res.rows.map((r) => `${r.name || 'me'} ${r.time.toFixed(1)}`).join(', '), `touches ${human.hits}`);
   const f = { ...of('normal'), name: 'Друг', kind: 'friend' }, duel = drive(of('pro'), 1, [f]), lost = drive(of('beginner'), 1, [f]);
@@ -55,6 +56,8 @@ for (const id of TRACKS) {
 }
 // --- the garage ---
 check(tuned(ARCADE, null) === ARCADE, 'no upgrades = the same physics');
-const T3 = tuned(ARCADE, { motor: 3, nitro: 3, tyres: 3 }); check(T3.autoGasKmh === ARCADE.autoGasKmh + 9 && T3.nitroMaxKmh === ARCADE.nitroMaxKmh + 12 && T3.nitroDrain > 0, 'full upgrades', `${T3.autoGasKmh} km/h, nitro ${T3.nitroMaxKmh}`);
+const T3 = tuned(ARCADE, { motor: 3, nitro: 3, tyres: 3 }, 2); check(T3.autoGasKmh === 129 && T3.nitroMaxKmh === 250 && T3.nitroDrain > 0, 'full upgrades', `${T3.autoGasKmh} km/h, nitro ${T3.nitroMaxKmh}`);
 garage.wallet = UP_PRICE[0]; check(garage.buy('motor') && garage.wallet === 0 && !garage.buy('nitro'), 'an upgrade is bought once and only with money');
+garage.wallet = 600; check(garage.buyClass() && garage.cls === 1 && garage.wallet === 100 && !garage.buyClass(), 'a class is bought once and only with money');
+for (const cls of [0, 1, 2]) { const q = decodeGhost(encodeGhost({ ...g, cls, pts: decodeGhost(bots[TRACKS[0]][cls].pro).pts })), o = decodeGhost(bots[TRACKS[0]][cls].pro); check(q.cls === cls && Math.max(...q.pts.map((p, i) => Math.hypot(p[0] - o.pts[i][0], p[1] - o.pts[i][1]))) < 0.35, `the class ${cls} travels in the link`); }
 console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);

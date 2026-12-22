@@ -40,6 +40,9 @@ const CSS = /* css */ `
 .tc-horn { left: calc(50% - var(--k) * 132px); bottom: 20px; width: calc(var(--k) * 54px); height: calc(var(--k) * 54px); border-radius: 50%; font-size: 24px; }
 .tc-back { left: calc(50% + var(--k) * 78px); bottom: 20px; width: calc(var(--k) * 54px); height: calc(var(--k) * 54px); border-radius: 50%; font-size: 30px; }
 .tc-speed { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); text-align: center; color: #fff; text-shadow: 0 1px 4px #000, 0 0 2px #000; pointer-events: none; line-height: 1; }
+/* Crazy Tuk and the races: the speed stands over the nitro, not over the back of the tuk-tuk */
+.tc-root.arc .tc-speed { left: auto; right: var(--edge); bottom: calc(26px + var(--k) * 218px); width: calc(var(--k) * 104px); transform: none; }
+.tc-root.arc.auto .tc-speed { bottom: calc(26px + var(--k) * 118px); }
 .tc-speed b { display: block; font-size: calc(var(--k) * 44px); font-variant-numeric: tabular-nums; }
 .tc-speed span { font-size: 13px; opacity: .85; }
 .tc-sm { width: 46px; height: 46px; font-size: 20px; border-radius: 14px; }

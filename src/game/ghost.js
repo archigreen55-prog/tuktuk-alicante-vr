@@ -1,12 +1,12 @@
 // Ghosts (0.21.0): a recorded race of a player or a bot: the position and the heading every STEP seconds. A friend's race travels as text inside a
 // link (no server): about 1 KB for two minutes. No three.js here: tools/make-race-bots.mjs and the tests run it in Node.
 // Binary, then base64url:
-//   u8 version | u8 track | u8 name length, name (UTF-8) | 6 × u8 style | u8 upgrades (2 bits each) | u16 time (0.1 s) | u16 n | i16 x0, z0 (0.1 m) | n × (i8 dx, i8 dz (QP m), i8 heading)
-import { STYLE_KEYS, UPGRADES, cleanStyle, cleanUps, cleanName } from '../vehicle/style.js';
+//   u8 version | u8 track | u8 class (version 2) | u8 name length, name (UTF-8) | 6 × u8 style | u8 upgrades (2 bits each) | u16 time (0.1 s) | u16 n | i16 x0, z0 (0.1 m) | n × (i8 dx, i8 dz (QP m), i8 heading)
+import { STYLE_KEYS, UPGRADES, cleanStyle, cleanUps, cleanName, cleanClass } from '../vehicle/style.js';
 
 export const STEP = 0.5;        // s between samples
-const QP = 0.15;                // m per unit of a step (127 units = 19 m in 0.5 s = 137 km/h; more is carried over to the next samples)
-const VERSION = 1, MAX_N = 1200;   // 10 minutes
+const QPS = [0.15, 0.22, 0.3];  // m per unit of a step by class (127 units of 0.3 = 38 m in 0.5 s = 274 km/h; more is carried over to the next samples)
+const VERSION = 2, MAX_N = 1200;   // 10 minutes
 export const TRACKS = ['race-explanada', 'race-luceros', 'race-barrio', 'race-puerto', 'race-estacion', 'race-castle'];   // the index travels in the links: only add at the end
 
 export class Recorder {
@@ -19,12 +19,12 @@ export class Recorder {
 const toB64 = (u8) => { let s = ''; for (const b of u8) s += String.fromCharCode(b); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
 const fromB64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
 
-// g: { track, name, style, ups, time, pts: [[x, z, heading], ...] }
+// g: { track, cls, name, style, ups, time, pts: [[x, z, heading], ...] }
 export function encodeGhost(g) {
-  const name = new TextEncoder().encode(cleanName(g.name)), track = TRACKS.indexOf(g.track), n = Math.min(MAX_N, g.pts.length);
+  const name = new TextEncoder().encode(cleanName(g.name)), track = TRACKS.indexOf(g.track), n = Math.min(MAX_N, g.pts.length), cls = cleanClass(g.cls), QP = QPS[cls];
   if (track < 0 || n < 2) throw new Error('ghost: nothing to encode');
-  const buf = new Uint8Array(3 + name.length + STYLE_KEYS.length + 1 + 8 + n * 3), dv = new DataView(buf.buffer);
-  let o = 0; buf[o++] = VERSION; buf[o++] = track; buf[o++] = name.length; buf.set(name, o); o += name.length;
+  const buf = new Uint8Array(4 + name.length + STYLE_KEYS.length + 1 + 8 + n * 3), dv = new DataView(buf.buffer);
+  let o = 0; buf[o++] = VERSION; buf[o++] = track; buf[o++] = cls; buf[o++] = name.length; buf.set(name, o); o += name.length;
   const style = cleanStyle(g.style), ups = cleanUps(g.ups);
   for (const k of STYLE_KEYS) buf[o++] = style[k];
   buf[o++] = UPGRADES.reduce((v, k, i) => v | ups[k] << (i * 2), 0);
@@ -44,8 +44,8 @@ export function decodeGhost(text) {
   try {
     if (typeof text !== 'string' || text.length > 6000 || !/^[\w-]+$/.test(text)) return null;
     const buf = fromB64(text), dv = new DataView(buf.buffer); let o = 0;
-    if (buf[o++] !== VERSION) return null;
-    const track = TRACKS[buf[o++]], ln = buf[o++]; if (!track || ln > 48) return null;
+    const v = buf[o++]; if (v !== 1 && v !== VERSION) return null;   // 1: the links of 0.21-0.24, the first class
+    const track = TRACKS[buf[o++]], cls = v === 1 ? 0 : buf[o++]; if (!QPS[cls]) return null; const QP = QPS[cls], ln = buf[o++]; if (!track || ln > 48) return null;
     const name = cleanName(new TextDecoder().decode(buf.subarray(o, o + ln))); o += ln;
     const style = {}; for (const k of STYLE_KEYS) style[k] = buf[o++];
     const u = buf[o++], ups = {}; UPGRADES.forEach((k, i) => { ups[k] = u >> (i * 2) & 3; });
@@ -54,7 +54,7 @@ export function decodeGhost(text) {
     if (n < 2 || n > MAX_N || buf.length !== o + n * 3 || time < 5) return null;
     const pts = [];
     for (let i = 0; i < n; i++) { x += dv.getInt8(o++) * QP; z += dv.getInt8(o++) * QP; pts.push([x, z, dv.getInt8(o++) / 127 * Math.PI]); }
-    return { track, name, style: cleanStyle(style), ups: cleanUps(ups), time, pts };
+    return { v, track, cls, name, style: cleanStyle(style), ups: cleanUps(ups), time, pts };
   } catch { return null; }
 }
 // the code inside whatever the player pasted: a whole message with a link, the link or the bare code

@@ -11,7 +11,9 @@ import { applyLook } from './city/looks.js';
 import { buildBorder } from './city/border.js';
 import { buildReal, applyLooks, prepareTerrain, streetBuildings, drawnIds } from './city/real/index.js';
 import { CollisionWorld, KIND } from './vehicle/collision.js';
-import { TukTukPhysics, TUNING, ARCADE } from './vehicle/physics.js';
+import { TukTukPhysics, TUNING, TOURING, ARCADE } from './vehicle/physics.js';
+import { Pickups, PICK, feed, cornerSpeed } from './game/pickups.js';
+import { PickupsView } from './game/pickupsView.js';
 import { Arcade } from './game/arcade.js';
 import { levelFromTour, validateLevel, levelTitle, LEVEL, BUILTIN_TITLES } from './game/levels.js';
 import { mergePlaces, arcadeLines } from './game/placesData.js';
@@ -49,7 +51,7 @@ import { DesktopHud } from './ui/hud.js';
 import { clock as fmtClock, euro, euroWhole } from './ui/dashboard.js';
 import { IS_PHONE, UI, installRotateGuard } from './diag/device.js';
 import { t, pick, getLang } from './i18n.js';
-import { garage, tuned, cleanStyle, STYLE } from './vehicle/style.js';
+import { garage, tuned, CLASSES, cleanClass, cleanStyle, STYLE } from './vehicle/style.js';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.js';
 import { Race, RaceLine, RACE, GRID } from './game/race.js';
 import { LiveRoom } from './game/live.js';
@@ -57,6 +59,7 @@ import { cleanCode } from './game/liveCode.js';
 import { standing, medal, MEDALS, MEDAL_PRIZE } from './game/champ.js';
 import { tipShift } from './game/contact.js';
 import { Rivals } from './game/rivals.js';
+import { createFoot } from './game/foot.js';
 import { createRaceUi, fmtRace } from './ui/raceUi.js';
 import { createTitleScreen } from './ui/titleScreen.js';
 import { createFirstRun } from './ui/firstRun.js';
@@ -519,7 +522,7 @@ function startTour() {
 let trialLevel = null;   // the level of the editor's test drive (not a record run): restarts replay it until another level is chosen
 let driveG = null;
 const getDrive = () => driveG || (driveG = driveGraph(city, driveDropped));   // the streets a tuk-tuk can drive (for the stay-on-road levels)
-const arcadeBestKey = () => `arcade.best.${run ? run.level.id : levelId}`;
+const arcadeBestKey = () => `arcade.best.${run ? run.level.id : levelId}${garage.cls ? '.c' + garage.cls : ''}`;   // a faster class has records of its own
 function startArcade() {
   if (raceCfg && raceCfg.live && raceCfg.on) { flash(t('live.noRestart'), 2.5, '#ffd166'); return true; }   // a live race waits for nobody
   if (!tourSpec || !graph) { flash(tourError || t('msg.tourUnavailable'), 5, '#ff7a5c'); return false; }
@@ -529,7 +532,7 @@ function startArcade() {
     run = null; flash(`Crazy Tuk: ${e.message}`, 6, '#ff7a5c'); console.warn(e); return false;
   }
   tour = null; tourists.dispose();
-  phys.T = tuned(ARCADE, garage.ups);
+  runCls = raceCfg ? raceCfg.cls : garage.cls; phys.T = tuned(ARCADE, garage.ups, runCls);
   const back = run.start.back && run.start.back.length ? run.start.back.map(([x, z, heading]) => ({ x, z, heading })) : [{ x: city.start.x, z: city.start.z, heading: city.start.heading }];
   const spawn = back.find((c) => phys.fits(c.x, c.z, c.heading)) || back[0];
   phys.teleport(spawn.x, spawn.z, spawn.heading);
@@ -537,13 +540,13 @@ function startArcade() {
     raceCfg.on = true; const g = GRID[raceCfg.order.findIndex((p) => p.id === live.you) - 1], c = Math.cos(spawn.heading), n = Math.sin(spawn.heading);
     if (g && phys.fits(spawn.x + c * g[0] - n * g[1], spawn.z - n * g[0] - c * g[1], spawn.heading)) phys.teleport(spawn.x + c * g[0] - n * g[1], spawn.z - n * g[0] - c * g[1], spawn.heading);
   }
-  phys.nitro.charge = 0.5; phys.hit = null;
+  phys.nitro.charge = 0.7; phys.nitro.free = 0; phys.hit = null;
   trail.length = 0; trailLast = null;
   cab.snap = true; chaseInit = false;
   if (camMode !== 'chase' && !inVR) setCamMode('chase');
   lookYaw = 0; lookPitch = 0; if (touch) { touch.resetLook(); touch.setArcade(true); touch.setAutoGas(!manualGas()); }
   runCountdown = 3.2;
-  setupRace();
+  setupRace(); setupPicks();
   arcadeHud.hideSummary(); arcadeHud.show(true); arcadeHud.setCountdown(3);
   firstRun.hide(); hintHold = false;
   if (!inVR && !title.isOpen && !trialLevel && !(raceCfg && raceCfg.live) && firstRun.due(params)) { hintHold = true; arcadeHud.setCountdown(null); if (touch) touch.releaseAll(); firstRun.show(); }   // once per device, before the countdown
@@ -561,9 +564,9 @@ function startArcade() {
 }
 function leaveArcade() {
   trialLevel = null; firstRun.hide(); hintHold = false; if (touch) touch.setTapHints(false);
-  if (!run && phys.T === TUNING) return;
+  picks = null; if (!run) return;
   race = null; raceCfg = null; phys.down = false; rivals.clear(); raceUi.hud(false);
-  run = null; phys.T = TUNING; phys.hit = null; phys.nitro.charge = 1; phys.nitro.active = false;
+  run = null; phys.hit = null; phys.nitro.charge = 1; phys.nitro.active = false;
   arcadeHud.show(false); arcadeSound.setOn(false);
   tourists.live = false; tourists.dispose(); driver.setLook('taxi');
   if (smash) smash.enable(false);
@@ -573,6 +576,45 @@ function leaveArcade() {
   chaseInit = false; cab.snap = true;
 }
 // ---------- races and the garage (0.21.0): src/game/race.js, rivals.js, ghost.js, src/vehicle/style.js, src/ui/raceUi.js ----------
+let picks = null, freePicks = null, runCls = 0;   // the things on the road of this run / of the free ride; the class of the tuk-tuk in this run
+const pickView = new PickupsView(scene, groundY), roomy = (x, z) => world.penetration(x, z, 1) === 0;
+// along the race's line; in Crazy Tuk along the shortest way through the gates (the player may take another one)
+function setupPicks() {
+  const way = race ? race.line.pts : (graph.routeVia([[phys.x, phys.z], ...run.gates.map((g) => g.p)]) || { pts: null }).pts;
+  picks = way && way.length > 1 ? new Pickups([way], { free: roomy, guard: race ? 'shield' : 'time' }) : null;
+}
+// the free ride: on every street wide enough
+function freeRidePicks() {
+  if (!freePicks) freePicks = new Pickups(city.roads.filter((r) => r.k !== 'pedestrian' && r.w >= 5).map((r) => Array.from({ length: r.p.length / 2 }, (_, i) => [r.p[i * 2], r.p[i * 2 + 1]])), { free: roomy, guard: null, again: true });
+  return freePicks;
+}
+// the calm tuk-tuk only for the headset (comfort) and, faster than before, for the guided tour; the free ride drives the garage's own (0.25.0)
+let freeT = { key: '', T: null };
+function calmProfile() {
+  if (inVR || benchOn) return TUNING; if (gameMode === 'tour') return TOURING;
+  const key = JSON.stringify([garage.ups, garage.cls]); if (key !== freeT.key) freeT = { key, T: tuned(ARCADE, garage.ups, garage.cls) }; return freeT.T;
+}
+let freeEuro = 0;   // € found in the free ride, paid into the garage now and then
+function takePicks(dt) {
+  const P = run ? picks : gameMode === 'free' && !inVR && !benchOn && !title.isOpen ? freeRidePicks() : null;
+  if (P && (!run || run.state === 'running')) {
+    const got = P.update(dt, foot.on ? (foot.walker.above < 2.5 ? foot.walker : { x: 1e6, z: 1e6 }) : phys, race ? race.s : null); if (race) race.shield = P.shield;
+    for (const it of got) {
+      feed(phys.nitro, it.k); buzz(it.k === 'coin' ? 12 : 45);
+      if (it.k === 'coin') { if (run) run.pocket += PICK.coin.eur; else freeEuro += PICK.coin.eur; arcadeSound.play('gate.ok', { gain: 0.35, rate: 1.5 }, 0.05); continue; }
+      if (it.k === 'time') run.timeLeft += PICK.time, arcadeHud.bonusTime(PICK.time);
+      const text = t('pick.' + it.k), color = { nitro: '#7fd6ff', super: '#ff8a5c', magnet: '#c9a2ff' }[it.k] || '#8ff0b4';
+      if (run) arcadeHud.pop(text, color); else flash(text, 1.5, color);
+      arcadeSound.play(it.k === 'super' ? 'combo' : 'gate.good', {}, 0.1); if (it.k === 'super') driver.cheer();
+    }
+  } else if (P && run) P.update(0, { x: 1e6, z: 1e6 });
+  if (P && run && run.state === 'ready') { P.reset(); P.update(0, phys, race ? race.s : null); if (P.count) P.reset(); }
+  if (freeEuro >= 10 || (freeEuro && gameMode !== 'free')) { garage.earn(freeEuro); freeEuro = 0; }
+  return P;
+}
+const effects = () => [phys.nitro.free > 0 && `🔥${Math.ceil(phys.nitro.free)}`, picks && picks.magnet > 0 && `🧲${Math.ceil(picks.magnet)}`, picks && picks.shield > 0 && `⛱${Math.ceil(picks.shield)}`].filter(Boolean).join(' ');
+// the help in the corners: the auto-gas slows down for them by itself; the nitro switches it off
+const cornerHelp = () => loadSetting('race.help', true) !== false;
 let race = null, raceCfg = null, raceRec = null, raceLast = null;   // raceCfg: { level, ghost } while the mode is on; raceLast: the ghost of the player's last finished race
 const rivals = new Rivals(scene, groundY), raceLines = new Map();
 let raceTrack = raceTracks.some((l) => l.id === loadSetting('race.track', '')) ? loadSetting('race.track', '') : raceTracks[0] && raceTracks[0].id;
@@ -587,24 +629,24 @@ if (raceGhost && !raceTracks.some((l) => l.id === raceGhost.track)) raceGhost = 
 const trackOf = (id) => raceTracks.find((l) => l.id === id);
 function setupRace() {
   race = null; rivals.clear(); raceUi.hud(!!raceCfg); if (!raceCfg) return;
-  const id = raceCfg.level.id, bots = raceBots[id], ghost = raceCfg.ghost;
-  if (!raceLines.has(id)) raceLines.set(id, new RaceLine(decodeGhost(bots.pro).pts, run.gates));
+  const id = raceCfg.level.id, bots = raceBots[id][runCls], ghost = raceCfg.ghost, lineId = `${id}@${runCls}`;
+  if (!raceLines.has(lineId)) raceLines.set(lineId, new RaceLine(decodeGhost(bots.pro).pts, run.gates));
   const list = raceCfg.live ? raceCfg.order.filter((p) => p.id !== live.you).map((p) => ({ name: liveName(p), style: p.style, id: p.id, kind: 'live', remote: () => (live ? live.remote(p.id) : null) })) : BOTS.slice(ghost ? 1 : 0).map((b) => ({ ...decodeGhost(bots[b.driver]), name: b.name, style: b.style, kind: 'bot' }));   // with a friend: the friend and two bots
   if (ghost) list.unshift({ ...ghost, name: ghost.name || '?', kind: 'friend' });
-  race = new Race(run, raceLines.get(id), list, { difficulty: raceLevel, name: garage.name, free: (x, z) => world.penetration(x, z, 1) === 0 });
+  race = new Race(run, raceLines.get(lineId), list, { fast: CLASSES[runCls].cruise / CLASSES[0].cruise, difficulty: raceLevel, name: garage.name, free: roomy });
   if (raceCfg.live) race.onKnock = (to, d) => live && live.say({ t: 'hit', to, vx: d.vx, vz: d.vz, w: d.w });
   raceRec = new Recorder(); rivals.setup(race.rivals); rivals.update(0, camera.position);
 }
 function startRace(ghost = null) {
   const level = trackOf(ghost ? ghost.track : raceTrack); if (!level) { flash(t('race.unavailable'), 4, '#ff7a5c'); return; }
-  raceUi.close(); raceCfg = { level, ghost }; play('race', { isTrusted: true });
+  raceUi.close(); raceCfg = { level, ghost, cls: ghost ? ghost.cls : garage.cls }; play('race', { isTrusted: true });
 }
 function finishRace() {
-  const tips = run.result.tips, r = race.finish(), key = `race.best.${run.level.id}`, best = loadSetting(key, null), record = !best || r.time < best;
+  const tips = run.result.tips, r = race.finish(), key = raceKey(run.level.id, runCls), best = loadSetting(key, null), record = !best || r.time < best;
   raceRec.end(phys.x, phys.z, phys.heading);
-  raceLast = { track: run.level.id, name: garage.name, style: garage.style, ups: garage.ups, time: r.time, pts: raceRec.pts };
+  raceLast = { track: run.level.id, cls: runCls, name: garage.name, style: garage.style, ups: garage.ups, time: r.time, pts: raceRec.pts };
   garage.earn(tips + r.prize); if (record) saveSetting(key, r.time);
-  if (record) { sendBest(); r.medal = giveMedal(run.level.id, r.time); }
+  if (record) { sendBest(); r.medal = giveMedal(run.level.id, runCls, r.time); }
   if (raceCfg.live) {
     livePaid = null; Object.assign(liveCfg, { result: r, tips, record });
     if (live) { live.say({ t: 'fin', time: r.time, missed: r.missed }); liveResult(true); } else raceUi.result(r, { title: levelTitle(run.level, getLang()), tips, record });
@@ -625,13 +667,15 @@ function raceEvent(ev) {
 }
 
 // ---------- the championship (0.24.0): src/game/champ.js, the common table: server/board.js ----------
-const champRefs = Object.fromEntries(raceTracks.map((l) => [l.id, Object.fromEntries(['beginner', 'normal', 'pro'].map((k) => [k, decodeGhost(raceBots[l.id][k]).time]))]));
-const champ = () => standing(Object.fromEntries(raceTracks.map((l) => [l.id, loadSetting(`race.best.${l.id}`, null)])), champRefs);
+// every class has its own times, medals and rating. best2: since 0.25.0 (longer nitro, things on the road) the older times cannot be compared
+function raceKey(id, cls) { return `race.best2.${id}@${cls}`; }
+const champRefs = CLASSES.map((_, cls) => Object.fromEntries(raceTracks.map((l) => [l.id, Object.fromEntries(['beginner', 'normal', 'pro'].map((k) => [k, decodeGhost(raceBots[l.id][cls][k]).time]))])));
+const champ = (cls = garage.cls) => standing(Object.fromEntries(raceTracks.map((l) => [l.id, loadSetting(raceKey(l.id, cls), null)])), champRefs[cls]);
 // a better medal than before on this track: its money once; returns the medal or null
-function giveMedal(id, time) {
-  const had = loadSetting('champ.medals', {}) || {}, m = medal(time, champRefs[id]), old = had[id] || null; if (!m || (old && MEDALS.indexOf(m) >= MEDALS.indexOf(old))) return null;
-  garage.earn(MEDAL_PRIZE[m] - (old ? MEDAL_PRIZE[old] : 0)); saveSetting('champ.medals', { ...had, [id]: m });
-  if (champ().medals.gold === raceTracks.length) saveSetting('garage.gold', true);
+function giveMedal(id, cls, time) {
+  const had = loadSetting('champ.medals2', {}) || {}, k = `${id}@${cls}`, m = medal(time, champRefs[cls][id]), old = had[k] || null; if (!m || (old && MEDALS.indexOf(m) >= MEDALS.indexOf(old))) return null;
+  garage.earn(MEDAL_PRIZE[m] - (old ? MEDAL_PRIZE[old] : 0)); saveSetting('champ.medals2', { ...had, [k]: m });
+  if (champ(cls).medals.gold === raceTracks.length) saveSetting('garage.gold', true);
   return { id: m, eur: MEDAL_PRIZE[m] - (old ? MEDAL_PRIZE[old] : 0) };
 }
 // the common table is joined by the player's own choice; the key stays on this device and is the only thing that ties the times to the player
@@ -640,12 +684,12 @@ const boardKey = () => { let k = loadSetting('board.key', ''); if (!k) { k = cry
 async function boardPost(o) { const r = await fetch(boardUrl(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: boardKey(), ...o }) }); return r.json(); }
 // the recordings of the own best times wait here until the server has them
 async function sendBest() {
-  const g = { ...raceLast, name: garage.name }; saveSetting(`race.bestRun.${g.track}`, encodeGhost(g));
-  if (boardUrl() && loadSetting('board.on', false)) await sendAll([g.track]);
+  const g = { ...raceLast, name: garage.name }; saveSetting(`race.bestRun2.${g.track}@${g.cls}`, encodeGhost(g));
+  if (boardUrl() && loadSetting('board.on', false)) await sendAll([`${g.track}@${g.cls}`]);
 }
-async function sendAll(ids = raceTracks.map((l) => l.id)) {
+async function sendAll(ids = raceTracks.flatMap((l) => CLASSES.map((_, c) => `${l.id}@${c}`))) {
   let out = { ok: true };
-  try { for (const id of ids) { const g = decodeGhost(loadSetting(`race.bestRun.${id}`, '')); if (!g) continue; const r = await boardPost({ code: encodeGhost({ ...g, name: garage.name, style: garage.style }) }); if (r.id) saveSetting('board.id', r.id); if (!r.ok) out = r; } } catch { out = { ok: false, why: 'net' }; }
+  try { for (const id of ids) { const g = decodeGhost(loadSetting(`race.bestRun2.${id}`, '')); if (!g) continue; const r = await boardPost({ code: encodeGhost({ ...g, name: garage.name, style: garage.style }) }); if (r.id) saveSetting('board.id', r.id); if (!r.ok) out = r; } } catch { out = { ok: false, why: 'net' }; }
   return out;
 }
 
@@ -678,7 +722,7 @@ function liveEvent(what, d) {
 function startLive(v) {
   const level = trackOf(v.track); if (!level) { live.leave('track'); return; }
   raceUi.close(); if (fullMap.isOpen) fullMap.close(); if (phone) phone.closeMenu(); paused = false;
-  raceCfg = liveCfg = { level, live: true, race: v.race, order: v.players.filter((p) => p.in) }; play('race', { isTrusted: true });
+  raceCfg = liveCfg = { level, live: true, cls: cleanClass(v.cls), race: v.race, order: v.players.filter((p) => p.in) }; play('race', { isTrusted: true });
 }
 // the table of the room after the own finish: it fills as the others come in; the prize for the place is settled when all are in
 function liveResult(first = null) {
@@ -703,15 +747,16 @@ async function shareRace() {
 const raceUi = createRaceUi({
   garage, onStyle: () => { tuk.setStyle(garage.style, garage.name); if (live) live.hello(); }, onGarage: (on) => { title.setGarage(on); titleAngle = 0; },
   tracks: () => raceTracks.map((l) => [l.id, levelTitle(l, getLang())]), track: () => raceTrack, setTrack: (id) => { raceTrack = id; saveSetting('race.track', id); },
+  help: cornerHelp, setHelp: (on) => saveSetting('race.help', on), onClass: () => updateBestLabel(),
   difficulty: () => raceLevel, setDifficulty: (id) => { raceLevel = id; saveSetting('race.level', id); },
   start: () => startRace(), startChallenge: (g) => startRace(g), challenge: (text) => { const g = ghostFromText(text); return g && trackOf(g.track) ? g : null; }, pending: () => raceGhost,
   live: { get on() { return !!liveUrl; }, get room() { return live; }, get code() { return liveCode; }, name: liveName, open: openRoom, parse: cleanCode, share: shareRoom, leave: () => { if (live) live.leave(); }, hello: () => { if (live) live.hello(); },
     back: () => { goHome(true); if (live) raceUi.lobby(); else raceUi.openMenu(); } },
   champ: { standing: champ, race: (id) => { raceTrack = id; saveSetting('race.track', id); startRace(); },
     get server() { return !!boardUrl(); }, get on() { return loadSetting('board.on', false) === true; }, get id() { return loadSetting('board.id', 0); },
-    table: async () => (await fetch(boardUrl(), { cache: 'no-store' })).json(),
+    table: async (cls) => { const d = await (await fetch(boardUrl(), { cache: 'no-store' })).json(); return d.classes ? d.classes[cls] : cls ? { all: [], tracks: {} } : d; },
     join: async () => { const r = await sendAll(); if (r.ok) saveSetting('board.on', true); return r; }, forget: async () => { await boardPost({ forget: true }); saveSetting('board.on', false); saveSetting('board.id', 0); },
-    ghost: async (track, id) => decodeGhost((await (await fetch(`${boardUrl()}/ghost?track=${track}&id=${id}`)).json()).code) },
+    ghost: async (track, cls, id) => decodeGhost((await (await fetch(`${boardUrl()}/ghost?track=${track}&cls=${cls}&id=${id}`)).json()).code) },
   again: () => startArcade(), rematch: () => { const g = { ...raceLast, name: garage.name || t('race.you') }; startRace(g); }, share: shareRace, home: () => goHome(),
 });
 G.openRaces = () => raceUi.openMenu(); G.openGarage = () => raceUi.openGarage();
@@ -760,6 +805,7 @@ function handleRunEvents() {
 }
 
 function setGameMode(mode) {
+  foot.end();
   gameMode = mode === 'race' ? 'arcade' : mode;
   if (mode !== 'race') { raceCfg = null; saveSetting('mode', mode); }
   if (mode === 'arcade' || mode === 'race') { if (!startArcade()) gameMode = 'free'; }
@@ -772,6 +818,18 @@ function setGameMode(mode) {
   }
   updateBestLabel();
 }
+// ---------- out of the tuk-tuk (0.26.0): on foot and with the jetpack, src/game/foot.js ----------
+let camBefore = 'chase';
+const foot = createFoot({
+  scene, city, groundY, bounds, real, ownRoofs: () => new Set([...streetBuildings(city), ...drawnIds()]), phys, horn, isPhone: IS_PHONE, touch, buzz,
+  color: () => STYLE.body[garage.style.body][1], allowed: () => gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen,
+  call: (x, z) => { phys.teleport(x, z, phys.heading); resetToRoad(); },   // the nearest road to him
+  onChange: (on) => {
+    if (on) { camBefore = camMode; setCamMode('foot'); return; }
+    setCamMode(camBefore); chaseInit = false; lookYaw = 0; lookPitch = 0; if (touch) touch.resetLook();
+    if (IS_PHONE) applyFov(); else { camera.fov = 72; camera.updateProjectionMatrix(); }
+  },
+});
 // Y (VR) / T: new tour after the summary; restart / start from free ride needs a second press
 function tourButton() {
   if (run) {   // T / the menu in Crazy Tuk: once more (a second press within 2 s while the run is on)
@@ -860,7 +918,7 @@ function tourPanel() {
 let inVR = false, firstRecenter = false, vrStart = 0, autoHzDone = false;
 const fpsWindow = { frames: 0, since: 0 }; // 3 s window for the automatic 72 Hz fallback
 renderer.xr.addEventListener('sessionstart', () => {
-  inVR = true;
+  inVR = true; foot.end();
   if (run) setGameMode('tour');   // Crazy Tuk is a screen mode; VR stays the real tour
   firstRecenter = true;
   setCamMode('cockpit');
@@ -921,13 +979,13 @@ function mapIcons() {
   return out;
 }
 // the full description of a place ("Read more" on the card of a stop); the game stands still while it is open, like for the full map
-const pauseFor = (p) => { paused = p; arcadeSound.duck(p); if (p && touch) touch.releaseAll(); if (!p) last = performance.now(); };
+const pauseFor = (p) => { paused = p; if (p) foot.hush(); arcadeSound.duck(p); if (p && touch) touch.releaseAll(); if (!p) last = performance.now(); };
 const placeDetail = createPlaceDetail({ setPaused: pauseFor });
 hud.onMore = (recent) => { const pl = recent ? tour && tour.recent && tour.recent.place : tour && tour.card && tour.card.place; if (pl) placeDetail.open(pl); };
 const fullMap = createFullMap({
   city, graph, getTour: () => tour || arcadeAsTour(), getTrail: () => (tour || run ? trail : null),
-  getTuk: () => ({ x: phys.x, z: phys.z, heading: phys.heading }),
-  setPaused: (p) => { paused = p; arcadeSound.duck(p); if (p && touch) touch.releaseAll(); if (!p) last = performance.now(); },
+  getTuk: () => ({ x: foot.x, z: foot.z, heading: foot.heading }),
+  setPaused: (p) => { paused = p; if (p) foot.hush(); arcadeSound.duck(p); if (p && touch) touch.releaseAll(); if (!p) last = performance.now(); },
   canOpen: () => !renderer.xr.isPresenting && !(rotateGuard && rotateGuard.portrait),
   placeTitle: (id) => { const sp = localizedSpec(); return sp && sp.places[id] && sp.places[id].title; },
   placeSpec: (id) => { const sp = localizedSpec(); return sp && sp.places[id]; },   // the names of TukTuk OS in the language of the interface, in every mode
@@ -952,7 +1010,7 @@ if (editorOn && tourSpec && graph) {
     fullMap, graph, places: city.tour.places, spec: tourSpec, facts: factsOf('uk'),   // the editor stays Ukrainian (the owner's tool)
     drive: getDrive(), clear: (x, z, r) => world.penetration(x, z, r) === 0,
     builtin: () => builtinLevels, mine: mineLevels,
-    saveMine: (list) => saveMine(list), tryLevel, getTuk: () => ({ x: phys.x, z: phys.z, heading: phys.heading }),
+    saveMine: (list) => saveMine(list), tryLevel, getTuk: () => ({ x: foot.x, z: foot.z, heading: foot.heading }),
     onChange: (lv, list) => {
       mineLevels = list; rebuildLevels();
       if (trialLevel && lv && trialLevel.id === lv.id) trialLevel = lv;
@@ -1021,8 +1079,8 @@ function frame(now, xrFrame) {
   clock.t += frameDt;
 
   // one-shot keys
-  if (keys.take('KeyR')) resetToRoad();
-  if (keys.take('KeyC') && !inVR) { setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; }
+  if (keys.take('KeyR') && !foot.on) resetToRoad();
+  if (keys.take('KeyC') && !inVR && !foot.on) { setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; }
   if (keys.take('KeyF')) toggleStats();
   if (keys.take('KeyG')) nextStress();
   if (keys.take('KeyT')) tourButton();
@@ -1031,6 +1089,8 @@ function frame(now, xrFrame) {
   input.reverseDelay = undefined;
   keys.read(frameDt, input);
   if (touch) touch.read(frameDt, input);
+  const onFoot = foot.update(frameDt, keys, title.isOpen || (raceUi.sheetOpen && !inVR));
+  if (onFoot || foot.leaving) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = onFoot; input.nitro = false; input.reverseDelay = Infinity; if (onFoot) input.horn = false; }   // the empty tuk-tuk stands
   if (title.isOpen && !inVR) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = false; input.nitro = false; input.horn = false; input.reverseDelay = Infinity; }   // the title: the tuk-tuk stands
 
   if (inVR) {
@@ -1072,7 +1132,7 @@ function frame(now, xrFrame) {
     horn.set(hornSynth && input.horn);
   } else { hornHeld = false; hornSynth = false; horn.set(input.horn); }
   if (window.__autopilot) window.__autopilot(input, phys, clock.t);
-  input.cruiseKmh = 0; input.slideBoost = false;
+  input.cruiseKmh = 0; input.slideBoost = false; if (!run) phys.T = calmProfile();
   if (run) {
     // Crazy Tuk: the throttle is automatic (the tuk-tuk keeps 60+ km/h unless braking), the countdown holds it still,
     // after the finish it rolls out on the brake
@@ -1080,7 +1140,11 @@ function frame(now, xrFrame) {
     if (runCountdown > 0 && !hintHold) { runCountdown -= frameDt; arcadeHud.setCountdown(Math.ceil(runCountdown - 0.2)); if (runCountdown <= 0) { arcadeHud.setCountdown(null); run.begin(phys.x, phys.z); } }
     if (run.state === 'ready') { input.throttle = 0; input.brake = 1; input.nitro = false; input.reverseDelay = Infinity; }
     else if (run.done) { input.throttle = 0; input.brake = 0.6; input.nitro = false; input.reverseDelay = Infinity; }
-    else if (!manualGas()) { input.throttle = input.brake > 0 ? 0 : 1; input.cruiseKmh = phys.T.autoGasKmh; }   // the auto-gas holds ARCADE.autoGasKmh; the nitro goes past it
+    else if (!manualGas()) { input.throttle = input.brake > 0 ? 0 : 1; input.cruiseKmh = phys.T.autoGasKmh; }
+    if (race && run.state === 'running' && !input.nitro && phys.nitro.free <= 0 && !input.brake && !phys.down && cornerHelp()) {
+      const v = phys.forwardSpeed, top = cornerSpeed(race.line.pts, race.line.cum, race.s, v, phys.T.latAccelMax * 0.5, phys.T.brakeDecel * 0.7);
+      if (v > top + 0.7) { input.throttle = 0; input.brake = Math.min(0.8, (v - top) * 0.2); } else if (input.cruiseKmh) input.cruiseKmh = Math.min(input.cruiseKmh, top * 3.6);
+    }   // the auto-gas holds ARCADE.autoGasKmh; the nitro goes past it
   }
   // a slide with the nitro (or, with the pedal, the gas) held keeps its speed: physics.js driftBoost*
   if (run) input.slideBoost = !!input.nitro || (manualGas() && input.throttle > 0.3);
@@ -1107,11 +1171,11 @@ function frame(now, xrFrame) {
   let nitroStarted = false;
   if (phys.nitro.uses > nitroUses) {
     nitroUses = phys.nitro.uses; nitroStarted = true;
-    if (!tour && !run) flash(t('msg.nitroTo', { v: TUNING.nitroMaxKmh }), 1.5, '#ff9f43');
+    if (!tour && !run) flash(t('msg.nitroTo', { v: Math.round(phys.T.nitroMaxKmh) }), 1.5, '#ff9f43');
     if (run) { arcadeSound.play('nitro.start', {}, 0.6); passengers('gasp', 3, null); }   // nitro: the passengers flinch, but no scream (the owner: it sounds awful there)
     if (inVR) xrIn.pulse('right', 0.5, 120); else buzz(70);
-  } else if (nitroPress && !phys.nitro.active && !run) {
-    if (phys.nitro.charge < 1) flash(t('msg.nitroCharge', { s: Math.ceil((1 - phys.nitro.charge) * TUNING.nitroRecharge) }), 1.5, '#9fb3c8');
+  } else if (nitroPress && !phys.nitro.active && !phys.T.nitroTank) {
+    if (phys.nitro.charge < 1) flash(t('msg.nitroCharge', { s: Math.ceil((1 - phys.nitro.charge) * phys.T.nitroRecharge) }), 1.5, '#9fb3c8');
     else if (phys.forwardSpeed < TUNING.nitroMinSpeed) flash(t('msg.nitroForward'), 1.5, '#9fb3c8');
   }
   // a hard wall hit at speed: a short blackout and back onto the road, no camera jolt
@@ -1147,6 +1211,7 @@ function frame(now, xrFrame) {
     const phi = race.tip.phi * (inVR ? 0 : camMode === 'cockpit' ? 0.2 : 1), [side, up] = tipShift(phi);
     tuk.group.rotation.z -= phi; tuk.group.position.x += Math.cos(tuk.group.rotation.y) * side; tuk.group.position.z -= Math.sin(tuk.group.rotation.y) * side; tuk.group.position.y += up;
   }
+  tuk.roll(phys.forwardSpeed * frameDt);
   tuk.group.updateMatrixWorld();
 
   if (debugWalls) debugWalls.update(frameDt, phys.x, phys.z, now / 1000, wallsReason(phys, impact, verge));
@@ -1186,16 +1251,17 @@ function frame(now, xrFrame) {
     tourists.setRide(phys.yawRate * phys.forwardSpeed, phys.accel, Math.abs(phys.forwardSpeed) * 3.6);
     arcadeSound.update(Math.abs(phys.forwardSpeed) * 3.6, phys.nitro.active, input.throttle, phys.slipSpeed * (phys.grip < 0.7 || phys.slipSpeed > 5 ? 1 : 0), frameDt);
   }
+  const onRoad = takePicks(frameDt);
   // ---------- tour ----------
   if (tour) {
     tour.update({ dt: frameDt, x: phys.x, z: phys.z, speed: phys.forwardSpeed, accel: phys.accel, yawRate: phys.yawRate,
       brake: input.brake, reversing: phys.reversing, impact, contact: phys.contactTimer > 0, handbrake: input.handbrake, grade: phys.grade });
-    if (nitroStarted && !tour.onNitro()) flash(t('msg.nitroTo', { v: TUNING.nitroMaxKmh }), 1.5, '#ff9f43');
+    if (nitroStarted && !tour.onNitro()) flash(t('msg.nitroTo', { v: phys.T.nitroMaxKmh }), 1.5, '#ff9f43');
     handleTourEvents();
   }
   tourists.update(frameDt);
   driver.setRide(phys.yawRate * phys.forwardSpeed, phys.accel, Math.abs(phys.forwardSpeed) * 3.6, phys.slip || 0, phys.nitro.active);
-  driver.setBodyVisible(!inVR && (camMode !== 'cockpit' || title.isOpen));   // the player sits there in VR and in the cockpit view
+  driver.setBodyVisible(!inVR && !onFoot && (camMode !== 'cockpit' || title.isOpen));   // the player sits there in VR and in the cockpit view
   driver.update(frameDt, { held: { left: bars.leftHeld, right: bars.rightHeld } });
   camera.getWorldPosition(tmpV);
   border.update(tmpV.x, tmpV.z);
@@ -1225,11 +1291,14 @@ function frame(now, xrFrame) {
   }
   mapTimer -= frameDt;
   if (run && !hudIn3D) minimap.radius += (150 + 250 * Math.max(0, Math.min(1, (phys.forwardSpeed - 16.7) / 25)) - minimap.radius) * (1 - Math.exp(-frameDt / 0.8));   // the phone map grows with the speed
-  if (mapTimer <= 0) { mapTimer = 0.1; hud.drawMap(!inVR && mapOn && !title.isOpen, x, z, h, run ? null : target, routeNow, run && !run.done ? { list: run.gates.slice(run.next).map((g) => ({ x: g.p[0], z: g.p[1] })), next: 0, vias: run.gate ? run.gate.vias.slice(run.viaI).map((v) => ({ x: v.p[0], z: v.p[1] })) : [] } : null, mapIcons(), race ? race.rivals.map((r) => ({ x: r.x, z: r.z, color: r.kind === 'friend' ? '#ffd166' : `#${STYLE.body[r.style.body][1].toString(16).padStart(6, '0')}` })) : null); }
+  if (mapTimer <= 0) { mapTimer = 0.1; hud.drawMap(!inVR && mapOn && !title.isOpen, onFoot ? foot.x : x, onFoot ? foot.z : z, onFoot ? foot.cam.yaw : h, run ? null : target, routeNow, run && !run.done ? { list: run.gates.slice(run.next).map((g) => ({ x: g.p[0], z: g.p[1] })), next: 0, vias: run.gate ? run.gate.vias.slice(run.viaI).map((v) => ({ x: v.p[0], z: v.p[1] })) : [] } : null, mapIcons(), onFoot ? [{ x: phys.x, z: phys.z, color: '#ffd166' }] : race ? race.rivals.map((r) => ({ x: r.x, z: r.z, color: r.kind === 'friend' ? '#ffd166' : `#${STYLE.body[r.style.body][1].toString(16).padStart(6, '0')}` })) : null); }
 
   if (touch && touch.visible) { const l = touch.update(frameDt); lookYaw = l.yaw; lookPitch = l.pitch; touch.setSpeed(phys.forwardSpeed * 3.6); }
   if (inVR) {
     // head pose comes from the headset, under xrRig
+  } else if (onFoot && foot.on) {
+    const fovW = verticalFov((IS_PHONE ? 92 : 84) + foot.look(frameDt, camera), camera.aspect);
+    if (Math.abs(camera.fov - fovW) > 0.05) { camera.fov = fovW; camera.updateProjectionMatrix(); }
   } else if (camMode === 'cockpit') {
     cameraHolder.rotation.set(lookPitch, lookYaw, 0, 'YXZ');
   } else if (camMode === 'chase') {
@@ -1249,7 +1318,7 @@ function frame(now, xrFrame) {
       chaseLook.set(x - fx * 0.3, gy + 1.1, z - fz * 0.3);
       camera.lookAt(chaseLook);
       if (run && Math.abs(camera.fov - verticalFov(IS_PHONE ? 100 : 95, camera.aspect)) > 0.05) { camera.fov = verticalFov(IS_PHONE ? 100 : 95, camera.aspect); camera.updateProjectionMatrix(); }
-    } else if (run) {
+    } else if (run || phys.T.arcade) {   // the free ride too: at its speeds the plain camera fell behind
       if (showcaseWas) { showcaseWas = false; chaseInit = false; }
       // Crazy Tuk (src/game/arcadeCam.js): higher and farther with the speed, a wider view, the nitro shakes it lightly,
       // never inside the tuk-tuk and never behind a wall
@@ -1293,6 +1362,7 @@ function frame(now, xrFrame) {
     if (Math.abs(camera.fov - fovT) > 0.05) { camera.fov = fovT; camera.updateProjectionMatrix(); }
     if (!title.live) { title.setLive(true); title.live = true; }
   } else if (title.live) { title.setLive(false); title.live = false; setCamMode(camMode); chaseInit = false; applyFov(); if (!IS_PHONE) { camera.fov = 72; camera.updateProjectionMatrix(); } }   // the PC cockpit's own field of view
+  camera.updateMatrixWorld(); pickView.update(frameDt, title.isOpen ? null : onRoad, onFoot ? foot : phys, camera, title.isOpen || inVR || onFoot ? 0 : Math.abs(phys.forwardSpeed) * 3.6);
   if (run && arcadeFx) {
     // gate beacon, arrow over the tuk-tuk, drift smoke and tyre marks (src/game/arcadeFx.js), after the camera moved
     const g = run.done ? null : run.gate, sliding = phys.slipSpeed > ARCADE.driftSmoke && phys.grip < 0.8 && Math.abs(phys.forwardSpeed) > 6;
@@ -1304,7 +1374,7 @@ function frame(now, xrFrame) {
   comfort.update(frameDt, phys, Math.max(impact, verge), (inVR || vignetteOnDesktop) && camMode === 'cockpit', cab.pitchRate, phys.nitro.active);
 
   if (real && real.shadows.todo) frameTag += 'shadow ';
-  if (real) real.tick(frameDt, phys.x, phys.z);   // passers-by
+  if (real) real.tick(frameDt, foot.x, foot.z, foot.scare);   // passers-by
   gpu.poll();
   gpu.begin();
   const renderStart = performance.now();
@@ -1335,19 +1405,19 @@ function frame(now, xrFrame) {
     const panel = tourPanel();
     if (hudIn3D) tuk.dashboard.draw({
       speed: phys.forwardSpeed, msg, msgColor, tour: panel,
-      nitro: { state: phys.nitro.active ? 'active' : phys.nitro.charge < 1 ? 'charge' : 'ready', level: phys.nitro.active ? 1 - phys.nitro.t / TUNING.nitroTime : phys.nitro.charge, left: Math.ceil((1 - phys.nitro.charge) * TUNING.nitroRecharge) },
+      nitro: { state: phys.nitro.active ? 'active' : phys.nitro.charge < 1 ? 'charge' : 'ready', level: phys.nitro.active && !phys.T.nitroTank ? 1 - phys.nitro.t / phys.T.nitroTime : phys.nitro.charge, left: Math.ceil((1 - phys.nitro.charge) * phys.T.nitroRecharge) },
       stats: showStats ? { fps: Math.round(perf.fps), calls: perf.calls, tris: perf.tris, hz: session && session.frameRate ? Math.round(session.frameRate) : 0,
         gpuMs: gpuMs == null ? null : Math.round(gpuMs * 10) / 10, cpuMs: cpuMs == null ? null : Math.round(cpuMs * 10) / 10, stress } : null,
     });
     hud.update(!inVR && !title.isOpen, panel);
     if (phone) phone.update({ msg, msgColor, panel });
     if (touch && tapHintsUntil && clock.t > tapHintsUntil) { tapHintsUntil = 0; touch.setTapHints(false); }
-    if (touch && run) touch.setNitro({ state: phys.nitro.active ? 'active' : phys.nitro.charge > 0.05 ? 'ready' : 'charge', level: phys.nitro.charge, left: Math.round(phys.nitro.charge * 100) });
-    else if (touch) touch.setNitro({ state: phys.nitro.active ? 'active' : phys.nitro.charge < 1 ? 'charge' : 'ready', level: phys.nitro.active ? 1 - phys.nitro.t / TUNING.nitroTime : phys.nitro.charge, left: Math.ceil((1 - phys.nitro.charge) * TUNING.nitroRecharge) });
+    if (touch && phys.T.nitroTank) touch.setNitro({ state: phys.nitro.active ? 'active' : phys.nitro.charge > 0.05 ? 'ready' : 'charge', level: phys.nitro.charge, left: Math.round(phys.nitro.charge * 100) });
+    else if (touch) touch.setNitro({ state: phys.nitro.active ? 'active' : phys.nitro.charge < 1 ? 'charge' : 'ready', level: phys.nitro.active && !phys.T.nitroTank ? 1 - phys.nitro.t / phys.T.nitroTime : phys.nitro.charge, left: Math.ceil((1 - phys.nitro.charge) * phys.T.nitroRecharge) });
     if (run) {
       const g = run.gate;
       if (race) raceUi.update(race);
-      arcadeHud.update({ timeLeft: run.timeLeft, clock: race ? fmtRace(run.clock) : null, pocket: run.pocket, stake: run.stake, combo: run.combo, kmh: phys.forwardSpeed * 3.6, card: run.card, off: run.off.on && run.state === 'running',
+      arcadeHud.update({ timeLeft: run.timeLeft, clock: race ? fmtRace(run.clock) : null, pocket: run.pocket, stake: run.stake, combo: run.combo, effects: effects(), kmh: phys.forwardSpeed * 3.6, card: run.card, off: run.off.on && run.state === 'running',
         gateIndex: run.gates.slice(0, run.next).filter((q) => !q.bonus).length - (g && g.bonus ? 1 : 0), gateCount: run.regular, gateTitle: g ? (g.finish ? t('hud.finishGate', { v: g.title }) : g.bonus ? t('hud.bonusGate', { v: g.title }) : g.title) : '', gateDist: g ? Math.hypot(g.p[0] - phys.x, g.p[1] - phys.z) : null });
     }
     dashMs = performance.now() - dashStart;
@@ -1519,15 +1589,15 @@ if (IS_PHONE || benchOn || params.has('diag')) {
   phone = createPhoneUi({
     touch, pc: !touch,
     api: {
-      setPaused: (p) => { paused = p; if (!p) last = performance.now(); },
-      resetToRoad: () => { resetToRoad(); flash(t('msg.backOnRoad'), 2); },
+      setPaused: (p) => { paused = p; if (p) foot.hush(); if (!p) last = performance.now(); },
+      resetToRoad: () => { foot.end(); resetToRoad(); flash(t('msg.backOnRoad'), 2); },
       restartTour: () => { if (run) startArcade(); else if (gameMode !== 'tour') setGameMode('tour'); else startTour(); },
       startArcade: () => setGameMode('arcade'), applyAutoGas, applySound, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), editorEnabled: () => !!levelEditor, soundLabEnabled: () => !!soundLab, openSoundLab: () => { if (soundLab) soundLab.open(); }, openEditor: () => { if (levelEditor) levelEditor.open(); }, level: () => levelId, setLevel,
       newTour: () => tourButton(),
       freeRide: () => setGameMode('free'),
       hasTour: () => !!tour || !!run, isArcade: () => !!run, hasTourSpec: () => !!(tourSpec && graph),
       cycleTilt, tiltLabel: () => t(tilt.label),
-      toggleCamera: () => { setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; },
+      toggleCamera: () => { if (foot.on) return; setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; },
       camLabel: () => t(camMode === 'cockpit' ? 'cam.cockpit' : 'cam.chase'), camIsCockpit: () => camMode === 'cockpit',
       toggleMap: () => { mapOn = !mapOn; saveSetting('minimap', mapOn); },
       openMap: () => fullMap.open(),
@@ -1544,4 +1614,4 @@ G.vrButton = vrButton; title.ready(); title.relabel();   // the title's buttons:
 if (params.has('autostart')) play(titleBgMode);
 
 // test / debugging hook
-window.__game = { real, border, get race() { return race; }, get live() { return live; }, openRoom, raceUi, startRace, rivals, garage, title, play, goHome, localizedSpec, photoMoment, placeDetail, get run() { return run; }, horn, driver, get soundLab() { return soundLab; }, levels, setLevel, get levelEditor() { return levelEditor; }, get mineLevels() { return mineLevels; }, fullMap, tryLevel, get levelId() { return levelId; }, validateLevel, LEVEL, get smash() { return smash; }, smashPop, get fx() { return arcadeFx; }, arcadeSound, tourists, debugWalls, arcadeCam, startArcade, arcadeHud, fullMap, touch, get phone() { return phone; }, get paused() { return paused; }, set paused(v) { paused = v; }, frameStats, frameCap, get bench() { return bench; }, diagUI, benchStations, benchApi, rotateGuard, photos, models, terrain, groundY, get tilt() { return tilt; }, setTilt, get tour() { return tour; }, startTour, setGameMode, tourists, minimap, marker, graph, tourSpec, hud, tourPanel, THREE, renderer, scene, camera, phys, world, city, cityStats, perf, input, resetToRoad, setCamMode, tuk, xrRig, xrIn, comfort, bars, gpu, VERSION, tiles, texMode, look: (y, p) => { lookYaw = y; lookPitch = p; }, freeCam: (x, y, z, tx, ty, tz) => { setCamMode('free'); camera.position.set(x, y, z); camera.lookAt(tx, ty, tz); }, get stress() { return stress; }, get steeringMode() { return steeringMode; } };
+window.__game = { foot, real, border, get race() { return race; }, get live() { return live; }, openRoom, raceUi, startRace, rivals, garage, title, play, goHome, localizedSpec, photoMoment, placeDetail, get run() { return run; }, horn, driver, get soundLab() { return soundLab; }, levels, setLevel, get levelEditor() { return levelEditor; }, get mineLevels() { return mineLevels; }, fullMap, tryLevel, get levelId() { return levelId; }, validateLevel, LEVEL, get smash() { return smash; }, smashPop, get fx() { return arcadeFx; }, arcadeSound, tourists, debugWalls, arcadeCam, startArcade, arcadeHud, fullMap, touch, get phone() { return phone; }, get paused() { return paused; }, set paused(v) { paused = v; }, frameStats, frameCap, get bench() { return bench; }, diagUI, benchStations, benchApi, rotateGuard, photos, models, terrain, groundY, get tilt() { return tilt; }, setTilt, get tour() { return tour; }, startTour, setGameMode, tourists, minimap, marker, graph, tourSpec, hud, tourPanel, THREE, renderer, scene, camera, phys, world, city, cityStats, perf, input, resetToRoad, setCamMode, tuk, xrRig, xrIn, comfort, bars, gpu, VERSION, tiles, texMode, look: (y, p) => { lookYaw = y; lookPitch = p; }, freeCam: (x, y, z, tx, ty, tz) => { setCamMode('free'); camera.position.set(x, y, z); camera.lookAt(tx, ty, tz); }, get stress() { return stress; }, get steeringMode() { return steeringMode; } };

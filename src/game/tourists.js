@@ -1,10 +1,12 @@
-// Tourists (stage 6): 2-4 low-poly figures in one SkinnedMesh (1 draw call), ~11 bones each, posed
+// Tourists (stage 6): 2-4 figures in one SkinnedMesh (1 draw call), ~11 bones each, posed
 // by code (no animation files). They wait standing beside the road, walk to the tuk-tuk and take the
 // passenger seats, and at the finish get off and walk away. A figure's root bone hangs under the
 // world (standing / walking) or under the tuk-tuk group (seated), so seated tourists ride along.
 // Stage 6a: poses only; the living reactions (sway, looks, photos, claps) come in 6b.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { torso, pelvis, head, limb, hand, shoe } from './figureKit.js';
 
 const SKIN = [0xf1c27d, 0xe0ac69, 0xc68642, 0x8d5524, 0xffdbac, 0xf3d2b3];
 const SHIRT = [0xe63946, 0x2a9d8f, 0xf4a261, 0x457b9d, 0xf8f8f2, 0xf72585, 0x90be6d, 0xffd166, 0x6d597a];
@@ -35,31 +37,24 @@ function figureGeometry(s, look, base) {
     g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
     parts.push(g);
   };
-  const box = (w, h, d) => new THREE.BoxGeometry(w * s, h * s, d * s);
-  const cyl = (r0, r1, h, n = 7) => new THREE.CylinderGeometry(r1 * s, r0 * s, h * s, n);
+  // the parts of figureKit.js round (x, y, z), in metres of a figure of the usual height
+  const put = (list, bone, x, y, z = 0) => { for (const [g, color] of list) add(g.scale(s, s, s), color, bone, x, y, z); };
+  const box = (w, h, d, r = 0.02) => new RoundedBoxGeometry(w, h, d, 1, r);
   // legs (thigh 0.92 -> 0.5, shin 0.5 -> 0.08), shoes
   for (const [side, thigh, shin] of [[-1, B.lThigh, B.lShin], [1, B.rThigh, B.rShin]]) {
-    add(cyl(0.075, 0.065, 0.42), look.legs, thigh, side * 0.1, 0.71, 0);
-    const shinGeo = cyl(0.06, 0.05, 0.42);
-    add(shinGeo, look.shorts ? look.skin : look.legs, shin, side * 0.1, 0.29, 0);
-    add(box(0.1, 0.07, 0.24), look.shoes, shin, side * 0.1, 0.035, -0.04);
+    put(look.shorts ? limb(0.084, 0.06, 0.42, look.legs, look.skin, 0.85) : limb(0.084, 0.062, 0.42, look.legs), thigh, side * 0.095, 0.92);
+    put(limb(0.058, 0.042, 0.42, look.shorts ? look.skin : look.legs), shin, side * 0.095, 0.5); put(shoe(look.shoes), shin, side * 0.1, 0);
   }
-  add(box(0.34, 0.18, 0.21), look.legs, B.hips, 0, 0.95, 0);            // pelvis
-  add(box(0.37, 0.5, 0.22), look.shirt, B.spine, 0, 1.28, 0);            // torso
-  if (look.bag) add(box(0.26, 0.3, 0.1), look.bag, B.spine, 0, 1.3, 0.16); // backpack
-  add(cyl(0.05, 0.05, 0.08, 6), look.skin, B.head, 0, 1.56, 0);           // neck
-  add(new THREE.IcosahedronGeometry(0.115 * s, 1), look.skin, B.head, 0, 1.69, 0);
-  add(new THREE.SphereGeometry(0.12 * s, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2.2), look.hair, B.head, 0, 1.7, 0.012);
-  if (look.hat === 'sun') { add(cyl(0.2, 0.2, 0.015, 12), look.hatColor, B.head, 0, 1.79, 0); add(cyl(0.1, 0.12, 0.09, 10), look.hatColor, B.head, 0, 1.83, 0); }
-  else if (look.hat === 'cap') { add(cyl(0.12, 0.12, 0.07, 10), look.hatColor, B.head, 0, 1.8, 0); add(box(0.14, 0.015, 0.12), look.hatColor, B.head, 0, 1.775, -0.12); }
-  if (look.glasses) add(box(0.2, 0.035, 0.03), 0x111111, B.head, 0, 1.71, -0.105);
+  put(pelvis(look.legs), B.hips, 0, 0.95);
+  put(torso(look), B.spine, 0, 1.03);
+  if (look.bag) put([[box(0.26, 0.32, 0.12, 0.05), look.bag], [box(0.18, 0.13, 0.05, 0.02).translate(0, -0.05, 0.075), look.bag]], B.spine, 0, 1.3, 0.175);
+  put(head(look), B.head, 0, 1.69);
   // arms: upper 1.45 -> 1.16, forearm 1.16 -> 0.9, hand
   for (const [side, arm, fore] of [[-1, B.lArm, B.lFore], [1, B.rArm, B.rFore]]) {
-    add(cyl(0.05, 0.045, 0.3), look.sleeves ? look.shirt : look.skin, arm, side * 0.235, 1.3, 0);
-    add(cyl(0.043, 0.038, 0.26), look.skin, fore, side * 0.235, 1.03, 0);
-    add(box(0.07, 0.09, 0.05), look.skin, fore, side * 0.235, 0.86, 0);
+    put(look.sleeves ? limb(0.052, 0.043, 0.29, look.shirt) : limb(0.052, 0.043, 0.29, look.shirt, look.skin, 0.55), arm, side * 0.215, 1.45);
+    put(limb(0.042, 0.032, 0.26, look.skin), fore, side * 0.23, 1.16); put(hand(look.skin, side), fore, side * 0.23, 0.9);
   }
-  if (look.camera) add(box(0.1, 0.07, 0.05), 0x222222, B.spine, 0.05, 1.18, -0.13);
+  if (look.camera) put([[box(0.11, 0.075, 0.05), 0x222222], [new THREE.CylinderGeometry(0.026, 0.028, 0.05, 14).rotateX(Math.PI / 2).translate(0, 0, -0.04), 0x111111]], B.spine, 0.03, 1.18, -0.145);
   return parts;
 }
 
@@ -104,7 +99,7 @@ export class Tourists {
       const look = {
         skin: pick(SKIN, r()), shirt: pick(SHIRT, r()), legs: pick(LEGS, r()), hair: pick(HAIR, r()), shoes: pick(SHOES, r()),
         shorts: r() < 0.55, sleeves: r() < 0.35, glasses: r() < 0.5, camera: r() < 0.35, bag: r() < 0.3 ? pick([0x3d405b, 0xe07a5f, 0x81b29a], r()) : 0,
-        hat: r() < 0.35 ? 'sun' : r() < 0.55 ? 'cap' : '', hatColor: pick(HAT, r()),
+        hat: r() < 0.35 ? 'sun' : r() < 0.55 ? 'cap' : '', hatColor: pick(HAT, r()), long: r() < 0.45, stripes: r() < 0.3 ? pick([0xffffff, 0x1d3557, 0xffd166], r()) : 0,
       };
       const fb = figureBones(s);
       fb[0].updateMatrixWorld(true);

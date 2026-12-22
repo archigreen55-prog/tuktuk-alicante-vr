@@ -56,7 +56,7 @@ export default {
   'hint.steerPhone': 'Кермо: тримай ліву або праву кнопку', 'hint.steerKey': 'Кермо: A D або стрілки',
   'hint.gasPhone': 'Газ автоматичний (≈ 70 км/год); педаль лише якщо вимкнеш автогаз', 'hint.gasKey': 'Газ автоматичний (≈ 70 км/год); W додає газу',
   'hint.brake': 'Гальмо; тримай на місці — задній хід', 'hint.hand': 'Ручник на швидкості = дрифт. Бали за довгий занос',
-  'hint.nitro': 'Тримай: ривок до 120 км/год. Кільце показує бак; точні ворота його доливають', 'hint.gate': 'Ворота: їдь крізь стовп світла. По центру = «Точно!»',
+  'hint.nitro': 'Тримай: ривок до 120 км/год і більше. Кільце показує бак; сині пляшки, монети й точні ворота його доливають', 'hint.gate': 'Ворота: їдь крізь стовп світла. По центру = «Точно!»',
   'ph.advancedOpen': 'Додатково ▾', 'ph.advancedClose': 'Додатково ▴', 'ph.basic': 'Гра', 'ph.tapHint': 'тисни',
   'vig.weak': 'слабко', 'vig.standard': 'стандартно', 'vig.strong': 'сильно',
   'st.textures': 'Малюю текстури…', 'st.city': 'Завантаження міста…', 'st.terrain': 'Рельєф…', 'st.photos': 'Фото фасадів…', 'st.models': '3D-моделі пам’яток…', 'st.build': 'Будую {n} будинків…', 'st.shaders': 'Компілюю шейдери…',
@@ -73,6 +73,9 @@ export default {
   'place.more': 'Докладніше ▸', 'place.close': 'Закрити ✕', 'place.questions': 'Питання гостей', 'place.sources': 'Джерела', 'place.photoBy': 'Фото: {a}, {l}', 'place.noText': 'Опис готується', 'credit.sounds': 'Звуки: ', 'credit.photo': 'Фото фасаду:', 'credit.scan': '3D-скан:', 'credit.dash': '© OpenStreetMap contributors · рельєф © IGN (CNIG)',
   // races and the garage (0.21.0)
   'title.race': 'Перегони', 'title.raceSub': 'з друзями й суперниками', 'title.garage': 'Гараж', 'title.garageSub': 'колір, деталі, двигун',
+  'cls.title': 'Клас туку · км/год на турбо', 'cls.city': 'Міський', 'cls.sport': 'Спортивний', 'cls.turbo': 'Турбо', 'cls.buy': 'Купити «{n}» до {v} км/год за {p}', 'cls.short': 'Бракує {v}. Їх дають перегони, монети на дорозі й чайові.',
+  'cls.help': 'Пригальмовувати перед поворотами', 'cls.on': 'Саме', 'cls.off': 'Я сам',
+  'pick.nitro': 'Орчата! +пів бака нітро', 'pick.super': 'ЧИЛІ! Супертурбо', 'pick.magnet': 'Магніт: усе летить до тебе', 'pick.shield': 'Парасолька: тебе не перекинути', 'pick.time': '+5 секунд',
   'live.title': 'Наживо з друзями',
   'live.create': 'Створити кімнату',
   'live.join': 'Увійти',
@@ -132,11 +135,13 @@ export default {
   'race.share': 'Кинути виклик другові', 'race.shareNote': 'Друг отримає посилання й поїде проти твого заїзду.', 'race.copied': 'Посилання скопійовано. Встав його другові в чат.', 'race.copyByHand': 'Скопіюй це посилання й надішли другові:',
   'race.shareText': '{n} кидає тобі виклик на туктуках в Аліканте: {tr}, {s}. Обжени!', 'race.again': 'Ще раз', 'race.rematch': 'Передати телефон другові', 'race.menu': 'Головне меню', 'race.invite': '{n} кидає тобі виклик: {tr}, {s}', 'race.take': 'Прийняти', 'race.unavailable': 'Перегони не завантажились',
   'garage.title': 'Гараж', 'garage.name': 'Ім’я на номері', 'garage.body': 'Кузов', 'garage.roof': 'Дах', 'garage.livery': 'Малюнок', 'garage.neon': 'Неон', 'garage.topper': 'На даху', 'garage.rims': 'Диски', 'garage.tuning': 'Прокачка', 'garage.max': 'Максимум', 'garage.earn': 'Гроші заробляєш у перегонах і в Crazy Tuk.',
-  'garage.up.motor': 'Двигун', 'garage.up.motor.d': '+3 км/год і швидший розгін', 'garage.up.nitro': 'Нітро', 'garage.up.nitro.d': '+4 км/год на нітро, бак довший', 'garage.up.tyres': 'Шини', 'garage.up.tyres.d': 'крутіші повороти, краще гальмо',
+  'garage.up.motor': 'Двигун', 'garage.up.motor.d': '+3 км/год і швидший розгін', 'garage.up.nitro': 'Нітро', 'garage.up.nitro.d': 'Ще +5 км/год на нітро, бак довший', 'garage.up.tyres': 'Шини', 'garage.up.tyres.d': 'крутіші повороти, краще гальмо',
   'garage.body.yellow': 'Жовтий', 'garage.body.red': 'Червоний', 'garage.body.turquoise': 'Бірюзовий', 'garage.body.pink': 'Рожевий', 'garage.body.blue': 'Синій', 'garage.body.orange': 'Помаранчевий', 'garage.body.white': 'Білий', 'garage.body.black': 'Чорний', 'garage.body.lime': 'Салатовий', 'garage.body.violet': 'Фіолетовий',
   'garage.roof.green': 'Зелений', 'garage.roof.white': 'Білий', 'garage.roof.black': 'Чорний', 'garage.roof.red': 'Червоний', 'garage.roof.blue': 'Синій', 'garage.roof.yellow': 'Жовтий', 'garage.roof.pink': 'Рожевий',
   'garage.livery.none': 'Без малюнка', 'garage.livery.stripes': 'Смуги', 'garage.livery.checker': 'Шашки', 'garage.livery.flames': 'Полум’я', 'garage.livery.ua': 'Синьо-жовтий', 'garage.livery.bluewhite': 'Біло-синій',
   'garage.neon.none': 'Без неону', 'garage.neon.cyan': 'Блакитний', 'garage.neon.magenta': 'Рожевий', 'garage.neon.lime': 'Зелений', 'garage.neon.amber': 'Бурштиновий',
   'garage.topper.none': 'Нічого', 'garage.topper.taxi': 'Таксі', 'garage.topper.surf': 'Серф', 'garage.topper.speakers': 'Колонки', 'garage.topper.garland': 'Гірлянда', 'garage.topper.santa': 'Шапка Санти',
   'garage.rims.black': 'Чорні', 'garage.rims.chrome': 'Хром', 'garage.rims.gold': 'Золоті', 'garage.rims.red': 'Червоні', 'garage.rims.white': 'Білі',
+  // on foot and the jetpack (0.26.0)
+  'ft.out': 'Вийти', 'ft.in': 'Сісти в тук-тук', 'ft.call': 'Покликати тук-тук', 'ft.jump': 'стрибок / ранець', 'ft.up': 'вгору', 'ft.down': 'вниз', 'ft.run': 'біг', 'ft.turbo': 'турбо', 'ft.noRoom': 'Тут не вийти: затісно. Від’їдь трохи', 'ft.came': 'Тук-тук під’їхав', 'ft.cameAt': 'Тук-тук чекає на дорозі, {v} м', 'ft.hintPhone': 'Тримай ▲, щоб полетіти на ранці', 'ft.hintPc': 'Тримай Пробіл, щоб полетіти на ранці', 'ft.keys': 'W A S D: іти · миша: озирнутися · Пробіл: стрибок, тримай: ранець · Q: вниз · Shift: швидше',
 };

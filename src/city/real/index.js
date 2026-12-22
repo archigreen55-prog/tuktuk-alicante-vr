@@ -35,7 +35,11 @@ const TIMES = {
   day: { sun: [-0.5, 0.62, 0.42], color: 0xfff0dc, power: 4.6, hemi: [0xbfd8f5, 0xb59c74, 0.9], env: 0.6, fog: [0xc6d9e8, 260, 1150], exposure: 0.72, windows: 0.15, shops: 0.5, sea: 0x8fc0dc, lamps: 0.4, sky: { turbidity: 2, rayleigh: 1.1, mie: 0.004, g: 0.8, cover: 0.24, density: 0.3 }, bloom: 0.05, amb: 0.3 },
 };
 const axis = new Axis(LINE);
-export const prepareTerrain = (terrain, city) => { levelTerrain(terrain, axis); levelLuceros(terrain); levelSquare(terrain, city); };
+export function prepareTerrain(terrain, city) {
+  levelTerrain(terrain, axis);
+  levelLuceros(terrain);
+  levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
+}
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {
   const ids = new Set();
@@ -163,5 +167,17 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     renderer.setViewport(0, 0, 16, 16); renderer.render(scene, camera); renderer.setViewport(V);
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;
   }
-  return { shopList: placed, shadows, walkable: square.walkable, fences: [...square.fences, ...luceros.fences], render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); luceros.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...luceros.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
+  // one line per field: several branches add to this list
+  return {
+    shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps,
+    walkable: [...square.walkable],
+    fences: [...square.fences, ...luceros.fences],
+    footprints: [...props.footprints, ...luceros.footprints, ...wideProps.footprints],
+    tick: (dt, x, z, reach) => {
+      wide.tick(dt); luceros.tick(dt); crowd.tick(dt, x, z, reach);
+      if (guests.group.visible) guests.tick(dt, x, z, reach);
+      if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
+    },
+    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
+  };
 }

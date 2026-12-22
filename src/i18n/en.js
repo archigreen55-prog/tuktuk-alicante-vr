@@ -67,7 +67,7 @@ export default {
   'hint.steerPhone': 'Steer: hold the left or right button', 'hint.steerKey': 'Steer: A D or the arrow keys',
   'hint.gasPhone': 'Gas is automatic (≈ 70 km/h); the pedal only if you turn auto-gas off', 'hint.gasKey': 'Gas is automatic (≈ 70 km/h); W gives more gas',
   'hint.brake': 'Brake; hold it at a standstill to reverse', 'hint.hand': 'Handbrake at speed = a drift. Long slides pay',
-  'hint.nitro': 'Hold: a burst up to 120 km/h. The ring shows the tank; exact gates refill it', 'hint.gate': 'Gates: drive through the beam of light. Dead centre = "Exact!"',
+  'hint.nitro': 'Hold: a burst up to 120 km/h and more. The ring shows the tank; blue bottles, coins and exact gates refill it', 'hint.gate': 'Gates: drive through the beam of light. Dead centre = "Exact!"',
   'ph.advancedOpen': 'Advanced ▾', 'ph.advancedClose': 'Advanced ▴', 'ph.basic': 'Game', 'ph.tapHint': 'tap',
   'vig.weak': 'weak', 'vig.standard': 'standard', 'vig.strong': 'strong',
   // ---- loading and the title screen
@@ -86,6 +86,9 @@ export default {
   'place.more': 'Read more ▸', 'place.close': 'Close ✕', 'place.questions': 'Guests ask', 'place.sources': 'Sources', 'place.photoBy': 'Photo: {a}, {l}', 'place.noText': 'Description coming soon', 'credit.sounds': 'Sounds: ', 'credit.photo': 'Facade photo:', 'credit.scan': '3D scan:', 'credit.dash': '© OpenStreetMap contributors · terrain © IGN (CNIG)',
   // races and the garage (0.21.0)
   'title.race': 'Race', 'title.raceSub': 'friends and rivals', 'title.garage': 'Garage', 'title.garageSub': 'paint, parts, engine',
+  'cls.title': 'Tuk-tuk class · km/h on turbo', 'cls.city': 'City', 'cls.sport': 'Sport', 'cls.turbo': 'Turbo', 'cls.buy': 'Buy “{n}”, up to {v} km/h, for {p}', 'cls.short': '{v} short. Races, coins on the road and tips bring money.',
+  'cls.help': 'Slow down for corners', 'cls.on': 'By itself', 'cls.off': 'I do it',
+  'pick.nitro': 'Horchata! Half a tank of nitro', 'pick.super': 'CHILLI! Super turbo', 'pick.magnet': 'Magnet: everything flies to you', 'pick.shield': 'Parasol: nobody tips you over', 'pick.time': '+5 seconds',
   'live.title': 'Live with friends',
   'live.create': 'Create a room',
   'live.join': 'Join',
@@ -145,11 +148,13 @@ export default {
   'race.share': 'Challenge a friend', 'race.shareNote': 'Your friend gets a link and races your run.', 'race.copied': 'Link copied. Paste it into the chat with your friend.', 'race.copyByHand': 'Copy this link and send it to your friend:',
   'race.shareText': '{n} challenges you to a tuk-tuk race in Alicante: {tr}, {s}. Beat it!', 'race.again': 'Again', 'race.rematch': 'Hand the phone to a friend', 'race.menu': 'Main menu', 'race.invite': '{n} challenges you: {tr}, {s}', 'race.take': 'Accept', 'race.unavailable': 'The races did not load',
   'garage.title': 'Garage', 'garage.name': 'Name on the plate', 'garage.body': 'Body', 'garage.roof': 'Roof', 'garage.livery': 'Livery', 'garage.neon': 'Neon', 'garage.topper': 'On the roof', 'garage.rims': 'Rims', 'garage.tuning': 'Upgrades', 'garage.max': 'Maximum', 'garage.earn': 'You earn money in the races and in Crazy Tuk.',
-  'garage.up.motor': 'Engine', 'garage.up.motor.d': '+3 km/h and quicker off the line', 'garage.up.nitro': 'Nitro', 'garage.up.nitro.d': '+4 km/h on nitro, the tank lasts longer', 'garage.up.tyres': 'Tyres', 'garage.up.tyres.d': 'tighter corners, better brakes',
+  'garage.up.motor': 'Engine', 'garage.up.motor.d': '+3 km/h and quicker off the line', 'garage.up.nitro': 'Nitro', 'garage.up.nitro.d': 'Another +5 km/h on nitro, the tank lasts longer', 'garage.up.tyres': 'Tyres', 'garage.up.tyres.d': 'tighter corners, better brakes',
   'garage.body.yellow': 'Yellow', 'garage.body.red': 'Red', 'garage.body.turquoise': 'Turquoise', 'garage.body.pink': 'Pink', 'garage.body.blue': 'Blue', 'garage.body.orange': 'Orange', 'garage.body.white': 'White', 'garage.body.black': 'Black', 'garage.body.lime': 'Lime', 'garage.body.violet': 'Violet',
   'garage.roof.green': 'Green', 'garage.roof.white': 'White', 'garage.roof.black': 'Black', 'garage.roof.red': 'Red', 'garage.roof.blue': 'Blue', 'garage.roof.yellow': 'Yellow', 'garage.roof.pink': 'Pink',
   'garage.livery.none': 'Plain', 'garage.livery.stripes': 'Stripes', 'garage.livery.checker': 'Checkers', 'garage.livery.flames': 'Flames', 'garage.livery.ua': 'Blue and yellow', 'garage.livery.bluewhite': 'White and blue',
   'garage.neon.none': 'No neon', 'garage.neon.cyan': 'Cyan', 'garage.neon.magenta': 'Magenta', 'garage.neon.lime': 'Green', 'garage.neon.amber': 'Amber',
   'garage.topper.none': 'Nothing', 'garage.topper.taxi': 'Taxi', 'garage.topper.surf': 'Surfboard', 'garage.topper.speakers': 'Speakers', 'garage.topper.garland': 'Lights', 'garage.topper.santa': 'Santa hat',
   'garage.rims.black': 'Black', 'garage.rims.chrome': 'Chrome', 'garage.rims.gold': 'Gold', 'garage.rims.red': 'Red', 'garage.rims.white': 'White',
+  // on foot and the jetpack (0.26.0)
+  'ft.out': 'Get out', 'ft.in': 'Get in the tuk-tuk', 'ft.call': 'Call the tuk-tuk', 'ft.jump': 'jump / jetpack', 'ft.up': 'up', 'ft.down': 'down', 'ft.run': 'run', 'ft.turbo': 'turbo', 'ft.noRoom': 'No room to get out here. Drive on a little', 'ft.came': 'The tuk-tuk is here', 'ft.cameAt': 'The tuk-tuk waits on the road, {v} m', 'ft.hintPhone': 'Hold ▲ to fly with the jetpack', 'ft.hintPc': 'Hold Space to fly with the jetpack', 'ft.keys': 'W A S D: walk · mouse: look around · Space: jump, hold: jetpack · Q: down · Shift: faster',
 };

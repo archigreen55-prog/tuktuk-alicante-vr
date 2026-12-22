@@ -1,11 +1,11 @@
 // One room of a live race: up to LIVE.players players, a lobby, a start at one moment for everybody, the states passed on, the results.
 // The room does not simulate anything: every phone drives its own tuk-tuk and reports it. Nothing outlives the room: when the last player is gone, so is it.
-// Client -> room (JSON): { t: 'me', name, style, ups } | { t: 'track', id } | { t: 'go' } | { t: 'fin', time, missed } | { t: 'hit', to, vx, vz, w } | { t: 'ping', c } | { t: 'bye' }
+// Client -> room (JSON): { t: 'me', name, style, ups } | { t: 'track', id, cls } | { t: 'go' } | { t: 'fin', time, missed } | { t: 'hit', to, vx, vz, w } | { t: 'ping', c } | { t: 'bye' }
 //   and the bytes of packState().  Room -> client: { t: 'room', you, token, ...view } | { t: 'pong', c, s } | { t: 'hit', from, vx, vz, w } | the states with the sender's number.
 import { DurableObject } from 'cloudflare:workers';
 import { LIVE, STATE_BYTES } from '../src/game/liveCode.js';
 import { TRACKS } from '../src/game/ghost.js';
-import { cleanName, cleanStyle, cleanUps } from '../src/vehicle/style.js';
+import { cleanName, cleanStyle, cleanUps, cleanClass } from '../src/vehicle/style.js';
 
 const num = (v, m) => (Number.isFinite(v) ? Math.max(-m, Math.min(m, v)) : 0);
 
@@ -23,7 +23,7 @@ export class Room extends DurableObject {
     if (!p) {
       if (make && R) return refuse('taken');
       if (!make && !R) return refuse('none');
-      if (!R) R = this.room = { state: 'lobby', track: TRACKS[0], host: 1, at: 0, race: 0, nextId: 1, players: [] };
+      if (!R) R = this.room = { state: 'lobby', track: TRACKS[0], cls: 0, host: 1, at: 0, race: 0, nextId: 1, players: [] };
       if (R.players.length >= LIVE.players) return refuse('full');
       p = { id: R.nextId++, token: crypto.randomUUID(), name: '', style: cleanStyle(null), ups: cleanUps(null), in: false, time: null, missed: 0 }; R.players.push(p);
     }
@@ -34,7 +34,7 @@ export class Room extends DurableObject {
   }
   view() {
     const R = this.room;
-    return { state: R.state, track: R.track, host: R.host, at: R.at, race: R.race, now: Date.now(), players: R.players.map(({ id, name, style, ups, off, in: inn, time, missed }) => ({ id, name, style, ups, off: !!off, in: inn, time, missed })) };
+    return { state: R.state, track: R.track, cls: R.cls || 0, host: R.host, at: R.at, race: R.race, now: Date.now(), players: R.players.map(({ id, name, style, ups, off, in: inn, time, missed }) => ({ id, name, style, ups, off: !!off, in: inn, time, missed })) };
   }
   // save, wake up at the next deadline, tell everybody
   async changed() {
@@ -71,7 +71,7 @@ export class Room extends DurableObject {
       return;
     }
     if (d.t === 'me') { p.name = cleanName(d.name); p.style = cleanStyle(d.style); p.ups = cleanUps(d.ups); }
-    else if (d.t === 'track' && id === R.host && R.state === 'lobby' && TRACKS.includes(d.id)) R.track = d.id;
+    else if (d.t === 'track' && id === R.host && R.state === 'lobby' && TRACKS.includes(d.id)) { R.track = d.id; if (d.cls !== undefined) R.cls = cleanClass(d.cls); }
     else if (d.t === 'go' && id === R.host && R.state === 'lobby' && R.players.filter((x) => !x.off).length > 1) {
       R.state = 'race'; R.race++; R.at = Date.now() + LIVE.startDelay; R.end = 0; for (const x of R.players) { x.in = !x.off; x.time = null; x.missed = 0; }
     } else if (d.t === 'fin' && R.state === 'race' && p.in && p.time == null && Number.isFinite(d.time)) { p.missed = Math.round(Math.max(0, num(d.missed, 99))); p.time = Math.max((Date.now() - R.at) / 1000 - 3, Math.min(3600, d.time)); }

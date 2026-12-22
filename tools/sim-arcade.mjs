@@ -8,6 +8,8 @@ import { loadSpec } from './lib/load-spec.mjs';
 import { readFile } from 'node:fs/promises';
 import { TukTukPhysics, ARCADE } from '../src/vehicle/physics.js';
 import { RoadGraph, polylineDistance } from '../src/game/route.js';
+import { cornerSpeed } from '../src/game/pickups.js';
+import { tuned, CLASSES } from '../src/vehicle/style.js';
 import { Arcade, RUSH } from '../src/game/arcade.js';
 import { buildWorld } from './sim-tour.mjs';
 import { driveGraph } from '../src/game/pathfind.js';
@@ -116,9 +118,9 @@ function racingLine(pts, cs, capR = 14) {
   return out;
 }
 
-export function simulate(tourId, style, { par = null, log = false, onStep = null } = {}) {
+export function simulate(tourId, style, { par = null, log = false, onStep = null, cls = 0, help = null } = {}) {
   const { world, bounds } = buildWorld();
-  const phys = new TukTukPhysics(world, city.start, bounds, terrain, ARCADE);
+  const T = tuned(ARCADE, null, cls), phys = new TukTukPhysics(world, city.start, bounds, terrain, T);
   phys.nitro.charge = 0.5;
   const graph = new RoadGraph(city.tour.graph);
   // par: null = no clock (the run that measures the par); a number = the clock; the level's own par is not used here
@@ -128,7 +130,8 @@ export function simulate(tourId, style, { par = null, log = false, onStep = null
   const spawn = cands.find((c) => phys.fits(c.x, c.z, c.heading)) || cands[0];
   phys.teleport(spawn.x, spawn.z, spawn.heading);
   run.begin(phys.x, phys.z);
-  const D = DRIVERS[style];
+  const D = { ...DRIVERS[style] };
+  if (cls) { const C = CLASSES[cls], g = C.lat / ARCADE.latAccelMax; D.aLat *= g; D.aDec *= C.brake / ARCADE.brakeDecel; D.top = D.nitro ? C.nitro / 3.6 : C.cruise * 1.3 / 3.6; if (D.cruise) D.cruise = T.autoGasKmh; }
   const input = { throttle: 0, brake: 0, steer: 0, handbrake: false, horn: false, nitro: false };
   let t = 0, routeV = -1, line = null, pursueLine = null, cs = null, below60 = 0, hitsHard = 0, minV = Infinity, sumV = 0, nV = 0, stuck = 0;
   const cornerT = new Map();
@@ -175,7 +178,11 @@ export function simulate(tourId, style, { par = null, log = false, onStep = null
         if (driftOn) { driftT += DT; if (driftT > 0.4 && ((kNow < 0.012 && Math.abs(alpha) < 0.3) || driftT > 2.2)) driftOn = false; }
         if (driftOn) input.handbrake = true;
       }
-      if (v > vt + 0.5 && !driftOn) { input.throttle = 0; input.brake = Math.min(D.brakeMax, Math.max(0.2, (v - vt) * 0.25)); }
+      if (help) {   // the player with the game's own help in the corners (main.js): it only steers
+        help.s = help.follow(phys.x, phys.z, help.s || 0); const top = cornerSpeed(help.pts, help.cum, help.s, v, T.latAccelMax * 0.5, T.brakeDecel * 0.7); input.cruiseKmh = Math.min(T.autoGasKmh, top * 3.6); vt = v > top + 0.7 ? -1 : Infinity;
+        if (vt < 0) { input.throttle = 0; input.brake = Math.min(0.8, (v - top) * 0.2); }
+      }
+      if (!help && v > vt + 0.5 && !driftOn) { input.throttle = 0; input.brake = Math.min(D.brakeMax, Math.max(0.2, (v - vt) * 0.25)); }
       // a person holds the nitro until the tank is empty (no flicker at the 5 % mark): start it from D.nitroFrom of the tank, hold while any is left
       const wantNitro = D.nitro && straight > D.nitroMinStraight && v > 14 && vt >= D.top - 0.1;
       if (wantNitro && (nitroHold || phys.nitro.charge >= (D.nitroFrom || 0.5))) { input.nitro = true; nitroHold = phys.nitro.charge > 0.01; } else nitroHold = false;

@@ -16,6 +16,7 @@ export const CAM = {
   yawRate: 5,               // 1/s: how fast the camera swings round behind the heading
   pathShare: 0.3,           // share of the path direction (vs the heading) the camera looks along: shows the slide of a drift
   pull: 14,                 // 1/s: how fast the distance recovers after a wall pushed the camera in (going in is instant)
+  turboKmh: 125, turboSpan: 125, fovTurbo: 12, distTurbo: 1.5,   // above turboKmh the view widens on: ° and m more at turboKmh + turboSpan
   shake: 0.07,              // m: nitro shake amplitude (and 0.012 rad of roll)
 };
 
@@ -36,7 +37,7 @@ function away(world, x, z) {
 
 export class ArcadeCam {
   constructor() { this.reset(); }
-  reset() { this.yaw = null; this.dist = CAM.dist[0]; this.k = 0; this.fov = 0; this.shakeK = 0; this.t = 0; this.ax = this.az = 0; }
+  reset() { this.yaw = null; this.dist = CAM.dist[0]; this.k = 0; this.turbo = 0; this.fov = 0; this.shakeK = 0; this.t = 0; this.ax = this.az = 0; }
 
   // s: { x, z, gy, heading, vx, vz, kmh, nitro }; world: CollisionWorld (penetration) or null; groundAt(x, z)
   // returns { px, py, pz, lx, ly, lz, fovAdd, roll }
@@ -55,7 +56,8 @@ export class ArcadeCam {
     this.k += (k - this.k) * (1 - Math.exp(-dt * 3));
     this.fov += ((s.nitro ? CAM.fovNitro : 0) - this.fov) * (1 - Math.exp(-dt * (s.nitro ? 4 : 2)));
     this.shakeK += ((s.nitro ? 1 : 0) - this.shakeK) * (1 - Math.exp(-dt * 8));
-    const wantDist = CAM.dist[0] + (CAM.dist[1] - CAM.dist[0]) * this.k;
+    this.turbo += (clamp01((s.kmh - CAM.turboKmh) / CAM.turboSpan) - this.turbo) * (1 - Math.exp(-dt * 3));
+    const wantDist = CAM.dist[0] + (CAM.dist[1] - CAM.dist[0]) * this.k + CAM.distTurbo * this.turbo;
     const height = CAM.height[0] + (CAM.height[1] - CAM.height[0]) * this.k;
     const fx = Math.cos(this.yaw), fz = Math.sin(this.yaw);   // unit vector the camera looks along (horizontal)
 
@@ -81,7 +83,7 @@ export class ArcadeCam {
       py += (Math.sin(t * 53.3) + Math.sin(t * 29.1)) * 0.5 * a;
       roll = (Math.sin(t * 47) + Math.sin(t * 23.3)) * 0.5 * 0.012 * this.shakeK;
     }
-    const ahead = 3 + 5 * this.k;
-    return { px, py, pz, lx: s.x + fx * ahead, ly: s.gy + 1.1, lz: s.z + fz * ahead, fovAdd: CAM.fovAdd * this.k + this.fov, roll };
+    const ahead = 3 + 5 * this.k + 4 * this.turbo;
+    return { px, py, pz, lx: s.x + fx * ahead, ly: s.gy + 1.1, lz: s.z + fz * ahead, fovAdd: CAM.fovAdd * this.k + CAM.fovTurbo * this.turbo + this.fov, roll };
   }
 }
