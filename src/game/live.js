@@ -1,5 +1,5 @@
 // The player's side of a live room (server/room.js): the connection (it comes back by itself after a break), the common clock, the states of the others.
-// No three.js and no page here; the page is told through on(): 'room' (the view changed), 'hit' ({ from, vx, vz, w }), 'end' (why).
+// No three.js and no page here; the page is told through on(): 'room' (the view changed), 'hit' ({ from, vx, vz, w }), 'emo' ({ from, i }), 'end' (why).
 import { LIVE, makeCode, packState, unpackState } from './liveCode.js';
 
 export class LiveRoom {
@@ -25,7 +25,7 @@ export class LiveRoom {
     const d = JSON.parse(m);
     if (d.t === 'pong') { const rtt = Date.now() - d.c; if (rtt <= this.rtt + 5) { this.rtt = rtt; this.offset = d.s + rtt / 2 - Date.now(); } }
     else if (d.t === 'no') { if (d.why === 'taken' && this.make) { this.create(); return; } this.leave(d.why === 'none' && this.token ? 'none' : d.why); }
-    else if (d.t === 'hit') this.on('hit', d);
+    else if (d.t === 'hit' || d.t === 'emo') this.on(d.t, d);
     else if (d.t === 'room') { this.tries = 0; this.you = d.you; this.token = d.token; if (!Number.isFinite(this.rtt)) this.offset = d.now - Date.now(); this.view = d; for (const id of this.states.keys()) if (!d.players.some((p) => p.id === id)) this.states.delete(id); this.on('room'); }
   }
   say(o) { if (this.open) this.ws.send(JSON.stringify(o)); }

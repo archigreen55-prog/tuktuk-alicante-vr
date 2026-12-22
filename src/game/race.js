@@ -51,6 +51,14 @@ export class RaceLine {
   }
 }
 
+// a player of a room drawn where its phone says it is, eased over the jumps between two messages (q: LiveRoom.remote())
+export function easeTo(r, q, dt) {
+  if (!r.seen || Math.hypot(q.x - r.x, q.z - r.z) > 8 + r.v * 0.25) { r.seen = true; r.x = q.x; r.z = q.z; r.h = q.h; r.tip.phi = q.phi; }
+  const k = 1 - Math.exp(-dt * 14), dh = q.h - r.h;
+  r.x += q.vx * dt; r.z += q.vz * dt; r.x += (q.x - r.x) * k; r.z += (q.z - r.z) * k; r.h += Math.atan2(Math.sin(dh), Math.cos(dh)) * k; r.tip.phi += (q.phi - r.tip.phi) * k; if (Math.abs(r.tip.phi) < 0.01) r.tip.phi = 0;
+  r.vx = q.vx; r.vz = q.vz; r.w = q.w; r.v = Math.hypot(q.vx, q.vz); r.nitro = q.nitro; r.lost = q.lost;
+}
+
 const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
 export class Race {
@@ -138,10 +146,7 @@ export class Race {
   // a player of the live room: where its phone says it is, eased over the jumps between two messages
   follow(r, dt) {
     const q = r.remote(); if (!q) return;
-    if (!r.seen || Math.hypot(q.x - r.x, q.z - r.z) > 8 + r.v * 0.25) { r.seen = true; r.x = q.x; r.z = q.z; r.h = q.h; r.tip.phi = q.phi; }
-    const k = 1 - Math.exp(-dt * 14), dh = q.h - r.h;
-    r.x += q.vx * dt; r.z += q.vz * dt; r.x += (q.x - r.x) * k; r.z += (q.z - r.z) * k; r.h += Math.atan2(Math.sin(dh), Math.cos(dh)) * k; r.tip.phi += (q.phi - r.tip.phi) * k; if (Math.abs(r.tip.phi) < 0.01) r.tip.phi = 0;
-    r.vx = q.vx; r.vz = q.vz; r.w = q.w; r.v = Math.hypot(q.vx, q.vz); r.s = q.done ? this.line.total : q.s; r.nitro = q.nitro; r.lost = q.lost;
+    easeTo(r, q, dt); r.s = q.done ? this.line.total : q.s;
     const fell = q.down && !r.down; r.down = q.down; r.byMe = Math.max(0, r.byMe - dt); r.hitWait = Math.max(0, r.hitWait - dt); r.own = Math.max(0, r.own - dt);
     if (q.done && r.finished == null) r.finished = this.run.clock;
     if (fell) { const mine = r.byMe > 0 && !this.run.done; if (mine) { this.knocks++; r.byMe = 0; } this.events.push({ type: 'fell', name: r.name, mine, nitro: mine ? RACE.knockNitro : 0, x: r.x, z: r.z }); }
