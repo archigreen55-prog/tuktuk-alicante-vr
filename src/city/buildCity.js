@@ -34,6 +34,8 @@ const BALCONY_CAP = 4500;              // instances (18 triangles each)
 
 // Flat layers lie on the ground mesh: depth-tested with a polygon offset per layer (later layers win
 // where they overlap), no depth write, drawn in renderOrder after the ground.
+// cells of the houses that src/city/real draws in detail: near the camera the detailed ones are shown, further away these
+export const farCell = (x, z) => Math.floor(x / 70) + ',' + Math.floor(z / 70);
 const LAYER_OFFSET = { parks: 1, plazas: 2, roads: 3 };
 function flatMesh(geo, order, name, material, layer) {
   const mat = material || new THREE.MeshLambertMaterial({ vertexColors: true, depthWrite: false });
@@ -262,7 +264,7 @@ export function buildCity(city, options = {}) {
       let cx = 0, cz = 0;
       for (const [x, z] of ring) { cx += x; cz += z; }
       cx /= ring.length; cz /= ring.length;
-      const own = skip && skip.has(b.id), key = own ? 'none' : omit && omit.has(b.id) ? 'far' : Math.floor(cx / CH) + ',' + Math.floor(cz / CH);   // far: src/city/real draws them in detail, these stand in for a distant view
+      const own = skip && skip.has(b.id), key = own ? 'none' : omit && omit.has(b.id) ? 'far ' + farCell(cx, cz) : Math.floor(cx / CH) + ',' + Math.floor(cz / CH);   // far: src/city/real draws them in detail, these stand in for a distant view
       let gb = chunks.get(key);
       if (!gb && !own) chunks.set(key, (gb = new GeoBuilder({ aBld: 1, aWall: 4, aBase: 1 })));
       const styleName = styles[b.s || 0];
@@ -322,7 +324,7 @@ export function buildCity(city, options = {}) {
     for (const [key, gb] of chunks) {
       tris += gb.triangles;
       const mesh = new THREE.Mesh(gb.build(), mat);
-      mesh.name = key === 'far' ? 'far-buildings' : 'buildings ' + key;
+      mesh.name = key.startsWith('far ') ? 'far-buildings ' + key.slice(4) : 'buildings ' + key;
       mesh.matrixAutoUpdate = false;
       group.add(mesh);
     }

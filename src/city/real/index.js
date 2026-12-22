@@ -22,6 +22,9 @@ import { buildHouses, houseIds, houseBays } from './houses.js';
 export const drawnIds = () => new Set([...landmarkIds(), ...houseIds()]);
 import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
+import { viewPlanes } from './packed.js';
+import { ShadowCache } from './shadowCache.js';
+import { farCell } from '../buildCity.js';
 
 const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 112], [210, 86], [208, 81], [196, 56], [181, 21], [161, -24], [150, -46]];
 
@@ -67,21 +70,21 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   mats.slats.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vSl;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSl = position.y;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSl;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat sl = fract(vSl / 0.075); float fa = clamp(1.2 - fwidth(vSl / 0.075) * 1.6, 0.0, 1.0); diffuseColor.rgb *= mix(0.85, 0.5 + 0.5 * smoothstep(0.0, 0.45, sl), fa);'); };
   // street-level shade: the sky is mostly hidden at the bottom of a street
   const group = new THREE.Group(); group.name = 'real street';
-  const bins = new Map(); let bin = '';
+  const bins = new Map(), lods = new Map(); let bin = '';   // lods: cell of houses -> its detailed meshes, its distant one, its corners
   const quads = (m) => { const k = bin + '|' + m; let q = bins.get(k); if (!q) bins.set(k, (q = new Quads())); return q; };
   const stats = { facades: 0, windows: 0 }, ids = streetBuildings(city), own = drawnIds();
   city.buildings.forEach((b, idx) => {
     if (!ids.has(b.id) || own.has(b.id)) return;
     const p = pairs(b.p); let base = 1e9; for (const [x, z] of p) if (axis.near(x, z).d < 19) base = Math.min(base, groundY(x, z)); if (base > 1e8) base = Math.min(...p.map(([x, z]) => groundY(x, z)));   // the shop floor is level with the pavement in front
     const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length;
-    bin = 'b' + Math.floor(axis.near(cx, cz).s / 95);
+    bin = 'b' + farCell(cx, cz); let l = lods.get(bin); if (!l) lods.set(bin, (l = { pts: [], near: [], far: null, on: false })); l.pts.push(...p);
     buildingFacades(quads, b, idx, city.styles[b.s || 0], base + 0.2, (x, z) => axis.near(x, z).d < 34, stats);
   });
   bin = 'street';
   const crossings = city.roads.filter((r) => !/Rambla/.test(r.n || '') && !['pedestrian', 'service'].includes(r.k)).map((r) => { const q = pairs(r.p); return { half: r.w / 2, dist: (x, z) => { let d = 1e9; for (let i = 1; i < q.length; i++) { const [ax, az] = q[i - 1], ex = q[i][0] - ax, ez = q[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez || 1))); d = Math.min(d, Math.hypot(x - ax - ex * t, z - az - ez * t)); } return d; } }; });
   const street = buildStreet(quads, axis, groundY, crossings);
   let tris = 0;
-  for (const [k, q] of bins) { const name = k.split('|')[1], m = new THREE.Mesh(q.build(), mats[name]); m.name = 'real ' + k; m.castShadow = !['asphalt', 'paving', 'paint', 'bus', 'room', 'shop', 'sign'].includes(name); m.receiveShadow = true; if (name === 'paint' || name === 'bus') m.renderOrder = 2; m.matrixAutoUpdate = false; tris += q.i.length / 3; group.add(m); }
+  for (const [k, q] of bins) { const name = k.split('|')[1], m = new THREE.Mesh(q.build(), mats[name]); m.name = 'real ' + k; m.castShadow = !['asphalt', 'paving', 'paint', 'bus', 'room', 'shop', 'sign'].includes(name); m.receiveShadow = true; if (name === 'paint' || name === 'bus') m.renderOrder = 2; m.matrixAutoUpdate = false; tris += q.i.length / 3; group.add(m); const l = lods.get(k.split('|')[0]); if (l) { m.userData.far = true; l.near.push(m); } }
   const props = buildProps({ axis, H: groundY, street, city, mats, roadHalf: ROAD_HALF, kerb: KERB, low, keepClear }); group.add(props.group);
   const landmarks = buildLandmarks({ city, H: groundY, mats, low }), houses = buildHouses({ city, H: groundY, mats, low }), drawn = drawnIds(), plain = new Set([...ids, ...drawn]); scene.add(landmarks.group, houses.group); landmarks.group.updateMatrixWorld(true); houses.group.updateMatrixWorld(true);
   const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: drawn, bays: (b, H) => (landmarkIds().has(b.id) ? landmarkBays(b, H) : houseBays(b, H)) }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
@@ -97,8 +100,8 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   // ---------- light ----------
   let hemi = null, sun = null; scene.traverse((o) => { if (o.isHemisphereLight) hemi = o; if (o.isDirectionalLight) sun = o; });
   const dir = new THREE.Vector3(...T.sun).normalize(); sun.color.set(T.color); sun.intensity = T.power; hemi.color.set(T.hemi[0]); hemi.groundColor.set(T.hemi[1]); hemi.intensity = T.hemi[2];
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-  sun.castShadow = true; const R = low ? 55 : 75, sh = sun.shadow; sh.mapSize.setScalar(low ? 1536 : 4096); Object.assign(sh.camera, { left: -R, right: R, top: R, bottom: -R, near: 10, far: 520 }); sh.camera.updateProjectionMatrix(); sh.bias = -0.0004; sh.normalBias = 0.06; sh.radius = 2.5; scene.add(sun.target);
+  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; 
+  sun.castShadow = true; const R = low ? 55 : 75, sh = sun.shadow; sh.mapSize.setScalar(low ? 1536 : 4096); Object.assign(sh.camera, { left: -R, right: R, top: R, bottom: -R, near: 10, far: 520 }); sh.camera.updateProjectionMatrix(); const shadows = new ShadowCache({ renderer, sun, dir, half: R, size: sh.mapSize.x, portion: low ? 45000 : 250000, moved: low ? 12 : 6 }); sh.bias = -0.0004; sh.normalBias = 0.06; sh.radius = 2.5; scene.add(sun.target);
   scene.traverse((o) => { if (o.isMesh && /^(buildings|ground|roads|plazas|parks|balconies)/.test(o.name)) { o.receiveShadow = true; if (/^(buildings|balconies)/.test(o.name)) o.castShadow = true; } });
   const wide = dressCity({ renderer, scene, city, tiles, mats, sets, tex: { room }, extra: { grass, earth, rock, roof }, sunDir: dir, T, low });
   if (low) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample[\s\S]*?\* 0\.2;/, 'shadow = texture( shadowMap, vec3( shadowCoord.xy, shadowCoord.z ) );').replace(/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;/, '');   // one filtered look-up instead of five
@@ -117,7 +120,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const seatNear = (x, z, d) => wideProps.seats.some((q) => Math.abs(q.x - x) < d && Math.abs(q.z - z) < d);
   // houses first: the ground, roads and people behind them are then never shaded
   if (low) scene.traverse((o) => { if (/^(buildings |far-buildings)/.test(o.name) || /^real b\d/.test(o.name)) o.renderOrder = -30; if (o.isGroup && o.name === 'ground') o.renderOrder = 0; });
-  const farHouses = scene.getObjectByName('far-buildings'), detailed = group.children.filter((m) => /^real b/.test(m.name) && m.name !== 'real benches');
+  scene.traverse((o) => { const m = /^far-buildings (.+)$/.exec(o.name), l = m && lods.get('b' + m[1]); if (l) l.far = o; }); const cells = [...lods.values()], DETAIL = low ? 85 : 190;
   // the sky is drawn once into a cube; its clouds are far too dear for every pixel of every frame. The box is drawn last, only where nothing covers it.
   const cube = new THREE.WebGLCubeRenderTarget(low ? 512 : 1024, { type: THREE.HalfFloatType, generateMipmaps: false }), eye = new THREE.CubeCamera(1, 4000, cube), skyScene = new THREE.Scene(); skyScene.add(sky); eye.update(renderer, skyScene); sky.geometry.dispose(); sky.material.dispose();
   const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ uniforms: { uSky: { value: cube.texture } }, side: THREE.BackSide, depthWrite: false, fog: false,
@@ -128,11 +131,16 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   scene.fog.color.set(T.fog[0]); scene.fog.near = T.fog[1]; scene.fog.far = T.fog[2];
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = T.exposure;
 
-  const last = new THREE.Vector3(1e9, 0, 0), look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
+  const look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
+  scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
+  // the still city never moves: three.js need not walk through its thousands of parts in every frame
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
-    camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); if (shopFronts.update) shopFronts.update(cp); const d = axis.near(cp.x, cp.z).d, near = d < 190 + (farHouses.visible ? 0 : 15); people.group.visible = d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140); farHouses.visible = !near; for (const m of detailed) m.visible = near;
-    at.set(cp.x + look.x * R * 0.7, groundY(cp.x, cp.z) + 4, cp.z + look.z * R * 0.7);
-    if (at.distanceTo(last) > (low ? 12 : 6)) { last.copy(at); sun.target.position.copy(at); sun.position.copy(at).addScaledVector(dir, 260); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; }
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); if (shopFronts.update) shopFronts.update(cp);
+    for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
+    people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
+    const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
+    at.set(cp.x + look.x * R * 0.7, groundY(cp.x, cp.z) + 4, cp.z + look.z * R * 0.7); shadows.update(at);
   }
   let composer = null, size = new THREE.Vector2();
   function render(camera) {
@@ -148,8 +156,8 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     const V = new THREE.Vector4(), saved = []; renderer.getViewport(V); update(camera);
     scene.traverse((o) => { if (o.isMesh && o.material && (o.name !== 'balconies')) { saved.push([o, o.visible, o.frustumCulled]); if (/^(wide |real |far-buildings|buildings |ground |roads |parks|plazas)/.test(o.name)) o.visible = true; o.frustumCulled = false; } });
     const shown = [people.group, crowd.group, guests.group].map((g) => { const v = g.visible; g.visible = true; return [g, v]; });
-    renderer.setViewport(0, 0, 16, 16); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); renderer.setViewport(V);
-    for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v; renderer.shadowMap.needsUpdate = true;
+    renderer.setViewport(0, 0, 16, 16); renderer.render(scene, camera); renderer.setViewport(V);
+    for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;
   }
-  return { shopList: placed, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
+  return { shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
 }

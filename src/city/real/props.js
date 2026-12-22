@@ -1,6 +1,7 @@
 // Street trees, date palms, lamps, benches, café tables and parked cars of the photoreal street (all instanced).
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { Packed, Store } from './packed.js';
 import { rand } from '../geo.js';
 
 const paint = (g, h) => { const c = new THREE.Color(h), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); return g; };
@@ -78,7 +79,8 @@ function streetLamp() {
 export const propGeometry = (low) => ({ trees: [tree(1, low ? 8 : 13)], street: streetLamp(), car: car(), palm: palm(low ? 24 : 40, low ? 4 : 5), palmFar: palm(13, 2, 1) });
 export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low, keepClear = [] }) {
   const group = new THREE.Group(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), M = new THREE.Matrix4();
-  const place = (geoms, list, name) => { for (const [g, mat, shadow = true] of geoms) { if (!list.length) continue; const im = new THREE.InstancedMesh(g, mat, list.length); list.forEach((l, i) => { M.compose(P.set(l.x, l.y, l.z), q.setFromAxisAngle(Y, l.r || 0), S.setScalar(l.s || 1)); im.setMatrixAt(i, M); if (l.c && mat === mats.carPaint) im.setColorAt(i, new THREE.Color(l.c)); }); im.castShadow = shadow; im.receiveShadow = true; im.name = 'real ' + name; im.computeBoundingSphere(); group.add(im); } };
+  const place = (geoms, list, name, far) => { for (const [g, mat, shadow = true] of geoms) { if (!list.length) continue; g.computeBoundingSphere(); const store = new Store(list.length), b = g.boundingSphere; list.forEach((l, i) => store.setMatrix(i, M.compose(P.set(l.x, l.y, l.z), q.setFromAxisAngle(Y, l.r || 0), S.setScalar(l.s || 1)))); if (list[0].c && mat === mats.carPaint) store.add('color', 3, (i) => new THREE.Color(list[i].c).toArray());
+    const o = { r: b.radius + Math.hypot(b.center.x, b.center.z), y: b.center.y }, k = new Packed(g, mat, store, { ...o, far }), im = k.mesh; im.userData.packed = { store, ...o }; packs.push(k); im.castShadow = shadow; im.receiveShadow = true; im.name = 'real ' + name; group.add(im); } }, packs = [];
   const on = (s, t, lift = 0.08 + kerb) => { const [x, z] = axis.at(s, t); return { x, z, y: H(x, z) + lift }; }, dirAt = (s) => { const n = axis.n[Math.round(s)]; return Math.atan2(n[0], n[1]); };   // rotation that turns +Z to the axis normal
   const trees = [[], []], lamps = [], benches = [], tables = [], umb = [], cars = [], footprints = [];
   for (const side of [1, -1]) for (let s = 5; s < axis.length - 4; s += 9) {
@@ -92,7 +94,7 @@ export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low, k
   for (let s = 14; s < axis.length - 8; s += 5.2) { const j = Math.round(s); if (![-3, 0, 3].every((d) => street.free(j + d)) || (j % 55 > 20 && j % 55 < 36) || rand(j) < 0.35) continue; const p = on(j, -(roadHalf - 1.05), 0.08), n = axis.n[j]; if (keepClear.some(([x, z]) => Math.hypot(x - p.x, z - p.z) < 3.4)) continue; cars.push({ ...p, r: dirAt(j) + Math.PI / 2 + (rand(j + 2) - 0.5) * 0.04, c: CAR_COLORS[Math.floor(rand(j + 1) * 8)] }); const f = [-n[1], n[0]]; footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [p.x + n[0] * a * 0.88 + f[0] * b, p.z + n[1] * a * 0.88 + f[1] * b])); }
   const T = [tree(1, low ? 13 : 24), tree(2, low ? 13 : 24)]; T.forEach((t, i) => place([[t.wood, mats.bark], [t.leaves, mats.leaf]], trees[i], 'trees'));
   const L = lampPost(); place([[L.iron, mats.iron], [L.glow, mats.glow, false]], lamps, 'lamps');
-  place([[bench(), mats.vertex]], benches, 'benches'); place([[table(), mats.vertex]], tables, 'tables'); place([[umbrella(), mats.cloth2]], umb, 'umbrellas');
+  place([[bench(), mats.vertex]], benches, 'benches', 140); place([[table(), mats.vertex]], tables, 'tables', low ? 110 : 200); place([[umbrella(), mats.cloth2]], umb, 'umbrellas');
   const C = car(); place([[C.body, mats.carPaint], [C.dark, mats.carDark]], cars, 'cars');
-  return { group, footprints, lamps, tables, benches, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length } };
+  return { group, pack: (planes, eye) => { for (const k of packs) k.pack(planes, eye.x, eye.y, eye.z); }, footprints, lamps, tables, benches, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length } };
 }
