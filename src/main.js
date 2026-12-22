@@ -1192,7 +1192,7 @@ if (!tourSpec || !graph) { if (gameMode !== 'free') gameMode = 'free'; }
 let titleBgMode = gameMode;   // the mode the player will get on the first "play" (?mode=, or the last one)
 if (tourSpec && graph) { gameMode = 'tour'; if (!startTour()) gameMode = 'free'; }
 let titleAngle = 0;
-const TITLE_SPOT = { x: 467.7, z: 190.6, heading: 2.04 };   // where the tuk-tuk stands behind the title: the Explanada (the first gate), facing along the avenue
+const TITLE_SPOT = realLook ? { x: 235.6, z: 143.5, heading: 0.41 } : { x: 467.7, z: 190.6, heading: 2.04 };   // where the tuk-tuk stands behind the title: the Explanada (the first gate), facing along the avenue
 function titleSpot() { phys.teleport(TITLE_SPOT.x, TITLE_SPOT.z, TITLE_SPOT.heading); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; }
 // the player pressed a mode: close the title, start the mode; on a phone the full screen and the landscape lock go with the tap
 function play(mode, e) {

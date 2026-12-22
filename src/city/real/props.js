@@ -9,15 +9,15 @@ const box = (w, h, d, x, y, z, c, r = null) => { const g = new THREE.BoxGeometry
 const cyl = (r0, r1, h, x, y, z, c, s = 10) => paint(new THREE.CylinderGeometry(r1, r0, h, s).translate(x, y + h / 2, z), c);
 function limb(a, b, r0, r1, c, s = 7) { const d = b.clone().sub(a), g = new THREE.CylinderGeometry(r1, r0, d.length(), s, 3); g.translate(0, d.length() / 2, 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())).translate(a.x, a.y, a.z); return paint(g, c); }
 
-function tree(seed) {
+function tree(seed, cards) {
   const V = (x, y, z) => new THREE.Vector3(x, y, z), r = (k) => rand(seed * 1000 + k), wood = [limb(V(0, 0, 0), V(0.05, 1.6, 0.03), 0.17, 0.13, '#8a7a68', 9), limb(V(0.05, 1.6, 0.03), V(-0.04, 2.9, 0.08), 0.13, 0.11, '#83735f', 9)];
   const blobs = [];
   for (let i = 0; i < 7; i++) { const a = i * 0.9 + r(i), R = 1.0 + r(i + 20) * 0.9, tip = V(Math.cos(a) * R, 4.4 + r(i + 40) * 1.5, Math.sin(a) * R); wood.push(limb(V(-0.04, 2.7, 0.08), tip, 0.085, 0.03, '#7d6c58', 5)); blobs.push([tip, 1.05 + r(i + 60) * 0.5]); }
   blobs.push([V(0, 5.9, 0), 1.35]);
   const pos = [], nor = [], uv = [], col = [], c0 = V(0, 4.7, 0), m = new THREE.Matrix4(), e = new THREE.Euler();
-  blobs.forEach(([c, R], bi) => { for (let i = 0; i < 24; i++) {
+  blobs.forEach(([c, R], bi) => { for (let i = 0; i < cards; i++) {
     const k = bi * 100 + i, u = r(k + 200) * 2 - 1, a = r(k + 1400) * 6.283, q = Math.sqrt(1 - u * u), rad = R * (0.55 + 0.45 * r(k + 2600)), p = V(c.x + Math.cos(a) * q * rad, c.y + u * rad * 0.8, c.z + Math.sin(a) * q * rad);
-    m.makeRotationFromEuler(e.set((r(k + 3800) - 0.5) * 2.4, r(k + 5000) * 6.283, (r(k + 6200) - 0.5) * 1.2)); const s = 0.55 + r(k + 7400) * 0.28;
+    m.makeRotationFromEuler(e.set((r(k + 3800) - 0.5) * 2.4, r(k + 5000) * 6.283, (r(k + 6200) - 0.5) * 1.2)); const s = (cards < 20 ? 0.68 : 0.55) + r(k + 7400) * 0.28;
     const n = p.clone().sub(c0).normalize(); n.y += 0.35; n.normalize(); const ao = 0.42 + 0.58 * Math.min(1, Math.max(0, p.distanceTo(c0) / 2.4)) , tint = ao * (0.85 + 0.3 * r(k + 8600));
     const cs = [[-s, -s], [s, -s], [s, s], [-s, s]].map(([x, y]) => V(x, y, 0).applyMatrix4(m).add(p)), t = [[0, 0], [1, 0], [1, 1], [0, 1]];
     for (const j of [0, 1, 2, 0, 2, 3]) { pos.push(cs[j].x, cs[j].y, cs[j].z); nor.push(n.x, n.y, n.z); uv.push(...t[j]); col.push(tint, tint, tint * 0.95); }
@@ -25,14 +25,14 @@ function tree(seed) {
   return { wood: merge(wood), leaves: geo(pos, nor, uv, col) };
 }
 function geo(pos, nor, uv, col) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; }
-function palm() {
+function palm(fronds, seg) {
   const trunk = [], H = 7.4;
-  for (let i = 0; i < 18; i++) trunk.push(paint(new THREE.CylinderGeometry(0.245 - i * 0.003, 0.2 - i * 0.003, H / 18, 9, 1, true).translate(0, (i + 0.5) * H / 18, 0), i % 2 ? '#80705a' : '#6d5e4b'));
+  for (let i = 0; i < 18; i++) trunk.push(paint(new THREE.CylinderGeometry(0.245 - i * 0.003, 0.2 - i * 0.003, H / 18, 9, 1, true).translate(0, (i + 0.5) * H / 18, 0), i % 2 ? '#a89880' : '#8f7f69'));
   trunk.push(paint(new THREE.SphereGeometry(0.42, 9, 6).scale(1, 1.25, 1).translate(0, H, 0), '#7a6238'));
   const pos = [], nor = [], uv = [], col = [];
-  for (let i = 0; i < 44; i++) {
-    const ring = i / 44, a = i * 2.39996, up = 1.25 - ring * 1.75, L = 3.5 + rand(i) * 0.7, seg = 6, pts = []; let x = 0, y = H + 0.25, p = up;
-    for (let s = 0; s <= seg; s++) { pts.push([x, y, p]); x += Math.cos(p) * L / seg; y += Math.sin(p) * L / seg; p -= 0.24 + ring * 0.07; }
+  for (let i = 0; i < fronds; i++) {
+    const ring = i / fronds, a = i * 2.39996, up = 1.25 - ring * 1.75, L = 3.5 + rand(i) * 0.7, pts = []; let x = 0, y = H + 0.25, p = up;
+    for (let s = 0; s <= seg; s++) { pts.push([x, y, p]); x += Math.cos(p) * L / seg; y += Math.sin(p) * L / seg; p -= (0.24 + ring * 0.07) * 6 / seg; }
     const ca = Math.cos(a), sa = Math.sin(a), w = 0.52, v = ring > 0.86 ? [1.25, 0.95, 0.55] : [0.8 + (1 - ring) * 0.35, 0.8 + (1 - ring) * 0.4, 0.8];
     for (const sd of [-1, 1]) for (let s = 0; s < seg; s++) {   // two halves folded along the rib
       const q = [pts[s], pts[s + 1]].map(([X, Y]) => [[X * ca, Y, X * sa], [X * ca - sa * w * sd, Y - 0.2, X * sa + ca * w * sd]]);
@@ -70,8 +70,8 @@ function car() {
 }
 const CAR_COLORS = ['#e9eaea', '#8d9296', '#1f2327', '#7c1f1c', '#28466b', '#d8d9d6', '#4d5254', '#b9a98a'];
 
-export function buildProps({ axis, H, street, city, mats, roadHalf, kerb }) {
-  const group = new THREE.Group(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), M = new THREE.Matrix4();
+export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low }) {
+  const palmDist = low ? 70 : 130, group = new THREE.Group(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), M = new THREE.Matrix4();
   const place = (geoms, list, name) => { for (const [g, mat, shadow = true] of geoms) { if (!list.length) continue; const im = new THREE.InstancedMesh(g, mat, list.length); list.forEach((l, i) => { M.compose(P.set(l.x, l.y, l.z), q.setFromAxisAngle(Y, l.r || 0), S.setScalar(l.s || 1)); im.setMatrixAt(i, M); if (l.c && mat === mats.carPaint) im.setColorAt(i, new THREE.Color(l.c)); }); im.castShadow = shadow; im.receiveShadow = true; im.name = 'real ' + name; im.computeBoundingSphere(); group.add(im); } };
   const on = (s, t, lift = 0.08 + kerb) => { const [x, z] = axis.at(s, t); return { x, z, y: H(x, z) + lift }; }, dirAt = (s) => { const n = axis.n[Math.round(s)]; return Math.atan2(n[0], n[1]); };   // rotation that turns +Z to the axis normal
   const trees = [[], []], lamps = [], benches = [], tables = [], umb = [], cars = [], footprints = [];
@@ -84,13 +84,13 @@ export function buildProps({ axis, H, street, city, mats, roadHalf, kerb }) {
     if (rand(k + 4) < 0.4 && !open[Math.min(axis.length - 1, m + 2)]) { const t = side * (roadHalf + 4.3); for (const d of [-1, 1.2]) { tables.push({ ...on(m + d, t), r: rand(k + d) * 6 }); umb.push({ ...on(m + d, t), r: rand(k) }); } }
   }
   for (let s = 14; s < axis.length - 8; s += 5.2) { const j = Math.round(s); if (![-3, 0, 3].every((d) => street.free(j + d)) || (j % 55 > 20 && j % 55 < 36) || rand(j) < 0.35) continue; const p = on(j, -(roadHalf - 1.05), 0.08), n = axis.n[j]; cars.push({ ...p, r: dirAt(j) + Math.PI / 2 + (rand(j + 2) - 0.5) * 0.04, c: CAR_COLORS[Math.floor(rand(j + 1) * 8)] }); const f = [-n[1], n[0]]; footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [p.x + n[0] * a * 0.88 + f[0] * b, p.z + n[1] * a * 0.88 + f[1] * b])); }
-  const T = [tree(1), tree(2)]; T.forEach((t, i) => place([[t.wood, mats.vertex], [t.leaves, mats.leaf]], trees[i], 'trees'));
+  const T = [tree(1, low ? 13 : 24), tree(2, low ? 13 : 24)]; T.forEach((t, i) => place([[t.wood, mats.bark], [t.leaves, mats.leaf]], trees[i], 'trees'));
   const L = lampPost(); place([[L.iron, mats.iron], [L.glow, mats.glow, false]], lamps, 'lamps');
   place([[bench(), mats.vertex]], benches, 'benches'); place([[table(), mats.vertex]], tables, 'tables'); place([[umbrella(), mats.cloth2]], umb, 'umbrellas');
   const C = car(); place([[C.body, mats.carPaint], [C.dark, mats.carDark]], cars, 'cars');
   // the city's palms near the street, as real date palms
-  const palms = []; for (let i = 0; i < city.palms.length; i += 2) if (axis.near(city.palms[i], city.palms[i + 1]).d < 130) palms.push({ x: city.palms[i], z: city.palms[i + 1], y: H(city.palms[i], city.palms[i + 1]), r: rand(i) * 6, s: 0.85 + rand(i + 1) * 0.4 });
-  const D = palm(), cells = new Map(); for (const p of palms) { const k = Math.floor(p.x / 150) + ',' + Math.floor(p.z / 150); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
-  for (const list of cells.values()) place([[D.wood, mats.vertex], [D.leaves, mats.frond]], list, 'palms');
-  return { group, footprints, lamps, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length, palms: palms.length } };
+  const palms = []; for (let i = 0; i < city.palms.length; i += 2) if (axis.near(city.palms[i], city.palms[i + 1]).d < palmDist) palms.push({ x: city.palms[i], z: city.palms[i + 1], y: H(city.palms[i], city.palms[i + 1]), r: rand(i) * 6, s: 0.85 + rand(i + 1) * 0.4 });
+  const D = palm(low ? 26 : 44, low ? 4 : 6), cells = new Map(); for (const p of palms) { const k = Math.floor(p.x / 150) + ',' + Math.floor(p.z / 150); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
+  for (const list of cells.values()) place([[D.wood, mats.palmbark], [D.leaves, mats.frond]], list, 'palms');
+  return { group, palmDist, footprints, lamps, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length, palms: palms.length } };
 }

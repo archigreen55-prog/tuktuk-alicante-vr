@@ -14,7 +14,6 @@ import { buildProps } from './props.js';
 import { pairs } from '../geo.js';
 
 const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 112], [210, 86], [208, 81], [196, 56], [181, 21], [161, -24], [150, -46]];
-const PHOTO_SETS = [];   // names of the folders in assets/real
 
 const TIMES = {
   evening: { sun: [-0.7, 0.27, 0.5], color: 0xff9d55, power: 6.5, hemi: [0xe0c4b8, 0x9a7658, 1.0], env: 0.8, fog: [0xd9a48c, 160, 1100], exposure: 0.92, windows: 1.5, shops: 1.35, lamps: 5, sky: { turbidity: 5, rayleigh: 2.4, mie: 0.006, g: 0.82, cover: 0.42, density: 0.45 }, bloom: 0.16 },
@@ -31,20 +30,22 @@ export function streetBuildings(city) {
 
 export async function buildReal({ renderer, scene, city, groundY, params, isPhone }) {
   const t0 = performance.now(), T = TIMES[params.get('time')] || TIMES.evening, low = params.has('q') ? params.get('q') === 'low' : isPhone, aniso = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const [plaster, asphalt, brick, paving, stone] = await Promise.all(['plaster', 'asphalt', 'brick', 'paving', 'stone'].map((n) => TX.surfaceSet(n, PHOTO_SETS, aniso)));
+  const [plaster, asphalt, brick, paving, stone, bark, palmbark] = await Promise.all(['plaster', 'asphalt', 'brick', 'paving', 'stone', 'bark', 'palmbark'].map((n) => TX.surfaceSet(n, aniso)));
   const std = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, ...o }), room = TX.roomAtlas(), shop = TX.shopAtlas(), sign = TX.signAtlas();
   const leaf = { alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.75 };
   const mats = {
-    plaster: std(plaster), brick: std(brick), stone: std(stone), stone2: std({ ...stone, side: THREE.DoubleSide }), asphalt: std({ ...asphalt }), paving: std(paving),
+    plaster: std(plaster), brick: std(brick), stone: std(stone), stone2: std({ ...stone, side: THREE.DoubleSide }), asphalt: std({ ...asphalt, envMapIntensity: 0.65 }), paving: std(paving),
     trim: std({ ...plaster, roughnessMap: null, roughness: 0.8 }), wood: std({ roughness: 0.55 }), metal: std({ roughness: 0.45, metalness: 0.5 }), cloth: std({ roughness: 0.95, side: THREE.DoubleSide }),
     slats: std({ roughness: 0.6 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
     room: std({ ...room, emissive: 0xffffff, emissiveIntensity: T.windows, roughness: 0.06, metalness: 0.35, envMapIntensity: 1.7 }),
     shop: std({ map: shop, emissiveMap: shop, emissive: 0xffffff, emissiveIntensity: T.shops, roughness: 0.08, envMapIntensity: 0.9 }), sign: std({ map: sign, emissiveMap: sign, emissive: 0xffffff, emissiveIntensity: T.shops * 0.35, roughness: 0.6 }),
     paint: std({ map: TX.paintTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.6 }), bus: std({ map: TX.busTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
-    vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
+    bark: std(bark), palmbark: std(palmbark), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
     carPaint: new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.35, envMapIntensity: 1.5, vertexColors: true }), carDark: std({ roughness: 0.16, envMapIntensity: 1.4 }),
     leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
   };
+  // the same photo at a much larger scale breaks the visible repeat (stains, patches)
+  for (const k of ['asphalt', 'paving', 'plaster']) { const mean = TX.PHOTO[k][0][1].toFixed(3); mats[k].onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb *= clamp(mix(1.0, texture2D(map, vMapUv * 0.117 + 0.31).g / ${mean}, 0.75), 0.6, 1.4);`); }; mats[k].customProgramCacheKey = () => 'macro-' + k; }
   // leaves let light through: a part of the sun reaches the far side
   for (const m of [mats.leaf, mats.frond]) { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 0\nreflectedLight.directDiffuse += diffuseColor.rgb * directionalLights[0].color * vec3(0.10, 0.11, 0.03) * (0.4 + max(0.0, dot(geometryViewDir, -directionalLights[0].direction)));\n#endif'); }; }
   // slats: fine horizontal lines from the world height
@@ -66,10 +67,10 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const street = buildStreet(sets, axis, groundY, crossings);
   let tris = 0;
   for (const [k, q] of bins) { const name = k.split('|')[1], m = new THREE.Mesh(q.build(), mats[name]); m.name = 'real ' + k; m.castShadow = !['asphalt', 'paving', 'paint', 'bus', 'room', 'shop', 'sign'].includes(name); m.receiveShadow = true; if (name === 'paint' || name === 'bus') m.renderOrder = 2; m.matrixAutoUpdate = false; tris += q.i.length / 3; group.add(m); }
-  const props = buildProps({ axis, H: groundY, street, city, mats, roadHalf: ROAD_HALF, kerb: KERB }); group.add(props.group);
+  const props = buildProps({ axis, H: groundY, street, city, mats, roadHalf: ROAD_HALF, kerb: KERB, low }); group.add(props.group);
   // the old palms stay everywhere but here (their instances near the street shrink to nothing)
   const none = new THREE.Matrix4().makeScale(0, 0, 0);
-  scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) { for (let i = 0; i < o.count; i++) if (axis.near(city.palms[i * 2], city.palms[i * 2 + 1]).d < 130) o.setMatrixAt(i, none); o.instanceMatrix.needsUpdate = true; } });
+  scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) { for (let i = 0; i < o.count; i++) if (axis.near(city.palms[i * 2], city.palms[i * 2 + 1]).d < props.palmDist) o.setMatrixAt(i, none); o.instanceMatrix.needsUpdate = true; } });
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   if (T.lamps > 1) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);

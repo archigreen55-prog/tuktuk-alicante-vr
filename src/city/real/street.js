@@ -24,7 +24,7 @@ export class Quads {
   }
 }
 const WHITE = new THREE.Color(1, 1, 1), hex = (h) => new THREE.Color(h);
-const UVM = { plaster: 3, brick: 1.9, stone: 2.4, trim: 3, metal: 1, wood: 1, cloth: 1 };   // metres per tile
+const UVM = { plaster: 2.4, brick: 1.5, stone: 2, trim: 3, metal: 1, wood: 1, cloth: 1 };   // metres per tile
 
 // one wall in its own frame: u along, y up, z out of the wall
 class Face {
