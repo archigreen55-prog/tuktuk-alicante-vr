@@ -48,6 +48,7 @@ import { t, pick, getLang } from './i18n.js';
 import { garage, tuned, cleanStyle, STYLE } from './vehicle/style.js';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.js';
 import { Race, RaceLine, RACE } from './game/race.js';
+import { tipShift } from './game/contact.js';
 import { Rivals } from './game/rivals.js';
 import { createRaceUi, fmtRace } from './ui/raceUi.js';
 import { createTitleScreen } from './ui/titleScreen.js';
@@ -445,6 +446,7 @@ setCamMode(camMode);
 
 // Nearest road vertex where the tuk-tuk fits (away from the play-area edge); heading along the road.
 function resetToRoad() {
+  if (race) race.tip.reset();
   let best = null, bestD = Infinity;
   const edge = phys.T.edgeZone + 5;
   for (const r of city.roads) {
@@ -531,7 +533,7 @@ function startArcade() {
 function leaveArcade() {
   trialLevel = null; firstRun.hide(); hintHold = false; if (touch) touch.setTapHints(false);
   if (!run && phys.T === TUNING) return;
-  race = null; raceCfg = null; rivals.clear(); raceUi.hud(false);
+  race = null; raceCfg = null; phys.down = false; rivals.clear(); raceUi.hud(false);
   run = null; phys.T = TUNING; phys.hit = null; phys.nitro.charge = 1; phys.nitro.active = false;
   arcadeHud.show(false); arcadeSound.setOn(false);
   tourists.live = false; tourists.dispose(); driver.setLook('taxi');
@@ -976,7 +978,7 @@ function frame(now, xrFrame) {
   if (phys.nitro.uses > nitroUses) {
     nitroUses = phys.nitro.uses; nitroStarted = true;
     if (!tour && !run) flash(t('msg.nitroTo', { v: TUNING.nitroMaxKmh }), 1.5, '#ff9f43');
-    if (run) { arcadeSound.play('nitro.start'); passengers('gasp', 3, null); }   // nitro: the passengers flinch, but no scream (the owner: it sounds awful there)
+    if (run) { arcadeSound.play('nitro.start', {}, 0.6); passengers('gasp', 3, null); }   // nitro: the passengers flinch, but no scream (the owner: it sounds awful there)
     if (inVR) xrIn.pulse('right', 0.5, 120); else buzz(70);
   } else if (nitroPress && !phys.nitro.active && !run) {
     if (phys.nitro.charge < 1) flash(t('msg.nitroCharge', { s: Math.ceil((1 - phys.nitro.charge) * TUNING.nitroRecharge) }), 1.5, '#9fb3c8');
@@ -1011,6 +1013,10 @@ function frame(now, xrFrame) {
   cab.pitchRate = frameDt > 0 ? Math.abs(cab.pitch - pitchPrev) / frameDt : 0;
   tuk.group.position.set(x, groundY(x, z), z);
   tuk.group.rotation.set(cab.pitch, phys.prev.heading + dh * a, -cab.roll, 'YXZ');
+  if (race && race.tip.phi) {   // tipped by a knock: on two wheels or on the side; from the driver's seat (and in VR) only a hint of it
+    const phi = race.tip.phi * (inVR ? 0 : camMode === 'cockpit' ? 0.2 : 1), [side, up] = tipShift(phi);
+    tuk.group.rotation.z -= phi; tuk.group.position.x += Math.cos(tuk.group.rotation.y) * side; tuk.group.position.z -= Math.sin(tuk.group.rotation.y) * side; tuk.group.position.y += up;
+  }
   tuk.group.updateMatrixWorld();
 
   if (debugWalls) debugWalls.update(frameDt, phys.x, phys.z, now / 1000, wallsReason(phys, impact, verge));
@@ -1020,7 +1026,7 @@ function frame(now, xrFrame) {
     if (run.nitroBonus) { phys.nitro.charge = Math.min(1, phys.nitro.charge + run.nitroBonus); run.nitroBonus = 0; }
     // the gap between the body and the nearest wall (a 1.8 m probe round the middle; the body is 0.72 m from its axis), for the near miss
     const pen = world.penetration(phys.x, phys.z, 1.8), clearance = pen > 0 ? 1.8 - pen - 0.72 : null;
-    const drifting = phys.grip < 0.8 && phys.slipSpeed > ARCADE.driftSmoke && phys.contactTimer <= 0;
+    const drifting = phys.grip < 0.8 && phys.slipSpeed > ARCADE.driftSmoke && phys.contactTimer <= 0 && phys.loose <= 0 && !phys.down;   // a slide after a knock earns nothing
     run.update({ dt: frameDt, x: phys.x, z: phys.z, speed: phys.forwardSpeed, impact, contact: phys.contactTimer > 0, blocked: verge > 0, nitroActive: phys.nitro.active, clearance, drifting });
     if (smash && smash.on && run.state === 'running') {
       const hit = smash.update(frameDt, phys.x, phys.z, phys.heading, phys.vx, phys.vz);
@@ -1035,8 +1041,19 @@ function frame(now, xrFrame) {
     if (smashPop.n && (smashPop.t -= frameDt) <= 0) { arcadeHud.pop(t('ev.smashed', { x: smashPop.n > 1 ? ' ×' + smashPop.n : '', v: euroWhole(smashPop.tips) }) + (run.combo > 1 ? ' · ×' + run.combo : ''), '#ffe27a'); smashPop.n = smashPop.tips = 0; }
     if (race) {
       race.update(frameDt, phys);
+      if (race.push) phys.shove(race.push);
+      phys.down = race.tip.state === 'down' || (race.tip.state === 'rise' && race.tip.t < 0.3);
       if (run.state === 'running') raceRec.add(run.clock, phys.x, phys.z, phys.heading);
-      for (const h of race.hits) { phys.vx += h.nx * RACE.push; phys.vz += h.nz * RACE.push; arcadeSound.hit(4); buzz(60); driver.hit(0.5); passengers('gasp', 2.5); arcadeHud.pop(t('race.bump', { n: h.name }), '#ffb36b'); }
+      for (const ev of race.events) {
+        if (ev.nitro) phys.nitro.charge = Math.min(1, phys.nitro.charge + ev.nitro);
+        const near = ev.x === undefined ? 0 : Math.max(0, 1 - Math.hypot(ev.x - phys.x, ev.z - phys.z) / 60);
+        if (ev.type === 'hit') { arcadeSound.hit(ev.closing * 1.4); buzz(40 + Math.min(120, ev.closing * 14)); driver.hit(Math.min(1, ev.closing / 8)); passengers('gasp', 2.5); if (ev.closing > 2.5) arcadeHud.pop(t('race.bump', { n: ev.name }), '#ffb36b'); if (arcadeFx) arcadeFx.sparks(ev.x, groundY(ev.x, ev.z) + 0.7, ev.z, ev.closing); }
+        else if (ev.type === 'cut') arcadeHud.pop(t('race.cut', { n: ev.name }), '#9fe0ff');
+        else if (ev.type === 'wall') { if (near > 0) arcadeSound.play('hit.medium', { gain: near }, 0.2); }
+        else if (ev.type === 'fell' && ev.me) { arcadeSound.play('hit.heavy', {}, 0.2); buzz(220); passengers('gasp', 0); arcadeHud.flashText(t('race.fell'), '#ff7a5c'); }
+        else if (ev.type === 'fell') { if (near > 0) arcadeSound.play('hit.heavy', { gain: near }, 0.2); if (ev.mine) { arcadeHud.flashText(t('race.knocked', { n: ev.name, v: euroWhole(RACE.knockPrize) }), '#ffd166'); driver.cheer(); passengers('laugh'); } }
+      }
+      if (arcadeFx) arcadeFx.spark.update(frameDt);
       rivals.update(frameDt, camera.position);
     }
     handleRunEvents();

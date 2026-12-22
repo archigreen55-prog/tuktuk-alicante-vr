@@ -33,8 +33,8 @@ for (const id of TRACKS) {
     let pos0 = race.position, back = 0, prev = 0; run.begin(run.start.p[0], run.start.p[1]); let hits = 0;
     for (let k = 0; k < 60 * 500 && !run.done; k++) {
       const p = ghostAt(me.pts, k / 60 * rate), sp = p.v * rate || 8; if (p.done) { const o = (k / 60 * rate - (me.pts.length - 1) * STEP) * 8; p.x -= Math.sin(p.h) * o; p.z -= Math.cos(p.h) * o; }   // over the finish line and on
-      const ph = { x: p.x, z: p.z, heading: p.h, vx: 0, vz: 0 };
-      run.update({ dt: 1 / 60, x: p.x, z: p.z, speed: sp, impact: 0, contact: false, blocked: false, nitroActive: false }); race.update(1 / 60, ph); hits += race.hits.length;
+      const ph = { x: p.x, z: p.z, heading: p.h, vx: -Math.sin(p.h) * sp, vz: -Math.cos(p.h) * sp };
+      run.update({ dt: 1 / 60, x: p.x, z: p.z, speed: sp, impact: 0, contact: false, blocked: false, nitroActive: false }); race.update(1 / 60, ph); hits += race.events.filter((e) => e.type === "hit").length;
       if (race.s < prev - 25) back++; prev = race.s;
     }
     return { run, race, line, pos0, back, hits, res: run.done && race.finish() };

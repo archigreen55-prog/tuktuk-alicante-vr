@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { createTukTuk } from '../vehicle/tuktuk.js';
 import { Driver } from './driver.js';
+import { tipShift } from './contact.js';
 
 function label(text, friend) {
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
@@ -21,6 +22,8 @@ export class Rivals {
       const tuk = createTukTuk({ rival: true }); tuk.setStyle(r.style, r.name);
       const driver = new Driver(tuk.group, tuk.handlebar); driver.setLook('racer');
       const tag = label(r.name || '?', r.kind === 'friend'); tuk.group.add(tag);
+      // a friend's recording cannot be touched: see-through, so it is clear that one drives through it
+      if (r.kind === 'friend') tuk.group.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.45; o.material.depthWrite = false; } });
       this.scene.add(tuk.group);
       return { r, tuk, driver, tag, pitch: 0, roll: 0, h: r.h, yaw: 0, first: true };
     });
@@ -35,6 +38,7 @@ export class Rivals {
       c.pitch += (pitch - c.pitch) * f; c.roll += (roll - c.roll) * f;
       const dh = Math.atan2(Math.sin(r.h - c.h), Math.cos(r.h - c.h)); c.h = r.h; c.yaw += ((dt > 0 ? dh / dt : 0) - c.yaw) * (1 - Math.exp(-dt * 6));
       c.tuk.group.position.set(r.x, y, r.z); c.tuk.group.rotation.set(c.pitch, r.h, -c.roll, 'YXZ');
+      if (r.tip.phi) { const [side, up] = tipShift(r.tip.phi); c.tuk.group.rotation.z -= r.tip.phi; c.tuk.group.position.x += k * side; c.tuk.group.position.z -= n * side; c.tuk.group.position.y += up; }
       const dist = Math.hypot(cam.x - r.x, cam.z - r.z), near = dist < 60;
       c.tuk.group.visible = dist < 500; c.tag.visible = dist < 140; { const q = Math.max(1, dist / 14); c.tag.scale.set(2.6 * q, 0.65 * q, 1); c.tag.position.y = 2.65 + 0.35 * q; }
       c.tuk.handlebar.steer.rotation.y = Math.max(-0.5, Math.min(0.5, c.yaw * 0.6));

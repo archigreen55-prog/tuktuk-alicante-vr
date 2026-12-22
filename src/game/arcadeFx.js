@@ -226,9 +226,34 @@ export class DriftFx {
 }
 
 // ---------------------------------------------------------------- all together (main.js builds it on the first Crazy Tuk run)
+// sparks of a knock between two tuk-tuks: a pool of short streaks in one draw
+class Sparks {
+  constructor(scene, n = 60) {
+    this.n = n; this.i = 0; this.pos = new Float32Array(n * 6); this.vel = new Float32Array(n * 3); this.p = new Float32Array(n * 3); this.life = new Float32Array(n);
+    const g = new THREE.BufferGeometry(); this.attr = new THREE.BufferAttribute(this.pos, 3); g.setAttribute('position', this.attr);
+    this.mesh = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffc04d, fog: false })); this.mesh.frustumCulled = false; this.mesh.visible = false; scene.add(this.mesh);
+  }
+  burst(x, y, z, strength) {
+    for (let k = 0; k < Math.min(24, 5 + strength * 2.5); k++) {
+      const j = this.i; this.i = (j + 1) % this.n; const a = Math.random() * 6.28, v = 2 + Math.random() * (2 + strength);
+      this.p.set([x, y, z], j * 3); this.vel.set([Math.cos(a) * v, 1 + Math.random() * 3, Math.sin(a) * v], j * 3); this.life[j] = 0.25 + Math.random() * 0.3;
+    }
+    this.mesh.visible = true;
+  }
+  update(dt) {
+    if (!this.mesh.visible) return; let on = false;
+    for (let j = 0; j < this.n; j++) {
+      const a = j * 3, b = j * 6; if (this.life[j] <= 0) { this.pos.fill(0, b, b + 6); continue; } on = true;
+      this.life[j] -= dt; this.vel[a + 1] -= 9.8 * dt;
+      for (let k = 0; k < 3; k++) { this.p[a + k] += this.vel[a + k] * dt; this.pos[b + k] = this.p[a + k]; this.pos[b + 3 + k] = this.p[a + k] - this.vel[a + k] * 0.045; }
+    }
+    this.attr.needsUpdate = true; this.mesh.visible = on;
+  }
+}
+
 export class ArcadeFx {
   constructor(scene) {
-    this.beacon = new GateBeacon(scene); this.arrow = new NavArrow(scene); this.drift = new DriftFx(scene);
+    this.beacon = new GateBeacon(scene); this.arrow = new NavArrow(scene); this.drift = new DriftFx(scene); this.spark = new Sparks(scene);
     this.on = false; this.gateIdx = -1; this.enable(false);
   }
   // the beacon, the arrow and the smoke use their own shaders: compile them once at the start instead of on the first frame they are seen
@@ -242,9 +267,10 @@ export class ArcadeFx {
   enable(on) {
     this.on = on;
     this.drift.points.visible = this.drift.markMesh.visible = on;
-    if (!on) { this.beacon.group.visible = false; this.arrow.group.visible = false; this.beacon.set(null); this.gateIdx = -1; }
+    if (!on) { this.spark.mesh.visible = false; this.beacon.group.visible = false; this.arrow.group.visible = false; this.beacon.set(null); this.gateIdx = -1; }
     else this.drift.reset();
   }
+  sparks(x, y, z, strength) { this.spark.burst(x, y, z, strength); }
   // the active gate (arcade.js `gate`) changed: move the beacon
   setGate(run, groundAt) {
     const g = run && !run.done ? run.gate : null, idx = g ? run.next : -1;
