@@ -77,8 +77,8 @@ export function createFootUi({ isPhone, touch, onAct, onDrag, buzz }) {
       if (sayT > 0 && (sayT -= dt) <= 0) show(sayEl, false);
       if (!s) return;
       if (s.ride) { act.className = 'ft-act ride'; text(act, `🚶 ${t('ft.out')}${key}`); return; }
-      act.className = 'ft-act' + (s.near ? ' near' : ''); text(act, `🛺 ${s.coming ? t('ft.coming') : t(s.near ? 'ft.in' : 'ft.call') + key}`);
-      show(down, isPhone && s.fly); text(up._label, t(s.fly ? 'ft.up' : 'ft.jump')); text(down._label, t('ft.down')); text(boost._label, t(s.fly ? 'ft.turbo' : 'ft.run'));
+      if (s.inside) { act.className = 'ft-act near'; text(act, `🚪 ${t('ft.leave')}${key}`); } else act.className = 'ft-act' + (s.near ? ' near' : ''), text(act, `🛺 ${s.coming ? t('ft.coming') : t(s.near ? 'ft.in' : 'ft.call') + key}`);
+      show(down, isPhone && s.fly); text(up._label, t(s.fly ? 'ft.up' : s.inside ? 'ft.hop' : 'ft.jump')); text(down._label, t('ft.down')); text(boost._label, t(s.fly ? 'ft.turbo' : 'ft.run'));
       show(info, s.fly); if (s.fly) text(info, `↕ ${Math.round(s.height)} ${t('hud.m')} · ${Math.round(s.kmh)} ${t('hud.kmh')}`);
       show(shop, !!s.shop); if (s.shop) text(shop, s.shop);
       if (keysT > 0) { keysT -= dt; text(keysEl, t('ft.keys')); show(keysEl, keysT > 0); }

@@ -3,6 +3,7 @@
 // look from a facade shader (wide.js) and instanced balconies, trees, lamps, cars and palms near the camera (wideProps.js).
 // &q=low: no bloom, a smaller shadow map (phones start with it).
 import * as THREE from 'three';
+import { basilicaRoom } from './basilica.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -184,6 +185,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   }
   // one line per field: several branches add to this list
   return {
+    rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps,
     walkable: [...square.walkable],
     fences: [...square.fences, ...luceros.fences],

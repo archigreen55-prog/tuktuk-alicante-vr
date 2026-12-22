@@ -4,6 +4,7 @@
 import { FootWorld, Walker, HeightGrid } from './walker.js';
 import { WalkerView } from './walkerView.js';
 import { WalkCam } from './walkCam.js';
+import { Indoors } from './indoors.js';
 import { FootSound } from '../audio/footSound.js';
 import { createFootUi } from '../ui/footUi.js';
 import { Valet, planWay } from './valet.js';
@@ -34,7 +35,8 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
     if (world) return; const s = real ? surfaces(scene, city, ownRoofs(), real.walkable) : {};
     world = new FootWorld({ city, groundY, bounds, cars: real ? real.footprints : [], ...s }); walker = new Walker(world); view = new WalkerView(scene, real ? 0.34 : 0); if (warm) warm(view.group);
   }
-  const toTuk = () => Math.hypot(phys.x - walker.x, phys.z - walker.z), near = () => !ride && toTuk() < NEAR && Math.abs(walker.y - groundY(phys.x, phys.z)) < 2.5;
+  const rooms = new Indoors({ scene, list: (real && real.rooms) || [], isPhone, say: (s, sec) => ui.say(s, sec), swap: (w, at) => { walker.world = w || world; walker.place(at[0], at[1], at[2], at[3]); cam.reset(at[2]); view.last = at[2]; stepAt = 0; } });
+  const toTuk = () => Math.hypot(phys.x - walker.x, phys.z - walker.z), near = () => !rooms.inside && !ride && toTuk() < NEAR && Math.abs(walker.y - groundY(phys.x, phys.z)) < 2.5;
   // a free place beside the tuk-tuk: the driver's left, the right, behind, in front
   function place() {
     const h = phys.heading, f = [-Math.sin(h), -Math.cos(h)], r = [Math.cos(h), -Math.sin(h)];
@@ -59,14 +61,14 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
     prepare(); const p = place(); leaving = 0; if (!p) { ui.say(t('ft.noRoom')); return; }
     walker.place(p[0], p[1], phys.heading); cam.reset(phys.heading); view.last = phys.heading; view.setColor(color()); view.show(true); on = true; ui.setOn(true); ui.say(t(isPhone ? 'ft.hintPhone' : 'ft.hintPc'), 5); buzz(20); onChange(true);
   }
-  function into() { if (!on) return; on = false; shop = null; honk = 0; stopRide(); view.show(false); sound.stop(); ui.setOn(false); onChange(false); }
+  function into() { if (!on) return; rooms.leave(); walker.world = world; on = false; shop = null; honk = 0; stopRide(); view.show(false); sound.stop(); ui.setOn(false); onChange(false); }
   const api = {
-    get on() { return on; }, get leaving() { return leaving > 0; }, get shop() { return shop; }, get walker() { return walker; }, get world() { return world; }, get view() { return view; }, cam, ui,
+    get on() { return on; }, get leaving() { return leaving > 0; }, get shop() { return shop; }, get walker() { return walker; }, get world() { return walker ? walker.world : world; }, get inside() { return rooms.inside; }, get rooms() { return rooms; }, get view() { return view; }, cam, ui,
     // where the player is: the man or the tuk-tuk
     get x() { return on ? walker.x : phys.x; }, get z() { return on ? walker.z : phys.z; }, get heading() { return on ? walker.heading : phys.heading; },
     // how near the passers-by let him come before they jump aside: nobody minds a man on foot, a low flight scatters them
-    get scare() { return !on ? 5 : walker.mode === 'fly' ? (walker.above < 3 ? 3.5 : 0) : 0.8; },
-    act() { if (!on) { if (allowed()) leaving = 4; } else if (near()) into(); else if (!ride) come(); },
+    get scare() { return !on ? 5 : rooms.inside ? 0 : walker.mode === 'fly' ? (walker.above < 3 ? 3.5 : 0) : 0.8; },
+    act() { if (rooms.inside) rooms.goOut(); else if (!on) { if (allowed()) leaving = 4; } else if (near()) into(); else if (!ride) come(); },
     prepare, get coming() { return !!ride; }, get honk() { return honk > 0.35 || (honk > 0 && honk < 0.2); },   // two short beeps when it is there
     end: into, hush: () => { ui.release(); sound.stop(); },   // a pause
     // keys: KeyboardInput; idle: the title or a menu is open. Returns true while he is out
@@ -78,19 +80,22 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
       honk = Math.max(0, honk - dt);
       if (ride) { ride.update(dt, walker); phys.teleport(ride.x, ride.z, ride.heading); phys.forwardSpeed = ride.v; phys.sampleGround(-Math.sin(ride.heading), -Math.cos(ride.heading), Math.cos(ride.heading), -Math.sin(ride.heading)); if (ride.done) { phys.forwardSpeed = 0; if (!phys.fits(ride.x, ride.z, ride.heading)) stopRide(); arrived(); } }
       const I = ui.input, kx = (keys.any('KeyD', 'ArrowRight') ? 1 : 0) - (keys.any('KeyA', 'ArrowLeft') ? 1 : 0), ky = (keys.any('KeyW', 'ArrowUp') ? 1 : 0) - (keys.any('KeyS', 'ArrowDown') ? 1 : 0);
+      rooms.update(dt, walker, view); if (rooms.busy) { I.up = false; }
       const wasRun = walker.mode, x0 = walker.x, z0 = walker.z;
-      walker.update(dt, { x: kx || I.x, y: ky || I.y, yaw: cam.yaw, up: I.up || keys.any('Space'), down: I.down || keys.any('KeyQ'), boost: I.boost || keys.any('ShiftLeft', 'ShiftRight') });
+      if (rooms.inside) walker.held = 0;   // indoors he jumps, the jetpack stays off
+      const still = rooms.busy; walker.update(dt, { x: still ? 0 : kx || I.x, y: still ? 0 : ky || I.y, yaw: cam.yaw, up: I.up || keys.any('Space'), down: I.down || keys.any('KeyQ'), boost: I.boost || keys.any('ShiftLeft', 'ShiftRight') });
+      if (rooms.inside && walker.mode === 'fly') walker.mode = 'fall';
       // round the standing tuk-tuk, not through it
-      if (walker.y < groundY(phys.x, phys.z) + 1.9) for (const q of [-0.85, 0, 0.85]) { const cx = phys.x + Math.sin(phys.heading) * q, cz = phys.z + Math.cos(phys.heading) * q, dx = walker.x - cx, dz = walker.z - cz, d = Math.hypot(dx, dz); if (d < 1.05 && d > 1e-4) { const p = world.push(cx + dx / d * 1.05, cz + dz / d * 1.05, walker.y); walker.x = p[0]; walker.z = p[1]; } }
+      if (!rooms.inside && walker.y < groundY(phys.x, phys.z) + 1.9) for (const q of [-0.85, 0, 0.85]) { const cx = phys.x + Math.sin(phys.heading) * q, cz = phys.z + Math.cos(phys.heading) * q, dx = walker.x - cx, dz = walker.z - cz, d = Math.hypot(dx, dz); if (d < 1.05 && d > 1e-4) { const p = world.push(cx + dx / d * 1.05, cz + dz / d * 1.05, walker.y); walker.x = p[0]; walker.z = p[1]; } }
       for (const e of walker.events) { if (e === 'fly') { buzz(40); ui.hush(); } else if (e === 'land') { buzz(25); sound.step(1.6); } else if (e === 'jump') sound.step(1); }
       if (wasRun === 'walk' && walker.mode === 'walk') { stepAt += Math.hypot(walker.x - x0, walker.z - z0); if (stepAt > 0.72 + walker.speed * 0.09) { stepAt = 0; sound.step(0.45 + walker.speed * 0.06); } }
-      const floor = world.overSea(walker.x, walker.z) ? 0 : world.floor(walker.x, walker.z, walker.y); view.update(dt, walker, floor); sound.update(walker.thrust, walker.boost);
-      shop = null; if (real && real.shopList && walker.mode === 'walk') { let bd = SHOP; for (const s of real.shopList) { const dx = walker.x - s.x, dz = walker.z - s.z; if (Math.abs(dx) > SHOP || Math.abs(dz) > SHOP || Math.abs(walker.y - s.y) > 2.5) continue; const d = Math.hypot(dx, dz); if (d < bd && dx * s.nx + dz * s.nz > 0) { bd = d; shop = s; } } }
-      ui.update(dt, { fly: walker.mode === 'fly', near: near(), coming: !!ride, height: Math.max(0, walker.y - floor), kmh: walker.speed * 3.6, shop: shop ? `${ICON[shop.kind] || '🛍'} ${shop.name}` : null });
+      const W = walker.world, floor = W.overSea(walker.x, walker.z) ? 0 : W.floor(walker.x, walker.z, walker.y); view.update(dt, walker, floor); sound.update(walker.thrust, walker.boost);
+      shop = null; if (!rooms.inside && real && real.shopList && walker.mode === 'walk') { let bd = SHOP; for (const s of real.shopList) { const dx = walker.x - s.x, dz = walker.z - s.z; if (Math.abs(dx) > SHOP || Math.abs(dz) > SHOP || Math.abs(walker.y - s.y) > 2.5) continue; const d = Math.hypot(dx, dz); if (d < bd && dx * s.nx + dz * s.nz > 0) { bd = d; shop = s; } } }
+      ui.update(dt, { fly: walker.mode === 'fly', near: near(), coming: !!ride, height: Math.max(0, walker.y - floor), kmh: walker.speed * 3.6, inside: !!rooms.inside, shop: shop ? `${ICON[shop.kind] || '🛍'} ${shop.name}` : null });
       return true;
     },
     // puts the camera behind him; returns how much wider the view gets, degrees
-    look(dt, camera) { const c = cam.update(dt, walker, world); camera.position.set(c.px, c.py, c.pz); camera.lookAt(c.lx, c.ly, c.lz); view.group.visible = !c.close; return c.fov; },
+    look(dt, camera) { const c = cam.update(dt, walker, walker.world); camera.position.set(c.px, c.py, c.pz); camera.lookAt(c.lx, c.ly, c.lz); view.group.visible = !c.close; rooms.look(camera); return c.fov; },
   };
   return api;
 }

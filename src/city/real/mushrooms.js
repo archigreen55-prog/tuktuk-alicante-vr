@@ -43,10 +43,10 @@ const critters = {
 };
 function tall(b, seed, kind, lite) {
   const lean = (y) => [Math.sin(y * 0.55 + seed) * 0.05, Math.cos(y * 0.6 + seed) * 0.05], mid = CREAM.clone().lerp(BROWN, 0.35), top = 2.95 + 0.35 * rand(seed), R = 1.0 + 0.12 * rand(seed + 1);
-  b.lathe([[0.27, 0.05, BROWN.clone().multiplyScalar(0.8)], [0.22, 0.5, BROWN], [0.19, 1.15, mid], [0.17, 1.9, CREAM], [0.165, 2.5, CREAM], [0.2, top - 0.25, CREAM]], lite ? 8 : 14, { folds: 1, wave: lite ? 0 : 0.12, lean });
+  b.lathe([[0.34, 0.05, BROWN.clone().multiplyScalar(0.8)], [0.29, 0.5, BROWN], [0.26, 1.15, mid], [0.235, 1.9, CREAM], [0.23, 2.5, CREAM], [0.27, top - 0.25, CREAM]], lite ? 8 : 14, { folds: 1, wave: lite ? 0 : 0.12, lean });
   cap(b, top, R, 0.74, seed % 5 === 3 ? C('#c9552a') : RED, seed, lite);
   b.flat(Array.from({ length: 8 }, (_, i) => [Math.cos(i * 0.785 + 0.39) * 0.75, Math.sin(i * 0.785 + 0.39) * 0.75]), 0.05, PAD);
-  if (!lite) { const m = b.m.clone(), q = b.q.clone(); b.m.multiply(new THREE.Matrix4().makeRotationY(seed * 1.7).setPosition(0.3, 0, 0.1)); b.q.getNormalMatrix(b.m); critters[kind](b, top + 0.56); b.m = m; b.q = q; }
+  if (!lite) { const m = b.m.clone(), q = b.q.clone(); b.m.multiply(new THREE.Matrix4().makeRotationY(seed * 1.7).scale(new THREE.Vector3(1.5, 1.5, 1.5)).setPosition(0.25, -(top + 0.56) * 0.5, 0.1)); b.q.getNormalMatrix(b.m); critters[kind](b, top + 0.56); b.m = m; b.q = q; }
 }
 function house(b, seed, lite) {   // a child-high mushroom to sit by: thick stalk, door, windows, grass
   b.lathe([[0.62, 0, CREAM], [0.56, 0.5, CREAM], [0.5, 1.2, CREAM]], lite ? 10 : 18); cap(b, 1.25, 0.98, 0.62, RED, seed, lite); if (lite) return;
@@ -74,7 +74,7 @@ export function buildMushrooms({ H, mats, low }) {
   const floor = new THREE.Mesh(pave, [paint(6), paint(14)]); floor.name = 'mushroom paving'; floor.receiveShadow = true; group.add(floor);
   // ---- the mushrooms: a passage of more than three metres stays free beside each
   const near = new Solid(), far = new Solid(), footprints = [], KIND = ['fly', 'snail', 'ladybird', 'butterfly'], spots = []; let i = 0;
-  for (let s = 9; s < STREET_LENGTH - 5; s += 13.5, i++) { const o = (i % 2 ? 1 : -1) * 1.75, hut = i % 4 === 2, [x, z] = at(s, o * (hut ? 1.08 : 1)), y = H(x, z) + 0.08, r = hut ? 0.6 : 0.3; spots.push([x, z, hut]); for (const [b, lite] of [[near, false], [far, true]]) { b.set(x, y, z, rand(i) * 6.28); if (hut) house(b, i + 2, lite); else tall(b, i + 1, KIND[i % 4], lite); } footprints.push([x - r, z - r, x + r, z - r, x + r, z + r, x - r, z + r]); }
+  for (let s = 9; s < STREET_LENGTH - 5; s += 13.5, i++) { const o = (i % 2 ? 1 : -1) * 1.75, hut = i % 4 === 2, [x, z] = at(s, o * (hut ? 1.08 : 1)), y = H(x, z) + 0.08, r = hut ? 0.6 : 0.34; spots.push([x, z, hut]); for (const [b, lite] of [[near, false], [far, true]]) { b.set(x, y, z, rand(i) * 6.28); if (hut) house(b, i + 2, lite); else tall(b, i + 1, KIND[i % 4], lite); } footprints.push([x - r, z - r, x + r, z - r, x + r, z + r, x - r, z + r]); }
   const mesh = [near, far].map((b, k) => { const m = new THREE.Mesh(b.done(), mats.vertex); m.name = 'mushrooms ' + (k ? 'far' : 'near'); m.castShadow = !k; m.receiveShadow = !k; group.add(m); return m; });
   for (const m of group.children) m.matrixAutoUpdate = false; const mid = at(STREET_LENGTH / 2, 0);
   return { group, footprints, spots, update: (e) => { let d = 1e9; for (let s = 0; s <= STREET_LENGTH; s += 12) { const [x, z] = at(s, 0); d = Math.min(d, Math.hypot(x - e.x, z - e.z, e.y - H(...mid) - 3)); } group.visible = d < 420; mesh[0].visible = d < 45; mesh[1].visible = !mesh[0].visible; }, stats: { near: near.p.length / 9, far: far.p.length / 9, n: spots.length } };
