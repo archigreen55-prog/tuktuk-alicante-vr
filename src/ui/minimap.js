@@ -36,6 +36,7 @@ export function drawCityMap(city) {
   };
   for (const r of city.roads) if (r.k !== 'pedestrian') road(r, 1.6, COL.roadEdge);
   for (const r of city.roads) road(r, 0, r.k === 'pedestrian' ? COL.ped : COL.road);
+  for (const r of city.footways || []) road(r, 0, COL.ped);
   return cv;
 }
 

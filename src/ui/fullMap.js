@@ -52,6 +52,10 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
       let p = roads.get(r.k); if (!p) roads.set(r.k, (p = new Path2D()));
       p.moveTo(r.p[0], r.p[1]); for (let i = 2; i < r.p.length; i += 2) p.lineTo(r.p[i], r.p[i + 1]);
     }
+    for (const r of city.footways || []) {   // the footpaths of src/city/real
+      let p = roads.get('pedestrian'); if (!p) roads.set('pedestrian', (p = new Path2D()));
+      p.moveTo(r.p[0], r.p[1]); for (let i = 2; i < r.p.length; i += 2) p.lineTo(r.p[i], r.p[i + 1]);
+    }
     const R = city.meta.rect;
     built = { sea, parks, plazas, buildings, roads, rect: R };
   }
