@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f0e13" />
+    <meta name="robots" content="noindex" />
+    <title>Знайди свій тук-тук</title>
+    <script type="module" crossorigin src="./find-jg9Zf0sA.js"></script>
+    <link rel="modulepreload" crossorigin href="./modulepreload-polyfill-DxF70BK8.js">
+    <link rel="stylesheet" crossorigin href="./find-CtDxOg9B.css">
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="cam" hidden>
+      <video id="video" playsinline muted></video>
+      <div id="zone"></div>
+      <div id="pin"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#tuk" /></svg><b id="pinText"></b><i></i></div>
+      <div id="edge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3l10 9-10 9z" /></svg></div>
+      <div id="strip" aria-hidden="true"></div>
+      <button id="fix" class="pill"></button>
+    </div>
+
+    <header id="top" hidden>
+      <span id="gps" class="chip"></span>
+      <span id="compass" class="chip"></span>
+      <button id="recentre" class="round" hidden><svg viewBox="0 0 24 24"><path d="M12 2l7 19-7-4-7 4z" /></svg></button>
+    </header>
+    <p id="hint" role="status" hidden></p>
+
+    <section id="panel" hidden>
+      <div class="lead">
+        <div id="dial" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 6l18 46-18-11-18 11z" /></svg></div>
+        <div>
+          <h1 id="say" aria-live="polite"></h1>
+          <p id="far"></p>
+        </div>
+      </div>
+      <p id="note"></p>
+      <div class="row">
+        <button id="view" class="main"></button>
+        <button id="show"></button>
+        <button id="more" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg></button>
+      </div>
+    </section>
+
+    <section id="intro">
+      <div class="langs" id="langs"></div>
+      <div class="art"><svg viewBox="0 0 64 56" aria-hidden="true"><use href="#tuk" /></svg></div>
+      <h1 id="iTitle"></h1>
+      <p id="iText"></p>
+      <ul id="iList"></ul>
+      <p id="iErr" role="alert"></p>
+      <button id="go" class="main"></button>
+      <button id="demo"></button>
+    </section>
+
+    <dialog id="menu"><h2 id="mTitle"></h2><div id="mList"></div><pre id="report"></pre></dialog>
+    <button id="flag" hidden><b></b><span></span></button>
+
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="tuk" viewBox="0 0 64 56">
+        <path d="M10 6h38q5 0 6 5l1 4H6l1-5q1-4 3-4z" fill="#ff5722" />
+        <path d="M11 15h3v14h-3zM33 15h3v14h-3z" fill="#24212d" />
+        <path d="M46 15h6l5 15h-5z" fill="#bfe6f5" />
+        <path d="M6 28h46l7 5q3 2 3 6v5H4V31q0-3 2-3z" fill="#ffc107" />
+        <path d="M14 22h15q3 0 3 3v6H14z" fill="#24212d" />
+        <circle cx="57" cy="37" r="2.6" fill="#fff" />
+        <circle cx="17" cy="45" r="8" fill="#0f0e13" /><circle cx="17" cy="45" r="3" fill="#a5a2b0" />
+        <circle cx="50" cy="45" r="8" fill="#0f0e13" /><circle cx="50" cy="45" r="3" fill="#a5a2b0" />
+      </symbol>
+    </svg>
+  </body>
+</html>
