@@ -335,7 +335,7 @@ world.finalize();
 // ---------- tuk-tuk ----------
 const tuk = createTukTuk({ version: VERSION });
 scene.add(tuk.group);
-const dressTuk = () => { tuk.setStyle(garage.style, garage.name); driver.setCostume(tuk.car === 'sleigh' ? 'santa' : null); };   // the player's own tuk-tuk (the garage)
+const dressTuk = () => { tuk.setStyle(garage.style, garage.name); driver.setCostume(tuk.car === 'sleigh' ? 'santa' : null); tourists.setSeats(tuk.seats); };   // the player's own tuk-tuk (the garage)
 const phys = new TukTukPhysics(world, city.start, bounds, terrain);
 const debugWalls = params.get('debug') === 'walls' ? new WallsDebug(scene, world, terrain, groundY) : null;   // ?debug=walls: what blocks the tuk-tuk (docs/plan-arcade-a2.md A.0)
 if (!phys.fits(phys.x, phys.z, phys.heading)) resetToRoad();

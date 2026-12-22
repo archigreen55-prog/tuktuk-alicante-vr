@@ -169,7 +169,7 @@ export function createRaceUi(api) {
     const b = el('div', 'body', null, panel);
     el('div', 'note', t('garage.earn'), b).style.margin = '2px 0 4px'; carRow(b); if (seen != null) { b.scrollTop = keep; return; }   // paint and parts come after the purchase
     classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
-    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
+    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'], blanco: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
     for (const k of STYLE_KEYS) {
       if (k === 'car' || fixed.includes(k)) continue;   // the sleigh has none of these, the tour tuk-tuk wears its own paint
       el('h3', null, t('garage.' + k), b); const colours = STYLE[k].every((o) => o.length > 1 || o[0] === 'none');

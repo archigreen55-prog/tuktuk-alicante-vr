@@ -130,6 +130,9 @@ export class Tourists {
   }
   set visible(v) { if (this.mesh) this.mesh.visible = v; }
 
+  // another vehicle: its own places (a row may sit closer to the next one)
+  setSeats(seats) { if (seats === this.seats) return; for (const f of this.figs) { f.seat = seats[Math.max(0, this.seats.indexOf(f.seat))]; if (f.state === 'seated') this.sit(f); } this.seats = seats; }
+
   standAt(f) {
     this.world.add(f.root);
     f.root.position.set(f.stand[0], this.groundY(f.stand[0], f.stand[1]), f.stand[1]);

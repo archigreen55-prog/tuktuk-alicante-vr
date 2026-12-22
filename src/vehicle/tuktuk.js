@@ -7,6 +7,7 @@ import { Dashboard } from '../ui/dashboard.js';
 import { TukStyle } from './tukStyle.js';
 import { buildShell, windscreen, finish, rbox, at, WHEEL_R, FRONT_Z } from './bodyShell.js';
 import { LIMO, limoDecals, limoGlass } from './limo.js';
+import { BLANCO, blancoGlass } from './blanco.js';
 import { MONSTER } from './otherCars.js';
 import { coarse } from './lod.js';
 import { carName } from './style.js';
@@ -70,7 +71,7 @@ function limb(a, b, r0, r1, sides = 12) {
 
 // The body is the same for everybody: built once, shared corners joined (a phone then shades about a quarter of the vertices), and copied for each
 // tuk-tuk, because the garage paints into the copy.
-const bases = {}, LIFT = { tuk: 0, monster: MONSTER.lift, sleigh: 0.1, limo: 0 }, ROLL = { tuk: WHEEL_R, monster: MONSTER.r, sleigh: 0.9, limo: LIMO.r };
+const bases = {}, LIFT = { tuk: 0, monster: MONSTER.lift, sleigh: 0.1, limo: 0, blanco: 0 }, ROLL = { tuk: WHEEL_R, monster: MONSTER.r, sleigh: 0.9, limo: LIMO.r, blanco: BLANCO.r };
 function bodyGeometry(car) {
   if (bases[car]) return { ...bases[car], geo: bases[car].geo.clone() };
   const shell = buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z, car }), sleigh = car === 'sleigh', trousers = sleigh ? 0xb5121f : C.trousers;
@@ -149,10 +150,10 @@ export function createTukTuk({ version = '', rival = false } = {}) {
     shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0;
     if (decals) { decals.removeFromParent(); decals.geometry.dispose(); decals.material.dispose(); decals = null; }
     if (car === 'limo') group.add(decals = limoDecals());
-    glass.geometry.dispose(); glass.geometry = car === 'limo' ? limoGlass() : windscreen(); glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
+    glass.geometry.dispose(); glass.geometry = car === 'limo' ? limoGlass() : car === 'blanco' ? blancoGlass() : windscreen(); glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : car === 'blanco' ? 0.88 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : car === 'blanco' ? 0.32 : 0.55;
     api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
   };
-  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name, locked = false) => { setCar(carName(style)); look.set(style, name, locked); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
+  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), get seats() { return car === 'blanco' ? BLANCO.seats : SEATS; }, setStyle: (style, name, locked = false) => { setCar(carName(style)); look.set(style, name, locked); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
   return api;
 }
 
