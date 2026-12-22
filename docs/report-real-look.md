@@ -60,6 +60,13 @@
 - `carvings.js`: різьблення намальоване кодом; той самий малюнок дає висоту рельєфу, тож воно об'ємне.
 - Зразки з Wikimedia Commons: Diego Delso, «Basílica de Santa María, Alicante, 2014-07-04, DD 41» (CC BY-SA 3.0); Varondán, «Mercado Central de Alicante 03» (CC BY-SA 4.0); Zarateman, «Alicante - Mercado Central 1» (CC0); Joanbanjo, «Mercat Central d'Alacant, cos lateral» і «façana posterior», «Església de santa Maria d'Alacant per darrere» (CC BY-SA 3.0). Файлів фото в грі немає.
 
+## Teatro Principal і собор San Nicolás (22.12.2026)
+
+- `theatre.js` (way/264946784): портик із шести колон, фронтон, бічні стіни, сценічна вежа. `cathedral.js` (way/83998999, клуатр relation/1256494): західний фасад із порталом і написами, південний портал, контрфорси, купол, дзвіниця, каплиця Причастя.
+- Розміри зняті з фото на око. Умовне: північна стіна собору, клуатр, будинки капітулу поруч із каплицею, форма даху апсиди; південний портал повторює західний.
+- Поруч у `low` на 4 % більше трикутників (з тінями).
+- Зразки з Wikimedia Commons: Varondán, «Teatro Principal, Alicante 01» (CC BY-SA 4.0); Zarateman, «Alicante - Teatro Principal 1», «3» (CC0); Joanbanjo, «Lateral del teatre Principal, Alacant», «Part posterior del teatre Principal, Alacant»; Fernando, «Alicante Cocathedral 2021 - west façade» (CC BY-SA 4.0); PiotrMig, «Alacant co-cathedral» (CC BY-SA 4.0); Joanbanjo, «Vista de la cocatedral de sant Nicolau des del parc de l'Ereta, Alacant» (CC BY-SA 4.0), «Portalada de la cocatedral de sant Nicolau de Bari, Alacant» (CC BY-SA 3.0).
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
