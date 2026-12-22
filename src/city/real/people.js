@@ -109,13 +109,13 @@ void limbs(inout vec3 p, inout vec3 n) {
   const still = list.filter((p) => !p.walk); for (const p of still) put(p, p.x, p.y, p.z, p.r);
   const lerpAxis = (s, t) => { const i = Math.max(0, Math.min(axis.length - 2, Math.floor(s))), f = s - i, a = axis.at(i, t), b = axis.at(i + 1, t); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
   // dt s; tx, tz: the tuk-tuk; walkers within a few metres hurry away from it, towards the houses
-  function tick(dt, tx, tz) {
+  function tick(dt, tx, tz, reach = 5) {   // reach: how near he may come before they jump aside (a man on foot: nearly touching)
     dt = Math.min(dt, 0.1); time.value += dt;
     for (const p of walkers) {
       p.s += p.dir * p.speed * dt; if (p.s > axis.length - 4) p.dir = -1; else if (p.s < 3) p.dir = 1;
       const lane = LANE[p.dir * p.side > 0 ? 0 : 1] + p.off; p.t = p.t === null ? lane : p.t + (lane - p.t) * Math.min(1, dt * 1.5);
       const i = Math.round(p.s), n = axis.n[i], base = lerpAxis(p.s, p.side * p.t), dx = base[0] - tx, dz = base[1] - tz;
-      if (Math.hypot(dx, dz) < 5) {   // the point is judged in the lane, the way out is across the street, away from the tuk-tuk
+      if (Math.hypot(dx, dz) < reach) {   // the point is judged in the lane, the way out is across the street, away from the tuk-tuk
         const across = (dx * n[0] + dz * n[1]) * p.side, along = Math.abs(dx * n[1] - dz * n[0]);
         const want = along < 3.2 && Math.abs(across) < 2.2 ? (across > -0.6 ? 2.2 - across : -2.2 - across) : 0; if (want) startHop(p); p.dodge += (want - p.dodge) * Math.min(1, dt * 7);
       } else p.dodge += -p.dodge * Math.min(1, dt * 1.2);
@@ -125,7 +125,7 @@ void limbs(inout vec3 p, inout vec3 n) {
       const y = H(x, z) + p.lift; put(p, x, y + hop(p, dt), z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.015, z));
     }
     // guests at the tables and on the benches jump up on the spot
-    for (const p of still) if (p.hop > 0 || p.calm > 0 || (Math.abs(p.x - tx) < 3.4 && Math.abs(p.z - tz) < 3.4)) { if (!(p.calm > 0)) startHop(p); put(p, p.x, p.y + hop(p, dt), p.z, p.r); }
+    for (const p of still) if (p.hop > 0 || p.calm > 0 || (reach > 3 && Math.abs(p.x - tx) < 3.4 && Math.abs(p.z - tz) < 3.4)) { if (!(p.calm > 0)) startHop(p); put(p, p.x, p.y + hop(p, dt), p.z, p.r); }
     for (const m of group.children) m.instanceMatrix.needsUpdate = true;
   }
   // the roaming crowd: pavement pieces on a 60 m grid; whoever is left behind appears again further along the streets
@@ -136,7 +136,7 @@ void limbs(inout vec3 p, inout vec3 n) {
     for (let n = 0; n < 12; n++) { const a = rnd() * 6.283, d = min + rnd() * (RMAX - min), L = grid.get(Math.floor((tx + Math.cos(a) * d) / 60) + ',' + Math.floor((tz + Math.sin(a) * d) / 60)); if (!L) continue; const q = L[Math.floor(rnd() * L.length)], s = rnd() * q.l, x = q.x + q.ux * s, z = q.z + q.uz * s, e = Math.hypot(x - tx, z - tz); if (e < min || e > RMAX + 10 || q.n > q.l / 11 || !roam.free(x, z) || !roam.dry(x, z, q.id)) continue; if (p.seg) p.seg.n--; q.n++; Object.assign(p, { seg: q, s, dir: rnd() < 0.5 ? 1 : -1, x, z, dodge: 0, turn: null, wait: 0 }); return true; }
     return false;
   }
-  function tickRoam(dt, tx, tz) {
+  function tickRoam(dt, tx, tz, reach = 5) {
     dt = Math.min(dt, 0.1); time.value += dt; let lost = 0; for (const p of walkers) if (!p.seg || Math.hypot(p.x - tx, p.z - tz) > RMAX + 15) lost++; const first = lost > walkers.length / 2;   // the start, or a jump to another place
     for (const p of walkers) {
       if (!p.seg || Math.hypot(p.x - tx, p.z - tz) > RMAX + 15) { if (!spawn(p, tx, tz, first ? 8 : RMAX * 0.5)) { if (p.seg) p.seg.n--; p.seg = null; p.x = tx; p.z = tz; put(p, 0, -50, 0, 0); blob.setMatrixAt(p.blob, M.makeTranslation(0, -50, 0)); continue; } }
@@ -145,7 +145,7 @@ void limbs(inout vec3 p, inout vec3 n) {
       let x = q.x + q.ux * p.s, z = q.z + q.uz * p.s; const fx = x + q.ux * p.dir * 0.5, fz = z + q.uz * p.dir * 0.5;   // a wall ahead, or another carriageway (side streets are crossed at the ends of a piece)
       if (!roam.free(fx, fz) || (p.s > 10 && p.s < q.l - 10 && !roam.dry(fx, fz, q.id))) { p.dir *= -1; p.s = Math.max(0, Math.min(q.l, p.s + p.dir * p.speed * dt * 2)); }
       const nx = -q.uz * q.sd, nz = q.ux * q.sd, dx = x - tx, dz = z - tz;   // n: from the road to the houses
-      if (Math.hypot(dx, dz) < 5) { const across = dx * nx + dz * nz, along = Math.abs(dx * q.ux + dz * q.uz), want = along < 3.2 && Math.abs(across) < 2 ? (across > -0.6 && roam.free(x + nx * (2 - across), z + nz * (2 - across)) ? 2 - across : -2 - across) : 0; if (want) startHop(p); p.dodge += (want - p.dodge) * Math.min(1, dt * 7); } else p.dodge -= p.dodge * Math.min(1, dt * 1.2);
+      if (Math.hypot(dx, dz) < reach) { const across = dx * nx + dz * nz, along = Math.abs(dx * q.ux + dz * q.uz), want = along < 3.2 && Math.abs(across) < 2 ? (across > -0.6 && roam.free(x + nx * (2 - across), z + nz * (2 - across)) ? 2 - across : -2 - across) : 0; if (want) startHop(p); p.dodge += (want - p.dodge) * Math.min(1, dt * 7); } else p.dodge -= p.dodge * Math.min(1, dt * 1.2);
       x += nx * p.dodge; z += nz * p.dodge; p.x = x; p.z = z; const want = Math.atan2(q.ux * p.dir, q.uz * p.dir); let d = p.turn === null ? 0 : want - p.turn; d = Math.atan2(Math.sin(d), Math.cos(d)); p.turn = p.turn === null ? want : p.turn + d * Math.min(1, dt * 4);
       const y = H(x, z) + 0.05; put(p, x, y + hop(p, dt), z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.02, z));
     }

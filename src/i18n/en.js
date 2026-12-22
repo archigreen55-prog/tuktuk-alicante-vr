@@ -155,4 +155,6 @@ export default {
   'garage.neon.none': 'No neon', 'garage.neon.cyan': 'Cyan', 'garage.neon.magenta': 'Magenta', 'garage.neon.lime': 'Green', 'garage.neon.amber': 'Amber',
   'garage.topper.none': 'Nothing', 'garage.topper.taxi': 'Taxi', 'garage.topper.surf': 'Surfboard', 'garage.topper.speakers': 'Speakers', 'garage.topper.garland': 'Lights', 'garage.topper.santa': 'Santa hat',
   'garage.rims.black': 'Black', 'garage.rims.chrome': 'Chrome', 'garage.rims.gold': 'Gold', 'garage.rims.red': 'Red', 'garage.rims.white': 'White',
+  // on foot and the jetpack (0.26.0)
+  'ft.out': 'Get out', 'ft.in': 'Get in the tuk-tuk', 'ft.call': 'Call the tuk-tuk', 'ft.jump': 'jump / jetpack', 'ft.up': 'up', 'ft.down': 'down', 'ft.run': 'run', 'ft.turbo': 'turbo', 'ft.noRoom': 'No room to get out here. Drive on a little', 'ft.came': 'The tuk-tuk is here', 'ft.cameAt': 'The tuk-tuk waits on the road, {v} m', 'ft.hintPhone': 'Hold ▲ to fly with the jetpack', 'ft.hintPc': 'Hold Space to fly with the jetpack', 'ft.keys': 'W A S D: walk · mouse: look around · Space: jump, hold: jetpack · Q: down · Shift: faster',
 };
