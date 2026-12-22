@@ -10,6 +10,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { torso, pelvis, head, limb, hand } from './figureKit.js';
 
 export const LOOKS = {
+  santa: { skin: 0xf0b896, shirt: 0xc1121f, trousers: 0xb5121f, hair: 0xf7f5f0, hat: 'santa', hatColor: 0xc1121f, beard: true, longSleeves: true, belt: true },
   racer: { skin: 0xf1c27d, shirt: 0x1f6b45, vest: 0xf2c230, trousers: 0x3a4250, hair: 0x1a1a1a, hat: 'helmet', hatColor: 0xf8f8f2, longSleeves: true },
   taxi: { skin: 0xc68642, shirt: 0xf8f8f2, trousers: 0x3a4250, hair: 0x2b1d14, hat: 'cap', hatColor: 0x1d3557, glasses: true, moustache: true },
 };
@@ -79,7 +80,10 @@ export class Driver {
     this.sc = { S: new THREE.Vector3(), d: new THREE.Vector3(), h: new THREE.Vector3(), E: new THREE.Vector3(), T: new THREE.Vector3(), u: new THREE.Vector3(), q: new THREE.Quaternion(), qp: new THREE.Quaternion() };   // scratch of reach()
     this.setLook('taxi');   // the taxi driver until a Crazy Tuk run starts (main.js switches the looks)
   }
+  // costume: a look that replaces every other one (Santa in his sleigh)
+  setCostume(name) { this.costume = name; this.setLook(this.asked || 'taxi'); }
   setLook(name) {
+    this.asked = name; name = this.costume || name;
     if (this.look === name) return;
     this.look = name;
     if (this.mesh) { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.mesh.skeleton.dispose(); }

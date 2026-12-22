@@ -52,6 +52,7 @@ export default {
   'set.vibration': 'Vibration (hits, nitro)', 'set.lookReturn': 'The view returns forward by itself', 'set.language': 'Language',
   // ---- phone interface: menu
   'ph.newTour': 'New tour', 'ph.freeRide': 'Free ride', 'ph.more': '↓ more settings', 'ph.install': 'Install as an app',
+  'ph.fsNo': 'No full screen here. Open the game in Chrome.',
   'ph.fsBlocked': 'Full screen is not available here: {why}. Open the game in Chrome itself (⋮ → “Open in Chrome”) or add it to the home screen (⋮ → “Add to Home screen” / “Install app”).',
   'ph.pause': 'Pause', 'ph.resume': 'Resume ▶', 'ph.map': 'Full-screen map', 'ph.resetRoad': 'Back onto the road', 'ph.resetSureTour': 'Sure? In the tour −10 mood', 'ph.resetSure': 'Sure? Tap again',
   'ph.recenter': 'Re-centre the view', 'ph.restartTour': 'Restart the tour', 'ph.restartRun': 'Restart the run', 'ph.crazy': 'Crazy Tuk', 'ph.editor': 'Level editor', 'ph.sounds': 'Sounds',
@@ -148,6 +149,9 @@ export default {
   'race.share': 'Challenge a friend', 'race.shareNote': 'Your friend gets a link and races your run.', 'race.copied': 'Link copied. Paste it into the chat with your friend.', 'race.copyByHand': 'Copy this link and send it to your friend:',
   'race.shareText': '{n} challenges you to a tuk-tuk race in Alicante: {tr}, {s}. Beat it!', 'race.again': 'Again', 'race.rematch': 'Hand the phone to a friend', 'race.menu': 'Main menu', 'race.invite': '{n} challenges you: {tr}, {s}', 'race.take': 'Accept', 'race.unavailable': 'The races did not load',
   'garage.title': 'Garage', 'garage.name': 'Name on the plate', 'garage.body': 'Body', 'garage.roof': 'Roof', 'garage.livery': 'Livery', 'garage.neon': 'Neon', 'garage.topper': 'On the roof', 'garage.rims': 'Rims', 'garage.tuning': 'Upgrades', 'garage.max': 'Maximum', 'garage.earn': 'You earn money in the races and in Crazy Tuk.',
+  'garage.car': 'Vehicle', 'garage.car.tuk': 'Tuk-tuk', 'garage.car.monster': 'Monster tuk', 'garage.car.sleigh': 'Santa’s sleigh', 'garage.carBuy': 'Buy “{n}” for {p}',
+  'garage.car.tuk.d': 'The Alicante classic', 'garage.car.monster.d': 'Climbs steep slopes and does not mind leaving the road', 'garage.car.sleigh.d': 'A Christmas present: two reindeer and Santa at the reins',
+  'ride.sick': '🤢 The drifting made a passenger sick!', 'ride.jump': '🏃 A passenger jumped out!', 'ride.back': '😂 He is back: “Again!”',
   'garage.up.motor': 'Engine', 'garage.up.motor.d': '+3 km/h and quicker off the line', 'garage.up.nitro': 'Nitro', 'garage.up.nitro.d': 'Another +5 km/h on nitro, the tank lasts longer', 'garage.up.tyres': 'Tyres', 'garage.up.tyres.d': 'tighter corners, better brakes',
   'garage.body.yellow': 'Yellow', 'garage.body.red': 'Red', 'garage.body.turquoise': 'Turquoise', 'garage.body.pink': 'Pink', 'garage.body.blue': 'Blue', 'garage.body.orange': 'Orange', 'garage.body.white': 'White', 'garage.body.black': 'Black', 'garage.body.lime': 'Lime', 'garage.body.violet': 'Violet',
   'garage.roof.green': 'Green', 'garage.roof.white': 'White', 'garage.roof.black': 'Black', 'garage.roof.red': 'Red', 'garage.roof.blue': 'Blue', 'garage.roof.yellow': 'Yellow', 'garage.roof.pink': 'Pink',

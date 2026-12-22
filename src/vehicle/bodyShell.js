@@ -2,10 +2,11 @@
 // bows with a scalloped fringe, chrome, spoked wheels. All of it is drawn by code into a list of coloured parts; tuktuk.js merges them into one mesh.
 // The frame: metres, forward = -z, the ground at y = 0. The seats, the bar, the pedal and the dashboard keep their old places (tuktuk.js).
 import * as THREE from 'three';
+import { monsterParts, sleighParts } from './otherCars.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const HP = Math.PI / 2, V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
-export const WHEEL_R = 0.27, FRONT_Z = -1.27, SLOT = { body: 1, lower: 2, roof: 3, rim: 4 }, PART = { front: 1, rear: 2, steer: 3 };
+export const WHEEL_R = 0.27, FRONT_Z = -1.27, SLOT = { body: 1, lower: 2, roof: 3, rim: 4 }, PART = { front: 1, rear: 2, steer: 3, legF: 4, legH: 5 };
 
 // a part ready to merge. o: { shine, glow, part, slot, pedal: number | (x, y, z) => number, m: Matrix4 }
 export function finish(geo, color, o = {}) {
@@ -21,11 +22,11 @@ export function finish(geo, color, o = {}) {
 }
 export const at = (x, y, z, rx = 0, ry = 0, rz = 0) => new THREE.Matrix4().compose(V(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), V(1, 1, 1));
 export const rbox = (w, h, d, r = 0.02, s = 1) => new RoundedBoxGeometry(w, h, d, s, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3));
-const cyl = (r0, r1, h, n = 16) => new THREE.CylinderGeometry(r1, r0, h, n);
-const pipe = (pts, r, n = 14, s = 7) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), n, r, s);
+export const cyl = (r0, r1, h, n = 16) => new THREE.CylinderGeometry(r1, r0, h, n);
+export const pipe = (pts, r, n = 14, s = 7) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => V(...p))), n, r, s);
 
 // a skin over rows of points (every row the same length), smooth; flip: the other face is the outer one
-function skin(rows, flip) {
+export function skin(rows, flip) {
   const w = rows[0].length, pos = [], idx = []; for (const r of rows) for (const p of r) pos.push(p[0], p[1], p[2]);
   for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < w - 1; j++) { const a = i * w + j, b = a + 1, c = a + w, d = c + 1; if (flip) idx.push(a, b, c, b, d, c); else idx.push(a, c, b, b, c, d); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
@@ -33,15 +34,20 @@ function skin(rows, flip) {
 
 const C = { frame: 0x1d1e20, chrome: 0xe4e8ec, tire: 0x17181a, wall: 0xe9e4d8, floor: 0x37393c, under: 0x141517, leather: 0x6b3a22, piping: 0xe8dcc4, lamp: 0xfff1cf, tail: 0xc4120e, amber: 0xf08a12, lining: 0xd9ceb4, fringe: 0xf3ead4 };
 
-// slots: { body, bodyDark, roof, rim } factory colours; ext: m the body is longer than the short one; benches: z of the passenger benches
-export function buildShell({ slots, ext, benches }) {
+// slots: { body, bodyDark, roof, rim } factory colours; ext: m the body is longer than the short one; benches: z of the passenger benches; car: 'tuk' | 'monster' | 'sleigh'
+export function buildShell({ slots, ext, benches, car = 'tuk' }) {
   const P = [], add = (g, c, o) => P.push(finish(g, c, o)), paint = { shine: 0.5, slot: SLOT.body }, low = { shine: 0.5, slot: SLOT.lower }, chrome = { shine: 1 };
   const REAR = 1.48 + ext, wz = 0.98 + ext * 0.55;
 
+  const sleigh = car === 'sleigh', small = car === 'tuk'; let hubs = null;
+
   // ---------- floor and underside ----------
   add(rbox(1.24, 0.09, 2.2 + ext, 0.03, 1), C.floor, { m: at(0, 0.365, 0.35 + ext / 2) });
+  if (sleigh) hubs = sleighParts(P, { slots, REAR, gift: benches[0] }); else roofed();
+
+  function roofed() {
   add(rbox(0.8, 0.12, 2 + ext, 0.03, 1), C.under, { m: at(0, 0.27, 0.45 + ext / 2) });
-  add(cyl(0.03, 0.03, 1.2, 8), C.under, { m: at(0, WHEEL_R, wz, 0, 0, HP) });
+  if (small) add(cyl(0.03, 0.03, 1.2, 8), C.under, { m: at(0, WHEEL_R, wz, 0, 0, HP) });
 
   // ---------- the nose: an outline seen from above, taken from the bottom to the top ----------
   {
@@ -68,15 +74,15 @@ export function buildShell({ slots, ext, benches }) {
   }
   for (let i = 0; i < 3; i++) add(rbox(0.26 - i * 0.03, 0.013, 0.02, 0.006, 1), C.chrome, { ...chrome, m: at(0, 0.655 - i * 0.032, nose(0.65) - 0.006) });
   // front bumper
-  add(pipe([[-0.47, 0.44, -1.06], [-0.36, 0.44, -1.24], [-0.2, 0.44, -1.36], [0, 0.44, -1.395], [0.2, 0.44, -1.36], [0.36, 0.44, -1.24], [0.47, 0.44, -1.06]], 0.02, 30, 8), C.chrome, chrome);
+  if (small) add(pipe([[-0.47, 0.44, -1.06], [-0.36, 0.44, -1.24], [-0.2, 0.44, -1.36], [0, 0.44, -1.395], [0.2, 0.44, -1.36], [0.36, 0.44, -1.24], [0.47, 0.44, -1.06]], 0.02, 30, 8), C.chrome, chrome);
 
   // ---------- mudguards: an arch over a wheel ----------
   const guard = (x, z, w, r, a0, a1, opt, color) => {
     const rows = [], n = 18; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n, row = []; for (let j = 0; j <= 8; j++) { const u = j / 4 - 1, q = r - 0.055 * Math.abs(u) ** 3; row.push([x + u * w / 2, WHEEL_R + q * Math.sin(a), z - q * Math.cos(a)]); } rows.push(row); }
     add(skin(rows, false), color, opt); add(skin(rows.map((q) => q.map(([X, Y, Z]) => [X, WHEEL_R + (Y - WHEEL_R) * 0.97, z + (Z - z) * 0.97])), true), C.under, {});
   };
-  guard(0, -1.08, 0.27, 0.325, -0.1, Math.PI * 0.98, low, slots.bodyDark);
-  for (const s of [-1, 1]) {
+  if (small) guard(0, -1.08, 0.27, 0.325, -0.1, Math.PI * 0.98, low, slots.bodyDark);
+  if (small) for (const s of [-1, 1]) {
     guard(s * 0.655, wz, 0.2, 0.345, -0.12, Math.PI + 0.12, low, slots.bodyDark);
     add(new THREE.CircleGeometry(0.33, 20, 0, Math.PI), C.under, { m: at(s * 0.682, WHEEL_R + 0.01, wz, 0, s * HP) });   // the dark well behind the wheel
   }
@@ -138,10 +144,12 @@ export function buildShell({ slots, ext, benches }) {
     for (let i = 0; i <= bows; i++) { const z = Math.min(z1 - 0.03, Math.max(z0 + 0.03, z0 + (z1 - z0) * i / bows)); add(pipe([-0.7, -0.5, -0.25, 0, 0.25, 0.5, 0.7].map((x) => [x, surf(x, z, -0.036), z]), 0.011, 16, 5), C.frame, bar); }
   }
 
+  }   // roofed
+
   // ---------- seats: leather with sewn pleats and a light piping ----------
-  const seat = (w, z, depth, backH, n, y = 0.66) => {
+  const hide = sleigh ? 0x7d1420 : C.leather, seat = (w, z, depth, backH, n, y = 0.66) => {
     const q = w / n;
-    for (let i = 0; i < n; i++) { const x = -w / 2 + q * (i + 0.5); add(rbox(q - 0.004, 0.14, depth, 0.035), C.leather, { shine: 0.1, m: at(x, y, z) }); add(rbox(q - 0.004, backH, 0.1, 0.035), C.leather, { shine: 0.1, m: at(x, y + 0.08 + backH / 2, z + depth / 2 + 0.07, -0.12) }); }
+    for (let i = 0; i < n; i++) { const x = -w / 2 + q * (i + 0.5); add(rbox(q - 0.004, 0.14, depth, 0.035), hide, { shine: 0.1, m: at(x, y, z) }); add(rbox(q - 0.004, backH, 0.1, 0.035), hide, { shine: 0.1, m: at(x, y + 0.08 + backH / 2, z + depth / 2 + 0.07, -0.12) }); }
     add(pipe([[-w / 2 + 0.03, y + 0.07 + backH, z + depth / 2 + 0.035 + backH * 0.06], [w / 2 - 0.03, y + 0.07 + backH, z + depth / 2 + 0.035 + backH * 0.06]], 0.012, 4, 6), C.piping, {});
     add(pipe([[-w / 2 + 0.03, y + 0.05, z - depth / 2 + 0.005], [w / 2 - 0.03, y + 0.05, z - depth / 2 + 0.005]], 0.01, 4, 6), C.piping, {});
   };
@@ -162,6 +170,8 @@ export function buildShell({ slots, ext, benches }) {
       put(new THREE.SphereGeometry(0.045, 14, 5, 0, Math.PI * 2, 0, HP).scale(1, 0.6, 1).rotateX(s > 0 ? 0 : Math.PI).translate(0, s * 0.052, 0), C.chrome, { shine: 1 });
     }
   };
+  if (car === 'monster') hubs = monsterParts(P, { slots, REAR });
+  if (!small) return { parts: P, ...hubs };
   wheel(0, -1.08, PART.front); wheel(-0.65, wz, PART.rear); wheel(0.65, wz, PART.rear);
   for (const s of [-1, 1]) add(pipe([[s * 0.11, WHEEL_R, -1.08], [s * 0.115, 0.45, -1.04], [s * 0.05, 0.6, -0.98]], 0.018, 8, 6), C.chrome, { shine: 1, part: PART.steer });
   return { parts: P, hubFront: V(0, WHEEL_R, -1.08), hubRear: V(0, WHEEL_R, wz), rear: REAR };

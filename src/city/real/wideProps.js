@@ -10,7 +10,7 @@ import { propGeometry, lampPost, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
 import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
 
-const CELL = 80, SIZE = { lamp: 160, palm: 120, palmFar: 120, tree: 110 };   // m, the square cells of a layer (sparse layers: larger cells, fewer draw calls)
+const CELL = 80, SIZE = { lamp: 160, palm: 80, palmFar: 80, tree: 80, treeFar: 80 };   // m, the square cells of a layer (sparse layers: larger cells, fewer draw calls)
 const sizeOf = (layer) => SIZE[layer] || CELL;
 class Cells {   // name -> cell -> list of { m: Matrix4, c: Color }
   constructor() { this.map = new Map(); }
@@ -63,7 +63,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // awnings over the real cafés and shops (shops.js)
   shops.forEach((s, i) => { if (!awningOf(s, i)) return; Z.set(s.nx, 0, s.nz); X.crossVectors(Y, Z); B.makeBasis(X, Y, Z); const y = s.y + Math.min(3.05, s.h - 0.95) + 0.02; cells.add('awning', s.x, s.z, new THREE.Matrix4().compose(P.set(s.x + s.nx * 0.04, y, s.z + s.nz * 0.04), Q.setFromRotationMatrix(B), S.set(Math.min(s.w - 0.1, 4.8), 1, 1)), AWN[Math.floor(rand(i * 5 + 1) * 4)]); });
   // ---------- along the streets ----------
-  const put = (layer, x, z, r, s, y = H(x, z), c = null) => cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(s)), c);
+  const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(s)), c); };
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
   const okay = (x, z) => x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
   const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
@@ -99,7 +99,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
   const E = esplanadeGeometry(), L = lampPost(), C = lucerosGeometry(G.palm.leaves);
   const wide = { topiary: [[[C.topiary, mats.leaf], [C.topiaryCore, mats.vertex, false]], 160 * D], cycas: [[[C.cycas, mats.frond]], 110 * D], hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D],
-    box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
+    box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 55], treeFar: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 230 * D, 55], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], low ? 340 : 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
     const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer]; counts[layer] = (counts[layer] || 0) + list.length;

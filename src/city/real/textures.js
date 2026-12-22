@@ -141,7 +141,7 @@ export function frondTexture() {
   const c = canvas(256, 1024), g = c.getContext('2d');
   for (let i = 0; i < 64; i++) for (const s of [-1, 1]) {
     const t = i / 64, y = 1010 - t * 990, l = 122 * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.12)), 0.6), v = 0.6 + 0.5 * rand(i * 2 + (s > 0 ? 1 : 0));
-    g.strokeStyle = `rgb(${92 * v},${112 * v},${50 * v})`; g.lineWidth = 6.5; g.beginPath(); g.moveTo(128, y); g.quadraticCurveTo(128 + s * l * 0.6, y - 26, 128 + s * l, y - 62); g.stroke();
+    g.strokeStyle = `rgb(${116 * v},${126 * v},${56 * v})`; g.lineWidth = 8.5; g.beginPath(); g.moveTo(128, y); g.quadraticCurveTo(128 + s * l * 0.6, y - 26, 128 + s * l, y - 62); g.stroke();
   }
   g.strokeStyle = '#8c8450'; g.lineWidth = 9; g.beginPath(); g.moveTo(128, 1024); g.lineTo(128, 30); g.stroke();
   return tex(c, { srgb: true, repeat: false });

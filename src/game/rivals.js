@@ -20,7 +20,7 @@ export class Rivals {
     this.clear();
     this.cars = rivals.map((r) => {
       const tuk = createTukTuk({ rival: true }); tuk.setStyle(r.style, r.name);
-      const driver = new Driver(tuk.group, tuk.handlebar); driver.setLook('racer');
+      const driver = new Driver(tuk.group, tuk.handlebar); driver.costume = tuk.car === 'sleigh' ? 'santa' : null; driver.setLook('racer');
       const tag = label(r.name || '?', r.kind === 'friend'); tuk.group.add(tag);
       // a friend's recording cannot be touched: see-through, so it is clear that one drives through it
       if (r.kind === 'friend') tuk.group.traverse((o) => { if (o.isMesh) { o.material.transparent = true; o.material.opacity *= 0.45; o.material.depthWrite = false; } });
@@ -32,7 +32,7 @@ export class Rivals {
     const G = this.groundY;
     for (const c of this.cars) {
       const { r } = c; if (r.live && (!r.seen || r.gone)) { c.tuk.group.visible = false; continue; }
-      const n = Math.sin(r.h), k = Math.cos(r.h), y = G(r.x, r.z);
+      const n = Math.sin(r.h), k = Math.cos(r.h), y = G(r.x, r.z) + c.tuk.lift;
       const pitch = Math.max(-0.21, Math.min(0.21, Math.atan2(G(r.x - n * 1.1, r.z - k * 1.1) - G(r.x + n * 1.5, r.z + k * 1.5), 2.6)));
       const roll = Math.max(-0.09, Math.min(0.09, Math.atan2(G(r.x - k * 0.62, r.z + n * 0.62) - G(r.x + k * 0.62, r.z - n * 0.62), 1.24)));
       const f = c.first ? 1 : 1 - Math.exp(-dt / 0.2); c.first = false;
@@ -40,15 +40,15 @@ export class Rivals {
       const dh = Math.atan2(Math.sin(r.h - c.h), Math.cos(r.h - c.h)); c.h = r.h; c.yaw += ((dt > 0 ? dh / dt : 0) - c.yaw) * (1 - Math.exp(-dt * 6));
       c.tuk.group.position.set(r.x, y, r.z); c.tuk.group.rotation.set(c.pitch, r.h, -c.roll, 'YXZ');
       if (r.tip.phi) { const [side, up] = tipShift(r.tip.phi); c.tuk.group.rotation.z -= r.tip.phi; c.tuk.group.position.x += k * side; c.tuk.group.position.z -= n * side; c.tuk.group.position.y += up; }
-      const dist = Math.hypot(cam.x - r.x, cam.z - r.z), near = dist < 60;
+      const dist = Math.hypot(cam.x - r.x, cam.z - r.z), near = (dist < (c.far ? 13 : 16) || c.new !== false); c.new = false; c.far = !near; c.tuk.setFar(c.far);
       c.tuk.group.visible = dist < 500; c.tag.visible = dist < 140; { const q = Math.max(1, dist / 14); c.tag.scale.set(2.6 * q, 0.65 * q, 1); c.tag.position.y = 2.65 + 0.35 * q; }
       c.tuk.handlebar.steer.rotation.y = Math.max(-0.5, Math.min(0.5, c.yaw * 0.6));
-      c.tuk.roll(r.v * dt);
+      c.tuk.roll(r.v * dt, dt);
       if (near) { c.driver.setRide(-c.yaw * r.v, 0, r.v * 3.6, 0, false); c.driver.update(dt); }
     }
   }
   clear() {
-    for (const c of this.cars) { this.scene.remove(c.tuk.group); c.tuk.group.traverse((o) => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.material.map && (o.isSprite || o.userData.own)) o.material.map.dispose(); o.material.dispose(); } if (o.skeleton) o.skeleton.dispose(); }); }
+    for (const c of this.cars) { this.scene.remove(c.tuk.group); c.tuk.dispose(); c.tuk.group.traverse((o) => { if (o.geometry && !o.isSprite) o.geometry.dispose(); if (o.material) { if (o.material.map && (o.isSprite || o.userData.own)) o.material.map.dispose(); o.material.dispose(); } if (o.skeleton) o.skeleton.dispose(); }); }
     this.cars = [];
   }
 }
