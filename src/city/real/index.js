@@ -11,6 +11,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import * as TX from './textures.js';
 import { Quads, buildingFacades, Axis, levelTerrain, buildStreet, ROAD_HALF, KERB } from './street.js';
 import { buildProps } from './props.js';
+import { buildPeople } from './people.js';
 import { pairs } from '../geo.js';
 
 const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 112], [210, 86], [208, 81], [196, 56], [181, 21], [161, -24], [150, -46]];
@@ -94,6 +95,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   envScene.add(new THREE.Mesh(new THREE.CircleGeometry(60, 24).rotateX(-Math.PI / 2).translate(0, -29, 0), new THREE.MeshBasicMaterial({ color: 0x4a4540 })));
   const env = pm.fromScene(envScene, 0.02, 0.1, 2000).texture; for (const m of Object.values(mats)) if (m.isMeshStandardMaterial) { m.envMap = env; m.envMapIntensity *= T.env; }   // not scene.environment: the city's Lambert materials would mirror it
   if (U.showSunDisc) U.showSunDisc.value = 1;
+  const people = buildPeople({ axis, H: groundY, street, tables: props.tables, benches: props.benches, roadHalf: ROAD_HALF, kerb: KERB, low, env, envIntensity: T.env }); scene.add(people.group);
   sky.name = 'real sky'; sky.renderOrder = -30; sky.frustumCulled = false; sky.material.depthTest = false; const skyGroup = new THREE.Group(); skyGroup.renderOrder = -100; skyGroup.add(sky); scene.add(skyGroup);   // before the ground group (-21) scene.background = null;
   scene.fog.color.set(T.fog[0]); scene.fog.near = T.fog[1]; scene.fog.far = T.fog[2];
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = T.exposure;
@@ -113,5 +115,5 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     if (composer.renderTarget1.width !== size.x || composer.renderTarget1.height !== size.y) composer.setSize(size.x, size.y);
     composer.passes[0].camera = camera; composer.render();
   }
-  return { render, update, footprints: props.footprints, stats: { ...stats, tris: Math.round(tris), ...props.counts, low, ms: Math.round(performance.now() - t0) } };
+  return { render, update, people, tick: people.tick, footprints: props.footprints, stats: { ...stats, tris: Math.round(tris), ...props.counts, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
 }

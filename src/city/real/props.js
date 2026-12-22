@@ -92,5 +92,5 @@ export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low })
   const palms = []; for (let i = 0; i < city.palms.length; i += 2) if (axis.near(city.palms[i], city.palms[i + 1]).d < palmDist) palms.push({ x: city.palms[i], z: city.palms[i + 1], y: H(city.palms[i], city.palms[i + 1]), r: rand(i) * 6, s: 0.85 + rand(i + 1) * 0.4 });
   const D = palm(low ? 26 : 44, low ? 4 : 6), cells = new Map(); for (const p of palms) { const k = Math.floor(p.x / 150) + ',' + Math.floor(p.z / 150); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
   for (const list of cells.values()) place([[D.wood, mats.palmbark], [D.leaves, mats.frond]], list, 'palms');
-  return { group, palmDist, footprints, lamps, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length, palms: palms.length } };
+  return { group, palmDist, footprints, lamps, tables, benches, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length, palms: palms.length } };
 }

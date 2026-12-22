@@ -1091,6 +1091,7 @@ function frame(now, xrFrame) {
   }
   comfort.update(frameDt, phys, Math.max(impact, verge), (inVR || vignetteOnDesktop) && camMode === 'cockpit', cab.pitchRate, phys.nitro.active);
 
+  if (real) real.tick(frameDt, phys.x, phys.z);   // passers-by
   gpu.poll();
   gpu.begin();
   const renderStart = performance.now();
