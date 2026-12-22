@@ -68,7 +68,7 @@ const DRAPE_CELL = 8; // m, polygons are cut into cells of this size so they fol
 //   footprint (default true): the ground is not drawn under roads, plazas and parks (src/city/footprint.js),
 //   skin (default true): the depth skin and curb skirts that go with the cut (tests: ?skin=0) }
 export function buildCity(city, options = {}) {
-  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, terrain = null, footprint = true, skin: useSkin = true } = options;
+  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, omit = null, terrain = null, footprint = true, skin: useSkin = true } = options;
   const texFacades = texMode !== 'off' && tiles;
   const texGround = texMode === 'full' && tiles;
   const group = new THREE.Group();
@@ -258,6 +258,7 @@ export function buildCity(city, options = {}) {
     const ramblaS = city.landmarks?.rambla?.south || [279, 240], ramblaN = city.landmarks?.rambla?.north || [98, -270];
     const explC = city.landmarks?.explanada ? [city.landmarks.explanada.x, city.landmarks.explanada.z] : [234, 291];
     city.buildings.forEach((b, idx) => {
+      if (omit && omit.has(b.id)) { layouts.push({ ...buildingLayout(b, styles[b.s || 0]), shutter: 0 }); return; }   // drawn by src/city/real
       const ring = pairs(b.p);
       let cx = 0, cz = 0;
       for (const [x, z] of ring) { cx += x; cz += z; }
