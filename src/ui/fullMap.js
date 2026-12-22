@@ -180,6 +180,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     for (const k of kinds) stroke(built.roads.get(k), ROAD_W[k] || 5, COL.roadEdge, 2.6);
     for (const k of kinds) stroke(built.roads.get(k), (ROAD_W[k] || 5) - 1.2, k === 'pedestrian' ? COL.ped : COL.road, 1.4);
 
+    playEdge();
     const tour = editor ? null : getTour(), tuk = getTuk();
     const trail = editor ? null : getTrail();
     // the walked trail: grey
@@ -201,6 +202,14 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     drawScale();
   }
 
+  // the edge of the play area: everything outside is dimmed, the line itself is red and white (5 m inside the data, like the bounds in main.js)
+  function playEdge() {
+    const R = built.rect, x0 = R.minX + 5, z0 = R.minZ + 5, w = R.maxX - R.minX - 10, h = R.maxZ - R.minZ - 10, far = 6000, px = 1 / view.s;
+    g.beginPath(); g.rect(x0 - far, z0 - far, w + 2 * far, h + 2 * far); g.rect(x0, z0, w, h); g.fillStyle = 'rgba(34, 42, 54, .86)'; g.fill('evenodd');
+    g.save(); g.lineJoin = 'miter'; g.lineCap = 'butt';
+    for (const [c, l, dash] of [['#10161c', 8, []], ['#ffffff', 5, []], ['#dc1f1f', 5, [16 * px, 10 * px]]]) { g.setLineDash(dash); g.lineWidth = l * px; g.strokeStyle = c; g.strokeRect(x0, z0, w, h); }
+    g.restore();
+  }
   function pathLine(pts, color, px) {
     g.beginPath(); pts.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z)));
     g.lineWidth = Math.max(px / view.s, 0); g.strokeStyle = color; g.stroke();

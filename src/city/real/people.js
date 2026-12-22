@@ -41,23 +41,25 @@ const hex = (list) => list.map((h) => new THREE.Color(h));
 const SKIN = hex(['#e3b594', '#d6a07c', '#c48a63', '#eac3a6', '#a56f4b', '#7a4e34']), HAIR = hex(['#2a1c14', '#3d2818', '#5a3b22', '#17120f', '#8a6238', '#8f8a84', '#b5925c']);
 const TOPS = hex(['#d9d4c8', '#2d3b52', '#7c2f2c', '#48584a', '#b98a4e', '#22252a', '#8fa3b5', '#c9b8a0', '#5b4a63', '#e8e4da', '#96412f', '#31504f']), BOTTOMS = hex(['#2b3446', '#1f2227', '#4a4f57', '#9b8a6e', '#3c4a63', '#5d4c3b', '#c4b699']);
 
-export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, low, env, envIntensity }) {
+// roam: { roads, site, bounds } -> no fixed street: a small crowd that always walks on the pavements around the tuk-tuk
+export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, low, env, envIntensity, roam = null }) {
   const group = new THREE.Group(); group.name = 'real people';
   const list = [], R = (i, k) => rand(i * 613 + k * 7919 + 17), pick = (a, v) => a[Math.floor(v * a.length)];
   const person = (o) => { const i = list.length, kind = R(i, 1) < 0.48 ? 0 : R(i, 2) < 0.6 ? 1 : 2, p = { kind, scale: (kind ? 0.95 : 1.02) + (R(i, 3) - 0.5) * 0.1, skin: pick(SKIN, R(i, 4) ** 1.4), hair: pick(HAIR, R(i, 5)),  top: pick(TOPS, R(i, 6)), bottom: pick(BOTTOMS, R(i, 7)), shin: kind === 2 || R(i, 8) < 0.14 ? 1 : 0, sleeve: R(i, 9) < 0.3 ? 1 : 0, phase: R(i, 10) * 6.28, ...o }; if (p.shin && kind !== 2) p.sleeve = 1; if (p.skin.r < 0.4) p.hair = HAIR[3]; list.push(p); return p; };
   // walkers: two lanes on each pavement, one each way; a group is one to three people side by side
   const LANE = [roadHalf + 2.95, roadHalf + 2.3], gapS = low ? 21 : 13;
-  for (const side of [1, -1]) for (const dir of [1, -1]) for (let s = 6 + R(side + 5, dir + 5) * 8, g = 0; s < axis.length - 6; s += gapS * (0.6 + 0.9 * rand(g * 31 + side * 7 + dir * 3 + 40)), g++) {
+  if (roam) for (let i = 0; i < (low ? 60 : 110); i++) person({ walk: true, roam: true, speed: 1.1 + 0.35 * R(i, 20), dodge: 0, turn: null, seg: null });
+  else for (const side of [1, -1]) for (const dir of [1, -1]) for (let s = 6 + R(side + 5, dir + 5) * 8, g = 0; s < axis.length - 6; s += gapS * (0.6 + 0.9 * rand(g * 31 + side * 7 + dir * 3 + 40)), g++) {
     const q = rand(g * 97 + side * 13 + dir * 5 + 200), n = q < 0.45 ? 1 : q < 0.88 ? 2 : 3, speed = 1.15 + 0.25 * rand(g + side * 50 + dir * 20 + 300);
     for (let k = 0; k < n; k++) person({ walk: true, side, dir, s: s + (k === 2 ? 0.75 : k * 0.12), off: n === 1 ? 0 : k === 2 ? 0 : (k - 0.5) * 0.5, speed, dodge: 0, t: null, turn: null, ...(k === 2 ? { scale: 0.7 } : {}) });
   }
   // guests at the tables (the three chairs of props.js), a waiter now and then, people on the benches
-  tables.forEach((T, i) => {
+  if (!roam) tables.forEach((T, i) => {
     const taken = rand(i + 900) < (low ? 0.45 : 0.72) ? 1 + Math.floor(rand(i + 901) * 2.4) : 0;
     for (let k = 0; k < Math.min(3, taken); k++) { const a = k * 2.09, x = Math.cos(a) * 0.7, z = Math.sin(a) * 0.7, c = Math.cos(T.r), s = Math.sin(T.r), X = x * c + z * s, Z = -x * s + z * c; person({ x: T.x + X, z: T.z + Z, y: T.y - 0.39, r: Math.atan2(-X, -Z), sit: true }); }
     if (i % 2 === 0 && rand(i + 930) < 0.4) person({ x: T.x + 1.0, z: T.z + 0.75, y: T.y, r: Math.atan2(-1, -0.75), top: new THREE.Color('#ece9e2'), bottom: new THREE.Color('#17181a'), kind: 0, shin: 0, sleeve: 1 });
   });
-  benches.forEach((b, i) => { const n = rand(i + 950) < 0.65 ? 1 + Math.floor(rand(i + 951) * 1.8) : 0; for (let k = 0; k < n; k++) { const x = n === 1 ? -0.3 : (k - 0.5) * 0.75, z = 0.02, c = Math.cos(b.r), s = Math.sin(b.r); person({ x: b.x + x * c + z * s, z: b.z - x * s + z * c, y: b.y - 0.39, r: b.r + Math.PI, sit: true }); } });
+  if (!roam) benches.forEach((b, i) => { const n = rand(i + 950) < 0.65 ? 1 + Math.floor(rand(i + 951) * 1.8) : 0; for (let k = 0; k < n; k++) { const x = n === 1 ? -0.3 : (k - 0.5) * 0.75, z = 0.02, c = Math.cos(b.r), s = Math.sin(b.r); person({ x: b.x + x * c + z * s, z: b.z - x * s + z * c, y: b.y - 0.39, r: b.r + Math.PI, sit: true }); } });
 
   const time = { value: 0 }, mat = new THREE.MeshStandardMaterial({ roughness: 0.82, envMap: env, envMapIntensity: envIntensity });
   mat.onBeforeCompile = (sh) => {
@@ -115,6 +117,30 @@ void limbs(inout vec3 p, inout vec3 n) {
     }
     for (const m of group.children) m.instanceMatrix.needsUpdate = true;
   }
+  // the roaming crowd: pavement pieces on a 60 m grid; whoever is left behind appears again further along the streets
+  const pieces = [], grid = new Map(), RMAX = low ? 85 : 110;
+  if (roam) roam.roads.forEach((r, id) => { if (!/^(primary|secondary|tertiary|residential|pedestrian)$/.test(r.k)) return; const off = r.k === 'pedestrian' ? r.w * 0.25 : r.w / 2 + 1.55; let prev = [null, null]; for (let i = 2; i < r.p.length; i += 2) { const ax = r.p[i - 2], az = r.p[i - 1], ex = r.p[i] - ax, ez = r.p[i + 1] - az, l = Math.hypot(ex, ez); if (l < 0.5) continue; prev = [1, -1].map((sd, k) => { const q = { x: ax - ez / l * sd * off, z: az + ex / l * sd * off, ux: ex / l, uz: ez / l, l, sd, id, n: 0, a: prev[k], b: null }; if (prev[k]) prev[k].b = q; pieces.push(q); if (l > 6) { const c = Math.floor((q.x + q.ux * l / 2) / 60) + ',' + Math.floor((q.z + q.uz * l / 2) / 60); if (!grid.has(c)) grid.set(c, []); grid.get(c).push(q); } return q; }); } });
+  let seed = 1; const rnd = () => rand(seed++);
+  function spawn(p, tx, tz, min) {
+    for (let n = 0; n < 12; n++) { const a = rnd() * 6.283, d = min + rnd() * (RMAX - min), L = grid.get(Math.floor((tx + Math.cos(a) * d) / 60) + ',' + Math.floor((tz + Math.sin(a) * d) / 60)); if (!L) continue; const q = L[Math.floor(rnd() * L.length)], s = rnd() * q.l, x = q.x + q.ux * s, z = q.z + q.uz * s, e = Math.hypot(x - tx, z - tz); if (e < min || e > RMAX + 10 || q.n > q.l / 11 || !roam.free(x, z) || !roam.dry(x, z, q.id)) continue; if (p.seg) p.seg.n--; q.n++; Object.assign(p, { seg: q, s, dir: rnd() < 0.5 ? 1 : -1, x, z, dodge: 0, turn: null, wait: 0 }); return true; }
+    return false;
+  }
+  function tickRoam(dt, tx, tz) {
+    dt = Math.min(dt, 0.1); time.value += dt; let lost = 0; for (const p of walkers) if (!p.seg || Math.hypot(p.x - tx, p.z - tz) > RMAX + 15) lost++; const first = lost > walkers.length / 2;   // the start, or a jump to another place
+    for (const p of walkers) {
+      if (!p.seg || Math.hypot(p.x - tx, p.z - tz) > RMAX + 15) { if (!spawn(p, tx, tz, first ? 8 : RMAX * 0.5)) { if (p.seg) p.seg.n--; p.seg = null; p.x = tx; p.z = tz; put(p, 0, -50, 0, 0); blob.setMatrixAt(p.blob, M.makeTranslation(0, -50, 0)); continue; } }
+      p.s += p.dir * p.speed * dt; let q = p.seg;
+      if (p.s > q.l || p.s < 0) { const nx = p.dir > 0 ? q.b : q.a; if (nx && nx.ux * q.ux + nx.uz * q.uz > 0.2) { p.s = p.dir > 0 ? 0 : nx.l; q.n--; nx.n++; q = p.seg = nx; } else { p.dir *= -1; p.s = Math.max(0, Math.min(q.l, p.s)); } }
+      let x = q.x + q.ux * p.s, z = q.z + q.uz * p.s; const fx = x + q.ux * p.dir * 0.5, fz = z + q.uz * p.dir * 0.5;   // a wall ahead, or another carriageway (side streets are crossed at the ends of a piece)
+      if (!roam.free(fx, fz) || (p.s > 10 && p.s < q.l - 10 && !roam.dry(fx, fz, q.id))) { p.dir *= -1; p.s = Math.max(0, Math.min(q.l, p.s + p.dir * p.speed * dt * 2)); }
+      const nx = -q.uz * q.sd, nz = q.ux * q.sd, dx = x - tx, dz = z - tz;   // n: from the road to the houses
+      if (Math.hypot(dx, dz) < 5) { const across = dx * nx + dz * nz, along = Math.abs(dx * q.ux + dz * q.uz), want = along < 3.2 && Math.abs(across) < 2 ? (across > -0.6 && roam.free(x + nx * (2 - across), z + nz * (2 - across)) ? 2 - across : -2 - across) : 0; p.dodge += (want - p.dodge) * Math.min(1, dt * 7); } else p.dodge -= p.dodge * Math.min(1, dt * 1.2);
+      x += nx * p.dodge; z += nz * p.dodge; p.x = x; p.z = z; const want = Math.atan2(q.ux * p.dir, q.uz * p.dir); let d = p.turn === null ? 0 : want - p.turn; d = Math.atan2(Math.sin(d), Math.cos(d)); p.turn = p.turn === null ? want : p.turn + d * Math.min(1, dt * 4);
+      const y = H(x, z) + 0.05; put(p, x, y, z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.02, z));
+    }
+    for (const m of group.children) m.instanceMatrix.needsUpdate = true;
+  }
+  if (roam) return { group, tick: tickRoam, walkers, count: list.length, tris };
   tick(0, 1e6, 1e6);
   return { group, tick, walkers, count: list.length, tris };
 }

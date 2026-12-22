@@ -92,6 +92,11 @@ export async function surfaceSet(name, aniso) {
   catch (e) { console.warn(`assets/real/${name}: ${e.message || 'not loaded'}`); return drawn(/bark/.test(name) ? 'plaster' : name, aniso); }
 }
 
+// a single colour photo for the wide city; without the file a plain colour
+export async function photo(name, aniso) {
+  let t; try { t = await new THREE.TextureLoader().loadAsync(`assets/real/${name}/color.jpg`); } catch (e) { console.warn(`assets/real/${name}: not loaded`); const c = canvas(4), g = c.getContext('2d'); g.fillStyle = { grass: '#514320', earth: '#96754f', rock: '#6b5334', roof: '#97522c' }[name]; g.fillRect(0, 0, 4, 4); t = new THREE.CanvasTexture(c); }
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; t.colorSpace = THREE.SRGBColorSpace; return t;
+}
 // ---------- rooms behind the glass ----------
 export const ROOM = { cols: 4, rows: 2, lit: 3 }, SHOP = { cols: 4, rows: 2 };
 export function roomAtlas() {   // 8 windows: 0..4 dark rooms with curtains, 5..7 lamps on

@@ -1,0 +1,107 @@
+// What stands on the streets and sticks out of the walls in the whole city (photoreal look): balconies, cornices, awnings, trees,
+// lamps, parked cars and palms. Everything is instanced in square cells; only the cells near the camera are drawn.
+import * as THREE from 'three';
+import { rand, pairs, orient } from '../geo.js';
+import { facadeRuns, buildingLayoutOf, wallKind } from '../buildCity.js';
+import { hasBalcony, solidParapet, wallColor, ihash, FADE } from './wide.js';
+import { propGeometry, CAR_COLORS } from './props.js';
+
+const CELL = 80, SIZE = { lamp: 160, palm: 120, palmFar: 120, tree: 110 };   // m, the square cells of a layer (sparse layers: larger cells, fewer draw calls)
+const sizeOf = (layer) => SIZE[layer] || CELL;
+class Cells {   // name -> cell -> list of { m: Matrix4, c: Color }
+  constructor() { this.map = new Map(); }
+  add(layer, x, z, m, c = null) { const q = sizeOf(layer), k = layer + '|' + Math.floor(x / q) + '|' + Math.floor(z / q); let l = this.map.get(k); if (!l) this.map.set(k, (l = [])); l.push([m, c]); }
+}
+// building walls and road axes on a 16 m grid: is there room for a tree here?
+function siteIndex(city) {
+  const S = 16, walls = new Map(), roads = new Map(), key = (i, j) => i * 4096 + j, put = (M, ax, az, bx, bz, v, pad) => { const i0 = Math.floor((Math.min(ax, bx) - pad) / S), i1 = Math.floor((Math.max(ax, bx) + pad) / S), j0 = Math.floor((Math.min(az, bz) - pad) / S), j1 = Math.floor((Math.max(az, bz) + pad) / S); for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const k = key(i, j); let l = M.get(k); if (!l) M.set(k, (l = [])); l.push(v); } };
+  city.buildings.forEach((b) => { const p = pairs(b.p); p.forEach((a, i) => { const c = p[(i + 1) % p.length]; put(walls, a[0], a[1], c[0], c[1], [a[0], a[1], c[0], c[1]], 3); }); });
+  city.roads.forEach((r, id) => { const p = pairs(r.p); for (let i = 1; i < p.length; i++) put(roads, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], [p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], r.w / 2, id, r.k], 12); });
+  const dist = (s, x, z) => { const ex = s[2] - s[0], ez = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * ex + (z - s[1]) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(x - s[0] - ex * t, z - s[1] - ez * t); };
+  const at = (M, x, z) => M.get(key(Math.floor(x / S), Math.floor(z / S))) || [];
+  return { wallFree: (x, z, d) => at(walls, x, z).every((s) => dist(s, x, z) > d), roadFree: (x, z, d, own = -1) => at(roads, x, z).every((s) => s[5] === own || s[6] === 'pedestrian' || dist(s, x, z) > s[4] + d) };
+}
+const inside = (ring, x, z) => { let r = false; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) if ((ring[i + 1] > z) !== (ring[j + 1] > z) && x < (ring[j] - ring[i]) * (z - ring[i + 1]) / (ring[j + 1] - ring[i + 1]) + ring[i]) r = !r; return r; };
+
+export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts, low, bounds, keepClear }) {
+  const group = new THREE.Group(); group.name = 'real wide'; const cells = new Cells(), site = siteIndex(city), styles = city.styles, footprints = [], counts = {};
+  const X = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(), P = new THREE.Vector3(), S = new THREE.Vector3(), Q = new THREE.Quaternion(), B = new THREE.Matrix4();
+  const TRIM = new THREE.Color('#ded5c2'), IRON = new THREE.Color('#17181a'), AWN = ['#3f6b4e', '#b8703c', '#d8c9a4', '#7c2f2a'].map((h) => new THREE.Color(h)), AC = new THREE.Color('#c9c7c0');
+  // ---------- on the walls ----------
+  city.buildings.forEach((b, bi) => {
+    if (omit.has(b.id) || (photos && photos.byBuilding.get(b.id)) || (cuts && cuts.has(b.id))) return;
+    const style = b.s || 0, ring = pairs(b.p), L = buildingLayoutOf(b, styles[style]), sgn = orient(ring) > 0 ? 1 : -1, base = b.y || 0, wall = wallColor(style, bi), solid = solidParapet(style, bi); if (style === 4) return;
+    for (const run of facadeRuns(ring)) {
+      if (run.L < 2) continue;
+      run.edges.forEach((ei, k) => {
+        const kind = wallKind(b.e || '', ei), a = ring[ei], d = run.dir[ei], len = run.len[ei]; if (!kind) return;
+        Z.set(sgn * d[1], 0, -sgn * d[0]); X.crossVectors(Y, Z); B.makeBasis(X, Y, Z); const q = Q.setFromRotationMatrix(B).clone(), nx = Z.x, nz = Z.z;
+        const box = (layer, t, y, w, h, out, depth, c) => { const x = a[0] + d[0] * t + nx * out, z = a[1] + d[1] * t + nz * out; cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, base + y, z), q, S.set(w, h, depth)), c); };
+        // the cornice and the edge of the roof
+        box('box', len / 2, b.h - 0.92, len + 0.3, 0.24, 0, style === 1 ? 0.5 : 0.24, TRIM); if (kind >= 2) box('box', len / 2, b.h - 0.12, len + 0.12, 0.14, 0, 0.14, TRIM);
+        if (kind < 2 || run.bw < 1.2) return;
+        if (style !== 2 && len > 2) box('box', len / 2, L.gH - 0.12, len + 0.1, 0.22, 0, 0.16, TRIM);
+        for (let j = Math.floor(run.u0[k] / run.bw); j <= (run.u0[k] + len) / run.bw; j++) {
+          const t = (j + 0.5) * run.bw - run.u0[k]; if (t < 0.6 || t > len - 0.6 || j >= run.bays) continue;
+          // awnings over the shops of the main streets (the shader draws a shop where r1 < 0.38 or on a main street)
+          if (kind === 3 && style !== 5 && run.bw > 2.4 && j % 5 !== Math.floor(ihash(bi, 12, 12) * 3) && ihash(bi, 40, j) < 0.3) { const x = a[0] + d[0] * t + nx * 0.03, z = a[1] + d[1] * t + nz * 0.03; cells.add('awning', x, z, new THREE.Matrix4().compose(P.set(x, base + Math.max(2.2, L.gH - 0.95) + 0.02, z), q, S.set(run.bw - 0.5, 1, 1)), AWN[Math.floor(ihash(bi, 41, 1) * 4)]); }
+          if (L.floors < 1) continue;
+          if (!hasBalcony(style, bi, j, run.bw)) { if (style === 0) for (let f = 0; f < L.floors; f++) if (ihash(bi + 50, j, f) < 0.1) box('box', t + run.bw * 0.36, L.gH + f * L.fH + 0.35, 0.75, 0.55, 0.05, 0.3, AC); continue; }
+          const half = style === 1 ? 1.0 : style === 2 ? 0.9 : 1.4, w = Math.min(run.bw - 0.1, half * 2), dep = style === 0 ? 1.05 : 0.7;
+          if (t < w / 2 || t > len - w / 2) continue;
+          for (let f = 0; f < L.floors; f++) { const y = L.gH + f * L.fH; box('box', t, y - 0.15, w, 0.15, 0, dep, TRIM); if (solid) { box('box', t, y, w, 0.95, dep - 0.1, 0.1, wall); for (const s of [-1, 1]) box('box', t + s * (w / 2 - 0.05), y, 0.1, 0.95, 0, dep - 0.1, wall); } else box('rail', t, y, w, 1, 0, dep - 0.04, null); }
+        }
+      });
+    }
+  });
+  // ---------- along the streets ----------
+  const put = (layer, x, z, r, s, y = H(x, z), c = null) => cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(s)), c);
+  const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
+  const okay = (x, z) => x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
+  const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
+  const onLine = (x, z, ux, uz) => { for (let a = -4; a <= 4; a++) for (let b = -2.5; b <= 2.5; b++) if (line.has(Math.round((x + ux * a - uz * b) / 2) + ',' + Math.round((z + uz * a + ux * b) / 2))) return true; return false; };
+  city.roads.forEach((r, id) => {
+    if (!/^(primary|secondary|tertiary|residential)$/.test(r.k)) return; const p = pairs(r.p), big = r.k !== 'residential', treed = big || rand(id * 3 + 1) < 0.4, hw = r.w / 2, side0 = rand(id * 3 + 2) < 0.5 ? 1 : -1; let s = 5 + rand(id) * 4, at = 0, n = 0;
+    for (let i = 1; i < p.length; i++) {
+      const [ax, az] = p[i - 1], [bx, bz] = p[i], l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l;
+      for (; s < at + l; s += 5.5, n++) {
+        const t = s - at, cx = ax + ux * t, cz = az + uz * t;
+        for (const sd of [1, -1]) {
+          const px = (o) => [cx - uz * sd * o, cz + ux * sd * o];
+          if (n % 6 === (sd > 0 ? 0 : 3) && (big || sd === side0)) { const [x, z] = px(hw + 0.55); if (okay(x, z) && site.roadFree(x, z, 0.4, id) && site.wallFree(x, z, 0.5)) { put('lamp', x, z, Math.atan2(uz * sd, -ux * sd), 1); lamps.push([x + uz * sd * 1.7, z - ux * sd * 1.7]); } continue; }
+          if (treed && n % 2 === 0) { const [x, z] = px(hw + 0.95); if (okay(x, z) && site.roadFree(x, z, 0.8, id) && site.wallFree(x, z, 1.35) && !palmNear(x, z)) put('tree', x, z, rand(n * 5 + id) * 6.28, (site.wallFree(x, z, 2.6) ? 0.85 : 0.62) + rand(n * 3 + id) * 0.2); }
+          if (!big && r.w >= 6 && sd === side0 && rand(id * 5 + 9) < 0.75 && rand(n * 11 + id) < 0.7) {   // parked half on the pavement, on one side
+            const [x, z] = px(hw - 0.3); if (okay(x, z) && !onLine(x, z, ux, uz) && [-6, 6].every((e) => site.roadFree(x + ux * e, z + uz * e, 1.5, id)) && site.roadFree(x, z, 1, id) && site.wallFree(x, z, 1.25) && t > 7 && t < l - 7) { const c = Math.floor(rand(n * 13 + id) * 8); put('car', x, z, Math.atan2(ux, uz) + (rand(n + id) < 0.5 ? Math.PI : 0), 1, H(x, z) + 0.06, new THREE.Color(CAR_COLORS[c])); footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [x - uz * a * 0.86 + ux * b, z + ux * a * 0.86 + uz * b])); }
+          }
+        }
+      }
+      at += l;
+    }
+  });
+  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4); }
+  scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) o.visible = false; });
+
+  // ---------- meshes ----------
+  const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = FADE[1] * (low ? 0.85 : 1);
+  const wide = { box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
+  const items = [];
+  for (const [k, list] of cells.map) {
+    const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer]; counts[layer] = (counts[layer] || 0) + list.length;
+    for (const [g, m, shadow = true] of geoms) { const im = new THREE.InstancedMesh(g, m, list.length), tint = list[0][1] && m !== mats.carDark; list.forEach(([M, c], i) => { im.setMatrixAt(i, M); if (tint) im.setColorAt(i, c); }); im.castShadow = shadow; im.receiveShadow = true; im.name = 'wide ' + layer; im.matrixAutoUpdate = false; im.computeBoundingSphere(); im.visible = false; group.add(im); const [, ci, cj] = k.split('|'); const q = sizeOf(layer); items.push({ im, x: (+ci + 0.5) * q, z: (+cj + 0.5) * q, q: q / 2, far, from }); }
+  }
+  // distance to the nearest point of the cell; a near and a far version of a layer share the same border
+  const c = new THREE.Vector3(1e9, 0, 0);
+  function update(p) { if (Math.hypot(p.x - c.x, p.z - c.z, p.y - c.y) < 4) return; c.copy(p); const up = Math.max(0, p.y - H(p.x, p.z) - 25); for (const o of items) { const d = Math.hypot(Math.max(0, Math.abs(p.x - o.x) - o.q), Math.max(0, Math.abs(p.z - o.z) - o.q), up); o.im.visible = d < o.far && d >= o.from; } }
+  group.updateMatrixWorld(true);
+  return { group, update, footprints, lamps, counts, site };
+}
+function railGeometry() {   // an iron rail around a balcony of 1 x 1 x 1 (front, two sides), six bars pattern along the front
+  const p = [], n = [], u = [], q = (a, b, c, d, N, r) => { for (const [v, t] of [[a, [0, 0]], [b, [r, 0]], [c, [r, 1]], [a, [0, 0]], [c, [r, 1]], [d, [0, 1]]]) { p.push(...v); n.push(...N); u.push(...t); } };
+  q([-0.5, 0, 1], [0.5, 0, 1], [0.5, 1, 1], [-0.5, 1, 1], [0, 0, 1], 2); for (const s of [-0.5, 0.5]) q([s, 0, 0], [s, 0, 1], [s, 1, 1], [s, 1, 0], [s * 2, 0, 0], 1);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); return g;
+}
+function awningGeometry() {
+  const p = [], n = [], q = (a, b, c, d, N) => { for (const v of [a, b, c, a, c, d]) { p.push(...v); n.push(...N); } };
+  q([-0.5, -0.55, 1.3], [0.5, -0.55, 1.3], [0.5, 0.08, 0.03], [-0.5, 0.08, 0.03], [0, 0.89, 0.45]); q([-0.5, -0.76, 1.3], [0.5, -0.76, 1.3], [0.5, -0.55, 1.3], [-0.5, -0.55, 1.3], [0, 0, 1]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); return g;
+}

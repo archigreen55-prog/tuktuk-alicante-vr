@@ -1,0 +1,222 @@
+// The photoreal look for the whole city: the meshes of buildCity.js keep their geometry, their materials are replaced.
+// Facades are computed per pixel: real recesses (the view ray is traced into every window), frames, blinds, lit rooms, shop fronts, signs.
+// It costs no triangles, so 4000 houses stay as light as before; what sticks out of the walls near the player is in wideProps.js.
+import * as THREE from 'three';
+import { ROOM, SHOP, SIGNS } from './textures.js';
+import { buildBuildingTable, buildingLayout, TPL, MARK_TEMPLATES, TABLE_W } from '../facades.js';
+import { MARK_PERIOD, MOSAIC_ALONG, MOSAIC_ACROSS, G } from '../tiles.js';
+
+export const FADE = [78, 96];   // m from the camera: the balconies of wideProps.js give way to painted ones (they are drawn up to FADE[1] + a cell)
+
+// The same hash in GLSL and here: both sides must agree on which bay has a balcony
+export function ihash(a, b, c) {
+  let h = (Math.imul(a + 7, 374761393) + Math.imul(b + 13, 668265263) + Math.imul(c + 1000, 2246822519 | 0)) >>> 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177) >>> 0; h = (h ^ (h >>> 16)) >>> 0;
+  return (h & 0xffff) / 65535;
+}
+const HASH = /* glsl */ `
+float ihash(int a, int b, int c) { uint h = uint(a + 7) * 374761393u + uint(b + 13) * 668265263u + uint(c + 1000) * 2246822519u; h = (h ^ (h >> 13u)) * 1274126177u; h ^= h >> 16u; return float(h & 0xffffu) / 65535.0; }`;
+// styles: 0 ensanche, 1 classic, 2 old, 3 tower, 4 office, 5 civic
+export function hasBalcony(style, bi, bay, bw) {
+  if (bw < 2.2) return false;
+  if (style === 1) return ihash(bi, 3, 3) < 0.85;
+  if (style === 2) return ihash(bi, 3, 3) < 0.4;
+  if (style !== 0) return false;
+  const r = ihash(bi, 3, 3); return r < 0.3 || (r < 0.78 && (bay + (ihash(bi, 4, 4) < 0.5 ? 1 : 0)) % 2 === 0);
+}
+export const solidParapet = (style, bi) => style === 0 && ihash(bi, 5, 5) < 0.4;
+
+export const WALLS = ['#eadfc9', '#e6cfa6', '#d9b48a', '#ece6da', '#d8c4a4', '#dfae8c', '#e9d9b8', '#cfc6b8', '#e8c9a8', '#dcd3c0'].map((h) => new THREE.Color(h));
+export const SHUTTERS = ['#6a4a31', '#7b5a3c', '#e8e2d6', '#4d5a49', '#8a7a66', '#d9d2c4'].map((h) => new THREE.Color(h));
+export const wallColor = (style, bi) => (style === 5 ? new THREE.Color('#cdb48c') : style === 2 && ihash(bi, 6, 6) < 0.5 ? new THREE.Color('#efe9dc') : WALLS[Math.min(9, Math.floor(ihash(bi, 7, 7) * 10))].clone());
+
+const VERT_PARS = /* glsl */ `
+attribute float aBld; attribute vec4 aWall; attribute float aBase; uniform sampler2D uTable;
+flat varying vec4 vBld; flat varying float vBi; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN; varying float vBase;`;
+const VERT = /* glsl */ `
+int bi = int(aBld + 0.5); vBld = texelFetch(uTable, ivec2(bi & ${TABLE_W - 1}, bi >> ${Math.log2(TABLE_W)}), 0);
+vBi = aBld; vWall = aWall; vBase = aBase; vWPos = position; vWN = normal;`;
+const FRAG_PARS = /* glsl */ `
+uniform sampler2D uPlaster, uBrick, uStone, uRoof, uRoom, uRoomE, uShop, uSign;
+uniform vec3 uGPlaster, uGBrick, uGStone; uniform vec3 uWalls[10]; uniform vec3 uShut[6]; uniform vec3 uSunW; uniform vec2 uGlow;
+flat varying vec4 vBld; flat varying float vBi; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN; varying float vBase;
+${HASH}
+float gRough, gMetal; vec3 gEmit, gNormal; bool gTurn;
+float band(float a, float b, float x, float w) { return clamp((x - a) / w + 0.5, 0.0, 1.0) * clamp((b - x) / w + 0.5, 0.0, 1.0); }
+float rect(vec4 r, vec2 p, vec2 w) { return band(r.x, r.z, p.x, w.x) * band(r.y, r.w, p.y, w.y); }
+bool balconyAt(int style, int bi, int bay, float bw) {
+  if (bw < 2.2) return false; float r = ihash(bi, 3, 3);
+  if (style == 1) return r < 0.85; if (style == 2) return r < 0.4; if (style != 0) return false;
+  return r < 0.3 || (r < 0.78 && ((bay + (ihash(bi, 4, 4) < 0.5 ? 1 : 0)) & 1) == 0);
+}
+vec3 facade() {
+  int style = int(vBld.x + 0.5), k = int(vWall.z + 0.5), bi = int(vBi + 0.5);
+  float gH = vBld.y, fH = vBld.z, y = vWPos.y - vBase, h = vWall.w, u = vWall.x, bw = max(vWall.y, 0.1);
+  gRough = 0.92; gMetal = 0.0; gEmit = vec3(0.0); gTurn = false;
+  if (vWall.z < -0.5) {   // the roof: clay tiles on the old houses, a flat terrace elsewhere
+    float r = ihash(bi, 9, 9);
+    if (style == 2 || (style == 1 && r < 0.5)) return texture2D(uRoof, vWPos.xz / 3.2).rgb * vec3(1.15, 1.6, 2.0);
+    vec3 c = texture2D(uPlaster, vWPos.xz / 5.0).rgb * uGPlaster; return c * mix(vec3(0.42, 0.24, 0.16), vec3(0.42, 0.39, 0.35), step(0.45, r)) * (0.8 + 0.3 * texture2D(uPlaster, vWPos.xz / 31.0).g / 0.373);
+  }
+  vec3 N = normalize(vWN), T = vec3(N.z, 0.0, -N.x), V = vWPos - cameraPosition; float dist = length(V); V /= dist;
+  // does u run to the right (seen from outside) or to the left?
+  float dx = dFdx(u) * dot(dFdx(vWPos), T), dy = dFdy(u) * dot(dFdy(vWPos), T); bool right = dx + dy > 0.0;
+  int bay = int(floor(u / bw)); float ub = u - float(bay) * bw; if (!right) ub = bw - ub;
+  vec3 rd = vec3(dot(V, T), V.y, max(0.02, -dot(V, N))), L = vec3(dot(uSunW, T), uSunW.y, dot(uSunW, N));
+  vec2 w = max(vec2(fwidth(u), fwidth(y)), vec2(0.004)); vec2 gx = vec2(dFdx(u) * (right ? 1.0 : -1.0), dFdx(y)), gy = vec2(dFdy(u) * (right ? 1.0 : -1.0), dFdy(y));
+  // ---- wall ----
+  int cls = k & 7; bool plain = k == 0 || bw < 1.2; bool brick = style == 0 && ihash(bi, 8, 8) < 0.15;
+  vec2 wp = vec2(u + ihash(bi, 1, 1) * 7.0, y); vec3 pal = uWalls[int(min(9.0, floor(ihash(bi, 7, 7) * 10.0)))], wall;
+  vec3 ph = texture2D(uPlaster, wp / 2.4).rgb * uGPlaster; float big = texture2D(uPlaster, wp / 19.0 + 0.3).g / 0.373;
+  if (style == 5) wall = texture2D(uStone, wp / 2.0).rgb * uGStone * vec3(1.25, 1.18, 1.1);
+  else if (brick) wall = texture2D(uBrick, wp / 1.5).rgb * uGBrick * (0.85 + 0.3 * ihash(bi, 2, 2));
+  else wall = ph * (style == 2 && ihash(bi, 6, 6) < 0.5 ? vec3(0.86, 0.81, 0.71) : pal);
+  wall *= mix(1.0, clamp(big, 0.6, 1.35), 0.6) * mix(0.8, 1.0, smoothstep(0.0, 5.0, y));
+  vec3 trim = ph * vec3(0.88, 0.83, 0.72), shut = uShut[int(min(5.0, floor(ihash(bi, 10, 10) * 6.0)))], col = wall; float relief = 0.0;
+  if (y < 0.7 && style != 5) col = mix(col, texture2D(uStone, wp / 2.0).rgb * uGStone, band(-1.0, 0.65, y, w.y));
+  if (plain) { col *= 1.0 - 0.25 * band(h - 0.95, h - 0.8, y, w.y); return col; }
+  if (y > h - 0.9) {   // parapet and the cornice under it
+    float q = y - h + 0.9; col = mix(col, trim, max(band(0.0, 0.26, q, w.y), band(0.78, 1.0, q, w.y))); return col * (1.0 - 0.45 * band(-0.1, 0.05, q, w.y));
+  }
+  // ---- openings: r = the hole in this bay (x0, y0, x1, y1), z = its depth ----
+  bool ground = y < gH; int f = ground ? -1 : int(floor((y - gH) / fH)); float yf = ground ? y : y - gH - float(f) * fH, m = bw * 0.5;
+  float r1 = ihash(bi, bay, f), r2 = ihash(bi + 5, bay, f), r3 = ihash(bi + 11, bay, f), r4 = ihash(bi + 23, bay, f); vec2 p = vec2(ub, yf);
+  vec4 r = vec4(0.0); float z = 0.24; int kind = 0;   // kind: 0 window, 1 shop, 2 wooden door, 3 garage, 4 glass wall
+  bool bal = cls >= 2 && !ground && balconyAt(style, bi, bay, bw);
+  if (ground) {
+    float s = cls == 3 ? 0.0 : cls == 2 ? r1 : 0.9;
+    int door = int(floor(ihash(bi, 12, 12) * 3.0)); if (style == 5) { s = 0.95; if ((bay & 1) == 1) return col; }
+    if (cls >= 2 && style != 5 && bay % 5 == door) { kind = 2; r = vec4(m - 0.85, 0.0, m + 0.85, min(2.9, gH - 0.5)); z = 0.3; }
+    else if (s < 0.38) { kind = 1; r = vec4(0.32, 0.0, bw - 0.32, max(2.2, gH - 0.95)); z = 0.36; }
+    else if (s < 0.55 && bw > 2.8) { kind = 3; r = vec4(0.4, 0.0, bw - 0.4, min(2.6, gH - 0.4)); z = 0.3; }
+    else r = vec4(m - 0.55, 1.15, m + 0.55, min(2.5, gH - 0.4));
+  } else if (cls <= 1) { if (style == 5 || r1 > 0.72) return col; r = vec4(m - 0.55, 1.0, m + 0.55, 2.2); }
+  else if (style == 1) r = vec4(m - 0.6, bal ? 0.06 : 0.5, m + 0.6, min(2.5, fH - 0.4));
+  else if (style == 2) r = bal ? vec4(m - 0.5, 0.06, m + 0.5, 2.2) : vec4(m - 0.45, 0.95, m + 0.45, 2.1);
+  else if (style == 3) r = vec4(0.2, 0.78, bw - 0.2, fH - 0.35);
+  else if (style == 4) { kind = 4; r = vec4(0.05, 0.42, bw - 0.05, fH - 0.05); z = 0.1; }
+  else if (style == 5) { if ((bay & 1) == 1) return col; r = vec4(m - 0.5, 0.4, m + 0.5, min(2.6, fH - 0.3)); z = 0.34; }
+  else r = bal ? vec4(m - 1.0, 0.06, m + 1.0, 2.3) : vec4(m - 0.75, 0.95, m + 0.75, 2.3);
+  // trim on the wall around it
+  if (!ground && (style == 1 || style == 5)) { vec4 o = r + vec4(-0.18, -0.02, 0.18, 0.2); col = mix(col, trim, rect(o, p, w)); col *= 1.0 - 0.35 * rect(vec4(o.x, o.w, o.z, o.w + 0.07), p, w); }
+  if (!ground && !bal && style != 4 && style != 3) { col = mix(col, trim, rect(vec4(r.x - 0.1, r.y - 0.1, r.z + 0.1, r.y), p, w)); col *= 1.0 - 0.3 * rect(vec4(r.x - 0.1, r.y - 0.3, r.z + 0.1, r.y - 0.1), p, w); }
+  if (style != 2) { col = mix(col, trim, band(gH - 0.12, gH + 0.1, y, w.y)); col *= 1.0 - 0.35 * band(gH - 0.24, gH - 0.12, y, w.y); }
+  if (style == 1 && !ground) col = mix(col, trim, 0.8 * band(-0.06, 0.06, yf, w.y));
+  if (style == 1 && !ground && r2 < 0.65) {   // open wooden shutters beside the window
+    float s = max(rect(vec4(r.x - 0.58, r.y, r.x - 0.03, r.w), p, w), rect(vec4(r.z + 0.03, r.y, r.z + 0.58, r.w), p, w)), sl = mix(0.72, 0.5 + 0.5 * smoothstep(0.0, 0.5, fract(p.y / 0.075)), clamp(1.2 - w.y * 20.0, 0.0, 1.0)); col = mix(col, shut * sl, s);
+  }
+  if (kind == 1) {   // the sign over a shop and its frame
+    float top = r.w, sg = floor(r2 * 8.0); vec4 sb = vec4(r.x - 0.1, top + 0.1, r.z + 0.1, top + 0.66); float s = rect(sb, p, w);
+    if (s > 0.0) { vec2 q = clamp((p - sb.xy) / (sb.zw - sb.xy), 0.02, 0.98); vec2 sc = vec2(0.84, 0.115) / (sb.zw - sb.xy); vec3 t = textureGrad(uSign, vec2(0.08 + q.x * 0.84, 1.0 - (sg + 1.0) / 8.0 + 0.005 + q.y * 0.115), gx * sc, gy * sc).rgb; col = mix(col, t, s); gEmit += t * uGlow.y * 0.35 * s; }
+    if (ground && style != 5) { vec3 st = texture2D(uStone, wp / 2.0).rgb * uGStone; float side = max(band(-1.0, r.x, p.x, w.x), band(r.z, bw + 1.0, p.x, w.x)) * band(-1.0, gH - 0.12, p.y, w.y); col = mix(col, st, side); }
+  }
+  float hole = rect(r, p, w); vec3 inner = col; float rough = 0.9, metal = 0.0; vec3 em = vec3(0.0);
+  if (hole > 0.0) {
+    vec2 q = p + rd.xy * (z / rd.z), c = clamp(q, r.xy, r.zw); bool back = all(equal(q, c)) || dist > 160.0; q = c;
+    if (!back) {   // the ray meets a side of the recess
+      vec2 tt = vec2((rd.x > 0.0 ? r.z - p.x : p.x - r.x) / max(abs(rd.x), 1e-4), (rd.y > 0.0 ? r.w - p.y : p.y - r.y) / max(abs(rd.y), 1e-4)); bool sx = tt.x < tt.y;
+      inner = wall * (sx ? 0.8 : rd.y > 0.0 ? 0.55 : 1.0); gNormal = sx ? -sign(rd.x) * T : vec3(0.0, -sign(rd.y), 0.0); gTurn = hole > 0.5;
+    } else {
+      vec2 sz = r.zw - r.xy, a = (q - r.xy) / sz; float sunIn = 1.0; if (L.z > 0.02) { vec2 e = q + L.xy * (z / L.z); sunIn = rect(r, e, max(w, vec2(0.03))); }
+      vec3 frame = style == 1 || style == 2 ? mix(vec3(0.8, 0.77, 0.7), shut, step(0.5, ihash(bi, 13, 13))) : style >= 3 ? vec3(0.26, 0.27, 0.28) : mix(vec3(0.8, 0.77, 0.7), vec3(0.1, 0.05, 0.03), step(0.6, ihash(bi, 13, 13)));
+      if (kind == 2) {   // panelled wood
+        inner = vec3(0.075, 0.03, 0.013) * (0.8 + 0.5 * ph.g); float pn = rect(vec4(0.12, 0.25, sz.x * 0.5 - 0.1, 1.0), vec2(abs(q.x - m) , q.y), w) + rect(vec4(0.12, 1.2, sz.x * 0.5 - 0.1, 2.1), vec2(abs(q.x - m), q.y), w); inner = mix(inner * 0.55, inner * 1.5, pn); inner *= 1.0 - 0.8 * band(-0.02, 0.02, q.x - m, w.x);
+        if (q.y > 2.35) { inner = vec3(0.02); em = vec3(1.0, 0.62, 0.3) * uGlow.x * 0.1 * band(2.35, r.w - 0.06, q.y, w.y); } rough = 0.5;
+      } else if (kind == 3) { float sl = mix(0.8, smoothstep(0.0, 0.3, fract(q.y / 0.11)), clamp(1.2 - w.y * 14.0, 0.0, 1.0)); inner = mix(vec3(0.42, 0.43, 0.43), shut, step(0.5, r3)) * (0.55 + 0.45 * sl); rough = 0.5; metal = 0.3; }
+      else if (kind == 1) {
+        float shutd = r3 < 0.12 ? 1.0 : 0.0; vec2 q2 = clamp(q + rd.xy / rd.z * 0.5, vec2(r.x, 0.42), r.zw), a2 = (q2 - vec2(r.x, 0.42)) / (r.zw - vec2(r.x, 0.42)); float cell = floor(r4 * 8.0); vec2 sc = vec2(0.25, 0.45) / (r.zw - vec2(r.x, 0.42));
+        vec3 t = textureGrad(uShop, vec2((mod(cell, 4.0) + 0.01 + a2.x * 0.98) / 4.0, (1.0 - floor(cell / 4.0)) * 0.5 + 0.03 + a2.y * 0.46), gx * sc, gy * sc).rgb;
+        float bars = max(max(band(-1.0, 0.42, q.y, w.y), band(2.32, 2.4, q.y, w.y)), max(band(-1.0, r.x + 0.06, q.x, w.x), band(r.z - 0.06, bw + 1.0, q.x, w.x))); float th = (r.z - r.x) / 3.0, bx = mod(q.x - r.x + 0.03, th); bars = max(bars, clamp(0.06 / max(w.x, 0.06), 0.0, 1.0) * step(bx, max(0.06, w.x)));
+        if (shutd > 0.5) { float sl = mix(0.8, smoothstep(0.0, 0.3, fract(q.y / 0.1)), clamp(1.2 - w.y * 14.0, 0.0, 1.0)); inner = vec3(0.4, 0.4, 0.39) * (0.55 + 0.45 * sl); rough = 0.5; metal = 0.3; }
+        else { inner = mix(t * 0.6, vec3(0.03, 0.028, 0.026), bars); em = t * uGlow.y * (1.0 - bars); rough = 0.1; }
+      } else {
+        bool lit = r1 < 0.3; float cell = lit ? 5.0 + floor(r2 * 3.0) : floor(r3 * 5.0); vec2 q2 = clamp(q + rd.xy / rd.z * 0.3, r.xy, r.zw), a2 = (q2 - r.xy) / sz, uvR = vec2((mod(cell, 4.0) + 0.02 + a2.x * 0.96) / 4.0, (1.0 - floor(cell / 4.0)) * 0.5 + 0.01 + a2.y * 0.48), sc = vec2(0.24, 0.48) / sz;
+        inner = textureGrad(uRoom, uvR, gx * sc, gy * sc).rgb; if (lit) em = textureGrad(uRoomE, uvR, gx * sc, gy * sc).rgb * uGlow.x; rough = 0.07; metal = 0.3;
+        float t = 0.065, fr = 1.0 - rect(r + vec4(t, t, -t, -t), q, w), n = kind == 4 ? 0.0 : style == 3 ? 3.0 : 2.0;
+        if (n > 0.5) { float th = sz.x / n, bx = abs(mod(q.x - r.x + th * 0.5, th) - th * 0.5); fr = max(fr, clamp((0.045 - bx) / w.x + 0.5, 0.0, 1.0) * clamp(0.09 / w.x, 0.0, 1.0)); }
+        if (style == 1) fr = max(fr, max(band(r.y + sz.y * 0.36, r.y + sz.y * 0.36 + 0.035, q.y, w.y), band(r.y + sz.y * 0.7, r.y + sz.y * 0.7 + 0.035, q.y, w.y)));
+        float bl = kind == 4 ? 0.0 : style == 1 || style == 2 ? (r4 < 0.3 ? 1.0 : 0.0) : r4 < 0.72 ? ihash(bi + 31, bay, f) * 0.8 : 0.0, bz = band(r.w - sz.y * bl, r.w + 1.0, q.y, w.y) * step(0.01, bl);
+        float sl = mix(0.8, 0.5 + 0.5 * smoothstep(0.0, 0.45, fract(q.y / 0.075)), clamp(1.2 - w.y * 20.0, 0.0, 1.0));
+        inner = mix(inner, frame, fr); inner = mix(inner, shut * sl, bz); float solid = max(fr, bz); em *= 1.0 - solid; rough = mix(rough, 0.7, solid); metal *= 1.0 - solid;
+        if (ground && cls >= 1) { float bar = clamp(0.02 / max(w.x, 0.02), 0.0, 1.0) * step(mod(p.x - r.x, 0.13), max(0.02, w.x)); inner *= 1.0 - bar; em *= 1.0 - bar; }   // iron bars
+      }
+      inner *= mix(0.5, 1.0, sunIn) * (1.0 - 0.35 * band(-0.2, 0.12, r.w - q.y, 0.1));
+    }
+  }
+  // far away the balconies are painted: a slab, its shadow and a dark rail
+  if (bal) {
+    float far = smoothstep(${FADE[0].toFixed(1)}, ${FADE[1].toFixed(1)}, dist); vec4 b = vec4(max(0.05, r.x - 0.4), 0.0, min(bw - 0.05, r.z + 0.4), 1.0); bool sol = style == 0 && ihash(bi, 5, 5) < 0.4;
+    float rail = rect(b, p, w) * far, under = rect(vec4(b.x, fH - 0.75, b.z, fH - 0.14), p, w) * far, slab = rect(vec4(b.x, fH - 0.14, b.z, fH), p, w) * far; vec3 rc = sol ? wall * 1.05 : vec3(0.02); float ra = rail * (sol ? 1.0 : 0.5);
+    col = mix(col, rc, ra); inner = mix(inner, rc, ra); em *= 1.0 - ra; col *= 1.0 - 0.45 * under; inner *= 1.0 - 0.45 * under; col = mix(col, trim, slab);
+  }
+  if (!ground && kind != 4) { float s = rect(vec4(r.x - 0.05, r.y - 1.4, r.z + 0.05, r.y), p, w); col *= 1.0 - 0.1 * s * smoothstep(0.35, 0.7, texture2D(uPlaster, wp * vec2(0.9, 0.06)).g); }
+  gRough = mix(gRough, rough, hole); gMetal = metal * hole; gEmit = gEmit + em * hole; return mix(col, inner, hole);
+}`;
+
+const inject = (m, key, { vp = '', v = '', fp, map, more = (s) => s, uniforms }) => {
+  const prev = m.onBeforeCompile, old = m.customProgramCacheKey ? m.customProgramCacheKey() : '';
+  m.onBeforeCompile = (sh, r) => { if (prev) prev(sh, r); Object.assign(sh.uniforms, uniforms); sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + vp).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + v); sh.fragmentShader = more(sh.fragmentShader.replace('#include <common>', '#include <common>\n' + fp).replace('#include <color_fragment>', map)); };
+  m.customProgramCacheKey = () => key + (old.length < 40 ? old : ''); return m;
+};
+
+export function dressCity({ scene, city, tiles, mats, sets, tex, extra, sunDir, T, low }) {
+  const styles = city.styles, gain = (n) => ({ value: sets[n].color || new THREE.Color(1, 1, 1) }), t = (n) => ({ value: sets[n].map });
+  const table = buildBuildingTable(city.buildings, city.buildings.map((b) => ({ ...buildingLayout(b, styles[b.s || 0]), shutter: 0 })));
+  const sun = { value: sunDir }, glow = { value: new THREE.Vector2(T.windows, T.shops) };
+  const facade = inject(new THREE.MeshStandardMaterial({ roughness: 1, metalness: 1 }), 'wide-facade', {
+    vp: VERT_PARS, v: VERT, fp: FRAG_PARS, map: 'diffuseColor.rgb = facade();',
+    uniforms: { uTable: { value: table }, uPlaster: t('plaster'), uBrick: t('brick'), uStone: t('stone'), uRoof: { value: extra.roof }, uRoom: { value: tex.room.map }, uRoomE: { value: tex.room.emissiveMap }, uShop: { value: tex.shop }, uSign: { value: tex.sign }, uGPlaster: gain('plaster'), uGBrick: gain('brick'), uGStone: gain('stone'), uWalls: { value: WALLS }, uShut: { value: SHUTTERS }, uSunW: sun, uGlow: glow },
+    more: (s) => s.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = gMetal;')
+      .replace('#include <normal_fragment_maps>', 'if (gTurn) normal = normalize((viewMatrix * vec4(gNormal, 0.0)).xyz);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gEmit;'),
+  });
+  // ---- roads and pavements ----
+  const wpos = 'vWPos = position;', macro = (n, uv) => `clamp(mix(1.0, texture2D(${n}, ${uv}).g / ${n === 'uAsphalt' ? '0.225' : '0.178'}, 0.7), 0.6, 1.4)`;
+  const layer = (old, m) => { for (const k of ['polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'depthWrite']) m[k] = old[k]; return m; };
+  const ground = { uAsphalt: t('asphalt'), uAsphaltN: { value: sets.asphalt.normalMap }, uPaving: t('paving'), uPavingN: { value: sets.paving.normalMap }, uGAsphalt: gain('asphalt'), uGPaving: gain('paving'), uGStone: gain('stone'), uStone: t('stone'), uGround: { value: tiles.ground }, uMosaic: { value: tiles.mosaic } };
+  const GP = 'uniform highp sampler2DArray uGround; uniform sampler2D uAsphalt, uAsphaltN, uPaving, uPavingN, uStone, uMosaic; uniform vec3 uGAsphalt, uGPaving, uGStone; varying vec3 vWPos; float gRough; vec3 gN;';
+  const surf = (s) => s.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(gN.x, gN.z, -gN.y, 0.0)).xyz);');
+  const PAVE = `vec3 paving(vec2 wp, float s) { gRough = 0.8; gN = normalize(texture2D(uPavingN, wp / s).xyz * 2.0 - 1.0); return texture2D(uPaving, wp / s).rgb * uGPaving * ${macro('uPaving', 'wp / 21.0')}; }`;
+  const roads = inject(new THREE.MeshStandardMaterial({ roughness: 1, envMapIntensity: 0.65 }), 'wide-roads', {
+    vp: 'attribute vec4 aRoad; attribute float aTpl; varying vec4 vRoad; flat varying float vTpl; varying vec3 vWPos;', v: 'vRoad = aRoad; vTpl = aTpl; ' + wpos, uniforms: ground, more: surf,
+    fp: GP + ` varying vec4 vRoad; flat varying float vTpl; ${PAVE}
+vec3 road() {
+  int tpl = int(vTpl + 0.5); vec2 wp = vWPos.xz; float a = abs(vRoad.y), hw = vRoad.z, w = max(fwidth(vRoad.y), 0.004);
+  if (tpl == ${TPL.SIDEWALK}) {   // paving with a stone kerb; the kerb's dark road side gives it height
+    vec3 c = paving(wp, 2.4); float kerb = clamp((a - hw) / w + 0.5, 0.0, 1.0) * clamp((hw + 0.24 - a) / w + 0.5, 0.0, 1.0); c = mix(c, texture2D(uStone, vRoad.xy / 2.0).rgb * uGStone * 1.2, kerb); return c * (1.0 - 0.3 * kerb * clamp((hw + 0.07 - a) / w + 0.5, 0.0, 1.0)); }
+  if (tpl == ${TPL.PED}) return paving(wp, 2.8) * vec3(1.12, 1.05, 0.98);
+  if (tpl == ${TPL.COBBLE}) { gRough = 0.75; gN = vec3(0.0, 0.0, 1.0); return pow(texture(uGround, vec3(wp / 2.0, ${G.COBBLE}.0)).rgb, vec3(2.2)) * vec3(0.62, 0.55, 0.47) * ${macro('uPaving', 'wp / 13.0')}; }
+  gN = normalize(texture2D(uAsphaltN, wp / 3.0).xyz * 2.0 - 1.0); vec3 c = texture2D(uAsphalt, wp / 3.0).rgb * uGAsphalt * ${macro('uAsphalt', 'wp / 25.0')}; float wear = texture2D(uAsphalt, wp / 1.3).g / 0.225; gRough = 0.78;
+  c *= 1.0 - 0.18 * smoothstep(1.0, 0.0, abs(abs(vRoad.y) - hw * 0.5) / 0.55); c *= mix(1.0, 0.72, clamp((a - hw + 0.4) / 0.4, 0.0, 1.0) * step(0.5, hw));
+  float mk = 0.0; if (tpl >= 1 && tpl <= 6) mk = texture(uGround, vec3(vRoad.x / ${MARK_PERIOD}.0, vRoad.y / vRoad.z * 0.5 + 0.5, ${G.M2W2 - 1}.0 + float(tpl))).a * vRoad.w; else if (tpl == ${TPL.ZEBRA}) mk = texture(uGround, vec3(vRoad.y, vRoad.x, ${G.ZEBRA}.0)).a;
+  mk *= clamp(wear * 1.3 - 0.35, 0.0, 0.92); gRough = mix(gRough, 0.6, mk); return mix(c, vec3(0.72, 0.71, 0.66), mk);
+}`, map: 'diffuseColor.rgb = road();' });
+  const plazas = inject(new THREE.MeshStandardMaterial({ roughness: 1, envMapIntensity: 0.8 }), 'wide-plazas', {
+    vp: 'attribute float aKind; flat varying float vKind; varying vec3 vWPos;', v: 'vKind = aKind; ' + wpos, more: surf,
+    uniforms: { ...ground, uExplanada: { value: (() => { const e = city.plazas.find((p) => p.k === 'explanada') || { centre: [0, 0], axis: 0 }; return new THREE.Vector4(e.centre[0], e.centre[1], Math.cos(e.axis), Math.sin(e.axis)); })() } },
+    fp: GP + ` flat varying float vKind; uniform vec4 uExplanada; ${PAVE}
+vec3 plaza() { vec2 wp = vWPos.xz; vec3 c = paving(wp, 2.8) * vec3(1.12, 1.05, 0.98);
+  if (vKind > 0.5 && vKind < 1.5) { vec2 d = wp - uExplanada.xy, q = vec2(d.x * uExplanada.z + d.y * uExplanada.w, -d.x * uExplanada.w + d.y * uExplanada.z); c = pow(texture2D(uMosaic, q / vec2(${MOSAIC_ALONG}.0, ${MOSAIC_ACROSS}.0)).rgb, vec3(1.9)) * 0.8 * ${macro('uPaving', 'wp / 9.0')}; gRough = 0.36; gN = vec3(0.0, 0.0, 1.0); } return c; }`, map: 'diffuseColor.rgb = plaza();' });
+  Object.assign(mats, { facade, roads, plazas });
+  // ---- ground, parks, sea: the light materials with a photo in them ----
+  const wide = { uGrass: { value: extra.grass }, uEarth: { value: extra.earth }, uRock: { value: extra.rock }, uPaving: t('paving'), uGPaving: gain('paving') }, wv = 'varying vec3 vWPos; varying vec3 vWN;', wn = 'vWPos = position; vWN = normal;', gp = 'uniform sampler2D uGrass, uEarth, uRock, uPaving; uniform vec3 uGPaving; varying vec3 vWPos; varying vec3 vWN;';
+  const earth = `vec2 wp = vWPos.xz; float big = texture2D(uEarth, wp / 47.0).g / 0.178, st = smoothstep(0.82, 0.62, normalize(vWN).y); vec3 e = texture2D(uEarth, wp / 5.0).rgb * vec3(1.0, 1.35, 1.9);`;
+  let sea = null; const seen = new Set();
+  scene.traverse((o) => {
+    if (!o.isMesh) return; const n = o.name;
+    if (/^(buildings |far-buildings)/.test(n)) o.material = facade; else if (/^roads /.test(n)) o.material = layer(o.material, roads); else if (/^plazas /.test(n)) o.material = layer(o.material, plazas);
+    else if (n === 'balconies') o.visible = false; else if (/^curb skirts/.test(n)) { o.receiveShadow = true;   // lit like the ground they belong to, so the aprons do not stand out
+      o.geometry.attributes.normal.array.fill(0); for (let i = 1; i < o.geometry.attributes.normal.array.length; i += 3) o.geometry.attributes.normal.array[i] = 1;
+      if (!seen.has(o.material)) { seen.add(o.material); o.material.color.set(0xffffff); inject(o.material, 'wide-skirts', { vp: wv, v: wn, fp: gp, uniforms: wide, map: 'diffuseColor.rgb = vec3(0.4, 0.38, 0.35);', more: (s) => s.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;') }); o.material.needsUpdate = true; }
+    } else if (n === 'sea') sea = o;
+    else if (/^ground/.test(n) && !seen.has(o.material)) { seen.add(o.material); inject(o.material, 'wide-ground', { vp: wv, v: wn, fp: gp, uniforms: wide, map: `${earth} vec3 rk = texture2D(uRock, vec2(wp.x + wp.y, vWPos.y * 1.3 + wp.x * 0.3) / 16.0).rgb * vec3(1.7, 2.2, 3.4) * clamp(texture2D(uRock, vec2(wp.x - wp.y, vWPos.y) / 61.0).g / 0.085, 0.55, 1.5); vec3 gr = texture2D(uGrass, wp / 3.0).rgb * vec3(2.0, 3.4, 5.0); e = mix(e, gr, smoothstep(0.95, 1.3, big) * 0.5 * smoothstep(3.0, 20.0, vWPos.y)); e = mix(e, rk, st) * clamp(0.45 + 0.55 * big, 0.6, 1.25); float town = (1.0 - smoothstep(36.0, 52.0, vWPos.y)) * smoothstep(0.93, 0.965, normalize(vWN).y); diffuseColor.rgb = mix(e, texture2D(uPaving, wp / 3.4).rgb * uGPaving * vec3(1.3, 1.5, 1.8) * clamp(0.5 + 0.5 * big, 0.65, 1.2), town);` }); o.material.needsUpdate = true; }
+    else if (/^parks/.test(n) && !seen.has(o.material)) { seen.add(o.material); inject(o.material, 'wide-parks', { vp: wv, v: wn, fp: gp, uniforms: wide, map: `${earth} vec3 g = texture2D(uGrass, wp / 2.6).rgb * vec3(0.95, 3.7, 4.2) * clamp(0.4 + 0.6 * texture2D(uGrass, wp / 17.0).g / 0.048, 0.6, 1.5); diffuseColor.rgb = mix(g, e * 0.7, 0.6 * smoothstep(1.12, 1.4, big));` }); o.material.needsUpdate = true; }
+  });
+  const time = { value: 0 };
+  if (sea) {   // small waves from the plaster relief, moving; the sky comes from the environment by the angle
+    const old = sea.material; sea.material = inject(new THREE.MeshStandardMaterial({ color: 0x0a3f52, roughness: 0.2, metalness: 0, depthWrite: true }), 'wide-sea', { vp: 'varying vec3 vWPos;', v: wpos, fp: 'uniform sampler2D uWave; uniform float uTime; uniform vec3 uSkyLow; varying vec3 vWPos; vec3 gN;', uniforms: { uWave: { value: sets.plaster.normalMap }, uTime: time, uSkyLow: { value: new THREE.Color(T.sea) } },
+      map: 'vec2 wp = vWPos.xz; vec2 wv = (texture2D(uWave, wp / 9.0 + vec2(uTime * 0.02, uTime * 0.013)).xy + texture2D(uWave, wp / 23.0 - vec2(uTime * 0.012, uTime * 0.017)).xy - 1.0) * 1.6; float far = length(vWPos - cameraPosition); wv *= clamp(60.0 / far, 0.12, 1.0); gN = normalize(vec3(wv.x, 1.0, wv.y)); vec3 V = normalize(cameraPosition - vWPos); float fr = pow(1.0 - max(dot(gN, V), 0.0), 4.0);',
+      more: (s) => s.replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(gN, 0.0)).xyz);').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += uSkyLow * (0.12 + 0.75 * fr);') });
+    sea.material.envMapIntensity = 0; old.dispose();
+  }
+  return { tick: (dt) => { time.value += dt; } };
+}

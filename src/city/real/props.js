@@ -25,10 +25,10 @@ function tree(seed, cards) {
   return { wood: merge(wood), leaves: geo(pos, nor, uv, col) };
 }
 function geo(pos, nor, uv, col) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; }
-function palm(fronds, seg) {
+function palm(fronds, seg, plain = 0) {
   const trunk = [], H = 7.4;
-  for (let i = 0; i < 18; i++) trunk.push(paint(new THREE.CylinderGeometry(0.245 - i * 0.003, 0.2 - i * 0.003, H / 18, 9, 1, true).translate(0, (i + 0.5) * H / 18, 0), i % 2 ? '#a89880' : '#8f7f69'));
-  trunk.push(paint(new THREE.SphereGeometry(0.42, 9, 6).scale(1, 1.25, 1).translate(0, H, 0), '#7a6238'));
+  if (plain) trunk.push(paint(new THREE.CylinderGeometry(0.2, 0.245, H, 5, 1, true).translate(0, H / 2, 0), '#9b8b74')); else for (let i = 0; i < 18; i++) trunk.push(paint(new THREE.CylinderGeometry(0.245 - i * 0.003, 0.2 - i * 0.003, H / 18, 9, 1, true).translate(0, (i + 0.5) * H / 18, 0), i % 2 ? '#a89880' : '#8f7f69'));
+  if (!plain) trunk.push(paint(new THREE.SphereGeometry(0.42, 9, 6).scale(1, 1.25, 1).translate(0, H, 0), '#7a6238'));
   const pos = [], nor = [], uv = [], col = [];
   for (let i = 0; i < fronds; i++) {
     const ring = i / fronds, a = i * 2.39996, up = 1.25 - ring * 1.75, L = 3.5 + rand(i) * 0.7, pts = []; let x = 0, y = H + 0.25, p = up;
@@ -68,10 +68,16 @@ function car() {
   const lamps = []; for (const s of [-1, 1]) lamps.push(box(0.3, 0.13, 0.12, s * 0.6, 0.67, -1.9, '#dfe8ee'), box(0.2, 0.2, 0.1, s * 0.66, 0.79, 1.88, '#8a1210'));
   return { body: merge([body, roof, ...pillars.filter((_, i) => i % 3 !== 1)]), dark: merge([glass, ...parts, ...lamps, pillars[1], pillars[4]]) };
 }
-const CAR_COLORS = ['#e9eaea', '#8d9296', '#1f2327', '#7c1f1c', '#28466b', '#d8d9d6', '#4d5254', '#b9a98a'];
+export const CAR_COLORS = ['#e9eaea', '#8d9296', '#1f2327', '#7c1f1c', '#28466b', '#d8d9d6', '#4d5254', '#b9a98a'];
 
-export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low }) {
-  const palmDist = low ? 70 : 130, group = new THREE.Group(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), M = new THREE.Matrix4();
+// a tall street lamp with an arm over the road (+Z)
+function streetLamp() {
+  const I = '#3b4043', V = (x, y, z) => new THREE.Vector3(x, y, z);
+  return { iron: merge([cyl(0.13, 0.11, 0.9, 0, 0, 0, I, 8), cyl(0.075, 0.05, 6.3, 0, 0.9, 0, I, 7), limb(V(0, 7.15, 0), V(0, 7.6, 1.5), 0.045, 0.035, I, 5), box(0.26, 0.09, 0.66, 0, 7.62, 1.75, I)]), glow: merge([box(0.2, 0.03, 0.5, 0, 7.56, 1.78, '#ffffff')]) };
+}
+export const propGeometry = (low) => ({ trees: [tree(1, low ? 8 : 13)], street: streetLamp(), car: car(), palm: palm(low ? 24 : 40, low ? 4 : 5), palmFar: palm(13, 2, 1) });
+export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low, keepClear = [] }) {
+  const group = new THREE.Group(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), M = new THREE.Matrix4();
   const place = (geoms, list, name) => { for (const [g, mat, shadow = true] of geoms) { if (!list.length) continue; const im = new THREE.InstancedMesh(g, mat, list.length); list.forEach((l, i) => { M.compose(P.set(l.x, l.y, l.z), q.setFromAxisAngle(Y, l.r || 0), S.setScalar(l.s || 1)); im.setMatrixAt(i, M); if (l.c && mat === mats.carPaint) im.setColorAt(i, new THREE.Color(l.c)); }); im.castShadow = shadow; im.receiveShadow = true; im.name = 'real ' + name; im.computeBoundingSphere(); group.add(im); } };
   const on = (s, t, lift = 0.08 + kerb) => { const [x, z] = axis.at(s, t); return { x, z, y: H(x, z) + lift }; }, dirAt = (s) => { const n = axis.n[Math.round(s)]; return Math.atan2(n[0], n[1]); };   // rotation that turns +Z to the axis normal
   const trees = [[], []], lamps = [], benches = [], tables = [], umb = [], cars = [], footprints = [];
@@ -83,14 +89,10 @@ export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low })
     else if (rand(k + 3) < 0.6) benches.push({ ...on(m, side * (roadHalf + 1.7)), r: dirAt(m) + (side > 0 ? 0 : Math.PI) + Math.PI });
     if (rand(k + 4) < 0.4 && !open[Math.min(axis.length - 1, m + 2)]) { const t = side * (roadHalf + 4.3); for (const d of [-1, 1.2]) { tables.push({ ...on(m + d, t), r: rand(k + d) * 6 }); umb.push({ ...on(m + d, t), r: rand(k) }); } }
   }
-  for (let s = 14; s < axis.length - 8; s += 5.2) { const j = Math.round(s); if (![-3, 0, 3].every((d) => street.free(j + d)) || (j % 55 > 20 && j % 55 < 36) || rand(j) < 0.35) continue; const p = on(j, -(roadHalf - 1.05), 0.08), n = axis.n[j]; cars.push({ ...p, r: dirAt(j) + Math.PI / 2 + (rand(j + 2) - 0.5) * 0.04, c: CAR_COLORS[Math.floor(rand(j + 1) * 8)] }); const f = [-n[1], n[0]]; footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [p.x + n[0] * a * 0.88 + f[0] * b, p.z + n[1] * a * 0.88 + f[1] * b])); }
+  for (let s = 14; s < axis.length - 8; s += 5.2) { const j = Math.round(s); if (![-3, 0, 3].every((d) => street.free(j + d)) || (j % 55 > 20 && j % 55 < 36) || rand(j) < 0.35) continue; const p = on(j, -(roadHalf - 1.05), 0.08), n = axis.n[j]; if (keepClear.some(([x, z]) => Math.hypot(x - p.x, z - p.z) < 3.4)) continue; cars.push({ ...p, r: dirAt(j) + Math.PI / 2 + (rand(j + 2) - 0.5) * 0.04, c: CAR_COLORS[Math.floor(rand(j + 1) * 8)] }); const f = [-n[1], n[0]]; footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [p.x + n[0] * a * 0.88 + f[0] * b, p.z + n[1] * a * 0.88 + f[1] * b])); }
   const T = [tree(1, low ? 13 : 24), tree(2, low ? 13 : 24)]; T.forEach((t, i) => place([[t.wood, mats.bark], [t.leaves, mats.leaf]], trees[i], 'trees'));
   const L = lampPost(); place([[L.iron, mats.iron], [L.glow, mats.glow, false]], lamps, 'lamps');
   place([[bench(), mats.vertex]], benches, 'benches'); place([[table(), mats.vertex]], tables, 'tables'); place([[umbrella(), mats.cloth2]], umb, 'umbrellas');
   const C = car(); place([[C.body, mats.carPaint], [C.dark, mats.carDark]], cars, 'cars');
-  // the city's palms near the street, as real date palms
-  const palms = []; for (let i = 0; i < city.palms.length; i += 2) if (axis.near(city.palms[i], city.palms[i + 1]).d < palmDist) palms.push({ x: city.palms[i], z: city.palms[i + 1], y: H(city.palms[i], city.palms[i + 1]), r: rand(i) * 6, s: 0.85 + rand(i + 1) * 0.4 });
-  const D = palm(low ? 26 : 44, low ? 4 : 6), cells = new Map(); for (const p of palms) { const k = Math.floor(p.x / 150) + ',' + Math.floor(p.z / 150); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
-  for (const list of cells.values()) place([[D.wood, mats.palmbark], [D.leaves, mats.frond]], list, 'palms');
-  return { group, palmDist, footprints, lamps, tables, benches, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length, palms: palms.length } };
+  return { group, footprints, lamps, tables, benches, counts: { trees: trees[0].length + trees[1].length, lamps: lamps.length, cars: cars.length } };
 }

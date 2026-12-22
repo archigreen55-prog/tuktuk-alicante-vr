@@ -258,12 +258,11 @@ export function buildCity(city, options = {}) {
     const ramblaS = city.landmarks?.rambla?.south || [279, 240], ramblaN = city.landmarks?.rambla?.north || [98, -270];
     const explC = city.landmarks?.explanada ? [city.landmarks.explanada.x, city.landmarks.explanada.z] : [234, 291];
     city.buildings.forEach((b, idx) => {
-      if (omit && omit.has(b.id)) { layouts.push({ ...buildingLayout(b, styles[b.s || 0]), shutter: 0 }); return; }   // drawn by src/city/real
       const ring = pairs(b.p);
       let cx = 0, cz = 0;
       for (const [x, z] of ring) { cx += x; cz += z; }
       cx /= ring.length; cz /= ring.length;
-      const key = Math.floor(cx / CH) + ',' + Math.floor(cz / CH);
+      const key = omit && omit.has(b.id) ? 'far' : Math.floor(cx / CH) + ',' + Math.floor(cz / CH);   // far: src/city/real draws them in detail, these stand in for a distant view
       let gb = chunks.get(key);
       if (!gb) chunks.set(key, (gb = new GeoBuilder({ aBld: 1, aWall: 4, aBase: 1 })));
       const styleName = styles[b.s || 0];
@@ -321,7 +320,7 @@ export function buildCity(city, options = {}) {
     for (const [key, gb] of chunks) {
       tris += gb.triangles;
       const mesh = new THREE.Mesh(gb.build(), mat);
-      mesh.name = 'buildings ' + key;
+      mesh.name = key === 'far' ? 'far-buildings' : 'buildings ' + key;
       mesh.matrixAutoUpdate = false;
       group.add(mesh);
     }
@@ -355,6 +354,8 @@ export function buildCity(city, options = {}) {
 // ---------- facades ----------
 // Edge code from build-city: bit0 shared wall, bits1-2 street class (0 back, 1 residential, 2 main).
 // Wall kind for the shader: 0 plain, 1 back/courtyard, 2 residential street, 3 main street.
+export function wallKind(codes, ei) { return kindOf(codes, ei); }
+export const buildingLayoutOf = buildingLayout;
 function kindOf(codes, ei) {
   const code = codes.charCodeAt(ei) - 48;
   if (!(code >= 0)) return 2;

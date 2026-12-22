@@ -66,12 +66,16 @@ void main() {
   if (r > 1.0) discard;
   vec2 w = toWorld(p);
   vec2 uv = vec2((w.x - uRect.x) / uRect.z, 1.0 - (w.y - uRect.y) / uRect.w);
+  // outside the play area: dark, hatched, with a red and white line on the edge itself
+  vec2 e = min(w - uRect.xy, uRect.xy + uRect.zw - w) - 5.0; float edge = min(e.x, e.y);
   vec3 col = vec3(0.86, 0.82, 0.74);
   if (uv.x > 0.0 && uv.x < 1.0 && uv.y > 0.0 && uv.y < 1.0) {
     col = texture2D(uMap, uv).rgb;
     float route = texture2D(uRoute, uv).a * uRouteOn;
     col = mix(col, vec3(1.0, 0.72, 0.0), route);
   }
+  if (edge < 0.0) col = mix(vec3(0.17, 0.2, 0.25), vec3(0.24, 0.28, 0.34), step(0.5, fract((w.x + w.y) / 28.0)));
+  float lw = uView.z * 0.022; if (abs(edge) < lw) col = abs(edge) < lw * 0.72 ? (fract((e.x < e.y ? w.y : w.x) / (uView.z * 0.16)) < 0.6 ? vec3(0.86, 0.1, 0.1) : vec3(1.0)) : vec3(0.1);
   // target: pulsing dot, or a mark on the rim when outside the disc
   if (uTarget.z > 0.5) {
     vec2 t = toDisc(uTarget.xy);
