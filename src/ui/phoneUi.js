@@ -3,6 +3,7 @@
 // buttons, the message toast, full screen / landscape / wake lock, the Android "back" button as pause.
 // Controls themselves are in input/touchControls.js. This module never touches physics: it talks to main.js
 // through `api`.
+import { fillSettingsPanel } from './settingsPanel.js';
 import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { loadSetting, saveSetting } from '../settings.js';
 import { enterFullscreen, lockLandscape, keepAwake, fullscreenBlocker, hintFor, isFullscreen, canInstall, install, onInstallChange, screenReport } from './screenMode.js';
@@ -36,7 +37,7 @@ html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; 
 .ph-menu .ph-title { background: none; border: 0; color: #fff; font: 700 18px system-ui, sans-serif; padding: 8px 4px; min-height: 44px; text-align: left; touch-action: manipulation; }
 .ph-menu .col { display: flex; flex-direction: column; gap: 8px; }
 .ph-menu label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; min-height: 40px; }
-.ph-menu select { font-size: 15px; padding: 6px 4px; max-width: 56%; }
+.ph-menu select { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 6px 12px; max-width: 60%; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .35); background: #16283a; color: #fff; }
 .ph-menu input[type=checkbox] { width: 22px; height: 22px; }
 .ph-menu .left-col .ph-btn, .ph-menu > .card > .col .ph-btn { min-height: 44px; padding: 7px 14px; }
 .ph-menu .advbtn { grid-column: 1 / -1; min-height: 40px; padding: 6px 14px; font-size: 14px; }
@@ -81,18 +82,17 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
 
   // ---------------------------------------------------------------- settings rows (start screen and menu share the setters)
   const defs = [
-    { label: 'set.control', options: () => [['table', t('set.table')], ['vr', t('set.vrNext'), true], ['tilt', t('set.tiltNext'), true]], get: () => 'table', set: () => {} },
-    { label: 'set.steer', options: () => [['buttons', t('set.steerButtons')], ['slider', t('set.steerSlider')]], get: () => settings.steer, set: (v) => { saveSetting('phone.steer', v); touch.setConfig({ steer: v }); } },
-    { label: 'set.gas', options: () => [['analog', t('set.gasAnalog')], ['full', t('set.gasFull')]], get: () => settings.gas, set: (v) => { saveSetting('phone.gas', v); touch.setConfig({ gas: v }); } },
-    { label: 'set.level', options: () => levelOptions(api.levels ? api.levels() : [], api.level ? api.level() : ''), get: () => (api.level ? api.level() : ''), set: (v) => { if (unfoldIfHardRow(v)) return 'refill'; if (api.setLevel) api.setLevel(v); } },
-    { label: 'set.autoGas', check: true, get: () => loadSetting('arcade.manualGas', false) !== true, set: (v) => { saveSetting('arcade.manualGas', !v); api.applyAutoGas(); } },
-    { label: 'set.sound', check: true, get: () => loadSetting('sound.on', true) !== false, set: (v) => { saveSetting('sound.on', v); api.applySound(); } },
-    { label: 'set.music', check: true, get: () => loadSetting('music.on', true) !== false, set: (v) => { saveSetting('music.on', v); api.applySound(); } },
-    { label: 'set.fov', options: [[90, '90°'], [100, '100°'], [110, '110°']], get: () => settings.fov, set: (v) => { saveSetting('phone.fov', +v); api.applyFov(); } },
-    { label: 'set.res', options: () => [['std', t('set.resStd')], ['high', t('set.resHigh')], ['eco', t('set.resEco')]], get: () => loadSetting('phone.res', 'std'), set: (v) => { saveSetting('phone.res', v); api.applyRes(); } },
-    ...(api.timeOfDay ? [{ label: 'set.time', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
-    { label: 'set.vibration', check: true, get: () => settings.vibrate, set: (v) => { saveSetting('phone.vibrate', v); touch.setConfig({ vibrate: v }); } },
-    { label: 'set.lookReturn', check: true, get: () => settings.lookReturn, set: (v) => { saveSetting('phone.lookReturn', v); touch.setConfig({ lookReturn: v }); } },
+    { label: 'set.steer', group: 'drive', options: () => [['buttons', t('set.steerButtons')], ['slider', t('set.steerSlider')]], get: () => settings.steer, set: (v) => { saveSetting('phone.steer', v); touch.setConfig({ steer: v }); } },
+    { label: 'set.gas', group: 'drive', options: () => [['analog', t('set.gasAnalog')], ['full', t('set.gasFull')]], get: () => settings.gas, set: (v) => { saveSetting('phone.gas', v); touch.setConfig({ gas: v }); } },
+    { label: 'set.level', group: 'level', options: () => levelOptions(api.levels ? api.levels() : [], api.level ? api.level() : ''), get: () => (api.level ? api.level() : ''), set: (v) => { if (unfoldIfHardRow(v)) return 'refill'; if (api.setLevel) api.setLevel(v); } },
+    { label: 'set.autoGas', group: 'drive', check: true, get: () => loadSetting('arcade.manualGas', false) !== true, set: (v) => { saveSetting('arcade.manualGas', !v); api.applyAutoGas(); } },
+    { label: 'set.sound', group: 'sound', check: true, get: () => loadSetting('sound.on', true) !== false, set: (v) => { saveSetting('sound.on', v); api.applySound(); } },
+    { label: 'set.music', group: 'sound', check: true, get: () => loadSetting('music.on', true) !== false, set: (v) => { saveSetting('music.on', v); api.applySound(); } },
+    { label: 'set.fov', group: 'picture', options: () => [[90, t('set.fovNear')], [100, t('set.fovMid')], [110, t('set.fovWide')]], get: () => settings.fov, set: (v) => { saveSetting('phone.fov', +v); api.applyFov(); } },
+    { label: 'set.res', group: 'picture', options: () => [['std', t('set.resStd')], ['high', t('set.resHigh')], ['eco', t('set.resEco')]], get: () => loadSetting('phone.res', 'std'), set: (v) => { saveSetting('phone.res', v); api.applyRes(); } },
+    ...(api.timeOfDay ? [{ label: 'set.time', group: 'picture', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
+    { label: 'set.vibration', group: 'sound', check: true, get: () => settings.vibrate, set: (v) => { saveSetting('phone.vibrate', v); touch.setConfig({ vibrate: v }); } },
+    { label: 'set.lookReturn', group: 'drive', check: true, get: () => settings.lookReturn, set: (v) => { saveSetting('phone.lookReturn', v); touch.setConfig({ lookReturn: v }); } },
   ];
   // the options of a row may be a function (the list of levels changes with the owner's levels)
   const fillOptions = (input, d) => { input.textContent = ''; for (const [v, text, dis] of typeof d.options === 'function' ? d.options() : d.options) { const o = new Option(text, v); o.disabled = !!dis; input.add(o); } };
@@ -126,9 +126,8 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const settingsDefs = defs;
 
   // ---------------------------------------------------------------- menu (pause), 0.19.2: the game on top, the technical rows under "Advanced"
-  const PC_HIDDEN = new Set(['set.control', 'set.steer', 'set.gas', 'set.fov', 'set.res', 'set.vibration', 'set.lookReturn']);   // phone-only rows
-  const BASIC = new Set(['set.level', 'set.sound', 'set.music']);
-  const activeDefs = defs.filter((d) => !(pc && PC_HIDDEN.has(d.label)));
+  const PC_HIDDEN = new Set(['set.steer', 'set.gas', 'set.fov', 'set.res', 'set.vibration', 'set.lookReturn']);   // phone-only rows
+  const activeDefs = defs.filter((d) => d.group === 'level'), panelDefs = () => [...defs.filter((d) => d.group !== 'level' && !(pc && PC_HIDDEN.has(d.label))), ...(api.moreSettings ? api.moreSettings() : [])];   // the level has its list on the first page, the rest is the settings panel
   const menu = el('div', 'ph-menu', null, document.body);
   const mcard = el('div', 'card', null, menu);
   // the header stays on screen while the menu scrolls: "Resume" is always reachable; the title is a button too (where the ≡ of the game sits)
@@ -137,10 +136,11 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const close = tx(el('button', 'ph-btn main', '', h2), () => t('ph.resume')); close.id = 'resumeBtn';
   const left = el('div', 'col', null, mcard), right = el('div', 'col', null, mcard);
   const advBtn = el('button', 'ph-btn advbtn', '', mcard); advBtn.id = 'advBtn';
-  const adv = el('div', 'adv', null, mcard), advL = el('div', 'col', null, adv), advR = el('div', 'col', null, adv);
-  const setAdv = (open) => { adv.classList.toggle('open', open); advBtn.textContent = t(open ? 'ph.advancedClose' : 'ph.advancedOpen'); };
-  advBtn.addEventListener('click', () => { setAdv(!adv.classList.contains('open')); if (adv.classList.contains('open')) setTimeout(() => adv.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50); });
-  addEventListener('tuktuk-lang', () => setAdv(adv.classList.contains('open'))); setAdv(false);
+  const adv = el('div', 'adv', null, mcard), panel = el('div', null, null, adv); panel.style.gridColumn = '1 / -1';
+  const advL = el('div', 'col', null, adv), advR = el('div', 'col', null, adv);
+  const setAdv = (open) => { if (open) fillSettingsPanel(panel, panelDefs()); adv.classList.toggle('open', open); advBtn.textContent = t(open ? 'ph.advancedClose' : 'ph.advancedOpen'); };
+  advBtn.addEventListener('click', () => { setAdv(!adv.classList.contains('open')); if (adv.classList.contains('open')) setTimeout(() => menu.scrollTo({ top: adv.offsetTop - 60, behavior: 'smooth' }), 50); });
+  addEventListener('tuktuk-lang', () => fillQuick()); addEventListener('tuktuk-lang', () => setAdv(adv.classList.contains('open'))); setAdv(false);
   const act = (key, fn, parent = left, cls = 'ph-btn') => { const b = tx(el('button', cls, '', parent), () => t(key)); b.addEventListener('click', fn); return b; };
   let armed = 0;
   // the game: restart, map, help, main menu, full screen (the level, sound, music and language rows are on the right)
@@ -154,7 +154,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   act('ph.help', () => { if (api.openHelp) api.openHelp(); });
   const homeBtn = act('ph.home', () => { closeMenu(); if (api.goHome) api.goHome(); });   // the title screen (0.19.0)
   const rowOf = (parent, d) => addRow(parent, d);
-  const rowEls = activeDefs.map((d) => rowOf(BASIC.has(d.label) ? right : (activeDefs.indexOf(d) % 2 ? advR : advL), d));
+  const rowEls = activeDefs.map((d) => rowOf(right, d)), quick = el('div', null, null, right), fillQuick = () => { fillSettingsPanel(quick, defs.filter((d) => ['set.sound', 'set.music'].includes(d.label))); quick.style.gridTemplateColumns = '1fr'; quick.lastChild.remove(); quick.querySelector('h3').remove(); };
   { const label = el('label', null, null, right); tx(label.appendChild(document.createTextNode('')), () => t('set.language')); const b = tx(el('button', 'ph-btn', '', label), () => LANGS.find(([id]) => id === getLang())[1]); b.addEventListener('click', () => setLang(otherLang())); }
   act('ph.fullscreen', async () => { const r = await toggleFullscreen(); closeMenu(); if (r && !r.ok) flashToast(hintFor(r), 3000); }, right);
   // Advanced: the camera, tilt and minimap, the auto-gas and phone settings (above), then the actions
@@ -176,7 +176,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
 
   function openMenu() {
     if (!ui.started || ui.menuOpen) return;
-    ui.menuOpen = true; menu.style.display = 'flex'; touch.releaseAll(); api.setPaused(true); setAdv(false); menu.scrollTop = 0;
+    ui.menuOpen = true; menu.style.display = 'flex'; touch.releaseAll(); api.setPaused(true); setAdv(false); fillQuick(); menu.scrollTop = 0;
     camSel.textContent = api.camLabel(); tiltBtn.textContent = api.tiltLabel(); mapBtn.textContent = t(api.mapOn() ? 'ph.yes' : 'ph.no');
     tourBtn.style.display = api.hasTourSpec() ? '' : 'none'; tourBtn.textContent = t(api.isArcade && api.isArcade() ? 'ph.restartRun' : 'ph.restartTour');
     homeBtn.style.display = api.goHome ? '' : 'none';

@@ -6,6 +6,7 @@ export const LIVE = {
   graceLobby: 120000, graceRace: 20000,   // ms a player who lost the connection keeps the place (sharing the code sends the browser to the background)
   endWait: 60000,         // ms the others have after the first one finished
   raceMax: 12 * 60000,
+  emo: ['👋', '😂', '🔥', '🛺', '👍'],   // what players can wave at each other in the room
 };
 const ABC = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // no 0/O, 1/I/L
 export const CODE_LEN = 4;
