@@ -30,7 +30,7 @@ export function missionPlan(seed, players) {
 
 // who carries whom; ride[i]: 0 nobody, else the player's number; done[i]: the player who delivered the group, or 0
 export class MissionState {
-  constructor(seed, players, saved = null) { this.seed = seed; this.players = players; const p = missionPlan(seed, players); this.jobs = p.jobs; this.secs = p.secs; this.ride = saved ? saved.ride : p.jobs.map(() => 0); this.done = saved ? saved.done : p.jobs.map(() => 0); this.since = saved ? saved.since : p.jobs.map(() => 0); }
+  constructor(seed, players, saved = null, p = missionPlan(seed, players)) { this.seed = seed; this.players = players; this.jobs = p.jobs; this.secs = p.secs; this.ride = saved ? saved.ride : p.jobs.map(() => 0); this.done = saved ? saved.done : p.jobs.map(() => 0); this.since = saved ? saved.since : p.jobs.map(() => 0); }
   get left() { return this.done.filter((d) => !d).length; }
   carries(id) { return this.ride.indexOf(id); }
   // now: ms. Both return whether anything changed

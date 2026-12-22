@@ -155,8 +155,8 @@ export function createRaceUi(api) {
     close() { close(); if (ui.garageOpen) ui.closeGarage(); },
     // the line on the title screen when the page was opened from a challenge link
     banner(parent, before) {
-      const b = el('div', 'rc-ban'); parent.insertBefore(b, before); const txt = el('span', null, '', b), go = btn(b, '', () => { const k = api.live.code, g = api.pending(); if (k) { api.live.open(k); draw(); } else if (g) api.startChallenge(g); });
-      const draw = () => { const g = api.pending(), k = api.live.code; b.classList.toggle('on', !!(g || k)); if (k) { txt.textContent = t('live.invited', { c: k }); go.textContent = t('live.join'); } else if (g) { txt.textContent = t('race.invite', { n: g.name || '?', tr: (api.tracks().find(([id]) => id === g.track) || [, ''])[1], s: fmtRace(g.time) }); go.textContent = t('race.take'); } };
+      const b = el('div', 'rc-ban'); parent.insertBefore(b, before); const txt = el('span', null, '', b), go = btn(b, '', () => { const k = api.live.code, g = api.pending(); if (api.live.town) { api.live.openTown(api.live.town); draw(); } else if (k) { api.live.open(k); draw(); } else if (g) api.startChallenge(g); });
+      const draw = () => { const g = api.pending(), k = api.live.code, w = api.live.town; b.classList.toggle('on', !!(g || k || w)); if (w) { txt.textContent = t('town.invited'); go.textContent = t('live.join'); } else if (k) { txt.textContent = t('live.invited', { c: k }); go.textContent = t('live.join'); } else if (g) { txt.textContent = t('race.invite', { n: g.name || '?', tr: (api.tracks().find(([id]) => id === g.track) || [, ''])[1], s: fmtRace(g.time) }); go.textContent = t('race.take'); } };
       addEventListener('tuktuk-lang', draw); draw(); return draw;
     },
   };
