@@ -6,6 +6,10 @@ import { Terrain } from './city/terrain.js';
 import { buildTiles, showTilesPage } from './city/tiles.js';
 import { loadPhotoFacades, creditLine } from './city/landmarks.js';
 import { loadModels, modelCreditLine } from './city/models.js';
+import { buildProto } from './city/proto.js';
+import { applyLook } from './city/looks.js';
+import { buildBorder } from './city/border.js';
+import { buildReal, applyLooks, prepareTerrain, streetBuildings, drawnIds } from './city/real/index.js';
 import { CollisionWorld, KIND } from './vehicle/collision.js';
 import { TukTukPhysics, TUNING, TOURING, ARCADE } from './vehicle/physics.js';
 import { Pickups, PICK, feed, cornerSpeed } from './game/pickups.js';
@@ -60,6 +64,7 @@ import { createTitleScreen } from './ui/titleScreen.js';
 import { createFirstRun } from './ui/firstRun.js';
 import { createHelpLayer } from './ui/help.js';
 import { FrameCap } from './perf/frameCap.js';
+import { AutoRes } from './perf/autoRes.js';
 import { FrameStats } from './diag/frameStats.js';
 import { Bench, buildStations } from './diag/bench.js';
 import { buildReport } from './diag/report.js';
@@ -116,11 +121,12 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 // limit there: 0.82 Mp in full screen cost ~20 % of the FPS on the castle climb that 0.63 Mp did not), "стандартна" 0.65 Mp;
 // ?mp=N sets the budget in megapixels, ?dpr=N the ratio itself.
 const RES_BUDGET = { std: 0.65, high: 0.85, eco: 0.42 };   // Mp
+const autoRes = IS_PHONE && params.get('look') === 'real' && !benchOn && !params.has('mp') && !params.has('dpr') ? new AutoRes(() => applyRes()) : null;
 function wantedPixelRatio(w, h) {
   if (params.has('dpr')) return Math.min(3, Math.max(0.5, +params.get('dpr') || 1));
   let r = Math.min(window.devicePixelRatio, 1.5);
   if (IS_PHONE) {
-    const mp = params.has('mp') ? Math.max(0.1, +params.get('mp') || 0.65) : RES_BUDGET[loadSetting('phone.res', 'std')] || 0.65;
+    const mp = params.has('mp') ? Math.max(0.1, +params.get('mp') || 0.65) : (RES_BUDGET[loadSetting('phone.res', 'std')] || 0.65) * (autoRes ? autoRes.share : 1);
     r = Math.min(r, Math.sqrt(mp * 1e6 / (w * h)));
   }
   return Math.max(0.5, r);
@@ -246,12 +252,15 @@ if (city.meta.terrain) {
     if (!terrainMode) terrain = Terrain.flat(terrain);
   } catch (e) { console.warn(`terrain: ${e.message}`); }
 }
+const realLook = params.get('look') === 'real' && !!terrain;   // the photoreal street (src/city/real), a prototype, off by default
+if (realLook) prepareTerrain(terrain);
 const groundY = (x, z) => (terrain ? terrain.height(x, z) : 0);
 // photo facades and 3D models of landmarks (data/facades.json is edited by hand: always fresh, never fatal)
 let photos = null, models = null, facadeSpec = null;
 if (photoMode || modelMode) {
   try { facadeSpec = await (await fetch(`data/facades.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch (e) { console.warn(`data/facades.json: ${e.message}`); }
 }
+if (realLook && facadeSpec) for (const id of drawnIds()) delete facadeSpec[id];   // these are modelled in src/city/real: no photo walls and no scan
 if (photoMode && facadeSpec) {
   status(t('st.photos'), 0.24);
   try {
@@ -273,24 +282,34 @@ status(t('st.build', { n: city.buildings.length }), 0.36);
 await new Promise((r) => setTimeout(r, 0));
 const t0 = performance.now();
 // ?mask=0: ground drawn under the roads too (the 0.10.2 look), for A/B comparison
-const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, terrain, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
+if (realLook) await fetch(`data/house-looks.json?v=${VERSION}`).then((r) => r.json()).then((j) => applyLooks(city, j.houses)).catch((e) => console.warn(`house looks: ${e.message}`));   // before buildCity: the style decides the floors
+const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, skip: realLook ? drawnIds() : null, terrain, rise: realLook, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
 scene.add(cityGroup);
 // distance culling of the chunked meshes (buildings, ground): from the castle the whole city is in view
 const cullable = cityGroup.children.filter((m) => /^(buildings|ground) /.test(m.name)).map((m) => ({ m, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius }));
+const R = city.meta.rect, M = 5; // play-area bounds, a few metres inside the data bbox
+const bounds = { minX: R.minX + M, maxX: R.maxX - M, minZ: R.minZ + M, maxZ: R.maxZ - M };
+const border = buildBorder({ city, bounds, H: groundY }); scene.add(border.group);   // the visible edge of the play area
+// where a parked car must not stand (the photoreal look): the lines of the race drivers, every 2 m, and the stops of the tour
+const keepClear = () => { const out = []; for (const lv of Object.values(raceBots)) for (const text of Object.values(lv)) { const g = decodeGhost(text); if (g) for (let i = 1; i < g.pts.length; i++) { const [ax, az] = g.pts[i - 1], [bx, bz] = g.pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2)); for (let k = 0; k < n; k++) out.push([ax + (bx - ax) * k / n, az + (bz - az) * k / n]); } } for (const pl of Object.values(city.tour?.places || {})) out.push(pl.p); return out; };
+const shops = realLook ? await fetch(`data/shops.json?v=${VERSION}`).then((r) => r.json()).then((j) => j.shops).catch(() => []) : [];   // real shops from OpenStreetMap (tools/build-shops.mjs)
+const real = realLook ? await buildReal({ shops, renderer, scene, city, groundY, params, isPhone: IS_PHONE, tiles, photos, cuts: models && models.cuts, bounds, keepClear: keepClear() }) : null;
+console.log('border', JSON.stringify(border.counts));
+if (real) console.log('look: real', JSON.stringify(real.stats));
+else if (params.get('look')) console.log('look:', JSON.stringify(applyLook(params.get('look'), { renderer, scene, city, groundY, glow: params.get('glow') === '1' })));   // look prototypes (src/city/looks.js), off by default
+if (params.get('proto') === '1') { const pr = buildProto(city, groundY); scene.add(pr.group); if (pr.notes.length) console.warn('proto:', pr.notes.join('; ')); }   // look prototype (docs/plan-missions-and-look.md §4), off by default
 if (models) { scene.add(models.group); Object.assign(cityStats, { models: models.stats.models, modelTris: models.stats.tris }); }
 
 // ---------- collision world ----------
-const R = city.meta.rect;
 const world = new CollisionWorld(R);
 for (const b of city.buildings) {
   world.addPolygon(b.p);
   for (const h of b.holes || []) world.addPolygon(h);
 }
 for (const f of models ? models.footprints : []) world.addPolygon(f, true, KIND.model); // parts of 3D models standing out of a wall
+for (const f of real ? real.footprints : []) world.addPolygon(f, true, KIND.model);   // parked cars
 for (const w of city.walls || []) world.addPolygon(w.p, !!w.closed, KIND.wall); // castle and city walls
 world.addPolygon(city.sea, true, KIND.sea);
-const M = 5; // play-area bounds, a few metres inside the data bbox
-const bounds = { minX: R.minX + M, maxX: R.maxX - M, minZ: R.minZ + M, maxZ: R.maxZ - M };
 // hard wall as a last resort only: the soft edge in physics stops the tuk-tuk before it
 world.addPolygon([bounds.minX, bounds.minZ, bounds.maxX, bounds.minZ, bounds.maxX, bounds.maxZ, bounds.minX, bounds.maxZ], true, KIND.bounds);
 world.finalize();
@@ -1039,6 +1058,7 @@ function frame(now, xrFrame) {
   }
   const cpuStart = performance.now();
   let dashMs = 0;   // time spent on the panel / HUD part of this frame (for the slow-frame report)
+  if (autoRes && !inVR) autoRes.frame((now - last) / 1000);
   const frameDt = Math.min(0.1, Math.max(0, (now - last) / 1000));
   last = now;
   clock.t += frameDt;
@@ -1330,10 +1350,11 @@ function frame(now, xrFrame) {
   }
   comfort.update(frameDt, phys, Math.max(impact, verge), (inVR || vignetteOnDesktop) && camMode === 'cockpit', cab.pitchRate, phys.nitro.active);
 
+  if (real) real.tick(frameDt, phys.x, phys.z);   // passers-by
   gpu.poll();
   gpu.begin();
   const renderStart = performance.now();
-  for (let i = 0; i < stress; i++) renderer.render(scene, camera);
+  for (let i = 0; i < stress; i++) { if (real) real.render(camera); else renderer.render(scene, camera); }
   const renderMs = performance.now() - renderStart;   // CPU time to submit the frame (not the GPU time)
   gpu.end();
   perf.calls = renderer.info.render.calls;
@@ -1389,6 +1410,7 @@ function frame(now, xrFrame) {
 frameTag = '';
 }
 const loadedAt = performance.now();   // since the navigation start: how long the whole loading took
+if (real) real.warm(camera);
 renderer.setAnimationLoop(frame);
 
 // ---------- the title screen (src/ui/titleScreen.js, 0.19.0) ----------
@@ -1432,7 +1454,7 @@ if (!tourSpec || !graph) { if (gameMode !== 'free') gameMode = 'free'; }
 let titleBgMode = gameMode;   // the mode the player will get on the first "play" (?mode=, or the last one)
 if (tourSpec && graph) { gameMode = 'tour'; if (!startTour()) gameMode = 'free'; }
 let titleAngle = 0;
-const TITLE_SPOT = { x: 467.7, z: 190.6, heading: 2.04 };   // where the tuk-tuk stands behind the title: the Explanada (the first gate), facing along the avenue
+const TITLE_SPOT = realLook ? { x: 235.6, z: 143.5, heading: 0.41 } : { x: 467.7, z: 190.6, heading: 2.04 };   // where the tuk-tuk stands behind the title: the Explanada (the first gate), facing along the avenue
 function titleSpot() { phys.teleport(TITLE_SPOT.x, TITLE_SPOT.z, TITLE_SPOT.heading); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; }
 // the player pressed a mode: close the title, start the mode; on a phone the full screen and the landscape lock go with the tap
 function play(mode, e) {
@@ -1568,4 +1590,4 @@ G.vrButton = vrButton; title.ready(); title.relabel();   // the title's buttons:
 if (params.has('autostart')) play(titleBgMode);
 
 // test / debugging hook
-window.__game = { get race() { return race; }, get live() { return live; }, openRoom, raceUi, startRace, rivals, garage, title, play, goHome, localizedSpec, photoMoment, placeDetail, get run() { return run; }, horn, driver, get soundLab() { return soundLab; }, levels, setLevel, get levelEditor() { return levelEditor; }, get mineLevels() { return mineLevels; }, fullMap, tryLevel, get levelId() { return levelId; }, validateLevel, LEVEL, get smash() { return smash; }, smashPop, get fx() { return arcadeFx; }, arcadeSound, tourists, debugWalls, arcadeCam, startArcade, arcadeHud, fullMap, touch, get phone() { return phone; }, get paused() { return paused; }, set paused(v) { paused = v; }, frameStats, frameCap, get bench() { return bench; }, diagUI, benchStations, benchApi, rotateGuard, photos, models, terrain, groundY, get tilt() { return tilt; }, setTilt, get tour() { return tour; }, startTour, setGameMode, tourists, minimap, marker, graph, tourSpec, hud, tourPanel, THREE, renderer, scene, camera, phys, world, city, cityStats, perf, input, resetToRoad, setCamMode, tuk, xrRig, xrIn, comfort, bars, gpu, VERSION, tiles, texMode, look: (y, p) => { lookYaw = y; lookPitch = p; }, freeCam: (x, y, z, tx, ty, tz) => { setCamMode('free'); camera.position.set(x, y, z); camera.lookAt(tx, ty, tz); }, get stress() { return stress; }, get steeringMode() { return steeringMode; } };
+window.__game = { real, border, get race() { return race; }, get live() { return live; }, openRoom, raceUi, startRace, rivals, garage, title, play, goHome, localizedSpec, photoMoment, placeDetail, get run() { return run; }, horn, driver, get soundLab() { return soundLab; }, levels, setLevel, get levelEditor() { return levelEditor; }, get mineLevels() { return mineLevels; }, fullMap, tryLevel, get levelId() { return levelId; }, validateLevel, LEVEL, get smash() { return smash; }, smashPop, get fx() { return arcadeFx; }, arcadeSound, tourists, debugWalls, arcadeCam, startArcade, arcadeHud, fullMap, touch, get phone() { return phone; }, get paused() { return paused; }, set paused(v) { paused = v; }, frameStats, frameCap, get bench() { return bench; }, diagUI, benchStations, benchApi, rotateGuard, photos, models, terrain, groundY, get tilt() { return tilt; }, setTilt, get tour() { return tour; }, startTour, setGameMode, tourists, minimap, marker, graph, tourSpec, hud, tourPanel, THREE, renderer, scene, camera, phys, world, city, cityStats, perf, input, resetToRoad, setCamMode, tuk, xrRig, xrIn, comfort, bars, gpu, VERSION, tiles, texMode, look: (y, p) => { lookYaw = y; lookPitch = p; }, freeCam: (x, y, z, tx, ty, tz) => { setCamMode('free'); camera.position.set(x, y, z); camera.lookAt(tx, ty, tz); }, get stress() { return stress; }, get steeringMode() { return steeringMode; } };
