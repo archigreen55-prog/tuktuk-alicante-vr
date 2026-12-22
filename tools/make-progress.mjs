@@ -2,6 +2,7 @@
 // Run it after every batch of houses and update the same page. A house counts as drawn when a module of src/city/real builds it.
 import fs from 'node:fs';
 import path from 'node:path';
+import { typeOf } from '../src/city/real/types.js';
 const root = path.join(import.meta.dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), out = process.argv[2]; if (!out) throw new Error('usage: make-progress.mjs <out dir>');
 const city = JSON.parse(read('data/city.json')), looks = JSON.parse(read('data/house-looks.json')).houses, need = JSON.parse(read('data/need-photos.json')).houses;
 const ids = (s) => s.match(/(?:way|relation)\/\d+/g) || [], specs = read('src/city/real/houseSpecs.js').split('\n').filter((l) => /^\s+'(way|relation)\//.test(l));
@@ -9,7 +10,8 @@ const guess = new Set(specs.filter((l) => l.includes('guess: true')).flatMap((l)
 const part = new Set([...guess, ...Object.keys(looks).filter((k) => !looks[k].guess)]), number = Object.fromEntries(Object.entries(need).map(([n, id]) => [id, +n])), names = JSON.parse(read('tools/progress/names.json'));
 const streets = city.roads.filter((r) => r.n);
 const street = (x, z) => { let best = 1e9, name = ''; for (const r of streets) for (let i = 0; i + 3 < r.p.length; i += 2) { const [ax, az, bx, bz] = r.p.slice(i, i + 4), dx = bx - ax, dz = bz - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))), d = Math.hypot(x - ax - dx * t, z - az - dz * t); if (d < best) { best = d; name = r.n; } } return name; };
-const houses = city.buildings.map((b) => { const n = b.p.length / 2; let x = 0, z = 0; for (let i = 0; i < n; i++) { x += b.p[2 * i] / n; z += b.p[2 * i + 1] / n; } return { s: done.has(b.id) ? 2 : part.has(b.id) ? 1 : 0, n: names[b.id] || b.n || '', a: street(x, z), k: done.has(b.id) ? 0 : number[b.id] || 0, p: b.p.map((v) => Math.round(v * 2)) }; });
+const TYPES = { old: 'старе місто', twenties: '1920-ті', sixties: '60–70-ті', modern: 'новобудова' };   // what types.js gives the rest
+const houses = city.buildings.map((b, i) => { const known = done.has(b.id) || part.has(b.id) || looks[b.id], t = known ? '' : TYPES[typeOf(b, i, city.styles)]; const n = b.p.length / 2; let x = 0, z = 0; for (let i = 0; i < n; i++) { x += b.p[2 * i] / n; z += b.p[2 * i + 1] / n; } return { s: done.has(b.id) ? 2 : part.has(b.id) ? 1 : t ? 3 : 0, ...(t ? { t } : {}), n: names[b.id] || b.n || '', a: street(x, z), k: done.has(b.id) ? 0 : number[b.id] || 0, p: b.p.map((v) => Math.round(v * 2)) }; });
 const flat = (a) => (Array.isArray(a) ? a : a.p).map((v) => Math.round(v * 2)), lost = [...done].filter((i) => !city.buildings.some((b) => b.id === i)); if (lost.length) console.log('not in city.json:', lost.join(' '));
 fs.mkdirSync(out, { recursive: true }); fs.writeFileSync(path.join(out, 'progress.json'), `{"date":"${new Date().toLocaleDateString('sv')}",\n"sea":${JSON.stringify(flat(city.sea))},\n"parks":${JSON.stringify(city.parks.map(flat))},\n"roads":${JSON.stringify(city.roads.map((r) => [r.w, ...flat(r)]))},\n"houses":[\n${houses.map((h) => JSON.stringify(h)).join(',\n')}\n]}`);
-fs.copyFileSync(path.join(root, 'tools/progress/index.html'), path.join(out, 'index.html')); console.log({ all: houses.length, done: houses.filter((h) => h.s === 2).length, part: houses.filter((h) => h.s === 1).length, photo: houses.filter((h) => h.k).length });
+fs.copyFileSync(path.join(root, 'tools/progress/index.html'), path.join(out, 'index.html')); console.log({ all: houses.length, done: houses.filter((h) => h.s === 2).length, part: houses.filter((h) => h.s === 1).length, typical: houses.filter((h) => h.s === 3).length, photo: houses.filter((h) => h.k).length });

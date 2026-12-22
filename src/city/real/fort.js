@@ -50,9 +50,9 @@ export function buildFort({ H, mats, low }) {
 // the park: pines in groves, shrubs, a few broad-leaved trees; some trees on top of the walls
 export function plantFort({ put, H, site, PINE, DARK, SCRUB }) {
   if (!state) return; const inPark = (x, z) => state.parks.some((p) => inRing(p, x, z)), pine = (x, z, r, y, s) => { const a = [x, z, r(4) * 6.28, s, y - 0.3, PINE[Math.floor(r(6) * 3)]]; put('pine', ...a.slice(0, 5), DARK); put('pineFar', ...a); };
-  for (let i = 0; i < 52; i++) for (let j = 0; j < 52; j++) {
-    const r = (n) => rand(i * 71 + j * 23 + n * 6.1), x = BOX[0] + (i + r(1)) * 6.4, z = BOX[2] + (j + r(2)) * 6.4; if (!inPark(x, z) || !fortFree(x, z) || !site.wallFree(x, z, 3) || !site.roadFree(x, z, 3)) continue; const y = H(x, z), slope = Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6; if (slope > 1.1) continue;
-    const grove = Math.sin(x * 0.05) + Math.sin(z * 0.043 + x * 0.02 + 1) + 0.6 * Math.sin((x + z) * 0.09); if (r(3) < 0.52 + grove * 0.2) pine(x, z, r, y, 0.62 + r(5) * 0.5); else if (r(3) < 0.62 + grove * 0.14) put('tree', x, z, r(4) * 6.28, 0.6 + r(5) * 0.4); else if (r(7) < 0.6) { const a = [x, z, r(4) * 6.28, 0.7 + r(5) * 1.3, y - 0.12, SCRUB[Math.floor(r(6) * 5)]]; put('scrub', ...a); put('scrubFar', ...a); }
+  for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) {
+    const r = (n) => rand(i * 71 + j * 23 + n * 6.1), x = BOX[0] + (i + r(1)) * 8.3, z = BOX[2] + (j + r(2)) * 8.3; if (!inPark(x, z) || !fortFree(x, z) || !site.wallFree(x, z, 3) || !site.roadFree(x, z, 3)) continue; const y = H(x, z), slope = Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6; if (slope > 1.1) continue;
+    const grove = Math.sin(x * 0.05) + Math.sin(z * 0.043 + x * 0.02 + 1) + 0.6 * Math.sin((x + z) * 0.09); if (r(3) < 0.52 + grove * 0.2) pine(x, z, r, y, 0.75 + r(5) * 0.55); else if (r(3) < 0.62 + grove * 0.14) put('tree', x, z, r(4) * 6.28, 0.6 + r(5) * 0.4); else if (r(7) < 0.6) { const a = [x, z, r(4) * 6.28, 0.7 + r(5) * 1.3, y - 0.12, SCRUB[Math.floor(r(6) * 5)]]; put('scrub', ...a); put('scrubFar', ...a); }
   }
   for (const [x, z] of [[-447, -566], [-442, -574], [-451, -571], [-437, -601], [-417, -606], [-414, -650], [-402, -664], [-436, -655]]) pine(x, z, (n) => rand(x * 3 + z + n * 2.3), TOP, 0.6);
 }
