@@ -1,0 +1,1 @@
+{ "schema": 1, "races": [ { "id": "race-explanada", "file": "race-explanada.json" }, { "id": "race-luceros", "file": "race-luceros.json" } ] }
