@@ -174,9 +174,9 @@ export function createRaceUi(api) {
     const h = el('header', null, null, panel); el('span', null, t('garage.title'), h); el('span', null, `${G.wallet} €`, h); btn(h, '✕', () => ui.closeGarage());
     const b = el('div', 'body', null, panel);
     carRow(b); classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
-    const sleigh = STYLE.car[G.style.car][0] === 'sleigh';
+    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
     for (const k of STYLE_KEYS) {
-      if (k === 'car' || (sleigh && ['roof', 'topper', 'rims'].includes(k))) continue;   // the sleigh has none of these
+      if (k === 'car' || fixed.includes(k)) continue;   // the sleigh has none of these, the tour tuk-tuk wears its own paint
       el('h3', null, t('garage.' + k), b); const colours = STYLE[k].every((o) => o.length > 1 || o[0] === 'none');
       const box = el('div', colours ? 'sw' : 'seg', null, b);
       STYLE[k].forEach((o, i) => {

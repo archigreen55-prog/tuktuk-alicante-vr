@@ -9,7 +9,7 @@ export const STYLE = {
   livery: [['none'], ['stripes'], ['checker'], ['flames'], ['ua'], ['bluewhite']],
   neon: [['none'], ['cyan', 0x1ee8ff], ['magenta', 0xff2fd0], ['lime', 0x6dff3a], ['amber', 0xff8a1e]],
   topper: [['none'], ['taxi'], ['surf'], ['speakers'], ['garland'], ['santa']],
-  car: [['tuk'], ['monster'], ['sleigh']],   // the vehicle itself (0.29.0)
+  car: [['tuk'], ['monster'], ['sleigh'], ['limo']],   // the vehicle itself (0.29.0)
   rims: [['black', 0x161616], ['chrome', 0xd8dde2], ['gold', 0xe0a92e], ['red', 0xd62828], ['white', 0xf4f1ea]],
 };
 // the golden body is the prize of the championship: a gold medal on every track
@@ -21,9 +21,11 @@ export const cleanStyle = (s) => Object.fromEntries(STYLE_KEYS.map((k) => { cons
 
 // the other vehicles: the price in the garage; the sleigh is a Christmas present. They are as fast as the class says; the monster also climbs slopes that
 // stop the others and may leave the road
-export const CAR_PRICE = [0, 800, 0];
+export const CAR_PRICE = [0, 800, 0, 0];
 export const carName = (s) => STYLE.car[cleanStyle(s).car][0];
-export const offroad = (T, car) => (car === 1 ? { ...T, slopeWallRise: 1.5, slopeScrape: 0.995 } : T);
+export const LIMO_CAR = 3;
+// the long one has its front wheel farther ahead: one more collision circle at the nose
+export const offroad = (T, car) => (car === LIMO_CAR ? { ...T, circles: [...T.circles, 1.0] } : car === 1 ? { ...T, slopeWallRise: 1.5, slopeScrape: 0.995 } : T);
 
 // upgrades: level 0..3 each, bought with the tips earned in Crazy Tuk and the races
 export const UPGRADES = ['motor', 'nitro', 'tyres'];

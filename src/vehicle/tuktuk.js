@@ -6,6 +6,7 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 import { Dashboard } from '../ui/dashboard.js';
 import { TukStyle } from './tukStyle.js';
 import { buildShell, windscreen, finish, rbox, at, WHEEL_R, FRONT_Z } from './bodyShell.js';
+import { LIMO, limoDecals, limoGlass } from './limo.js';
 import { MONSTER } from './otherCars.js';
 import { coarse } from './lod.js';
 import { carName } from './style.js';
@@ -69,7 +70,7 @@ function limb(a, b, r0, r1, sides = 12) {
 
 // The body is the same for everybody: built once, shared corners joined (a phone then shades about a quarter of the vertices), and copied for each
 // tuk-tuk, because the garage paints into the copy.
-const bases = {}, LIFT = { tuk: 0, monster: MONSTER.lift, sleigh: 0.1 }, ROLL = { tuk: WHEEL_R, monster: MONSTER.r, sleigh: 0.9 };
+const bases = {}, LIFT = { tuk: 0, monster: MONSTER.lift, sleigh: 0.1, limo: 0 }, ROLL = { tuk: WHEEL_R, monster: MONSTER.r, sleigh: 0.9, limo: LIMO.r };
 function bodyGeometry(car) {
   if (bases[car]) return { ...bases[car], geo: bases[car].geo.clone() };
   const shell = buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z, car }), sleigh = car === 'sleigh', trousers = sleigh ? 0xb5121f : C.trousers;
@@ -137,7 +138,7 @@ export function createTukTuk({ version = '', rival = false } = {}) {
 
   // another vehicle on the same seats: a new body; what stands on the group (driver, passengers, camera) goes up with `lift` (main.js, rivals.js)
   // a rival far away: the coarse body, no handlebar (rivals.js)
-  let far = null, isFar = false;
+  let decals = null, far = null, isFar = false;
   const setFar = (on) => {
     if (on === isFar) return; isFar = on; if (on && !far) { const b = bases[car]; far = (b.far || (b.far = coarse(b.geo))).clone(); look.copyPaint(far); }
     body.geometry = on ? far : geo; handlebar.pivot.visible = !on;
@@ -146,7 +147,9 @@ export function createTukTuk({ version = '', rival = false } = {}) {
   const setCar = (next) => {
     if (next === car) return; car = next; const s = bodyGeometry(car); dispose(); far = null; isFar = false; handlebar.pivot.visible = true; geo = body.geometry = s.geo; look.setBody(geo, car, LIFT[car]);
     shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0;
-    glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
+    if (decals) { decals.removeFromParent(); decals.geometry.dispose(); decals.material.dispose(); decals = null; }
+    if (car === 'limo') group.add(decals = limoDecals());
+    glass.geometry.dispose(); glass.geometry = car === 'limo' ? limoGlass() : windscreen(); glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
     api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
   };
   const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name) => { setCar(carName(style)); look.set(style, name); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };

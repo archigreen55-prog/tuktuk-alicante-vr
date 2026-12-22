@@ -42,9 +42,9 @@ export class TukStyle {
     };
     const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), cyl = (r0, r1, h, n = 12) => new THREE.CylinderGeometry(r1, r0, h, n);
     const livery = STYLE.livery[s.livery][0], pair = { stripes: [s.body === 6 ? 0x20242b : 0xffffff, 0], checker: [0xffffff, 0x15181c], ua: UA, bluewhite: [0xffffff, 0x2f7fd6] }[livery] || [];
-    this.shine.setLivery(livery, pair[0], pair[1]);
+    this.shine.setLivery(this.car === 'limo' ? 'none' : livery, pair[0], pair[1]);
     // --- on the roof ---
-    const top = this.car === 'sleigh' ? 'none' : STYLE.topper[s.topper][0], R = 1.985;
+    const top = this.car === 'sleigh' || this.car === 'limo' ? 'none' : STYLE.topper[s.topper][0], R = 1.985;
     if (top === 'taxi') { add(paint, box(0.7, 0.05, 0.24), 0x20242b, 0, R + 0.025, -0.4); add(glow, box(0.62, 0.2, 0.18), 0xffd23c, 0, R + 0.15, -0.4); for (let i = 0; i < 6; i++) add(paint, box(0.052, 0.05, 0.19), 0x15181c, -0.26 + i * 0.104, R + 0.1, -0.4); }
     else if (top === 'surf') {
       const b = new THREE.SphereGeometry(1, 20, 8); b.scale(0.28, 0.045, 1.35); add(paint, b, 0xf4f1ea, 0.12, R + 0.17, 0.75, 0, 0.12);
@@ -72,11 +72,11 @@ export class TukStyle {
     if (glow.length) mesh(mergeGeometries(glow), new THREE.MeshBasicMaterial({ vertexColors: true }), 'glow');
     if (name) {   // the plate at the back: the chase camera always sees it
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
-      g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1747a6'; g.fillRect(0, 0, 26, 64); g.strokeStyle = '#15181c'; g.lineWidth = 5; g.strokeRect(2, 2, 252, 60);
+      const limo = this.car === 'limo'; g.fillStyle = limo ? '#1747a6' : '#fff'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1747a6'; g.fillRect(0, 0, 26, 64); g.strokeStyle = '#15181c'; g.lineWidth = 5; g.strokeRect(2, 2, 252, 60);
       let px = 44; do g.font = `800 ${px}px system-ui, sans-serif`; while (g.measureText(name).width > 210 && (px -= 2) > 14);
-      g.fillStyle = '#15181c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 141, 35);
+      g.fillStyle = limo ? '#fff' : '#15181c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 141, 35);
       const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
-      const m = mesh(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map }), 'plate'); m.userData.own = true; m.position.set(0, 0.96, rear + 0.034);
+      const m = mesh(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map }), 'plate'); m.userData.own = true; m.position.set(0, 0.96, rear + 0.034); if (limo) { m.position.set(-0.12, 0.405, rear + 0.068); m.scale.setScalar(0.72); }   // the blue plate of a taxi, low on the bumper
     }
   }
 }
