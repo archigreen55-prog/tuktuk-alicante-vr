@@ -12,3 +12,6 @@ package.json
 package-lock.json
 wrangler.jsonc
 README.md
+data/raw
+assets/audio-src
+assets/audio-cand
