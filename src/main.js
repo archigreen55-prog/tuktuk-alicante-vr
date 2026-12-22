@@ -815,6 +815,7 @@ function setGameMode(mode) {
     tour = null; tourists.dispose();
     phys.teleport(city.start.x, city.start.z, city.start.heading);
     if (!phys.fits(phys.x, phys.z, phys.heading)) resetToRoad();
+    if (!inVR) foot.prepare();   // here nobody notices the fraction of a second
   }
   updateBestLabel();
 }
@@ -823,6 +824,7 @@ let camBefore = 'chase';
 const foot = createFoot({
   scene, city, groundY, bounds, real, ownRoofs: () => new Set([...streetBuildings(city), ...drawnIds()]), phys, horn, isPhone: IS_PHONE, touch, buzz,
   color: () => STYLE.body[garage.style.body][1], allowed: () => gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen,
+  drive: () => getDrive(), warm: (g) => { const v = g.visible; g.visible = true; try { renderer.compile(g, camera, scene); } finally { g.visible = v; } },   // no shader is built at the first step out
   call: (x, z) => { phys.teleport(x, z, phys.heading); resetToRoad(); },   // the nearest road to him
   onChange: (on) => {
     if (on) { camBefore = camMode; setCamMode('foot'); return; }
@@ -1090,7 +1092,7 @@ function frame(now, xrFrame) {
   keys.read(frameDt, input);
   if (touch) touch.read(frameDt, input);
   const onFoot = foot.update(frameDt, keys, title.isOpen || (raceUi.sheetOpen && !inVR));
-  if (onFoot || foot.leaving) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = onFoot; input.nitro = false; input.reverseDelay = Infinity; if (onFoot) input.horn = false; }   // the empty tuk-tuk stands
+  if (onFoot || foot.leaving) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = onFoot; input.nitro = false; input.reverseDelay = Infinity; if (onFoot) input.horn = foot.honk; }   // the empty tuk-tuk stands
   if (title.isOpen && !inVR) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = false; input.nitro = false; input.horn = false; input.reverseDelay = Infinity; }   // the title: the tuk-tuk stands
 
   if (inVR) {
@@ -1155,7 +1157,7 @@ function frame(now, xrFrame) {
   if (live && liveCfg && raceCfg !== liveCfg && !title.isOpen) { liveCfg = null; live.leave(); }
   if (liveRacing() && (paused || (rotateGuard && rotateGuard.portrait))) { input.throttle = 0; input.brake = 1; input.nitro = false; input.steer = 0; input.reverseDelay = Infinity; }
 
-  acc += frameDt;
+  acc += frameDt; if (foot.coming) acc = 0;   // the called tuk-tuk is moved by foot.js
   let steps = 0, impact = 0;
   let verge = 0;
   while (acc >= DT && steps < 8) {
