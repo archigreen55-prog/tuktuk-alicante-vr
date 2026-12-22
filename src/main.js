@@ -9,7 +9,7 @@ import { loadModels, modelCreditLine } from './city/models.js';
 import { buildProto } from './city/proto.js';
 import { applyLook } from './city/looks.js';
 import { buildBorder } from './city/border.js';
-import { buildReal, applyLooks, prepareTerrain, streetBuildings, drawnIds, realShore } from './city/real/index.js';
+import { buildReal, applyLooks, prepareTerrain, streetBuildings, drawnIds, realShore, timeOfDay } from './city/real/index.js';
 import { CollisionWorld, KIND } from './vehicle/collision.js';
 import { TukTukPhysics, TUNING, TOURING, ARCADE } from './vehicle/physics.js';
 import { Pickups, PICK, feed, cornerSpeed } from './game/pickups.js';
@@ -1601,6 +1601,7 @@ if (IS_PHONE || benchOn || params.has('diag')) {
   phone = createPhoneUi({
     touch, pc: !touch,
     api: {
+      timeOfDay: realLook ? timeOfDay : null,
       setPaused: (p) => { paused = p; if (p) foot.hush(); if (!p) last = performance.now(); },
       resetToRoad: () => { foot.end(); resetToRoad(); flash(t('msg.backOnRoad'), 2); },
       restartTour: () => { if (run) startArcade(); else if (gameMode !== 'tour') setGameMode('tour'); else startTour(); },

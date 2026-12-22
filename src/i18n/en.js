@@ -49,6 +49,7 @@ export default {
   'set.steer': 'Steering', 'set.steerButtons': 'buttons ◄ ►', 'set.steerSlider': 'slider', 'set.gas': 'Gas', 'set.gasAnalog': 'smooth (the higher the finger)', 'set.gasFull': 'full',
   'set.level': 'Crazy Tuk level', 'set.autoGas': 'Auto-gas (Crazy Tuk, ≈ 70 km/h)', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Horizontal field of view',
   'set.res': 'Picture resolution', 'set.resStd': 'standard (≈ 0.65 MP)', 'set.resHigh': 'high (≈ 0.85 MP)', 'set.resEco': 'economy (≈ 0.4 MP)',
+  'set.time': 'Time of day (the game restarts)', 'set.timeEvening': 'Sunset', 'set.timeNavidad': 'Christmas evening', 'set.timeDay': 'Day', 
   'set.vibration': 'Vibration (hits, nitro)', 'set.lookReturn': 'The view returns forward by itself', 'set.language': 'Language',
   // ---- phone interface: menu
   'ph.newTour': 'New tour', 'ph.freeRide': 'Free ride', 'ph.more': '↓ more settings', 'ph.install': 'Install as an app',

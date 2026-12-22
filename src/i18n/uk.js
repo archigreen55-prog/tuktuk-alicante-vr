@@ -39,6 +39,7 @@ export default {
   'set.steer': 'Кермо', 'set.steerButtons': 'кнопки ◄ ►', 'set.steerSlider': 'повзунок', 'set.gas': 'Газ', 'set.gasAnalog': 'плавний (чим вище палець)', 'set.gasFull': 'повний',
   'set.level': 'Рівень Crazy Tuk', 'set.autoGas': 'Автогаз (Crazy Tuk, ≈ 70 км/год)', 'set.sound': 'Звук', 'set.music': 'Музика', 'set.fov': 'Поле зору по горизонталі',
   'set.res': 'Роздільність картинки', 'set.resStd': 'стандартна (≈ 0.65 Мп)', 'set.resHigh': 'висока (≈ 0.85 Мп)', 'set.resEco': 'економна (≈ 0.4 Мп)',
+  'set.time': 'Час доби (гра перезапуститься)', 'set.timeEvening': 'Захід сонця', 'set.timeNavidad': 'Новорічний вечір', 'set.timeDay': 'День', 
   'set.vibration': 'Вібрація (удари, нітро)', 'set.lookReturn': 'Погляд сам повертається вперед', 'set.language': 'Мова',
   'ph.newTour': 'Новий тур', 'ph.freeRide': 'Вільна їзда', 'ph.more': '↓ ще налаштування', 'ph.install': 'Встановити як застосунок',
   'ph.fsNo': 'Тут повного екрана немає. Відкрий гру в Chrome.',

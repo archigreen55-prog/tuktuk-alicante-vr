@@ -24,11 +24,14 @@ import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
 import { levelSquare, buildSquare } from './santaMaria.js';
 import { levelLuceros, buildLuceros } from './luceros.js';
+import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
 import { cutMushrooms, buildMushrooms } from './mushrooms.js';
 import { SEA_Y, levelShore, cutShore, buildMarina } from './marina.js';
 import { viewPlanes } from './packed.js';
 import { ShadowCache } from './shadowCache.js';
+import { NAVIDAD, installNight, eveningSky } from '../xmas/night.js';
+import { buildXmas } from '../xmas/index.js';
 import { farCell } from '../buildCity.js';
 
 const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 112], [210, 86], [208, 81], [196, 56], [181, 21], [161, -24], [150, -46]];
@@ -36,6 +39,7 @@ const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 
 const TIMES = {
   evening: { sun: [-0.7, 0.27, 0.5], color: 0xff9d55, power: 6.5, hemi: [0xe0c4b8, 0x9a7658, 1.0], env: 0.8, fog: [0xe2b48a, 160, 1100], exposure: 0.92, windows: 1.5, shops: 1.35, sea: 0x7fa6b8, lamps: 5, sky: { turbidity: 5, rayleigh: 2.4, mie: 0.006, g: 0.82, cover: 0.42, density: 0.45 }, bloom: 0.16, amb: 0.34 },
   day: { sun: [-0.5, 0.62, 0.42], color: 0xfff0dc, power: 4.6, hemi: [0xbfd8f5, 0xb59c74, 0.9], env: 0.6, fog: [0xc6d9e8, 260, 1150], exposure: 0.72, windows: 0.15, shops: 0.5, sea: 0x8fc0dc, lamps: 0.4, sky: { turbidity: 2, rayleigh: 1.1, mie: 0.004, g: 0.8, cover: 0.24, density: 0.3 }, bloom: 0.05, amb: 0.3 },
+  navidad: NAVIDAD,   // &time=navidad: a winter evening with the Christmas lights (src/city/xmas)
 };
 const axis = new Axis(LINE);
 export function prepareTerrain(terrain, city) {
@@ -44,6 +48,7 @@ export function prepareTerrain(terrain, city) {
   levelShore(terrain, city);
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
 }
+export const timeOfDay = () => loadSetting('look.time', 'evening');   // evening | navidad | day: the settings menu
 export const realShore = () => ({ y: SEA_Y, cut: (g, city) => { cutShore(g, city); cutMushrooms(g); } });   // the water lies below the quays, the ground ends at them
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {
@@ -53,7 +58,8 @@ export function streetBuildings(city) {
 }
 
 export async function buildReal({ renderer, scene, city, groundY, params, isPhone, tiles, photos, cuts, bounds, keepClear = [], shops = [] }) {
-  const t0 = performance.now(), T = TIMES[params.get('time')] || TIMES.evening, low = params.has('q') ? params.get('q') === 'low' : isPhone, aniso = Math.min(low ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
+  const t0 = performance.now(), T = TIMES[params.get('time') || timeOfDay()] || TIMES.evening, low = params.has('q') ? params.get('q') === 'low' : isPhone, aniso = Math.min(low ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
+  if (T.night) installNight(city.meta.rect);
   const [plaster, asphalt, brick, paving, stone, bark, palmbark] = await Promise.all(['plaster', 'asphalt', 'brick', 'paving', 'stone', 'bark', 'palmbark'].map((n) => TX.surfaceSet(n, aniso)));
   const sets = { plaster, asphalt, brick, paving, stone }, [grass, earth, rock, roof] = await Promise.all(['grass', 'earth', 'rock', 'roof'].map((n) => TX.photo(n, aniso)));
   const std = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, ...o }), room = TX.roomAtlas();
@@ -106,7 +112,8 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const marina = buildMarina({ city, H: groundY, low, mats }); scene.add(marina.group);
   const mushrooms = buildMushrooms({ H: groundY, mats, low }); scene.add(mushrooms.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
-  if (T.lamps > 1) {
+  const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], shops: placed, keepClear }) : null; if (xmas) scene.add(xmas.group);
+  if (T.lamps > 1 && !T.night) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(9, 9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), props.lamps.length + wideProps.lamps.length), M = new THREE.Matrix4();
     props.lamps.forEach((l, i) => im.setMatrixAt(i, M.makeTranslation(l.x, l.y + 0.03, l.z))); wideProps.lamps.forEach(([x, z], i) => im.setMatrixAt(props.lamps.length + i, M.makeTranslation(x, groundY(x, z) + 0.12, z))); im.renderOrder = 3; im.name = 'real pools'; im.computeBoundingSphere(); group.add(im);
@@ -121,7 +128,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   scene.traverse((o) => { if (o.isMesh && /^(buildings|ground|roads|plazas|parks|balconies)/.test(o.name)) { o.receiveShadow = true; if (/^(buildings|balconies)/.test(o.name)) o.castShadow = true; } });
   const wide = dressCity({ renderer, scene, city, tiles, mats, sets, tex: { room }, extra: { grass, earth, rock, roof }, sunDir: dir, T, low });
   if (low) THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture\( shadowMap, vec3\( shadowCoord\.xy \+ vogelDiskSample[\s\S]*?\* 0\.2;/, 'shadow = texture( shadowMap, vec3( shadowCoord.xy, shadowCoord.z ) );').replace(/float phi = interleavedGradientNoise\( gl_FragCoord\.xy \) \* PI2;/, '');   // one filtered look-up instead of five
-  const sky = new Sky(); sky.scale.setScalar(2800); const U = sky.material.uniforms;
+  const sky = T.night ? eveningSky() : new Sky(); sky.scale.setScalar(2800); const U = sky.material.uniforms;
   U.turbidity.value = T.sky.turbidity; U.rayleigh.value = T.sky.rayleigh; U.mieCoefficient.value = T.sky.mie; U.mieDirectionalG.value = T.sky.g; U.sunPosition.value.copy(dir); if (U.cloudCoverage) { U.cloudCoverage.value = T.sky.cover; U.cloudDensity.value = T.sky.density; }
   sky.material.fragmentShader = sky.material.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb = min(gl_FragColor.rgb, vec3(2.6, 1.9, 1.35));\n#include <tonemapping_fragment>');   // the sun must not burn the whole frame
   const pm = new THREE.PMREMGenerator(renderer), envScene = new THREE.Scene(), envSky = sky.clone(); envSky.material = sky.material; envSky.scale.setScalar(900); if (U.showSunDisc) U.showSunDisc.value = 0; envScene.add(envSky);
@@ -139,7 +146,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   scene.traverse((o) => { const m = /^far-buildings (.+)$/.exec(o.name), l = m && lods.get('b' + m[1]); if (l) l.far = o; }); const cells = [...lods.values()], DETAIL = low ? 85 : 190;
   // the sky is drawn once into a cube; its clouds are far too dear for every pixel of every frame. The box is drawn last, only where nothing covers it.
   const cube = new THREE.WebGLCubeRenderTarget(low ? 512 : 1024, { type: THREE.HalfFloatType, generateMipmaps: false }), eye = new THREE.CubeCamera(1, 4000, cube), skyScene = new THREE.Scene(); skyScene.add(sky); eye.update(renderer, skyScene); sky.geometry.dispose(); sky.material.dispose();
-  const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ uniforms: { uSky: { value: cube.texture }, uSun: { value: dir }, uDisc: { value: 1 }, uTint: { value: T === TIMES.day ? new THREE.Vector3(0.62, 0.66, 0.72) : new THREE.Vector3(0.62, 0.3, 0.13) } }, side: THREE.BackSide, depthWrite: false, fog: false,
+  const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ uniforms: { uSky: { value: cube.texture }, uSun: { value: dir }, uDisc: { value: T.night ? 0 : 1 }, uTint: { value: T === TIMES.day ? new THREE.Vector3(0.62, 0.66, 0.72) : new THREE.Vector3(0.62, 0.3, 0.13) } }, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.0); gl_Position = p.xyww; }',
     fragmentShader: 'uniform samplerCube uSky; uniform vec3 uSun, uTint; uniform float uDisc; varying vec3 vDir; void main() { vec3 c = textureCube(uSky, vDir).rgb; c *= mix(vec3(1.0), uTint, smoothstep(0.35, 1.7, max(c.r, max(c.g, c.b)))); c += vec3(6.0, 3.4, 1.5) * uDisc * pow(max(dot(normalize(vDir), uSun), 0.0), 2600.0); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
   box.name = 'real sky'; box.frustumCulled = false; const skyGroup = new THREE.Group(); skyGroup.renderOrder = 100; skyGroup.add(box); scene.add(skyGroup);
@@ -152,7 +159,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
   for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
-    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); if (shopFronts.update) shopFronts.update(cp);
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
     people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
     const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); marina.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
@@ -180,12 +187,12 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps,
     walkable: [...square.walkable],
     fences: [...square.fences, ...luceros.fences],
-    footprints: [...props.footprints, ...luceros.footprints, ...mushrooms.footprints, ...wideProps.footprints],
+    footprints: [...props.footprints, ...luceros.footprints, ...mushrooms.footprints, ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
     tick: (dt, x, z, reach) => {
-      wide.tick(dt); luceros.tick(dt); crowd.tick(dt, x, z, reach);
+      wide.tick(dt); luceros.tick(dt); if (xmas) xmas.tick(dt); crowd.tick(dt, x, z, reach);
       if (guests.group.visible) guests.tick(dt, x, z, reach);
       if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
     },
-    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, mushrooms: mushrooms.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
+    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, mushrooms: mushrooms.stats, xmas: xmas && xmas.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
   };
 }
