@@ -14,10 +14,10 @@ const path = (id) => C.paths.find((p) => p.id === id), line = (...ids) => ids.fl
 
 function walk(name, pts, dt, boost) {
   const w = new Walker(W); w.place(...pts[0], 0); let t = 0, jump = 0, off = 0, last = w.y, stuck = null;
-  for (let i = 1; i < pts.length && !stuck; i++) { let n = 0; while (Math.hypot(pts[i][0] - w.x, pts[i][1] - w.z) > 0.9) { const dx = pts[i][0] - w.x, dz = pts[i][1] - w.z, l = Math.hypot(dx, dz); w.update(dt, { x: dx / l, y: -dz / l, yaw: 0, up: false, down: false, boost }); t += dt; jump = Math.max(jump, Math.abs(w.y - last)); last = w.y; if (!C.on(w.x, w.z, EDGE + 0.6)) off++; if ((n += dt) > 6) { stuck = [i, w.x.toFixed(1), w.z.toFixed(1), w.y.toFixed(1)]; break; } } }
+  for (let i = 1; i < pts.length && !stuck; i++) { let n = 0; while (Math.hypot(pts[i][0] - w.x, pts[i][1] - w.z) > 0.9) { const dx = pts[i][0] - w.x, dz = pts[i][1] - w.z, l = Math.hypot(dx, dz); w.update(dt, { x: dx / l, y: -dz / l, yaw: 0, up: false, down: false, boost }); t += dt; jump = Math.max(jump, Math.abs(w.y - last)); last = w.y; if (!C.on(w.x, w.z, EDGE + 0.6)) off += w.x < 568 && w.z < -300 && w.y > 163 ? 0 : 1; if ((n += dt) > 6) { stuck = [i, w.x.toFixed(1), w.z.toFixed(1), w.y.toFixed(1)]; break; } } }
   check(!stuck, `${name}, ${Math.round(1 / dt)} frames a second${boost ? ', running' : ''}`, stuck ? 'stuck at ' + stuck : `${Math.round(t)} s, ends at ${w.y.toFixed(1)} m`); check(jump < 0.75, '  no leaps on the way', jump.toFixed(2)); check(off === 0, '  never off the path', off);
 }
-const up = line('alto', 'castle', 'upper', 'steps', 'albacar'), top = line('gate', 'stairs', 'macho');
+const up = line('alto', 'castle', 'upper', 'steps', 'albacar'), top = [...line('gate', 'stairs', 'macho'), [562, -311], [556, -306], [548, -335]];   // the last three: across the terrace
 for (const [dt, b] of [[1 / 60, false], [1 / 60, true], [1 / 25, true]]) { walk('from Sant Pere through the gate to the castle road', up, dt, b); walk('and back down', [...up].reverse(), dt, b); walk('from the car gate to the top of the castle', top, dt, b); walk('and back down', [...top].reverse(), dt, b); }
 walk('the lower promenade', line('bajo'), 1 / 60, true); walk('to the viewpoint', line('-mirador'), 1 / 60, true);
 check(H(566, -315.6) > 160, 'the end is the top of the castle', H(566, -315.6).toFixed(1));

@@ -22,7 +22,10 @@ const STEP = 2, CELL = 8, BUMP = 6, REACH = 8.5, CAP = 3.7;                     
 // gates in the walls: an arch where the path goes through; every other wall a path meets only opens
 const ARCHES = ['albacar', 'macho'];
 // long houses of the map that are really walls standing on a slope, and two pavilions of the park whose height the map does not know (one floor)
-export const WALL_HOUSES = ['way/123245940', 'way/204550904', 'way/1315131249'], HALLS = ['way/1349812575', 'way/1352500155'];
+export const WALL_HOUSES = ['way/123245940', 'way/204550904', 'way/1315131249', 'way/264345906'], HALLS = ['way/1349812575', 'way/1352500155'];
+
+const MACHO = 'way/264345906';   // the top of the castle: the map has a house there, in reality it is a flat open terrace on the rock
+const inRing = (r, x, z) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [d, e] = r[j]; if ((b > z) !== (e > z) && x < (d - a) * (z - b) / (e - b) + a) c = !c; } return c; };
 
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); }, lerp = (a, b, t) => a + (b - a) * t;
 
@@ -37,13 +40,13 @@ function stations(pts) {
 }
 
 export class CastlePaths {
-  constructor(old) {   // old(x, z): the hill as the height grid has it
+  constructor(old, summit = null) {   // old(x, z): the hill as the height grid has it
     this.old = old; this.cells = new Map(); this.paths = [];
     for (const D of LINES) {
       const { list, L } = stations(D.pts), P = { ...D, list, L, n: list.length - 1 }; P.up = D.up || 0; P.joint = [!!D.from, !!D.to]; P.h = D.h || 0;
       const raw = list.map((q) => old(q.x, q.z)), sig = D.soft || 4;
       list.forEach((q, i) => { let a = 0, w = 0; for (let k = -14; k <= 14; k++) { const j = clamp(i + k, 0, P.n), g = Math.exp(-k * k / (2 * sig * sig)); a += raw[j] * g; w += g; } q.y = a / w - D.cut; });
-      const pin = (i, id) => { const q = list[i], v = id ? this.on(q.x, q.z).y : raw[i], d = v - q.y; for (const r of list) r.y += d * (1 - smooth(Math.abs(r.s - q.s) / Math.min(24, L * 0.45))); };
+      const pin = (i, id) => { const q = list[i], v = id ? this.on(q.x, q.z).y : D.id === 'macho' && i ? summit ?? raw[i] : raw[i], d = v - q.y; for (const r of list) r.y += d * (1 - smooth(Math.abs(r.s - q.s) / Math.min(24, L * 0.45))); };
       pin(0, D.from); pin(P.n, D.to);
       if (D.kind === 'steps') { const y0 = list[0].y, rise = list[P.n].y - y0; P.steps = Math.max(1, Math.round(rise / RISER)); P.y0 = y0; P.rise = rise / P.steps; const lands = Math.ceil(P.steps / FLIGHT) - 1; P.tread = (L - lands * LAND) / P.steps; for (const q of list) q.y = y0 + (this.stair(P, q.s) + 0.5) * P.rise; list[0].y = y0; list[P.n].y = y0 + rise; }
       this.paths.push(P); this.index(P);
@@ -99,8 +102,10 @@ export class CastlePaths {
 
 // Before the city is built: the heights, the walls (opened where a path goes through, own: drawn by castleWalk.js) and the solid parapets
 export function prepareCastle(terrain, city) {
-  const old = terrain.height.bind(terrain), C = new CastlePaths(old), gates = [];
-  terrain.height = (x, z) => C.height(x, z) ?? old(x, z);
+  const old = terrain.height.bind(terrain), gates = [], house = city.buildings.find((b) => b.id === MACHO), ring = house && pairs(house.p); let terrace = null;
+  if (ring) { let y = 0; for (let x = 530; x < 582; x += 2) for (let z = -360; z < -262; z += 2) if (inRing(ring, x, z)) y = Math.max(y, old(x, z) + 0.05); terrace = { ring, y }; }
+  const C = new CastlePaths(old, terrace && terrace.y);
+  terrain.height = (x, z) => (terrace && x > 530 && x < 581 && z > -360 && z < -263 && inRing(ring, x, z) ? terrace.y : C.height(x, z) ?? old(x, z));
   // walls of the castle and of the hill
   const out = [];
   for (const w of city.walls || []) {
@@ -127,6 +132,8 @@ export function prepareCastle(terrain, city) {
     const l = Math.hypot(g.b[0] - g.a[0], g.b[1] - g.a[1]), u = [(g.b[0] - g.a[0]) / l, (g.b[1] - g.a[1]) / l], m = [(g.a[0] + g.b[0]) / 2, (g.a[1] + g.b[1]) / 2], q = C.on(...m, 1) || { y: old(...m) }, at = (o) => [m[0] + u[0] * o, m[1] + u[1] * o];
     arches.push({ a: at(-l / 2 - 0.6), b: at(l / 2 + 0.6), y: q.y, id }); for (const t of [-1, 1]) solid(at(t * (l / 2 + 0.6)), at(t * 1.25), 5);
   }
+  // the parapet of the terrace, open where the path comes in
+  if (terrace) { terrace.edge = []; ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)); for (let k = 0; k < n; k++) { const p = [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], q = [lerp(a[0], b[0], (k + 1) / n), lerp(a[1], b[1], (k + 1) / n)], open = [p, q, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]].some((v) => C.on(...v, 0.2)); terrace.edge.push({ a: p, b: q, open }); if (!open) solid(p, q, 1.05); } }); }
   city.walls = out;
   for (const b of city.buildings) { if (WALL_HOUSES.includes(b.id)) b.h = 0.1; if (HALLS.includes(b.id)) b.h = Math.max(...pairs(b.p).map((q) => old(...q))) + 3.6 - b.y; }
   // the lawn of the map is dry scrub in reality
@@ -134,5 +141,5 @@ export function prepareCastle(terrain, city) {
   city.footways = C.paths.map((P) => ({ p: P.list.flatMap((q) => [q.x, q.z]), w: P.w * 2 }));
   // the ground mesh is left out here (footprint.js): castleWalk.js draws a finer one
   city.cuts = C.paths.flatMap((P) => P.list.slice(1).map((b, i) => { const a = P.list[i], deep = [-1, 1].some((sd) => C.lift(P, i, 0.5, sd) < -0.15); return { p: [a.x, a.z, b.x, b.z], w: (P.w + EDGE + (deep ? REACH - 1 : 1.6)) * 2 }; }));
-  return { C, walls, arches, gates };
+  return { C, walls, arches, gates, terrace };
 }

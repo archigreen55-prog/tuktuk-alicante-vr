@@ -10,7 +10,7 @@ import { EDGE, LAND, FLIGHT } from './castlePath.js';
 const CONCRETE = col('#ffffff', 1).setRGB(6.1, 5.2, 4.1), DIRT = col('#ffffff').setRGB(5.2, 4.1, 2.9), GRAVEL = col('#ffffff').setRGB(5.2, 4.7, 3.9), PALE = col('#fff1dc', 1.25), STEP = col('#efe4d2', 1.15), RISE = col('#d3c5ae', 0.95), ASHLAR = col('#ecd2a8', 0.98), RUBBLE = col('#dfc59d', 1.02), COPE = col('#f6e6cc', 1.18), CASTLE = col('#efcf9f', 1.0), CASTLE_LOW = col('#efcf9f', 0.84), CASTLE_TOP = col('#f3dab2', 1.05), COBBLE = col('#e9dfce', 1.0), IRON = col('#2b2c2c');
 const UP = [0, 1, 0], up4 = [UP, UP, UP, UP], CHUNK = 20, AREA = 260, BLOCKS = 1.7;   // stations in one piece; m, the pieces of one mesh; m, one tile of the masonry
 
-export function buildCastleWalk({ C, walls, arches, mats, low }) {
+export function buildCastleWalk({ C, walls, arches, terrace, mats, low }) {
   const group = new THREE.Group(); group.name = 'real castle walk'; const fences = [];
   const add = (k, name) => { const g = k.build(mats, name); for (const m of g.children) { m.castShadow = /stone2?$/.test(m.name); } group.add(g); };
   const P3 = ([x, z], y) => [x, y, z];
@@ -32,6 +32,13 @@ export function buildCastleWalk({ C, walls, arches, mats, low }) {
     // a joint with another path: a round plate under both
     [0, P.n].forEach((i, e) => { if (!P.joint[e] || P.kind === 'steps' || i < c0 || i > c1 || (i === c0 && c0)) return; const q = L[i], N = 14, p = (a) => [q.x + Math.cos(a) * (P.w + EDGE + 0.05), q.y + (P.kind === 'dirt' ? 0.006 : 0.022), q.z + Math.sin(a) * (P.w + EDGE + 0.05)]; for (let j = 0; j < N; j++) { const a = p(j / N * 6.2832), b = p((j + 1) / N * 6.2832), m = [q.x, q.y + (P.kind === 'dirt' ? 0.006 : 0.022), q.z]; k.quad(mat, [m, a, b, b], up4, [m, a, b, b].flatMap((v) => [v[0] / tile, v[2] / tile]), tint); } });
     [0, P.n].forEach((i, e) => { if (P.joint[e] && i >= c0 && i <= c1 && !(i === c0 && c0)) for (const w of C.rim(P, e)) { const inn = w.n.map((v) => -v), y = Math.min(w.y, w.ground) - 0.6; face(k, 'stone', w.a1, w.b1, w.y - 0.3, w.y - 0.3, ...w.tops, inn, RUBBLE); face(k, 'stone', w.a, w.b, y, y, ...w.tops, w.n, RUBBLE); k.quad('stone', [P3(w.a1, w.tops[0]), P3(w.b1, w.tops[1]), P3(w.b, w.tops[1]), P3(w.a, w.tops[0])], up4, [0, 0, 0.2, 0, 0.2, 0.17, 0, 0.17], COPE); } });
+    // a sharp bend in the middle of a path: the same plate, and a face up to the ground round its outer corner
+    if (P.kind !== 'steps') for (let i = Math.max(1, c0); i < c1; i++) {
+      const q = L[i], a = L[i - 1], b = L[i + 1], u = [q.x - a.x, q.z - a.z], v = [b.x - q.x, b.z - q.z]; if ((u[0] * v[0] + u[1] * v[1]) / (Math.hypot(...u) * Math.hypot(...v) || 1) > 0.8) continue;
+      const r = P.w + EDGE + 0.05, N = 24, p = (j, o = r) => [q.x + Math.cos(j / N * 6.2832) * o, q.z + Math.sin(j / N * 6.2832) * o];
+      for (let j = 0; j < N; j++) { const e = p(j), f = p(j + 1), y = q.y + 0.018, m = [q.x, y, q.z]; k.quad(mat, [m, P3(e, y), P3(f, y), P3(f, y)], up4, [m, P3(e, y), P3(f, y), P3(f, y)].flatMap((w) => [w[0] / tile, w[2] / tile]), tint);
+        if (C.clear(...p(j + 0.5, r + 0.04)) < 0) continue; const g = [e, f].map((w) => C.beside(...w) + 0.04), n = [q.x - e[0], q.z - e[1]].map((w) => w / r); for (const t of [1, -1]) face(k, 'stone', e, f, Math.min(g[0], y) - 0.4, Math.min(g[1], y) - 0.4, Math.max(g[0], y), Math.max(g[1], y), n.map((w) => w * t), RUBBLE); }
+    }
     if (P.kind === 'ramp') for (let s = Math.ceil((L[c0].s + 0.5) / 5.2) * 5.2; s < L[c1].s - 0.4; s += 5.2) strip('stone', between(s), between(s + 0.34), -P.w + 0.28, P.w - 0.28, 0.042, PALE, 2.6);
     // ---- its sides: a parapet or a retaining wall, whichever the ground asks for
     for (const sd of [-1, 1]) {
@@ -76,10 +83,29 @@ export function buildCastleWalk({ C, walls, arches, mats, low }) {
     }
     if (w.ring && pts.length > 4) for (const f of THREE.ShapeUtils.triangulateShape(pts.slice(0, -1).map(([x, z]) => new THREE.Vector2(x, z)), [])) { const q = [f[0], f[1], f[2], f[2]].map((i) => P3(pts[i], top[i])); kw.quad('stone', q, up4, q.flatMap(([x, , z]) => [x / 2.6, z / 2.6]), CASTLE_TOP); }
   }
+  if (terrace) summit(kw, terrace, C, face);
   add(kw, 'real castle walls');
 
   group.add(...finerGround(C)); group.updateMatrixWorld(true); let tris = 0; group.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
   return { group, fences, stats: { tris: Math.round(tris) } };
+}
+
+// The top of the castle: a flat pale terrace with a parapet, nine metres of masonry under it and the bare rock below, a tall mast in the middle
+const CLIFF = col('#d9b98e', 0.92), CLIFF_LOW = col('#b99a78', 0.8);
+function summit(k, { ring, y, edge }, C, face) {
+  let area = 0; ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length]; area += a[0] * b[1] - b[0] * a[1]; }); const w = Math.sign(area) || 1, up = [[0, 1, 0], [0, 1, 0], [0, 1, 0], [0, 1, 0]];
+  for (const f of THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), [])) { const q = [f[0], f[1], f[2], f[2]].map((i) => [ring[i][0], y + 0.02, ring[i][1]]); k.quad('asphalt', q, up, q.flatMap(([x, , z]) => [x / 2.2, z / 2.2]), GRAVEL); }
+  // the foot of the rock stands out from the wall, unevenly; the same at both ends of neighbouring pieces
+  const N = edge.length, norm = edge.map(({ a, b }) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [w * (b[1] - a[1]) / l, -w * (b[0] - a[0]) / l]; });
+  const foot = edge.map(({ a }, i) => { const n = norm[i], m = norm[(i + N - 1) % N], h = [(n[0] + m[0]) / 2, (n[1] + m[1]) / 2], out = (o) => [a[0] + h[0] * o, a[1] + h[1] * o], g = C.old(...out(2.5)), mid = Math.max(g, y - 8.5 - rand(i * 3.7) * 1.5), deep = Math.max(0, mid - g); return { mid, g: g - 1.5, p1: out(deep > 0.5 ? 0.5 + rand(i * 5.1) * Math.min(2.2, deep * 0.4) : 0), p2: out(deep > 0.5 ? 1.2 + rand(i * 9.3) * Math.min(3.2, deep * 0.4) : 0) }; });
+  let u = 0; edge.forEach(({ a, b, open }, i) => {
+    const f = foot[i], g = foot[(i + 1) % N], n = norm[i], top = open ? y : y + 1.05, half = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], inn = (p) => [p[0] - n[0] * 0.5, p[1] - n[1] * 0.5]; face(k, 'stone', a, b, f.mid - 0.4, g.mid - 0.4, top, top, n, CASTLE_LOW, u, CASTLE);
+    const slab = (p, q, r, t, y0, y1, y2, y3, c, d) => k.quad('stone', [[p[0], y0, p[1]], [q[0], y1, q[1]], [r[0], y2, r[1]], [t[0], y3, t[1]]], Array(4).fill([n[0] * 0.92, 0.39, n[1] * 0.92]), [u / 7, y0 / 7, (u + 2) / 7, y1 / 7, (u + 2) / 7, y2 / 7, u / 7, y3 / 7], c, d);
+    if (f.mid - f.g > 1.8 || g.mid - g.g > 1.8) { const m0 = (f.mid + f.g) / 2, m1 = (g.mid + g.g) / 2; slab(f.p1, g.p1, b, a, m0, m1, g.mid, f.mid, CLIFF, CLIFF); slab(f.p2, g.p2, g.p1, f.p1, f.g, g.g, m1, m0, CLIFF_LOW, CLIFF); }
+    if (!open) { face(k, 'stone', inn(a), inn(b), y, y, top, top, n.map((v) => -v), CASTLE_LOW, u, CASTLE); k.quad('stone', [a, b, inn(b), inn(a)].map((p) => [p[0], top, p[1]]), up, [u / 2.6, 0, (u + 2) / 2.6, 0, (u + 2) / 2.6, 0.2, u / 2.6, 0.2], CASTLE_TOP); }
+    u += Math.hypot(b[0] - a[0], b[1] - a[1]);
+  });
+  k.revolve('iron', 556, -302, y, [[0.5, 0], [0.5, 0.35], [0.14, 0.4], [0.1, 8], [0.05, 17], [0.001, 17.1]], 8, PALE);
 }
 
 // The ground beside the paths on a 1.6 m grid, cut exactly along their edges: the 5 m grid of the city cannot follow a path
@@ -99,10 +125,26 @@ function finerGround(C) {
 
 // Lamps along the ramps, olives and pines in the park, scrub up to the rock and on the side of the sea. put, H, site: wideProps.js
 const SCRUB = ['#c9d0a8', '#b7c49a', '#d8d2a6', '#a9b78e', '#cfc79c'].map((h) => new THREE.Color(h));
-export function plantCastle({ C, put, H, site }) {
+// a pine from afar: a stem and three flat clumps, 66 triangles
+export function pineFar() {
+  const v = [], n = [], add = (g, x, y, z, sx, sy, sz) => { const q = (g.index ? g.toNonIndexed() : g), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const a = [p.getX(i), p.getY(i), p.getZ(i)], l = Math.hypot(a[0] / sx, a[1] / sy, a[2] / sz) || 1; v.push(a[0] * sx + x, a[1] * sy + y, a[2] * sz + z); n.push(a[0] / sx / l, a[1] / sy / l, a[2] / sz / l); } };
+  const ico = new THREE.IcosahedronGeometry(1, 0); add(new THREE.CylinderGeometry(1, 1, 1, 3, 1, true), 0, 1.6, 0, 0.16, 3.4, 0.16); add(ico, 0.2, 4.6, 0, 2.3, 1.5, 2.1); add(ico, -1.2, 3.8, 0.8, 1.7, 1.1, 1.8); add(ico, 1.1, 3.7, -0.9, 1.8, 1.1, 1.6);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); return g;
+}
+export const pineMaterial = () => new THREE.MeshLambertMaterial({ color: 0x4c5a2c });
+const DARK = new THREE.Color('#a9b28a'), PINE = ['#dfe8c4', '#c6d6ae', '#f4efca'].map((h) => new THREE.Color(h));
+export function plantCastle({ C, walls, put, H, site }) {
   for (const P of C.paths) if (P.kind === 'ramp') for (let s = 14; s < P.L - 8; s += 24) { const q = P.list[Math.round(s / P.L * P.n)], sd = -P.up, o = (P.w + EDGE + 0.35) * sd, x = q.x - q.dz * o, z = q.z + q.dx * o; if (C.clear(x, z) > 0.05) put('lamp', x, z, Math.atan2(q.dx * sd, q.dz * sd) + Math.PI, 0.6, H(x, z) - 0.1); }
   const S = 4.8; for (let i = 0; i < 106; i++) for (let j = 0; j < 72; j++) {
     const r = (n) => rand(i * 131 + j * 17 + n * 7.3), x = 375 + (i + r(1)) * S, z = -470 + (j + r(2)) * S; if (z > -128) continue; const y = H(x, z), slope = Math.hypot(H(x + 2, z) - H(x - 2, z), H(x, z + 2) - H(x, z - 2)) / 4, clear = C.clear(x, z); if (slope > 1.25 || y < 34 || (y > 148 && x > 530 && x < 700) || clear < 0.9 || !site.wallFree(x, z, 2.2) || !site.roadFree(x, z, 2)) continue;
     const park = x < 600 && z > -330 && y < 92; if (r(3) < (park ? 0.11 : 0.025) && clear > 2.4 && slope < 0.7) put('tree', x, z, r(4) * 6.28, 0.45 + r(5) * 0.4); else if (r(3) < (park ? 0.72 : 0.5)) put('scrub', x, z, r(4) * 6.28, 0.55 + r(5) * r(6) * 1.2, y - 0.12, SCRUB[Math.floor(r(7) * 5)]);
+  }
+  // the pines of the shaded side, north of the castle and of the wall: dense, dark; kept off the road, the paths and the walls
+  const segs = walls.flatMap(({ p }) => p.slice(3).flatMap((_, i) => (i % 2 ? [] : [[p[i], p[i + 1], p[i + 2] - p[i], p[i + 3] - p[i + 1]]])));
+  const nearWall = (x, z) => segs.some(([a, b, u, v]) => { const t = Math.max(0, Math.min(1, ((x - a) * u + (z - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, z - b - v * t) < 2.6; });
+  for (let i = 0; i < 74; i++) for (let j = 0; j < 40; j++) {
+    const r = (n) => rand(i * 97 + j * 31 + n * 5.9), x = 330 + (i + r(1)) * 6.6, z = -640 + (j + r(2)) * 6.6, y = H(x, z); if (y < 38 || y > 134) continue;
+    const north = H(x, z + 5) - H(x, z - 5), slope = Math.hypot(north, H(x + 5, z) - H(x - 5, z)) / 10; if (north < 0.8 || slope > 1.1 || C.clear(x, z) < 2.2 || !site.wallFree(x, z, 3) || !site.roadFree(x, z, 3.5) || nearWall(x, z)) continue;
+    const grove = Math.sin(x * 0.045 + 1.3) + Math.sin(z * 0.06 + x * 0.02) + Math.sin((x - z) * 0.11) * 0.6; if (r(3) < 0.62 + grove * 0.22) { const a = [x, z, r(4) * 6.28, 0.6 + r(5) * 0.5, y - 0.3, PINE[Math.floor(r(6) * 3)]]; put('pine', ...a.slice(0, 5), DARK); put('pineFar', ...a); }
   }
 }
