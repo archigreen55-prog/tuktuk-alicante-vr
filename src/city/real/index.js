@@ -25,6 +25,7 @@ import { placeShops, buildShops } from './shops.js';
 import { levelSquare, buildSquare } from './santaMaria.js';
 import { levelLuceros, buildLuceros } from './luceros.js';
 import { buildRoofs } from './roofs.js';
+import { SEA_Y, levelShore, cutShore, buildMarina } from './marina.js';
 import { viewPlanes } from './packed.js';
 import { ShadowCache } from './shadowCache.js';
 import { farCell } from '../buildCity.js';
@@ -39,8 +40,10 @@ const axis = new Axis(LINE);
 export function prepareTerrain(terrain, city) {
   levelTerrain(terrain, axis);
   levelLuceros(terrain);
+  levelShore(terrain, city);
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
 }
+export const realShore = () => ({ y: SEA_Y, cut: cutShore });   // the water lies below the quays, the ground ends at them
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {
   const ids = new Set();
@@ -99,6 +102,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const square = buildSquare({ mats, low }); group.add(square.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
   const roofs = buildRoofs({ city, omit: drawn, street: ids, mats, roofTex: roof, low, H: groundY }); scene.add(roofs.group);
+  const marina = buildMarina({ city, H: groundY, low, mats }); scene.add(marina.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   if (T.lamps > 1) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
@@ -144,12 +148,12 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
-  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
     camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); luceros.update(cp); roofs.update(cp); if (shopFronts.update) shopFronts.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
     people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
-    const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
+    const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); marina.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
     at.set(cp.x + look.x * R * 0.7, groundY(cp.x, cp.z) + 4, cp.z + look.z * R * 0.7); shadows.update(at);
   }
   let composer = null, size = new THREE.Vector2();
@@ -180,6 +184,6 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
       if (guests.group.visible) guests.tick(dt, x, z, reach);
       if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
     },
-    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
+    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
   };
 }

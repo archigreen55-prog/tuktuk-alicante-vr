@@ -9,7 +9,7 @@ import * as THREE from 'three';
 const SIDEWALK = { primary: 3.5, primary_link: 2, secondary: 3, secondary_link: 2, tertiary: 2.5, tertiary_link: 2, residential: 2, unclassified: 2, busway: 2.5 };
 
 // city: city.json; terrain: Terrain. Returns { texture, rect: Vector4(x0, z0, 1/width, 1/depth), stats }
-export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25 } = {}) {
+export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25, cut = null } = {}) {
   const t0 = performance.now();
   const x0 = terrain.x0, z0 = terrain.z0, w = terrain.x1 - x0, d = terrain.z1 - z0;
   const cv = document.createElement('canvas');
@@ -42,6 +42,7 @@ export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25 } 
     g.stroke();
     roads++;
   }
+  if (cut) cut(g, city);   // the look's own holes: the water of the harbour
   g.setTransform(1, 0, 0, 1, 0, 0);
   const rgba = g.getImageData(0, 0, size, size).data;
   const data = new Uint8Array(size * size);

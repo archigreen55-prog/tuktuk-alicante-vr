@@ -70,7 +70,7 @@ const DRAPE_CELL = 8; // m, polygons are cut into cells of this size so they fol
 //   footprint (default true): the ground is not drawn under roads, plazas and parks (src/city/footprint.js),
 //   skin (default true): the depth skin and curb skirts that go with the cut (tests: ?skin=0) }
 export function buildCity(city, options = {}) {
-  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, omit = null, skip = null, terrain = null, footprint = true, skin: useSkin = true, rise = false } = options;
+  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, omit = null, skip = null, terrain = null, footprint = true, skin: useSkin = true, rise = false, shore = null } = options;
   const texFacades = texMode !== 'off' && tiles;
   const texGround = texMode === 'full' && tiles;
   const group = new THREE.Group();
@@ -85,8 +85,8 @@ export function buildCity(city, options = {}) {
   const skinRoads = [];    // the outermost ribbon of every road (sidewalk, or the road itself): the depth skin needs nothing else
   const skirtEdges = [];   // outer edges of the flat layers: pairs of points, hung as curb skirts (see below)
   if (terrain) {
-    mask = footprint ? buildFootprintMask(city, terrain) : null;
-    const g = buildGround(land, { mask });
+    mask = footprint ? buildFootprintMask(city, terrain, { cut: shore && shore.cut }) : null;
+    const g = buildGround(land, { mask, bed: shore ? -3 : null });
     if (mask) Object.assign(stats, mask.stats);
     groundHeightAt = g.heightAt;
     g.group.renderOrder = -21;
@@ -102,7 +102,7 @@ export function buildCity(city, options = {}) {
   // ---------- sea ----------
   {
     const gb = new GeoBuilder();
-    gb.polygon(pairs(city.sea), null, 0, c(COLORS.sea));
+    gb.polygon(pairs(city.sea), null, shore ? shore.y : 0, c(COLORS.sea));
     const sea = flatMesh(gb.build(), -19, 'sea');
     sea.material.depthWrite = true;
     group.add(sea);
