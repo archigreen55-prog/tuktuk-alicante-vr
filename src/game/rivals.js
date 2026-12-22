@@ -23,7 +23,7 @@ export class Rivals {
       const driver = new Driver(tuk.group, tuk.handlebar); driver.setLook('racer');
       const tag = label(r.name || '?', r.kind === 'friend'); tuk.group.add(tag);
       // a friend's recording cannot be touched: see-through, so it is clear that one drives through it
-      if (r.kind === 'friend') tuk.group.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = 0.45; o.material.depthWrite = false; } });
+      if (r.kind === 'friend') tuk.group.traverse((o) => { if (o.isMesh) { o.material.transparent = true; o.material.opacity *= 0.45; o.material.depthWrite = false; } });
       this.scene.add(tuk.group);
       return { r, tuk, driver, tag, pitch: 0, roll: 0, h: r.h, yaw: 0, first: true };
     });
@@ -43,6 +43,7 @@ export class Rivals {
       const dist = Math.hypot(cam.x - r.x, cam.z - r.z), near = dist < 60;
       c.tuk.group.visible = dist < 500; c.tag.visible = dist < 140; { const q = Math.max(1, dist / 14); c.tag.scale.set(2.6 * q, 0.65 * q, 1); c.tag.position.y = 2.65 + 0.35 * q; }
       c.tuk.handlebar.steer.rotation.y = Math.max(-0.5, Math.min(0.5, c.yaw * 0.6));
+      c.tuk.roll(r.v * dt);
       if (near) { c.driver.setRide(-c.yaw * r.v, 0, r.v * 3.6, 0, false); c.driver.update(dt); }
     }
   }

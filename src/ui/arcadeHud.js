@@ -8,23 +8,31 @@ import { t } from '../i18n.js';
 const CSS = `
 .ah { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; }
 .ah.on { display: block; }
-.ah-clock { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); font: 700 34px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000, 0 0 2px #000; padding: 4px 14px; border-radius: 12px; background: rgba(10, 14, 20, .55); }
+/* everything in the middle is one column: the clock, the money, the way to the gate and ONE line of news under them (the slot), so nothing lies on anything */
+.ah-top { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 43vw; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+.ah-top > * { max-width: 100%; box-sizing: border-box; }
+.ah-clock { font: 700 34px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000, 0 0 2px #000; padding: 4px 14px; border-radius: 12px; background: rgba(10, 14, 20, .55); }
 .ah-clock.low { color: #ff7a5c; animation: ah-blink .5s steps(2) infinite; }
 @keyframes ah-blink { to { opacity: .45; } }
-.ah-tips { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); font: 700 18px/1.2 system-ui, sans-serif; text-shadow: 0 1px 3px #000; white-space: nowrap; text-align: center; }
+.ah-tips { font: 700 17px/1.2 system-ui, sans-serif; white-space: nowrap; padding: 2px 10px; border-radius: 9px; background: rgba(10, 14, 20, .5); }
 .ah-tips .st { color: #ffd166; font-size: 15px; }
 .ah-tips .cb { color: #ff9f43; font-size: 14px; margin-left: 8px; }
 .ah-tips .fx { margin-left: 8px; }
 .ah-speed { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); text-align: center; text-shadow: 0 1px 4px #000; line-height: 1; }
 .ah-speed b { display: block; font-size: 44px; font-variant-numeric: tabular-nums; } .ah-speed span { font-size: 13px; opacity: .85; }
-.ah-gate { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); font: 600 14px/1.3 system-ui, sans-serif; color: #cfe3f5; text-shadow: 0 1px 3px #000; white-space: nowrap; }
-.ah-card { position: absolute; left: 50%; top: 112px; transform: translateX(-50%); max-width: min(62vw, 520px); padding: 5px 12px 6px; border-radius: 10px; background: rgba(10, 14, 20, .62); text-align: center; opacity: 0; transition: opacity .7s ease-out; }
+.ah-gate { display: flex; justify-content: center; font: 600 14px/1.35 system-ui, sans-serif; color: #e4effa; white-space: nowrap; padding: 2px 10px; border-radius: 9px; background: rgba(10, 14, 20, .5); }
+.ah-gate:empty, .ah-tips:empty { display: none; }
+.ah-gate .n { overflow: hidden; text-overflow: ellipsis; } .ah-gate .d { flex: none; margin-left: 7px; color: #ffd166; font-variant-numeric: tabular-nums; }
+/* the slot: the result of a gate comes before a skill bonus, a bonus before the card of a landmark; a message of the phone interface hides them all */
+.ah-slot { display: grid; justify-items: center; } .ah-slot > * { grid-area: 1 / 1; max-width: 43vw; box-sizing: border-box; }
+.ah-slot.f .ah-pop, .ah-slot.f .ah-card, .ah-slot.p .ah-card, html.ph-msg .ah-slot { visibility: hidden; }
+.ah-card { padding: 5px 12px 6px; border-radius: 10px; background: rgba(10, 14, 20, .66); opacity: 0; transition: opacity .7s ease-out; }
 .ah-card.show { opacity: 1; transition: opacity .25s ease-in; }
-.ah-card .t { font: 700 14px/1.2 system-ui, sans-serif; color: #ffd166; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ah-card .f { font: 12px/1.25 system-ui, sans-serif; margin-top: 1px; color: #e8f1fa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ah-card .t { font: 700 14px/1.2 system-ui, sans-serif; color: #ffd166; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ah-card .f { font: 12px/1.25 system-ui, sans-serif; margin-top: 1px; color: #e8f1fa; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .ah-bonus { position: absolute; left: calc(50% + 74px); top: 12px; font: 800 22px/1 system-ui, sans-serif; color: #6fe06f; text-shadow: 0 1px 4px #000; opacity: 0; transform: translateY(6px); }
-.ah-pop { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); font: 800 17px/1.1 system-ui, sans-serif; color: #ffd166; text-shadow: 0 1px 4px #000, 0 0 2px #000; white-space: nowrap; opacity: 0; }
+.ah-pop { font: 800 17px/1.15 system-ui, sans-serif; color: #ffd166; text-shadow: 0 1px 4px #000, 0 0 2px #000; padding: 3px 10px; opacity: 0; }
 .ah-pop.show { animation: ah-pop 1.3s ease-out forwards; }
-@keyframes ah-pop { 0% { opacity: 0; transform: translate(-50%, 8px) scale(.8); } 12% { opacity: 1; transform: translate(-50%, 0) scale(1); } 70% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -10px); } }
+@keyframes ah-pop { 0% { opacity: 0; transform: translateY(8px) scale(.8); } 12% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-8px); } }
 .ah-bonus.bad { color: #ff7a5c; }
 .ah-bonus.show { animation: ah-bonus 1.6s ease-out forwards; }
 @keyframes ah-bonus { 0% { opacity: 0; transform: translateY(8px) scale(.7); } 12% { opacity: 1; transform: none; } 70% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
@@ -36,9 +44,9 @@ const CSS = `
 .ah-white { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
 .ah-white.go { animation: ah-white .3s ease-out; }
 @keyframes ah-white { 0% { opacity: .45; } 100% { opacity: 0; } }
-.ah-flash { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%) scale(.6); font: 900 40px/1.1 system-ui, sans-serif; text-align: center; text-shadow: 0 2px 6px #000, 0 0 3px #000; opacity: 0; transition: opacity .15s, transform .15s; white-space: nowrap; }
-.ah-flash.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.ah-flash small { display: block; font-size: 20px; font-weight: 700; }
+.ah-flash { font: 900 min(34px, 9.5vh)/1.1 system-ui, sans-serif; text-shadow: 0 2px 6px #000, 0 0 3px #000; opacity: 0; transform: scale(.7); transition: opacity .15s, transform .15s; }
+.ah-flash.show { opacity: 1; transform: none; } .ah-slot:not(.f) .ah-flash { visibility: hidden; }
+.ah-flash small { display: block; font-size: .55em; font-weight: 700; }
 .ah-count { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font: 900 120px/1 system-ui, sans-serif; text-shadow: 0 3px 10px #000; color: #ffd166; display: none; }
 .ah-sum { position: fixed; inset: 0; z-index: 60; display: none; overflow-y: auto; background: rgba(10, 14, 20, .86); color: #fff; font-family: system-ui, sans-serif; pointer-events: auto; touch-action: pan-y; }
 .ah-sum .card { margin: 8px auto; width: min(96vw, 820px); box-sizing: border-box; padding: 14px 18px 16px; border-radius: 14px; background: rgba(15, 30, 45, .97); }
@@ -62,21 +70,22 @@ const KIND = (k) => t('kind.' + k);   // exact / good / ok / missed
 export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMissing }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const root = el('div', 'ah', null, document.body);
-  const clockEl = el('div', 'ah-clock', '0:00', root);
-  const tips = el('div', 'ah-tips', null, root); const pocket = el('span', 'pk', '0 €', tips); const stake = el('span', 'st', '', tips); const combo = el('span', 'cb', '', tips), fx = el('span', 'fx', '', tips);
+  const top = el('div', 'ah-top', null, root), clockEl = el('div', 'ah-clock', '0:00', top);
+  const tips = el('div', 'ah-tips', null, top); const pocket = el('span', 'pk', '0 €', tips); const stake = el('span', 'st', '', tips); const combo = el('span', 'cb', '', tips), fx = el('span', 'fx', '', tips);
   const bonus = el('div', 'ah-bonus', '', root);
-  const pop = el('div', 'ah-pop', '', root);
-  const gate = el('div', 'ah-gate', '', root);
+  const gate = el('div', 'ah-gate', '', top), slot = el('div', 'ah-slot', null, top);
   const speed = showSpeed ? el('div', 'ah-speed', null, root) : null; const speedNum = speed ? el('b', null, '0', speed) : null; const kmh = speed ? el('span', null, t('hud.kmh'), speed) : null;
-  const card = el('div', 'ah-card', null, root); const cardT = el('div', 't', '', card), cardF = el('div', 'f', '', card);
+  const card = el('div', 'ah-card', null, slot), pop = el('div', 'ah-pop', '', slot); const cardT = el('div', 't', '', card), cardF = el('div', 'f', '', card);
   const off = el('div', 'ah-off', null, root), offTxt = el('div', 'ah-offtxt', t('hud.offRoad'), root);
   addEventListener('tuktuk-lang', () => { if (kmh) kmh.textContent = t('hud.kmh'); offTxt.textContent = t('hud.offRoad'); });
   const white = el('div', 'ah-white', null, root);
-  const flash = el('div', 'ah-flash', null, root);
+  const flash = el('div', 'ah-flash', null, slot);
   const count = el('div', 'ah-count', '3', root);
   const sum = el('div', 'ah-sum', null, document.body);
-  let flashTimer = 0, cardId = null, last = {};
+  let flashTimer = 0, popTimer = 0, cardId = null, last = {};
   const set = (node, text) => { if (last[node.className] !== text) { node.textContent = text; last[node.className] = text; } };
+
+  const showFlash = (ms) => { flash.classList.add('show'); slot.classList.add('f'); clearTimeout(flashTimer); flashTimer = setTimeout(() => { flash.classList.remove('show'); flashTimer = setTimeout(() => slot.classList.remove('f'), 180); }, ms); };
 
   return {
     show(on) { root.classList.toggle('on', !!on); if (!on) { sum.style.display = 'none'; card.classList.remove('show'); cardId = null; off.classList.remove('on'); offTxt.classList.remove('on'); } },
@@ -88,14 +97,15 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
       clockEl.classList.toggle('low', tl < 10 && isFinite(tl));
       if (off.classList.contains('on') !== !!s.off) { off.classList.toggle('on', !!s.off); offTxt.classList.toggle('on', !!s.off); }
       set(pocket, euro(s.pocket)); set(stake, s.stake > 0.5 ? t('hud.atStake', { v: euro(s.stake) }) : ''); set(combo, s.combo > 1 ? `×${s.combo}` : ''); set(fx, s.effects || '');
-      set(gate, s.gateTitle ? `${s.gateIndex + 1}/${s.gateCount} · ${s.gateTitle}${s.gateDist != null ? ' · ' + (s.gateDist < 1000 ? Math.round(s.gateDist / 10) * 10 + ' ' + t('hud.m') : (s.gateDist / 1000).toFixed(1) + ' ' + t('hud.km')) : ''}` : '');
+      const far = s.gateTitle && s.gateDist != null ? (s.gateDist < 1000 ? Math.round(s.gateDist / 10) * 10 + ' ' + t('hud.m') : (s.gateDist / 1000).toFixed(1) + ' ' + t('hud.km')) : '', line = s.gateTitle ? `${s.gateIndex + 1}/${s.gateCount} · ${s.gateTitle}` : '';
+      if (last.gate !== line + far) { last.gate = line + far; gate.textContent = ''; if (line) { el('span', 'n', line, gate); if (far) el('span', 'd', far, gate); } }   // a long name is cut, the distance never
       if (speedNum) set(speedNum, String(Math.round(Math.abs(s.kmh))));
       const c = s.card;
       // the card appears when a gate is passed, stays a few seconds (arcade.js), then fades out smoothly (CSS); the text stays while it fades
       if ((c ? c.id : null) !== cardId) { cardId = c ? c.id : null; if (c) { cardT.textContent = c.title; cardF.textContent = c.text || ''; card.classList.add('show'); } else card.classList.remove('show'); }
     },
     // a small floating line for the skill bonuses (near miss, drift): text, colour
-    pop(text, color = '#ffd166') { pop.textContent = text; pop.style.color = color; pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show'); },
+    pop(text, color = '#ffd166') { pop.textContent = text; pop.style.color = color; pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show'); slot.classList.add('p'); clearTimeout(popTimer); popTimer = setTimeout(() => slot.classList.remove('p'), 1300); },
     // a short white flash of the whole screen (a gate passed)
     flashScreen() { white.classList.remove('go'); void white.offsetWidth; white.classList.add('go'); },
     // seconds won / lost flash next to the clock
@@ -111,9 +121,9 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
       if (k === 'skipped') el('small', null, t('hud.bonusSkipped'), flash);
       else if (k !== 'missed') el('small', null, `+${euro(ev.tips)}${ev.time ? ` · +${Math.round(ev.time)} ${t('hud.s')}` : ''}`, flash);
       else el('small', null, t('hud.gateMissed'), flash);
-      flash.classList.add('show'); clearTimeout(flashTimer); flashTimer = setTimeout(() => flash.classList.remove('show'), 1300);
+      showFlash(1300);
     },
-    flashText(text, color = '#ff7a5c') { flash.innerHTML = ''; el('div', null, text, flash).style.color = color; flash.classList.add('show'); clearTimeout(flashTimer); flashTimer = setTimeout(() => flash.classList.remove('show'), 1200); },
+    flashText(text, color = '#ff7a5c') { flash.innerHTML = ''; el('div', null, text, flash).style.color = color; showFlash(1200); },
     // r: Arcade result; gates: [{ title, text, kind }]; best: { tips, stars, time } | null; isRecord
     summary(r, { gates, best, isRecord, tourTitle }) {
       sum.innerHTML = '';
