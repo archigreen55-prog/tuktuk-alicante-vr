@@ -128,7 +128,7 @@ function finerGround(C) {
 }
 
 // Lamps along the ramps, olives and pines in the park, scrub up to the rock and on the side of the sea. put, H, site: wideProps.js
-const SCRUB = ['#c9d0a8', '#b7c49a', '#d8d2a6', '#a9b78e', '#cfc79c'].map((h) => new THREE.Color(h).multiplyScalar(1.6));
+export const SCRUB = ['#c9d0a8', '#b7c49a', '#d8d2a6', '#a9b78e', '#cfc79c'].map((h) => new THREE.Color(h).multiplyScalar(1.6));
 // a pine from afar: a stem and three flat clumps, 66 triangles
 export function pineFar() {
   const v = [], n = [], add = (g, x, y, z, sx, sy, sz) => { const q = (g.index ? g.toNonIndexed() : g), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const a = [p.getX(i), p.getY(i), p.getZ(i)], l = Math.hypot(a[0] / sx, a[1] / sy, a[2] / sz) || 1; v.push(a[0] * sx + x, a[1] * sy + y, a[2] * sz + z); n.push(a[0] / sx / l, a[1] / sy / l, a[2] / sz / l); } };
@@ -138,7 +138,7 @@ export function pineFar() {
 // a shrub from afar: the upper half of a rough ball, 15 triangles
 export function shrubFar() { const g = new THREE.IcosahedronGeometry(1, 0), p = g.attributes.position, v = [], n = []; for (let i = 0; i < p.count; i += 3) { const t = [0, 1, 2].map((k) => [p.getX(i + k), p.getY(i + k), p.getZ(i + k)]); if (t.every((a) => a[1] < 0)) continue; for (const a of t) { v.push(a[0] * 0.95, Math.max(-0.1, a[1] * 0.85 + 0.08), a[2] * 0.95); n.push(a[0] * 0.7, 0.75, a[2] * 0.7); } } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); return b; }
 export const pineMaterial = () => new THREE.MeshLambertMaterial({ color: 0x4c5a2c });
-const DARK = new THREE.Color('#a9b28a'), PINE = ['#dfe8c4', '#c6d6ae', '#f4efca'].map((h) => new THREE.Color(h));
+export const DARK = new THREE.Color('#a9b28a'); export const PINE = ['#dfe8c4', '#c6d6ae', '#f4efca'].map((h) => new THREE.Color(h));
 export function plantCastle({ C, walls, city, put, H, site }) {
   const homes = city.buildings.filter((b) => CASTLE_HOUSES.includes(b.id)).map((b) => pairs(b.p)), inHouse = (x, z) => homes.some((r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > z) !== (r[j][1] > z) && x < (r[j][0] - r[i][0]) * (z - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; });
   for (const P of C.paths) if (P.kind === 'ramp') for (let s = 14; s < P.L - 8; s += 24) { const q = P.list[Math.round(s / P.L * P.n)], sd = -P.up, o = (P.w + EDGE + 0.35) * sd, x = q.x - q.dz * o, z = q.z + q.dx * o; if (C.clear(x, z) > 0.05) put('lamp', x, z, Math.atan2(q.dx * sd, q.dz * sd) + Math.PI, 0.6, H(x, z) - 0.1); }

@@ -20,13 +20,15 @@ import { carvingAtlas } from './carvings.js';
 import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
 import { buildHouses, houseIds, houseBays } from './houses.js';
 // houses this folder draws whole: buildCity leaves them out at every distance
-export const drawnIds = () => new Set([...landmarkIds(), ...houseIds(), ...WALL_HOUSES, ...CASTLE_HOUSES]);
+export const drawnIds = () => new Set([...landmarkIds(), ...houseIds(), ...WALL_HOUSES, ...CASTLE_HOUSES, GRAN_SOL]);
 import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
 import { levelSquare, buildSquare } from './santaMaria.js';
 import { levelLuceros, buildLuceros } from './luceros.js';
 import { prepareCastle, WALL_HOUSES } from './castlePath.js';
 import { buildCastleWalk } from './castleWalk.js';
+import { GRAN_SOL, buildGranSol } from './granSol.js';
+import { levelFort, buildFort } from './fort.js';
 import { CASTLE_HOUSES } from './castleData.js';
 import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
@@ -51,6 +53,7 @@ export function prepareTerrain(terrain, city) {
   levelTerrain(terrain, axis);
   levelLuceros(terrain);
   levelShore(terrain, city);
+  levelFort(terrain, city);
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
 }
@@ -110,10 +113,11 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   for (const [k, q] of bins) { const name = k.split('|')[1], m = new THREE.Mesh(q.build(), mats[name]); m.name = 'real ' + k; m.castShadow = !['asphalt', 'paving', 'paint', 'bus', 'room', 'shop', 'sign'].includes(name); m.receiveShadow = true; if (name === 'paint' || name === 'bus') m.renderOrder = 2; m.matrixAutoUpdate = false; tris += q.i.length / 3; group.add(m); const l = lods.get(k.split('|')[0]); if (l) { m.userData.far = true; l.near.push(m); } }
   const props = buildProps({ axis, H: groundY, street, city, mats, roadHalf: ROAD_HALF, kerb: KERB, low, keepClear }); group.add(props.group);
   const landmarks = buildLandmarks({ city, H: groundY, mats, low }), houses = buildHouses({ city, H: groundY, mats, low }), drawn = drawnIds(), plain = new Set([...ids, ...drawn]); scene.add(landmarks.group, houses.group); landmarks.group.updateMatrixWorld(true); houses.group.updateMatrixWorld(true);
-  const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: drawn, bays: (b, H) => (landmarkIds().has(b.id) ? landmarkBays(b, H) : WALL_HOUSES.includes(b.id) || CASTLE_HOUSES.includes(b.id) ? [] : houseBays(b, H)) }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
+  const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: drawn, bays: (b, H) => (landmarkIds().has(b.id) ? landmarkBays(b, H) : b.id === GRAN_SOL || WALL_HOUSES.includes(b.id) || CASTLE_HOUSES.includes(b.id) ? [] : houseBays(b, H)) }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
   const wideProps = buildWideProps({ castle, shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
   const square = buildSquare({ mats, low }); group.add(square.group);
   const walk = buildCastleWalk({ ...castle, city, mats, low, H: groundY }); scene.add(walk.group);
+  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }); scene.add(fort.group, granSol.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
   const roofs = buildRoofs({ city, omit: drawn, street: ids, mats, roofTex: roof, low, H: groundY }); scene.add(roofs.group);
   const marina = buildMarina({ city, H: groundY, low, mats }); scene.add(marina.group);
@@ -164,7 +168,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
-  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, fort.group, granSol.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
     camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
@@ -193,7 +197,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   return {
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps,
-    walkable: [...square.walkable],
+    walkable: [...square.walkable, ...fort.walkable],
     fences: [...square.fences, ...luceros.fences, ...walk.fences],
     footprints: [...props.footprints, ...luceros.footprints, ...mushrooms.footprints, ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
     tick: (dt, x, z, reach) => {
@@ -201,6 +205,6 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
       if (guests.group.visible) guests.tick(dt, x, z, reach);
       if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
     },
-    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, mushrooms: mushrooms.stats, xmas: xmas && xmas.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
+    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, mushrooms: mushrooms.stats, fort: fort.tris, granSol: granSol.tris, xmas: xmas && xmas.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
   };
 }

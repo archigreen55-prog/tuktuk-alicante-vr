@@ -4,7 +4,8 @@ import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
 import { reserved } from './santaMaria.js';
-import { plantCastle, pineFar, shrubFar, pineMaterial } from './castleWalk.js';
+import { plantFort } from './fort.js';
+import { PINE, DARK, SCRUB, plantCastle, pineFar, shrubFar, pineMaterial } from './castleWalk.js';
 import { inLuceros, plantLuceros, lucerosGeometry } from './luceros.js';
 import { lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, lampPost, CAR_COLORS } from './props.js';
@@ -90,7 +91,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // ---------- the Explanada ----------
   const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
   placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
-  plantLuceros({ put }); if (castle) plantCastle({ ...castle, city, put, H, site });
+  plantLuceros({ put }); if (castle) plantCastle({ ...castle, city, put, H, site }); plantFort({ put, H, site, PINE, DARK, SCRUB });
   const expl = city.plazas.find((p) => p.k === 'explanada');
   for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
     if (expl && [0, -7, 7].some((d) => inside(expl.p, x + d * Math.sin(expl.axis), z + d * Math.cos(expl.axis)))) put('bush', x, z, rand(i + 2) * 6, 0.85 + rand(i + 3) * 0.45); }   // the planted beds under the palms of the promenade
