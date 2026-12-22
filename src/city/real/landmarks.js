@@ -223,7 +223,7 @@ export function buildLandmarks({ city, H, mats, low }) {
   const group = new THREE.Group(), list = [], stats = {}; group.name = 'real landmarks';
   for (const b of city.buildings) {
     if (!BUILD[b.id]) continue; const base = baseOf(b, H), full = new Kit(false), lite = new Kit(true); BUILD[b.id](full, b, base, H); BUILD[b.id](lite, b, base, H);
-    const near = full.build(mats, `real landmark ${b.id}`), far = lite.build(mats, `real landmark far ${b.id}`), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
+    const near = full.build(mats, `real landmark ${b.id}`), far = lite.build(mats, `real landmark far ${b.id}`, true), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
   }
   const D = low ? 130 : 230, update = (cam) => { for (const l of list) { const d = Math.hypot(cam.x - l.cx, cam.z - l.cz), on = d < D + (l.near.visible ? 12 : 0); l.near.visible = on; l.far.visible = !on; } };
   return { group, update, stats };

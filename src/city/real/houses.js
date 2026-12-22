@@ -106,6 +106,6 @@ export function buildHouses({ city, H, mats, low }) {
   const group = new THREE.Group(), blocks = new Map(), stats = {}; group.name = 'real houses';
   for (const b of city.buildings) { const S = HOUSES[b.id]; if (!S) continue; let q = blocks.get(S.block); if (!q) blocks.set(S.block, (q = { full: new Kit(false), lite: new Kit(true), pts: [] })); const base = baseOf(b, H); drawHouse(q.full, b, base); drawHouse(q.lite, b, base); q.pts.push(...pairs(b.p)); }
   for (const A of ARCHES) { const q = blocks.get(A.block); streetArch(q.full, A, H); streetArch(q.lite, A, H); }
-  const list = [...blocks].map(([name, q]) => { const near = q.full.build(mats, `real house ${name}`), far = q.lite.build(mats, `real house far ${name}`); group.add(near, far); stats[name] = [near.userData.tris, far.userData.tris]; return { near, far, pts: q.pts }; });
+  const list = [...blocks].map(([name, q]) => { const near = q.full.build(mats, `real house ${name}`), far = q.lite.build(mats, `real house far ${name}`, true); group.add(near, far); stats[name] = [near.userData.tris, far.userData.tris]; return { near, far, pts: q.pts }; });
   const D = low ? 65 : 150; return { group, stats, update(cam) { for (const l of list) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, Math.hypot(cam.x - x, cam.z - z)); const on = d < D + (l.near.visible ? 8 : 0); l.near.visible = on; l.far.visible = !on; } } };
 }

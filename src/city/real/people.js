@@ -3,6 +3,7 @@
 // shader, clothes, skin and hair come from per-instance colours. Walkers step aside from the tuk-tuk, nobody can be run over.
 import * as THREE from 'three';
 import { rand } from '../geo.js';
+import { Packed, Store } from './packed.js';
 
 const SLOT = { skin: 0, top: 1, bottom: 2, hair: 3, shin: 4, shoe: 5, sleeve: 6 }, LIMB = { none: 0, legL: 1, legR: 2, armL: 3, armR: 4 };
 const HIP = 0.93, KNEE = 0.5, SHOULDER = 1.41, ELBOW = 1.13;
@@ -11,7 +12,8 @@ class Body {
   constructor(detail) { this.detail = detail; this.pos = []; this.part = []; this.idx = []; }
   // rings: [y, x, z, rx, rz, slot] from the bottom up; low(y) = weight of the lower limb
   loft(rings, limb = 0, seg = 10, low = () => 0) {
-    seg = Math.max(5, Math.round(seg * this.detail)); const base = this.pos.length / 3, n = rings.length;
+    if (this.detail < 0.5) { if (seg === 6) return; rings = rings.filter((_, i) => i === 0 || i === rings.length - 1 || i % 2 === 0); }   // seen from afar: every second ring, no nose
+    seg = Math.max(this.detail < 0.5 ? 4 : 5, Math.round(seg * this.detail)); const base = this.pos.length / 3, n = rings.length;
     for (const [y, x, z, rx, rz, slot] of rings) for (let k = 0; k < seg; k++) { const a = k / seg * Math.PI * 2; this.pos.push(x + Math.cos(a) * rx, y, z + Math.sin(a) * rz); this.part.push(slot, limb, low(y)); }
     for (let i = 0; i < n - 1; i++) for (let k = 0; k < seg; k++) { const a = base + i * seg + k, b = base + i * seg + (k + 1) % seg; this.idx.push(a, a + seg, b, b, a + seg, b + seg); }
     for (const [i, up] of [[0, false], [n - 1, true]]) { const c = this.pos.length / 3, [y, x, z, , , slot] = rings[i]; this.pos.push(x, y, z); this.part.push(slot, limb, low(y)); for (let k = 0; k < seg; k++) { const a = base + i * seg + k, b = base + i * seg + (k + 1) % seg; this.idx.push(...(up ? [a, c, b] : [b, c, a])); } }
@@ -90,22 +92,22 @@ void limbs(inout vec3 p, inout vec3 n) {
   const c = document.createElement('canvas'); c.width = c.height = 64; const g2 = c.getContext('2d'), rg = g2.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, 'rgba(0,0,0,.6)'); rg.addColorStop(0.5, 'rgba(0,0,0,.25)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g2.fillStyle = rg; g2.fillRect(0, 0, 64, 64);
   const walkers = list.filter((p) => p.walk), blob = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.75, 0.75).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }), walkers.length);
   blob.frustumCulled = false; blob.renderOrder = 2; blob.name = 'real people shadows'; group.add(blob); walkers.forEach((p, i) => { p.blob = i; });
-  let tris = 0;
+  let tris = 0; const packs = [], pack = (planes, eye) => { for (const k of packs) k.pack(planes, eye.x, eye.y, eye.z); };
   for (let kind = 0; kind < 3; kind++) {
     const L = list.filter((p) => p.kind === kind); if (!L.length) continue;
-    const g = body(kind, low ? 0.6 : 1), im = new THREE.InstancedMesh(g, mat, L.length), at = (name, size, f) => { const a = new Float32Array(L.length * size); L.forEach((p, i) => a.set(f(p), i * size)); g.setAttribute(name, new THREE.InstancedBufferAttribute(a, size)); };
-    at('iSkin', 3, (p) => p.skin.toArray()); at('iHair', 3, (p) => p.hair.toArray()); at('iTop', 3, (p) => p.top.toArray()); at('iBottom', 3, (p) => p.bottom.toArray());
-    at('iAnim', 4, (p) => [p.phase, p.walk ? p.speed * 4.13 / p.scale : 0, p.walk ? 0.42 : 0, p.sit ? 1 : 0]); at('iBare', 2, (p) => [p.shin, p.sleeve]); at('iHop', 1, () => [0]);
-    im.frustumCulled = false; im.receiveShadow = true; im.name = 'real people ' + kind; L.forEach((p, i) => { p.mesh = im; p.i = i; }); tris += g.index.count / 3 * L.length; group.add(im);
+    const store = new Store(L.length).add('iSkin', 3, (i) => L[i].skin.toArray()).add('iHair', 3, (i) => L[i].hair.toArray()).add('iTop', 3, (i) => L[i].top.toArray()).add('iBottom', 3, (i) => L[i].bottom.toArray())
+      .add('iAnim', 4, (i) => { const p = L[i]; return [p.phase, p.walk ? p.speed * 4.13 / p.scale : 0, p.walk ? 0.42 : 0, p.sit ? 1 : 0]; }).add('iBare', 2, (i) => [L[i].shin, L[i].sleeve]).add('iHop', 1, () => [0]);
+    L.forEach((p, i) => { p.store = store; p.i = i; }); const NEAR = low ? 26 : 45, FAR = low ? 130 : 260;
+    for (const [detail, near, far] of [[low ? 0.6 : 1, 0, NEAR], [0.4, NEAR, FAR]]) { const g = body(kind, detail), k = new Packed(g, mat, store, { near, far, r: 1.3, y: 0.9 }); k.mesh.receiveShadow = true; k.mesh.name = 'real people ' + kind; packs.push(k); group.add(k.mesh); if (!near) tris += g.index.count / 3 * L.length; }
   }
   // a jump out of the way: up and aside, the arms thrown up; everyone does it once and is calm again after a moment
-  const HOP = 0.62, hopAttr = (p) => p.mesh.geometry.attributes.iHop;
+  const HOP = 0.62, hopOf = (p) => p.store.lists.iHop.all;
   const startHop = (p) => { if (!(p.hop > 0) && !(p.calm > 0)) { p.hop = HOP; p.calm = 1.1 + rand(p.i * 7 + 3); } };
   function hop(p, dt) {   // -> the height above the ground
-    if (p.calm > 0) p.calm -= dt; if (!(p.hop > 0)) return 0; p.hop -= dt; const q = Math.max(0, 1 - p.hop / HOP), a = hopAttr(p), v = p.hop > 0 ? Math.min(1, Math.sin(q * Math.PI) * 1.8) : 0; a.array[p.i] = v; a.needsUpdate = true; return p.hop > 0 ? Math.sin(q * Math.PI) * (p.sit ? 0.45 : 0.75) : 0;
+    if (p.calm > 0) p.calm -= dt; if (!(p.hop > 0)) return 0; p.hop -= dt; const q = Math.max(0, 1 - p.hop / HOP), v = p.hop > 0 ? Math.min(1, Math.sin(q * Math.PI) * 1.8) : 0; hopOf(p)[p.i] = v; return p.hop > 0 ? Math.sin(q * Math.PI) * (p.sit ? 0.45 : 0.75) : 0;
   }
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
-  const put = (p, x, y, z, r) => { p.mesh.setMatrixAt(p.i, M.compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(p.scale))); };
+  const put = (p, x, y, z, r) => { p.store.setMatrix(p.i, M.compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(p.scale))); };
   const still = list.filter((p) => !p.walk); for (const p of still) put(p, p.x, p.y, p.z, p.r);
   const lerpAxis = (s, t) => { const i = Math.max(0, Math.min(axis.length - 2, Math.floor(s))), f = s - i, a = axis.at(i, t), b = axis.at(i + 1, t); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
   // dt s; tx, tz: the tuk-tuk; walkers within a few metres hurry away from it, towards the houses
@@ -126,7 +128,7 @@ void limbs(inout vec3 p, inout vec3 n) {
     }
     // guests at the tables and on the benches jump up on the spot
     for (const p of still) if (p.hop > 0 || p.calm > 0 || (reach > 3 && Math.abs(p.x - tx) < 3.4 && Math.abs(p.z - tz) < 3.4)) { if (!(p.calm > 0)) startHop(p); put(p, p.x, p.y + hop(p, dt), p.z, p.r); }
-    for (const m of group.children) m.instanceMatrix.needsUpdate = true;
+    blob.instanceMatrix.needsUpdate = true;
   }
   // the roaming crowd: pavement pieces on a 60 m grid; whoever is left behind appears again further along the streets
   const pieces = [], grid = new Map(), RMAX = low ? 85 : 110;
@@ -149,9 +151,9 @@ void limbs(inout vec3 p, inout vec3 n) {
       x += nx * p.dodge; z += nz * p.dodge; p.x = x; p.z = z; const want = Math.atan2(q.ux * p.dir, q.uz * p.dir); let d = p.turn === null ? 0 : want - p.turn; d = Math.atan2(Math.sin(d), Math.cos(d)); p.turn = p.turn === null ? want : p.turn + d * Math.min(1, dt * 4);
       const y = H(x, z) + 0.05; put(p, x, y + hop(p, dt), z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.02, z));
     }
-    for (const m of group.children) m.instanceMatrix.needsUpdate = true;
+    blob.instanceMatrix.needsUpdate = true;
   }
-  if (roam) return { group, tick: tickRoam, walkers, count: list.length, tris };
+  if (roam) return { group, pack, tick: tickRoam, walkers, count: list.length, tris };
   tick(0, 1e6, 1e6);
-  return { group, tick, walkers, count: list.length, tris };
+  return { group, pack, tick, walkers, count: list.length, tris };
 }

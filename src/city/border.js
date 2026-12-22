@@ -28,7 +28,7 @@ export function buildBorder({ city, bounds, H }) {
   const B = bounds, sides = [[B.minX, B.minZ, 1, 0, B.maxX - B.minX, 0, 1], [B.maxX, B.minZ, 0, 1, B.maxZ - B.minZ, -1, 0], [B.maxX, B.maxZ, -1, 0, B.maxX - B.minX, 0, -1], [B.minX, B.maxZ, 0, -1, B.maxZ - B.minZ, 1, 0]];   // start, direction, length, normal into the play area
   const walls = city.buildings.map((b) => b.p).filter((p) => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < p.length; i += 2) { x0 = Math.min(x0, p[i]); x1 = Math.max(x1, p[i]); z0 = Math.min(z0, p[i + 1]); z1 = Math.max(z1, p[i + 1]); } return x0 < B.minX + 1 && x1 > B.minX - 1 || x0 < B.maxX + 1 && x1 > B.maxX - 1 || z0 < B.minZ + 1 && z1 > B.minZ - 1 || z0 < B.maxZ + 1 && z1 > B.maxZ - 1; });
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true }), gBar = barrier(), gBuoy = buoy(), M = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), one = new THREE.Vector3(1, 1, 1), Q = new THREE.Quaternion(), P = new THREE.Vector3(), counts = { barriers: 0, buoys: 0, gates: 0 };
-  const emit = (g, list, name) => { if (!list.length) return; const im = new THREE.InstancedMesh(g, mat, list.length); list.forEach((m, i) => im.setMatrixAt(i, m)); im.name = 'border ' + name; im.receiveShadow = true; im.matrixAutoUpdate = false; im.computeBoundingSphere(); group.add(im); };
+  const emit = (g, list, name) => { if (!list.length) return; const im = new THREE.InstancedMesh(g, mat, list.length); list.forEach((m, i) => im.setMatrixAt(i, m)); im.name = 'border ' + name; im.receiveShadow = true; im.matrixAutoUpdate = false; im.computeBoundingSphere(); far.push([im, im.boundingSphere, name === 'buoys' ? 260 : 170]); group.add(im); }, far = [];
   for (const [sx, sz, dx, dz, len, nx, nz] of sides) {
     let bars = [], buoys = [];
     for (let k = 0; k * STEP < len; k++) {
@@ -58,5 +58,7 @@ export function buildBorder({ city, bounds, H }) {
     }
   });
   if (boards.length) { const m = new THREE.Mesh(mergeGeometries(boards), board); m.name = 'border boards'; group.add(m); const q = new THREE.Mesh(mergeGeometries(posts), mat); q.name = 'border posts'; group.add(q); }
-  return { group, counts };
+  // from afar the barriers are smaller than a pixel
+  const update = (x, z) => { for (const [im, s, d] of far) im.visible = Math.hypot(s.center.x - x, s.center.z - z) - s.radius < d; };
+  return { group, counts, update };
 }

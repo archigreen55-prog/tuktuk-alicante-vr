@@ -12,6 +12,7 @@ export const CAM = {
   liftMax: 5.5,             // m: extra height when a wall pulls the camera in (at the very worst it hangs above the cab looking down)
   minAbove: 1.6,            // m above the ground at the camera
   wallPad: 0.5,             // m kept between the camera and a wall
+  side: 1.6,                // m: closer to a wall than this the camera moves away sideways (balconies and signs hang over the pavement)
   yawRate: 5,               // 1/s: how fast the camera swings round behind the heading
   pathShare: 0.3,           // share of the path direction (vs the heading) the camera looks along: shows the slide of a drift
   pull: 14,                 // 1/s: how fast the distance recovers after a wall pushed the camera in (going in is instant)
@@ -22,9 +23,21 @@ export const CAM = {
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const angDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
 
+// how far back from (x, z) along (-fx, -fz) the way to the camera is free of walls, at most `want` metres
+export function freeBack(world, x, z, fx, fz, want) {
+  for (let d = 0.4; d <= want + CAM.wallPad; d += 0.4) if (world.penetration(x - fx * d, z - fz * d, 0.35) > 0) return Math.max(0, d - 0.4 - CAM.wallPad);
+  return want;
+}
+// the way out for a camera that stands too near a wall: [dx, dz]; between two walls the middle
+function away(world, x, z) {
+  let px = 0, pz = 0;
+  for (let i = 0; i < 3; i++) { let bx = 0, bz = 0; world.resolveCircle(x + px, z + pz, CAM.side, (nx, nz, d) => { bx += nx * d * 0.5; bz += nz * d * 0.5; }); if (!bx && !bz) break; px += bx; pz += bz; }
+  const l = Math.hypot(px, pz); return l > CAM.side ? [px / l * CAM.side, pz / l * CAM.side] : [px, pz];
+}
+
 export class ArcadeCam {
   constructor() { this.reset(); }
-  reset() { this.yaw = null; this.dist = CAM.dist[0]; this.k = 0; this.turbo = 0; this.fov = 0; this.shakeK = 0; this.t = 0; }
+  reset() { this.yaw = null; this.dist = CAM.dist[0]; this.k = 0; this.turbo = 0; this.fov = 0; this.shakeK = 0; this.t = 0; this.ax = this.az = 0; }
 
   // s: { x, z, gy, heading, vx, vz, kmh, nitro }; world: CollisionWorld (penetration) or null; groundAt(x, z)
   // returns { px, py, pz, lx, ly, lz, fovAdd, roll }
@@ -49,17 +62,17 @@ export class ArcadeCam {
     const fx = Math.cos(this.yaw), fz = Math.sin(this.yaw);   // unit vector the camera looks along (horizontal)
 
     // how far back the way is free: march from the tuk-tuk along -f, a wall ends it
-    let free = wantDist;
-    if (world) {
-      for (let d = 0.4; d <= wantDist + CAM.wallPad; d += 0.4) {
-        if (world.penetration(s.x - fx * d, s.z - fz * d, 0.35) > 0) { free = Math.max(0, d - 0.4 - CAM.wallPad); break; }
-      }
-    }
+    const free = world ? freeBack(world, s.x, s.z, fx, fz, wantDist) : wantDist;
     // pushed in at once, let out smoothly
     if (free < this.dist) this.dist = free; else this.dist += (free - this.dist) * (1 - Math.exp(-dt * CAM.pull));
     const d = this.dist;
 
     let px = s.x - fx * d, pz = s.z - fz * d;
+    if (world) {
+      const [ax, az] = away(world, px, pz), k = 1 - Math.exp(-dt * 7); this.ax += (ax - this.ax) * k; this.az += (az - this.az) * k;
+      if (world.penetration(px + this.ax, pz + this.az, 0.35) > 0 && world.penetration(px, pz, 0.35) === 0) this.ax = this.az = 0;   // never through a wall
+      px += this.ax; pz += this.az;
+    }
     let py = Math.max(s.gy + height, groundAt(px, pz) + CAM.minAbove);
     // a nearer camera sits higher: it looks over the roof of the cab, and above it at the very worst - never into it
     if (d < wantDist) py += (1 - d / wantDist) * CAM.liftMax;

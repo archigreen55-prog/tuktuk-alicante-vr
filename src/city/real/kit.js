@@ -2,10 +2,11 @@
 // A wall is flat (from a to b, left to right as seen from outside) or round (a turret). Everything is collected per material.
 import * as THREE from 'three';
 import { rand } from '../geo.js';
-import { ROOM } from './textures.js';
+import { ROOM, PHOTO } from './textures.js';
 
 export const col = (h, k = 1) => new THREE.Color(h).multiplyScalar(k);
 const WHITE = col('#ffffff'), GLASS = col('#1c2226');
+const W1 = [1, 1, 1], MEAN = { plaster: PHOTO.plaster[1], trim: PHOTO.plaster[1], stone: PHOTO.stone[1], stone2: PHOTO.stone[1], brick: PHOTO.brick[1], slats: [0.75, 0.75, 0.75], wood: W1, metal: W1, iron: W1, cloth: W1, cloth2: W1, vertex: W1 };   // what a surface looks like from afar
 const TILE = { plaster: 2.4, stone: 2.6, trim: 3, brick: 1.5 };   // metres per texture tile
 // cells of the landmark sheet (textures.js: landmarkAtlas), [s0, t0, s1, t1]
 export const CELL = { balusters: [0, 0.75, 0.25, 1], clock: [0.25, 0.75, 0.5, 1], coat: [0.5, 0.75, 0.75, 1], tiles: [0.75, 0.75, 1, 1], crest: [0, 0.625, 0.25, 0.75], swag: [0.25, 0.625, 0.5, 0.75], door: [0.5, 0.5, 0.625, 0.75], medal: [0.625, 0.625, 0.75, 0.75], scales: [0, 0, 0.5, 0.5], blue: [0.5, 0, 1, 0.5], sign1: [0.75, 0.625, 0.875, 0.75], sign2: [0.875, 0.625, 1, 0.75], sign3: [0.75, 0.5625, 1, 0.625] };
@@ -45,11 +46,20 @@ export class Kit {
   polygon(mat, ring, y, c) {
     const pts = ring.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) { const p = [i, j, k, k].map((q) => [ring[q][0], y, ring[q][1]]), n = [0, 1, 0]; this.quad(mat, p, [n, n, n, n], p.flatMap((q) => [q[0] / 3, q[2] / 3]), c); }
   }
-  build(mats, name) {
+  // far: every plain surface goes into one mesh with the mean colours of the photos (one draw call instead of four or five)
+  build(mats, name, far = false) {
     const g = new THREE.Group(); g.name = name; let tris = 0;
+    if (far) {
+      const one = { p: [], n: [], uv: [], c: [], i: [] };
+      for (const [k, w] of Object.entries(MEAN)) {
+        const q = this.bufs.get(k); if (!q) continue; const base = one.p.length / 3; for (const l of ['p', 'n', 'uv']) for (const v of q[l]) one[l].push(v);
+        q.c.forEach((v, i) => one.c.push(v * w[i % 3])); for (const i of q.i) one.i.push(i + base); this.bufs.delete(k);
+      }
+      if (one.i.length) this.bufs.set('vertex', one);
+    }
     for (const [k, q] of this.bufs) {
       const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(q.n, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(q.uv, 2)); b.setAttribute('color', new THREE.Float32BufferAttribute(q.c, 3)); b.setIndex(q.i); b.computeBoundingSphere();
-      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = ['plaster', 'stone', 'trim', 'brick'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = far ? k === 'vertex' : ['plaster', 'stone', 'trim', 'brick'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
     }
     g.userData.tris = tris; return g;
   }

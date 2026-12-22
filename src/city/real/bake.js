@@ -72,8 +72,11 @@ vec3 facade() {
   vec3 wall = (skin == 0 ? texture2D(uPlaster, wp).rgb * uGPlaster : skin == 1 ? texture2D(uBrick, wp * 1.6).rgb * uGBrick : skin == 2 ? texture2D(uStone, wp * 1.2).rgb * uGStone : texture2D(uRoof, wp).rgb); if (skin == 1 && vCode.y >= 128) wall = vec3(dot(wall, vec3(0.3, 0.59, 0.11))); wall *= vTint;   // brick of a known house: its own colour
   vec2 du = vec2(dFdx(u), dFdy(u)), dy = vec2(dFdx(y), dFdy(y)); vec2 T = vec2(vWN.z, -vWN.x); bool right = du.x * dot(dFdx(vWPos.xz), T) + du.y * dot(dFdy(vWPos.xz), T) > 0.0;
   if (roof) return wall;
-  float gH = vHouse.x, fH = vHouse.y; wall *= 0.8 + 0.2 * clamp(y * 0.2, 0.0, 1.0); int k = int(vWall.z + 0.5), style = vCode.x;
-  if (y < 0.0) return wall; if (k == 0 || bw < 1.2) return wall * (1.0 - 0.25 * step(h - 0.95, y));
+  float gH = vHouse.x, fH = vHouse.y; wall *= 0.8 + 0.2 * clamp(y * 0.2, 0.0, 1.0);
+  wall *= clamp(mix(1.0, texture2D(uPlaster, vec2(u * 0.09 + vHouse.w * 0.37, y * 0.035)).g / 0.373, 0.85), 0.62, 1.25);   // rain streaks and old repairs: the same photo, stretched
+  if (skin != 2 && y < 0.62) wall = mix(texture2D(uStone, vec2(u, y) * 0.5).rgb * uGStone * vec3(0.8, 0.77, 0.72), wall * 0.6, step(0.58, y));   // a stone foot along the pavement
+  int k = int(vWall.z + 0.5), style = vCode.x;
+  if (y < 0.0) return wall; if (k == 0 || bw < 1.2) { float s = (y - gH) / fH, e = abs(s - floor(s + 0.5)) * fH; return wall * (1.0 - 0.25 * step(h - 0.95, y)) * (1.0 - 0.16 * smoothstep(0.09, 0.05, e) * step(gH - 0.2, y)); }   // a blank wall shows where the floors are
   if (y > h - 0.9) return mix(wall, vec3(0.62, 0.58, 0.5), step(h - 0.12, y));
   int cls = k & 7, bay = int(floor(u / bw)); if (style == 5 && (bay & 1) == 1) return wall;
   bool ground = y < gH; float fy = ground ? y / gH : (y - gH) / fH, fl = floor(fy); int f = ground ? -1 : int(fl);

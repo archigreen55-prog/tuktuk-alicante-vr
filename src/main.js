@@ -22,7 +22,7 @@ import { editorEnabled } from './game/editorAccess.js';
 import { driveGraph } from './game/pathfind.js';
 import { createLevelEditor } from './ui/levelEditor.js';
 import { createSoundLab } from './ui/soundLab.js';
-import { ArcadeCam } from './game/arcadeCam.js';
+import { ArcadeCam, freeBack } from './game/arcadeCam.js';
 import { ArcadeFx } from './game/arcadeFx.js';
 import { Smashables, SMASH_TYPES } from './game/smashables.js';
 import { WallsDebug, wallsReason } from './diag/wallsDebug.js';
@@ -122,7 +122,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 // limit there: 0.82 Mp in full screen cost ~20 % of the FPS on the castle climb that 0.63 Mp did not), "стандартна" 0.65 Mp;
 // ?mp=N sets the budget in megapixels, ?dpr=N the ratio itself.
 const RES_BUDGET = { std: 0.65, high: 0.85, eco: 0.42 };   // Mp
-const autoRes = IS_PHONE && params.get('look') === 'real' && !benchOn && !params.has('mp') && !params.has('dpr') ? new AutoRes(() => applyRes()) : null;
+const autoRes = IS_PHONE && params.get('look') === 'real' && !benchOn && !params.has('mp') && !params.has('dpr') ? new AutoRes(() => applyRes(), params.has('cap') ? null : (fps) => frameCap.setFps(fps)) : null;   // 120 on fast screens, when the phone holds it
 function wantedPixelRatio(w, h) {
   if (params.has('dpr')) return Math.min(3, Math.max(0.5, +params.get('dpr') || 1));
   let r = Math.min(window.devicePixelRatio, 1.5);
@@ -254,7 +254,7 @@ if (city.meta.terrain) {
   } catch (e) { console.warn(`terrain: ${e.message}`); }
 }
 const realLook = params.get('look') === 'real' && !!terrain;   // the photoreal street (src/city/real), a prototype, off by default
-if (realLook) prepareTerrain(terrain);
+if (realLook) prepareTerrain(terrain, city);
 const groundY = (x, z) => (terrain ? terrain.height(x, z) : 0);
 // photo facades and 3D models of landmarks (data/facades.json is edited by hand: always fresh, never fatal)
 let photos = null, models = null, facadeSpec = null;
@@ -309,6 +309,7 @@ for (const b of city.buildings) {
 }
 for (const f of models ? models.footprints : []) world.addPolygon(f, true, KIND.model); // parts of 3D models standing out of a wall
 for (const f of real ? real.footprints : []) world.addPolygon(f, true, KIND.model);   // parked cars
+for (const f of real ? real.fences : []) world.addPolygon(f.p, f.closed, KIND.wall);   // stairs and drops: only the tuk-tuk stops there
 for (const w of city.walls || []) world.addPolygon(w.p, !!w.closed, KIND.wall); // castle and city walls
 world.addPolygon(city.sea, true, KIND.sea);
 // hard wall as a last resort only: the soft edge in physics stops the tuk-tuk before it
@@ -1072,7 +1073,7 @@ function frame(now, xrFrame) {
   }
   const cpuStart = performance.now();
   let dashMs = 0;   // time spent on the panel / HUD part of this frame (for the slow-frame report)
-  if (autoRes && !inVR) autoRes.frame((now - last) / 1000);
+  if (autoRes && !inVR) { const st = autoRes.step, fp = autoRes.fps; autoRes.frame((now - last) / 1000, frameCap.hz); if (autoRes.step !== st || autoRes.fps !== fp) frameTag += 'res '; }
   const frameDt = Math.min(0.1, Math.max(0, (now - last) / 1000));
   last = now;
   clock.t += frameDt;
@@ -1262,6 +1263,7 @@ function frame(now, xrFrame) {
   driver.setBodyVisible(!inVR && !onFoot && (camMode !== 'cockpit' || title.isOpen));   // the player sits there in VR and in the cockpit view
   driver.update(frameDt, { held: { left: bars.leftHeld, right: bars.rightHeld } });
   camera.getWorldPosition(tmpV);
+  border.update(tmpV.x, tmpV.z);
   for (const { m, c: cc, r } of cullable) m.visible = Math.hypot(cc.x - tmpV.x, cc.z - tmpV.z) - r < CULL_DIST;
   const zone = tour ? tour.zone : null;
   if (zone) zone.y = groundY(zone.x, zone.z);
@@ -1329,7 +1331,8 @@ function frame(now, xrFrame) {
       if (Math.abs(camera.fov - fovV) > 0.05) { camera.fov = fovV; camera.updateProjectionMatrix(); }
     } else {
       if (showcaseWas) { showcaseWas = false; chasePos.copy(camera.position); }
-      tmpV.set(Math.sin(h) * 7 + x, gy + 3.2, Math.cos(h) * 7 + z);
+      const back = freeBack(world, x, z, -Math.sin(h), -Math.cos(h), 7);   // a wall behind: nearer and higher
+      tmpV.set(Math.sin(h) * back + x, gy + 3.2 + (1 - back / 7) * 3, Math.cos(h) * back + z);
       tmpV.y = Math.max(tmpV.y, groundY(tmpV.x, tmpV.z) + 1.5);
       if (!chaseInit) { chasePos.copy(tmpV); chaseInit = true; }
       chasePos.lerp(tmpV, 1 - Math.exp(-frameDt * 4));
@@ -1369,6 +1372,7 @@ function frame(now, xrFrame) {
   }
   comfort.update(frameDt, phys, Math.max(impact, verge), (inVR || vignetteOnDesktop) && camMode === 'cockpit', cab.pitchRate, phys.nitro.active);
 
+  if (real && real.shadows.todo) frameTag += 'shadow ';
   if (real) real.tick(frameDt, foot.x, foot.z, foot.scare);   // passers-by
   gpu.poll();
   gpu.begin();
@@ -1534,7 +1538,7 @@ const benchApi = {
   groundY,
 };
 const reportCtx = {
-  renderer, stats: frameStats, cap: capFps,
+  renderer, stats: frameStats, get cap() { return frameCap.fps; },
   get bench() { return bench; },
   game: () => ({
     version: VERSION,
@@ -1569,7 +1573,7 @@ function benchUrl() {
   return u.href;
 }
 if (IS_PHONE || benchOn || params.has('diag')) {
-  diagUI = createDiagUI({ stats: frameStats, cap: capFps, visible: benchOn || (IS_PHONE && !touch), side: touch ? 'right' : 'left', getReport: () => buildReport(reportCtx), onBench: () => (benchOn ? runBench() : (location.href = benchUrl())) });
+  diagUI = createDiagUI({ stats: frameStats, get cap() { return frameCap.fps; }, visible: benchOn || (IS_PHONE && !touch), side: touch ? 'right' : 'left', getReport: () => buildReport(reportCtx), onBench: () => (benchOn ? runBench() : (location.href = benchUrl())) });
   setInterval(() => { if (bench) diagUI.setProgress(bench.status()); }, 250);
   if (touch) diagUI.setVisible(false);   // the phone start screen is crowded: the FPS button appears when the game starts
   if (benchOn) {
