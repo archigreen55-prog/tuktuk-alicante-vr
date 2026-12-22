@@ -142,6 +142,6 @@ export function prepareCastle(terrain, city) {
   for (const p of city.parks) if (pairs(p).some(([x, z]) => x > 440 && x < 600 && z > -300 && z < -140)) p.own = true;
   city.footways = C.paths.map((P) => ({ p: P.list.flatMap((q) => [q.x, q.z]), w: P.w * 2 }));
   // the ground mesh is left out here (footprint.js): castleWalk.js draws a finer one
-  city.cuts = C.paths.flatMap((P) => P.list.slice(1).map((b, i) => { const a = P.list[i], deep = [-1, 1].some((sd) => C.lift(P, i, 0.5, sd) < -0.15); return { p: [a.x, a.z, b.x, b.z], w: (P.w + EDGE + (deep ? REACH - 1 : 1.6)) * 2 }; }));
+  city.cuts = C.paths.flatMap((P) => P.list.slice(1).map((b, i) => { const a = P.list[i], deep = [-1, 1].some((sd) => C.lift(P, i, 0.5, sd) < -0.15); (P.deep ||= [])[i] = deep; return { p: [a.x, a.z, b.x, b.z], w: (P.w + EDGE + (deep ? REACH - 1 : 1.6)) * 2 }; }));
   return { C, walls, arches, gates, terrace };
 }
