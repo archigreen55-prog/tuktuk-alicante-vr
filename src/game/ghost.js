@@ -4,7 +4,7 @@
 //   u8 version | u8 track | u8 class (version 2) | u8 name length, name (UTF-8) | 6 × u8 style (the vehicle in the high half of the rims) | u8 upgrades (2 bits each) | u16 time (0.1 s) | u16 n | i16 x0, z0 (0.1 m) | n × (i8 dx, i8 dz (QP m), i8 heading)
 import { STYLE_KEYS, UPGRADES, cleanStyle, cleanUps, cleanName, cleanClass } from '../vehicle/style.js';
 
-const BYTES = STYLE_KEYS.filter((k) => k !== 'car');   // the vehicle (0.27.1) shares the byte of the rims: the links keep their length and an older game shows a plain tuk-tuk
+const BYTES = STYLE_KEYS.filter((k) => k !== 'car');   // the vehicle (0.29.0) shares the byte of the rims: the links keep their length and an older game shows a plain tuk-tuk
 export const STEP = 0.5;        // s between samples
 const QPS = [0.15, 0.22, 0.3];  // m per unit of a step by class (127 units of 0.3 = 38 m in 0.5 s = 274 km/h; more is carried over to the next samples)
 const VERSION = 2, MAX_N = 1200;   // 10 minutes

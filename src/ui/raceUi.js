@@ -64,7 +64,7 @@ export function createRaceUi(api) {
   const carRow = (c) => {
     const name = (i) => t('garage.car.' + STYLE.car[i][0]); el('h3', null, t('garage.car'), c);
     seg(c, STYLE.car.map((_, i) => [i, `${G.hasCar(i) ? '' : '🔒 '}${name(i)}`]), G.style.car, (i) => { if (G.hasCar(i)) { G.style = { ...G.style, car: i }; G.save(); api.onStyle(); } drawGarage(); });
-    el('div', 'note', t(`garage.car.${STYLE.car[G.style.car][0]}.d`), c);
+    el('div', 'note', t(`garage.car.${STYLE.car[G.style.car][0]}.d`), c).style.margin = '6px 0 8px';
     CAR_PRICE.forEach((p, i) => { if (G.hasCar(i)) return; const b = btn(el('div', 'btns', null, c), t('garage.carBuy', { n: name(i), p: euro(p) }), () => { if (G.buyCar(i)) { api.onStyle(); drawGarage(); } }, true); b.disabled = p > G.wallet; });
   };
 

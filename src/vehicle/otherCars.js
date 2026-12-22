@@ -1,4 +1,4 @@
-// The other vehicles of the garage (0.27.1), built from the parts of bodyShell.js: what the monster has instead of the small wheels, and Santa's sleigh
+// The other vehicles of the garage (0.29.0), built from the parts of bodyShell.js: what the monster has instead of the small wheels, and Santa's sleigh
 // with two reindeer. The frame is the cab's: the seats, the hands and the pedal are where they are in the tuk-tuk; `lift` = how high the cab stands.
 import * as THREE from 'three';
 import { finish, at, rbox, pipe, skin, cyl, SLOT, PART } from './bodyShell.js';

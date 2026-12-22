@@ -14,7 +14,7 @@ const bots = read('races/bots.json'), city = read('city.json'), spec = await loa
 
 // --- the codec ---
 const src = decodeGhost(bots[TRACKS[0]][0].pro);
-const g = { track: TRACKS[0], name: 'Юрєц 🛺', style: { body: 3, roof: 2, livery: 4, neon: 1, topper: 5, rims: 2 }, ups: { motor: 3, nitro: 1, tyres: 2 }, time: 131.4, pts: src.pts };
+const g = { track: TRACKS[0], name: 'Юрєц 🛺', style: { body: 3, roof: 2, livery: 4, neon: 1, topper: 5, car: 1, rims: 2 }, ups: { motor: 3, nitro: 1, tyres: 2 }, time: 131.4, pts: src.pts };
 const code = encodeGhost(g), d = decodeGhost(code);
 check(d && d.name === g.name && d.time === g.time && JSON.stringify(d.style) === JSON.stringify(g.style) && JSON.stringify(d.ups) === JSON.stringify(g.ups), 'name, time, style and upgrades survive the link');
 check(Math.max(...d.pts.map((p, i) => Math.hypot(p[0] - src.pts[i][0], p[1] - src.pts[i][1]))) < 0.25, 'the way survives within 25 cm');

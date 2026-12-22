@@ -9,7 +9,7 @@ export const STYLE = {
   livery: [['none'], ['stripes'], ['checker'], ['flames'], ['ua'], ['bluewhite']],
   neon: [['none'], ['cyan', 0x1ee8ff], ['magenta', 0xff2fd0], ['lime', 0x6dff3a], ['amber', 0xff8a1e]],
   topper: [['none'], ['taxi'], ['surf'], ['speakers'], ['garland'], ['santa']],
-  car: [['tuk'], ['monster'], ['sleigh']],   // the vehicle itself (0.27.1)
+  car: [['tuk'], ['monster'], ['sleigh']],   // the vehicle itself (0.29.0)
   rims: [['black', 0x161616], ['chrome', 0xd8dde2], ['gold', 0xe0a92e], ['red', 0xd62828], ['white', 0xf4f1ea]],
 };
 // the golden body is the prize of the championship: a gold medal on every track

@@ -1264,7 +1264,7 @@ function frame(now, xrFrame) {
     if (nitroStarted && !tour.onNitro()) flash(t('msg.nitroTo', { v: phys.T.nitroMaxKmh }), 1.5, '#ff9f43');
     handleTourEvents();
   }
-  // the free ride takes two passengers along as well (0.28.0)
+  // the free ride takes two passengers along as well (0.29.0)
   if (gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen && !tourists.figs.length) { tourists.setup(2, [phys.x, phys.z], [-Math.sin(phys.heading), -Math.cos(phys.heading)], 2); tourists.live = true; tourists.seatAll(); tourists.visible = true; }
   if (tourists.live) {
     const sliding = !onFoot && phys.grip < 0.8 && phys.slipSpeed > ARCADE.driftSmoke && phys.contactTimer <= 0 && !phys.down;

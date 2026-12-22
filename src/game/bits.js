@@ -1,4 +1,4 @@
-// Small round bits that fly and fall (0.28.0): the shine of a taken thing, the green of a sick passenger. One pool, one draw call.
+// Small round bits that fly and fall (0.29.0): the shine of a taken thing, the green of a sick passenger. One pool, one draw call.
 import * as THREE from 'three';
 
 export class Bits {

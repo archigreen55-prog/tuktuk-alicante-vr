@@ -18,18 +18,20 @@ export class TukStyle {
   // geo: the merged body (aSlot says which paint a vertex takes); ext: m the body is longer than the short one; shine: shineMaterial()
   constructor(group, geo, ext, shine) { this.group = group; this.ext = ext; this.shine = shine; this.key = ''; this.extras = []; this.setBody(geo, 'tuk', 0); }
   // another body (tuktuk.js setCar): painted again by the next set()
-  setBody(geo, car, lift) { this.geo = geo; this.car = car; this.lift = lift; this.slot = geo.attributes.aSlot.array; this.key = ''; }
+  setBody(geo, car, lift) { this.geo = geo; this.car = car; this.lift = lift; this.key = ''; }
 
   set(style, name = '') {
     const s = cleanStyle(style), key = JSON.stringify(s) + name; if (key === this.key) return; this.key = key;
     const hex = (k) => STYLE[k][s[k]][1];
-    const body = new THREE.Color(hex('body')), dark = body.clone().multiplyScalar(0.78), roof = new THREE.Color(hex('roof')), rim = new THREE.Color(s.rims ? hex('rims') : 0x3a3d42), col = [null, body, dark, roof, rim], attr = this.geo.attributes.color;
-    for (let v = 0; v < attr.count; v++) { const q = col[this.slot[v]]; if (q) attr.setXYZ(v, q.r, q.g, q.b); }
-    attr.needsUpdate = true;
+    const body = new THREE.Color(hex('body')), dark = body.clone().multiplyScalar(0.78), roof = new THREE.Color(hex('roof')), rim = new THREE.Color(s.rims ? hex('rims') : 0x3a3d42), col = this.col = [null, body, dark, roof, rim];
+    this.copyPaint(this.geo);
     for (const m of this.extras) { m.removeFromParent(); m.geometry.dispose(); if (m.userData.own) { m.material.map.dispose(); } m.material.dispose(); }
     this.extras = [];
     this.build(s, hex, name);
   }
+
+  // the paint onto a body (the near one, the far one)
+  copyPaint(geo) { const a = geo.attributes.color, slot = geo.attributes.aSlot.array; for (let v = 0; v < a.count; v++) { const q = this.col[slot[v]]; if (q) a.setXYZ(v, q.r, q.g, q.b); } a.needsUpdate = true; }
 
   build(s, hex, name) {
     const paint = [], glow = [], rear = 1.48 + this.ext, midZ = 0.65 + this.ext / 2, len = 1.55 + this.ext, roofZ = 0.22 + this.ext / 2, roofLen = 2.7 + this.ext;

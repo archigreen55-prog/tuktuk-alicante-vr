@@ -156,7 +156,7 @@ export class Tourists {
   // lateral / longitudinal acceleration (m/s², + lateral = to the left of the tuk-tuk) and the speed, from the physics
   setRide(lat, lon, kmh, slide = 0, vx = 0, vz = 0) { Object.assign(this.ride, { lat, lon, kmh, slide, vx, vz }); }
   // the fun of the ride (Crazy Tuk, the races, the free ride): hands up in the bends and drifts; after a few seconds of drifting somebody is sick over the
-  // side; whoever keeps drifting loses a passenger: he jumps out, runs after the tuk-tuk and drops back onto his seat from the sky
+  // side; whoever keeps drifting loses a passenger: he jumps out, runs beside the tuk-tuk and leaps back in
   fun(dt) {
     const R = this.ride, hold = R.kmh > 35 && (R.slide > 0.2 || Math.abs(R.lat) > 7) ? 1 : 0; this.up += (hold - this.up) * (1 - Math.exp(-dt * (hold ? 7 : 3)));
     this.queasy = Math.max(0, this.queasy + (R.slide > 0.2 ? dt : -dt * 0.12));
@@ -171,23 +171,22 @@ export class Tourists {
     if (!f.skinAt) { f.skinAt = []; for (let i = f.from; i < f.from + f.n; i++) if (Math.abs(a.getX(i) - s.r) + Math.abs(a.getY(i) - s.g) + Math.abs(a.getZ(i) - s.b) < 1e-4) f.skinAt.push(i); }
     for (const i of f.skinAt) a.setXYZ(i, c.r, c.g, c.b); a.needsUpdate = true;
   }
-  jump(f) {
-    const side = f.seat.x < 0 ? -1 : 1, h = this.vehicle.rotation.y, out = [Math.cos(h) * side, -Math.sin(h) * side]; this.world.attach(f.root); f.root.rotation.set(0, h, 0);
-    f.v = [this.ride.vx * 0.55 + out[0] * 4.5, 6, this.ride.vz * 0.55 + out[1] * 4.5]; f.state = 'leap'; f.t = 0; this.events.push('jump');
-  }
+  // all of it in the frame of the tuk-tuk, so that the player sees it at any speed: a somersault over the side, a sprint beside the tuk-tuk, a leap back in
+  jump(f) { f.state = 'leap'; f.t = 0; f.side = f.seat.x < 0 ? -1 : 1; this.events.push('jump'); }
   away(f, dt) {
-    const p = f.root.position, b = f.bones;
+    const p = f.root.position, b = f.bones, side = f.side, seatY = f.seat.y - 0.95 * f.s + 0.03, h = this.vehicle.rotation.y, c = Math.cos(h), n = Math.sin(h);
+    const floor = (x, z) => this.groundY(this.vehicle.position.x + x * c + z * n, this.vehicle.position.z - x * n + z * c) - this.vehicle.position.y;
+    const wave = () => { b[B.lArm].rotation.x = -2.7 + Math.sin(f.t * 19) * 0.45; b[B.rArm].rotation.x = -2.7 - Math.sin(f.t * 19) * 0.45; };
+    const X = side * 2.3, far = f.seat.z + 0.6;
     if (f.state === 'leap') {
-      f.v[1] -= 12 * dt; p.x += f.v[0] * dt; p.y += f.v[1] * dt; p.z += f.v[2] * dt; f.root.rotation.x = -Math.min(1, f.t / 0.9) * Math.PI * 2; pose(f, 'walk', f.t * 22);
-      b[B.lArm].rotation.x = -2.6 + Math.sin(f.t * 25) * 0.5; b[B.rArm].rotation.x = -2.6 - Math.sin(f.t * 25) * 0.5; const gy = this.groundY(p.x, p.z);
-      if (f.v[1] < 0 && p.y <= gy) { p.y = gy; f.root.rotation.x = 0; f.state = 'chase'; f.t = 0; }
-    } else if (f.state === 'chase') {   // after the tuk-tuk, arms in the air
-      const dx = this.vehicle.position.x - p.x, dz = this.vehicle.position.z - p.z, L = Math.hypot(dx, dz) || 1, v = f.t < 0.5 ? 0 : 6; p.x += dx / L * v * dt; p.z += dz / L * v * dt; p.y = this.groundY(p.x, p.z);
-      f.root.rotation.set(0, Math.atan2(-dx, -dz), 0); pose(f, v ? 'walk' : 'stand', f.t * 15); b[B.lArm].rotation.x = -2.7 + Math.sin(f.t * 13) * 0.4; b[B.rArm].rotation.x = -2.7 - Math.sin(f.t * 13) * 0.4;
-      if (f.t > 3.5) { f.state = 'drop'; f.t = 0; this.vehicle.add(f.root); f.root.rotation.set(0, 0, 0); }
-    } else {   // from the sky onto the seat, the arms up
-      const k = Math.min(1, f.t / 0.6); pose(f, 'sit', 0); b[B.lArm].rotation.x = b[B.rArm].rotation.x = -2.9; f.root.position.set(f.seat.x, f.seat.y - 0.95 * f.s + 0.03 + (1 - k * k) * 6, f.seat.z);
-      if (k >= 1) { this.sit(f); this.tint(f, 0); this.react('laugh'); this.events.push('back'); }
+      const k = Math.min(1, f.t / 0.9), z = f.seat.z + 0.6 * k, x = f.seat.x + (X - f.seat.x) * Math.min(1, k * 1.5); p.set(x, seatY + (floor(x, z) - seatY) * k + Math.sin(k * Math.PI) * 1.5, z);
+      f.root.rotation.set(0, 0, -side * k * Math.PI * 2); pose(f, 'walk', f.t * 22); wave(); if (k >= 1) { f.state = 'chase'; f.t = 0; }
+    } else if (f.state === 'chase') {   // he falls back a little, then catches up
+      const k = Math.min(1, f.t / 2.8), z = far + Math.sin(k * Math.PI) * 1.6; p.set(X, floor(X, z) + Math.abs(Math.sin(f.t * 16)) * 0.12, z); f.root.rotation.set(-0.22, 0, 0); pose(f, 'walk', f.t * 16); wave();
+      if (k >= 1) { f.state = 'drop'; f.t = 0; }
+    } else {
+      const k = Math.min(1, f.t / 0.5), y0 = floor(X, far); pose(f, k < 0.6 ? 'walk' : 'sit', 1); wave(); f.root.rotation.set(0, 0, 0); p.set(X + (f.seat.x - X) * k, y0 + (seatY - y0) * k + Math.sin(k * Math.PI) * 0.7, far + (f.seat.z - far) * k);
+      if (k >= 1) { this.sit(f); this.react('laugh'); this.events.push('back'); }
     }
   }
   sickPose(f, dt) {

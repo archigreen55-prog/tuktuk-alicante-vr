@@ -7,6 +7,7 @@ import { Dashboard } from '../ui/dashboard.js';
 import { TukStyle } from './tukStyle.js';
 import { buildShell, windscreen, finish, rbox, at, WHEEL_R, FRONT_Z } from './bodyShell.js';
 import { MONSTER } from './otherCars.js';
+import { coarse } from './lod.js';
 import { carName } from './style.js';
 import { shineMaterial, glassMaterial, contactShadow } from './shine.js';
 
@@ -135,13 +136,20 @@ export function createTukTuk({ version = '', rival = false } = {}) {
   const look = new TukStyle(group, geo, REAR_EXT, shine);
 
   // another vehicle on the same seats: a new body; what stands on the group (driver, passengers, camera) goes up with `lift` (main.js, rivals.js)
+  // a rival far away: the coarse body, no handlebar (rivals.js)
+  let far = null, isFar = false;
+  const setFar = (on) => {
+    if (on === isFar) return; isFar = on; if (on && !far) { const b = bases[car]; far = (b.far || (b.far = coarse(b.geo))).clone(); look.copyPaint(far); }
+    body.geometry = on ? far : geo; handlebar.pivot.visible = !on;
+  };
+  const dispose = () => { geo.dispose(); if (far) far.dispose(); };
   const setCar = (next) => {
-    if (next === car) return; car = next; const s = bodyGeometry(car); geo.dispose(); geo = body.geometry = s.geo; look.setBody(geo, car, LIFT[car]);
+    if (next === car) return; car = next; const s = bodyGeometry(car); dispose(); far = null; isFar = false; handlebar.pivot.visible = true; geo = body.geometry = s.geo; look.setBody(geo, car, LIFT[car]);
     shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0;
     glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
     api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
   };
-  const api = { group, dashboard, seat, handlebar, setPedal, roll, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name) => { setCar(carName(style)); look.set(style, name); }, get triangles() { return geo.index.count / 3; } };
+  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name) => { setCar(carName(style)); look.set(style, name); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
   return api;
 }
 
