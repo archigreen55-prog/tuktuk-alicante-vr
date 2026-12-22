@@ -258,6 +258,7 @@ let photos = null, models = null, facadeSpec = null;
 if (photoMode || modelMode) {
   try { facadeSpec = await (await fetch(`data/facades.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch (e) { console.warn(`data/facades.json: ${e.message}`); }
 }
+if (realLook && facadeSpec) for (const id of drawnIds()) delete facadeSpec[id];   // these are modelled in src/city/real: no photo walls and no scan
 if (photoMode && facadeSpec) {
   status(t('st.photos'), 0.24);
   try {

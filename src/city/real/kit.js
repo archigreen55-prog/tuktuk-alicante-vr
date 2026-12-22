@@ -6,9 +6,9 @@ import { ROOM } from './textures.js';
 
 export const col = (h, k = 1) => new THREE.Color(h).multiplyScalar(k);
 const WHITE = col('#ffffff'), GLASS = col('#1c2226');
-const TILE = { plaster: 2.4, stone: 2.6, trim: 3 };   // metres per texture tile
+const TILE = { plaster: 2.4, stone: 2.6, trim: 3, brick: 1.5 };   // metres per texture tile
 // cells of the landmark sheet (textures.js: landmarkAtlas), [s0, t0, s1, t1]
-export const CELL = { balusters: [0, 0.75, 0.25, 1], clock: [0.25, 0.75, 0.5, 1], coat: [0.5, 0.75, 0.75, 1], tiles: [0.75, 0.75, 1, 1], crest: [0, 0.625, 0.25, 0.75], swag: [0.25, 0.625, 0.5, 0.75], door: [0.5, 0.5, 0.625, 0.75], medal: [0.625, 0.625, 0.75, 0.75], scales: [0, 0, 0.5, 0.5], blue: [0.5, 0, 1, 0.5] };
+export const CELL = { balusters: [0, 0.75, 0.25, 1], clock: [0.25, 0.75, 0.5, 1], coat: [0.5, 0.75, 0.75, 1], tiles: [0.75, 0.75, 1, 1], crest: [0, 0.625, 0.25, 0.75], swag: [0.25, 0.625, 0.5, 0.75], door: [0.5, 0.5, 0.625, 0.75], medal: [0.625, 0.625, 0.75, 0.75], scales: [0, 0, 0.5, 0.5], blue: [0.5, 0, 1, 0.5], sign1: [0.75, 0.625, 0.875, 0.75], sign2: [0.875, 0.625, 1, 0.75], sign3: [0.75, 0.5625, 1, 0.625] };
 const inset = (r, e = 0.004) => [r[0] + e, r[1] + e, r[2] - e, r[3] - e];
 
 export class Kit {
@@ -49,7 +49,7 @@ export class Kit {
     const g = new THREE.Group(); g.name = name; let tris = 0;
     for (const [k, q] of this.bufs) {
       const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(q.n, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(q.uv, 2)); b.setAttribute('color', new THREE.Float32BufferAttribute(q.c, 3)); b.setIndex(q.i); b.computeBoundingSphere();
-      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = ['plaster', 'stone', 'trim'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = ['plaster', 'stone', 'trim', 'brick'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
     }
     g.userData.tris = tris; return g;
   }

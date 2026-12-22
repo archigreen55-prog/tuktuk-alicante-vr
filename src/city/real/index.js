@@ -15,6 +15,7 @@ import { buildPeople } from './people.js';
 import { pairs } from '../geo.js';
 import { dressCity } from './wide.js';
 export { applyLooks } from './wide.js';
+import { carvingAtlas } from './carvings.js';
 import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
 import { buildHouses, houseIds, houseBays } from './houses.js';
 // houses this folder draws whole: buildCity leaves them out at every distance
@@ -46,7 +47,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const mats = {
     plaster: std(plaster), brick: std(brick), stone: std(stone), stone2: std({ ...stone, side: THREE.DoubleSide }), asphalt: std({ ...asphalt, envMapIntensity: 0.65 }), paving: std(paving),
     trim: std({ ...plaster, roughnessMap: null, roughness: 0.8 }), wood: std({ roughness: 0.55 }), metal: std({ roughness: 0.45, metalness: 0.5 }), cloth: std({ roughness: 0.95, side: THREE.DoubleSide }),
-    slats: std({ roughness: 0.6 }), lm: std({ map: TX.landmarkAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
+    slats: std({ roughness: 0.6 }), carve: std({ map: carvingAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }), lm: std({ map: TX.landmarkAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
     room: std({ ...room, emissive: 0xffffff, emissiveIntensity: T.windows, roughness: 0.06, metalness: 0.35, envMapIntensity: 1.7 }),
 
     paint: std({ map: TX.paintTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.6 }), bus: std({ map: TX.busTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),

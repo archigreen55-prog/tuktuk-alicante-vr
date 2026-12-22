@@ -53,6 +53,13 @@
 - Місце будинку підтверджено адресами закладів в OpenStreetMap (Carrefour Express, Plaça de l'Ajuntament 2; Rafael Altamira 14).
 - Зразки з Wikimedia Commons: Zarateman, «Alicante - Plaza del Ayuntamiento 1» (CC0) і «Alicante - Casa Carbonell 01» (CC0); Varondán, «Edificio Rafael Altamira 14, Alicante» (CC BY-SA 4.0); «Alicante en julio de 2022 57» (автор і ліцензія на сторінці файла). Файлів фото в грі немає.
 
+## Mercado Central і базиліка Santa María (22.12.2026)
+
+- `market.js`: фасад на Avinguda d'Alfons el Savi, круглий корпус із куполом, задній вхід. Довгі бічні стіни й дах спрощені. Фотофасад ринку в цьому вигляді не вантажиться.
+- `church.js`: базиліка з двома вежами (три контури OpenStreetMap), змодельована наново. Фасад знято з прямого фото (45 пікселів на метр). Південна стіна, дах і точне місце синього купола приблизні. Скан порталу в цьому вигляді не використовується.
+- `carvings.js`: різьблення намальоване кодом; той самий малюнок дає висоту рельєфу, тож воно об'ємне.
+- Зразки з Wikimedia Commons: Diego Delso, «Basílica de Santa María, Alicante, 2014-07-04, DD 41» (CC BY-SA 3.0); Varondán, «Mercado Central de Alicante 03» (CC BY-SA 4.0); Zarateman, «Alicante - Mercado Central 1» (CC0); Joanbanjo, «Mercat Central d'Alacant, cos lateral» і «façana posterior», «Església de santa Maria d'Alacant per darrere» (CC BY-SA 3.0). Файлів фото в грі немає.
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).

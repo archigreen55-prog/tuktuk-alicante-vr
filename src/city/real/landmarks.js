@@ -4,9 +4,11 @@
 import * as THREE from 'three';
 import { pairs } from '../geo.js';
 import { Kit, Wall, CELL, col } from './kit.js';
+import { MARKET, market } from './market.js';
+import { CHURCH, CHURCH_TOWERS, church } from './church.js';
 
 const CARBONELL = 'relation/21053576', TOWN_HALL = 'way/265207919', TOWN_TOWER = 'way/265207929';   // the last one is the clock tower, drawn with the town hall
-const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER]);
+const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS]);
 export const landmarkIds = () => IDS;
 
 const IRON = col('#17181a'), BRONZE = col('#4a3a24'), BLACK = col('#0c0d0e');
@@ -200,10 +202,10 @@ function townHall(k, b, base) {
   k.polygon('stone', [p[0], p[1], p[2], p[3], p[4], p[5]], base + H2, col('#d9c8ae'));
 }
 
-const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall };
+const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church };
 // the street in front of a landmark decides where its ground floor is
-const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]] };
-function baseOf(b, H) { const p = pairs(b.p), [[i, j]] = FRONTS[b.id], n = [-(p[j][1] - p[i][1]), p[j][0] - p[i][0]], l = Math.hypot(...n), ys = [0.1, 0.3, 0.5, 0.7, 0.9].map((t) => H(p[i][0] + (p[j][0] - p[i][0]) * t + (n[0] / l) * 1.6, p[i][1] + (p[j][1] - p[i][1]) * t + (n[1] / l) * 1.6)).sort((a, c) => a - c); return ys[2] + 0.08; }
+const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]] };
+function baseOf(b, H) { const p = pairs(b.p), [[i, j]] = FRONTS[b.id], n = [-(p[j][1] - p[i][1]), p[j][0] - p[i][0]], l = Math.hypot(...n), ys = (b.id === CHURCH ? [0.45, 0.49, 0.53] : [0.1, 0.3, 0.5, 0.7, 0.9]).map((t) => H(p[i][0] + (p[j][0] - p[i][0]) * t + (n[0] / l) * 1.6, p[i][1] + (p[j][1] - p[i][1]) * t + (n[1] / l) * 1.6)).sort((a, c) => a - c); return ys[ys.length >> 1] + 0.08; }
 
 // real shops stand inside the arches of Casa Carbonell: bays for shops.js, set back into the opening
 export function landmarkBays(b, H) {
@@ -215,7 +217,7 @@ export function landmarkBays(b, H) {
 export function buildLandmarks({ city, H, mats, low }) {
   const group = new THREE.Group(), list = [], stats = {}; group.name = 'real landmarks';
   for (const b of city.buildings) {
-    if (!BUILD[b.id]) continue; const base = baseOf(b, H), full = new Kit(false), lite = new Kit(true); BUILD[b.id](full, b, base); BUILD[b.id](lite, b, base);
+    if (!BUILD[b.id]) continue; const base = baseOf(b, H), full = new Kit(false), lite = new Kit(true); BUILD[b.id](full, b, base, H); BUILD[b.id](lite, b, base, H);
     const near = full.build(mats, `real landmark ${b.id}`), far = lite.build(mats, `real landmark far ${b.id}`), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
   }
   const D = low ? 130 : 230, update = (cam) => { for (const l of list) { const d = Math.hypot(cam.x - l.cx, cam.z - l.cz), on = d < D + (l.near.visible ? 12 : 0); l.near.visible = on; l.far.visible = !on; } };
