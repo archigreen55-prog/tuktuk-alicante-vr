@@ -86,7 +86,7 @@ export function buildShops({ list, low, aniso, T }) {
   const lit = (t, k) => { const o = { map: t, emissiveMap: t, emissive: new THREE.Color(0xffffff), emissiveIntensity: T.shops * k, vertexColors: true }, m = make(o); m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= vColor.rgb;'); }; m.customProgramCacheKey = () => 'real-shops'; return m; };
   const glass = lit(map, 0.85), cells = new Map(), sorted = [...list].sort((a, b) => Math.floor(a.x / 320) - Math.floor(b.x / 320) || a.z - b.z), sheets = [];
   sorted.forEach((s, i) => {
-    const sheet = Math.floor(i / (COLS * ROWS)), n = i % (COLS * ROWS), r = (k) => rand(Math.round(s.x * 7 + s.z * 13) + k * 31); if (!sheets[sheet]) { const c = canvas(2048, 2048); sheets[sheet] = { c, g: c.getContext('2d') }; }
+    const sheet = Math.floor(i / (COLS * ROWS)), n = i % (COLS * ROWS), r = (k) => rand(Math.round(s.x * 7 + s.z * 13) + k * 31); if (!sheets[sheet]) { const px = low ? 1536 : 2048, c = canvas(px, px), g = c.getContext('2d'); g.scale(px / 2048, px / 2048); sheets[sheet] = { c, g }; }
     const { g } = sheets[sheet], X = (n % COLS) * (SW + 24) + 8, Y = Math.floor(n / COLS) * SH, looks = LOOK[s.kind] || ANY, [bg, fg] = looks[Math.floor(r(1) * looks.length)];
     g.fillStyle = bg; g.fillRect(X - 8, Y, SW + 24, SH); g.fillStyle = fg; g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = FONT[Math.floor(r(2) * FONT.length)]; const text = r(3) < 0.5 || s.kind === 'pharmacy' ? s.name.toUpperCase() : s.name;
     if (s.kind === 'pharmacy') { g.fillRect(X + 18, Y + 20, 26, 9); g.fillRect(X + 26.5, Y + 11.5, 9, 26); g.fillText(text, X + SW / 2 + 20, Y + SH / 2 + 2, SW - 96); } else g.fillText(text, X + SW / 2, Y + SH / 2 + 2, SW - 24);
@@ -101,7 +101,7 @@ export function buildShops({ list, low, aniso, T }) {
     for (const d of [-1, 1]) q.sign.quad(P(d * (w + 0.08), y0, 0), P(d * (w + 0.08), y0, 0.16), P(d * (w + 0.08), y1, 0.16), P(d * (w + 0.08), y1, 0), [s.dx * d, 0, s.dz * d], edge, 0.8);
     if (s.kind === 'pharmacy') { const C = (a, b, c1, c2) => { for (const d of [-1, 1]) q.glass.quad(P(w + d * 0.04, y1 + a, 0.25 + c1), P(w + d * 0.04, y1 + a, 0.25 + c2), P(w + d * 0.04, y1 + b, 0.25 + c2), P(w + d * 0.04, y1 + b, 0.25 + c1), [s.dx * d, 0, s.dz * d], [0.901, 0.7, 0.902, 0.701], [0.02, 1.6, 0.3]); }; C(0.4, 0.62, 0, 0.72); C(0.15, 0.87, 0.25, 0.47); }   // the green cross
   });
-  const signs = sheets.map((s) => lit(texture(s.c, aniso), 0.4)), dark = make({ vertexColors: true });
+  const signs = sheets.map((s) => { const t = texture(s.c, aniso); t.onUpdate = () => { s.c.width = s.c.height = 1; t.onUpdate = null; }; return lit(t, 0.4); })   /* the drawing is freed once it is on the GPU */, dark = make({ vertexColors: true });
   for (const [, q] of cells) for (const [b, m] of [[q.glass, glass], [q.sign, signs[q.sheet]], [q.dark, dark]]) { const o = new THREE.Mesh(b.build(), m); o.name = 'real shop fronts'; o.matrixAutoUpdate = false; o.receiveShadow = m !== glass; group.add(o); }
   const at = new THREE.Vector3(); return { group, count: list.length, update: (p) => { for (const o of group.children) { const s = o.geometry.boundingSphere; o.visible = at.copy(s.center).sub(p).length() - s.radius < (low ? 190 : 320); } } };
 }
