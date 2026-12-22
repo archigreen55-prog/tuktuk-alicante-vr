@@ -85,7 +85,8 @@ export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low, k
   const trees = [[], []], lamps = [], benches = [], tables = [], umb = [], cars = [], footprints = [];
   for (const side of [1, -1]) for (let s = 5; s < axis.length - 4; s += 9) {
     const j = Math.round(s), k = j * 2 + (side > 0 ? 1 : 0), open = street.open[side > 0 ? 0 : 1];
-    if (![-2, 0, 2].some((d) => open[Math.max(0, j + d)])) trees[Math.floor(rand(k) * 2)].push({ ...on(j, side * (roadHalf + 1.5)), r: rand(k + 1) * 6.28, s: 0.88 + rand(k + 2) * 0.3 });
+    const at = on(j, side * (roadHalf + 1.5)), stage = Math.hypot(at.x - city.start.x, at.z - city.start.z) < 10;   // the garage's camera goes round the start
+    if (!stage && ![-2, 0, 2].some((d) => open[Math.max(0, j + d)])) trees[Math.floor(rand(k) * 2)].push({ ...at, r: rand(k + 1) * 6.28, s: 0.88 + rand(k + 2) * 0.3 });
     const m = j + 4; if (m >= axis.length - 2 || open[m]) continue;
     if ((Math.round(s / 9) % 2 === 0)) lamps.push({ ...on(m, side * (roadHalf + 0.75)) });
     else if (rand(k + 3) < 0.6) benches.push({ ...on(m, side * (roadHalf + 1.7)), r: dirAt(m) + (side > 0 ? 0 : Math.PI) + Math.PI });
