@@ -30,7 +30,7 @@ export class ShadowCache {
       else mesh = new THREE.Mesh(g, mat);
       o.updateWorldMatrix(true, false); mesh.matrixAutoUpdate = false; mesh.matrixWorld.copy(o.matrixWorld); mesh.frustumCulled = false; mesh.visible = false; this.scene.add(mesh);
       if (!k && !o.isInstancedMesh && !g.boundingSphere) g.computeBoundingSphere();
-      this.items.push({ src: o, mesh, packed, each: (g.index ? g.index.count : g.attributes.position.count) / 3, sphere: k ? null : (o.isInstancedMesh ? o.boundingSphere : g.boundingSphere).clone().applyMatrix4(o.matrixWorld) });
+      this.items.push({ src: o.userData.shadowOnly ? o.parent : o, mesh, packed, each: (g.index ? g.index.count : g.attributes.position.count) / 3, sphere: k ? null : (o.isInstancedMesh ? o.boundingSphere : g.boundingSphere).clone().applyMatrix4(o.matrixWorld) });
     });
   }
   shown(o) { for (; o; o = o.parent) if (!o.visible) return false; return true; }

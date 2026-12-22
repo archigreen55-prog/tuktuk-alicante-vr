@@ -84,6 +84,8 @@ export class Tourists {
     this.ride = { lat: 0, lon: 0, kmh: 0 }; this.latS = 0; this.lonS = 0;   // the ride the seated ones feel (set by the game every frame)
     this.live = false;  // Crazy Tuk only: the seated ones follow the ride and react (the real tour keeps its still poses)
     this.mood = null;   // { kind, t, dur }: a reaction of the passengers (Crazy Tuk)
+    this.up = 0; this.queasy = 0; this.wasSick = false; this.events = [];   // hands up in the bends; how sick the drifts made them (s); 'sick' | 'jump' | 'back' for the game's texts
+    this.bits = null;   // Bits: what a sick passenger leaves behind
     this.tmpV = new THREE.Vector3(); this.tmpQ = new THREE.Quaternion();
   }
 
@@ -103,11 +105,11 @@ export class Tourists {
       };
       const fb = figureBones(s);
       fb[0].updateMatrixWorld(true);
-      geos.push(...figureGeometry(s, look, i * NB));
+      const own = figureGeometry(s, look, i * NB), v0 = geos.reduce((a, g) => a + g.attributes.position.count, 0); geos.push(...own);
       bones.push(...fb);
       const off = (i - (count - 1) / 2) * 0.85;
       const stand = [pos[0] + along[0] * off, pos[1] + along[1] * off];
-      figs.push({ bones: fb, root: fb[0], s, stand, state: 'stand', t: 0, seat: this.seats[Math.min(this.seats.length - 1, seatFrom + i)], path: null });
+      figs.push({ bones: fb, root: fb[0], s, stand, state: 'stand', t: 0, seat: this.seats[Math.min(this.seats.length - 1, seatFrom + i)], path: null, skin: new THREE.Color(look.skin), from: v0, n: own.reduce((a, g) => a + g.attributes.position.count, 0) });
     }
     const geo = mergeGeometries(geos);
     const skeleton = new THREE.Skeleton(bones);
@@ -124,7 +126,7 @@ export class Tourists {
   dispose() {
     if (this.mesh) { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.mesh.skeleton.dispose(); this.mesh = null; }
     for (const f of this.figs) f.root.removeFromParent();
-    this.figs = [];
+    this.figs = []; this.queasy = this.up = 0; this.wasSick = false; this.events.length = 0;
   }
   set visible(v) { if (this.mesh) this.mesh.visible = v; }
 
@@ -152,7 +154,48 @@ export class Tourists {
   // Crazy Tuk: the passengers react ('cheer' | 'laugh' | 'scream' | 'gasp'); the voice is the game's (arcadeSound), this is the body
   react(kind) { const dur = { cheer: 1.8, laugh: 1.6, scream: 1.8, gasp: 1.0 }[kind] || 1.2; this.mood = { kind, t: 0, dur }; }
   // lateral / longitudinal acceleration (m/s², + lateral = to the left of the tuk-tuk) and the speed, from the physics
-  setRide(lat, lon, kmh) { this.ride.lat = lat; this.ride.lon = lon; this.ride.kmh = kmh; }
+  setRide(lat, lon, kmh, slide = 0, vx = 0, vz = 0) { Object.assign(this.ride, { lat, lon, kmh, slide, vx, vz }); }
+  // the fun of the ride (Crazy Tuk, the races, the free ride): hands up in the bends and drifts; after a few seconds of drifting somebody is sick over the
+  // side; whoever keeps drifting loses a passenger: he jumps out, runs beside the tuk-tuk and leaps back in
+  fun(dt) {
+    const R = this.ride, hold = R.kmh > 35 && (R.slide > 0.2 || Math.abs(R.lat) > 7) ? 1 : 0; this.up += (hold - this.up) * (1 - Math.exp(-dt * (hold ? 7 : 3)));
+    this.queasy = Math.max(0, this.queasy + (R.slide > 0.2 ? dt : -dt * 0.12));
+    const seated = this.figs.filter((f) => f.state === 'seated'); if (seated.length < this.figs.length || seated.some((f) => f.sick)) return;   // one joke at a time
+    if (this.queasy > 7 && R.kmh > 20) { this.jump(seated[Math.floor(Math.random() * seated.length)]); this.queasy = 0; this.wasSick = false; }
+    else if (this.queasy > 3.2 && !this.wasSick) { const f = seated[Math.floor(Math.random() * seated.length)]; f.sick = 2.8; f.puffs = 0; this.wasSick = true; this.tint(f, 0.75); this.events.push('sick'); }
+    else if (this.queasy < 1.5) this.wasSick = false;
+  }
+  // the face and the hands turn green (k 0..1)
+  tint(f, k) {
+    const a = this.mesh.geometry.attributes.color, s = f.skin, g = this.green || (this.green = new THREE.Color(0x6fae3a)), c = new THREE.Color().lerpColors(s, g, k);
+    if (!f.skinAt) { f.skinAt = []; for (let i = f.from; i < f.from + f.n; i++) if (Math.abs(a.getX(i) - s.r) + Math.abs(a.getY(i) - s.g) + Math.abs(a.getZ(i) - s.b) < 1e-4) f.skinAt.push(i); }
+    for (const i of f.skinAt) a.setXYZ(i, c.r, c.g, c.b); a.needsUpdate = true;
+  }
+  // all of it in the frame of the tuk-tuk, so that the player sees it at any speed: a somersault over the side, a sprint beside the tuk-tuk, a leap back in
+  jump(f) { f.state = 'leap'; f.t = 0; f.side = f.seat.x < 0 ? -1 : 1; this.events.push('jump'); }
+  away(f, dt) {
+    const p = f.root.position, b = f.bones, side = f.side, seatY = f.seat.y - 0.95 * f.s + 0.03, h = this.vehicle.rotation.y, c = Math.cos(h), n = Math.sin(h);
+    const floor = (x, z) => this.groundY(this.vehicle.position.x + x * c + z * n, this.vehicle.position.z - x * n + z * c) - this.vehicle.position.y;
+    const wave = () => { b[B.lArm].rotation.x = -2.7 + Math.sin(f.t * 19) * 0.45; b[B.rArm].rotation.x = -2.7 - Math.sin(f.t * 19) * 0.45; };
+    const X = side * 2.3, far = f.seat.z + 0.6;
+    if (f.state === 'leap') {
+      const k = Math.min(1, f.t / 0.9), z = f.seat.z + 0.6 * k, x = f.seat.x + (X - f.seat.x) * Math.min(1, k * 1.5); p.set(x, seatY + (floor(x, z) - seatY) * k + Math.sin(k * Math.PI) * 1.5, z);
+      f.root.rotation.set(0, 0, -side * k * Math.PI * 2); pose(f, 'walk', f.t * 22); wave(); if (k >= 1) { f.state = 'chase'; f.t = 0; }
+    } else if (f.state === 'chase') {   // he falls back a little, then catches up
+      const k = Math.min(1, f.t / 2.8), z = far + Math.sin(k * Math.PI) * 1.6; p.set(X, floor(X, z) + Math.abs(Math.sin(f.t * 16)) * 0.12, z); f.root.rotation.set(-0.22, 0, 0); pose(f, 'walk', f.t * 16); wave();
+      if (k >= 1) { f.state = 'drop'; f.t = 0; }
+    } else {
+      const k = Math.min(1, f.t / 0.5), y0 = floor(X, far); pose(f, k < 0.6 ? 'walk' : 'sit', 1); wave(); f.root.rotation.set(0, 0, 0); p.set(X + (f.seat.x - X) * k, y0 + (seatY - y0) * k + Math.sin(k * Math.PI) * 0.7, far + (f.seat.z - far) * k);
+      if (k >= 1) { this.sit(f); this.react('laugh'); this.events.push('back'); }
+    }
+  }
+  sickPose(f, dt) {
+    const b = f.bones, side = f.seat.x < 0 ? -1 : 1, w = Math.min(1, (2.8 - f.sick) / 0.35, f.sick / 0.3); f.sick -= dt; const heave = Math.sin(f.t * 11) * 0.1 * w;
+    b[B.spine].rotation.set(-0.25 * w, 0, -side * 0.85 * w + heave); b[B.head].rotation.set(-0.45 * w, -side * 0.9 * w, 0); const a = side > 0 ? B.rArm : B.lArm, o = side > 0 ? B.lArm : B.rArm; b[a].rotation.x = 0.9 * w; b[o].rotation.x = 0.9; b[o].rotation.z = side * 0.5 * w;
+    if (w < 1 || !this.bits) { if (f.sick <= 0) { f.sick = 0; this.tint(f, 0); } return; }
+    f.puffs += dt * 30; const h = this.vehicle.rotation.y, ox = Math.cos(h) * side, oz = -Math.sin(h) * side, q = this.tmpV; b[B.head].getWorldPosition(q);
+    while (f.puffs >= 1) { f.puffs--; if (Math.sin(f.t * 5.5) > -0.3) this.bits.add(q.x + ox * 0.2, q.y - 0.02, q.z + oz * 0.2, { color: Math.random() < 0.3 ? 0xd7e05a : 0x7fbf35, v: [this.ride.vx * 0.75 + ox * 2.6, 0, this.ride.vz * 0.75 + oz * 2.6], spread: 0.5, up: 0.6, size: 0.13, life: 0.75 }); }
+  }
   // seated: the body follows the ride and the mood (arms up, head back, shoulders shaking)
   animateSeated(f, dt, i) {
     const b = f.bones, k = 1 - Math.exp(-dt * 6);
@@ -163,6 +206,11 @@ export class Tourists {
     b[B.spine].rotation.x = 0.06 + c(this.lonS * 0.02, 0.3);
     b[B.head].rotation.z = -b[B.spine].rotation.z * 0.6;
     b[B.head].rotation.x = -c(this.lonS * 0.012, 0.2) + Math.sin(f.t * 31 + ph) * 0.012 * Math.min(1.5, this.ride.kmh / 100);
+    if (f.sick > 0) { this.sickPose(f, dt); return; }
+    if (this.up > 0.02) {   // the hands up: the outer one far out past the edge of the roof, where it is seen from behind, the inner one straight up
+      const w = Math.max(0, Math.min(1, this.up * 1.25 - (i % 2) * 0.2)), wave = Math.sin(f.t * 12 + ph) * 0.2; for (const [arm, fore, s] of [[B.lArm, B.lFore, -1], [B.rArm, B.rFore, 1]]) { b[arm].rotation.x += (-2.85 + wave - b[arm].rotation.x) * w; const out = s * f.seat.x > 0; b[arm].rotation.z = s * (out ? 0.75 + wave * 0.8 : 0.12) * w; b[fore].rotation.x += (0.2 - b[fore].rotation.x) * w; }
+      b[B.head].rotation.x -= 0.16 * w;
+    }
     const m = this.mood;
     if (m) {
       const a = Math.min(1, m.t / 0.15, (m.dur - m.t) / 0.3), w = Math.max(0, a);   // quick in, softer out
@@ -211,8 +259,9 @@ export class Tourists {
 
   update(dt) {
     if (this.mood) { this.mood.t += dt; if (this.mood.t >= this.mood.dur) this.mood = null; }
+    if (this.live && this.figs.length) this.fun(dt);
     for (const f of this.figs) {
-      f.t += dt;
+      f.t += dt; if (f.state === 'leap' || f.state === 'chase' || f.state === 'drop') { this.away(f, dt); continue; }
       if (f.state === 'walkIn' || f.state === 'walkOut') {
         if (f.t < 0) continue;
         const [x0, z0] = f.path.from, [x1, z1] = f.path.to;
@@ -223,15 +272,15 @@ export class Tourists {
         if (L > 0.05) f.root.rotation.set(0, Math.atan2(-(x1 - x0), -(z1 - z0)), 0);
         pose(f, 'walk', f.t * 7);
         if (k >= 1) {
-          if (f.state === 'walkIn') { f.state = 'hop'; f.t = 0; this.vehicle.add(f.root); const d = this.doorLocal(f); f.root.position.set(d.x, 0, d.z); }
+          if (f.state === 'walkIn') { f.state = 'hop'; f.t = 0; this.vehicle.add(f.root); const d = this.doorLocal(f); f.root.position.set(d.x, -(this.vehicle.userData.lift || 0), d.z); }
           else { f.state = 'gone'; f.root.visible = false; }
         }
       } else if (f.state === 'seated' && this.live) {
         this.animateSeated(f, dt, this.figs.indexOf(f));
       } else if (f.state === 'hop') {
         const k = Math.min(1, f.t / HOP_TIME), d = this.doorLocal(f);
-        const y = f.seat.y - 0.95 * f.s + 0.03;
-        f.root.position.set(d.x + (f.seat.x - d.x) * k, y * k + Math.sin(k * Math.PI) * 0.25, d.z + (f.seat.z - d.z) * k);
+        const y = f.seat.y - 0.95 * f.s + 0.03, y0 = -(this.vehicle.userData.lift || 0);
+        f.root.position.set(d.x + (f.seat.x - d.x) * k, y0 + (y - y0) * k + Math.sin(k * Math.PI) * 0.25, d.z + (f.seat.z - d.z) * k);
         f.root.rotation.set(0, (1 - k) * (this.side || 1) * Math.PI / 2, 0);
         pose(f, k < 0.5 ? 'walk' : 'sit', 0);
         if (k >= 1) this.sit(f);

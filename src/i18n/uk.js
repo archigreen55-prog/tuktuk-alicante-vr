@@ -39,8 +39,10 @@ export default {
   'set.steer': 'Кермо', 'set.steerButtons': 'кнопки ◄ ►', 'set.steerSlider': 'повзунок', 'set.gas': 'Газ', 'set.gasAnalog': 'плавний (чим вище палець)', 'set.gasFull': 'повний',
   'set.level': 'Рівень Crazy Tuk', 'set.autoGas': 'Автогаз (Crazy Tuk, ≈ 70 км/год)', 'set.sound': 'Звук', 'set.music': 'Музика', 'set.fov': 'Поле зору по горизонталі',
   'set.res': 'Роздільність картинки', 'set.resStd': 'стандартна (≈ 0.65 Мп)', 'set.resHigh': 'висока (≈ 0.85 Мп)', 'set.resEco': 'економна (≈ 0.4 Мп)',
+  'set.time': 'Час доби (гра перезапуститься)', 'set.timeEvening': 'Захід сонця', 'set.timeNavidad': 'Новорічний вечір', 'set.timeDay': 'День', 
   'set.vibration': 'Вібрація (удари, нітро)', 'set.lookReturn': 'Погляд сам повертається вперед', 'set.language': 'Мова',
   'ph.newTour': 'Новий тур', 'ph.freeRide': 'Вільна їзда', 'ph.more': '↓ ще налаштування', 'ph.install': 'Встановити як застосунок',
+  'ph.fsNo': 'Тут повного екрана немає. Відкрий гру в Chrome.',
   'ph.fsBlocked': 'Повний екран тут недоступний: {why}. Відкрий гру в самому Chrome (⋮ → «Відкрити в Chrome») або додай на головний екран (⋮ → «Додати на головний екран» / «Встановити застосунок»).',
   'ph.pause': 'Пауза', 'ph.resume': 'Продовжити ▶', 'ph.map': 'Карта на весь екран', 'ph.resetRoad': 'Повернути на дорогу', 'ph.resetSureTour': 'Точно? У турі −10 до настрою', 'ph.resetSure': 'Точно? Натисни ще раз',
   'ph.recenter': 'Перецентрувати погляд', 'ph.restartTour': 'Почати тур заново', 'ph.restartRun': 'Забіг заново', 'ph.crazy': 'Crazy Tuk', 'ph.editor': 'Редактор рівнів', 'ph.sounds': 'Звуки',
@@ -135,6 +137,9 @@ export default {
   'race.share': 'Кинути виклик другові', 'race.shareNote': 'Друг отримає посилання й поїде проти твого заїзду.', 'race.copied': 'Посилання скопійовано. Встав його другові в чат.', 'race.copyByHand': 'Скопіюй це посилання й надішли другові:',
   'race.shareText': '{n} кидає тобі виклик на туктуках в Аліканте: {tr}, {s}. Обжени!', 'race.again': 'Ще раз', 'race.rematch': 'Передати телефон другові', 'race.menu': 'Головне меню', 'race.invite': '{n} кидає тобі виклик: {tr}, {s}', 'race.take': 'Прийняти', 'race.unavailable': 'Перегони не завантажились',
   'garage.title': 'Гараж', 'garage.name': 'Ім’я на номері', 'garage.body': 'Кузов', 'garage.roof': 'Дах', 'garage.livery': 'Малюнок', 'garage.neon': 'Неон', 'garage.topper': 'На даху', 'garage.rims': 'Диски', 'garage.tuning': 'Прокачка', 'garage.max': 'Максимум', 'garage.earn': 'Гроші заробляєш у перегонах і в Crazy Tuk.',
+  'garage.car': 'Машина', 'garage.car.tuk': 'Тук-тук', 'garage.car.monster': 'Тук-монстр', 'garage.car.sleigh': 'Сани Санти', 'garage.carBuy': 'Купити «{n}» за {p}',
+  'garage.car.tuk.d': 'Класика Аліканте', 'garage.car.monster.d': 'Заїжджає на круті схили й не боїться з’їхати з дороги', 'garage.car.sleigh.d': 'Різдвяний подарунок: два олені, за кермом Санта',
+  'ride.sick': '🤢 Пасажиру зле від заносів!', 'ride.jump': '🏃 Пасажир вистрибнув!', 'ride.back': '😂 Повернувся: «Давай ще!»',
   'garage.up.motor': 'Двигун', 'garage.up.motor.d': '+3 км/год і швидший розгін', 'garage.up.nitro': 'Нітро', 'garage.up.nitro.d': 'Ще +5 км/год на нітро, бак довший', 'garage.up.tyres': 'Шини', 'garage.up.tyres.d': 'крутіші повороти, краще гальмо',
   'garage.body.yellow': 'Жовтий', 'garage.body.red': 'Червоний', 'garage.body.turquoise': 'Бірюзовий', 'garage.body.pink': 'Рожевий', 'garage.body.blue': 'Синій', 'garage.body.orange': 'Помаранчевий', 'garage.body.white': 'Білий', 'garage.body.black': 'Чорний', 'garage.body.lime': 'Салатовий', 'garage.body.violet': 'Фіолетовий',
   'garage.roof.green': 'Зелений', 'garage.roof.white': 'Білий', 'garage.roof.black': 'Чорний', 'garage.roof.red': 'Червоний', 'garage.roof.blue': 'Синій', 'garage.roof.yellow': 'Жовтий', 'garage.roof.pink': 'Рожевий',
@@ -143,5 +148,5 @@ export default {
   'garage.topper.none': 'Нічого', 'garage.topper.taxi': 'Таксі', 'garage.topper.surf': 'Серф', 'garage.topper.speakers': 'Колонки', 'garage.topper.garland': 'Гірлянда', 'garage.topper.santa': 'Шапка Санти',
   'garage.rims.black': 'Чорні', 'garage.rims.chrome': 'Хром', 'garage.rims.gold': 'Золоті', 'garage.rims.red': 'Червоні', 'garage.rims.white': 'Білі',
   // on foot and the jetpack (0.26.0)
-  'ft.out': 'Вийти', 'ft.in': 'Сісти в тук-тук', 'ft.call': 'Покликати тук-тук', 'ft.jump': 'стрибок / ранець', 'ft.up': 'вгору', 'ft.down': 'вниз', 'ft.run': 'біг', 'ft.turbo': 'турбо', 'ft.noRoom': 'Тут не вийти: затісно. Від’їдь трохи', 'ft.came': 'Тук-тук під’їхав', 'ft.cameAt': 'Тук-тук чекає на дорозі, {v} м', 'ft.hintPhone': 'Тримай ▲, щоб полетіти на ранці', 'ft.hintPc': 'Тримай Пробіл, щоб полетіти на ранці', 'ft.keys': 'W A S D: іти · миша: озирнутися · Пробіл: стрибок, тримай: ранець · Q: вниз · Shift: швидше',
+  'ft.out': 'Вийти', 'ft.in': 'Сісти в тук-тук', 'ft.call': 'Покликати тук-тук', 'ft.jump': 'стрибок / ранець', 'ft.up': 'вгору', 'ft.down': 'вниз', 'ft.run': 'біг', 'ft.turbo': 'турбо', 'ft.noRoom': 'Тут не вийти: затісно. Від’їдь трохи', 'ft.coming': 'Тук-тук їде до тебе', 'ft.came': 'Тук-тук під’їхав', 'ft.cameAt': 'Тук-тук чекає на дорозі, {v} м', 'ft.hintPhone': 'Тримай ▲, щоб полетіти на ранці', 'ft.hintPc': 'Тримай Пробіл, щоб полетіти на ранці', 'ft.keys': 'W A S D: іти · миша: озирнутися · Пробіл: стрибок, тримай: ранець · Q: вниз · Shift: швидше',
 };

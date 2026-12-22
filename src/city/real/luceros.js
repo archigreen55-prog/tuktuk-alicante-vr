@@ -114,6 +114,8 @@ function fountain(lite, low) {
 export function buildLuceros({ H, mats, low, city }) {
   const group = new THREE.Group(); group.name = 'real luceros'; const Y = H(CX, CZ) + 0.05;
   const near = fountain(false, low).build(mats, 'real luceros fountain'), far = fountain(true, low).build(mats, 'real luceros far', true);
+  // the shadow comes from the light version
+  for (const m of near.children) m.castShadow = false; for (const m of far.children) if (m.castShadow) { const c = new THREE.Mesh(m.geometry, m.material); c.visible = false; c.castShadow = true; c.userData.shadowOnly = true; c.matrixAutoUpdate = false; group.add(c); c.position.y = Y; c.updateMatrix(); m.castShadow = false; }
   // ---- the paths: a ring of sand round the pool and four ways to the crossings
   const p = new Kit(false), UP = Array(4).fill([0, 1, 0]), pt = (a, r, s = 0) => { const x = CX + Math.cos(a) * r - Math.sin(a) * s, z = CZ + Math.sin(a) * r + Math.cos(a) * s; return [x, H(x, z) - Y + 0.1, z]; }, lay = (q) => p.quad('paving', q, UP, q.flatMap(([x, , z]) => [x / 2.4, z / 2.4]), SAND), W = 2.6;
   for (let i = 0; i < 64; i++) { const a = i / 64 * 6.2832, b = (i + 1) / 64 * 6.2832; for (const [r0, r1] of [[POOL + 0.3, 14], [14, 16.4]]) lay([pt(a, r0), pt(b, r0), pt(b, r1), pt(a, r1)]); }

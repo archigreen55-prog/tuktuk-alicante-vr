@@ -2,6 +2,7 @@
 // Everything that can be refused records WHY (kept for the diagnostics report), because on a phone the browser
 // decides silently: in 0.10.2 the bench asked for full screen and the address bar stayed.
 
+import { t } from '../i18n.js';
 const rec = { fullscreen: null, lock: null, wake: null, events: [] };   // { ok, why, t }
 const stamp = () => ((performance.now() - (window.__diag ? window.__diag.t0 : 0)) / 1000).toFixed(1) + 's';
 const note = (text) => { rec.events.push(`[${stamp()}] ${text}`); if (rec.events.length > 20) rec.events.shift(); console.log(`[screen] ${text}`); };
@@ -90,5 +91,5 @@ export function screenReport() {
 // a short message on the page (the start screen has its own place for it)
 export function hintFor(result) {
   if (!result || result.ok) return '';
-  return `Повний екран не ввімкнувся: ${result.why}. Відкрий гру в самому Chrome (⋮ → «Відкрити в Chrome») або додай на головний екран (⋮ → «Додати на головний екран» / «Встановити застосунок») — тоді вона запускається без адресного рядка.`;
+  return t('ph.fsNo');   // short: the reason goes to the report (screenReport)
 }

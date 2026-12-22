@@ -90,6 +90,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     { label: 'set.music', check: true, get: () => loadSetting('music.on', true) !== false, set: (v) => { saveSetting('music.on', v); api.applySound(); } },
     { label: 'set.fov', options: [[90, '90°'], [100, '100°'], [110, '110°']], get: () => settings.fov, set: (v) => { saveSetting('phone.fov', +v); api.applyFov(); } },
     { label: 'set.res', options: () => [['std', t('set.resStd')], ['high', t('set.resHigh')], ['eco', t('set.resEco')]], get: () => loadSetting('phone.res', 'std'), set: (v) => { saveSetting('phone.res', v); api.applyRes(); } },
+    ...(api.timeOfDay ? [{ label: 'set.time', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
     { label: 'set.vibration', check: true, get: () => settings.vibrate, set: (v) => { saveSetting('phone.vibrate', v); touch.setConfig({ vibrate: v }); } },
     { label: 'set.lookReturn', check: true, get: () => settings.lookReturn, set: (v) => { saveSetting('phone.lookReturn', v); touch.setConfig({ lookReturn: v }); } },
   ];
@@ -155,7 +156,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const rowOf = (parent, d) => addRow(parent, d);
   const rowEls = activeDefs.map((d) => rowOf(BASIC.has(d.label) ? right : (activeDefs.indexOf(d) % 2 ? advR : advL), d));
   { const label = el('label', null, null, right); tx(label.appendChild(document.createTextNode('')), () => t('set.language')); const b = tx(el('button', 'ph-btn', '', label), () => LANGS.find(([id]) => id === getLang())[1]); b.addEventListener('click', () => setLang(otherLang())); }
-  act('ph.fullscreen', async () => { const r = await toggleFullscreen(); closeMenu(); if (r && !r.ok) flashToast(hintFor(r), 7000); }, right);
+  act('ph.fullscreen', async () => { const r = await toggleFullscreen(); closeMenu(); if (r && !r.ok) flashToast(hintFor(r), 3000); }, right);
   // Advanced: the camera, tilt and minimap, the auto-gas and phone settings (above), then the actions
   const labelled = (parent, key, valueFn, onClick) => { const label = el('label', null, null, parent); tx(label.appendChild(document.createTextNode('')), () => t(key)); const b = tx(el('button', 'ph-btn', '', label), valueFn); b.addEventListener('click', () => { onClick(); b.textContent = valueFn(); }); return b; };
   const camSel = labelled(advL, 'ph.camera', () => api.camLabel(), () => api.toggleCamera());
@@ -191,7 +192,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   touch.hooks.menu = () => (ui.menuOpen ? closeMenu() : openMenu());
   touch.hooks.camera = () => { api.toggleCamera(); flashToast(t(api.camIsCockpit && api.camIsCockpit() ? 'ph.camCockpit' : 'ph.camChase'), 1200); };
   touch.hooks.map = () => { api.openMap(); };   // the 🗺 button: the full-screen map (the minimap on / off is in the menu)
-  touch.hooks.fullscreen = async () => { const r = await toggleFullscreen(); if (r && !r.ok) flashToast(hintFor(r), 7000); };
+  touch.hooks.fullscreen = async () => { const r = await toggleFullscreen(); if (r && !r.ok) flashToast(hintFor(r), 3000); };
 
   async function toggleFullscreen() {
     if (isFullscreen()) { await document.exitFullscreen().catch(() => {}); return { ok: true, why: 'exit' }; }
@@ -207,7 +208,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     ui.started = true;
     touch.setVisible(true);
     history.pushState({ tuktuk: 1 }, '');
-    if (fs) fs.then((r) => { if (r.ok) lockLandscape(); else flashToast(hintFor(r), 9000); });
+    if (fs) fs.then((r) => { if (r.ok) lockLandscape(); });   // no full screen here: the game just starts, the ⛶ button says why when somebody asks
     api.applyFov();
     if (api.onStarted) api.onStarted();
   }

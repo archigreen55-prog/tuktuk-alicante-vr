@@ -6,6 +6,9 @@ import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometr
 import { Dashboard } from '../ui/dashboard.js';
 import { TukStyle } from './tukStyle.js';
 import { buildShell, windscreen, finish, rbox, at, WHEEL_R, FRONT_Z } from './bodyShell.js';
+import { MONSTER } from './otherCars.js';
+import { coarse } from './lod.js';
+import { carName } from './style.js';
 import { shineMaterial, glassMaterial, contactShadow } from './shine.js';
 
 export const REAR_EXT = 0.85;   // m added behind the first passenger bench (knee room for the second row)
@@ -66,13 +69,13 @@ function limb(a, b, r0, r1, sides = 12) {
 
 // The body is the same for everybody: built once, shared corners joined (a phone then shades about a quarter of the vertices), and copied for each
 // tuk-tuk, because the garage paints into the copy.
-let base = null;
-function bodyGeometry() {
-  if (base) return { ...base, geo: base.geo.clone() };
-  const shell = buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z });
+const bases = {}, LIFT = { tuk: 0, monster: MONSTER.lift, sleigh: 0.1 }, ROLL = { tuk: WHEEL_R, monster: MONSTER.r, sleigh: 0.9 };
+function bodyGeometry(car) {
+  if (bases[car]) return { ...bases[car], geo: bases[car].geo.clone() };
+  const shell = buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z, car }), sleigh = car === 'sleigh', trousers = sleigh ? 0xb5121f : C.trousers;
   const P = shell.parts, add = (g, c, o) => P.push(finish(g, c, o)), chrome = { shine: 1 };
   // steering column along the steering axis (the handlebar on top turns: see createHandlebar)
-  add(cyl(0.025, 0.3, 12), C.chrome, { ...chrome, m: at(0, 0.884, -0.723, BAR_TILT) });
+  if (!sleigh) add(cyl(0.025, 0.3, 12), C.chrome, { ...chrome, m: at(0, 0.884, -0.723, BAR_TILT) });
   // brake pedal under the driver's right foot: bracket (fixed) + arm and pad (hinged)
   add(box(0.06, 0.02, 0.04), C.chrome, { ...chrome, m: at(PEDAL_HINGE.x, 0.42, PEDAL_HINGE.z) });
   add(box(0.016, 0.016, 0.1), C.chrome, { ...chrome, pedal: 1, m: at(PEDAL_HINGE.x, 0.44, -0.515, -0.45) });
@@ -80,19 +83,19 @@ function bodyGeometry() {
   // driver's legs: thighs from the seat, shins down to the ankles; left foot flat on the floor
   for (const s of [1, -1]) {
     const hip = V(s * 0.12, 0.79, -0.02), knee = V(s * 0.15, 0.8, -0.4), ankle = V(s * 0.145, 0.5, HEEL_Z - 0.02);
-    add(limb(hip, knee, 0.088, 0.066), C.trousers); add(new THREE.SphereGeometry(0.066, 12, 8), C.trousers, { m: at(knee.x, knee.y, knee.z) }); add(limb(knee, ankle, 0.064, 0.052), C.trousers);
+    add(limb(hip, knee, 0.088, 0.066), trousers); add(new THREE.SphereGeometry(0.066, 12, 8), trousers, { m: at(knee.x, knee.y, knee.z) }); add(limb(knee, ankle, 0.064, 0.052), trousers);
   }
   // shoes: the left one flat; the right one from the heel on the floor up to the pad, weighted heel 0 -> pad 1 (the toe rides with the pad)
   const toe = (x, y, z) => THREE.MathUtils.clamp((HEEL_Z - z) / (HEEL_Z - PAD_Z), 0, 1), up = V(0, Math.cos(SHOE_TILT), Math.sin(SHOE_TILT)), mid = V(0.145, FLOOR_Y + Math.tan(SHOE_TILT) * 0.135, HEEL_Z - 0.135);
   add(rbox(0.095, 0.075, 0.265, 0.034), C.shoe, { shine: 0.15, m: at(-0.145, FLOOR_Y + 0.05, HEEL_Z - 0.135) }); add(rbox(0.1, 0.024, 0.275, 0.01, 1), C.sole, { m: at(-0.145, FLOOR_Y + 0.012, HEEL_Z - 0.135) });
   add(rbox(0.095, 0.075, 0.265, 0.034), C.shoe, { shine: 0.15, pedal: toe, m: at(mid.x, mid.y + up.y * 0.05, mid.z + up.z * 0.05, SHOE_TILT) }); add(rbox(0.1, 0.024, 0.275, 0.01, 1), C.sole, { pedal: toe, m: at(mid.x, mid.y + up.y * 0.012, mid.z + up.z * 0.012, SHOE_TILT) });
-  base = { geo: mergeVertices(mergeGeometries(P), 1e-4), hubFront: shell.hubFront, hubRear: shell.hubRear, rear: shell.rear };
-  return { ...base, geo: base.geo.clone() };
+  bases[car] = { geo: mergeVertices(mergeGeometries(P), 1e-4), hubFront: shell.hubFront, hubRear: shell.hubRear, rear: shell.rear };
+  return { ...bases[car], geo: bases[car].geo.clone() };
 }
 
 // rival: a tuk-tuk of another racer (src/game/rivals.js): no dashboard panel
 export function createTukTuk({ version = '', rival = false } = {}) {
-  const shell = bodyGeometry(), geo = shell.geo;
+  const shell = bodyGeometry('tuk'); let geo = shell.geo, car = 'tuk';
   const shine = shineMaterial({ hubFront: shell.hubFront, hubRear: shell.hubRear, pedalHinge: PEDAL_HINGE, front: FRONT_Z, rear: shell.rear });
   const body = new THREE.Mesh(geo, shine.material);
   body.name = 'tuktuk body';
@@ -122,13 +125,32 @@ export function createTukTuk({ version = '', rival = false } = {}) {
 
   // brake: 0..1 -> pedal pressed
   const setPedal = (brake) => { const b = Math.min(1, Math.max(0, brake)); shine.u.uPedal.value = PEDAL_MAX * b; shine.u.uBrake.value = b; };
-  // the wheels: metres rolled since the last frame (backwards < 0); the front one follows the handlebar
-  const roll = (dist) => { shine.u.uSpin.value = (shine.u.uSpin.value - dist / WHEEL_R) % (Math.PI * 2); shine.u.uSteer.value = THREE.MathUtils.clamp(handlebar.steer.rotation.y, -0.5, 0.5); };
+  // the wheels: metres rolled since the last frame (backwards < 0), the front one follows the handlebar; or the gallop of the reindeer. dt: s
+  const roll = (dist, dt = 1 / 60) => {
+    const u = shine.u, sl = car === 'sleigh', turn = dist / ROLL[car]; u.uSpin.value = (u.uSpin.value - (sl ? Math.max(-0.35, Math.min(0.35, turn)) : turn)) % (Math.PI * 2); u.uPulse.value.multiplyScalar(Math.exp(-dt * 7));
+    if (sl) { u.uGait.value += (Math.min(0.75, Math.abs(dist) / Math.max(dt, 1e-3) * 0.08) - u.uGait.value) * (1 - Math.exp(-dt * 5)); api.lift = LIFT.sleigh + Math.sin(u.uSpin.value) * 0.05 * u.uGait.value; }
+    shine.u.uSteer.value = THREE.MathUtils.clamp(handlebar.steer.rotation.y, -0.5, 0.5);
+  };
 
   // the garage (src/vehicle/style.js): paint, livery, neon, the thing on the roof, rims, the name plate
   const look = new TukStyle(group, geo, REAR_EXT, shine);
 
-  return { group, dashboard, seat, handlebar, setPedal, roll, setStyle: (style, name) => look.set(style, name), triangles: geo.index.count / 3 };
+  // another vehicle on the same seats: a new body; what stands on the group (driver, passengers, camera) goes up with `lift` (main.js, rivals.js)
+  // a rival far away: the coarse body, no handlebar (rivals.js)
+  let far = null, isFar = false;
+  const setFar = (on) => {
+    if (on === isFar) return; isFar = on; if (on && !far) { const b = bases[car]; far = (b.far || (b.far = coarse(b.geo))).clone(); look.copyPaint(far); }
+    body.geometry = on ? far : geo; handlebar.pivot.visible = !on;
+  };
+  const dispose = () => { geo.dispose(); if (far) far.dispose(); };
+  const setCar = (next) => {
+    if (next === car) return; car = next; const s = bodyGeometry(car); dispose(); far = null; isFar = false; handlebar.pivot.visible = true; geo = body.geometry = s.geo; look.setBody(geo, car, LIFT[car]);
+    shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0;
+    glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
+    api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
+  };
+  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name) => { setCar(carName(style)); look.set(style, name); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
+  return api;
 }
 
 // ---------- handlebar ----------
@@ -227,5 +249,8 @@ function createHandlebar() {
   const rightGlove = new THREE.Mesh(glove(-1), mat); // right frame X points outward
   rightGlove.visible = false;
   rightGrip.add(rightGlove);
-  return { pivot, steer, rightGripBase, rightGrip, leftGlove, rightGlove };
+  // no bar in the sleigh: the fists hold the reins
+  const grip = rightGrip.geometry, none = new THREE.BufferGeometry(); none.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0, 0, 0, 0, 0, 0, 0], 3));
+  const show = (on) => { bar.visible = on; rightGrip.geometry = on ? grip : none; };
+  return { show, pivot, steer, rightGripBase, rightGrip, leftGlove, rightGlove };
 }

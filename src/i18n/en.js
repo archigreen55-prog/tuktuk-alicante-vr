@@ -49,9 +49,11 @@ export default {
   'set.steer': 'Steering', 'set.steerButtons': 'buttons ◄ ►', 'set.steerSlider': 'slider', 'set.gas': 'Gas', 'set.gasAnalog': 'smooth (the higher the finger)', 'set.gasFull': 'full',
   'set.level': 'Crazy Tuk level', 'set.autoGas': 'Auto-gas (Crazy Tuk, ≈ 70 km/h)', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Horizontal field of view',
   'set.res': 'Picture resolution', 'set.resStd': 'standard (≈ 0.65 MP)', 'set.resHigh': 'high (≈ 0.85 MP)', 'set.resEco': 'economy (≈ 0.4 MP)',
+  'set.time': 'Time of day (the game restarts)', 'set.timeEvening': 'Sunset', 'set.timeNavidad': 'Christmas evening', 'set.timeDay': 'Day', 
   'set.vibration': 'Vibration (hits, nitro)', 'set.lookReturn': 'The view returns forward by itself', 'set.language': 'Language',
   // ---- phone interface: menu
   'ph.newTour': 'New tour', 'ph.freeRide': 'Free ride', 'ph.more': '↓ more settings', 'ph.install': 'Install as an app',
+  'ph.fsNo': 'No full screen here. Open the game in Chrome.',
   'ph.fsBlocked': 'Full screen is not available here: {why}. Open the game in Chrome itself (⋮ → “Open in Chrome”) or add it to the home screen (⋮ → “Add to Home screen” / “Install app”).',
   'ph.pause': 'Pause', 'ph.resume': 'Resume ▶', 'ph.map': 'Full-screen map', 'ph.resetRoad': 'Back onto the road', 'ph.resetSureTour': 'Sure? In the tour −10 mood', 'ph.resetSure': 'Sure? Tap again',
   'ph.recenter': 'Re-centre the view', 'ph.restartTour': 'Restart the tour', 'ph.restartRun': 'Restart the run', 'ph.crazy': 'Crazy Tuk', 'ph.editor': 'Level editor', 'ph.sounds': 'Sounds',
@@ -148,6 +150,9 @@ export default {
   'race.share': 'Challenge a friend', 'race.shareNote': 'Your friend gets a link and races your run.', 'race.copied': 'Link copied. Paste it into the chat with your friend.', 'race.copyByHand': 'Copy this link and send it to your friend:',
   'race.shareText': '{n} challenges you to a tuk-tuk race in Alicante: {tr}, {s}. Beat it!', 'race.again': 'Again', 'race.rematch': 'Hand the phone to a friend', 'race.menu': 'Main menu', 'race.invite': '{n} challenges you: {tr}, {s}', 'race.take': 'Accept', 'race.unavailable': 'The races did not load',
   'garage.title': 'Garage', 'garage.name': 'Name on the plate', 'garage.body': 'Body', 'garage.roof': 'Roof', 'garage.livery': 'Livery', 'garage.neon': 'Neon', 'garage.topper': 'On the roof', 'garage.rims': 'Rims', 'garage.tuning': 'Upgrades', 'garage.max': 'Maximum', 'garage.earn': 'You earn money in the races and in Crazy Tuk.',
+  'garage.car': 'Vehicle', 'garage.car.tuk': 'Tuk-tuk', 'garage.car.monster': 'Monster tuk', 'garage.car.sleigh': 'Santa’s sleigh', 'garage.carBuy': 'Buy “{n}” for {p}',
+  'garage.car.tuk.d': 'The Alicante classic', 'garage.car.monster.d': 'Climbs steep slopes and does not mind leaving the road', 'garage.car.sleigh.d': 'A Christmas present: two reindeer and Santa at the reins',
+  'ride.sick': '🤢 The drifting made a passenger sick!', 'ride.jump': '🏃 A passenger jumped out!', 'ride.back': '😂 He is back: “Again!”',
   'garage.up.motor': 'Engine', 'garage.up.motor.d': '+3 km/h and quicker off the line', 'garage.up.nitro': 'Nitro', 'garage.up.nitro.d': 'Another +5 km/h on nitro, the tank lasts longer', 'garage.up.tyres': 'Tyres', 'garage.up.tyres.d': 'tighter corners, better brakes',
   'garage.body.yellow': 'Yellow', 'garage.body.red': 'Red', 'garage.body.turquoise': 'Turquoise', 'garage.body.pink': 'Pink', 'garage.body.blue': 'Blue', 'garage.body.orange': 'Orange', 'garage.body.white': 'White', 'garage.body.black': 'Black', 'garage.body.lime': 'Lime', 'garage.body.violet': 'Violet',
   'garage.roof.green': 'Green', 'garage.roof.white': 'White', 'garage.roof.black': 'Black', 'garage.roof.red': 'Red', 'garage.roof.blue': 'Blue', 'garage.roof.yellow': 'Yellow', 'garage.roof.pink': 'Pink',
@@ -156,5 +161,5 @@ export default {
   'garage.topper.none': 'Nothing', 'garage.topper.taxi': 'Taxi', 'garage.topper.surf': 'Surfboard', 'garage.topper.speakers': 'Speakers', 'garage.topper.garland': 'Lights', 'garage.topper.santa': 'Santa hat',
   'garage.rims.black': 'Black', 'garage.rims.chrome': 'Chrome', 'garage.rims.gold': 'Gold', 'garage.rims.red': 'Red', 'garage.rims.white': 'White',
   // on foot and the jetpack (0.26.0)
-  'ft.out': 'Get out', 'ft.in': 'Get in the tuk-tuk', 'ft.call': 'Call the tuk-tuk', 'ft.jump': 'jump / jetpack', 'ft.up': 'up', 'ft.down': 'down', 'ft.run': 'run', 'ft.turbo': 'turbo', 'ft.noRoom': 'No room to get out here. Drive on a little', 'ft.came': 'The tuk-tuk is here', 'ft.cameAt': 'The tuk-tuk waits on the road, {v} m', 'ft.hintPhone': 'Hold ▲ to fly with the jetpack', 'ft.hintPc': 'Hold Space to fly with the jetpack', 'ft.keys': 'W A S D: walk · mouse: look around · Space: jump, hold: jetpack · Q: down · Shift: faster',
+  'ft.out': 'Get out', 'ft.in': 'Get in the tuk-tuk', 'ft.call': 'Call the tuk-tuk', 'ft.jump': 'jump / jetpack', 'ft.up': 'up', 'ft.down': 'down', 'ft.run': 'run', 'ft.turbo': 'turbo', 'ft.noRoom': 'No room to get out here. Drive on a little', 'ft.coming': 'The tuk-tuk is on its way', 'ft.came': 'The tuk-tuk is here', 'ft.cameAt': 'The tuk-tuk waits on the road, {v} m', 'ft.hintPhone': 'Hold ▲ to fly with the jetpack', 'ft.hintPc': 'Hold Space to fly with the jetpack', 'ft.keys': 'W A S D: walk · mouse: look around · Space: jump, hold: jetpack · Q: down · Shift: faster',
 };
