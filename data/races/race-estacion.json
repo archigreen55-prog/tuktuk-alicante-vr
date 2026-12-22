@@ -1,0 +1,58 @@
+{
+ "schema": 1,
+ "id": "race-estacion",
+ "smash": "full",
+ "title": {
+  "uk": "До вокзалу й назад у центр",
+  "en": "Station Run",
+  "es": "Ruta de la estación"
+ },
+ "type": "standard",
+ "start": {
+  "place": "melia"
+ },
+ "time": {
+  "mode": "auto",
+  "par": null
+ },
+ "items": [
+  {
+   "k": "via",
+   "p": [
+    585,
+    123
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "casaCarbonell"
+  },
+  {
+   "k": "gate",
+   "place": "canalejas"
+  },
+  {
+   "k": "gate",
+   "place": "sanFrancisco"
+  },
+  {
+   "k": "gate",
+   "place": "luceros"
+  },
+  {
+   "k": "gate",
+   "place": "diputacion"
+  },
+  {
+   "k": "gate",
+   "place": "estacion"
+  },
+  {
+   "k": "gate",
+   "place": "teatroArniches",
+   "finish": true
+  }
+ ],
+ "rules": {},
+ "extras": {}
+}

@@ -7,7 +7,7 @@ import { STYLE_KEYS, UPGRADES, cleanStyle, cleanUps, cleanName } from '../vehicl
 export const STEP = 0.5;        // s between samples
 const QP = 0.15;                // m per unit of a step (127 units = 19 m in 0.5 s = 137 km/h; more is carried over to the next samples)
 const VERSION = 1, MAX_N = 1200;   // 10 minutes
-export const TRACKS = ['race-explanada', 'race-luceros'];   // the index travels in the links: only add at the end
+export const TRACKS = ['race-explanada', 'race-luceros', 'race-barrio', 'race-puerto', 'race-estacion', 'race-castle'];   // the index travels in the links: only add at the end
 
 export class Recorder {
   constructor() { this.pts = []; }

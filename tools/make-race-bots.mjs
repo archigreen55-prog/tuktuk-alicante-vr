@@ -5,9 +5,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { simulate, loadLevelFile } from './sim-arcade.mjs';
 import { Recorder, encodeGhost, decodeGhost } from '../src/game/ghost.js';
 
-const out = {};
+const out = {}, tracks = {};   // tracks: what the championship server checks a time against (server/board.js)
 for (const row of JSON.parse(await readFile('data/races/index.json', 'utf8')).races) {
-  const id = await loadLevelFile(`data/races/${row.file}`); out[id] = {};
+  const id = await loadLevelFile(`data/races/${row.file}`); out[id] = {}; tracks[id] = { gates: [], ref: {} };
   for (const driver of ['beginner', 'normal', 'pro']) {
     const rec = new Recorder(); let end = null;
     const r = simulate(id, driver, { onStep: (_, phys, run) => { if (!run.done) rec.add(run.clock, phys.x, phys.z, phys.heading); else if (!end) end = [phys.x, phys.z, phys.heading]; } });
@@ -15,8 +15,9 @@ for (const row of JSON.parse(await readFile('data/races/index.json', 'utf8')).ra
     rec.end(...end);
     const code = encodeGhost({ track: id, name: driver, time: r.run.clock, pts: rec.pts });
     if (!decodeGhost(code)) throw new Error('codec');
-    out[id][driver] = code;
+    out[id][driver] = code; tracks[id].ref[driver] = decodeGhost(code).time; tracks[id].gates = r.run.gates.map((g) => g.p.map((v) => Math.round(v)));
     console.log(id, driver, `${r.run.clock.toFixed(1)} s, ${rec.pts.length} samples, ${code.length} characters, wall hits ${r.run.hits}`);
   }
 }
 await writeFile('data/races/bots.json', JSON.stringify(out, null, 1) + '\n');
+await writeFile('server/tracks.json', JSON.stringify(tracks) + '\n');

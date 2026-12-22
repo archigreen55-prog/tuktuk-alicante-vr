@@ -1,7 +1,7 @@
 // The screens of the races and the garage (0.21.0), plain HTML over the canvas: the place / gap / time during a race, the result with "challenge a
 // friend", the race menu (track, rivals, a pasted challenge) and the garage panel (main.js turns the camera round the tuk-tuk behind it).
 import { t } from '../i18n.js';
-import { STYLE, STYLE_KEYS, UPGRADES, UP_MAX, NAME_MAX, cleanName } from '../vehicle/style.js';
+import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, NAME_MAX, cleanName } from '../vehicle/style.js';
 
 const CSS = `
 .rh { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; } .rh.on { display: block; }
@@ -25,11 +25,13 @@ const CSS = `
 .gr .sw { display: flex; flex-wrap: wrap; gap: 8px; } .gr .sw button { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .3); } .gr .sw button.on { border-color: #fff; box-shadow: 0 0 0 3px #ffd166; }
 .gr .up { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .12); } .gr .up b { font-size: 16px; } .gr .up i { font-style: normal; color: #ffd166; letter-spacing: 3px; } .gr .up small { color: #9fb3c8; font-size: 13px; } .gr .up button { grid-column: 2; grid-row: 1 / 3; min-width: 96px; }
 .rs .code { font: 900 46px/1.1 ui-monospace, monospace; letter-spacing: 8px; color: #ffd166; user-select: text; } .rs .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(255, 255, 255, .5); } .rs .join { display: flex; gap: 10px; align-items: stretch; } .rs .join input { width: 130px; text-transform: uppercase; letter-spacing: 4px; font-weight: 800; }
+.rs .champ { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 4px 12px; align-items: center; } .rs .champ > * { min-width: 0; } .rs .champ i { font-style: normal; font-size: 24px; } .rs .champ small { display: block; color: #9fb3c8; font-size: 13px; } .rs .champ b { font-variant-numeric: tabular-nums; color: #ffd166; text-align: right; } .rs .champ button { min-height: 42px; padding: 6px 14px; font-size: 15px; } .rs li button { min-height: 36px; padding: 4px 12px; font-size: 14px; margin-left: 10px; }
 .rc-ban { display: none; pointer-events: auto; padding: 8px 14px; border-radius: 14px; background: rgba(10, 14, 20, .82); color: #fff; font: 700 15px/1.3 system-ui, sans-serif; align-items: center; gap: 12px; } .rc-ban.on { display: flex; } .rc-ban button { font: 800 15px system-ui, sans-serif; min-height: 42px; padding: 6px 16px; border: 0; border-radius: 10px; background: #ffd166; color: #222; cursor: pointer; }
 @media (orientation: portrait) { .gr { left: 0; top: 44%; width: auto; } }
 `;
 const el = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
 export const fmtRace = (s) => { const d = Math.round(s * 10); return `${Math.floor(d / 600)}:${String(Math.floor(d / 10) % 60).padStart(2, '0')}.${d % 10}`; };
+const MEDAL = { gold: '🥇', silver: '🥈', bronze: '🥉' };
 const euro = (v) => `${Math.round(v)} €`;
 
 // api: { tracks() -> [[id, name]], track(), setTrack(id), difficulty(), setDifficulty(id), start(), challenge(text) -> ghost | null, startChallenge(ghost), pending() -> ghost | null,
@@ -63,6 +65,7 @@ export function createRaceUi(api) {
       el('div', 'place', t('race.place', { n: r.place, m: r.rows.length }) + (r.place === 1 ? ' 🏆' : ''), c);
       if (r.friend) el('div', 'duel', t(r.friend.won ? 'race.won' : 'race.lost', { n: r.friend.name, s: Math.abs(r.friend.time - r.time).toFixed(1) }), c);
       el('div', 'money', t('race.earned', { v: euro(r.prize + info.tips), p: euro(r.prize), t: euro(info.tips) }) + (info.record ? ' · ' + t('race.record') : ''), c);
+      if (r.medal) el('div', 'duel', `${MEDAL[r.medal.id]} ${t('champ.' + r.medal.id)} · +${euro(r.medal.eur)}`, c);
       const ol = el('ol', null, null, c);
       r.rows.forEach((row, i) => { const li = el('li', row.me ? 'me' : null, null, ol); el('span', null, String(i + 1), li); el('span', null, (row.me ? row.name || t('race.you') : row.name) + (row.missed ? ` · ${t('race.missed', { n: row.missed, s: row.missed * 10 })}` : ''), li); el('b', null, fmtRace(row.time), li); });
       const b = el('div', 'btns', null, c), note = el('div', 'note', t('race.shareNote'), c);
@@ -96,8 +99,33 @@ export function createRaceUi(api) {
       else el('div', 'note', t('live.hostStarts', { n: L.name(v.players.find((p) => p.id === v.host) || {}) }), c);
     },
     get lobbyOpen() { return view === 'lobby' && ui.sheetOpen; }, get resultOpen() { return view === 'live' && ui.sheetOpen; },
+    // the championship: the player's times and medals on every track, the common table of everybody
+    championship() {
+      const C = api.champ, S = C.standing(), c = card(), h = el('h2', null, null, c), title = Object.fromEntries(api.tracks()); view = 'champ'; el('span', null, t('champ.title'), h); btn(h, '✕', close);
+      el('div', 'place', t('champ.total', { n: S.total }), c); el('div', 'money', `🥇 ${S.medals.gold}  🥈 ${S.medals.silver}  🥉 ${S.medals.bronze}`, c);
+      const g = el('div', 'champ', null, c);
+      for (const r of S.rows) {
+        el('i', null, r.medal ? MEDAL[r.medal] : '▫️', g); const m = el('div', null, title[r.id], g);
+        el('small', null, [r.time ? fmtRace(r.time) : t('champ.none'), r.next ? `${MEDAL[r.next.medal]} ${t('champ.under', { s: fmtRace(r.next.time) })}` : ''].filter(Boolean).join(' · '), m);
+        el('b', null, String(r.points), g); btn(g, t('champ.go'), () => { close(); C.race(r.id); });
+      }
+      el('div', 'note', t('champ.how'), c);
+      if (!C.server) return;
+      el('label', 'row', t('champ.everybody'), c); const box = el('div', null, null, c), note = el('div', 'note', '', c), foot = el('div', 'btns', null, c); let which = 'all', data = null;
+      const draw = () => {
+        box.textContent = ''; if (!data) { el('div', 'note', t('live.connecting'), box); return; }
+        seg(box, [['all', t('champ.all')], ...api.tracks()], which, (id) => { which = id; draw(); });
+        const rows = which === 'all' ? data.all : data.tracks[which] || [], ol = el('ol', null, null, box); if (!rows.length) el('div', 'note', t('champ.empty'), box);
+        rows.forEach((r, i) => { const me = r.id === C.id, li = el('li', me ? 'me' : null, null, ol); el('span', null, String(i + 1), li); el('span', null, r.name, li); const b = el('b', null, which === 'all' ? String(r.total) : fmtRace(r.time), li); if (which !== 'all' && !me) btn(b, t('champ.chase'), async () => { const q = await C.ghost(which, r.id).catch(() => null); if (q) { close(); api.startChallenge(q); } }); });
+      };
+      const load = () => C.table().then((d) => { data = d; draw(); }).catch(() => { box.textContent = ''; el('div', 'note', t('live.end.net'), box); });
+      if (C.on) btn(foot, t('champ.leave'), async () => { await C.forget().catch(() => null); ui.championship(); });
+      else { note.textContent = t('champ.joinNote'); if (!G.name) nameField(note); btn(foot, t('champ.join'), async () => { if (!G.name) { note.firstChild.textContent = t('champ.needName'); return; } const r = await C.join(); if (r.ok) ui.championship(); else note.textContent = t('champ.refused'); }, true); }
+      draw(); load();
+    },
     openMenu(why = null) {
       const c = card(), h = el('h2', null, null, c); view = 'menu'; el('span', null, t('race.title'), h); btn(h, '✕', close);
+      const st = api.champ.standing(); btn(el('div', 'btns', null, c), `🏆 ${t('champ.title')} · ${st.total}`, () => ui.championship());
       if (api.live.on) {
         el('label', 'row', t('live.title'), c); const j = el('div', 'join', null, c); btn(j, t('live.create'), () => api.live.open(null), true);
         const i = el('input', null, null, j); i.placeholder = t('live.codePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('live.codePh')); i.setAttribute('autocapitalize', 'characters'); const go = btn(j, t('live.join'), () => { const k = api.live.parse(i.value); if (k) api.live.open(k); }); go.disabled = true; i.addEventListener('input', () => { go.disabled = !api.live.parse(i.value); });
@@ -132,6 +160,7 @@ export function createRaceUi(api) {
       const box = el('div', colours ? 'sw' : 'seg', null, b);
       STYLE[k].forEach((o, i) => {
         const nm = t(`garage.${k}.${o[0]}`), q = btn(box, colours ? (o.length > 1 ? '' : '✕') : nm, () => { G.style = { ...G.style, [k]: i }; G.save(); api.onStyle(); for (const w of box.children) w.classList.toggle('on', w === q); });
+        if (!unlocked(k, o[0])) { q.disabled = true; q.textContent = '🔒'; el('div', 'note', t('garage.goldNote'), b); }
         if (colours) { q.title = nm; q.setAttribute('aria-label', nm); if (o.length > 1) q.style.background = `#${o[1].toString(16).padStart(6, '0')}`; } q.classList.toggle('on', G.style[k] === i);
       });
     }

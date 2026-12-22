@@ -4,13 +4,16 @@
 import { loadSetting, saveSetting } from '../settings.js';
 
 export const STYLE = {
-  body: [['yellow', 0xf2c230], ['red', 0xd62828], ['turquoise', 0x17a2a2], ['pink', 0xf0569a], ['blue', 0x1f5fd0], ['orange', 0xf3722c], ['white', 0xf4f1ea], ['black', 0x20242b], ['lime', 0x8ac926], ['violet', 0x7b3fe4]],
+  body: [['yellow', 0xf2c230], ['red', 0xd62828], ['turquoise', 0x17a2a2], ['pink', 0xf0569a], ['blue', 0x1f5fd0], ['orange', 0xf3722c], ['white', 0xf4f1ea], ['black', 0x20242b], ['lime', 0x8ac926], ['violet', 0x7b3fe4], ['gold', 0xe3b22e]],
   roof: [['green', 0x1f6b45], ['white', 0xf4f1ea], ['black', 0x20242b], ['red', 0xc1121f], ['blue', 0x1d4ed8], ['yellow', 0xffc93c], ['pink', 0xff7ab8]],
   livery: [['none'], ['stripes'], ['checker'], ['flames'], ['ua'], ['bluewhite']],
   neon: [['none'], ['cyan', 0x1ee8ff], ['magenta', 0xff2fd0], ['lime', 0x6dff3a], ['amber', 0xff8a1e]],
   topper: [['none'], ['taxi'], ['surf'], ['speakers'], ['garland'], ['santa']],
   rims: [['black', 0x161616], ['chrome', 0xd8dde2], ['gold', 0xe0a92e], ['red', 0xd62828], ['white', 0xf4f1ea]],
 };
+// the golden body is the prize of the championship: a gold medal on every track
+export const LOCKED = { body: { gold: 'garage.gold' } };
+export const unlocked = (k, id) => !(LOCKED[k] && LOCKED[k][id]) || loadSetting(LOCKED[k][id], false) === true;
 export const STYLE_KEYS = Object.keys(STYLE);
 export const DEFAULT_STYLE = { body: 0, roof: 0, livery: 0, neon: 0, topper: 0, rims: 0 };
 export const cleanStyle = (s) => Object.fromEntries(STYLE_KEYS.map((k) => { const i = Math.round(Number(s && s[k])); return [k, i >= 0 && i < STYLE[k].length ? i : 0]; }));

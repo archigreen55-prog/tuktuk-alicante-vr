@@ -1,0 +1,117 @@
+{
+ "schema": 1,
+ "id": "race-castle",
+ "smash": "castle",
+ "title": {
+  "uk": "Підйом до замку",
+  "en": "Castle Climb",
+  "es": "Subida al castillo"
+ },
+ "type": "standard",
+ "start": {
+  "place": "melia"
+ },
+ "time": {
+  "mode": "auto",
+  "par": null
+ },
+ "items": [
+  {
+   "k": "via",
+   "p": [
+    585,
+    123
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "casaCarbonell"
+  },
+  {
+   "k": "gate",
+   "place": "santaMaria"
+  },
+  {
+   "k": "gate",
+   "place": "postiguet"
+  },
+  {
+   "k": "via",
+   "p": [
+    605,
+    -33
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    752,
+    -80
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    972,
+    -309
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    1061,
+    -569
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    892,
+    -696
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    800,
+    -705
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    711,
+    -710
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    533,
+    -604
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    470,
+    -482
+   ]
+  },
+  {
+   "k": "gate",
+   "p": [
+    641,
+    -433
+   ],
+   "d": [
+    0.93,
+    0.37
+   ],
+   "title": "Castillo de Santa Bárbara",
+   "finish": true
+  }
+ ],
+ "rules": {},
+ "extras": {}
+}

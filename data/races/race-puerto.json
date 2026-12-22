@@ -1,0 +1,93 @@
+{
+ "schema": 1,
+ "id": "race-puerto",
+ "smash": "full",
+ "title": {
+  "uk": "Коло Каналехас",
+  "en": "Canalejas Loop",
+  "es": "Vuelta a Canalejas"
+ },
+ "type": "standard",
+ "start": {
+  "place": "melia"
+ },
+ "time": {
+  "mode": "auto",
+  "par": null
+ },
+ "items": [
+  {
+   "k": "via",
+   "p": [
+    585,
+    123
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "casaCarbonell"
+  },
+  {
+   "k": "gate",
+   "place": "canalejas"
+  },
+  {
+   "k": "gate",
+   "place": "brujas"
+  },
+  {
+   "k": "gate",
+   "place": "university"
+  },
+  {
+   "k": "via",
+   "p": [
+    226,
+    234
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    248,
+    172
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "rambla"
+  },
+  {
+   "k": "via",
+   "p": [
+    248,
+    172
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "townHall"
+  },
+  {
+   "k": "via",
+   "p": [
+    457,
+    49
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    530,
+    119
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "melia",
+   "finish": true
+  }
+ ],
+ "rules": {},
+ "extras": {}
+}

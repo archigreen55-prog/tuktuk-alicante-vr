@@ -5,6 +5,7 @@ import { Race, RaceLine, RACE } from '../src/game/race.js';
 import { garage, tuned, cleanName, UP_PRICE } from '../src/vehicle/style.js';
 import { ARCADE } from '../src/vehicle/physics.js';
 import { Arcade } from '../src/game/arcade.js';
+import { validateLevel } from '../src/game/levels.js';
 import { loadSpec } from './lib/load-spec.mjs';
 import { RoadGraph } from '../src/game/route.js';
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
@@ -27,6 +28,7 @@ check(cleanName(' <b>Лола</b>\u0000 дуже довге імʼя ').length <
 
 // --- the race: the player is one of the recordings, driven through the real Arcade gates ---
 for (const id of TRACKS) {
+  const wrong = validateLevel(read(`races/${id}.json`), { places: city.tour.places }); check(!wrong.length, `${id}: the game accepts the track`, wrong.join('; '));
   const level = read(`races/${id}.json`), of = (k) => decodeGhost(bots[id][k]);
   const drive = (me, rate, rivals, opts) => {
     const run = new Arcade(level, { places: city.tour.places, spec, graph }, { useRoute: false }), line = new RaceLine(of('pro').pts, run.gates), race = new Race(run, line, rivals, opts);

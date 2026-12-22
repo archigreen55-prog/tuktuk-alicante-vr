@@ -50,6 +50,7 @@ import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.
 import { Race, RaceLine, RACE, GRID } from './game/race.js';
 import { LiveRoom } from './game/live.js';
 import { cleanCode } from './game/liveCode.js';
+import { standing, medal, MEDALS, MEDAL_PRIZE } from './game/champ.js';
 import { tipShift } from './game/contact.js';
 import { Rivals } from './game/rivals.js';
 import { createRaceUi, fmtRace } from './ui/raceUi.js';
@@ -583,6 +584,7 @@ function finishRace() {
   raceRec.end(phys.x, phys.z, phys.heading);
   raceLast = { track: run.level.id, name: garage.name, style: garage.style, ups: garage.ups, time: r.time, pts: raceRec.pts };
   garage.earn(tips + r.prize); if (record) saveSetting(key, r.time);
+  if (record) { sendBest(); r.medal = giveMedal(run.level.id, r.time); }
   if (raceCfg.live) {
     livePaid = null; Object.assign(liveCfg, { result: r, tips, record });
     if (live) { live.say({ t: 'fin', time: r.time, missed: r.missed }); liveResult(true); } else raceUi.result(r, { title: levelTitle(run.level, getLang()), tips, record });
@@ -600,6 +602,31 @@ function raceEvent(ev) {
   else if (ev.type === 'wall') { if (near > 0) arcadeSound.play('hit.medium', { gain: near }, 0.2); }
   else if (ev.type === 'fell' && ev.me) { arcadeSound.play('hit.heavy', {}, 0.2); buzz(220); passengers('gasp', 0); arcadeHud.flashText(t('race.fell'), '#ff7a5c'); }
   else if (ev.type === 'fell') { if (near > 0) arcadeSound.play('hit.heavy', { gain: near }, 0.2); if (ev.mine) { arcadeHud.flashText(t('race.knocked', { n: ev.name, v: euroWhole(RACE.knockPrize) }), '#ffd166'); driver.cheer(); passengers('laugh'); } }
+}
+
+// ---------- the championship (0.24.0): src/game/champ.js, the common table: server/board.js ----------
+const champRefs = Object.fromEntries(raceTracks.map((l) => [l.id, Object.fromEntries(['beginner', 'normal', 'pro'].map((k) => [k, decodeGhost(raceBots[l.id][k]).time]))]));
+const champ = () => standing(Object.fromEntries(raceTracks.map((l) => [l.id, loadSetting(`race.best.${l.id}`, null)])), champRefs);
+// a better medal than before on this track: its money once; returns the medal or null
+function giveMedal(id, time) {
+  const had = loadSetting('champ.medals', {}) || {}, m = medal(time, champRefs[id]), old = had[id] || null; if (!m || (old && MEDALS.indexOf(m) >= MEDALS.indexOf(old))) return null;
+  garage.earn(MEDAL_PRIZE[m] - (old ? MEDAL_PRIZE[old] : 0)); saveSetting('champ.medals', { ...had, [id]: m });
+  if (champ().medals.gold === raceTracks.length) saveSetting('garage.gold', true);
+  return { id: m, eur: MEDAL_PRIZE[m] - (old ? MEDAL_PRIZE[old] : 0) };
+}
+// the common table is joined by the player's own choice; the key stays on this device and is the only thing that ties the times to the player
+const boardUrl = () => (liveUrl ? liveUrl.replace(/^ws/, 'http') + '/board' : null);
+const boardKey = () => { let k = loadSetting('board.key', ''); if (!k) { k = crypto.randomUUID(); saveSetting('board.key', k); } return k; };
+async function boardPost(o) { const r = await fetch(boardUrl(), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ key: boardKey(), ...o }) }); return r.json(); }
+// the recordings of the own best times wait here until the server has them
+async function sendBest() {
+  const g = { ...raceLast, name: garage.name }; saveSetting(`race.bestRun.${g.track}`, encodeGhost(g));
+  if (boardUrl() && loadSetting('board.on', false)) await sendAll([g.track]);
+}
+async function sendAll(ids = raceTracks.map((l) => l.id)) {
+  let out = { ok: true };
+  try { for (const id of ids) { const g = decodeGhost(loadSetting(`race.bestRun.${id}`, '')); if (!g) continue; const r = await boardPost({ code: encodeGhost({ ...g, name: garage.name, style: garage.style }) }); if (r.id) saveSetting('board.id', r.id); if (!r.ok) out = r; } } catch { out = { ok: false, why: 'net' }; }
+  return out;
 }
 
 // ---------- live races by a room code (0.23.0): src/game/live.js here, server/ there ----------
@@ -660,6 +687,11 @@ const raceUi = createRaceUi({
   start: () => startRace(), startChallenge: (g) => startRace(g), challenge: (text) => { const g = ghostFromText(text); return g && trackOf(g.track) ? g : null; }, pending: () => raceGhost,
   live: { get on() { return !!liveUrl; }, get room() { return live; }, get code() { return liveCode; }, name: liveName, open: openRoom, parse: cleanCode, share: shareRoom, leave: () => { if (live) live.leave(); }, hello: () => { if (live) live.hello(); },
     back: () => { goHome(true); if (live) raceUi.lobby(); else raceUi.openMenu(); } },
+  champ: { standing: champ, race: (id) => { raceTrack = id; saveSetting('race.track', id); startRace(); },
+    get server() { return !!boardUrl(); }, get on() { return loadSetting('board.on', false) === true; }, get id() { return loadSetting('board.id', 0); },
+    table: async () => (await fetch(boardUrl(), { cache: 'no-store' })).json(),
+    join: async () => { const r = await sendAll(); if (r.ok) saveSetting('board.on', true); return r; }, forget: async () => { await boardPost({ forget: true }); saveSetting('board.on', false); saveSetting('board.id', 0); },
+    ghost: async (track, id) => decodeGhost((await (await fetch(`${boardUrl()}/ghost?track=${track}&id=${id}`)).json()).code) },
   again: () => startArcade(), rematch: () => { const g = { ...raceLast, name: garage.name || t('race.you') }; startRace(g); }, share: shareRace, home: () => goHome(),
 });
 G.openRaces = () => raceUi.openMenu(); G.openGarage = () => raceUi.openGarage();
