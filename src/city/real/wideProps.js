@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
 import { reserved } from './santaMaria.js';
+import { inLuceros, plantLuceros, lucerosGeometry } from './luceros.js';
 import { lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, lampPost, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
@@ -88,6 +89,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // ---------- the Explanada ----------
   const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
   placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
+  plantLuceros({ put });
   const expl = city.plazas.find((p) => p.k === 'explanada');
   for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
     if (expl && [0, -7, 7].some((d) => inside(expl.p, x + d * Math.sin(expl.axis), z + d * Math.cos(expl.axis)))) put('bush', x, z, rand(i + 2) * 6, 0.85 + rand(i + 3) * 0.45); }   // the planted beds under the palms of the promenade
@@ -95,8 +97,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
 
   // ---------- meshes ----------
   const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
-  const E = esplanadeGeometry(), L = lampPost();
-  const wide = { hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D],
+  const E = esplanadeGeometry(), L = lampPost(), C = lucerosGeometry(G.palm.leaves);
+  const wide = { topiary: [[[C.topiary, mats.leaf], [C.topiaryCore, mats.vertex, false]], 160 * D], cycas: [[[C.cycas, mats.frond]], 110 * D], hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D],
     box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
