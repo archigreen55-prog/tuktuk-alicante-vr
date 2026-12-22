@@ -75,6 +75,15 @@
 - У `low` на 3–13 % менше трикутників, ніж було на цих місцях, і на 1–12 викликів більше.
 - Зразки: Varondán, Wikimedia Commons, CC BY-SA 4.0: «Edificio Marimón, Alicante 01, 02», «Edificio Roma, Alicante 01, 02», «Edificio Caturla, Alicante 01», «Edificio Grupo Vitalicio, Alicante 01, 02», «Edificio La Adriática, Alicante 01», «Edificio del Banco Español de Crédito, Alicante 02».
 
+## Вісім будинків центру (22.12.2026)
+
+- `centre.js`: Alberola (way/265997340), колишня Central de Teléfonos (way/265997346), Banco Central (way/265997616), Gobierno Militar (way/265997615), La Unión y el Fénix (way/266302624), Baena (way/266831636), Mora-Otero (way/266831642), Codesa (way/268677423).
+- Місце звірене так: Alberola за Centro Médico Asisa, Fénix за кафе Miami, Mora-Otero за Azorín; Teléfonos, Banco Central, Gobierno Militar і Baena за сусідами на тих самих фото; Codesa за рогом Colón і Navas та контуром.
+- Розміри зняті на око, бічні й задні стіни спрощені. Вивіска CaixaBank на Teléfonos не стоїть: у даних OSM її там немає.
+- Не намальовані, бо місце не певне: Caja de Ahorros, Gabriel Miró 8, Montahud, Roig, Sevilla, La Equitativa, Torrent, Borja.
+- У `low` поруч до 1,3 % більше трикутників і на 9–38 викликів більше.
+- Зразки: Varondán, Wikimedia Commons, CC BY-SA 4.0: «Edificio Alberola, Alicante 01», «Edificio Central de Teléfonos, Alicante», «Edificio del Banco Central, Alicante 01», «Edificio Gobierno Militar, Alicante 01», «Edificio La Unión y el Fénix, Alicante 01, 02», «Edificio Baena, Alicante 01», «Edificio Mora-Otero, Alicante 01», «Edificio Codesa, Alicante 01».
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).

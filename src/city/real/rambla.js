@@ -5,12 +5,12 @@ import { Wall, col } from './kit.js';
 
 const ROMA = 'way/266885263', MARIMON = 'way/269008163', CATURLA = 'way/266885262', VITALICIO = 'way/265182125', ADRIATICA = 'way/266881079', BANESTO = 'way/33198098';
 const IRON = col('#23272a'), DARK = col('#191a1b');
-const hole = (u, w, y0, y1, rise = 0, d = 0.28) => ({ u0: u - w / 2, u1: u + w / 2, y0, y1, rise, d });
-const spread = (u0, u1, pitch) => { const n = Math.max(1, Math.round((u1 - u0) / pitch)); return Array.from({ length: n }, (_, i) => u0 + ((u1 - u0) * (i + 0.5)) / n); };
-const crossing = (a, b, c, d) => { const ex = b[0] - a[0], ez = b[1] - a[1], fx = d[0] - c[0], fz = d[1] - c[1], t = ((c[0] - a[0]) * fz - (c[1] - a[1]) * fx) / (ex * fz - ez * fx); return [a[0] + ex * t, a[1] + ez * t]; };
+export const hole = (u, w, y0, y1, rise = 0, d = 0.28) => ({ u0: u - w / 2, u1: u + w / 2, y0, y1, rise, d });
+export const spread = (u0, u1, pitch) => { const n = Math.max(1, Math.round((u1 - u0) / pitch)); return Array.from({ length: n }, (_, i) => u0 + ((u1 - u0) * (i + 0.5)) / n); };
+export const crossing = (a, b, c, d) => { const ex = b[0] - a[0], ez = b[1] - a[1], fx = d[0] - c[0], fz = d[1] - c[1], t = ((c[0] - a[0]) * fz - (c[1] - a[1]) * fx) / (ex * fz - ez * fx); return [a[0] + ex * t, a[1] + ez * t]; };
 
 // a wall along two streets with a round corner between them: A, C (the corner), B from left to right as seen from outside
-class CornerWall extends Wall {
+export class CornerWall extends Wall {
   constructor(k, A, C, B, R, base, off = 0) {
     super(k, { a: A, b: C }, base); const l1 = this.L, d1 = this.dir, l2 = Math.hypot(B[0] - C[0], B[1] - C[1]), d2 = [(B[0] - C[0]) / l2, (B[1] - C[1]) / l2], n1 = this.n, n2 = [-d2[1], d2[0]]; let a1 = Math.atan2(n1[1], n1[0]), a2 = Math.atan2(n2[1], n2[0]); while (a2 - a1 > Math.PI) a2 -= 2 * Math.PI; while (a2 - a1 < -Math.PI) a2 += 2 * Math.PI;
     const t = R * Math.tan(Math.abs(a2 - a1) / 2), s = l1 - t, e = s + R * Math.abs(a2 - a1); Object.assign(this, { round: true, A, d1, d2, n1, n2, a1, a2, R, off, c0: s, c1: e, mid: (s + e) / 2, L: e + l2 - t, cc: [A[0] + d1[0] * s - n1[0] * R, A[1] + d1[1] * s - n1[1] * R], E: [C[0] + d2[0] * t, C[1] + d2[1] * t] });
@@ -21,16 +21,16 @@ class CornerWall extends Wall {
   shift(off) { const w = Object.assign(Object.create(CornerWall.prototype), this); w.off = off; return w; }
 }
 // openings are collected first, then the wall is laid round them in bands of colour
-class Front {
+export class Front {
   constructor(W) { this.W = W; this.hs = []; this.win = []; }
   open(h) { this.hs.push(h); return h; }
   window(u, w, y0, y1, o) { const h = this.open(hole(u, w, y0, y1, o.rise || 0, o.d ?? 0.28)); this.win.push([h, o]); return h; }
   lay(u0, u1, bands) { for (const [y0, y1, mat, c] of bands) this.W.holes(mat, u0, u1, y0, y1, this.hs.filter((h) => h.y0 >= y0 - 1e-3 && h.y1 <= y1 + 1e-3 && h.u0 >= u0 - 1e-3 && h.u1 <= u1 + 1e-3), c); for (const [h, o] of this.win) this.W.window(h, o); this.win = []; }
 }
 // a shop window or a dark roller shutter behind an opening of the ground floor
-const shop = (k, F, u, w, y1, i, c = DARK) => { const W = F.W, h = F.open(hole(u, w, 0, y1, 0, 0.4)); if (k.lite) { W.rect('vertex', h.u0, h.u1, 0, y1, 0.03, DARK); return; } const e = 0.004, q = i % 5; W.image('room', h.u0, h.u1, 0.35, y1, -0.39, q === 4 ? [e, e, 0.25 - e, 0.5 - e] : [q / 4 + e, 0.5 + e, (q + 1) / 4 - e, 1 - e]); W.box('vertex', h.u0, h.u1, 0, 0.36, -0.4, -0.3, c); for (const t of [0, 0.5, 1]) W.rect('vertex', h.u0 + (w - 0.09) * t, h.u0 + (w - 0.09) * t + 0.09, 0.35, y1, -0.33, c); W.rect('vertex', h.u0, h.u1, y1 - 0.75, y1 - 0.67, -0.33, c); };
-const closeEnds = (W, u0, u1, y0, y1, d, mat, c) => { W.side(mat, u0, y0, y1, -d, 0, -1, c); W.side(mat, u1, y0, y1, -d, 0, 1, c); };
-const slab = (W, u0, u1, y, z, t, c, mat = 'trim') => { W.rect(mat, u0, u1, y - t, y, z, c); W.flat(mat, u0, u1, y, 0, z, 1, c); W.flat(mat, u0, u1, y - t, 0, z, -1, c.clone().multiplyScalar(0.75)); W.side(mat, u0, y - t, y, 0, z, -1, c); W.side(mat, u1, y - t, y, 0, z, 1, c); };
+export const shop = (k, F, u, w, y1, i, c = DARK) => { const W = F.W, h = F.open(hole(u, w, 0, y1, 0, 0.4)); if (k.lite) { W.rect('vertex', h.u0, h.u1, 0, y1, 0.03, DARK); return; } const e = 0.004, q = i % 5; W.image('room', h.u0, h.u1, 0.35, y1, -0.39, q === 4 ? [e, e, 0.25 - e, 0.5 - e] : [q / 4 + e, 0.5 + e, (q + 1) / 4 - e, 1 - e]); W.box('vertex', h.u0, h.u1, 0, 0.36, -0.4, -0.3, c); for (const t of [0, 0.5, 1]) W.rect('vertex', h.u0 + (w - 0.09) * t, h.u0 + (w - 0.09) * t + 0.09, 0.35, y1, -0.33, c); W.rect('vertex', h.u0, h.u1, y1 - 0.75, y1 - 0.67, -0.33, c); };
+export const closeEnds = (W, u0, u1, y0, y1, d, mat, c) => { W.side(mat, u0, y0, y1, -d, 0, -1, c); W.side(mat, u1, y0, y1, -d, 0, 1, c); };
+export const slab = (W, u0, u1, y, z, t, c, mat = 'trim') => { W.rect(mat, u0, u1, y - t, y, z, c); W.flat(mat, u0, u1, y, 0, z, 1, c); W.flat(mat, u0, u1, y - t, 0, z, -1, c.clone().multiplyScalar(0.75)); W.side(mat, u0, y - t, y, 0, z, -1, c); W.side(mat, u1, y - t, y, 0, z, 1, c); };
 
 // where each house turns its corner (indices of the outline) and how round it is
 const PLAN = { [ROMA]: [8, 7, 4, 3, 4.6], [MARIMON]: [0, 14, 11, 10, 3.6], [CATURLA]: [7, 6, 6, 5, 0.05], [VITALICIO]: [5, 4, 1, 0, 4.2], [ADRIATICA]: [10, 9, 6, 5, 5.6], [BANESTO]: [12, 11, 6, 5, 4.0] };
