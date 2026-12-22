@@ -1,0 +1,9 @@
+// The live-race server (server/room.js) and a test copy of the game on one address. See docs/live-server.md. The public game stays on GitHub Pages.
+{
+  "name": "crazy-tuk",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/live/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room"] }]
+}

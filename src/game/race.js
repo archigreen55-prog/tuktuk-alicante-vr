@@ -20,7 +20,7 @@ export const RACE = {
   gridTime: 2.6,                // s in which the rivals leave their places of the grid for their own line
 };
 // places on the grid relative to the player, [m to the right, m ahead]
-const GRID = [[1.5, 4.2], [-1.5, 7.6], [1.5, 11]];
+export const GRID = [[1.5, 4.2], [-1.5, 7.6], [1.5, 11]];
 
 // The road of the race as a polyline with its length: how far along it somebody is
 export class RaceLine {
@@ -54,29 +54,30 @@ export class RaceLine {
 const clamp = (v, m) => Math.max(-m, Math.min(m, v));
 
 export class Race {
-  // rivals: [{ name, style, ups, pts, time, kind: 'bot' | 'friend' }]; free(x, z): no wall there (for the side steps)
+  // rivals: [{ name, style, ups, pts, time, kind: 'bot' | 'friend' }] or, in a live room, [{ name, style, id, kind: 'live', remote() -> state | null }]; free(x, z): no wall there (for the side steps)
   constructor(run, line, rivals, { difficulty = 'normal', free = () => true, name = '' } = {}) {
     this.run = run; this.line = line; this.free = free; this.name = name; this.s = 0; this.events = []; this.push = null; this.tip = new Tip(CONTACT.playerGain); this.knocks = 0;
     const pace = RACE.levels[difficulty] || 1; let place = 0; this.attackEvery = RACE.attack[difficulty] || 0;
     this.rivals = rivals.map((r) => {
+      if (r.kind === 'live') return { ...r, bot: false, live: true, tip: { phi: 0 }, s: 0, x: 0, z: 0, h: 0, v: 0, vx: 0, vz: 0, w: 0, seen: false, finished: null, gone: false, byMe: 0, hitWait: 0, own: 0 };
       let prev = 0; const prog = r.pts.map((p) => (prev = Math.max(prev, line.follow(p[0], p[1], prev))));   // the progress of every sample, once
       const bot = r.kind === 'bot', grid = GRID[place++ % GRID.length];
       // a, va: m and m/s to the right of the line; yo, w: the turn away from it; mul: share of the recording's speed; loose: s of sliding after a knock
       return { ...r, bot, prog, base: bot ? pace : 1, t: 0, a: 0, va: 0, yo: 0, w: 0, rate: 0, mul: 1, loose: 0, tip: new Tip(), grid, s: 0, x: 0, z: 0, h: 0, v: 0, vx: 0, vz: 0, finished: null, roll: 0,
         wait: 3 + this.attackEvery * (0.5 + place * 0.4), attack: 0, byMe: 0, cut: 0, cutWait: 0, hitWait: 0 };
     });
-    for (const r of this.rivals) this.place(r, 0, null);
+    for (const r of this.rivals) if (!r.live) this.place(r, 0, null);
   }
-  get total() { return this.rivals.length + 1; }
+  get total() { return this.rivals.filter((r) => !r.gone).length + 1; }
   // the player's place now
   get position() {
     if (this.result) return this.result.place;
-    return 1 + this.rivals.filter((r) => r.finished != null || r.s > this.s).length;
+    return 1 + this.rivals.filter((r) => !r.gone && (r.finished != null || r.s > this.s)).length;
   }
   // metres to the rival ahead (or, for the leader, to the one behind): { name, m, ahead }
   get gap() {
     let a = null, b = null;
-    for (const r of this.rivals) { if (r.finished != null) continue; if (r.s > this.s) { if (!a || r.s < a.s) a = r; } else if (!b || r.s > b.s) b = r; }
+    for (const r of this.rivals) { if (r.finished != null || r.gone) continue; if (r.s > this.s) { if (!a || r.s < a.s) a = r; } else if (!b || r.s > b.s) b = r; }
     const r = a || b; return r ? { name: r.name, m: Math.abs(r.s - this.s), ahead: !!a } : null;
   }
   // the bot's own driving for this frame: round the ones in front, back to the line, now and then a push at the player
@@ -133,14 +134,33 @@ export class Race {
       r.x -= n * r.roll; r.z -= c * r.roll; r.v = r.out;
     }
   }
+  // a player of the live room: where its phone says it is, eased over the jumps between two messages
+  follow(r, dt) {
+    const q = r.remote(); if (!q) return;
+    if (!r.seen || Math.hypot(q.x - r.x, q.z - r.z) > 8) { r.seen = true; r.x = q.x; r.z = q.z; r.h = q.h; r.tip.phi = q.phi; }
+    const k = 1 - Math.exp(-dt * 14), dh = q.h - r.h;
+    r.x += q.vx * dt; r.z += q.vz * dt; r.x += (q.x - r.x) * k; r.z += (q.z - r.z) * k; r.h += Math.atan2(Math.sin(dh), Math.cos(dh)) * k; r.tip.phi += (q.phi - r.tip.phi) * k; if (Math.abs(r.tip.phi) < 0.01) r.tip.phi = 0;
+    r.vx = q.vx; r.vz = q.vz; r.w = q.w; r.v = Math.hypot(q.vx, q.vz); r.s = q.done ? this.line.total : q.s; r.nitro = q.nitro; r.lost = q.lost;
+    const fell = q.down && !r.down; r.down = q.down; r.byMe = Math.max(0, r.byMe - dt); r.hitWait = Math.max(0, r.hitWait - dt); r.own = Math.max(0, r.own - dt);
+    if (q.done && r.finished == null) r.finished = this.run.clock;
+    if (fell) { const mine = r.byMe > 0 && !this.run.done; if (mine) { this.knocks++; r.byMe = 0; } this.events.push({ type: 'fell', name: r.name, mine, nitro: mine ? RACE.knockNitro : 0, x: r.x, z: r.z }); }
+  }
+  // the other phone felt a knock with this player: take its half, unless this phone has just worked out the same knock itself
+  struck(id, d, me) {
+    const r = this.rivals.find((x) => x.live && x.id === id); if (!r || r.own > 0 || this.run.done || this.run.state === 'ready') return null;
+    r.own = 0.35; this.tip.kick(d.vx * Math.cos(me.heading) - d.vz * Math.sin(me.heading));
+    return { hit: { type: 'hit', name: r.name, closing: Math.hypot(d.vx, d.vz) * 1.4, nitro: 0, x: (r.x + me.x) / 2, z: (r.z + me.z) / 2 }, push: { vx: d.vx, vz: d.vz, w: d.w, x: 0, z: 0 } };
+  }
   // after run.update(); me: { x, z, vx, vz, heading, spin?, nitro? } (the physics). Fills `events` (for the texts and sounds: hit, cut, wall, fell, rose)
   // and `push`: what the contacts do to the player, { vx, vz, w, x, z }, or null
   update(dt, me) {
     this.events = []; this.push = null;
-    const run = this.run; if (run.state === 'ready') return;
+    const run = this.run; for (const r of this.rivals) if (r.live && !r.gone) this.follow(r, dt);
+    if (run.state === 'ready') return;
     if (!run.done) this.s = this.line.follow(me.x, me.z, this.s, run.next < this.line.gateS.length ? this.line.gateS[run.next] : this.line.total);
     const P = { x: me.x, z: me.z, h: me.heading, vx: me.vx, vz: me.vz, w: me.spin || 0 };
     for (const r of this.rivals) {
+      if (r.live) continue;
       const gap = r.s - this.s, R = RACE.rubber;
       r.rate = (r.bot && !run.done ? r.base * (1 - Math.max(-R.fast, Math.min(R.slow, gap / R.gap * R.slow))) : r.base) * r.mul;
       r.t += dt * r.rate; this.place(r, dt, P);
@@ -152,17 +172,17 @@ export class Race {
     }
     if (run.done) return;
     const st = this.tip.update(dt, (me.yawRate || 0) * (me.forwardSpeed || 0), Math.hypot(me.vx, me.vz)); if (st) this.events.push({ type: st, me: true, x: me.x, z: me.z });
-    const solid = this.rivals.filter((r) => r.bot && r.finished == null);
-    for (let i = 0; i < solid.length; i++) { this.meet(P, solid[i], me); for (let j = i + 1; j < solid.length; j++) this.meet(solid[i], solid[j], me); }
+    const solid = this.rivals.filter((r) => (r.bot || (r.live && r.seen && !r.gone && !r.lost)) && r.finished == null);
+    for (let i = 0; i < solid.length; i++) { this.meet(P, solid[i], me); if (solid[i].bot) for (let j = i + 1; j < solid.length; j++) this.meet(solid[i], solid[j], me); }
   }
   // a: the player (P) or a bot, b: a bot
   meet(a, b, me) {
     const c = touching(a, b); if (!c) return;
     const mine = !('bot' in a), half = c.depth * 0.5;
-    this.shift(b, -c.nx * half, -c.nz * half);
+    if (!b.live) this.shift(b, -c.nx * half, -c.nz * half);
     if (mine) { a.x += c.nx * half; a.z += c.nz * half; this.push = this.push || { vx: 0, vz: 0, w: 0, x: 0, z: 0 }; this.push.x += c.nx * half; this.push.z += c.nz * half; } else this.shift(a, c.nx * half, c.nz * half);
-    const K = knock(a, b, c, { aNitro: mine && !!(me.nitro && me.nitro.active) }); if (!K) return;
-    this.give(b, K.b);
+    const K = knock(a, b, c, { aNitro: mine && !!(me.nitro && me.nitro.active), bNitro: !!b.live && b.nitro }); if (!K) return;
+    if (b.live) { if (b.own > 0) return; b.own = 0.35; if (this.onKnock) this.onKnock(b.id, K.b); } else this.give(b, K.b);
     if (!mine) { this.give(a, K.a); return; }
     for (const k of ['vx', 'vz', 'w']) { a[k] += K.a[k]; this.push[k] += K.a[k]; }
     this.tip.kick(K.a.vx * Math.cos(a.h) - K.a.vz * Math.sin(a.h)); b.byMe = 2.5;
@@ -179,10 +199,10 @@ export class Race {
   // the player crossed the finish: the table, the rivals still on the road with the time their recording needs
   finish() {
     const missed = this.run.result.missed, time = this.run.clock + missed * RACE.missPenalty;
-    const rows = [{ me: true, name: this.name, time, missed }, ...this.rivals.map((r) => ({ name: r.name, kind: r.kind,
+    const rows = [{ me: true, name: this.name, time, missed }, ...this.rivals.filter((r) => !r.live).map((r) => ({ name: r.name, kind: r.kind,
       time: r.bot ? (r.finished ?? this.run.clock + Math.max(0, (r.pts.length - 1) * STEP - r.t) / r.base) : r.time }))].sort((a, b) => a.time - b.time);
     const place = rows.findIndex((r) => r.me) + 1, friend = this.rivals.find((r) => r.kind === 'friend');
-    const prize = (friend ? (time < friend.time ? RACE.challengePrize : 0) : RACE.prize[place - 1] || 0) + this.knocks * RACE.knockPrize;
+    const live = this.rivals.some((r) => r.live), prize = (friend ? (time < friend.time ? RACE.challengePrize : 0) : RACE.prize[place - 1] || 0) * (live ? 0 : 1) + this.knocks * RACE.knockPrize;   // live: the room pays the place when everybody is in
     return (this.result = { rows, place, time, missed, prize, knocks: this.knocks, friend: friend ? { name: friend.name, time: friend.time, won: time < friend.time } : null });
   }
 }

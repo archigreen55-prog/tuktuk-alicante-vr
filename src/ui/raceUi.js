@@ -24,6 +24,7 @@ const CSS = `
 .gr .body { flex: 1; overflow-y: auto; padding: 0 14px 14px; touch-action: pan-y; overscroll-behavior: contain; } .gr h3 { margin: 12px 0 6px; font-size: 14px; color: #cfe3f5; font-weight: 600; }
 .gr .sw { display: flex; flex-wrap: wrap; gap: 8px; } .gr .sw button { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .3); } .gr .sw button.on { border-color: #fff; box-shadow: 0 0 0 3px #ffd166; }
 .gr .up { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .12); } .gr .up b { font-size: 16px; } .gr .up i { font-style: normal; color: #ffd166; letter-spacing: 3px; } .gr .up small { color: #9fb3c8; font-size: 13px; } .gr .up button { grid-column: 2; grid-row: 1 / 3; min-width: 96px; }
+.rs .code { font: 900 46px/1.1 ui-monospace, monospace; letter-spacing: 8px; color: #ffd166; user-select: text; } .rs .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(255, 255, 255, .5); } .rs .join { display: flex; gap: 10px; align-items: stretch; } .rs .join input { width: 130px; text-transform: uppercase; letter-spacing: 4px; font-weight: 800; }
 .rc-ban { display: none; pointer-events: auto; padding: 8px 14px; border-radius: 14px; background: rgba(10, 14, 20, .82); color: #fff; font: 700 15px/1.3 system-ui, sans-serif; align-items: center; gap: 12px; } .rc-ban.on { display: flex; } .rc-ban button { font: 800 15px system-ui, sans-serif; min-height: 42px; padding: 6px 16px; border: 0; border-radius: 10px; background: #ffd166; color: #222; cursor: pointer; }
 @media (orientation: portrait) { .gr { left: 0; top: 44%; width: auto; } }
 `;
@@ -37,12 +38,16 @@ export function createRaceUi(api) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const hud = el('div', 'rh', null, document.body), pos = el('div', 'rh-pos', '', hud), gap = el('div', 'rh-gap', '', hud);
   const sheet = el('div', 'rs', null, document.body), panel = el('div', 'gr', null, document.body), G = api.garage;
-  let posKey = '';
+  let posKey = '', view = '';   // view: what the sheet shows: 'menu' | 'lobby' | 'result' | 'live'
   const card = () => { sheet.textContent = ''; sheet.classList.add('on'); sheet.scrollTop = 0; return el('div', 'card', null, sheet); };
   const btn = (parent, text, fn, main) => { const b = el('button', main ? 'main' : null, text, parent); b.type = 'button'; b.addEventListener('click', fn); return b; };
   const seg = (parent, list, cur, fn) => { const s = el('div', 'seg', null, parent); for (const [id, name] of list) { const b = btn(s, name, () => { fn(id); for (const q of s.children) q.classList.toggle('on', q === b); }); b.classList.toggle('on', id === cur); } return s; };
   const nameField = (parent) => { const i = el('input', null, null, parent); i.maxLength = NAME_MAX; i.placeholder = t('race.namePh'); i.value = G.name; i.autocomplete = 'off'; i.setAttribute('aria-label', t('race.name')); i.addEventListener('input', () => { G.name = cleanName(i.value); G.save(); api.onStyle(); }); return i; };
-  const close = () => sheet.classList.remove('on');
+  const close = () => { sheet.classList.remove('on'); view = ''; };
+  const shareTo = (parent, note, share, done) => async () => {
+    const out = await share(); if (out === 'shared') return; note.textContent = t(out === 'copied' ? done : 'race.copyByHand');
+    if (out !== 'copied') { const i = el('input', null, null, parent); i.readOnly = true; i.value = out; i.focus(); i.select(); }
+  };
 
   const ui = {
     hud(on) { hud.classList.toggle('on', !!on); },
@@ -53,6 +58,7 @@ export function createRaceUi(api) {
     },
     // r: Race.finish(); info: { title, tips, best (s | null), record }
     result(r, info) {
+      view = 'result';
       const c = card(), h = el('h2', null, null, c); el('span', null, t('race.finish'), h); el('small', null, info.title, h);
       el('div', 'place', t('race.place', { n: r.place, m: r.rows.length }) + (r.place === 1 ? ' 🏆' : ''), c);
       if (r.friend) el('div', 'duel', t(r.friend.won ? 'race.won' : 'race.lost', { n: r.friend.name, s: Math.abs(r.friend.time - r.time).toFixed(1) }), c);
@@ -60,23 +66,50 @@ export function createRaceUi(api) {
       const ol = el('ol', null, null, c);
       r.rows.forEach((row, i) => { const li = el('li', row.me ? 'me' : null, null, ol); el('span', null, String(i + 1), li); el('span', null, (row.me ? row.name || t('race.you') : row.name) + (row.missed ? ` · ${t('race.missed', { n: row.missed, s: row.missed * 10 })}` : ''), li); el('b', null, fmtRace(row.time), li); });
       const b = el('div', 'btns', null, c), note = el('div', 'note', t('race.shareNote'), c);
-      btn(b, t('race.share'), async () => {
-        const out = await api.share(); if (out === 'shared') return;
-        note.textContent = t(out === 'copied' ? 'race.copied' : 'race.copyByHand');
-        if (out !== 'copied') { const i = el('input', null, null, c); i.readOnly = true; i.value = out; i.focus(); i.select(); }
-      }, true);
+      btn(b, t('race.share'), shareTo(c, note, api.share, 'race.copied'), true);
       btn(b, t('race.again'), () => { close(); api.again(); }); btn(b, t('race.rematch'), () => { close(); api.rematch(); });
       btn(b, t('garage.title'), () => { close(); api.home(); ui.openGarage(); }); btn(b, t('race.menu'), () => { close(); api.home(); });
     },
-    openMenu() {
-      const c = card(), h = el('h2', null, null, c); el('span', null, t('race.title'), h); btn(h, '✕', close);
+    // the table of a live race: rows [{ me, name, time | null, missed, off }]; final: everybody is in
+    liveResult(r) {
+      const c = card(), h = el('h2', null, null, c); view = 'live'; el('span', null, t('race.finish'), h); el('small', null, r.title, h);
+      el('div', 'place', t(r.final ? 'race.place' : 'live.placeNow', { n: r.place, m: r.rows.length }) + (r.final && r.place === 1 ? ' 🏆' : ''), c);
+      el('div', 'money', t('race.earned', { v: euro(r.prize + r.tips), p: euro(r.prize), t: euro(r.tips) }) + (r.record ? ' · ' + t('race.record') : ''), c);
+      const ol = el('ol', null, null, c);
+      r.rows.forEach((row, i) => { const li = el('li', row.me ? 'me' : null, null, ol); el('span', null, row.time == null ? '…' : String(i + 1), li); el('span', null, (row.me ? row.name || t('race.you') : row.name) + (row.missed ? ` · ${t('race.missed', { n: row.missed, s: row.missed * 10 })}` : ''), li); el('b', null, row.time != null ? fmtRace(row.time) : t(row.off ? 'live.gone' : r.final ? 'live.dnf' : 'live.driving'), li); });
+      btn(el('div', 'btns', null, c), t('live.back'), () => { close(); api.live.back(); }, true);
+    },
+    // the room before a race; again: only redraw it when it is open
+    lobby(again = false) {
+      if (again && view !== 'lobby') return;
+      const L = api.live, room = L.room, v = room && room.view, c = card(), h = el('h2', null, null, c); view = 'lobby'; el('span', null, t('live.room'), h); btn(h, '✕', () => { close(); L.leave(); });
+      if (!v) { el('div', 'note', t('live.connecting'), c); return; }
+      const me = v.players.find((p) => p.id === room.you) || {}, on = v.players.filter((p) => !p.off).length;
+      const top = el('div', 'btns', null, c); el('div', 'code', room.code, top); const note = el('div', 'note', t(room.open ? 'live.codeNote' : 'live.reconnect'), c); btn(top, t('live.invite'), shareTo(c, note, L.share, 'live.copied'), on < 2);
+      const ol = el('ol', null, null, c);
+      for (const p of v.players) { const li = el('li', p === me ? 'me' : null, null, ol), dot = el('span', 'dot', null, li); dot.style.background = `#${STYLE.body[p.style.body][1].toString(16).padStart(6, '0')}`; el('span', null, L.name(p) + (p === me ? ` (${t('live.you')})` : '') + (p.id === v.host ? ` · ${t('live.host')}` : ''), li); el('b', null, p.off ? t('live.away') : v.state === 'race' && p.in && p.time == null ? t('live.driving') : p.time != null ? fmtRace(p.time) : '', li); }
+      if (!G.name) { el('label', 'row', t('race.name'), c); const i = el('input', null, null, c); i.maxLength = NAME_MAX; i.placeholder = t('race.namePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('race.name')); i.addEventListener('change', () => { G.name = cleanName(i.value); G.save(); api.onStyle(); }); }   // told on leaving the field: the room's answer redraws the card
+      if (room.isHost) { el('label', 'row', t('race.track'), c); seg(c, api.tracks(), v.track, (id) => room.say({ t: 'track', id })); } else el('label', 'row', `${t('race.track')}: ${(api.tracks().find(([id]) => id === v.track) || [, ''])[1]}`, c);
+      const b = el('div', 'btns', null, c);
+      if (v.state === 'race') el('div', 'note', t('live.wait'), c);
+      else if (room.isHost) { const go = btn(b, t('race.start'), () => { go.disabled = true; room.say({ t: 'go' }); }, true); go.disabled = on < 2; if (on < 2) el('div', 'note', t('live.alone'), c); }
+      else el('div', 'note', t('live.hostStarts', { n: L.name(v.players.find((p) => p.id === v.host) || {}) }), c);
+    },
+    get lobbyOpen() { return view === 'lobby' && ui.sheetOpen; }, get resultOpen() { return view === 'live' && ui.sheetOpen; },
+    openMenu(why = null) {
+      const c = card(), h = el('h2', null, null, c); view = 'menu'; el('span', null, t('race.title'), h); btn(h, '✕', close);
+      if (api.live.on) {
+        el('label', 'row', t('live.title'), c); const j = el('div', 'join', null, c); btn(j, t('live.create'), () => api.live.open(null), true);
+        const i = el('input', null, null, j); i.placeholder = t('live.codePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('live.codePh')); i.setAttribute('autocapitalize', 'characters'); const go = btn(j, t('live.join'), () => { const k = api.live.parse(i.value); if (k) api.live.open(k); }); go.disabled = true; i.addEventListener('input', () => { go.disabled = !api.live.parse(i.value); });
+        el('label', 'row', t('live.solo'), c);
+      }
       el('label', 'row', t('race.track'), c); seg(c, api.tracks(), api.track(), api.setTrack);
       el('label', 'row', t('race.rivals'), c); seg(c, ['easy', 'normal', 'hard'].map((k) => [k, t('race.' + k)]), api.difficulty(), api.setDifficulty);
       el('label', 'row', t('race.name'), c); nameField(c);
       const b = el('div', 'btns', null, c); btn(b, t('race.start'), () => { close(); api.start(); }, true);
       el('label', 'row', t('race.paste'), c); const i = el('input', null, null, c); i.placeholder = t('race.pastePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('race.paste')); const out = el('div', 'btns', null, c);
       i.addEventListener('input', () => { out.textContent = ''; if (!i.value.trim()) return; const g = api.challenge(i.value); if (g) btn(out, t('race.accept', { n: g.name || '?', s: fmtRace(g.time) }), () => { close(); api.startChallenge(g); }, true); else el('div', 'note', t('race.badLink'), out); });
-      el('div', 'note', t('race.how'), c);
+      el('div', 'note', t('race.how'), c); if (why) el('div', 'note', t('live.end.' + why), c.insertBefore(el('div'), h.nextSibling)).style.color = '#ff9f7a';
     },
     openGarage() { panel.classList.add('on'); drawGarage(); api.onGarage(true); },
     closeGarage() { panel.classList.remove('on'); api.onGarage(false); },
@@ -84,8 +117,8 @@ export function createRaceUi(api) {
     close() { close(); if (ui.garageOpen) ui.closeGarage(); },
     // the line on the title screen when the page was opened from a challenge link
     banner(parent, before) {
-      const b = el('div', 'rc-ban'); parent.insertBefore(b, before); const txt = el('span', null, '', b), go = btn(b, '', () => { const g = api.pending(); if (g) api.startChallenge(g); });
-      const draw = () => { const g = api.pending(); b.classList.toggle('on', !!g); if (g) { txt.textContent = t('race.invite', { n: g.name || '?', tr: (api.tracks().find(([id]) => id === g.track) || [, ''])[1], s: fmtRace(g.time) }); go.textContent = t('race.take'); } };
+      const b = el('div', 'rc-ban'); parent.insertBefore(b, before); const txt = el('span', null, '', b), go = btn(b, '', () => { const k = api.live.code, g = api.pending(); if (k) { api.live.open(k); draw(); } else if (g) api.startChallenge(g); });
+      const draw = () => { const g = api.pending(), k = api.live.code; b.classList.toggle('on', !!(g || k)); if (k) { txt.textContent = t('live.invited', { c: k }); go.textContent = t('live.join'); } else if (g) { txt.textContent = t('race.invite', { n: g.name || '?', tr: (api.tracks().find(([id]) => id === g.track) || [, ''])[1], s: fmtRace(g.time) }); go.textContent = t('race.take'); } };
       addEventListener('tuktuk-lang', draw); draw(); return draw;
     },
   };

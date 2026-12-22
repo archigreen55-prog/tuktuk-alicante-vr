@@ -31,7 +31,8 @@ export class Rivals {
   update(dt, cam) {
     const G = this.groundY;
     for (const c of this.cars) {
-      const { r } = c, n = Math.sin(r.h), k = Math.cos(r.h), y = G(r.x, r.z);
+      const { r } = c; if (r.live && (!r.seen || r.gone)) { c.tuk.group.visible = false; continue; }
+      const n = Math.sin(r.h), k = Math.cos(r.h), y = G(r.x, r.z);
       const pitch = Math.max(-0.21, Math.min(0.21, Math.atan2(G(r.x - n * 1.1, r.z - k * 1.1) - G(r.x + n * 1.5, r.z + k * 1.5), 2.6)));
       const roll = Math.max(-0.09, Math.min(0.09, Math.atan2(G(r.x - k * 0.62, r.z + n * 0.62) - G(r.x + k * 0.62, r.z - n * 0.62), 1.24)));
       const f = c.first ? 1 : 1 - Math.exp(-dt / 0.2); c.first = false;
