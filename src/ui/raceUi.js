@@ -1,7 +1,7 @@
 // The screens of the races and the garage (0.21.0), plain HTML over the canvas: the place / gap / time during a race, the result with "challenge a
 // friend", the race menu (track, rivals, a pasted challenge) and the garage panel (main.js turns the camera round the tuk-tuk behind it).
 import { t } from '../i18n.js';
-import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, CLASSES, NAME_MAX, cleanName } from '../vehicle/style.js';
+import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, CLASSES, NAME_MAX, cleanName, CAR_PRICE } from '../vehicle/style.js';
 
 const CSS = `
 .rh { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; } .rh.on { display: block; }
@@ -58,6 +58,14 @@ export function createRaceUi(api) {
     const C = CLASSES[G.owned + 1]; if (!C) return;
     const b = btn(el('div', 'btns', null, c), t('cls.buy', { n: t('cls.' + C.id), v: C.nitro, p: euro(C.price) }), () => { if (G.buyClass()) { api.onClass(); redraw(); } }, true); b.disabled = C.price > G.wallet;
     if (b.disabled) el('div', 'note', t('cls.short', { v: euro(C.price - G.wallet) }), c);
+  };
+
+  // the vehicle: tuk-tuk, monster, sleigh; a locked one gets a button with its price
+  const carRow = (c) => {
+    const name = (i) => t('garage.car.' + STYLE.car[i][0]); el('h3', null, t('garage.car'), c);
+    seg(c, STYLE.car.map((_, i) => [i, `${G.hasCar(i) ? '' : '🔒 '}${name(i)}`]), G.style.car, (i) => { if (G.hasCar(i)) { G.style = { ...G.style, car: i }; G.save(); api.onStyle(); } drawGarage(); });
+    el('div', 'note', t(`garage.car.${STYLE.car[G.style.car][0]}.d`), c);
+    CAR_PRICE.forEach((p, i) => { if (G.hasCar(i)) return; const b = btn(el('div', 'btns', null, c), t('garage.carBuy', { n: name(i), p: euro(p) }), () => { if (G.buyCar(i)) { api.onStyle(); drawGarage(); } }, true); b.disabled = p > G.wallet; });
   };
 
   const ui = {
@@ -165,8 +173,10 @@ export function createRaceUi(api) {
     const keep = panel.querySelector('.body') ? panel.querySelector('.body').scrollTop : 0; panel.textContent = '';
     const h = el('header', null, null, panel); el('span', null, t('garage.title'), h); el('span', null, `${G.wallet} €`, h); btn(h, '✕', () => ui.closeGarage());
     const b = el('div', 'body', null, panel);
-    classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
+    carRow(b); classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
+    const sleigh = STYLE.car[G.style.car][0] === 'sleigh';
     for (const k of STYLE_KEYS) {
+      if (k === 'car' || (sleigh && ['roof', 'topper', 'rims'].includes(k))) continue;   // the sleigh has none of these
       el('h3', null, t('garage.' + k), b); const colours = STYLE[k].every((o) => o.length > 1 || o[0] === 'none');
       const box = el('div', colours ? 'sw' : 'seg', null, b);
       STYLE[k].forEach((o, i) => {

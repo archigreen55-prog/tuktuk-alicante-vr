@@ -139,7 +139,7 @@ export function createTukTuk({ version = '', rival = false } = {}) {
     if (next === car) return; car = next; const s = bodyGeometry(car); geo.dispose(); geo = body.geometry = s.geo; look.setBody(geo, car, LIFT[car]);
     shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0;
     glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
-    api.lift = LIFT[car]; api.car = car;
+    api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
   };
   const api = { group, dashboard, seat, handlebar, setPedal, roll, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name) => { setCar(carName(style)); look.set(style, name); }, get triangles() { return geo.index.count / 3; } };
   return api;
