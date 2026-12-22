@@ -14,7 +14,7 @@ import { Quads, buildingFacades, Axis, levelTerrain, buildStreet, ROAD_HALF, KER
 import { buildProps } from './props.js';
 import { buildPeople } from './people.js';
 import { pairs } from '../geo.js';
-import { dressCity } from './wide.js';
+import { ihash, dressCity } from './wide.js';
 export { applyLooks } from './wide.js';
 import { carvingAtlas } from './carvings.js';
 import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
@@ -54,6 +54,8 @@ export function prepareTerrain(terrain, city) {
   levelLuceros(terrain);
   levelShore(terrain, city);
   levelFort(terrain, city);
+  // the old town between the Rambla and the castle: low houses with tiled roofs, as the aerial pictures show (the map does not know their age)
+  city.buildings.forEach((b, i) => { const [x, z] = b.p; if ((b.s === 0 || b.s === 1) && b.h < 17 && x > 300 && x < 700 && z > -210 && z < 40 && ihash(i, 12, 5) < 0.72) b.s = 2; });
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
 }
@@ -159,7 +161,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const cube = new THREE.WebGLCubeRenderTarget(low ? 512 : 1024, { type: THREE.HalfFloatType, generateMipmaps: false }), eye = new THREE.CubeCamera(1, 4000, cube), skyScene = new THREE.Scene(); skyScene.add(sky); eye.update(renderer, skyScene); sky.geometry.dispose(); sky.material.dispose();
   const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ uniforms: { uSky: { value: cube.texture }, uSun: { value: dir }, uDisc: { value: T.night ? 0 : 1 }, uTint: { value: T === TIMES.day ? new THREE.Vector3(0.62, 0.66, 0.72) : new THREE.Vector3(0.62, 0.3, 0.13) } }, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-    fragmentShader: 'uniform samplerCube uSky; uniform vec3 uSun, uTint; uniform float uDisc; varying vec3 vDir; void main() { vec3 c = textureCube(uSky, vDir).rgb; c *= mix(vec3(1.0), uTint, smoothstep(0.35, 1.7, max(c.r, max(c.g, c.b)))); c += vec3(6.0, 3.4, 1.5) * uDisc * pow(max(dot(normalize(vDir), uSun), 0.0), 2600.0); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
+    fragmentShader: 'uniform samplerCube uSky; uniform vec3 uSun, uTint; uniform float uDisc; varying vec3 vDir; void main() { vec3 c = textureCube(uSky, vDir).rgb; c *= mix(vec3(1.0), uTint, smoothstep(0.35, 1.7, max(c.r, max(c.g, c.b)))); c.g = min(c.g, mix(min(c.r, c.b), max(c.r, c.b), 0.6)); c += vec3(6.0, 3.4, 1.5) * uDisc * pow(max(dot(normalize(vDir), uSun), 0.0), 2600.0); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
   box.name = 'real sky'; box.frustumCulled = false; const skyGroup = new THREE.Group(); skyGroup.renderOrder = 100; skyGroup.add(box); scene.add(skyGroup);
   scene.background = null;
   scene.fog.color.set(T.fog[0]); scene.fog.near = T.fog[1]; scene.fog.far = T.fog[2];

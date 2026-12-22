@@ -40,7 +40,7 @@ export function hasBalcony(style, bi, bay, bw) {
 }
 export const solidParapet = (style, bi) => LOOKS.has(bi) ? !!LOOKS.get(bi).solid : style === 0 && ihash(bi, 5, 5) < 0.4;
 
-export const WALLS = ['#eadfc9', '#e6cfa6', '#d9b48a', '#ece6da', '#d8c4a4', '#dfae8c', '#e9d9b8', '#cfc6b8', '#e8c9a8', '#dcd3c0'].map((h) => new THREE.Color(h));
+export const WALLS = ['#eadfc9', '#e6c183', '#d9b48a', '#f2ede3', '#e2cda9', '#dfa78a', '#f1eadb', '#d3cabd', '#e9c3ae', '#f4f1ea'].map((h) => new THREE.Color(h));
 export const SHUTTERS = ['#6a4a31', '#7b5a3c', '#e8e2d6', '#4d5a49', '#8a7a66', '#d9d2c4'].map((h) => new THREE.Color(h));
 export const wallColor = (style, bi) => (LOOKS.has(bi) ? new THREE.Color(LOOKS.get(bi).wall) : style === 5 ? new THREE.Color('#cdb48c') : style === 2 && ihash(bi, 6, 6) < 0.5 ? new THREE.Color('#efe9dc') : WALLS[Math.min(9, Math.floor(ihash(bi, 7, 7) * 10))].clone());
 
@@ -73,7 +73,8 @@ vec3 facade() {
   if (vWall.z < -0.5) {   // the roof: clay tiles on the old houses, a flat terrace elsewhere
     float r = ihash(bi, 9, 9);
     if (style == 2 || (style == 1 && r < 0.5)) return texture2D(uRoof, vWPos.xz / 3.2).rgb * vec3(1.15, 1.6, 2.0);
-    vec3 c = texture2D(uPlaster, vWPos.xz / 5.0).rgb * uGPlaster; return c * mix(vec3(0.42, 0.24, 0.16), vec3(0.42, 0.39, 0.35), step(0.45, r)) * (0.8 + 0.3 * texture2D(uPlaster, vWPos.xz / 31.0).g / 0.373);
+    vec3 c = texture2D(uPlaster, vWPos.xz / 5.0).rgb * uGPlaster; vec3 t = r < 0.24 ? vec3(0.46, 0.13, 0.09) : r < 0.45 ? vec3(0.50, 0.23, 0.13) : r < 0.60 ? vec3(0.62, 0.42, 0.33) : r < 0.82 ? vec3(0.70, 0.68, 0.64) : r < 0.94 ? vec3(0.44, 0.43, 0.41) : vec3(0.36, 0.41, 0.46);   // red and clay paving of the terraces, pale and grey membranes, sheet metal
+    return c * t * (0.8 + 0.3 * texture2D(uPlaster, vWPos.xz / 31.0).g / 0.373);
   }
   vec3 N = normalize(vWN), T = vec3(N.z, 0.0, -N.x), V = vWPos - cameraPosition; float dist = length(V); V /= dist;
   // does u run to the right (seen from outside) or to the left?

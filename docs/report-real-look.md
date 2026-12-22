@@ -84,6 +84,15 @@
 - У `low` поруч до 1,3 % більше трикутників і на 9–38 викликів більше.
 - Зразки: Varondán, Wikimedia Commons, CC BY-SA 4.0: «Edificio Alberola, Alicante 01», «Edificio Central de Teléfonos, Alicante», «Edificio del Banco Central, Alicante 01», «Edificio Gobierno Militar, Alicante 01», «Edificio La Unión y el Fénix, Alicante 01, 02», «Edificio Baena, Alicante 01», «Edificio Mora-Otero, Alicante 01», «Edificio Codesa, Alicante 01».
 
+## Місця й режими, додані 22.12 увечері
+- Площа Luceros із фонтаном (`luceros.js`), вулиця з грибами (`mushrooms.js`), сходи й площа перед базилікою (`santaMaria.js`), марина (`marina.js`), дахи (`roofs.js`).
+- `?time=evening|navidad|day`; новорічні прикраси в `src/city/xmas/`.
+- Базиліка зсередини (`basilica.js`, вхід пішки через `src/game/indoors.js`), за фото Joanbanjo (CC BY-SA 3.0).
+- Підйом до Santa Bárbara: `docs/report-castle-walk.md`.
+- Вежа Gran Sol (`granSol.js`): мозаїка-сонце, балкони, літери на даху. Мозаїка на східному торці є припущенням.
+- Замок San Fernando (`fort.js`): мури, круглий бастіон, щогли, парк із соснами; за фото Varondán (CC BY-SA 4.0). Висоти, щогли й дерева на око.
+- Старе місто між Рамблою й замком: 72 % низьких будинків мають черепичні дахи. Які саме, обрано випадково, бо карта цього не знає; кольори за виглядом із дрона.
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
