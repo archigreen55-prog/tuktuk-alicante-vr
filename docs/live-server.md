@@ -4,7 +4,7 @@
 
 **Перший запуск (робить власник, у своєму акаунті Cloudflare):** dash.cloudflare.com → Workers & Pages → Create application → GitHub → `tuktuk-alicante-vr`. Назва `crazy-tuk`, команда за замовчуванням `npx wrangler deploy`, далі Save and Deploy. Потім кожне злиття в `main` оновлює сервер саме.
 
-**Увімкнути в публічній грі:** адресу `wss://crazy-tuk.<акаунт>.workers.dev` записати в `data/races/index.json`, поле `live`. Поки воно порожнє, кнопок «Наживо» на github.io немає.
+**Увімкнути в публічній грі:** адресу `wss://crazy-tuk.<акаунт>.workers.dev` записати в `data/races/index.json`, поле `live`. Поки воно порожнє, кнопок «Наживо» на github.io немає. Зараз (22.12.2026) це `wss://crazy-tuk.archigreen55.workers.dev`.
 
 **Ціна (22.12.2026, developers.cloudflare.com/durable-objects/platform/pricing):** безкоштовно 100 000 запитів і 13 000 ГБ·с на день; 20 вхідних повідомлень = 1 запит. Гонка 4 гравців на 3 хв ≈ 430 запитів, тобто близько 230 таких гонок на день. Понад ліміт кімнати перестають працювати до 00:00 UTC, грошей не знімають. Платний тариф від 5 $/міс.
 
