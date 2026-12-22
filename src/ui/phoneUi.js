@@ -67,16 +67,16 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const ui = { started: false, menuOpen: false };
 
   // ---------------------------------------------------------------- toast and summary
-  const toast = el('div', 'ph-toast', '', document.body);
+  const toast = el('div', 'ph-toast', '', document.body), say = (on) => { toast.style.display = on ? 'block' : 'none'; document.documentElement.classList.toggle('ph-msg', on); };
   const sum = el('div', 'ph-sum', null, document.body);
   const newTourBtn = tx(el('button', 'ph-btn main', '', sum), () => t('ph.newTour')), freeBtn = tx(el('button', 'ph-btn', '', sum), () => t('ph.freeRide'));
   newTourBtn.addEventListener('click', () => api.newTour()); freeBtn.addEventListener('click', () => api.freeRide());
   // a message of the UI itself (e.g. why full screen failed); the game's own messages arrive through update()
   let holdUntil = 0, holdTimer = 0;
   const flashToast = (text, ms) => {
-    toast.textContent = text; toast.style.color = '#ffd166'; toast.style.display = 'block';
+    toast.textContent = text; toast.style.color = '#ffd166'; say(true);
     holdUntil = performance.now() + ms; clearTimeout(holdTimer);
-    holdTimer = setTimeout(() => { if (performance.now() >= holdUntil) toast.style.display = 'none'; }, ms + 50);
+    holdTimer = setTimeout(() => { if (performance.now() >= holdUntil) say(false); }, ms + 50);
   };
 
   // ---------------------------------------------------------------- settings rows (start screen and menu share the setters)
@@ -226,8 +226,8 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     // 5 Hz from main: message of the moment and the tour state
     update({ msg, msgColor, panel }) {
       if (pc) return;
-      if (msg) { toast.textContent = msg; toast.style.color = msgColor || '#ffd166'; toast.style.display = 'block'; holdUntil = 0; }
-      else if (toast.style.display === 'block' && performance.now() >= holdUntil) toast.style.display = 'none';
+      if (msg) { toast.textContent = msg; toast.style.color = msgColor || '#ffd166'; say(true); holdUntil = 0; }
+      else if (toast.style.display === 'block' && performance.now() >= holdUntil) say(false);
       const summary = !!(panel && panel.mode === 'summary');
       if (sum.style.display !== (summary ? 'flex' : 'none')) sumBtns(summary);
     },

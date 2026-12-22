@@ -28,11 +28,11 @@ export function createDiagUI(opts) {
   // (kept short: on a phone the minimap of the desktop HUD starts ~200 px from the top)
   const right = opts.side === 'right';
   const SAFE_R = 'max(8px, env(safe-area-inset-right))';
-  const topRow = h('div', `position:fixed;${right ? `right:calc(${SAFE_R} + 164px)` : `left:calc(8px + ${SAFE_L})`};top:8px;display:flex;gap:6px;pointer-events:auto`, null, root);
+  const topRow = h('div', `position:fixed;${right ? `right:${SAFE_R};top:62px` : `left:calc(8px + ${SAFE_L});top:8px`};display:flex;gap:6px;pointer-events:auto`, null, root);
   const toggle = h('button', `${BTN_GHOST};padding:6px 10px;min-height:32px`, 'FPS', topRow);
   const diagBtn = h('button', `${BTN};padding:6px 10px;min-height:32px;display:none`, t('diag.title'), topRow);
   const benchBtn = opts.onBench ? h('button', `${BTN_GHOST};padding:6px 10px;min-height:32px;display:none`, t('diag.bench'), topRow) : null;
-  const widget = h('div', `position:fixed;${right ? `right:${SAFE_R};top:62px` : `left:calc(8px + ${SAFE_L});top:46px`};width:288px;padding:6px 8px;border-radius:10px;background:rgba(16,22,28,.82);color:#fff;pointer-events:none;display:none`, null, root);
+  const widget = h('div', `position:fixed;${right ? `right:${SAFE_R};top:100px` : `left:calc(8px + ${SAFE_L});top:46px`};width:${right ? 236 : 288}px;padding:6px 8px;border-radius:10px;background:rgba(16,22,28,.82);color:#fff;pointer-events:none;display:none`, null, root);
   const l1 = h('div', 'font:700 15px ui-monospace,monospace', '', widget);
   const l2 = h('div', 'font:11px ui-monospace,monospace;color:#cfe3f5;margin-top:1px', '', widget);
   const l3 = h('div', 'font:10px ui-monospace,monospace;color:#9fb3c8;margin-top:1px', '', widget);
