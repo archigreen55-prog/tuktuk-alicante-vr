@@ -51,7 +51,7 @@ const CSS = /* css */ `
 #overlay.ts .ts-mid-btn:disabled { opacity: .45; cursor: default; }
 #overlay.ts .ts-best { margin-top: 4px; padding: 6px 16px; border-radius: 20px; background: rgba(10, 14, 20, .72); font: 700 14px/1.3 system-ui, sans-serif; color: #ffd166; text-align: center; }
 #overlay.ts .ts-under { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; } #overlay.ts .ts-under .ts-best { margin: 0; }
-#overlay.ts .ts-friends { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 22px; background: #58d68d; color: #10261a; font: 800 16px system-ui, sans-serif; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 0 #2f9a5f; } #overlay.ts .ts-friends:disabled { opacity: .45; }
+#overlay.ts .ts-friends { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 22px; background: #58d68d; color: #10261a; font: 800 16px system-ui, sans-serif; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 0 #2f9a5f; } #overlay.ts .ts-friends.second { background: rgba(16, 22, 28, .75); color: #fff; box-shadow: inset 0 0 0 2px #58d68d; } #overlay.ts .ts-friends:disabled { opacity: .45; }
 #overlay.ts .ts-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 4px 14px 9px; font-size: 12px; color: #e3edf7; text-shadow: 0 1px 3px #000; z-index: 1; }
 #overlay.ts .ts-credits { line-height: 1.3; } #overlay.ts .ts-credits button { color: #ffd166; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-shadow: inherit; }
 #overlay.ts .ts-small { display: flex; gap: 14px; align-items: center; white-space: nowrap; }
@@ -142,6 +142,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   const freeBtn = el('button', 'ts-mid-btn', null, side); freeBtn.id = 'freeBtn'; const freeTxt = el('span', null, '', freeBtn); const freeSub = el('small', null, '', freeBtn);
   freeBtn.addEventListener('click', (e) => api.play('free', e));
   const under = el('div', 'ts-under', null, menu), friends = el('button', 'ts-friends', '', under); friends.id = 'friendsBtn'; friends.addEventListener('click', () => api.openFriends());
+  const town = el('button', 'ts-friends', ''); town.id = 'townBtn'; under.insertBefore(town, friends); friends.classList.add('second'); town.addEventListener('click', () => api.openTown());
   const best = el('div', 'ts-best', '', under); best.id = 'best';
   const rotate = el('div', 'ts-rotate', '', menu);
   // bottom bar: the short credits (the full list in a drawer), Settings, Help, the VR button
@@ -164,7 +165,7 @@ export function createTitleScreen({ root, api, isPhone }) {
     if (api.vrButton && api.vrButton.parentNode !== small) small.prepend(api.vrButton);   // the three.js VR button (it exists after the renderer)
     const lv = api.levels(); levelSel.textContent = ''; for (const [id, nm, dis] of levelOptions(lv, api.level())) { const o = new Option(nm, id); o.disabled = !!dis; levelSel.add(o); } levelSel.value = api.level() || '';
     levelTxt.textContent = (lv.find(([id]) => id === levelSel.value) || [, ''])[1];
-    const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = friends.disabled = !has; level.style.display = has ? '' : 'none';
+    const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = town.disabled = friends.disabled = !has; level.style.display = has ? '' : 'none';
   }
   function refreshBest() { best.textContent = api.best ? api.best() : ''; }
   function relabel() {
@@ -173,7 +174,7 @@ export function createTitleScreen({ root, api, isPhone }) {
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
     raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garSub.textContent = t('title.garageSub');
     freeTxt.textContent = '🌴 ' + t('title.free'); freeSub.textContent = t('title.freeSub');
-    friends.textContent = '👥 ' + t('title.friends');
+    town.textContent = '🌍 ' + t('town.title'); friends.textContent = '👥 ' + t('title.friends');
     rotate.textContent = t('title.rotate');
     setBtn.textContent = t('title.settings'); helpBtn.textContent = t('title.help');
     setTitle.textContent = t('title.settings').replace(' ⚙', ''); helpTitle.textContent = t('ph.help'); creditsTitle.textContent = t('title.creditsTitle');

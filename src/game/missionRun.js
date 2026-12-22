@@ -9,8 +9,10 @@ export class MissionRun {
   // room: LiveRoom | LocalRoom; g: what the game lends: { places, title(id), name(player), phys, tourists, rivals, groundY, on(event) }
   // events: { type: 'take' | 'done' | 'mateTake' | 'mateDone' | 'hit' | 'end', ... }
   constructor(room, g) {
-    const v = room.view; this.room = room; this.g = g; this.race = v.race; this.job = -1; this.hold = 0; this.asked = 0; this.over = false; this.shown = null; this.after = 0; this.hud = null;
-    this.state = this.read(v); this.secs = v.mission.secs; this.crew = v.players.filter((p) => p.in);
+    const v = room.view; this.room = room; this.g = g; this.race = v.race; this.job = -1; this.hold = 0; this.asked = 0; this.over = false; this.shown = null; this.after = 0; this.hud = null; this.begin(v);
+  }
+  begin(v) {
+    const { room, g } = this; this.state = this.read(v); this.secs = v.mission.secs; this.crew = v.players.filter((p) => p.in);
     this.mates = this.crew.filter((p) => p.id !== room.you).map((p) => ({ id: p.id, name: g.name(p), style: p.style, kind: 'live', live: true, tip: { phi: 0 }, x: 0, z: 0, h: 0, v: 0, vx: 0, vz: 0, w: 0, seen: false, gone: false, hitWait: 0 }));
     // everybody at the port, one behind the other
     const back = g.places[MISSION.port].back, slot = this.crew.findIndex((p) => p.id === room.you); this.spots = back.map(([x, z, heading]) => ({ x, z, heading })); const s = this.spots[(this.spots.length - 1 - slot + this.spots.length) % this.spots.length];
@@ -30,7 +32,14 @@ export class MissionRun {
 
   // the room told something new
   heard(v) {
-    if (this.over || !v.mission || v.race !== this.race) return; const was = this.state, now = this.state = this.read(v), you = this.room.you, T = this.g.tourists;
+    if (this.over || !v.mission || v.race !== this.race) return; const was = this.state, now = this.state = this.read(v), you = this.room.you;
+    this.changes(was, now);
+    for (const m of this.mates) { const p = v.players.find((x) => x.id === m.id); m.gone = !p || p.off; }
+    if (v.state === 'lobby') { this.over = true; const l = v.last || { done: now.done, secs: this.secs, left: this.left }; this.result = { ...missionResult(l.done, l.secs, l.left), rows: this.crew.map((p) => ({ me: p.id === you, name: this.g.name(p), groups: l.done.filter((d) => d === p.id).length })).sort((a, b) => b.groups - a.groups) }; this.g.on({ type: 'end' }); }
+  }
+  // what the others and the player did since the last word of the room
+  changes(was, now) {
+    const you = this.room.you, T = this.g.tourists;
     now.jobs.forEach((j, i) => {
       const who = this.crew.find((p) => p.id === (now.ride[i] || now.done[i])), name = who ? this.g.name(who) : '';
       if (now.ride[i] && now.ride[i] !== was.ride[i]) {
@@ -41,8 +50,6 @@ export class MissionRun {
         const left = now.left; if (now.done[i] === you) { T.live = false; T.dropOff(this.kerb(j.to).pos); this.shown = null; this.after = 2.6; this.g.on({ type: 'done', to: j.to, left }); } else this.g.on({ type: 'mateDone', name, to: j.to, left });
       }
     });
-    for (const m of this.mates) { const p = v.players.find((x) => x.id === m.id); m.gone = !p || p.off; }
-    if (v.state === 'lobby') { this.over = true; const l = v.last || { done: now.done, secs: this.secs, left: this.left }; this.result = { ...missionResult(l.done, l.secs, l.left), rows: this.crew.map((p) => ({ me: p.id === you, name: this.g.name(p), groups: l.done.filter((d) => d === p.id).length })).sort((a, b) => b.groups - a.groups) }; this.g.on({ type: 'end' }); }
   }
   // two people of group i at the kerb
   group(i) { const k = this.kerb(this.state.jobs[i].from), T = this.g.tourists; T.setup(2, k.pos, k.face, 2); T.live = false; T.visible = true; this.shown = i; }

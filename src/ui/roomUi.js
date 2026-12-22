@@ -33,6 +33,7 @@ export function createRoomUi(api, K) {
   function friends(why = null) {
     const c = K.card(); K.view('friends'); K.head(c, 'friends');
     if (why) el('div', 'note', t('live.end.' + why), c).style.color = '#ff9f7a';
+    { const w = el('div', 'bot', null, c), d = el('div', null, null, w); el('b', null, `🌍 ${t('town.title')}`, d); el('small', null, t(L.on ? 'town.d' : 'town.dBots'), d); btn(w, t('live.join'), () => L.openTown(), true); }
     if (L.on) {
       const g = el('div', 'fr', null, c), a = el('div', 'tile', null, g), b = el('div', 'tile', null, g);
       el('h3', null, t('room.new'), a); el('p', null, t('room.newD'), a); btn(a, t('live.create'), () => L.open(null), true);
@@ -51,7 +52,7 @@ export function createRoomUi(api, K) {
   function lobby(again = false) {
     if (again && K.view() !== 'lobby') return; if (again && naming) { pending = true; return; }
     const keep = again ? K.sheet.scrollTop : 0, room = L.room, v = room && room.view, c = K.card(), h = el('h2', null, null, c); K.view('lobby'); naming = pending = false;
-    el('span', null, t(room && room.local ? 'room.botTitle' : 'live.room'), h); btn(h, '✕', () => { K.close(); L.leave(); friends(); });
+    el('span', null, t(room && room.inTown ? 'town.title' : room && room.local ? 'room.botTitle' : 'live.room'), h); btn(h, '✕', () => { K.close(); L.leave(); friends(); });
     if (!v) { el('div', 'note', t('live.connecting'), c); return; }
     if (v.mode !== undefined && !room.local) { const e = el('div', 'emos'); LIVE.emo.forEach((q, i) => btn(e, q, () => room.say({ t: 'emo', i }))); h.insertBefore(e, h.lastChild); }
     c.classList.add('room'); const me = v.players.find((p) => p.id === room.you) || {}, on = v.players.filter((p) => !p.off), host = room.isHost, modes = v.mode !== undefined, mission = v.mode === 'mission', busy = v.state === 'race';
