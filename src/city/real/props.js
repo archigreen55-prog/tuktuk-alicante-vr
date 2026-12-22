@@ -18,12 +18,12 @@ function tree(seed, cards) {
   const pos = [], nor = [], uv = [], col = [], c0 = V(0, 4.7, 0), m = new THREE.Matrix4(), e = new THREE.Euler();
   blobs.forEach(([c, R], bi) => { for (let i = 0; i < cards; i++) {
     const k = bi * 100 + i, u = r(k + 200) * 2 - 1, a = r(k + 1400) * 6.283, q = Math.sqrt(1 - u * u), rad = R * (0.55 + 0.45 * r(k + 2600)), p = V(c.x + Math.cos(a) * q * rad, c.y + u * rad * 0.8, c.z + Math.sin(a) * q * rad);
-    m.makeRotationFromEuler(e.set((r(k + 3800) - 0.5) * 2.4, r(k + 5000) * 6.283, (r(k + 6200) - 0.5) * 1.2)); const s = (cards < 20 ? 0.68 : 0.55) + r(k + 7400) * 0.28;
+    m.makeRotationFromEuler(e.set((r(k + 3800) - 0.5) * 2.4, r(k + 5000) * 6.283, (r(k + 6200) - 0.5) * 1.2)); const s = (cards < 6 ? 1.02 : cards < 20 ? 0.68 : 0.55) + r(k + 7400) * 0.28;
     const n = p.clone().sub(c0).normalize(); n.y += 0.35; n.normalize(); const ao = 0.42 + 0.58 * Math.min(1, Math.max(0, p.distanceTo(c0) / 2.4)) , tint = ao * (0.85 + 0.3 * r(k + 8600));
     const cs = [[-s, -s], [s, -s], [s, s], [-s, s]].map(([x, y]) => V(x, y, 0).applyMatrix4(m).add(p)), t = [[0, 0], [1, 0], [1, 1], [0, 1]];
     for (const j of [0, 1, 2, 0, 2, 3]) { pos.push(cs[j].x, cs[j].y, cs[j].z); nor.push(n.x, n.y, n.z); uv.push(...t[j]); col.push(tint, tint, tint * 0.95); }
   } });
-  return { wood: merge(wood), leaves: geo(pos, nor, uv, col) };
+  return { wood: merge(cards < 6 ? wood.slice(0, 2) : wood), leaves: geo(pos, nor, uv, col) };
 }
 function geo(pos, nor, uv, col) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; }
 function palm(fronds, seg, plain = 0) {
@@ -76,7 +76,7 @@ function streetLamp() {
   const I = '#3b4043', V = (x, y, z) => new THREE.Vector3(x, y, z);
   return { iron: merge([cyl(0.13, 0.11, 0.9, 0, 0, 0, I, 8), cyl(0.075, 0.05, 6.3, 0, 0.9, 0, I, 7), limb(V(0, 7.15, 0), V(0, 7.6, 1.5), 0.045, 0.035, I, 5), box(0.26, 0.09, 0.66, 0, 7.62, 1.75, I)]), glow: merge([box(0.2, 0.03, 0.5, 0, 7.56, 1.78, '#ffffff')]) };
 }
-export const propGeometry = (low) => ({ trees: [tree(1, low ? 8 : 13)], street: streetLamp(), car: car(), palm: palm(low ? 24 : 40, low ? 4 : 5), palmFar: palm(13, 2, 1) });
+export const propGeometry = (low) => ({ trees: [tree(1, low ? 8 : 13)], treeFar: tree(1, low ? 3 : 5), street: streetLamp(), car: car(), palm: palm(low ? 24 : 40, low ? 4 : 5), palmFar: palm(13, 2, 1) });
 export function buildProps({ axis, H, street, city, mats, roadHalf, kerb, low, keepClear = [] }) {
   const group = new THREE.Group(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), P = new THREE.Vector3(), M = new THREE.Matrix4();
   const place = (geoms, list, name, far) => { for (const [g, mat, shadow = true] of geoms) { if (!list.length) continue; g.computeBoundingSphere(); const store = new Store(list.length), b = g.boundingSphere; list.forEach((l, i) => store.setMatrix(i, M.compose(P.set(l.x, l.y, l.z), q.setFromAxisAngle(Y, l.r || 0), S.setScalar(l.s || 1)))); if (list[0].c && mat === mats.carPaint) store.add('color', 3, (i) => new THREE.Color(list[i].c).toArray());

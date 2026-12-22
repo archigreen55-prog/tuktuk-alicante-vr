@@ -287,7 +287,7 @@ if (realLook) await fetch(`data/house-looks.json?v=${VERSION}`).then((r) => r.js
 const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, skip: realLook ? drawnIds() : null, terrain, rise: realLook, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
 scene.add(cityGroup);
 // distance culling of the chunked meshes (buildings, ground): from the castle the whole city is in view
-const cullable = cityGroup.children.filter((m) => /^(buildings|ground) /.test(m.name)).map((m) => ({ m, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius }));
+const cullable = cityGroup.children.filter((m) => /^(buildings|ground|curb skirts) /.test(m.name)).map((m) => ({ m, far: m.userData.cull || CULL_DIST, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius }));
 const R = city.meta.rect, M = 5; // play-area bounds, a few metres inside the data bbox
 const bounds = { minX: R.minX + M, maxX: R.maxX - M, minZ: R.minZ + M, maxZ: R.maxZ - M };
 const border = buildBorder({ city, bounds, H: groundY }); scene.add(border.group);   // the visible edge of the play area
@@ -1268,7 +1268,7 @@ function frame(now, xrFrame) {
   driver.update(frameDt, { held: { left: bars.leftHeld, right: bars.rightHeld } });
   camera.getWorldPosition(tmpV);
   border.update(tmpV.x, tmpV.z);
-  for (const { m, c: cc, r } of cullable) m.visible = Math.hypot(cc.x - tmpV.x, cc.z - tmpV.z) - r < CULL_DIST;
+  for (const { m, c: cc, r, far } of cullable) m.visible = Math.hypot(cc.x - tmpV.x, cc.z - tmpV.z, far < CULL_DIST ? cc.y - tmpV.y : 0) - r < far;
   const zone = tour ? tour.zone : null;
   if (zone) zone.y = groundY(zone.x, zone.z);
   marker.update(frameDt, zone, tmpV, !!(tour && tour.holdBrake));

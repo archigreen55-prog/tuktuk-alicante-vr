@@ -24,6 +24,7 @@ import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
 import { levelSquare, buildSquare } from './santaMaria.js';
 import { levelLuceros, buildLuceros } from './luceros.js';
+import { buildRoofs } from './roofs.js';
 import { viewPlanes } from './packed.js';
 import { ShadowCache } from './shadowCache.js';
 import { farCell } from '../buildCity.js';
@@ -31,7 +32,7 @@ import { farCell } from '../buildCity.js';
 const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 112], [210, 86], [208, 81], [196, 56], [181, 21], [161, -24], [150, -46]];
 
 const TIMES = {
-  evening: { sun: [-0.7, 0.27, 0.5], color: 0xff9d55, power: 6.5, hemi: [0xe0c4b8, 0x9a7658, 1.0], env: 0.8, fog: [0xd9a48c, 160, 1100], exposure: 0.92, windows: 1.5, shops: 1.35, sea: 0x7fa6b8, lamps: 5, sky: { turbidity: 5, rayleigh: 2.4, mie: 0.006, g: 0.82, cover: 0.42, density: 0.45 }, bloom: 0.16, amb: 0.34 },
+  evening: { sun: [-0.7, 0.27, 0.5], color: 0xff9d55, power: 6.5, hemi: [0xe0c4b8, 0x9a7658, 1.0], env: 0.8, fog: [0xe2b48a, 160, 1100], exposure: 0.92, windows: 1.5, shops: 1.35, sea: 0x7fa6b8, lamps: 5, sky: { turbidity: 5, rayleigh: 2.4, mie: 0.006, g: 0.82, cover: 0.42, density: 0.45 }, bloom: 0.16, amb: 0.34 },
   day: { sun: [-0.5, 0.62, 0.42], color: 0xfff0dc, power: 4.6, hemi: [0xbfd8f5, 0xb59c74, 0.9], env: 0.6, fog: [0xc6d9e8, 260, 1150], exposure: 0.72, windows: 0.15, shops: 0.5, sea: 0x8fc0dc, lamps: 0.4, sky: { turbidity: 2, rayleigh: 1.1, mie: 0.004, g: 0.8, cover: 0.24, density: 0.3 }, bloom: 0.05, amb: 0.3 },
 };
 const axis = new Axis(LINE);
@@ -97,6 +98,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const wideProps = buildWideProps({ shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
   const square = buildSquare({ mats, low }); group.add(square.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
+  const roofs = buildRoofs({ city, omit: drawn, street: ids, mats, roofTex: roof, low, H: groundY }); scene.add(roofs.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   if (T.lamps > 1) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
@@ -142,9 +144,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
-  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
-    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); luceros.update(cp); if (shopFronts.update) shopFronts.update(cp);
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); luceros.update(cp); roofs.update(cp); if (shopFronts.update) shopFronts.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
     people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
     const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
@@ -178,6 +180,6 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
       if (guests.group.visible) guests.tick(dt, x, z, reach);
       if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
     },
-    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
+    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
   };
 }

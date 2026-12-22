@@ -48,7 +48,7 @@ function flatMesh(geo, order, name, material, layer) {
 }
 // A flat layer as cells of LAYER_CELL metres (frustum culling): one shared material, one mesh per cell.
 // The cell geometries are also collected in `bag` (key -> geometries) for the depth skin (parks and plazas only).
-const LAYER_CELL = 800;
+const LAYER_CELL = 560, SKIRT_CELL = 280;
 function flatChunks(group, geo, order, name, material, layer, bag) {
   let mat = null;
   for (const [key, g] of splitCells(geo, LAYER_CELL)) {
@@ -206,10 +206,10 @@ export function buildCity(city, options = {}) {
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
     geo.computeVertexNormals();
     const skirtMat = new THREE.MeshLambertMaterial({ color: 0xb3a78e, side: THREE.DoubleSide });
-    for (const [key, g] of splitCells(geo, LAYER_CELL)) {
+    for (const [key, g] of splitCells(geo, SKIRT_CELL)) {
       const skirt = new THREE.Mesh(g, skirtMat);
       skirt.name = 'curb skirts ' + key;
-      skirt.matrixAutoUpdate = false;
+      skirt.matrixAutoUpdate = false; skirt.userData.cull = 150;   // a slit under a kerb is not seen from further away
       group.add(skirt);
     }
     stats.skirtTris = pos.length / 9;
