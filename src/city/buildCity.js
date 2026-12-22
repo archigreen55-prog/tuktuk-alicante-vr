@@ -110,7 +110,7 @@ export function buildCity(city, options = {}) {
   // ---------- parks & plazas ----------
   {
     const gb = new GeoBuilder();
-    for (const p of city.parks) { drapePolygon(gb, pairs(p), H, LIFT.parks, c(COLORS.park)); ringEdges(skirtEdges, pairs(p), H, LIFT.parks); }
+    for (const p of city.parks) if (!p.own) { drapePolygon(gb, pairs(p), H, LIFT.parks, c(COLORS.park)); ringEdges(skirtEdges, pairs(p), H, LIFT.parks); }
     flatChunks(group, gb.build(), -18, 'parks', null, 'parks', layerBag);
     const gp = new GeoBuilder({ aKind: 1 });
     const plazaCol = c(COLORS.plaza), mosaicCol = c(0xb8a48e);
@@ -725,6 +725,7 @@ function buildWalls(walls, H) {
   const gb = new GeoBuilder();
   const stone = new THREE.Color(COLORS.wall), dark = stone.clone().multiplyScalar(0.78), top = stone.clone().multiplyScalar(0.9);
   for (const w of walls) {
+    if (w.own) continue;   // src/city/real draws it
     const pts = pairs(w.p);
     const n = pts.length, last = w.closed ? n : n - 1;
     for (let i = 0; i < last; i++) {

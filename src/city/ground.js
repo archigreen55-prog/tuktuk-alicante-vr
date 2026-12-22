@@ -17,6 +17,8 @@ const COL = {
   high: new THREE.Color(0xc4b48c),
 };
 
+export const groundColor = (c, y, slope) => c.copy(COL.low).lerp(COL.scrub, THREE.MathUtils.smoothstep(y, 6, 30)).lerp(COL.high, THREE.MathUtils.smoothstep(y, 60, 150)).lerp(COL.rock, THREE.MathUtils.smoothstep(slope, 0.35, 0.8));
+
 // terrain: Terrain (src/city/terrain.js). Returns { group, heightAt(x, z) (height of the ground MESH, NaN outside), stats }
 // options.mask (from buildFootprintMask): the ground is not drawn where the flat layers lie
 export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1.4, far = 900, mask = null, bed = null } = {}) {
@@ -72,9 +74,7 @@ export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1
       const [gx, gz] = terrain.gradient(x, z);
       const nx = -gx, ny = 1, nz = -gz, l = Math.hypot(nx, ny, nz);
       nor[v * 3] = nx / l; nor[v * 3 + 1] = ny / l; nor[v * 3 + 2] = nz / l;
-      const slope = Math.hypot(gx, gz);
-      tmp.copy(COL.low).lerp(COL.scrub, THREE.MathUtils.smoothstep(y, 6, 30)).lerp(COL.high, THREE.MathUtils.smoothstep(y, 60, 150));
-      tmp.lerp(COL.rock, THREE.MathUtils.smoothstep(slope, 0.35, 0.8));
+      groundColor(tmp, y, Math.hypot(gx, gz));
       const j = 0.97 + 0.06 * rand(Math.round(x * 3 + z * 7));
       col[v * 3] = tmp.r * j; col[v * 3 + 1] = tmp.g * j; col[v * 3 + 2] = tmp.b * j;
     }

@@ -29,7 +29,7 @@ export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25, c
     polys++;
   };
   for (const pl of city.plazas) if (!pl.own) polygon(Array.isArray(pl) ? pl : pl.p);
-  for (const pk of city.parks) polygon(pk);
+  for (const pk of city.parks) if (!pk.own) polygon(pk);
   // roads: a stroke as wide as the sidewalk ribbon, minus the same margin on both sides
   g.strokeStyle = '#fff';
   let roads = 0;
@@ -43,6 +43,9 @@ export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25, c
     roads++;
   }
   if (cut) cut(g, city);   // the look's own holes: the water of the harbour
+  // places where src/city/real draws a finer ground of its own
+  g.lineCap = 'butt';
+  for (const c of city.cuts || []) { g.lineWidth = c.w; path(c.p, false); g.stroke(); }
   g.setTransform(1, 0, 0, 1, 0, 0);
   const rgba = g.getImageData(0, 0, size, size).data;
   const data = new Uint8Array(size * size);
