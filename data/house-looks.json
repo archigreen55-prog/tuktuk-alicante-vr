@@ -1,0 +1,31 @@
+{
+"_help": "How real houses look, read by eye from street photos and redrawn with the parts of the game (no photo is used as a texture). wall: colour; style: ensanche | classic | old | tower | office | civic; bal: balconies none | all | even; solid: walled balconies; brick; aw: colour of window awnings; mirador: glazed bays. Used by src/city/real only.",
+"credit": "Photos: Đuro Jiří, 29.01.2026, Panoramax, CC BY-SA 4.0",
+"houses": {
+"way/268713517": { "wall": "#ecdcae", "style": "classic", "bal": "all" },
+"way/268713525": { "wall": "#d9b569", "style": "classic", "bal": "even" },
+"way/268713522": { "wall": "#e8e8e4", "style": "office" },
+"way/268713519": { "wall": "#e3bf6a", "style": "classic", "bal": "even" },
+"way/266302863": { "wall": "#e6d5b0", "style": "tower", "aw": "#e0662c" },
+"way/266302865": { "wall": "#e9bd62", "style": "classic", "bal": "even", "mirador": true },
+"way/266302867": { "wall": "#c9a692", "style": "ensanche", "bal": "all", "solid": true },
+"way/266302864": { "wall": "#94959a", "style": "tower" },
+"way/266302866": { "wall": "#6b4534", "style": "tower" },
+"way/266302869": { "wall": "#dfc49e", "style": "ensanche", "bal": "all", "solid": true },
+"way/266302868": { "wall": "#d8b48a", "style": "ensanche", "bal": "even", "solid": true, "aw": "#7a4a32" },
+"way/266302588": { "wall": "#cda283", "style": "classic", "bal": "none" },
+"way/266302585": { "wall": "#ece0d0", "style": "classic", "bal": "all" },
+"way/266302590": { "wall": "#b0604f", "style": "classic", "bal": "all" },
+"way/266302586": { "wall": "#a86a50", "style": "ensanche", "bal": "all", "solid": true, "brick": true },
+"way/266302621": { "wall": "#dfe6ea", "style": "office" },
+"way/53270808": { "wall": "#e8dcbc", "style": "ensanche", "bal": "all" },
+"way/266302624": { "wall": "#eadfbd", "style": "ensanche", "bal": "none" },
+"way/266302602": { "wall": "#f0f0ee", "style": "ensanche", "bal": "all" },
+"way/266302597": { "wall": "#e6dcc8", "style": "ensanche", "bal": "even", "aw": "#b23a2e" },
+"relation/21063191": { "wall": "#e2b04e", "style": "classic", "bal": "all" },
+"way/266302620": { "wall": "#8e5642", "style": "ensanche", "bal": "all", "solid": true, "brick": true },
+"way/266302607": { "wall": "#8e5642", "style": "ensanche", "bal": "all", "solid": true, "brick": true },
+"way/1534643762": { "wall": "#f1ece0", "style": "classic", "bal": "all" },
+"relation/21057400": { "wall": "#f1ece0", "style": "classic", "bal": "all" }
+}
+}

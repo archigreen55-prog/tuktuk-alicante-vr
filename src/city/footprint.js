@@ -28,12 +28,13 @@ export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25 } 
     g.strokeStyle = '#000'; g.lineWidth = erode * 2; g.stroke();
     polys++;
   };
-  for (const pl of city.plazas) polygon(Array.isArray(pl) ? pl : pl.p);
+  for (const pl of city.plazas) if (!pl.own) polygon(Array.isArray(pl) ? pl : pl.p);
   for (const pk of city.parks) polygon(pk);
   // roads: a stroke as wide as the sidewalk ribbon, minus the same margin on both sides
   g.strokeStyle = '#fff';
   let roads = 0;
   for (const r of city.roads) {
+    if (r.own) continue;
     const width = r.w + 2 * (SIDEWALK[r.k] || 0) - 2 * erode;
     if (width < 0.4 || r.p.length < 4) continue;
     g.lineWidth = width;

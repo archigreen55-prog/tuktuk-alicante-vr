@@ -34,6 +34,8 @@ const BALCONY_CAP = 4500;              // instances (18 triangles each)
 
 // Flat layers lie on the ground mesh: depth-tested with a polygon offset per layer (later layers win
 // where they overlap), no depth write, drawn in renderOrder after the ground.
+// cells of the houses that src/city/real draws in detail: near the camera the detailed ones are shown, further away these
+export const farCell = (x, z) => Math.floor(x / 70) + ',' + Math.floor(z / 70);
 const LAYER_OFFSET = { parks: 1, plazas: 2, roads: 3 };
 function flatMesh(geo, order, name, material, layer) {
   const mat = material || new THREE.MeshLambertMaterial({ vertexColors: true, depthWrite: false });
@@ -68,14 +70,14 @@ const DRAPE_CELL = 8; // m, polygons are cut into cells of this size so they fol
 //   footprint (default true): the ground is not drawn under roads, plazas and parks (src/city/footprint.js),
 //   skin (default true): the depth skin and curb skirts that go with the cut (tests: ?skin=0) }
 export function buildCity(city, options = {}) {
-  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, terrain = null, footprint = true, skin: useSkin = true } = options;
+  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, omit = null, skip = null, terrain = null, footprint = true, skin: useSkin = true, rise = false } = options;
   const texFacades = texMode !== 'off' && tiles;
   const texGround = texMode === 'full' && tiles;
   const group = new THREE.Group();
   group.name = 'city';
   const c = (hex) => new THREE.Color(hex);
   const stats = { texMode };
-  const H = terrain ? (x, z) => terrain.height(x, z) : () => 0;
+  const land = terrain && (terrain.raw || terrain), H = land ? (x, z) => land.height(x, z) : () => 0;   // raw: without the squares and stairs that src/city/real builds
 
   // ---------- ground ----------
   let mask = null, groundHeightAt = null;
@@ -84,7 +86,7 @@ export function buildCity(city, options = {}) {
   const skirtEdges = [];   // outer edges of the flat layers: pairs of points, hung as curb skirts (see below)
   if (terrain) {
     mask = footprint ? buildFootprintMask(city, terrain) : null;
-    const g = buildGround(terrain, { mask });
+    const g = buildGround(land, { mask });
     if (mask) Object.assign(stats, mask.stats);
     groundHeightAt = g.heightAt;
     g.group.renderOrder = -21;
@@ -114,6 +116,7 @@ export function buildCity(city, options = {}) {
     const plazaCol = c(COLORS.plaza), mosaicCol = c(0xb8a48e);
     let explanada = null;
     for (const pl of city.plazas) {
+      if (pl.own) continue;   // src/city/real draws it
       const ring = pairs(Array.isArray(pl) ? pl : pl.p);
       const isExpl = pl.k === 'explanada';
       if (isExpl) explanada = pl;
@@ -126,7 +129,7 @@ export function buildCity(city, options = {}) {
   // ---------- roads: sidewalks, ribbons with markings, zebras (one mesh, draw order inside) ----------
   {
     const gb = new GeoBuilder({ aRoad: 4, aTpl: 1 });
-    const sorted = city.roads.slice().sort((a, b) => ROAD_RANK.indexOf(a.k) - ROAD_RANK.indexOf(b.k));
+    const sorted = city.roads.filter((r) => !r.own).sort((a, b) => ROAD_RANK.indexOf(a.k) - ROAD_RANK.indexOf(b.k));
     const colCache = {};
     const sidewalkCol = c(COLORS.sidewalk);
     let zebras = 0;
@@ -262,9 +265,9 @@ export function buildCity(city, options = {}) {
       let cx = 0, cz = 0;
       for (const [x, z] of ring) { cx += x; cz += z; }
       cx /= ring.length; cz /= ring.length;
-      const key = Math.floor(cx / CH) + ',' + Math.floor(cz / CH);
+      const own = skip && skip.has(b.id), key = own ? 'none' : omit && omit.has(b.id) ? 'far ' + farCell(cx, cz) : Math.floor(cx / CH) + ',' + Math.floor(cz / CH);   // far: src/city/real draws them in detail, these stand in for a distant view
       let gb = chunks.get(key);
-      if (!gb) chunks.set(key, (gb = new GeoBuilder({ aBld: 1, aWall: 4, aBase: 1 })));
+      if (!gb && !own) chunks.set(key, (gb = new GeoBuilder({ aBld: 1, aWall: 4, aBase: 1 })));
       const styleName = styles[b.s || 0];
       const L = buildingLayout(b, styleName);
       L.shutter = Math.floor(rand(idx * 13 + 5) * SHUTTER_COLORS.length);
@@ -272,6 +275,7 @@ export function buildCity(city, options = {}) {
       if (styleName === 'old') L.shutter = [0, 1, 4, 5][Math.floor(rand(idx * 13 + 5) * 4)];
       if (styleName === 'ensanche') L.shutter = [2, 2, 3, 0, 1, 5][Math.floor(rand(idx * 13 + 5) * 6)]; // blinds: mostly white/grey
       layouts.push(L);
+      if (own) return;   // a landmark, drawn whole by src/city/real/landmarks.js
       const base = palette[b.c];
       const top = base.clone().multiplyScalar(0.96 + rand(idx) * 0.08);
       if (styleName === 'civic') top.set(0xd9cbb2).multiplyScalar(0.94 + rand(idx) * 0.1);       // stone
@@ -300,6 +304,7 @@ export function buildCity(city, options = {}) {
           balconyCandidates.push({ info, run, d, count: run.bays * L.floors });
         }
       }
+      if (rise && terrain) for (const run of runs) run.rise = runRise(ring, run, codes, baseY, b.h, H);   // each street wall starts at its own pavement
       addWalls(gb, ring, b.h, false, top, bottom, info);
       for (const h of holes) addWalls(gb, h, b.h, true, top, bottom, info);
       gb.polygon(ring, holes, baseY + b.h, roof, { aBld: [idx], aWall: [0, 0, -1, b.h], aBase: [baseY] });
@@ -320,7 +325,7 @@ export function buildCity(city, options = {}) {
     for (const [key, gb] of chunks) {
       tris += gb.triangles;
       const mesh = new THREE.Mesh(gb.build(), mat);
-      mesh.name = 'buildings ' + key;
+      mesh.name = key.startsWith('far ') ? 'far-buildings ' + key.slice(4) : 'buildings ' + key;
       mesh.matrixAutoUpdate = false;
       group.add(mesh);
     }
@@ -354,6 +359,8 @@ export function buildCity(city, options = {}) {
 // ---------- facades ----------
 // Edge code from build-city: bit0 shared wall, bits1-2 street class (0 back, 1 residential, 2 main).
 // Wall kind for the shader: 0 plain, 1 back/courtyard, 2 residential street, 3 main street.
+export function wallKind(codes, ei) { return kindOf(codes, ei); }
+export const buildingLayoutOf = buildingLayout;
 function kindOf(codes, ei) {
   const code = codes.charCodeAt(ei) - 48;
   if (!(code >= 0)) return 2;
@@ -386,6 +393,17 @@ export function facadeRuns(ring) {
   }
   for (const r of runs) { r.bays = Math.max(1, Math.round(r.L / BAY_W)); r.bw = r.L / r.bays; r.len = len; r.dir = dir; }
   return runs;
+}
+// On a slope a house stands on its lowest corner, so the ground floor of an upper street would be buried: how far the facade of
+// this run starts above the base (the lowest pavement along it). layoutAt gives the floors of the wall that is left.
+export function runRise(ring, run, codes, base, h, H) {
+  let low = 1e9;
+  run.edges.forEach((ei) => { if (kindOf(codes, ei) < 2) return; const a = ring[ei], d = run.dir[ei], l = run.len[ei], n = Math.max(1, Math.ceil(l / 4)); for (let i = 0; i <= n; i++) low = Math.min(low, H(a[0] + d[0] * l * i / n, a[1] + d[1] * l * i / n)); });
+  const up = low - base; return low > 1e8 || up < 0.35 ? 0 : Math.max(0, Math.min(up, h - 4.4));
+}
+export function layoutAt(L, style, h) {
+  const g = style === 'old' ? 3.2 : 4.0, n = Math.floor((h - g - 0.9) / L.fH + 0.5);
+  return L.gH > g + 0.01 || h - g - 0.9 < 2.4 || n < 1 ? { gH: Math.max(2.4, h - 0.9), fH: 3, floors: 0 } : { gH: g, fH: (h - g - 0.9) / n, floors: n };
 }
 function runMidpoint(ring, run) {
   let target = run.L / 2;
@@ -421,8 +439,8 @@ function addWalls(gb, ring, h, isHole, top, bottom, info) {
       const u0 = run.u0[k], u1 = u0 + len;
       const y0 = info.base, y1 = info.base + h;
       const a0 = [a[0], y0, a[1]], b0 = [b[0], y0, b[1]], b1 = [b[0], y1, b[1]], a1 = [a[0], y1, a[1]];
-      const wa = [u0, run.bw, kind, h], wb = [u1, run.bw, kind, h];
-      const aux = { aBld: [info.idx], aBase: [info.base] };
+      const up = isHole ? 0 : run.rise || 0, wa = [u0, run.bw, kind, h - up], wb = [u1, run.bw, kind, h - up];
+      const aux = { aBld: [info.idx], aBase: [info.base + up] };
       const cut = !isHole && info.cuts && info.cuts.find((c) => c.edge === i);
       if (cut) { addNicheWall(gb, a, [dx / len, dz / len], len, nn, h, u0, run.bw, kind, botT, topT, info.idx, cut, info.base); return; }
       gb.tri(a0, b0, b1, nn, botT, botT, topT, { ...aux, aWall: [wa, wb, wb] });
