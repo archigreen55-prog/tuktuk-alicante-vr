@@ -11,12 +11,14 @@ const WORD = { cafe: 'Cafetería', restaurant: 'Restaurante', bar: 'Bar', pharma
 const AWNED = { cafe: 0.7, restaurant: 0.6, bar: 0.5, bakery: 0.6, fruit: 0.9, icecream: 0.8, food: 0.3, goods: 0.2 };
 
 // -> [{ kind, name, x, y, z (the middle of the bay at the pavement), dx, dz (along the wall, to the right), nx, nz, w, h }]
-export function placeShops({ shops, city, H, omit, photos, cuts }) {
+export function placeShops({ shops, city, H, omit, landmarks, photos, cuts }) {
   const S = 24, grid = new Map(), taken = new Set(), out = [];
+  const put = (c) => { const k = Math.floor(c.x / S) + ',' + Math.floor(c.z / S); let g = grid.get(k); if (!g) grid.set(k, (g = [])); g.push(c); };
   city.buildings.forEach((b, bi) => {
+    if (landmarks && landmarks.ids.has(b.id)) { landmarks.bays(b, H).forEach(put); return; }
     if ((photos && photos.byBuilding.get(b.id)) || (cuts && cuts.has(b.id))) return;
     const ring = pairs(b.p), sgn = orient(ring) > 0 ? 1 : -1, style = b.s || 0, L = buildingLayoutOf(b, city.styles[style]); if (style === 5) return;
-    const add = (ei, t, w, key, h, y) => { const a = ring[ei], c = ring[(ei + 1) % ring.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]), d = [(c[0] - a[0]) / l, (c[1] - a[1]) / l], nx = sgn * d[1], nz = -sgn * d[0], x = a[0] + d[0] * t, z = a[1] + d[1] * t, k = Math.floor(x / S) + ',' + Math.floor(z / S); let g = grid.get(k); if (!g) grid.set(k, (g = [])); g.push({ x, z, y: y ?? b.y ?? 0, nx, nz, dx: nz, dz: -nx, w, h, key }); };
+    const add = (ei, t, w, key, h, y) => { const a = ring[ei], c = ring[(ei + 1) % ring.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]), d = [(c[0] - a[0]) / l, (c[1] - a[1]) / l], nx = sgn * d[1], nz = -sgn * d[0], x = a[0] + d[0] * t, z = a[1] + d[1] * t; put({ x, z, y: y ?? b.y ?? 0, nx, nz, dx: nz, dz: -nx, w, h, key }); };
     if (omit.has(b.id)) {   // the Rambla (street.js): bays of about 3.35 m on every wall, a ground floor of 4.3 m
       ring.forEach((a, i) => { const c = ring[(i + 1) % ring.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]); if (l < 2 || ((b.e.charCodeAt(i) - 48) & 1)) return; const n = Math.max(1, Math.round(l / 3.35)), door = Math.floor(rand(bi * 977 + (30 + i) * 131) * n); for (let k = 0; k < n; k++) if (k !== door || n === 1) add(i, (k + 0.5) * l / n, l / n, `${bi}|${i}|${k}`, 4.3, H((a[0] + c[0]) / 2, (a[1] + c[1]) / 2) + 0.2); });
       return;

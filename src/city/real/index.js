@@ -15,6 +15,8 @@ import { buildPeople } from './people.js';
 import { pairs } from '../geo.js';
 import { dressCity } from './wide.js';
 export { applyLooks } from './wide.js';
+import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
+export { landmarkIds } from './landmarks.js';
 import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
 
@@ -42,7 +44,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const mats = {
     plaster: std(plaster), brick: std(brick), stone: std(stone), stone2: std({ ...stone, side: THREE.DoubleSide }), asphalt: std({ ...asphalt, envMapIntensity: 0.65 }), paving: std(paving),
     trim: std({ ...plaster, roughnessMap: null, roughness: 0.8 }), wood: std({ roughness: 0.55 }), metal: std({ roughness: 0.45, metalness: 0.5 }), cloth: std({ roughness: 0.95, side: THREE.DoubleSide }),
-    slats: std({ roughness: 0.6 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
+    slats: std({ roughness: 0.6 }), lm: std({ map: TX.landmarkAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
     room: std({ ...room, emissive: 0xffffff, emissiveIntensity: T.windows, roughness: 0.06, metalness: 0.35, envMapIntensity: 1.7 }),
 
     paint: std({ map: TX.paintTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.6 }), bus: std({ map: TX.busTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
@@ -78,8 +80,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   let tris = 0;
   for (const [k, q] of bins) { const name = k.split('|')[1], m = new THREE.Mesh(q.build(), mats[name]); m.name = 'real ' + k; m.castShadow = !['asphalt', 'paving', 'paint', 'bus', 'room', 'shop', 'sign'].includes(name); m.receiveShadow = true; if (name === 'paint' || name === 'bus') m.renderOrder = 2; m.matrixAutoUpdate = false; tris += q.i.length / 3; group.add(m); }
   const props = buildProps({ axis, H: groundY, street, city, mats, roadHalf: ROAD_HALF, kerb: KERB, low, keepClear }); group.add(props.group);
-  const placed = placeShops({ shops, city, H: groundY, omit: ids, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
-  const wideProps = buildWideProps({ shops: placed, scene, city, H: groundY, mats, axis, omit: ids, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
+  const landmarks = buildLandmarks({ city, H: groundY, mats, low }), plain = new Set([...ids, ...landmarkIds()]); scene.add(landmarks.group); landmarks.group.updateMatrixWorld(true);
+  const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: landmarkIds(), bays: landmarkBays }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
+  const wideProps = buildWideProps({ shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   if (T.lamps > 1) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
@@ -124,7 +127,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
 
   const last = new THREE.Vector3(1e9, 0, 0), look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
   function update(camera) {
-    camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); if (shopFronts.update) shopFronts.update(cp); const d = axis.near(cp.x, cp.z).d, near = d < 190 + (farHouses.visible ? 0 : 15); people.group.visible = d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140); farHouses.visible = !near; for (const m of detailed) m.visible = near;
+    camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); if (shopFronts.update) shopFronts.update(cp); const d = axis.near(cp.x, cp.z).d, near = d < 190 + (farHouses.visible ? 0 : 15); people.group.visible = d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140); farHouses.visible = !near; for (const m of detailed) m.visible = near;
     at.set(cp.x + look.x * R * 0.7, groundY(cp.x, cp.z) + 4, cp.z + look.z * R * 0.7);
     if (at.distanceTo(last) > (low ? 12 : 6)) { last.copy(at); sun.target.position.copy(at); sun.position.copy(at).addScaledVector(dir, 260); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; }
   }
@@ -145,5 +148,5 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     renderer.setViewport(0, 0, 16, 16); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); renderer.setViewport(V);
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v; renderer.shadowMap.needsUpdate = true;
   }
-  return { shopList: placed, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
+  return { shopList: placed, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
 }

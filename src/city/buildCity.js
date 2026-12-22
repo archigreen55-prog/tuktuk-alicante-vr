@@ -68,7 +68,7 @@ const DRAPE_CELL = 8; // m, polygons are cut into cells of this size so they fol
 //   footprint (default true): the ground is not drawn under roads, plazas and parks (src/city/footprint.js),
 //   skin (default true): the depth skin and curb skirts that go with the cut (tests: ?skin=0) }
 export function buildCity(city, options = {}) {
-  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, omit = null, terrain = null, footprint = true, skin: useSkin = true, rise = false } = options;
+  const { texMode = 'off', tiles = null, sky = 0xbfe3f5, photos = null, cuts = null, omit = null, skip = null, terrain = null, footprint = true, skin: useSkin = true, rise = false } = options;
   const texFacades = texMode !== 'off' && tiles;
   const texGround = texMode === 'full' && tiles;
   const group = new THREE.Group();
@@ -262,9 +262,9 @@ export function buildCity(city, options = {}) {
       let cx = 0, cz = 0;
       for (const [x, z] of ring) { cx += x; cz += z; }
       cx /= ring.length; cz /= ring.length;
-      const key = omit && omit.has(b.id) ? 'far' : Math.floor(cx / CH) + ',' + Math.floor(cz / CH);   // far: src/city/real draws them in detail, these stand in for a distant view
+      const own = skip && skip.has(b.id), key = own ? 'none' : omit && omit.has(b.id) ? 'far' : Math.floor(cx / CH) + ',' + Math.floor(cz / CH);   // far: src/city/real draws them in detail, these stand in for a distant view
       let gb = chunks.get(key);
-      if (!gb) chunks.set(key, (gb = new GeoBuilder({ aBld: 1, aWall: 4, aBase: 1 })));
+      if (!gb && !own) chunks.set(key, (gb = new GeoBuilder({ aBld: 1, aWall: 4, aBase: 1 })));
       const styleName = styles[b.s || 0];
       const L = buildingLayout(b, styleName);
       L.shutter = Math.floor(rand(idx * 13 + 5) * SHUTTER_COLORS.length);
@@ -272,6 +272,7 @@ export function buildCity(city, options = {}) {
       if (styleName === 'old') L.shutter = [0, 1, 4, 5][Math.floor(rand(idx * 13 + 5) * 4)];
       if (styleName === 'ensanche') L.shutter = [2, 2, 3, 0, 1, 5][Math.floor(rand(idx * 13 + 5) * 6)]; // blinds: mostly white/grey
       layouts.push(L);
+      if (own) return;   // a landmark, drawn whole by src/city/real/landmarks.js
       const base = palette[b.c];
       const top = base.clone().multiplyScalar(0.96 + rand(idx) * 0.08);
       if (styleName === 'civic') top.set(0xd9cbb2).multiplyScalar(0.94 + rand(idx) * 0.1);       // stone
