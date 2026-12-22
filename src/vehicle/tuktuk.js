@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { Dashboard } from '../ui/dashboard.js';
+import { TukStyle } from './tukStyle.js';
 
 export const REAR_EXT = 0.85;   // m added behind the first passenger bench (knee room for the second row)
 const BENCH_Z = [0.98, 0.98 + REAR_EXT];
@@ -63,7 +64,8 @@ function limb(a, b, r0, r1, color, sides = 8) {
   return placed(new THREE.CylinderGeometry(r1, r0, d.length(), sides), color, m);
 }
 
-export function createTukTuk({ version = '' } = {}) {
+// rival: a tuk-tuk of another racer (src/game/rivals.js): no dashboard panel
+export function createTukTuk({ version = '', rival = false } = {}) {
   const P = [];
   // chassis & floor
   P.push(part(box(1.3, 0.1, 2.2 + REAR_EXT), C.floor, 0, 0.36, 0.35 + REAR_EXT / 2));
@@ -162,10 +164,12 @@ if (aPedal > 0.001) transformed = vec3(${h.x}, ${h.y}, ${h.z}) + pedalRot(transf
   const handlebar = createHandlebar();
   group.add(handlebar.pivot);
 
-  const dashboard = new Dashboard(version);
-  dashboard.mesh.position.set(0, 1.134, -0.875);
-  dashboard.mesh.rotation.x = -0.45;
-  group.add(dashboard.mesh);
+  const dashboard = rival ? null : new Dashboard(version);
+  if (dashboard) {
+    dashboard.mesh.position.set(0, 1.134, -0.875);
+    dashboard.mesh.rotation.x = -0.45;
+    group.add(dashboard.mesh);
+  }
 
   // Seat anchor: origin at the driver's seat on the cab floor. Desktop camera sits at eye height;
   // in VR the XR camera is placed under this anchor with local-floor reference space.
@@ -177,7 +181,10 @@ if (aPedal > 0.001) transformed = vec3(${h.x}, ${h.y}, ${h.z}) + pedalRot(transf
   // brake: 0..1 -> pedal pressed
   const setPedal = (brake) => { pedalAngle.value = PEDAL_MAX * Math.min(1, Math.max(0, brake)); };
 
-  return { group, dashboard, seat, handlebar, setPedal, triangles: geo.attributes.position.count / 3 };
+  // the garage (src/vehicle/style.js): paint, livery, neon, the thing on the roof, rims, the name plate
+  const look = new TukStyle(group, geo, { body: C.body, bodyDark: C.bodyDark, roof: C.roof }, REAR_EXT);
+
+  return { group, dashboard, seat, handlebar, setPedal, setStyle: (style, name) => look.set(style, name), triangles: geo.attributes.position.count / 3 };
 }
 
 // ---------- handlebar ----------

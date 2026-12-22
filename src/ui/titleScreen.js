@@ -70,6 +70,9 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-help table { border-collapse: collapse; font-size: 12.5px; width: 100%; }
 #overlay.ts .ts-help td { padding: 2px 8px 2px 0; vertical-align: top; } #overlay.ts .ts-help td:first-child { color: #ffd166; white-space: nowrap; font-weight: 600; }
 #overlay.ts .ts-creditsFull { font-size: 13px; line-height: 1.5; color: #cfe3f5; } #overlay.ts .ts-creditsFull a { color: #ffd166; }
+#overlay.ts.garage .ts-mid, #overlay.ts.garage .ts-top, #overlay.ts.garage .ts-bottom, #overlay.ts.garage .ts-shade { display: none; }
+@media (orientation: landscape) and (max-width: 700px) { #overlay.ts .ts-side { width: 138px; } #overlay.ts .ts-big { width: 200px; } }
+@media (orientation: portrait) { #overlay.ts .ts-main { order: -1; } }
 /* PC and tablets: everything a notch larger */
 @media (min-width: 1000px) and (min-height: 600px) {
   #overlay.ts .ts-name { font-size: 76px; } #overlay.ts .ts-sub { font-size: 30px; } #overlay.ts .ts-tag { font-size: 17px; }
@@ -119,6 +122,12 @@ export function createTitleScreen({ root, api, isPhone }) {
   // menu
   const menu = el('div', 'ts-menu', null, mid); menu.style.display = 'none';
   const row = el('div', 'ts-row', null, menu);
+  // left of the big button: the races and the garage (0.21.0)
+  const left = el('div', 'ts-side', null, row);
+  const raceBtn = el('button', 'ts-mid-btn', null, left); raceBtn.id = 'raceBtn'; const raceTxt = el('span', null, '', raceBtn); const raceSub = el('small', null, '', raceBtn);
+  raceBtn.addEventListener('click', () => api.openRaces());
+  const garBtn = el('button', 'ts-mid-btn', null, left); garBtn.id = 'garageBtn'; const garTxt = el('span', null, '', garBtn); const garSub = el('small', null, '', garBtn);
+  garBtn.addEventListener('click', () => api.openGarage());
   const main = el('div', 'ts-main', null, row);
   const big = el('button', 'ts-big', null, main); big.id = 'start';
   const bigTxt = el('span', null, '', big); const bigSub = el('small', null, '', big);
@@ -164,13 +173,14 @@ export function createTitleScreen({ root, api, isPhone }) {
     if (api.vrButton && api.vrButton.parentNode !== small) small.prepend(api.vrButton);   // the three.js VR button (it exists after the renderer)
     const lv = api.levels(); levelSel.textContent = ''; for (const [id, nm, dis] of levelOptions(lv, api.level())) { const o = new Option(nm, id); o.disabled = !!dis; levelSel.add(o); } levelSel.value = api.level() || '';
     levelTxt.textContent = (lv.find(([id]) => id === levelSel.value) || [, ''])[1];
-    const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; level.style.display = has ? '' : 'none';
+    const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = !has; level.style.display = has ? '' : 'none';
   }
   function refreshBest() { best.textContent = api.best ? api.best() : ''; }
   function relabel() {
     name.textContent = t('title.crazy'); sub.textContent = t('title.sub'); tag.textContent = t('title.tag');
     bigTxt.textContent = '🛺 ' + t('title.crazy'); bigSub.textContent = t('title.crazySub');
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
+    raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garSub.textContent = t('title.garageSub');
     freeTxt.textContent = '🌴 ' + t('title.free'); freeSub.textContent = t('title.freeSub');
     rotate.textContent = t('title.rotate');
     setBtn.textContent = t('title.settings'); helpBtn.textContent = t('title.help');
@@ -205,6 +215,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   // Enter on the title: Crazy Tuk (PC); Esc closes a drawer
   addEventListener('keydown', (e) => {
     if (!ui.open || ui.state !== 'menu' || e.repeat || (e.target && /^(input|select|textarea)$/i.test(e.target.tagName))) return;
+    if (root.classList.contains('garage') || document.querySelector('.rs.on')) return;
     if (e.code === 'Enter' && !big.disabled) { e.preventDefault(); api.play('arcade', e); }
     else if (e.code === 'Escape') closeDrawers();
   });
@@ -212,6 +223,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   return {
     setProgress, ready, show, refresh: () => { fillPickers(); refreshBest(); }, relabel,
     openHelp: () => { show(true); openDrawer(help); },
+    menuEl: menu, setGarage: (on) => root.classList.toggle('garage', !!on),
     setLive: (live) => root.classList.toggle('live', !!live),
     get isOpen() { return ui.open; }, get state() { return ui.state; },
     set onOpen(f) { ui.onOpen = f; }, set onClose(f) { ui.onClose = f; }, set onLang(f) { ui.onLang = f; },

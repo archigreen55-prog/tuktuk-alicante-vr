@@ -1,0 +1,119 @@
+{
+ "schema": 1,
+ "id": "race-explanada",
+ "smash": "centre",
+ "title": {
+  "uk": "Гран-прі Експланади",
+  "en": "Explanada Grand Prix",
+  "es": "Gran Premio de la Explanada"
+ },
+ "type": "standard",
+ "start": {
+  "place": "melia"
+ },
+ "time": {
+  "mode": "auto",
+  "par": null
+ },
+ "items": [
+  {
+   "k": "via",
+   "p": [
+    580,
+    110
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "casaCarbonell"
+  },
+  {
+   "k": "gate",
+   "place": "explanada"
+  },
+  {
+   "k": "via",
+   "p": [
+    24,
+    430
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "canalejas"
+  },
+  {
+   "k": "gate",
+   "place": "ficus"
+  },
+  {
+   "k": "gate",
+   "place": "brujas"
+  },
+  {
+   "k": "via",
+   "p": [
+    -219,
+    280
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "sanFrancisco"
+  },
+  {
+   "k": "via",
+   "p": [
+    -55,
+    180
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    -37,
+    261
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    13,
+    338
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "university"
+  },
+  {
+   "k": "gate",
+   "place": "rambla"
+  },
+  {
+   "k": "via",
+   "p": [
+    472,
+    117
+   ]
+  },
+  {
+   "k": "via",
+   "p": [
+    548,
+    186
+   ]
+  },
+  {
+   "k": "gate",
+   "place": "melia",
+   "finish": true,
+   "p": [
+    603,
+    347
+   ]
+  }
+ ],
+ "rules": {},
+ "extras": {}
+}

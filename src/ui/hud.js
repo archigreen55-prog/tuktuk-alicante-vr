@@ -49,7 +49,7 @@ export class DesktopHud {
   // heading-up map in the corner (desktop only), ~10 Hz from main
   // gates (Crazy Tuk): { list: [{ x, z }] the gates still ahead, next: index in the list } - small marks, the next one bigger and
   // blinking, on the rim when it is out of the disc. No route line there: the player picks the streets.
-  drawMap(visible, x, z, heading, target, route, gates = null, icons = null) {
+  drawMap(visible, x, z, heading, target, route, gates = null, icons = null, rivals = null) {
     this.canvas.style.display = visible && this.showMap ? 'block' : 'none';
     if (!visible || !this.showMap) return;
     const g = this.g, S = this.canvas.width, R = this.minimap.rect, radius = this.minimap.radius;
@@ -106,6 +106,10 @@ export class DesktopHud {
         g.fillStyle = blink ? '#ff4020' : '#ffd166'; g.strokeStyle = '#10161c'; g.lineWidth = 2;
         g.beginPath(); g.moveTo(10, 0); g.lineTo(-7, 8); g.lineTo(-7, -8); g.closePath(); g.fill(); g.stroke(); g.restore();
       }
+    }
+    for (const r of rivals || []) {   // the other racers, on the rim when they are out of the disc
+      const dx = r.x - x, dz = r.z - z, c = Math.cos(heading), sn = Math.sin(heading); let px = (dx * c - dz * sn) * scale, py = (dx * sn + dz * c) * scale; const d = Math.hypot(px, py), m = S / 2 - 10; if (d > m) { px *= m / d; py *= m / d; }
+      g.fillStyle = r.color; g.strokeStyle = '#10161c'; g.lineWidth = 2; g.beginPath(); g.arc(S / 2 + px, S / 2 + py, 6.5, 0, Math.PI * 2); g.fill(); g.stroke();
     }
     // player arrow + rim
     g.fillStyle = '#3388ff'; g.strokeStyle = '#111';

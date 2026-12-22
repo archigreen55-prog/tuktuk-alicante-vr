@@ -15,3 +15,4 @@ assets/audio-src/dl/
 # raw sound files handed over on the sounds-incoming branch (not kept in main)
 assets/audio-src/incoming/
 assets/audio-src/map.generated.json
+.wrangler
