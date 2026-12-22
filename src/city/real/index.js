@@ -29,6 +29,7 @@ import { prepareCastle, WALL_HOUSES } from './castlePath.js';
 import { buildCastleWalk } from './castleWalk.js';
 import { GRAN_SOL, buildGranSol } from './granSol.js';
 import { buildSigns } from './signs.js';
+import { buildTrafficView } from './trafficView.js';
 import { TOWERS, HEIGHTS, buildTowers } from './towers.js';
 import { levelFort, buildFort } from './fort.js';
 import { CASTLE_HOUSES } from './castleData.js';
@@ -127,6 +128,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const walk = buildCastleWalk({ ...castle, city, mats, low, H: groundY }); scene.add(walk.group);
   mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }); scene.add(fort.group, granSol.group, towers.group);
   const roadSigns = buildSigns({ data: signs, H: groundY, low, move: ramblaKerb(axis) }); scene.add(roadSigns.group);
+  const trafficView = buildTrafficView({ mats, H: groundY, low, night: T.lamps > 1 }); scene.add(trafficView.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
   const roofs = buildRoofs({ city, omit: drawn, street: ids, mats, roofTex: roof, low, H: groundY }); scene.add(roofs.group);
   const marina = buildMarina({ city, H: groundY, low, mats }); scene.add(marina.group);
@@ -205,6 +207,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   // one line per field: several branches add to this list
   return {
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
+    traffic: { count: low ? 12 : 20, draw: trafficView.draw, half: (x, z) => (axis.near(x, z).d < 6 ? ROAD_HALF : null) },   // moving cars: src/game/traffic.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps,
     walkable: [...square.walkable, ...fort.walkable],
     fences: [...square.fences, ...luceros.fences, ...walk.fences],
