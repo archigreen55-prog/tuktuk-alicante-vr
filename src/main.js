@@ -9,7 +9,7 @@ import { loadModels, modelCreditLine } from './city/models.js';
 import { buildProto } from './city/proto.js';
 import { applyLook } from './city/looks.js';
 import { buildBorder } from './city/border.js';
-import { buildReal, applyLooks, prepareTerrain, streetBuildings, landmarkIds } from './city/real/index.js';
+import { buildReal, applyLooks, prepareTerrain, streetBuildings, drawnIds } from './city/real/index.js';
 import { CollisionWorld, KIND } from './vehicle/collision.js';
 import { TukTukPhysics, TUNING, ARCADE } from './vehicle/physics.js';
 import { Arcade } from './game/arcade.js';
@@ -280,7 +280,7 @@ await new Promise((r) => setTimeout(r, 0));
 const t0 = performance.now();
 // ?mask=0: ground drawn under the roads too (the 0.10.2 look), for A/B comparison
 if (realLook) await fetch(`data/house-looks.json?v=${VERSION}`).then((r) => r.json()).then((j) => applyLooks(city, j.houses)).catch((e) => console.warn(`house looks: ${e.message}`));   // before buildCity: the style decides the floors
-const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, skip: realLook ? landmarkIds() : null, terrain, rise: realLook, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
+const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, skip: realLook ? drawnIds() : null, terrain, rise: realLook, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
 scene.add(cityGroup);
 // distance culling of the chunked meshes (buildings, ground): from the castle the whole city is in view
 const cullable = cityGroup.children.filter((m) => /^(buildings|ground) /.test(m.name)).map((m) => ({ m, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius }));

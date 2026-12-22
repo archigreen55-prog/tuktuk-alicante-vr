@@ -45,6 +45,14 @@
 - Заклади на Casa Carbonell стоять в арках (`landmarkBays`).
 - Зразки: Diego Delso, «Casa Carbonell, Alicante, España, 2014-07-04, DD 26» (CC BY-SA 3.0); Michael Kranewitter, «Alicante town hall 2010» (CC BY-SA 3.0 ES); Zarateman, «Alicante - Casa Carbonell 01» (CC0); усі з Wikimedia Commons. Файлів фото в грі немає.
 
+## Будинки, намальовані по одному (22.12.2026)
+
+- `houseSpecs.js`: один запис = один будинок (контур OpenStreetMap): перший поверх, вікна, балкони, колір, карниз, вежа. `houses.js` будує з цього геометрію деталями `kit.js`. Новий будинок = новий запис. Будинки кварталу мають спільні меші; здалеку (65 м на телефоні, 150 м інакше) їх замінює легка версія.
+- Перший квартал: Plaça de l'Ajuntament (східний бік, Audiencia Provincial, арка над Carrer de Cervantes, будинок ліворуч від ратуші), білий будинок поруч із Casa Carbonell, Rafael Altamira 14.
+- Західний бік площі (`guess: true`) намальовано як близнюк східного: на фото видно лише його край. Задні й бічні стіни повторюють фасад, внутрішній бік умовний.
+- Місце будинку підтверджено адресами закладів в OpenStreetMap (Carrefour Express, Plaça de l'Ajuntament 2; Rafael Altamira 14).
+- Зразки з Wikimedia Commons: Zarateman, «Alicante - Plaza del Ayuntamiento 1» (CC0) і «Alicante - Casa Carbonell 01» (CC0); Varondán, «Edificio Rafael Altamira 14, Alicante» (CC BY-SA 4.0); «Alicante en julio de 2022 57» (автор і ліцензія на сторінці файла). Файлів фото в грі немає.
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
