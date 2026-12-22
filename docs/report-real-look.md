@@ -67,6 +67,14 @@
 - Поруч у `low` на 4 % більше трикутників (з тінями).
 - Зразки з Wikimedia Commons: Varondán, «Teatro Principal, Alicante 01» (CC BY-SA 4.0); Zarateman, «Alicante - Teatro Principal 1», «3» (CC0); Joanbanjo, «Lateral del teatre Principal, Alacant», «Part posterior del teatre Principal, Alacant»; Fernando, «Alicante Cocathedral 2021 - west façade» (CC BY-SA 4.0); PiotrMig, «Alacant co-cathedral» (CC BY-SA 4.0); Joanbanjo, «Vista de la cocatedral de sant Nicolau des del parc de l'Ereta, Alacant» (CC BY-SA 4.0), «Portalada de la cocatedral de sant Nicolau de Bari, Alacant» (CC BY-SA 3.0).
 
+## Наріжні будинки Рамбли (22.12.2026)
+
+- `rambla.js`: Marimón (way/269008163), Roma (way/266885263), Caturla (way/266885262), Grupo Vitalicio (way/265182125), La Adriática (way/266881079), колишній Banco Español de Crédito (way/33198098). Фасад кожного це одна стіна, що огинає ріг (`CornerWall`).
+- Місце п'яти підтверджують заклади з карти, видимі на фото (Koala Bay, Starbucks, El Molí, Skechers, Santander). La Adriática визначена за сусідством із Vitalicio та округлим контуром.
+- Висоти поверхів зняті на око. Бічні вулиці, яких не видно на фото, продовжують той самий малюнок. Вивіски на даху Marimón немає.
+- У `low` на 3–13 % менше трикутників, ніж було на цих місцях, і на 1–12 викликів більше.
+- Зразки: Varondán, Wikimedia Commons, CC BY-SA 4.0: «Edificio Marimón, Alicante 01, 02», «Edificio Roma, Alicante 01, 02», «Edificio Caturla, Alicante 01», «Edificio Grupo Vitalicio, Alicante 01, 02», «Edificio La Adriática, Alicante 01», «Edificio del Banco Español de Crédito, Alicante 02».
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).

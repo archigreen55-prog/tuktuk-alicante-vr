@@ -69,9 +69,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const group = new THREE.Group(); group.name = 'real street';
   const bins = new Map(); let bin = '';
   const quads = (m) => { const k = bin + '|' + m; let q = bins.get(k); if (!q) bins.set(k, (q = new Quads())); return q; };
-  const stats = { facades: 0, windows: 0 }, ids = streetBuildings(city);
+  const stats = { facades: 0, windows: 0 }, ids = streetBuildings(city), own = drawnIds();
   city.buildings.forEach((b, idx) => {
-    if (!ids.has(b.id)) return;
+    if (!ids.has(b.id) || own.has(b.id)) return;
     const p = pairs(b.p); let base = 1e9; for (const [x, z] of p) if (axis.near(x, z).d < 19) base = Math.min(base, groundY(x, z)); if (base > 1e8) base = Math.min(...p.map(([x, z]) => groundY(x, z)));   // the shop floor is level with the pavement in front
     const cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length;
     bin = 'b' + Math.floor(axis.near(cx, cz).s / 95);
