@@ -1,7 +1,7 @@
 // The paint shop of the tuk-tuk (0.26.0): ONE material for the whole vehicle (one draw call), with everything per vertex:
 //   aShine  0 = cloth and rubber, 0.3-0.5 = lacquer (reflects at a glancing angle, like real paint), 1 = chrome
 //   aGlow   0 = no, 1 = headlight, 2 = tail light (always a little, full when braking)
-//   aPart   0 = fixed, 1 = the front wheel (rolls and steers), 2 = the rear wheels (roll), 3 = the front hub (steers only)
+//   aPart   0 = fixed, 1 = the front wheel (rolls and steers), 2 = the rear wheels (roll), 3 = the front hub (steers only), 4 / 5 = the fore / hind legs of the reindeer (swing)
 //   aSlot   0 = as it is, 1 = body paint, 2 = lower body paint, 3 = roof, 4 = rims (the garage repaints these)
 //   aPedal  0..1 the brake pedal and the toe on it
 // The livery is drawn by the shader from the place on the body, so it follows every curve and costs no geometry.
@@ -34,7 +34,7 @@ const LIVERY = { none: 0, stripes: 1, checker: 2, flames: 3, ua: 4, bluewhite: 4
 export function shineMaterial(dims) {
   const env = reflection();
   const u = {
-    uSpin: { value: 0 }, uSteer: { value: 0 }, uPedal: { value: 0 }, uBrake: { value: 0 }, uLivery: { value: 0 }, uLa: { value: new THREE.Color(1, 1, 1) }, uLb: { value: new THREE.Color(0, 0, 0) },
+    uSpin: { value: 0 }, uGait: { value: 0 }, uPulse: { value: new THREE.Color(0, 0, 0) }, uSteer: { value: 0 }, uPedal: { value: 0 }, uBrake: { value: 0 }, uLivery: { value: 0 }, uLa: { value: new THREE.Color(1, 1, 1) }, uLb: { value: new THREE.Color(0, 0, 0) },
     uEnv: env.map, uEnvPower: env.power, uHubF: { value: dims.hubFront }, uHubR: { value: dims.hubRear }, uHinge: { value: dims.pedalHinge }, uEnds: { value: new THREE.Vector2(dims.front, dims.rear) },
   };
   const m = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x888888, shininess: 60 });
@@ -42,18 +42,18 @@ export function shineMaterial(dims) {
     Object.assign(sh.uniforms, u);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
 attribute float aShine; attribute float aGlow; attribute float aPart; attribute float aSlot; attribute float aPedal;
-uniform float uSpin, uSteer, uPedal; uniform vec3 uHubF, uHubR, uHinge;
+uniform float uSpin, uSteer, uPedal, uGait; uniform vec3 uHubF, uHubR, uHinge;
 varying float vShine; varying float vGlow; varying float vSlot; varying vec3 vBody; varying vec3 vBodyN; varying vec3 vAt;
 vec3 rx(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x, v.y * c - v.z * s, v.y * s + v.z * c); }
 vec3 ry(vec3 v, float a) { float c = cos(a), s = sin(a); return vec3(v.x * c + v.z * s, v.y, v.z * c - v.x * s); }
-vec3 turn(vec3 v) { if (aPart > 2.5) return ry(v, uSteer); if (aPart > 1.5) return rx(v, uSpin); if (aPart > 0.5) return ry(rx(v, uSpin), uSteer); return rx(v, aPedal * uPedal); }`)
+vec3 turn(vec3 v) { if (aPart > 3.5) return rx(v, uGait * sin(uSpin + (aPart > 4.5 ? 2.6 : 0.0) + position.x * 2.5)); if (aPart > 2.5) return ry(v, uSteer); if (aPart > 1.5) return rx(v, uSpin); if (aPart > 0.5) return ry(rx(v, uSpin), uSteer); return rx(v, aPedal * uPedal); }`)
       .replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\nvBodyN = objectNormal; if (aPart + aPedal > 0.001) objectNormal = turn(objectNormal);')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
 vShine = aShine; vGlow = aGlow; vSlot = aSlot; vBody = position;
-if (aPart + aPedal > 0.001) { vec3 o = aPart > 2.5 || (aPart > 0.5 && aPart < 1.5) ? uHubF : aPart > 1.5 ? vec3(0.0, uHubR.yz) : uHinge; transformed = o + turn(transformed - o); }
+if (aPart + aPedal > 0.001) { vec3 o = aPart > 4.5 ? uHubR : aPart > 2.5 || (aPart > 0.5 && aPart < 1.5) ? vec3(sign(position.x) * uHubF.x, uHubF.yz) : aPart > 1.5 ? vec3(0.0, uHubR.yz) : uHinge; transformed = o + turn(transformed - o); }
 vAt = (modelMatrix * vec4(transformed, 1.0)).xyz;`);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-uniform samplerCube uEnv; uniform float uEnvPower, uBrake, uLivery; uniform vec3 uLa, uLb; uniform vec2 uEnds;
+uniform samplerCube uEnv; uniform float uEnvPower, uBrake, uLivery; uniform vec3 uLa, uLb, uPulse; uniform vec2 uEnds;
 varying float vShine; varying float vGlow; varying float vSlot; varying vec3 vBody; varying vec3 vBodyN; varying vec3 vAt;
 float inside(float v, float a, float b) { float w = fwidth(v) + 1e-4; return smoothstep(a - w, a + w, v) * (1.0 - smoothstep(b - w, b + w, v)); }
 vec3 livery(vec3 c) {
@@ -83,6 +83,7 @@ vec3 livery(vec3 c) {
   vec3 mirror = textureCube(uEnv, reflect(look, wn)).rgb * uEnvPower;
   outgoingLight = mix(outgoingLight, mirror * mix(vec3(1.0), diffuseColor.rgb * 1.15, chrome), clamp(vShine * mix(0.16 + 0.84 * edge, 0.72 + 0.28 * edge, chrome), 0.0, 0.95));
 }
+{ vec3 q = normalize(vAt - cameraPosition), w = normalize((vec4(normal, 0.0) * viewMatrix).xyz); outgoingLight += uPulse * (0.25 + 0.9 * pow(1.0 - abs(dot(q, w)), 2.0)); }   // a thing was taken: the edges light up
 if (vGlow > 0.5) outgoingLight += diffuseColor.rgb * (vGlow < 1.5 ? 0.7 : 0.35 + 1.5 * uBrake);`);
   };
   m.customProgramCacheKey = () => 'tuktuk shine';

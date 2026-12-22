@@ -144,7 +144,7 @@ export class Arcade {
       if (this.timeLeft <= 0) { this.timeLeft = 0; this.finish('timeout'); return; }
     }
     // --- stay-on-road: the clock and the stake pay for every second outside the street's corridor ---
-    if (this.stay) {
+    if (this.stay && !this.offroad) {
       const S = this.stay, o = this.off;
       if ((o.probe -= dt) <= 0) {
         o.probe = 0.06;
