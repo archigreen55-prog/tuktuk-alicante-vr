@@ -13,7 +13,7 @@ import { fillHelpTables } from './help.js';
 
 const CSS = /* css */ `
 #overlay.ts { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; background: #10161c; user-select: none; }
-#overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.jpg) center / cover no-repeat; transition: opacity .8s; }
+#overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.jpg) center 70% / cover no-repeat; transition: opacity .8s; }
 #overlay.ts.live { background: transparent; } #overlay.ts.live .ts-bg { opacity: 0; }
 #overlay.ts .ts-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 24, .45) 0%, rgba(10, 16, 24, .12) 40%, rgba(10, 16, 24, .55) 100%); }
 #overlay.ts .ts-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0; font-size: 12px; z-index: 1; }

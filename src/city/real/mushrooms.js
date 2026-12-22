@@ -31,7 +31,7 @@ class Solid {   // coloured triangles with smooth normals
 // the cap: a low cone with a rounded brim, pale gills below, white warts on top
 function cap(b, y, R, h, color, seed, lite) {
   const top = (t) => [R * t, y + h * (1 - Math.pow(t, 1.45)) + (t > 0.93 ? -h * 0.12 * (t - 0.93) / 0.07 : 0)], n = lite ? 5 : 9, rows = []; for (let i = 0; i <= n; i++) { const t = Math.pow(1 - i / n, 0.8); rows.push([...top(Math.max(0.001, t)), color]); }
-  const seg = lite ? 14 : 28; b.lathe(rows, seg); b.lathe([[R, y - h * 0.12, CREAM], [R * 0.93, y - h * 0.26, CREAM], [R * 0.55, y - h * 0.5, GILL], [0.2, y - h * 0.62, GILL]], seg, { shade: 0.3 });
+  const seg = lite ? 14 : 28; b.lathe(rows, seg); b.lathe([[0.15, y + h * 0.14, GILL], [R * 0.55, y + h * 0.06, GILL], [R * 0.93, y - h * 0.1, CREAM], [R, y - h * 0.12, CREAM]], seg, { shade: 0.3 });   // from the stalk outwards: seen from below
   const spots = lite ? 9 : 17; for (let i = 0; i < spots; i++) { const t = i ? 0.24 + 0.64 * Math.sqrt((i - 0.5) / spots) : 0.05, a = i * 2.39996 + seed, r = R * (0.075 + 0.055 * rand(seed * 3 + i)), P = (u, v) => { const x = Math.cos(a) * R * t - Math.sin(a) * v + Math.cos(a) * u, z = Math.sin(a) * R * t + Math.cos(a) * v + Math.sin(a) * u, d = Math.min(0.97, Math.hypot(x, z) / R); return [x, top(d)[1] + 0.018, z]; }, e = 0.02, c0 = P(0, 0), cu = P(e, 0), cv = P(0, e), N = [(cv[1] - c0[1]) * (cu[2] - c0[2]) - (cv[2] - c0[2]) * (cu[1] - c0[1]), (cv[2] - c0[2]) * (cu[0] - c0[0]) - (cv[0] - c0[0]) * (cu[2] - c0[2]), (cv[0] - c0[0]) * (cu[1] - c0[1]) - (cv[1] - c0[1]) * (cu[0] - c0[0])], s = N[1] < 0 ? -1 : 1, nn = N.map((v) => v * s), k = lite ? 6 : 10; c0[1] += r * 0.16;
     for (let j = 0; j < k; j++) { const p = (w) => P(Math.cos(w / k * 6.2832) * r * (0.8 + 0.3 * rand(seed + i + w % k)), Math.sin(w / k * 6.2832) * r); for (const q of [c0, p(j + 1), p(j)]) b.vert(q, nn, WHITE); } }
 }
@@ -43,13 +43,13 @@ const critters = {
 };
 function tall(b, seed, kind, lite) {
   const lean = (y) => [Math.sin(y * 0.55 + seed) * 0.05, Math.cos(y * 0.6 + seed) * 0.05], mid = CREAM.clone().lerp(BROWN, 0.35), top = 2.95 + 0.35 * rand(seed), R = 1.0 + 0.12 * rand(seed + 1);
-  b.lathe([[0.34, 0.05, BROWN.clone().multiplyScalar(0.8)], [0.29, 0.5, BROWN], [0.26, 1.15, mid], [0.235, 1.9, CREAM], [0.23, 2.5, CREAM], [0.27, top - 0.25, CREAM]], lite ? 8 : 14, { folds: 1, wave: lite ? 0 : 0.12, lean });
+  b.lathe([[0.34, 0.05, BROWN.clone().multiplyScalar(0.8)], [0.29, 0.5, BROWN], [0.26, 1.15, mid], [0.235, 1.9, CREAM], [0.23, 2.5, CREAM], [0.25, top - 0.2, CREAM], [0.3, top + 0.12, CREAM]], lite ? 8 : 14, { folds: 1, wave: lite ? 0 : 0.12, lean });
   cap(b, top, R, 0.74, seed % 5 === 3 ? C('#c9552a') : RED, seed, lite);
   b.flat(Array.from({ length: 8 }, (_, i) => [Math.cos(i * 0.785 + 0.39) * 0.75, Math.sin(i * 0.785 + 0.39) * 0.75]), 0.05, PAD);
   if (!lite) { const m = b.m.clone(), q = b.q.clone(); b.m.multiply(new THREE.Matrix4().makeRotationY(seed * 1.7).scale(new THREE.Vector3(1.5, 1.5, 1.5)).setPosition(0.25, -(top + 0.56) * 0.5, 0.1)); b.q.getNormalMatrix(b.m); critters[kind](b, top + 0.56); b.m = m; b.q = q; }
 }
 function house(b, seed, lite) {   // a child-high mushroom to sit by: thick stalk, door, windows, grass
-  b.lathe([[0.62, 0, CREAM], [0.56, 0.5, CREAM], [0.5, 1.2, CREAM]], lite ? 10 : 18); cap(b, 1.25, 0.98, 0.62, RED, seed, lite); if (lite) return;
+  b.lathe([[0.62, 0, CREAM], [0.56, 0.5, CREAM], [0.5, 1.32, CREAM]], lite ? 10 : 18); cap(b, 1.25, 0.98, 0.62, RED, seed, lite); if (lite) return;
   for (let i = 0; i < 34; i++) { const a = i / 34 * 6.2832 + rand(i) * 0.1, r = 0.66, h = 0.28 + 0.3 * rand(i * 3 + seed), n = [Math.cos(a), 0.3, Math.sin(a)], w = 0.055; for (const q of [[Math.cos(a - w) * r, 0, Math.sin(a - w) * r], [Math.cos(a) * (r + 0.03), h, Math.sin(a) * (r + 0.03)], [Math.cos(a + w) * r, 0, Math.sin(a + w) * r]]) b.vert(q, n, GRASS[i & 1]); }
   for (const [a, w, y0, y1, c] of [[0, 0.3, 0.02, 0.86, C('#6b3f22')], [1.5, 0.2, 0.55, 0.9, C('#2d4d66')], [-1.5, 0.2, 0.55, 0.9, C('#2d4d66')], [3.1, 0.2, 0.55, 0.9, C('#2d4d66')]]) for (let k = 0; k < 4; k++) { const A = (u) => a + (u - 0.5) * w / 0.6 * 1.4, r = 0.645, p = (u, y) => [Math.cos(A(u)) * (r - y * 0.06), y, Math.sin(A(u)) * (r - y * 0.06)], u0 = k / 4, u1 = (k + 1) / 4, n = [Math.cos(A(u0)), 0.1, Math.sin(A(u0))]; for (const q of [p(u0, y0), p(u1, y1), p(u1, y0), p(u0, y0), p(u0, y1), p(u1, y1)]) b.vert(q, n, c); }
 }

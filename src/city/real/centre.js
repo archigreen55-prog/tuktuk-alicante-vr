@@ -43,7 +43,7 @@ const gable = (W, u, w, y, z, c) => { if (W.k.lite) return; W.box('trim', u - w 
 const post = (W, u, z, y0, y1, r, c) => { const q = W.P(u, 0, z); W.k.revolve('trim', q[0], q[2], W.base, [[r * 1.5, y0], [r * 1.5, y0 + 0.12], [r, y0 + 0.2], [r * 0.88, y1 - 0.24], [r * 1.5, y1 - 0.1], [r * 1.5, y1]], 8, c); };
 const door = (W, F, u, w, y1, c, rise = 0) => { const h = F.open(hole(u, w, 0, y1, rise, 0.35)); if (W.k.lite) { W.rect('vertex', h.u0, h.u1, 0, y1 - rise * 0.4, 0.03, shade(c, 0.6)); return h; } W.rect('wood', h.u0, h.u1, 0, y1, -0.34, c); for (const s of [0.06, 0.53]) { W.image('room', h.u0 + w * s, h.u0 + w * (s + 0.41), 1.3, y1 * 0.7, -0.32, [0.004, 0.004, 0.246, 0.496]); W.box('wood', h.u0 + w * s, h.u0 + w * (s + 0.41), 0.25, 1.15, -0.34, -0.28, shade(c, 1.25)); } return h; };
 // a glazed bay in front of a wall: a box with ribbons of windows; `parts` windows to a floor
-function bay(k, W, u0, u1, z, y0, y1, floors, h0, h1, parts, wall, o, rail) {
+export function bay(k, W, u0, u1, z, y0, y1, floors, h0, h1, parts, wall, o, rail) {
   const V = Object.assign(Object.create(Object.getPrototypeOf(W)), W); if (W.shift) V.off = W.off + z; else V.o = { ...W.o, a: W.P(0, 0, z).filter((_, i) => i !== 1) };
   const G = new Front(V), us = spread(u0 + 0.22, u1 - 0.22, (u1 - u0 - 0.44) / parts), w = (u1 - u0 - 0.44) / parts - 0.12;
   floors.forEach((y, i) => us.forEach((u, j) => { const h = G.window(u, w, y + h0, y + h1, { ...o, d: 0.16, seed: i * 5 + j, leaves: o.leaves === undefined ? ((i * 3 + j * 5 + Math.round(u0)) % 4 === 1 ? 'closed' : null) : o.leaves }); if (rail) V.rail(h.u0, h.u1, h.y0, 0.06, 0.5, rail, false); }));

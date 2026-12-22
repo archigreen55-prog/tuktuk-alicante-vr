@@ -20,6 +20,8 @@ export function civicSheet(lit) {
   g.textAlign = 'center'; g.textBaseline = 'middle'; R(lit ? '#000' : '#d9d9d4', 512, 512, 512, 128); g.font = 'italic 700 74px Georgia, serif'; g.fillStyle = lit ? '#1fb866' : '#0b7a45'; g.fillText('El Corte Inglés', 768, 578, 490);
   R(lit ? '#000' : '#3a3532', 512, 640, 512, 128); g.fillStyle = lit ? '#22c46e' : '#dfe7e1'; g.fillText('El Corte Inglés', 768, 706, 440);
   R(lit ? '#000' : '#d9b98a', 512, 768, 512, 128); g.font = '500 46px Georgia, serif'; g.fillStyle = lit ? '#000' : '#6f6a64'; g.fillText('HOSPES', 768, 804, 300); g.fillText('AMÉRIGO', 768, 856, 330);
+  // the tiled letters over the gate of the bullring (arena.js)
+  for (const [x, w, t] of [[512, 210, 'PLAZA'], [722, 210, 'TOROS'], [932, 92, 'DE']]) { R(lit ? '#000' : '#20252e', x, 896, w, 128); if (lit) continue; R('#f4f1e8', x + 7, 903, w - 14, 114); g.fillStyle = '#1b2438'; g.font = '700 78px Georgia, serif'; g.fillText(t, x + w / 2, 964, w - 34); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const e = 0.002, PANEL = [e, 0.5 + e, 0.5 - e, 1 - e], GLASS = [0.5 + e, 0.5 + e, 1 - e, 1 - e], RIBS = [e, 0.25 + e, 0.5 - e, 0.5 - e], NAME = [0.5 + e, 0.375 + e, 1 - e, 0.5 - e], NAME2 = [0.5 + e, 0.25 + e, 1 - e, 0.375 - e], HOTEL = [0.5 + e, 0.125 + e, 1 - e, 0.25 - e];

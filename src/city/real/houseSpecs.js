@@ -4,6 +4,8 @@
 //   gf: ground floor { h, type: 'arcade' | 'shops', w (opening / bay), top (crown of the opening), depth }
 //   floors: [{ y0, y1 (opening), w, rise, bal: 'long' | 'each' | 'rail', leaves, closed (share of closed shutters), sur: 'flat' | 'panel' | 'crest', swag }]
 //   top: { y (cornice), type: 'cornice' | 'eaves', attic: 'awnings' | 'plain' }
+//   front: edges whose pavement sets the height of the house; gf type 'windows': { y0, top, w, rise, bars, door: { edge: axis } }; foot: a stone plinth; floors.blind: roller blinds over the balcony
+//   edges[i].bows: glazed bays { i (axis), w, z, y0, y1, rows, rowH, n, col, frame, trim, panels, rail, balusters }; parts: several houses in one outline
 //   edges: { index: { blank: [columns without openings], art: [[cell, u, y, w, h]] } }, tower: a round corner { from, to, r }
 const PLAZA = { block: 'plaza', pitch: 3.95, wall: ['stone', '#ffe7bf', 1.55], base: ['stone', '#ffe9c8', 1.5], trim: ['#ffedd0', 1.2], shutter: '#1f4a3a', frame: '#dfe2d8', iron: '#15231d', quoins: true,
   gf: { h: 6.5, type: 'arcade', w: 0.74, top: 5.7, depth: 2.6 },
@@ -35,6 +37,35 @@ export const HOUSES = {
     gf: { h: 3.6, type: 'shops', w: 0.78, top: 2.95 },
     floors: [{ y0: 3.75, y1: 5.9, w: 1.25, bal: 'rail' }, { y0: 6.85, y1: 9.2, w: 1.15, bal: 'each', sur: 'flat' }, { y0: 10.1, y1: 12.3, w: 1.1, bal: 'each', sur: 'flat', closed: 0.2 }, { y0: 13.2, y1: 15.2, w: 1.05, bal: 'each', sur: 'flat' }],
     top: { y: 16.0, type: 'cornice' } },
+  // ---- Carrer de Jorge Juan, the north side from no. 11 to no. 23 (photos j13 to j23). The map has nos. 13 to 19 as one outline: the
+  // four fronts share it, their widths are read from the photos; no. 17 and the house behind them are guesses
+  'way/269125360': { block: 'jorge', from: 'j13', front: [10], pitch: 2.8, wall: ['plaster', '#dc8f3c', 1.05], base: ['stone', '#e8d3ae', 1.35], trim: ['#f1dfbd', 1.1], frame: '#6b4a30', shutter: '#e9e4d6', iron: '#1d1f20', quoins: true,
+    gf: { h: 4.2, type: 'shops', w: 0.62, top: 3.0 },
+    floors: [{ y0: 4.45, y1: 6.85, w: 1.15, bal: 'each', sur: 'crest', closed: 0.3 }, { y0: 7.9, y1: 10.1, w: 1.1, bal: 'each', sur: 'crest', closed: 0.3 }, { y0: 11.1, y1: 12.9, w: 1.05, bal: 'each', sur: 'flat', closed: 0.3 }], top: { y: 13.9, type: 'cornice' } },
+  'way/269125359': { block: 'jorge', from: 'j13, j15, j19', guess: true, parts: [
+    { p: [493.2, 21.1, 499.19, 17.67, 493.84, 9.03, 487.6, 12.4], e: '0111', pitch: 3.4, wall: ['plaster', '#caa8a6', 1.1], base: ['stone', '#e6cfa8', 1.3], trim: ['#efe0c4', 1.12], frame: '#4a3a30', shutter: '#2f6a4a', iron: '#1b1d1e',
+      gf: { h: 3.95, type: 'shops', w: 0.8, top: 3.2 },
+      floors: [{ y0: 4.2, y1: 6.7, w: 1.3, bal: 'long', brackets: 0, sur: 'crest', blind: '#ddd3bb' }, { y0: 7.75, y1: 10.05, w: 1.25, bal: 'long', brackets: 0, sur: 'crest', blind: '#ddd3bb' }, { y0: 11.1, y1: 12.9, w: 1.15, bal: 'long', brackets: 0, sur: 'flat', blind: '#9a7650' }], top: { y: 13.8, type: 'cornice', attic: 'plain', atticCol: '#efdfbd' } },
+    { p: [499.19, 17.67, 505.7, 13.95, 500.62, 5.37, 493.84, 9.03], e: '0111', pitch: 2.5, wall: ['plaster', '#7396cc', 1.05], base: ['stone', '#ead7b2', 1.35], trim: ['#efe2c6', 1.12], frame: '#eceae2', shutter: '#e6e1d2', iron: '#17191a',
+      gf: { h: 4.2, type: 'shops', w: 0.8, top: 3.3, rustic: true },
+      floors: [{ y0: 4.4, y1: 6.8, w: 1.15, bal: 'each', sur: 'flat', closed: 0.35 }, { y0: 7.95, y1: 10.1, w: 1.1, bal: 'each', sur: 'flat', closed: 0.35 }, { y0: 11.3, y1: 13.2, w: 1.0, rise: 0.45, bal: 'rail', closed: 0.2 }], top: { y: 14.5, type: 'cornice' },
+      edges: { 0: { bows: [{ i: 1, w: 2.5, z: 0.7, y0: 4.2, y1: 12.7, rows: [5.3, 8.9], rowH: 2.2, n: 2, col: '#dcc8a4', frame: '#eceae2', panels: [[4.45, 5.05, '#e2d2b2'], [7.75, 8.6, '#cdb891'], [11.5, 12.3, '#7396cc']], balusters: true }] } } },
+    { p: [505.7, 13.95, 508.74, 12.22, 503.79, 3.67, 500.62, 5.37], e: '0111', guess: true, pitch: 3.5, wall: ['stone', '#efdcbc', 1.4], base: ['stone', '#e6d2b0', 1.35], trim: ['#efe0c4', 1.1], frame: '#4d4a44', shutter: '#37606a', iron: '#1b1d1e',
+      gf: { h: 3.9, type: 'windows', y0: 0, top: 3.0, w: 1.6 }, floors: [{ y0: 4.4, y1: 6.7, w: 1.15, bal: 'each', sur: 'flat', closed: 1 }, { y0: 7.9, y1: 10.0, w: 1.1, bal: 'each', sur: 'flat' }], top: { y: 11.0, type: 'cornice' } },
+    { p: [508.74, 12.22, 517.6, 7.2, 513, -1.3, 503.79, 3.67], e: '0111', pitch: 3.4, wall: ['stone', '#f1e6d0', 1.5], base: ['stone', '#e9dcc4', 1.4], trim: ['#e9dcc2', 1.1], frame: '#94713f', shutter: '#2f5563', iron: '#202224',
+      gf: { h: 4.1, type: 'windows', y0: 1.0, top: 3.2, w: 1.5, bars: true, door: { 0: 1 } },
+      floors: [{ y0: 4.5, y1: 6.8, w: 1.2, bal: 'each' }, { y0: 8.1, y1: 10.4, w: 1.2, bal: 'each', sur: 'crest', closed: 0.35 }, { y0: 11.6, y1: 13.2, w: 1.0, bal: 'each', sur: 'crest' }], top: { y: 14.1, type: 'eaves' },
+      edges: { 0: { bows: [{ i: 1, w: 3.0, z: 0.8, y0: 7.9, y1: 11.0, rows: [8.75], rowH: 2.05, n: 4, col: '#94713f' }, { i: 1, w: 1.9, z: 0.55, y0: 11.3, y1: 13.6, rows: [11.95], rowH: 1.45, n: 3, col: '#94713f' }] } } },
+    { p: [487.6, 12.4, 485.4, 8.9, 483.9, 6.7, 479.4, -0.7, 475.2, -7.2, 503.2, -25.2, 506.3, -19.9, 500.5, -16.3, 510.9, -0.3, 513, -1.3], e: '1101212001', guess: true, pitch: 3.3, wall: ['plaster', '#e6cfa6', 1.05], base: ['stone', '#e6d2b0', 1.3], trim: ['#efe0c4', 1.1], frame: '#5a4636', shutter: '#4b5b45', iron: '#1b1d1e',
+      gf: { h: 3.9, type: 'shops', w: 0.6, top: 3.0 }, floors: [{ y0: 4.4, y1: 6.7, w: 1.1, bal: 'each', closed: 0.3 }, { y0: 7.8, y1: 9.8, w: 1.05, bal: 'each', closed: 0.3 }], top: { y: 10.9, type: 'cornice' } },
+  ] },
+  'way/269125358': { block: 'jorge', from: 'j21', front: [13, 14], pitch: 3.4, wall: ['plaster', '#dda3a4', 1.12], base: ['plaster', '#dda3a4', 1.12], trim: ['#f2e6cd', 1.14], frame: '#94713f', shutter: '#6d5334', iron: '#1b1d1e', foot: { h: 1.3, col: '#b3a99a' },
+    gf: { h: 4.7, type: 'windows', y0: 1.3, top: 3.8, w: 1.2, door: { 14: 2 } },
+    floors: [{ y0: 5.1, y1: 7.6, w: 1.15, bal: 'each', sur: 'crest' }, { y0: 9.0, y1: 10.9, w: 1.05, bal: 'rail', sur: 'crest' }], top: { y: 12.1, type: 'eaves', wood: '#5d3f2b', attic: 'glass', atticCol: '#ece6d8' },
+    edges: { 13: { bows: [{ i: 1, w: 2.5, z: 0.8, y0: 5.0, y1: 8.4, rows: [5.9], rowH: 2.2, n: 3, col: '#80552f', trim: '#e9dcc2', rail: true }] }, 14: { bows: [{ i: 1, w: 2.3, z: 0.8, y0: 5.0, y1: 8.4, rows: [5.9], rowH: 2.2, n: 3, col: '#80552f', trim: '#e9dcc2', rail: true }] } } },
+  'way/269125363': { block: 'jorge', from: 'j23', front: [3], pitch: 3.3, wall: ['plaster', '#b28460', 1.05], base: ['stone', '#c9bca6', 1.25], trim: ['#fbfaf5', 1.2], frame: '#efeee8', shutter: '#d8d4c8', iron: '#1b1d1e',
+    gf: { h: 4.9, type: 'windows', y0: 1.7, top: 4.1, w: 1.6, rise: 0.35, door: { 3: 0 } },
+    floors: [{ y0: 5.2, y1: 7.5, w: 1.2, bal: 'each', sur: 'crest' }, { y0: 8.9, y1: 11.1, w: 1.15, bal: 'each', sur: 'crest', band: true }, { y0: 12.4, y1: 14.2, w: 1.1, bal: 'each', sur: 'crest', band: true }], top: { y: 15.5, type: 'eaves', wood: '#54301f' } },
 };
 // arches over a street: from a to b, left to right as seen from the square
 export const ARCHES = [{ block: 'plaza', a: [456.3, 85.4], b: [452.3, 90.2], top: 5.6, h: 6.5, wall: '#ffe9c8' }];

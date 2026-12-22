@@ -96,7 +96,7 @@
 ## Готелі й дорожні знаки (22.12.2026)
 - `towers.js`: Estudiotel (way/264348530, близько 114 м), Eurostars Lucentum (way/46166208), Meliá (way/156841485). Зразки: Zarateman, Joanbanjo і Foundling (CC BY-SA 3.0), Varondán (CC BY-SA 4.0). Деталі зняті на око.
 - `signs.js` + `data/signs.json`: світлофори, пішохідні переходи, «дай дорогу», STOP і зупинки стоять там, де вони є в OSM. «В'їзд заборонено», «односторонній рух» і «житлова зона» поставлені за правилами, з напрямків вулиць на карті: справжнє місце знака може відрізнятися.
-- Світлофори перемикаються (цикл 24 с), але рухом у грі поки не керують. У справжніх світлофорів фази інші.
+- Світлофори перемикаються (цикл 24 с) і керують машинами у вільній їзді (розділ нижче). У справжніх світлофорів фази інші.
 - Оновити дані: `NODE_USE_ENV_PROXY=1 node tools/fetch-signs.mjs`, потім `node tools/build-signs.mjs`.
 - Малюється квадратами по 200 м, один матеріал; далі 130 м (`low`) знаки сховані.
 
@@ -105,6 +105,13 @@
 - Пішоходів-перехожих на зебрах машини поки не пропускають, у перегонах, турі й місії машин немає.
 - `civic.js`: палац Diputación (relation/1209621), El Corte Inglés біля Glorieta de la Estrella (way/20929405), Hospes Amérigo (relation/1256496). Назви написані звичайним шрифтом, логотипів немає. Висоти на око; задні боки, північний фасад Amérigo і друга вежа палацу за симетрією є припущенням. Друга будівля El Corte Inglés (way/20929398) не намальована: за фото не визначено, який це бік.
 - Зразки (Wikimedia Commons): Joanbanjo «Palau de la Diputació - Alacant», «Palau de la Diputació provincial d'Alacant des dels jardins»; Zarateman «Alicante - El Corte Inglés 1, 4»; Keizers «El Corte Inglés Alicante 2023-12-26» (CC BY-SA 4.0); Zarateman «Alicante - Hospes Amérigo 1, 3». Місце магазину підтверджують координати фото Keizers.
+
+## Carrer de Jorge Juan і арена для кориди (23.12.2026)
+- Ряд на Jorge Juan (`houseSpecs.js`, блок `jorge`): 11 (way/269125360), 13–19 (один контур way/269125359, чотири фасади за `parts`), 21 (way/269125358), 23 (way/269125363). Місце визначено за вивісками Lovely Lofts (13) і Obrador (15), які є в OSM, і за сусідами на фото. № 17 і задній будинок на Carrer Major вигадані за сусідами, ширини 13–19 на око.
+- `arena.js`: Plaza de Toros (relation/3585366). Кільця, пісок і блок воріт за контуром OSM, висоти за фото на око; афіш немає, північний бік і службові прибудови спрощені.
+- Нове в `houses.js`: `parts`, `bows` (засклені еркери), `foot`, `blind`, вікна на першому поверсі.
+- Зразки (Wikimedia Commons, CC BY-SA 4.0, якщо не вказано інше): Varondán «Edificio calle Jorge Juan, 13 / 15 / 19 / 21 / 23», «Plaza de toros de Alicante 2026 (01), (03)», «Andanada de la plaza de toros de Alicante 01»; PiotrMig «Plaza de toros de Alicante», «Plaza de toros de Alicante (2)»; Zarateman «Alicante - Plaza de Toros 1, 2» (CC0).
+- Заставка завантаження (`assets/title-bg.jpg`): кадр із самої гри, Casa Carbonell увечері (`?look=real&time=navidad`).
 
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
