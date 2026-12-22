@@ -22,6 +22,7 @@ import { buildHouses, houseIds, houseBays } from './houses.js';
 export const drawnIds = () => new Set([...landmarkIds(), ...houseIds()]);
 import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
+import { levelSquare, buildSquare } from './santaMaria.js';
 import { viewPlanes } from './packed.js';
 import { ShadowCache } from './shadowCache.js';
 import { farCell } from '../buildCity.js';
@@ -33,7 +34,7 @@ const TIMES = {
   day: { sun: [-0.5, 0.62, 0.42], color: 0xfff0dc, power: 4.6, hemi: [0xbfd8f5, 0xb59c74, 0.9], env: 0.6, fog: [0xc6d9e8, 260, 1150], exposure: 0.72, windows: 0.15, shops: 0.5, sea: 0x8fc0dc, lamps: 0.4, sky: { turbidity: 2, rayleigh: 1.1, mie: 0.004, g: 0.8, cover: 0.24, density: 0.3 }, bloom: 0.05, amb: 0.3 },
 };
 const axis = new Axis(LINE);
-export const prepareTerrain = (terrain) => levelTerrain(terrain, axis);
+export const prepareTerrain = (terrain, city) => { levelTerrain(terrain, axis); levelSquare(terrain, city); };
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {
   const ids = new Set();
@@ -89,6 +90,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const landmarks = buildLandmarks({ city, H: groundY, mats, low }), houses = buildHouses({ city, H: groundY, mats, low }), drawn = drawnIds(), plain = new Set([...ids, ...drawn]); scene.add(landmarks.group, houses.group); landmarks.group.updateMatrixWorld(true); houses.group.updateMatrixWorld(true);
   const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: drawn, bays: (b, H) => (landmarkIds().has(b.id) ? landmarkBays(b, H) : houseBays(b, H)) }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
   const wideProps = buildWideProps({ shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
+  const square = buildSquare({ mats, low }); group.add(square.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   if (T.lamps > 1) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
@@ -159,5 +161,5 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     renderer.setViewport(0, 0, 16, 16); renderer.render(scene, camera); renderer.setViewport(V);
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;
   }
-  return { shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
+  return { shopList: placed, shadows, walkable: square.walkable, fences: square.fences, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
 }

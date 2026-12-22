@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
+import { reserved } from './santaMaria.js';
 import { lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, lampPost, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
@@ -26,7 +27,8 @@ function siteIndex(city) {
 const inside = (ring, x, z) => { let r = false; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) if ((ring[i + 1] > z) !== (ring[j + 1] > z) && x < (ring[j] - ring[i]) * (z - ring[i + 1]) / (ring[j + 1] - ring[i + 1]) + ring[i]) r = !r; return r; };
 
 export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts, low, bounds, keepClear, shops }) {
-  const group = new THREE.Group(); group.name = 'real wide'; const cells = new Cells(), site = siteIndex(city), styles = city.styles, footprints = [], counts = {};
+  const group = new THREE.Group(); group.name = 'real wide'; const cells = new Cells(), site = siteIndex(city), wallFree = site.wallFree, styles = city.styles, footprints = [], counts = {};
+  site.wallFree = (x, z, d) => !reserved(x, z) && wallFree(x, z, d);
   const X = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(), P = new THREE.Vector3(), S = new THREE.Vector3(), Q = new THREE.Quaternion(), B = new THREE.Matrix4();
   const TRIM = new THREE.Color('#ded5c2'), IRON = new THREE.Color('#17181a'), AWN = ['#3f6b4e', '#b8703c', '#d8c9a4', '#7c2f2a'].map((h) => new THREE.Color(h)), AC = new THREE.Color('#c9c7c0'), MIR = new THREE.Color('#e9ebec'), PANE = new THREE.Color('#5d7480');
   // ---------- on the walls ----------

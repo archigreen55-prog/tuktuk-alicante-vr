@@ -77,7 +77,7 @@ export function buildCity(city, options = {}) {
   group.name = 'city';
   const c = (hex) => new THREE.Color(hex);
   const stats = { texMode };
-  const H = terrain ? (x, z) => terrain.height(x, z) : () => 0;
+  const land = terrain && (terrain.raw || terrain), H = land ? (x, z) => land.height(x, z) : () => 0;   // raw: without the squares and stairs that src/city/real builds
 
   // ---------- ground ----------
   let mask = null, groundHeightAt = null;
@@ -86,7 +86,7 @@ export function buildCity(city, options = {}) {
   const skirtEdges = [];   // outer edges of the flat layers: pairs of points, hung as curb skirts (see below)
   if (terrain) {
     mask = footprint ? buildFootprintMask(city, terrain) : null;
-    const g = buildGround(terrain, { mask });
+    const g = buildGround(land, { mask });
     if (mask) Object.assign(stats, mask.stats);
     groundHeightAt = g.heightAt;
     g.group.renderOrder = -21;
@@ -116,6 +116,7 @@ export function buildCity(city, options = {}) {
     const plazaCol = c(COLORS.plaza), mosaicCol = c(0xb8a48e);
     let explanada = null;
     for (const pl of city.plazas) {
+      if (pl.own) continue;   // src/city/real draws it
       const ring = pairs(Array.isArray(pl) ? pl : pl.p);
       const isExpl = pl.k === 'explanada';
       if (isExpl) explanada = pl;
@@ -128,7 +129,7 @@ export function buildCity(city, options = {}) {
   // ---------- roads: sidewalks, ribbons with markings, zebras (one mesh, draw order inside) ----------
   {
     const gb = new GeoBuilder({ aRoad: 4, aTpl: 1 });
-    const sorted = city.roads.slice().sort((a, b) => ROAD_RANK.indexOf(a.k) - ROAD_RANK.indexOf(b.k));
+    const sorted = city.roads.filter((r) => !r.own).sort((a, b) => ROAD_RANK.indexOf(a.k) - ROAD_RANK.indexOf(b.k));
     const colCache = {};
     const sidewalkCol = c(COLORS.sidewalk);
     let zebras = 0;

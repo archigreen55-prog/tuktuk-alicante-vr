@@ -251,7 +251,7 @@ if (city.meta.terrain) {
   } catch (e) { console.warn(`terrain: ${e.message}`); }
 }
 const realLook = params.get('look') === 'real' && !!terrain;   // the photoreal street (src/city/real), a prototype, off by default
-if (realLook) prepareTerrain(terrain);
+if (realLook) prepareTerrain(terrain, city);
 const groundY = (x, z) => (terrain ? terrain.height(x, z) : 0);
 // photo facades and 3D models of landmarks (data/facades.json is edited by hand: always fresh, never fatal)
 let photos = null, models = null, facadeSpec = null;
@@ -306,6 +306,7 @@ for (const b of city.buildings) {
 }
 for (const f of models ? models.footprints : []) world.addPolygon(f, true, KIND.model); // parts of 3D models standing out of a wall
 for (const f of real ? real.footprints : []) world.addPolygon(f, true, KIND.model);   // parked cars
+for (const f of real ? real.fences : []) world.addPolygon(f.p, f.closed, KIND.wall);   // stairs and drops: only the tuk-tuk stops there
 for (const w of city.walls || []) world.addPolygon(w.p, !!w.closed, KIND.wall); // castle and city walls
 world.addPolygon(city.sea, true, KIND.sea);
 // hard wall as a last resort only: the soft edge in physics stops the tuk-tuk before it
