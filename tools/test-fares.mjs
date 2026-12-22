@@ -18,7 +18,7 @@ check(farePay('hour', 5, 0).euro === 100 && farePay('hour', 5, 420).tip === 30 &
 { // a whole evening of tours: a driver at 60 km/h who brakes at the sights
   const phys = { x: city.start.x, z: city.start.z, heading: 0, forwardSpeed: 0 }, seen = [];
   const people = () => ({ figs: [], setup() { this.figs = [{ state: 'stand' }]; }, wave() {}, dispose() { this.figs = []; }, groundY: () => 0, world: { add() {} }, board() { this.figs[0].state = 'walkIn'; setTimeout(() => {}, 0); this.wait = 3; }, dropOff() { this.figs[0].state = 'gone'; } });
-  const T = people(), F = new Fares({ places: P, phys, tourists: T, group: people, sign: () => null, fits: () => true, on: (e) => seen.push(e) }); let path = null, k = 0, goal = '';
+  const T = people(), F = new Fares({ places: P, phys, tourists: T, group: people, sign: () => null, fits: () => true, on: (e) => seen.push(e) }); F.drove = true; /* a random group may stand where he starts: he is already under way */ let path = null, k = 0, goal = '';
   for (let i = 0; i < 40 * 60 * 20; i++) {
     const dt = 0.05; if (T.wait > 0 && (T.wait -= dt) <= 0) T.figs[0].state = 'seated'; F.frame(dt, phys, true, true); const a = F.tour ? F.aim : F.waiting.map((w) => ({ ...w, carry: true })).sort((p, q) => Math.hypot(p.x - phys.x, p.z - phys.z) - Math.hypot(q.x - phys.x, q.z - phys.z))[0]; if (!a) { phys.forwardSpeed = 0; continue; }
     const id = `${a.x},${a.z}`; if (id !== goal) { goal = id; path = (graph.routeVia([[phys.x, phys.z], [a.x, a.z]]) || { pts: [[a.x, a.z]] }).pts; k = 0; }
