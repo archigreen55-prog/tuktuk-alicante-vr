@@ -1,6 +1,7 @@
 // The way up to the Castillo de Santa Bárbara on foot: the lines of the paths, their heights and what stops a walker. No three.js: tools/test-castle-walk.mjs
 // runs it in Node; castleWalk.js draws it. Lines: OpenStreetMap (ODbL), ways 1110722524, 33177515, 123245951, 28769825, 123245935, 824569844, 28769826,
 // 643948264, 454062362, 375662996, 517658704, 28769865. The 5 m height grid has no paths in it: each one gets a smooth profile of its own, cut into the hill.
+import { levelHouses } from './castleData.js';
 const pairs = (flat) => Array.from({ length: flat.length / 2 }, (_, i) => [flat[i * 2], flat[i * 2 + 1]]);
 
 // kind: ramp (washed concrete with stone bands), steps, gravel, dirt, cobble. w: half the width, m. up: the wall on the uphill side: +1 right, -1 left as one
@@ -109,7 +110,7 @@ export function prepareCastle(terrain, city) {
   // walls of the castle and of the hill
   const out = [];
   for (const w of city.walls || []) {
-    let p = pairs(w.p); const mine = w.h >= 2.5 && p.some(([x, z]) => x > 225 && x < 850 && z > -470 && z < -150) && !(w.h < 3 && p[0][0] > 700);
+    let p = pairs(w.p); const mine = w.h >= 2.5 && p.some(([x, z]) => x > 225 && x < 850 && z > -470 && z < -150) && !(w.h < 3 && p[0][0] > 800);
     if (Math.abs(p[0][0] - 396.3) < 0.1 && w.h < 3) continue;   // the wall of the first ramp: it is rebuilt with it
     if (!mine) { out.push(w); continue; }
     if (w.closed) p = [...p, p[0]];
@@ -136,6 +137,7 @@ export function prepareCastle(terrain, city) {
   if (terrace) { terrace.edge = []; ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length], n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2)); for (let k = 0; k < n; k++) { const p = [lerp(a[0], b[0], k / n), lerp(a[1], b[1], k / n)], q = [lerp(a[0], b[0], (k + 1) / n), lerp(a[1], b[1], (k + 1) / n)], open = [p, q, [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]].some((v) => C.on(...v, 0.2)); terrace.edge.push({ a: p, b: q, open }); if (!open) solid(p, q, 1.05); } }); }
   city.walls = out;
   for (const b of city.buildings) { if (WALL_HOUSES.includes(b.id)) b.h = 0.1; if (HALLS.includes(b.id)) b.h = Math.max(...pairs(b.p).map((q) => old(...q))) + 3.6 - b.y; }
+  levelHouses(city, terrain.height);
   // the lawn of the map is dry scrub in reality
   for (const p of city.parks) if (pairs(p).some(([x, z]) => x > 440 && x < 600 && z > -300 && z < -140)) p.own = true;
   city.footways = C.paths.map((P) => ({ p: P.list.flatMap((q) => [q.x, q.z]), w: P.w * 2 }));
