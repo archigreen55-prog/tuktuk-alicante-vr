@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { TukTukPhysics, ARCADE } from '../src/vehicle/physics.js';
 import { touching, knock, Tip, CONTACT } from '../src/game/contact.js';
 import { Race, RaceLine, RACE } from '../src/game/race.js';
+import { CLASSES } from '../src/vehicle/style.js';
 import { decodeGhost, TRACKS } from '../src/game/ghost.js';
 import { simulate, loadLevelFile } from './sim-arcade.mjs';
 import { buildWorld } from './sim-tour.mjs';
@@ -39,12 +40,12 @@ check(fall(7.6, CONTACT.playerGain).seen.length === 2 && fall(7.6, CONTACT.playe
 
 // --- whole races: the autopilot is the player; quiet = it only drives, brawler = it lunges at whoever is beside it ---
 const { world } = buildWorld(), bots = JSON.parse(readFileSync(new URL('../data/races/bots.json', import.meta.url), 'utf8')), free = (x, z) => world.penetration(x, z, 1) === 0;
-for (const id of TRACKS) {
+for (const id of TRACKS) for (const cls of [0, 2]) {
   await loadLevelFile(`data/races/${id}.json`);
   for (const [driver, difficulty, fight] of [['normal', 'easy', 0], ['normal', 'normal', 1], ['pro', 'hard', 1]]) {
     let race = null, n = { hit: 0, cut: 0, wall: 0, fell: 0, me: 0 }, deep = 0, over = 0, lunge = 0, inWall = 0, frames = 0, broken = false, jump = 0; const last = new Map();
-    const r = simulate(id, driver, { onStep: (_, phys, run) => {
-      if (!race) race = new Race(run, new RaceLine(decodeGhost(bots[id].pro).pts, run.gates), ['beginner', 'normal', 'pro'].map((d) => ({ ...decodeGhost(bots[id][d]), name: d, kind: 'bot' })), { difficulty, free });
+    const r = simulate(id, driver, { cls, onStep: (_, phys, run) => {
+      if (!race) race = new Race(run, new RaceLine(decodeGhost(bots[id][cls].pro).pts, run.gates), ['beginner', 'normal', 'pro'].map((d) => ({ ...decodeGhost(bots[id][cls][d]), name: d, kind: 'bot' })), { difficulty, free, fast: CLASSES[cls].cruise / 70 });
       const dt = 1 / 72; race.update(dt, phys); if (race.push) phys.shove(race.push);
       phys.down = race.tip.state === 'down'; frames++;
       for (const e of race.events) { if (e.type === 'fell' && e.me) n.me++; else if (n[e.type] !== undefined) n[e.type]++; }
@@ -56,7 +57,7 @@ for (const id of TRACKS) {
         const dx = b.x - phys.x, dz = b.z - phys.z, d = Math.hypot(dx, dz); if (fight && lunge <= 0 && d < 3.2 && !phys.down) { lunge = 2.5; phys.vx += dx / d * 6; phys.vz += dz / d * 6; }
       }
     } });
-    const label = `${id} ${difficulty}${fight ? ' brawler' : ''}`, res = race && r.run.result ? race.finish() : null;
+    const label = `${id} ${CLASSES[cls].id} ${difficulty}${fight ? ' brawler' : ''}`, res = race && r.run.result ? race.finish() : null;
     check(!broken && res && r.r.state === 'finished', `${label}: the race is finished`, res && `place ${res.place}, ${res.rows.map((x) => `${x.name || 'me'} ${x.time.toFixed(0)}`).join(', ')}; ${JSON.stringify(n)}, stuck ${r.stuck}, prize ${res.prize}`);
     check(over / frames < 0.002, `${label}: nobody drives through the player`, `deepest ${deep.toFixed(2)} m, ${over} of ${frames} steps deeper than 0.35`);
     check(inWall / frames < 0.01, `${label}: a bot off its line stays out of the walls`, `${(inWall / frames * 100).toFixed(1)} %, fastest move ${jump.toFixed(0)} m/s`);

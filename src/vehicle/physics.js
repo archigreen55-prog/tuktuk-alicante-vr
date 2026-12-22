@@ -96,9 +96,13 @@ export const ARCADE = {
   slopeScrape: 0.985,       // speed kept per step while sliding along a steep slope (A.2)
   overspeedFade: 4,
   crashSpeed: Infinity,   // never a reset by the physics (arcade.js resets a stuck tuk-tuk itself)
-  // nitro as a tank: full = 100 %, burns 20 %/s while held (5 s of burst), refills 5 %/s by itself (20 s), the gates add more (arcade.js gateNitro)
-  nitroTank: true, nitroMaxKmh: 120, nitroAccel: 8.0, nitroDrain: 0.2, nitroPassive: 0.05, nitroMinSpeed: -10,   // from a standstill, even rolling backwards, without the gas
+  // nitro as a tank: full = 100 %, burns 11 %/s while held (9 s of burst, 0.25.0: it was 5), refills 6 %/s by itself, the gates (arcade.js gateNitro) and the
+  // things on the road (pickups.js) add more. A super turbo (nitro.free s) burns by itself, for nothing, superKmh faster; nothing goes past topKmh
+  nitroTank: true, nitroMaxKmh: 120, nitroAccel: 9.0, nitroDrain: 0.11, nitroPassive: 0.06, superKmh: 20, topKmh: 250, nitroMinSpeed: -10,   // from a standstill, even rolling backwards, without the gas
 };
+
+// The guided tour outside VR (0.25.0): the calm tuk-tuk, but 60 km/h and the same uphill and downhill: 30 on every slope was no game
+export const TOURING = { ...TUNING, maxForward: 60 / 3.6, engineAccel: 5, powerAccel: 60, climbSpeed: null, downhillCap: null, regen: 0, nitroMaxKmh: 90, nitroTime: 6 };
 
 // max speed on a descent of `grade` (0..): linear between the table rows, none below the first
 export function downhillCap(grade, T = TUNING) {
@@ -139,7 +143,7 @@ export class TukTukPhysics {
     this.slip = 0;        // arcade: angle between the heading and the path (rad, + = the path is to the right of the nose)
     this.slipSpeed = 0;   // arcade: sideways speed (m/s) of the tuk-tuk in its own frame, for the smoke / marks / squeal
     // nitro: active burst, seconds burnt, charge 0..1 (1 = ready), uses (count, for the tour), button edge
-    this.nitro = { active: false, t: 0, charge: 1, uses: 0, held: false, dry: false };
+    this.nitro = { active: false, t: 0, charge: 1, uses: 0, held: false, dry: false, free: 0 };
     // a race (src/game/contact.js): spin left from a knock (rad/s), s of sliding after it, lying on the side
     this.spin = 0; this.loose = 0; this.down = false;
     this.crash = false;   // set by a hard wall hit above crashSpeed; main clears it after the reset
@@ -165,13 +169,14 @@ export class TukTukPhysics {
     if (T.nitroTank) {
       // arcade: a tank 0..1 burnt while the button is held (nitroDrain per s), refilled slowly by itself (nitroPassive
       // per s) and by the game's events (arcade.js adds to `charge`); no fixed burst length, no cooldown
-      if (input.nitro && !N.dry && N.charge > 0 && this.reversing) this.reversing = false;   // the nitro takes the tuk-tuk out of reverse
+      const free = N.free > 0; N.free = Math.max(0, N.free - dt);
+      if ((free || (input.nitro && !N.dry && N.charge > 0)) && this.reversing) this.reversing = false;   // the nitro takes the tuk-tuk out of reverse
       // an empty tank ends the burst for good until the button is let go: otherwise the slow refill lights it again for a frame, many times a second
       if (!input.nitro) N.dry = false; else if (N.charge <= 0) N.dry = true;
-      const can = !!input.nitro && !N.dry && vf >= T.nitroMinSpeed && !this.reversing;
+      const can = (free || (!!input.nitro && !N.dry)) && vf >= T.nitroMinSpeed && !this.reversing;
       if (can && !N.active) { N.active = true; N.t = 0; N.uses++; }
       if (!can) N.active = false;
-      if (N.active) { N.t += dt; N.charge = Math.max(0, N.charge - T.nitroDrain * dt); }
+      if (N.active) { N.t += dt; if (!free) N.charge = Math.max(0, N.charge - T.nitroDrain * dt); }
       else N.charge = Math.min(1, N.charge + T.nitroPassive * dt);
     } else {
       if (N.active) {
@@ -182,7 +187,7 @@ export class TukTukPhysics {
       }
       if (!N.active && N.charge < 1) N.charge = Math.min(1, N.charge + dt / T.nitroRecharge);
     }
-    const nitroTop = T.nitroMaxKmh / 3.6;
+    const nitroTop = (N.free > 0 ? Math.max(T.nitroMaxKmh, Math.min(T.topKmh, T.nitroMaxKmh + T.superKmh)) : T.nitroMaxKmh) / 3.6;
 
     // --- longitudinal ---
     const throttle = input.throttle, brake = input.brake;
@@ -469,6 +474,6 @@ export class TukTukPhysics {
     this.z = this.prev.z = this.safe.z = z;
     this.heading = this.prev.heading = this.safe.heading = heading;
     this.vx = this.vz = 0; this.wheel = 0; this.forwardSpeed = 0; this.reversing = false;
-    this.nitro.active = false; this.crash = false; this.spin = 0; this.loose = 0; this.down = false;
+    this.nitro.active = false; this.nitro.free = 0; this.crash = false; this.spin = 0; this.loose = 0; this.down = false;
   }
 }

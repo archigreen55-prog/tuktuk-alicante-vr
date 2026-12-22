@@ -23,14 +23,22 @@ export const UPGRADES = ['motor', 'nitro', 'tyres'];
 export const UP_MAX = 3;
 export const UP_PRICE = [200, 450, 900];   // € for level 1, 2, 3
 export const cleanUps = (u) => Object.fromEntries(UPGRADES.map((k) => [k, Math.max(0, Math.min(UP_MAX, Math.round(Number(u && u[k])) || 0))]));
-// the physics profile of an upgraded tuk-tuk. T: ARCADE (physics.js); level 0 everywhere = the same numbers
-export function tuned(T, ups) {
-  const { motor: m, nitro: n, tyres: g } = cleanUps(ups);
-  if (!m && !n && !g) return T;
+// the classes of the tuk-tuks (0.25.0): a faster one also grips, brakes and turns harder, or it could not take the corners of the city. The index travels
+// in the links and to the server: only add at the end. cruise = the auto-gas, nitro = the burst (km/h); up: km/h of nitro per upgrade level
+export const CLASSES = [
+  { id: 'city', price: 0, cruise: 70, nitro: 120, up: 5, engine: 7, burst: 9, lat: 30, yaw: 110, brake: 12 },
+  { id: 'sport', price: 500, cruise: 95, nitro: 180, up: 5, engine: 9.5, burst: 14, lat: 40, yaw: 130, brake: 17 },
+  { id: 'turbo', price: 1500, cruise: 120, nitro: 235, up: 5, engine: 12, burst: 20, lat: 52, yaw: 150, brake: 23 },
+];
+export const cleanClass = (c) => { const i = Math.round(Number(c)); return i > 0 && i < CLASSES.length ? i : 0; };
+// the physics profile of an upgraded tuk-tuk of a class. T: ARCADE (physics.js); the first class without upgrades = the same numbers
+export function tuned(T, ups, cls = 0) {
+  const { motor: m, nitro: n, tyres: g } = cleanUps(ups), c = cleanClass(cls), C = CLASSES[c];
+  if (!m && !n && !g && !c) return T;
   return { ...T,
-    maxForward: T.maxForward + m * 3 / 3.6, autoGasKmh: T.autoGasKmh + m * 3, engineAccel: T.engineAccel * (1 + 0.1 * m),
-    nitroMaxKmh: T.nitroMaxKmh + n * 4, nitroDrain: T.nitroDrain * (1 - 0.1 * n), nitroPassive: T.nitroPassive * (1 + 0.2 * n),
-    latAccelMax: T.latAccelMax * (1 + 0.06 * g), brakeDecel: T.brakeDecel * (1 + 0.08 * g), gripRecover: T.gripRecover * (1 + 0.15 * g) };
+    maxForward: (C.cruise + m * 3) / 3.6, autoGasKmh: C.cruise + m * 3, engineAccel: C.engine * (1 + 0.1 * m),
+    nitroMaxKmh: C.nitro + n * C.up, nitroAccel: C.burst, nitroDrain: T.nitroDrain * (1 - 0.1 * n), nitroPassive: T.nitroPassive * (1 + 0.2 * n),
+    latAccelMax: C.lat * (1 + 0.06 * g), driftFriction: C.lat, maxYawRate: C.yaw * Math.PI / 180, brakeDecel: C.brake * (1 + 0.08 * g), gripRecover: T.gripRecover * (1 + 0.15 * g) };
 }
 
 export const NAME_MAX = 12;
@@ -42,7 +50,10 @@ export const garage = {
   ups: cleanUps(loadSetting('garage.ups', null)),
   wallet: Math.max(0, Math.round(Number(loadSetting('garage.wallet', 300))) || 0),   // € to spend: a small gift to begin with
   name: cleanName(loadSetting('garage.name', '')),
-  save() { saveSetting('garage.style', this.style); saveSetting('garage.ups', this.ups); saveSetting('garage.wallet', this.wallet); saveSetting('garage.name', this.name); },
+  owned: cleanClass(loadSetting('garage.owned', 0)),   // the best class bought (they are bought in order)
+  cls: Math.min(cleanClass(loadSetting('garage.cls', 0)), cleanClass(loadSetting('garage.owned', 0))),   // the one driven now
+  save() { saveSetting('garage.style', this.style); saveSetting('garage.ups', this.ups); saveSetting('garage.wallet', this.wallet); saveSetting('garage.name', this.name); saveSetting('garage.owned', this.owned); saveSetting('garage.cls', this.cls); },
+  buyClass() { const C = CLASSES[this.owned + 1]; if (!C || C.price > this.wallet) return false; this.wallet -= C.price; this.cls = ++this.owned; this.save(); return true; },
   earn(v) { this.wallet += Math.max(0, Math.round(v) || 0); this.save(); },
   price(k) { return this.ups[k] < UP_MAX ? UP_PRICE[this.ups[k]] : null; },
   buy(k) { const p = this.price(k); if (p == null || p > this.wallet) return false; this.wallet -= p; this.ups[k]++; this.save(); return true; },

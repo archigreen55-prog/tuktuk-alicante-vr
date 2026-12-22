@@ -14,6 +14,7 @@ const CSS = `
 .ah-tips { position: absolute; left: 50%; top: 56px; transform: translateX(-50%); font: 700 18px/1.2 system-ui, sans-serif; text-shadow: 0 1px 3px #000; white-space: nowrap; text-align: center; }
 .ah-tips .st { color: #ffd166; font-size: 15px; }
 .ah-tips .cb { color: #ff9f43; font-size: 14px; margin-left: 8px; }
+.ah-tips .fx { margin-left: 8px; }
 .ah-speed { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); text-align: center; text-shadow: 0 1px 4px #000; line-height: 1; }
 .ah-speed b { display: block; font-size: 44px; font-variant-numeric: tabular-nums; } .ah-speed span { font-size: 13px; opacity: .85; }
 .ah-gate { position: absolute; left: 50%; top: 92px; transform: translateX(-50%); font: 600 14px/1.3 system-ui, sans-serif; color: #cfe3f5; text-shadow: 0 1px 3px #000; white-space: nowrap; }
@@ -62,7 +63,7 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const root = el('div', 'ah', null, document.body);
   const clockEl = el('div', 'ah-clock', '0:00', root);
-  const tips = el('div', 'ah-tips', null, root); const pocket = el('span', 'pk', '0 €', tips); const stake = el('span', 'st', '', tips); const combo = el('span', 'cb', '', tips);
+  const tips = el('div', 'ah-tips', null, root); const pocket = el('span', 'pk', '0 €', tips); const stake = el('span', 'st', '', tips); const combo = el('span', 'cb', '', tips), fx = el('span', 'fx', '', tips);
   const bonus = el('div', 'ah-bonus', '', root);
   const pop = el('div', 'ah-pop', '', root);
   const gate = el('div', 'ah-gate', '', root);
@@ -86,7 +87,7 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
       set(clockEl, s.clock != null ? s.clock : isFinite(tl) ? `${Math.floor(tl / 60)}:${String(Math.floor(tl % 60)).padStart(2, '0')}` : '--:--');
       clockEl.classList.toggle('low', tl < 10 && isFinite(tl));
       if (off.classList.contains('on') !== !!s.off) { off.classList.toggle('on', !!s.off); offTxt.classList.toggle('on', !!s.off); }
-      set(pocket, euro(s.pocket)); set(stake, s.stake > 0.5 ? t('hud.atStake', { v: euro(s.stake) }) : ''); set(combo, s.combo > 1 ? `×${s.combo}` : '');
+      set(pocket, euro(s.pocket)); set(stake, s.stake > 0.5 ? t('hud.atStake', { v: euro(s.stake) }) : ''); set(combo, s.combo > 1 ? `×${s.combo}` : ''); set(fx, s.effects || '');
       set(gate, s.gateTitle ? `${s.gateIndex + 1}/${s.gateCount} · ${s.gateTitle}${s.gateDist != null ? ' · ' + (s.gateDist < 1000 ? Math.round(s.gateDist / 10) * 10 + ' ' + t('hud.m') : (s.gateDist / 1000).toFixed(1) + ' ' + t('hud.km')) : ''}` : '');
       if (speedNum) set(speedNum, String(Math.round(Math.abs(s.kmh))));
       const c = s.card;
