@@ -146,7 +146,10 @@ export function buildCity(city, options = {}) {
       addRibbon(gb, pts, r.w, col, { tpl, roadHalf: r.w / 2, junctions: tpl >= 1 && tpl <= 6 ? junctions : null, H, lift: LIFT.road, skirt: SIDEWALK[r.k] ? null : skirtEdges, skin: SIDEWALK[r.k] ? null : skinRoads });
       if (MARKED.test(r.k)) for (const [ji, ow] of junctions) zebraJobs.push({ pts, i: ji, hw: r.w / 2, D: fadeDistance(ow), col, H });
     }
-    for (const z of zebraJobs) zebras += addZebras(gb, z);
+    if (city.zebras) for (const [x, z, dx, dz, hw] of city.zebras) if (!city.roads.some((r) => r.own && onLine(r.p, x, z))) {   // the real crossings (data/signs.json): three slices across, so that they follow the ground
+      const P = (s, u) => { const px = x + dx * s - dz * u, pz = z + dz * s + dx * u; return [px, H(px, pz) + LIFT.zebra, pz]; }, A = (t, u) => [t, u, hw, 1], T = [TPL.ZEBRA], up = [0, 1, 0], col = c(COLORS.road.residential ?? 0x6c6f74), h = ZEBRA_DEPTH / 2;
+      for (let i = 0; i < 3; i++) { const a = hw - (2 * hw * i) / 3, b = hw - (2 * hw * (i + 1)) / 3; gb.tri(P(-h, a), P(-h, b), P(h, b), up, col, col, col, { aRoad: [A(0, a), A(0, b), A(1, b)], aTpl: T }); gb.tri(P(-h, a), P(h, b), P(h, a), up, col, col, col, { aRoad: [A(0, a), A(1, b), A(1, a)], aTpl: T }); } zebras++;
+    } else for (const z of zebraJobs) zebras += addZebras(gb, z);
     flatChunks(group, gb.build(), -16, 'roads', texGround ? roadMaterial(tiles) : null, 'roads', null);
     stats.roadTris = gb.triangles;
     stats.zebras = zebras;
@@ -698,6 +701,7 @@ function insertFades(pts, junctions) {
   // a segment with a junction at the far end only: the far vertex is 0 and the inserted one 1 (handled above)
   return { pts: out, fade };
 }
+const onLine = (p, x, z) => { for (let i = 0; i + 3 < p.length; i += 2) { const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], t = Math.max(0, Math.min(1, ((x - p[i]) * dx + (z - p[i + 1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - p[i] - dx * t, z - p[i + 1] - dz * t) < 1) return true; } return false; };
 // Zebra crossings on both arms next to a junction vertex, just outside the marking fade zone.
 function addZebras(gb, { pts, i, hw, D, col, H = () => 0 }) {
   let count = 0;

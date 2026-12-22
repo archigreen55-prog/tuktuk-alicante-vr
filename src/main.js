@@ -288,6 +288,7 @@ await new Promise((r) => setTimeout(r, 0));
 const t0 = performance.now();
 // ?mask=0: ground drawn under the roads too (the 0.10.2 look), for A/B comparison
 if (realLook) await fetch(`data/house-looks.json?v=${VERSION}`).then((r) => r.json()).then((j) => applyLooks(city, j.houses)).catch((e) => console.warn(`house looks: ${e.message}`));   // before buildCity: the style decides the floors
+const signs = realLook ? await fetch(`data/signs.json?v=${VERSION}`).then((r) => r.json()).catch(() => null) : null; if (signs) city.zebras = signs.zebras;   // traffic lights, signs, zebras from OpenStreetMap (tools/build-signs.mjs)
 const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, skip: realLook ? drawnIds() : null, terrain, rise: realLook, shore: realLook ? realShore(city) : null, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
 scene.add(cityGroup);
 // distance culling of the chunked meshes (buildings, ground): from the castle the whole city is in view
@@ -298,7 +299,7 @@ const border = buildBorder({ city, bounds, H: groundY }); scene.add(border.group
 // where a parked car must not stand (the photoreal look): the lines of the race drivers, every 2 m, and the stops of the tour
 const keepClear = () => { const out = []; for (const lv of Object.values(raceBots)) for (const text of Object.values(lv)) { const g = decodeGhost(text); if (g) for (let i = 1; i < g.pts.length; i++) { const [ax, az] = g.pts[i - 1], [bx, bz] = g.pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2)); for (let k = 0; k < n; k++) out.push([ax + (bx - ax) * k / n, az + (bz - az) * k / n]); } } for (const pl of Object.values(city.tour?.places || {})) out.push(pl.p); return out; };
 const shops = realLook ? await fetch(`data/shops.json?v=${VERSION}`).then((r) => r.json()).then((j) => j.shops).catch(() => []) : [];   // real shops from OpenStreetMap (tools/build-shops.mjs)
-const real = realLook ? await buildReal({ shops, renderer, scene, city, groundY, params, isPhone: IS_PHONE, tiles, photos, cuts: models && models.cuts, bounds, keepClear: keepClear() }) : null;
+const real = realLook ? await buildReal({ shops, signs, renderer, scene, city, groundY, params, isPhone: IS_PHONE, tiles, photos, cuts: models && models.cuts, bounds, keepClear: keepClear() }) : null;
 console.log('border', JSON.stringify(border.counts));
 if (real) console.log('look: real', JSON.stringify(real.stats));
 else if (params.get('look')) console.log('look:', JSON.stringify(applyLook(params.get('look'), { renderer, scene, city, groundY, glow: params.get('glow') === '1' })));   // look prototypes (src/city/looks.js), off by default
