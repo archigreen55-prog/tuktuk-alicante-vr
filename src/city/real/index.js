@@ -125,9 +125,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   scene.traverse((o) => { const m = /^far-buildings (.+)$/.exec(o.name), l = m && lods.get('b' + m[1]); if (l) l.far = o; }); const cells = [...lods.values()], DETAIL = low ? 85 : 190;
   // the sky is drawn once into a cube; its clouds are far too dear for every pixel of every frame. The box is drawn last, only where nothing covers it.
   const cube = new THREE.WebGLCubeRenderTarget(low ? 512 : 1024, { type: THREE.HalfFloatType, generateMipmaps: false }), eye = new THREE.CubeCamera(1, 4000, cube), skyScene = new THREE.Scene(); skyScene.add(sky); eye.update(renderer, skyScene); sky.geometry.dispose(); sky.material.dispose();
-  const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ uniforms: { uSky: { value: cube.texture } }, side: THREE.BackSide, depthWrite: false, fog: false,
+  const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2), new THREE.ShaderMaterial({ uniforms: { uSky: { value: cube.texture }, uSun: { value: dir }, uDisc: { value: 1 }, uTint: { value: T === TIMES.day ? new THREE.Vector3(0.62, 0.66, 0.72) : new THREE.Vector3(0.62, 0.3, 0.13) } }, side: THREE.BackSide, depthWrite: false, fog: false,
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * vec4(mat3(modelViewMatrix) * position, 1.0); gl_Position = p.xyww; }',
-    fragmentShader: 'uniform samplerCube uSky; varying vec3 vDir; void main() { gl_FragColor = vec4(textureCube(uSky, vec3(-vDir.x, vDir.yz)).rgb, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
+    fragmentShader: 'uniform samplerCube uSky; uniform vec3 uSun, uTint; uniform float uDisc; varying vec3 vDir; void main() { vec3 c = textureCube(uSky, vDir).rgb; c *= mix(vec3(1.0), uTint, smoothstep(0.35, 1.7, max(c.r, max(c.g, c.b)))); c += vec3(6.0, 3.4, 1.5) * uDisc * pow(max(dot(normalize(vDir), uSun), 0.0), 2600.0); gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
   box.name = 'real sky'; box.frustumCulled = false; const skyGroup = new THREE.Group(); skyGroup.renderOrder = 100; skyGroup.add(box); scene.add(skyGroup);
   scene.background = null;
   scene.fog.color.set(T.fog[0]); scene.fog.near = T.fog[1]; scene.fog.far = T.fog[2];
