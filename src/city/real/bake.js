@@ -15,7 +15,7 @@ export function bakeFacades(renderer, { pars, uniforms, aniso }) {
     glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, uniforms: { ...uniforms, uBld: { value: new THREE.Vector4() }, uCell: { value: new THREE.Vector4() }, uKind: { value: 2 }, uBi: { value: 0 }, uGlass: { value: 0 } },
     vertexShader: 'out vec2 vQ; void main() { vQ = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }',
     fragmentShader: `precision highp float; precision highp int; in vec2 vQ; layout(location = 0) out vec4 oCol; uniform vec4 uBld, uCell; uniform float uKind, uBi, uGlass;
-vec4 vBld, vWall; float vBi, vBase, gWall; vec3 vWPos, vWN;
+vec4 vBld, vWall, vLook = vec4(0.0); float vBi, vBase, gWall; vec3 vWPos, vWN;
 #define texture2D texture
 ${pars}
 void main() {   // uCell = bay, floor, bay width, floor height
@@ -25,7 +25,7 @@ void main() {   // uCell = bay, floor, bay width, floor height
   if (gRough < 0.3 && l < 0.05) b += mix(vec3(0.03, 0.028, 0.03), vec3(0.2, 0.17, 0.17), smoothstep(0.1, 0.9, vQ.y + (vQ.x - 0.5) * 0.4)) * uGlass;   // the sky in the glass
   oCol = vec4(mix(b, e / ${LIGHT.toFixed(1)}, l), l > 0.05 ? 0.5 - 0.5 * l : 0.5 + 0.5 * m);
 }` });
-  mat.uniforms.uSunW = { value: new THREE.Vector3(-0.42, 0.45, 0.79) }; delete mat.uniforms.uTable;
+  mat.uniforms.uSunW = { value: new THREE.Vector3(-0.42, 0.45, 0.79) }; delete mat.uniforms.uTable; delete mat.uniforms.uLook;
   const scene = new THREE.Scene(), quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat), cam = new THREE.PerspectiveCamera(); quad.frustumCulled = false; scene.add(quad);
   const array = (size, n) => new THREE.WebGLArrayRenderTarget(size, size, n, { depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, anisotropy: aniso, colorSpace: THREE.SRGBColorSpace });
   const upper = array(UP, LAYERS.n), lower = array(DOWN, GROUND.n), old = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false;
@@ -52,22 +52,24 @@ void main() {   // uCell = bay, floor, bay width, floor height
 // The balcony rule is that of the full shader (wideProps.js puts the real balconies in the same bays).
 const list = (l) => `int[6](${[0, 1, 2, 3, 4, 5].map((i) => l[i] ?? 0).join(', ')})`;
 export const LOW_VERT_PARS = /* glsl */ `
-attribute float aBld; attribute vec4 aWall; attribute float aBase; uniform sampler2D uTable; uniform vec3 uWalls[10];
+attribute float aBld; attribute vec4 aWall; attribute float aBase; uniform sampler2D uTable, uLook; uniform vec3 uWalls[10];
 flat varying vec4 vHouse; flat varying vec3 vTint; flat varying ivec4 vCode; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN;`;
 export const LOW_VERT = (w) => /* glsl */ `
 int bi = int(aBld + 0.5); vec4 bld = texelFetch(uTable, ivec2(bi & ${w - 1}, bi >> ${Math.log2(w)}), 0); floorsOf(bld, aWall.w); int style = int(bld.x + 0.5); float rb = ihash(bi, 3, 3), rr = ihash(bi, 9, 9);
 int skin = style == 5 ? 2 : style == 0 && ihash(bi, 8, 8) < 0.15 ? 1 : 0;   // 0 plaster, 1 brick, 2 stone
 vTint = style == 2 && ihash(bi, 6, 6) < 0.5 ? vec3(0.86, 0.81, 0.71) : uWalls[int(min(9.0, floor(ihash(bi, 7, 7) * 10.0)))]; if (skin == 1) vTint = vec3(0.85 + 0.3 * ihash(bi, 2, 2)); if (skin == 2) vTint = vec3(1.25, 1.18, 1.1);
 if (aWall.z < -0.5) { skin = style == 2 || (style == 1 && rr < 0.5) ? 3 : 0; vTint = skin == 3 ? vec3(1.15, 1.6, 2.0) : rr < 0.45 ? vec3(0.42, 0.24, 0.16) : vec3(0.42, 0.39, 0.35); }
-int bal = style == 1 ? (rb < 0.85 ? 1 : 0) : style == 2 ? (rb < 0.4 ? 1 : 0) : style != 0 ? 0 : rb < 0.3 ? 1 : rb < 0.78 ? (ihash(bi, 4, 4) < 0.5 ? 3 : 2) : 0; if (aWall.y < 2.2) bal = 0;   // balconies: 0 none, 1 every bay, 2 even bays, 3 odd bays
-int set = int(ihash(bi, 10, 10) * ${(SETS - 0.01).toFixed(2)}) * ${VAR}; vCode = ivec4(style, skin | (bal << 2) | (int(floor(ihash(bi, 12, 12) * 3.0)) << 4) | (style == 0 && ihash(bi, 5, 5) < 0.4 ? 64 : 0), ${list(LAYERS.win)}[style] + set, ${list(LAYERS.bal)}[style] + set);
+int bal = style == 1 ? (rb < 0.85 ? 1 : 0) : style == 2 ? (rb < 0.4 ? 1 : 0) : style != 0 ? 0 : rb < 0.3 ? 1 : rb < 0.78 ? (ihash(bi, 4, 4) < 0.5 ? 3 : 2) : 0; bool solid = style == 0 && ihash(bi, 5, 5) < 0.4; vec4 look = texelFetch(uLook, ivec2(bi & ${w - 1}, bi >> ${Math.log2(w)}), 0);
+if (look.a > 0.5) { int c = int(look.a + 0.5) - 1; bal = max(0, ((c / 4) & 3) - 1); solid = c >= 16; if (aWall.z > -0.5) { skin = c & 1; vTint = skin == 1 ? look.rgb * 3.2 : look.rgb; } }
+if (aWall.y < 2.2) bal = 0;   // balconies: 0 none, 1 every bay, 2 even bays, 3 odd bays
+int set = int(ihash(bi, 10, 10) * ${(SETS - 0.01).toFixed(2)}) * ${VAR}; vCode = ivec4(style, skin | (bal << 2) | (int(floor(ihash(bi, 12, 12) * 3.0)) << 4) | (solid ? 64 : 0) | (look.a > 0.5 ? 128 : 0), ${list(LAYERS.win)}[style] + set, ${list(LAYERS.bal)}[style] + set);
 vHouse = vec4(bld.y, bld.z, aBase, aBld); vWall = aWall; vWPos = position; vWN = normal;`;
 export const LOW_FRAG = (fade) => /* glsl */ `
 uniform sampler2D uPlaster, uBrick, uStone, uRoof; uniform vec3 uGPlaster, uGBrick, uGStone; uniform highp sampler2DArray uUpper, uLower; uniform float uAmb; vec3 gEmit;
 flat varying vec4 vHouse; flat varying vec3 vTint; flat varying ivec4 vCode; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN;
 vec3 facade() {
   gEmit = vec3(0.0); bool roof = vWall.z < -0.5; int skin = vCode.y & 3; float y = vWPos.y - vHouse.z, h = vWall.w, u = vWall.x, bw = max(vWall.y, 0.1); vec2 wp = roof ? vWPos.xz * 0.35 : vec2(u, y) * 0.42;
-  vec3 wall = (skin == 0 ? texture2D(uPlaster, wp).rgb * uGPlaster : skin == 1 ? texture2D(uBrick, wp * 1.6).rgb * uGBrick : skin == 2 ? texture2D(uStone, wp * 1.2).rgb * uGStone : texture2D(uRoof, wp).rgb) * vTint;
+  vec3 wall = (skin == 0 ? texture2D(uPlaster, wp).rgb * uGPlaster : skin == 1 ? texture2D(uBrick, wp * 1.6).rgb * uGBrick : skin == 2 ? texture2D(uStone, wp * 1.2).rgb * uGStone : texture2D(uRoof, wp).rgb); if (skin == 1 && vCode.y >= 128) wall = vec3(dot(wall, vec3(0.3, 0.59, 0.11))); wall *= vTint;   // brick of a known house: its own colour
   vec2 du = vec2(dFdx(u), dFdy(u)), dy = vec2(dFdx(y), dFdy(y)); vec2 T = vec2(vWN.z, -vWN.x); bool right = du.x * dot(dFdx(vWPos.xz), T) + du.y * dot(dFdy(vWPos.xz), T) > 0.0;
   if (roof) return wall;
   float gH = vHouse.x, fH = vHouse.y; wall *= 0.8 + 0.2 * clamp(y * 0.2, 0.0, 1.0); int k = int(vWall.z + 0.5), style = vCode.x;

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
-import { hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
+import { lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
 
@@ -27,7 +27,7 @@ const inside = (ring, x, z) => { let r = false; for (let i = 0, j = ring.length 
 export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts, low, bounds, keepClear, shops }) {
   const group = new THREE.Group(); group.name = 'real wide'; const cells = new Cells(), site = siteIndex(city), styles = city.styles, footprints = [], counts = {};
   const X = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(), P = new THREE.Vector3(), S = new THREE.Vector3(), Q = new THREE.Quaternion(), B = new THREE.Matrix4();
-  const TRIM = new THREE.Color('#ded5c2'), IRON = new THREE.Color('#17181a'), AWN = ['#3f6b4e', '#b8703c', '#d8c9a4', '#7c2f2a'].map((h) => new THREE.Color(h)), AC = new THREE.Color('#c9c7c0');
+  const TRIM = new THREE.Color('#ded5c2'), IRON = new THREE.Color('#17181a'), AWN = ['#3f6b4e', '#b8703c', '#d8c9a4', '#7c2f2a'].map((h) => new THREE.Color(h)), AC = new THREE.Color('#c9c7c0'), MIR = new THREE.Color('#e9ebec'), PANE = new THREE.Color('#5d7480');
   // ---------- on the walls ----------
   city.buildings.forEach((b, bi) => {
     if (omit.has(b.id) || (photos && photos.byBuilding.get(b.id)) || (cuts && cuts.has(b.id))) return;
@@ -44,7 +44,10 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
         if (style !== 2 && len > 2) box('box', len / 2, L.gH - 0.12, len + 0.1, 0.22, 0, 0.16, TRIM);
         for (let j = Math.floor(run.u0[k] / run.bw); j <= (run.u0[k] + len) / run.bw; j++) {
           const t = (j + 0.5) * run.bw - run.u0[k]; if (t < 0.6 || t > len - 0.6 || j >= run.bays) continue;
-          if (L.floors < 1) continue;
+          if (L.floors < 1) continue; const look = lookOf(bi);
+          if (look && look.aw) for (let f = 0; f < L.floors; f++) if (ihash(bi + 60, j, f) < 0.4) { const x = a[0] + d[0] * t + nx * 0.03, z = a[1] + d[1] * t + nz * 0.03; cells.add('awning', x, z, new THREE.Matrix4().compose(P.set(x, base + L.gH + (f + 1) * L.fH - 0.35, z), q, S.set(Math.min(2.6, run.bw - 0.3), 0.9, 0.75)), new THREE.Color(look.aw)); }
+          if (look && look.mirador && j % 2 && run.bw > 2.4 && t > 1.2 && t < len - 1.2) for (let f = 0; f < L.floors; f++) {   // a glazed bay on brackets: white frame, dark panes
+            const y = L.gH + f * L.fH; box('box', t, y - 0.2, 2.3, L.fH + 0.02, 0, 0.75, MIR); for (const s of [-0.72, 0, 0.72]) box('box', t + s, y + 0.75, 0.6, L.fH - 1.35, 0.7, 0.07, PANE); for (const s of [-1.13, 1.13]) box('box', t + s, y + 0.75, 0.06, L.fH - 1.35, 0.14, 0.48, PANE); }
           if (!hasBalcony(style, bi, j, run.bw)) { if (style === 0) for (let f = 0; f < L.floors; f++) if (ihash(bi + 50, j, f) < 0.1) box('box', t + run.bw * 0.36, L.gH + f * L.fH + 0.35, 0.75, 0.55, 0.05, 0.3, AC); continue; }
           const half = style === 1 ? 1.0 : style === 2 ? 0.9 : 1.4, w = Math.min(run.bw - 0.1, half * 2), dep = style === 0 ? 1.05 : 0.7;
           if (t < w / 2 || t > len - w / 2) continue;
@@ -79,12 +82,14 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
       at += l;
     }
   });
-  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4); }
+  const expl = city.plazas.find((p) => p.k === 'explanada');
+  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
+    if (expl && [0, -7, 7].some((d) => inside(expl.p, x + d * Math.sin(expl.axis), z + d * Math.cos(expl.axis)))) put('bush', x, z, rand(i + 2) * 6, 0.85 + rand(i + 3) * 0.45); }   // the planted beds under the palms of the promenade
   scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) o.visible = false; });
 
   // ---------- meshes ----------
   const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
-  const wide = { box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
+  const wide = { box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
     const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer]; counts[layer] = (counts[layer] || 0) + list.length;
@@ -95,6 +100,14 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   function update(p) { if (Math.hypot(p.x - c.x, p.z - c.z, p.y - c.y) < 4) return; c.copy(p); const up = Math.max(0, p.y - H(p.x, p.z) - 25); for (const o of items) { const d = Math.hypot(Math.max(0, Math.abs(p.x - o.x) - o.q), Math.max(0, Math.abs(p.z - o.z) - o.q), up); o.im.visible = d < o.far && d >= o.from; } }
   group.updateMatrixWorld(true);
   return { group, update, footprints, lamps, counts, site };
+}
+function bushGeometry() {   // a low clipped bush around a trunk: nine leaf cards on a dome
+  const p = [], n = [], u = [], l = [];
+  for (let k = 0; k < 9; k++) {
+    const a = k / 9 * 6.283, c = Math.cos(a), s = Math.sin(a), r = 0.35 + 0.2 * (k % 2), v = [[-0.62, -0.08, r + 0.3], [0.62, -0.08, r + 0.3], [0.62, 0.85, r - 0.25], [-0.62, 0.85, r - 0.25]];
+    for (const [j, uv] of [[0, [0, 0]], [1, [1, 0]], [2, [1, 1]], [0, [0, 0]], [2, [1, 1]], [3, [0, 1]]]) { const [x, y, z] = v[j]; p.push(x * c + z * s, y, z * c - x * s); n.push(s * 0.6, 0.8, c * 0.6); u.push(...uv); l.push(...(y < 0 ? [0.4, 0.45, 0.35] : [0.95, 1, 0.8])); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(l, 3)); return g;
 }
 function railGeometry() {   // an iron rail around a balcony of 1 x 1 x 1 (front, two sides), six bars pattern along the front
   const p = [], n = [], u = [], q = (a, b, c, d, N, r) => { for (const [v, t] of [[a, [0, 0]], [b, [r, 0]], [c, [r, 1]], [a, [0, 0]], [c, [r, 1]], [d, [0, 1]]]) { p.push(...v); n.push(...N); u.push(...t); } };

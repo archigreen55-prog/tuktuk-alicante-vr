@@ -104,8 +104,8 @@ function groundFloor(F, u0, u1, gH, o) {
 export function buildingFacades(sets, b, idx, styleName, base, near, stats) {
   const ring = pairs(b.p), sgn = orient(ring) > 0 ? 1 : -1, R = (k) => rand(idx * 977 + k * 131);
   const classic = styleName === 'classic' || styleName === 'old' || styleName === 'civic', tower = styleName === 'tower' || styleName === 'office';
-  const wallMat = !classic && !tower && R(1) < 0.16 ? 'brick' : 'plaster';
-  const wall = wallMat === 'brick' ? WHITE.clone().multiplyScalar(0.85 + R(2) * 0.3) : PALETTE[Math.floor(R(2) * PALETTE.length)].clone();
+  const wallMat = b.look ? 'plaster' : !classic && !tower && R(1) < 0.16 ? 'brick' : 'plaster';
+  const wall = b.look ? hex(b.look.wall) : wallMat === 'brick' ? WHITE.clone().multiplyScalar(0.85 + R(2) * 0.3) : PALETTE[Math.floor(R(2) * PALETTE.length)].clone();
   const trim = TRIM.clone().multiplyScalar(0.9 + R(3) * 0.1), shutter = SHUTTERS[Math.floor(R(4) * SHUTTERS.length)], stone = WHITE.clone().multiplyScalar(0.78 + R(5) * 0.3);
   const shade = wall.clone().multiplyScalar(0.8), gH = 4.3, H = Math.max(b.h, 7), top = H - 1.0, floors = Math.max(1, Math.round((top - gH) / 3.05)), fH = (top - gH) / floors;
   const awn = AWNING[Math.floor(R(8) * AWNING.length)];
@@ -125,7 +125,7 @@ export function buildingFacades(sets, b, idx, styleName, base, near, stats) {
     for (let k = 0; k < bays; k++) {
       const u0 = k * w, u1 = u0 + w, um = u0 + w / 2, rr = (f) => (q) => rand(idx * 7919 + i * 389 + k * 53 + f * 17 + q * 1031);
       groundFloor(F, u0, u1, gH, { r: rr(-1), stone, door: k === Math.floor(R(30 + i) * bays) });
-      const balBay = classic ? true : tower ? false : (k + Math.floor(R(6) * 2)) % 2 === 0 || R(7) < 0.35;
+      const balBay = b.look ? b.look.bal === 'all' || (b.look.bal === 'even' && k % 2 === 0) : classic ? true : tower ? false : (k + Math.floor(R(6) * 2)) % 2 === 0 || R(7) < 0.35;
       for (let f = 0; f < floors; f++) {
         const r = rr(f), y = gH + f * fH; stats.windows++;
         let ow, y0, y1;
@@ -142,7 +142,7 @@ export function buildingFacades(sets, b, idx, styleName, base, near, stats) {
           balcony(F, um - 1.15, um + 1.15, y, f === 0 ? 0.85 : 0.65, { trim, wall, wallMat, brackets: true });
         } else if (tower) { F.box('trim', u0, u1, y - 0.1, y + 0.1, 0, 0.1, trim); }
         else if (balBay) {
-          balcony(F, um - Math.min(1.5, w / 2 - 0.08), um + Math.min(1.5, w / 2 - 0.08), y, 1.05, { trim, wall, wallMat, solid: R(10) < 0.35 });
+          balcony(F, um - Math.min(1.5, w / 2 - 0.08), um + Math.min(1.5, w / 2 - 0.08), y, 1.05, { trim, wall, wallMat, solid: b.look ? !!b.look.solid : R(10) < 0.35 });
           if (r(7) < 0.3) { const q = [F.n[0] * 0.5, 0.86, F.n[1] * 0.5]; F.put('cloth', [[a0 - 0.2, y1 - 0.45, 1.1], [a1 + 0.2, y1 - 0.45, 1.1], [a1 + 0.2, y1 + 0.2, 0.05], [a0 - 0.2, y1 + 0.2, 0.05]], q, [0, 0, 2.5, 0, 2.5, 1, 0, 1], awn); F.wall('cloth', a0 - 0.2, a1 + 0.2, y1 - 0.65, y1 - 0.45, 1.1, awn); }
         } else {
           F.box('trim', a0 - 0.08, a1 + 0.08, y0 - 0.09, y0, 0, 0.13, trim);

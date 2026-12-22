@@ -16,29 +16,43 @@ export function ihash(a, b, c) {
 }
 const HASH = /* glsl */ `
 float ihash(int a, int b, int c) { uint h = uint(a + 7) * 374761393u + uint(b + 13) * 668265263u + uint(c + 1000) * 2246822519u; h = (h ^ (h >> 13u)) * 1274126177u; h ^= h >> 16u; return float(h & 0xffffu) / 65535.0; }`;
+// Real houses with a known look (data/house-looks.json) win over the hashes; index of the building -> look
+let LOOKS = new Map();
+const BAL = { none: 1, all: 2, even: 3 };
+export const lookOf = (bi) => LOOKS.get(bi);
+// photo colours are already lit; the game light adds contrast, so the paint is paler: a third towards its own grey
+const mute = (hex) => { const c = new THREE.Color(hex), g = 0.3 * c.r + 0.59 * c.g + 0.11 * c.b; return '#' + c.lerp(new THREE.Color(g, g, g), 0.36).multiplyScalar(1.1).getHexString(); };
+export function applyLooks(city, looks) {   // before the city is built: the style also decides the floors
+  LOOKS = new Map(); city.buildings.forEach((b, i) => { const src = looks[b.id]; if (!src) return; const k = { ...src, wall: mute(src.wall) }; const s = city.styles.indexOf(k.style); if (s >= 0) b.s = s; LOOKS.set(i, k); b.look = k; }); return LOOKS.size;
+}
+// rgb: the wall; a: 0 no look, else 1 + brick + 4 * balconies (0 as hashed, 1 none, 2 all, 3 even) + 16 * walled balconies
+function lookTable(n) {
+  const h = Math.ceil(n / TABLE_W), a = new Float32Array(TABLE_W * h * 4), c = new THREE.Color(); for (const [i, k] of LOOKS) { c.set(k.wall); a.set([c.r, c.g, c.b, 1 + (k.brick ? 1 : 0) + 4 * (BAL[k.bal] || 1) + (k.solid ? 16 : 0)], i * 4); }
+  const t = new THREE.DataTexture(a, TABLE_W, h, THREE.RGBAFormat, THREE.FloatType); t.needsUpdate = true; return t;
+}
 // styles: 0 ensanche, 1 classic, 2 old, 3 tower, 4 office, 5 civic
 export function hasBalcony(style, bi, bay, bw) {
-  if (bw < 2.2) return false;
+  if (bw < 2.2) return false; const k = LOOKS.get(bi); if (k) return k.bal === 'all' || (k.bal === 'even' && bay % 2 === 0);
   if (style === 1) return ihash(bi, 3, 3) < 0.85;
   if (style === 2) return ihash(bi, 3, 3) < 0.4;
   if (style !== 0) return false;
   const r = ihash(bi, 3, 3); return r < 0.3 || (r < 0.78 && (bay + (ihash(bi, 4, 4) < 0.5 ? 1 : 0)) % 2 === 0);
 }
-export const solidParapet = (style, bi) => style === 0 && ihash(bi, 5, 5) < 0.4;
+export const solidParapet = (style, bi) => LOOKS.has(bi) ? !!LOOKS.get(bi).solid : style === 0 && ihash(bi, 5, 5) < 0.4;
 
 export const WALLS = ['#eadfc9', '#e6cfa6', '#d9b48a', '#ece6da', '#d8c4a4', '#dfae8c', '#e9d9b8', '#cfc6b8', '#e8c9a8', '#dcd3c0'].map((h) => new THREE.Color(h));
 export const SHUTTERS = ['#6a4a31', '#7b5a3c', '#e8e2d6', '#4d5a49', '#8a7a66', '#d9d2c4'].map((h) => new THREE.Color(h));
-export const wallColor = (style, bi) => (style === 5 ? new THREE.Color('#cdb48c') : style === 2 && ihash(bi, 6, 6) < 0.5 ? new THREE.Color('#efe9dc') : WALLS[Math.min(9, Math.floor(ihash(bi, 7, 7) * 10))].clone());
+export const wallColor = (style, bi) => (LOOKS.has(bi) ? new THREE.Color(LOOKS.get(bi).wall) : style === 5 ? new THREE.Color('#cdb48c') : style === 2 && ihash(bi, 6, 6) < 0.5 ? new THREE.Color('#efe9dc') : WALLS[Math.min(9, Math.floor(ihash(bi, 7, 7) * 10))].clone());
 
 const VERT_PARS = /* glsl */ `
-attribute float aBld; attribute vec4 aWall; attribute float aBase; uniform sampler2D uTable;
-flat varying vec4 vBld; flat varying float vBi; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN; varying float vBase;`;
+attribute float aBld; attribute vec4 aWall; attribute float aBase; uniform sampler2D uTable, uLook;
+flat varying vec4 vLook; flat varying vec4 vBld; flat varying float vBi; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN; varying float vBase;`;
 export const LAYOUT = /* glsl */ `
 void floorsOf(inout vec4 b, float h) { float g = b.x > 1.5 && b.x < 2.5 ? 3.2 : 4.0, r = h - g - 0.9, n = floor(r / b.z + 0.5); if (b.y > g + 0.01 || r < 2.4 || n < 1.0) { b.y = max(2.4, h - 0.9); b.z = 3.0; } else { b.y = g; b.z = r / n; } }`;   // layoutAt() of buildCity.js
 const VERT = /* glsl */ `
-int bi = int(aBld + 0.5); vBld = texelFetch(uTable, ivec2(bi & ${TABLE_W - 1}, bi >> ${Math.log2(TABLE_W)}), 0); floorsOf(vBld, aWall.w);
+int bi = int(aBld + 0.5); vBld = texelFetch(uTable, ivec2(bi & ${TABLE_W - 1}, bi >> ${Math.log2(TABLE_W)}), 0); floorsOf(vBld, aWall.w); vLook = texelFetch(uLook, ivec2(bi & ${TABLE_W - 1}, bi >> ${Math.log2(TABLE_W)}), 0);
 vBi = aBld; vWall = aWall; vBase = aBase; vWPos = position; vWN = normal;`;
-const FRAG_VARY = 'flat varying vec4 vBld; flat varying float vBi; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN; varying float vBase;';
+const FRAG_VARY = 'flat varying vec4 vLook; flat varying vec4 vBld; flat varying float vBi; varying vec4 vWall; varying vec3 vWPos; varying vec3 vWN; varying float vBase;';
 const FRAG_COMMON = /* glsl */ `
 uniform sampler2D uPlaster, uBrick, uStone, uRoof, uRoom, uRoomE;
 uniform vec3 uGPlaster, uGBrick, uGStone; uniform vec3 uWalls[10]; uniform vec3 uShut[6]; uniform vec3 uSunW; uniform vec2 uGlow;
@@ -47,7 +61,7 @@ float gRough, gMetal; vec3 gEmit, gNormal; bool gTurn;
 float band(float a, float b, float x, float w) { return clamp((x - a) / w + 0.5, 0.0, 1.0) * clamp((b - x) / w + 0.5, 0.0, 1.0); }
 float rect(vec4 r, vec2 p, vec2 w) { return band(r.x, r.z, p.x, w.x) * band(r.y, r.w, p.y, w.y); }
 bool balconyAt(int style, int bi, int bay, float bw) {
-  if (bw < 2.2) return false; float r = ihash(bi, 3, 3);
+  if (bw < 2.2) return false; if (vLook.a > 0.5) { int c = (int(vLook.a + 0.5) - 1) / 4 & 3; return c == 2 || (c == 3 && (bay & 1) == 0); } float r = ihash(bi, 3, 3);
   if (style == 1) return r < 0.85; if (style == 2) return r < 0.4; if (style != 0) return false;
   return r < 0.3 || (r < 0.78 && ((bay + (ihash(bi, 4, 4) < 0.5 ? 1 : 0)) & 1) == 0);
 }`;
@@ -68,12 +82,12 @@ vec3 facade() {
   vec3 rd = vec3(dot(V, T), V.y, max(0.02, -dot(V, N))), L = vec3(dot(uSunW, T), uSunW.y, dot(uSunW, N));
   vec2 w = max(vec2(fwidth(u), fwidth(y)), vec2(0.004)); vec2 gx = vec2(dFdx(u) * (right ? 1.0 : -1.0), dFdx(y)), gy = vec2(dFdy(u) * (right ? 1.0 : -1.0), dFdy(y));
   // ---- wall ----
-  int cls = k & 7; bool plain = k == 0 || bw < 1.2; bool brick = style == 0 && ihash(bi, 8, 8) < 0.15;
+  int cls = k & 7; bool plain = k == 0 || bw < 1.2; bool look = vLook.a > 0.5; int code = int(vLook.a + 0.5) - 1; bool brick = look ? (code & 1) == 1 : style == 0 && ihash(bi, 8, 8) < 0.15;
   vec2 wp = vec2(u + ihash(bi, 1, 1) * 7.0, y); vec3 pal = uWalls[int(min(9.0, floor(ihash(bi, 7, 7) * 10.0)))], wall;
   vec3 ph = texture2D(uPlaster, wp / 2.4).rgb * uGPlaster; float big = texture2D(uPlaster, wp / 19.0 + 0.3).g / 0.373;
   if (style == 5) wall = texture2D(uStone, wp / 2.0).rgb * uGStone * vec3(1.25, 1.18, 1.1);
-  else if (brick) wall = texture2D(uBrick, wp / 1.5).rgb * uGBrick * (0.85 + 0.3 * ihash(bi, 2, 2));
-  else wall = ph * (style == 2 && ihash(bi, 6, 6) < 0.5 ? vec3(0.86, 0.81, 0.71) : pal);
+  else if (brick) { wall = texture2D(uBrick, wp / 1.5).rgb * uGBrick; wall = look ? vLook.rgb * 3.2 * dot(wall, vec3(0.3, 0.59, 0.11)) : wall * (0.85 + 0.3 * ihash(bi, 2, 2)); }
+  else wall = ph * (look ? vLook.rgb : style == 2 && ihash(bi, 6, 6) < 0.5 ? vec3(0.86, 0.81, 0.71) : pal);
   wall *= mix(1.0, clamp(big, 0.6, 1.35), 0.6) * mix(0.8, 1.0, smoothstep(0.0, 5.0, y)); /*BAKE*/
   vec3 trim = ph * vec3(0.88, 0.83, 0.72), shut = uShut[int(min(5.0, floor(ihash(bi, 10, 10) * 6.0)))], col = wall; float relief = 0.0;
   if (y < 0.7 && style != 5) col = mix(col, texture2D(uStone, wp / 2.0).rgb * uGStone, band(-1.0, 0.65, y, w.y));
@@ -143,7 +157,7 @@ vec3 facade() {
   }
   // far away the balconies are painted: a slab, its shadow and a dark rail
   if (bal) {
-    float far = smoothstep(${FADE[0].toFixed(1)}, ${FADE[1].toFixed(1)}, dist); vec4 b = vec4(max(0.05, r.x - 0.4), 0.0, min(bw - 0.05, r.z + 0.4), 1.0); bool sol = style == 0 && ihash(bi, 5, 5) < 0.4;
+    float far = smoothstep(${FADE[0].toFixed(1)}, ${FADE[1].toFixed(1)}, dist); vec4 b = vec4(max(0.05, r.x - 0.4), 0.0, min(bw - 0.05, r.z + 0.4), 1.0); bool sol = look ? code >= 16 : style == 0 && ihash(bi, 5, 5) < 0.4;
     float rail = rect(b, p, w) * far, under = rect(vec4(b.x, fH - 0.75, b.z, fH - 0.14), p, w) * far, slab = rect(vec4(b.x, fH - 0.14, b.z, fH), p, w) * far; vec3 rc = sol ? wall * 1.05 : vec3(0.02); float ra = rail * (sol ? 1.0 : 0.5);
     col = mix(col, rc, ra); inner = mix(inner, rc, ra); em *= 1.0 - ra; col *= 1.0 - 0.45 * under; inner *= 1.0 - 0.45 * under; col = mix(col, trim, slab);
   }
@@ -161,7 +175,7 @@ export function dressCity({ renderer, scene, city, tiles, mats, sets, tex, extra
   const styles = city.styles, gain = (n) => ({ value: sets[n].color || new THREE.Color(1, 1, 1) }), t = (n) => ({ value: sets[n].map });
   const table = buildBuildingTable(city.buildings, city.buildings.map((b) => ({ ...buildingLayout(b, styles[b.s || 0]), shutter: 0 })));
   const sun = { value: sunDir }, glow = { value: new THREE.Vector2(T.windows, T.shops) };
-  const uniforms = { uTable: { value: table }, uPlaster: t('plaster'), uBrick: t('brick'), uStone: t('stone'), uRoof: { value: extra.roof }, uRoom: { value: tex.room.map }, uRoomE: { value: tex.room.emissiveMap }, uGPlaster: gain('plaster'), uGBrick: gain('brick'), uGStone: gain('stone'), uWalls: { value: WALLS }, uShut: { value: SHUTTERS }, uSunW: sun, uGlow: glow };
+  const uniforms = { uTable: { value: table }, uLook: { value: lookTable(city.buildings.length) }, uPlaster: t('plaster'), uBrick: t('brick'), uStone: t('stone'), uRoof: { value: extra.roof }, uRoom: { value: tex.room.map }, uRoomE: { value: tex.room.emissiveMap }, uGPlaster: gain('plaster'), uGBrick: gain('brick'), uGStone: gain('stone'), uWalls: { value: WALLS }, uShut: { value: SHUTTERS }, uSunW: sun, uGlow: glow };
   const emit = (s) => s.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += gEmit;'), Mat = low ? THREE.MeshLambertMaterial : THREE.MeshStandardMaterial;
   let facade;
   if (low) {
@@ -197,7 +211,7 @@ vec3 road() {
     uniforms: { ...ground, uExplanada: { value: (() => { const e = city.plazas.find((p) => p.k === 'explanada') || { centre: [0, 0], axis: 0 }; return new THREE.Vector4(e.centre[0], e.centre[1], Math.cos(e.axis), Math.sin(e.axis)); })() } },
     fp: GP + ` flat varying float vKind; uniform vec4 uExplanada; ${PAVE}
 vec3 plaza() { vec2 wp = vWPos.xz; vec3 c = paving(wp, 2.8) * vec3(1.12, 1.05, 0.98);
-  if (vKind > 0.5 && vKind < 1.5) { vec2 d = wp - uExplanada.xy, q = vec2(d.x * uExplanada.z + d.y * uExplanada.w, -d.x * uExplanada.w + d.y * uExplanada.z); c = pow(texture2D(uMosaic, q / vec2(${MOSAIC_ALONG}.0, ${MOSAIC_ACROSS}.0)).rgb, vec3(1.9)) * 0.8 * ${macro('uPaving', 'wp / 9.0')}; gRough = 0.36; gN = vec3(0.0, 0.0, 1.0); } return c; }`, map: 'diffuseColor.rgb = plaza();' });
+  if (vKind > 0.5 && vKind < 1.5) { vec2 d = wp - uExplanada.xy, q = vec2(d.x * uExplanada.z + d.y * uExplanada.w, -d.x * uExplanada.w + d.y * uExplanada.z); c = pow(texture2D(uMosaic, q / vec2(${MOSAIC_ALONG}.0, ${MOSAIC_ACROSS}.0)).rgb, vec3(1.25)); c = mix(vec3(dot(c, vec3(0.33))), c, 0.75) * 0.72 + 0.03; c *= ${macro('uPaving', 'wp / 9.0')}; gRough = 0.36; gN = vec3(0.0, 0.0, 1.0); } return c; }`, map: 'diffuseColor.rgb = plaza();' });
   Object.assign(mats, { facade, roads, plazas });
   // ---- ground, parks, sea: the light materials with a photo in them ----
   const wide = { uGrass: { value: extra.grass }, uEarth: { value: extra.earth }, uRock: { value: extra.rock }, uPaving: t('paving'), uGPaving: gain('paving') }, wv = 'varying vec3 vWPos; varying vec3 vWN;', wn = 'vWPos = position; vWN = normal;', gp = 'uniform sampler2D uGrass, uEarth, uRock, uPaving; uniform vec3 uGPaving; varying vec3 vWPos; varying vec3 vWN;';
