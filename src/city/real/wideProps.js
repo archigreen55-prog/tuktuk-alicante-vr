@@ -2,9 +2,10 @@
 // lamps, parked cars and palms. Everything is instanced in square cells; only the cells near the camera are drawn.
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
-import { facadeRuns, buildingLayoutOf, wallKind } from '../buildCity.js';
-import { hasBalcony, solidParapet, wallColor, ihash, FADE } from './wide.js';
+import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
+import { hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, CAR_COLORS } from './props.js';
+import { awningOf } from './shops.js';
 
 const CELL = 80, SIZE = { lamp: 160, palm: 120, palmFar: 120, tree: 110 };   // m, the square cells of a layer (sparse layers: larger cells, fewer draw calls)
 const sizeOf = (layer) => SIZE[layer] || CELL;
@@ -23,28 +24,26 @@ function siteIndex(city) {
 }
 const inside = (ring, x, z) => { let r = false; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) if ((ring[i + 1] > z) !== (ring[j + 1] > z) && x < (ring[j] - ring[i]) * (z - ring[i + 1]) / (ring[j + 1] - ring[i + 1]) + ring[i]) r = !r; return r; };
 
-export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts, low, bounds, keepClear }) {
+export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts, low, bounds, keepClear, shops }) {
   const group = new THREE.Group(); group.name = 'real wide'; const cells = new Cells(), site = siteIndex(city), styles = city.styles, footprints = [], counts = {};
   const X = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(), P = new THREE.Vector3(), S = new THREE.Vector3(), Q = new THREE.Quaternion(), B = new THREE.Matrix4();
   const TRIM = new THREE.Color('#ded5c2'), IRON = new THREE.Color('#17181a'), AWN = ['#3f6b4e', '#b8703c', '#d8c9a4', '#7c2f2a'].map((h) => new THREE.Color(h)), AC = new THREE.Color('#c9c7c0');
   // ---------- on the walls ----------
   city.buildings.forEach((b, bi) => {
     if (omit.has(b.id) || (photos && photos.byBuilding.get(b.id)) || (cuts && cuts.has(b.id))) return;
-    const style = b.s || 0, ring = pairs(b.p), L = buildingLayoutOf(b, styles[style]), sgn = orient(ring) > 0 ? 1 : -1, base = b.y || 0, wall = wallColor(style, bi), solid = solidParapet(style, bi); if (style === 4) return;
+    const style = b.s || 0, ring = pairs(b.p), L0 = buildingLayoutOf(b, styles[style]), sgn = orient(ring) > 0 ? 1 : -1, y0 = b.y || 0, wall = wallColor(style, bi), solid = solidParapet(style, bi); if (style === 4) return;
     for (const run of facadeRuns(ring)) {
-      if (run.L < 2) continue;
+      if (run.L < 2) continue; const rise = runRise(ring, run, b.e || '', y0, b.h, H), base = y0 + rise, bh = b.h - rise, L = layoutAt(L0, styles[style], bh);
       run.edges.forEach((ei, k) => {
         const kind = wallKind(b.e || '', ei), a = ring[ei], d = run.dir[ei], len = run.len[ei]; if (!kind) return;
         Z.set(sgn * d[1], 0, -sgn * d[0]); X.crossVectors(Y, Z); B.makeBasis(X, Y, Z); const q = Q.setFromRotationMatrix(B).clone(), nx = Z.x, nz = Z.z;
         const box = (layer, t, y, w, h, out, depth, c) => { const x = a[0] + d[0] * t + nx * out, z = a[1] + d[1] * t + nz * out; cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, base + y, z), q, S.set(w, h, depth)), c); };
         // the cornice and the edge of the roof
-        box('box', len / 2, b.h - 0.92, len + 0.3, 0.24, 0, style === 1 ? 0.5 : 0.24, TRIM); if (kind >= 2) box('box', len / 2, b.h - 0.12, len + 0.12, 0.14, 0, 0.14, TRIM);
+        box('box', len / 2, bh - 0.92, len + 0.3, 0.24, 0, style === 1 ? 0.5 : 0.24, TRIM); if (kind >= 2) box('box', len / 2, bh - 0.12, len + 0.12, 0.14, 0, 0.14, TRIM);
         if (kind < 2 || run.bw < 1.2) return;
         if (style !== 2 && len > 2) box('box', len / 2, L.gH - 0.12, len + 0.1, 0.22, 0, 0.16, TRIM);
         for (let j = Math.floor(run.u0[k] / run.bw); j <= (run.u0[k] + len) / run.bw; j++) {
           const t = (j + 0.5) * run.bw - run.u0[k]; if (t < 0.6 || t > len - 0.6 || j >= run.bays) continue;
-          // awnings over the shops of the main streets (the shader draws a shop where r1 < 0.38 or on a main street)
-          if (kind === 3 && style !== 5 && run.bw > 2.4 && j % 5 !== Math.floor(ihash(bi, 12, 12) * 3) && ihash(bi, 40, j) < 0.3) { const x = a[0] + d[0] * t + nx * 0.03, z = a[1] + d[1] * t + nz * 0.03; cells.add('awning', x, z, new THREE.Matrix4().compose(P.set(x, base + Math.max(2.2, L.gH - 0.95) + 0.02, z), q, S.set(run.bw - 0.5, 1, 1)), AWN[Math.floor(ihash(bi, 41, 1) * 4)]); }
           if (L.floors < 1) continue;
           if (!hasBalcony(style, bi, j, run.bw)) { if (style === 0) for (let f = 0; f < L.floors; f++) if (ihash(bi + 50, j, f) < 0.1) box('box', t + run.bw * 0.36, L.gH + f * L.fH + 0.35, 0.75, 0.55, 0.05, 0.3, AC); continue; }
           const half = style === 1 ? 1.0 : style === 2 ? 0.9 : 1.4, w = Math.min(run.bw - 0.1, half * 2), dep = style === 0 ? 1.05 : 0.7;
@@ -54,6 +53,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
       });
     }
   });
+  // awnings over the real cafés and shops (shops.js)
+  shops.forEach((s, i) => { if (!awningOf(s, i)) return; Z.set(s.nx, 0, s.nz); X.crossVectors(Y, Z); B.makeBasis(X, Y, Z); const y = s.y + Math.min(3.05, s.h - 0.95) + 0.02; cells.add('awning', s.x, s.z, new THREE.Matrix4().compose(P.set(s.x + s.nx * 0.04, y, s.z + s.nz * 0.04), Q.setFromRotationMatrix(B), S.set(Math.min(s.w - 0.1, 4.8), 1, 1)), AWN[Math.floor(rand(i * 5 + 1) * 4)]); });
   // ---------- along the streets ----------
   const put = (layer, x, z, r, s, y = H(x, z), c = null) => cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(s)), c);
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
@@ -82,8 +83,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) o.visible = false; });
 
   // ---------- meshes ----------
-  const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = FADE[1] * (low ? 0.85 : 1);
-  const wide = { box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
+  const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
+  const wide = { box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
     const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer]; counts[layer] = (counts[layer] || 0) + list.length;

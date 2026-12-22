@@ -42,7 +42,7 @@ const SKIN = hex(['#e3b594', '#d6a07c', '#c48a63', '#eac3a6', '#a56f4b', '#7a4e3
 const TOPS = hex(['#d9d4c8', '#2d3b52', '#7c2f2c', '#48584a', '#b98a4e', '#22252a', '#8fa3b5', '#c9b8a0', '#5b4a63', '#e8e4da', '#96412f', '#31504f']), BOTTOMS = hex(['#2b3446', '#1f2227', '#4a4f57', '#9b8a6e', '#3c4a63', '#5d4c3b', '#c4b699']);
 
 // roam: { roads, site, bounds } -> no fixed street: a small crowd that always walks on the pavements around the tuk-tuk
-export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, low, env, envIntensity, roam = null }) {
+export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, low, amb, env, envIntensity, roam = null }) {
   const group = new THREE.Group(); group.name = 'real people';
   const list = [], R = (i, k) => rand(i * 613 + k * 7919 + 17), pick = (a, v) => a[Math.floor(v * a.length)];
   const person = (o) => { const i = list.length, kind = R(i, 1) < 0.48 ? 0 : R(i, 2) < 0.6 ? 1 : 2, p = { kind, scale: (kind ? 0.95 : 1.02) + (R(i, 3) - 0.5) * 0.1, skin: pick(SKIN, R(i, 4) ** 1.4), hair: pick(HAIR, R(i, 5)),  top: pick(TOPS, R(i, 6)), bottom: pick(BOTTOMS, R(i, 7)), shin: kind === 2 || R(i, 8) < 0.14 ? 1 : 0, sleeve: R(i, 9) < 0.3 ? 1 : 0, phase: R(i, 10) * 6.28, ...o }; if (p.shin && kind !== 2) p.sleeve = 1; if (p.skin.r < 0.4) p.hair = HAIR[3]; list.push(p); return p; };
@@ -61,19 +61,20 @@ export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, 
   });
   if (!roam) benches.forEach((b, i) => { const n = rand(i + 950) < 0.65 ? 1 + Math.floor(rand(i + 951) * 1.8) : 0; for (let k = 0; k < n; k++) { const x = n === 1 ? -0.3 : (k - 0.5) * 0.75, z = 0.02, c = Math.cos(b.r), s = Math.sin(b.r); person({ x: b.x + x * c + z * s, z: b.z - x * s + z * c, y: b.y - 0.39, r: b.r + Math.PI, sit: true }); } });
 
-  const time = { value: 0 }, mat = new THREE.MeshStandardMaterial({ roughness: 0.82, envMap: env, envMapIntensity: envIntensity });
+  const time = { value: 0 }, mat = low ? Object.assign(new THREE.MeshLambertMaterial(), { defines: { REAL_AMB: amb.toFixed(2) } }) : new THREE.MeshStandardMaterial({ roughness: 0.82, envMap: env, envMapIntensity: envIntensity });
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = time;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', `#include <common>
-attribute vec3 aPart; attribute vec3 iSkin; attribute vec3 iHair; attribute vec3 iTop; attribute vec3 iBottom; attribute vec4 iAnim; attribute vec2 iBare;
+attribute vec3 aPart; attribute vec3 iSkin; attribute vec3 iHair; attribute vec3 iTop; attribute vec3 iBottom; attribute vec4 iAnim; attribute vec2 iBare; attribute float iHop;
 uniform float uTime; varying vec3 vCloth;
 vec3 turnX(vec3 p, float y, float a) { float c = cos(a), s = sin(a); p.y -= y; p = vec3(p.x, p.y * c - p.z * s, p.y * s + p.z * c); p.y += y; return p; }
 void limbs(inout vec3 p, inout vec3 n) {
-  float limb = aPart.y, low = aPart.z, w = iAnim.x + uTime * iAnim.y, amp = iAnim.z, sit = iAnim.w;
+  float limb = aPart.y, low = aPart.z, w = iAnim.x + uTime * iAnim.y, amp = iAnim.z * (1.0 - iHop), sit = iAnim.w * (1.0 - iHop);
   if (limb > 0.5) {
     bool leg = limb < 2.5; float sd = (limb < 1.5 || (limb > 2.5 && limb < 3.5)) ? 1.0 : -1.0, ph = sin(w) * sd, up = leg ? ${HIP} : ${SHOULDER}, mid = leg ? ${KNEE} : ${ELBOW};
     float bend = leg ? mix(0.08 + amp * 1.9 * max(0.0, cos(w) * sd), 1.5, sit) : -mix(0.25 + amp * 0.5, 1.15 + 0.12 * sin(uTime * 0.7 + iAnim.x), sit);
     float swing = leg ? -mix(ph * amp, 1.5, sit) : mix(ph * amp * 0.8, -0.45, sit);
+    if (leg) { bend = mix(bend, 1.25, iHop); swing = mix(swing, -0.55 - 0.25 * sd, iHop); } else { bend = mix(bend, -0.5, iHop); swing = mix(swing, -2.5 - 0.35 * sin(uTime * 22.0 + sd), iHop); }   // a jump: arms up, knees bent
     p = turnX(p, mid, bend * low); n = turnX(n, 0.0, bend * low); p = turnX(p, up, swing); n = turnX(n, 0.0, swing);
   } else if (aPart.x > 1.5 && aPart.x < 2.5 && p.y < 0.9) { float f = (0.92 - p.y) / 0.36; p.z += f * mix(0.03 * sin(w * 2.0) * amp, 0.34, sit); p.y += f * sit * 0.32; }
   if (sit < 0.5) p.y += abs(cos(w)) * 0.035 * amp / 0.5; else if (limb < 0.5 && p.y > 1.0) p.z += 0.02 * sin(uTime * 0.6 + iAnim.x) * (p.y - 1.0);
@@ -92,12 +93,18 @@ void limbs(inout vec3 p, inout vec3 n) {
     const L = list.filter((p) => p.kind === kind); if (!L.length) continue;
     const g = body(kind, low ? 0.6 : 1), im = new THREE.InstancedMesh(g, mat, L.length), at = (name, size, f) => { const a = new Float32Array(L.length * size); L.forEach((p, i) => a.set(f(p), i * size)); g.setAttribute(name, new THREE.InstancedBufferAttribute(a, size)); };
     at('iSkin', 3, (p) => p.skin.toArray()); at('iHair', 3, (p) => p.hair.toArray()); at('iTop', 3, (p) => p.top.toArray()); at('iBottom', 3, (p) => p.bottom.toArray());
-    at('iAnim', 4, (p) => [p.phase, p.walk ? p.speed * 4.13 / p.scale : 0, p.walk ? 0.42 : 0, p.sit ? 1 : 0]); at('iBare', 2, (p) => [p.shin, p.sleeve]);
+    at('iAnim', 4, (p) => [p.phase, p.walk ? p.speed * 4.13 / p.scale : 0, p.walk ? 0.42 : 0, p.sit ? 1 : 0]); at('iBare', 2, (p) => [p.shin, p.sleeve]); at('iHop', 1, () => [0]);
     im.frustumCulled = false; im.receiveShadow = true; im.name = 'real people ' + kind; L.forEach((p, i) => { p.mesh = im; p.i = i; }); tris += g.index.count / 3 * L.length; group.add(im);
+  }
+  // a jump out of the way: up and aside, the arms thrown up; everyone does it once and is calm again after a moment
+  const HOP = 0.62, hopAttr = (p) => p.mesh.geometry.attributes.iHop;
+  const startHop = (p) => { if (!(p.hop > 0) && !(p.calm > 0)) { p.hop = HOP; p.calm = 1.1 + rand(p.i * 7 + 3); } };
+  function hop(p, dt) {   // -> the height above the ground
+    if (p.calm > 0) p.calm -= dt; if (!(p.hop > 0)) return 0; p.hop -= dt; const q = Math.max(0, 1 - p.hop / HOP), a = hopAttr(p), v = p.hop > 0 ? Math.min(1, Math.sin(q * Math.PI) * 1.8) : 0; a.array[p.i] = v; a.needsUpdate = true; return p.hop > 0 ? Math.sin(q * Math.PI) * (p.sit ? 0.45 : 0.75) : 0;
   }
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0);
   const put = (p, x, y, z, r) => { p.mesh.setMatrixAt(p.i, M.compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(p.scale))); };
-  for (const p of list) if (!p.walk) put(p, p.x, p.y, p.z, p.r);
+  const still = list.filter((p) => !p.walk); for (const p of still) put(p, p.x, p.y, p.z, p.r);
   const lerpAxis = (s, t) => { const i = Math.max(0, Math.min(axis.length - 2, Math.floor(s))), f = s - i, a = axis.at(i, t), b = axis.at(i + 1, t); return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; };
   // dt s; tx, tz: the tuk-tuk; walkers within a few metres hurry away from it, towards the houses
   function tick(dt, tx, tz) {
@@ -108,13 +115,15 @@ void limbs(inout vec3 p, inout vec3 n) {
       const i = Math.round(p.s), n = axis.n[i], base = lerpAxis(p.s, p.side * p.t), dx = base[0] - tx, dz = base[1] - tz;
       if (Math.hypot(dx, dz) < 5) {   // the point is judged in the lane, the way out is across the street, away from the tuk-tuk
         const across = (dx * n[0] + dz * n[1]) * p.side, along = Math.abs(dx * n[1] - dz * n[0]);
-        const want = along < 3.2 && Math.abs(across) < 2.2 ? (across > -0.6 ? 2.2 - across : -2.2 - across) : 0; p.dodge += (want - p.dodge) * Math.min(1, dt * 7);
+        const want = along < 3.2 && Math.abs(across) < 2.2 ? (across > -0.6 ? 2.2 - across : -2.2 - across) : 0; if (want) startHop(p); p.dodge += (want - p.dodge) * Math.min(1, dt * 7);
       } else p.dodge += -p.dodge * Math.min(1, dt * 1.2);
       const [x, z] = Math.abs(p.dodge) > 0.01 ? lerpAxis(p.s, p.side * (p.t + p.dodge)) : base, up = street.open[p.side > 0 ? 0 : 1][i] ? 0.08 : 0.08 + kerb;
       p.lift = p.lift === undefined ? up : p.lift + (up - p.lift) * Math.min(1, dt * 9);
       const want = Math.atan2(n[1] * p.dir, -n[0] * p.dir); let d = p.turn === null ? 0 : want - p.turn; d = Math.atan2(Math.sin(d), Math.cos(d)); p.turn = p.turn === null ? want : p.turn + d * Math.min(1, dt * 4);
-      const y = H(x, z) + p.lift; put(p, x, y, z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.015, z));
+      const y = H(x, z) + p.lift; put(p, x, y + hop(p, dt), z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.015, z));
     }
+    // guests at the tables and on the benches jump up on the spot
+    for (const p of still) if (p.hop > 0 || p.calm > 0 || (Math.abs(p.x - tx) < 3.4 && Math.abs(p.z - tz) < 3.4)) { if (!(p.calm > 0)) startHop(p); put(p, p.x, p.y + hop(p, dt), p.z, p.r); }
     for (const m of group.children) m.instanceMatrix.needsUpdate = true;
   }
   // the roaming crowd: pavement pieces on a 60 m grid; whoever is left behind appears again further along the streets
@@ -134,9 +143,9 @@ void limbs(inout vec3 p, inout vec3 n) {
       let x = q.x + q.ux * p.s, z = q.z + q.uz * p.s; const fx = x + q.ux * p.dir * 0.5, fz = z + q.uz * p.dir * 0.5;   // a wall ahead, or another carriageway (side streets are crossed at the ends of a piece)
       if (!roam.free(fx, fz) || (p.s > 10 && p.s < q.l - 10 && !roam.dry(fx, fz, q.id))) { p.dir *= -1; p.s = Math.max(0, Math.min(q.l, p.s + p.dir * p.speed * dt * 2)); }
       const nx = -q.uz * q.sd, nz = q.ux * q.sd, dx = x - tx, dz = z - tz;   // n: from the road to the houses
-      if (Math.hypot(dx, dz) < 5) { const across = dx * nx + dz * nz, along = Math.abs(dx * q.ux + dz * q.uz), want = along < 3.2 && Math.abs(across) < 2 ? (across > -0.6 && roam.free(x + nx * (2 - across), z + nz * (2 - across)) ? 2 - across : -2 - across) : 0; p.dodge += (want - p.dodge) * Math.min(1, dt * 7); } else p.dodge -= p.dodge * Math.min(1, dt * 1.2);
+      if (Math.hypot(dx, dz) < 5) { const across = dx * nx + dz * nz, along = Math.abs(dx * q.ux + dz * q.uz), want = along < 3.2 && Math.abs(across) < 2 ? (across > -0.6 && roam.free(x + nx * (2 - across), z + nz * (2 - across)) ? 2 - across : -2 - across) : 0; if (want) startHop(p); p.dodge += (want - p.dodge) * Math.min(1, dt * 7); } else p.dodge -= p.dodge * Math.min(1, dt * 1.2);
       x += nx * p.dodge; z += nz * p.dodge; p.x = x; p.z = z; const want = Math.atan2(q.ux * p.dir, q.uz * p.dir); let d = p.turn === null ? 0 : want - p.turn; d = Math.atan2(Math.sin(d), Math.cos(d)); p.turn = p.turn === null ? want : p.turn + d * Math.min(1, dt * 4);
-      const y = H(x, z) + 0.05; put(p, x, y, z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.02, z));
+      const y = H(x, z) + 0.05; put(p, x, y + hop(p, dt), z, p.turn); blob.setMatrixAt(p.blob, M.makeTranslation(x, y + 0.02, z));
     }
     for (const m of group.children) m.instanceMatrix.needsUpdate = true;
   }

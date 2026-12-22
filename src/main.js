@@ -62,6 +62,7 @@ import { createTitleScreen } from './ui/titleScreen.js';
 import { createFirstRun } from './ui/firstRun.js';
 import { createHelpLayer } from './ui/help.js';
 import { FrameCap } from './perf/frameCap.js';
+import { AutoRes } from './perf/autoRes.js';
 import { FrameStats } from './diag/frameStats.js';
 import { Bench, buildStations } from './diag/bench.js';
 import { buildReport } from './diag/report.js';
@@ -118,11 +119,12 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 // limit there: 0.82 Mp in full screen cost ~20 % of the FPS on the castle climb that 0.63 Mp did not), "стандартна" 0.65 Mp;
 // ?mp=N sets the budget in megapixels, ?dpr=N the ratio itself.
 const RES_BUDGET = { std: 0.65, high: 0.85, eco: 0.42 };   // Mp
+const autoRes = IS_PHONE && params.get('look') === 'real' && !benchOn && !params.has('mp') && !params.has('dpr') ? new AutoRes(() => applyRes()) : null;
 function wantedPixelRatio(w, h) {
   if (params.has('dpr')) return Math.min(3, Math.max(0.5, +params.get('dpr') || 1));
   let r = Math.min(window.devicePixelRatio, 1.5);
   if (IS_PHONE) {
-    const mp = params.has('mp') ? Math.max(0.1, +params.get('mp') || 0.65) : RES_BUDGET[loadSetting('phone.res', 'std')] || 0.65;
+    const mp = params.has('mp') ? Math.max(0.1, +params.get('mp') || 0.65) : (RES_BUDGET[loadSetting('phone.res', 'std')] || 0.65) * (autoRes ? autoRes.share : 1);
     r = Math.min(r, Math.sqrt(mp * 1e6 / (w * h)));
   }
   return Math.max(0.5, r);
@@ -277,7 +279,7 @@ status(t('st.build', { n: city.buildings.length }), 0.36);
 await new Promise((r) => setTimeout(r, 0));
 const t0 = performance.now();
 // ?mask=0: ground drawn under the roads too (the 0.10.2 look), for A/B comparison
-const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, terrain, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
+const { group: cityGroup, stats: cityStats } = buildCity(city, { texMode, tiles, sky: SKY, photos, cuts: models && models.cuts, omit: realLook ? streetBuildings(city) : null, terrain, rise: realLook, footprint: !['0', 'off', 'no'].includes(params.get('mask')), skin: !['0', 'off', 'no'].includes(params.get('skin')) });
 scene.add(cityGroup);
 // distance culling of the chunked meshes (buildings, ground): from the castle the whole city is in view
 const cullable = cityGroup.children.filter((m) => /^(buildings|ground) /.test(m.name)).map((m) => ({ m, c: m.geometry.boundingSphere.center, r: m.geometry.boundingSphere.radius }));
@@ -286,7 +288,8 @@ const bounds = { minX: R.minX + M, maxX: R.maxX - M, minZ: R.minZ + M, maxZ: R.m
 const border = buildBorder({ city, bounds, H: groundY }); scene.add(border.group);   // the visible edge of the play area
 // where a parked car must not stand (the photoreal look): the lines of the race drivers, every 2 m, and the stops of the tour
 const keepClear = () => { const out = []; for (const lv of Object.values(raceBots)) for (const text of Object.values(lv)) { const g = decodeGhost(text); if (g) for (let i = 1; i < g.pts.length; i++) { const [ax, az] = g.pts[i - 1], [bx, bz] = g.pts[i], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, bz - az) / 2)); for (let k = 0; k < n; k++) out.push([ax + (bx - ax) * k / n, az + (bz - az) * k / n]); } } for (const pl of Object.values(city.tour?.places || {})) out.push(pl.p); return out; };
-const real = realLook ? await buildReal({ renderer, scene, city, groundY, params, isPhone: IS_PHONE, tiles, photos, cuts: models && models.cuts, bounds, keepClear: keepClear() }) : null;
+const shops = realLook ? await fetch(`data/shops.json?v=${VERSION}`).then((r) => r.json()).then((j) => j.shops).catch(() => []) : [];   // real shops from OpenStreetMap (tools/build-shops.mjs)
+const real = realLook ? await buildReal({ shops, renderer, scene, city, groundY, params, isPhone: IS_PHONE, tiles, photos, cuts: models && models.cuts, bounds, keepClear: keepClear() }) : null;
 console.log('border', JSON.stringify(border.counts));
 if (real) console.log('look: real', JSON.stringify(real.stats));
 else if (params.get('look')) console.log('look:', JSON.stringify(applyLook(params.get('look'), { renderer, scene, city, groundY, glow: params.get('glow') === '1' })));   // look prototypes (src/city/looks.js), off by default
@@ -1009,6 +1012,7 @@ function frame(now, xrFrame) {
   }
   const cpuStart = performance.now();
   let dashMs = 0;   // time spent on the panel / HUD part of this frame (for the slow-frame report)
+  if (autoRes && !inVR) autoRes.frame((now - last) / 1000);
   const frameDt = Math.min(0.1, Math.max(0, (now - last) / 1000));
   last = now;
   clock.t += frameDt;
@@ -1354,6 +1358,7 @@ function frame(now, xrFrame) {
 frameTag = '';
 }
 const loadedAt = performance.now();   // since the navigation start: how long the whole loading took
+if (real) real.warm(camera);
 renderer.setAnimationLoop(frame);
 
 // ---------- the title screen (src/ui/titleScreen.js, 0.19.0) ----------

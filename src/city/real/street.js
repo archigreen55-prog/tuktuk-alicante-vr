@@ -2,7 +2,7 @@
 // shop fronts), built from the OSM outlines, heights and styles of city.json.
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
-import { ROOM, SHOP, SIGNS } from './textures.js';
+import { ROOM } from './textures.js';
 
 // Collects quads of one material into one geometry (position, normal, uv, colour, indexed)
 export class Quads {
@@ -90,18 +90,13 @@ function groundFloor(F, u0, u1, gH, o) {
     for (const [p, q] of [[a + 0.12, m - 0.06], [m + 0.06, b - 0.12]]) { F.box('wood', p, q, 0.1, 2.35, -d, -d + 0.07, hex('#4a2f1d')); F.box('wood', p + 0.14, q - 0.14, 0.3, 1.0, -d, -d + 0.1, hex('#5a3a24')); F.box('metal', p + 0.14, q - 0.14, 1.2, 2.2, -d, -d + 0.09, IRON); }
     F.image('room', a + 0.1, b - 0.1, 2.45, top - 0.08, -d + 0.02, [0.255, 0.3, 0.495, 0.49]); return;
   }
-  const cell = Math.floor(r(11) * 8), cx = cell % SHOP.cols, cy = 1 - Math.floor(cell / SHOP.cols), e = 0.003;
-  F.image('shop', a, b, 0.42, top, -d, [cx / 4 + e, cy / 2 + 0.05, (cx + 1) / 4 - e, (cy + 1) / 2 - e]);
-  F.box('metal', a, b, 0, 0.42, -d, -d + 0.08, DARK);
-  for (const u of [a, (a * 2 + b) / 3, (a + b * 2) / 3, b - 0.06]) F.box('metal', u, u + 0.06, 0, top, -d, -d + 0.07, DARK);
-  F.box('metal', a, b, 2.35, 2.42, -d, -d + 0.06, DARK);
-  const s = Math.floor(r(12) * SIGNS.length);
-  F.box('metal', a - 0.1, b + 0.1, top + 0.1, top + 0.66, 0.05, 0.14, DARK);
-  F.image('sign', a - 0.08, b + 0.08, top + 0.12, top + 0.64, 0.146, [0.08, 1 - (s + 1) / 8 + 0.01, 0.92, 1 - s / 8 - 0.01]);
-  if (r(13) < 0.38) {   // a cloth awning
-    const c = AWNING[Math.floor(r(14) * AWNING.length)], y1 = top + 0.06, y0 = top - 0.55, z1 = 1.35, n = [F.n[0] * 0.45, 0.89, F.n[1] * 0.45];
-    F.put('cloth', [[a - 0.1, y0, z1], [b + 0.1, y0, z1], [b + 0.1, y1, 0.08], [a - 0.1, y1, 0.08]], n, [0, 0, 3, 0, 3, 1, 0, 1], c);
-    F.wall('cloth', a - 0.1, b + 0.1, y0 - 0.2, y0, z1, c);
+  // a closed roller shutter or plain glass: real shops stand in front of it (shops.js), others are not invented
+  const cell = 5 + Math.floor(r(11) * 3), cx = cell % ROOM.cols, e = 0.004;
+  if (r(12) < 0.6) F.wall('slats', a, b, 0, top, -d + 0.05, r(13) < 0.5 ? ALU : hex('#b9b4a8'));
+  else {
+    F.image('room', a, b, 0.42, top, -d, [cx / 4 + e, e, (cx + 1) / 4 - e, 0.5 - e]); F.box('metal', a, b, 0, 0.42, -d, -d + 0.08, DARK);
+    for (const u of [a, (a * 2 + b) / 3, (a + b * 2) / 3, b - 0.06]) F.box('metal', u, u + 0.06, 0, top, -d, -d + 0.07, DARK);
+    F.box('metal', a, b, 2.35, 2.42, -d, -d + 0.06, DARK);
   }
 }
 
