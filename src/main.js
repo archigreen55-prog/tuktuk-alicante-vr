@@ -1253,6 +1253,7 @@ function frame(now, xrFrame) {
     tourists.setRide(phys.yawRate * phys.forwardSpeed, phys.accel, Math.abs(phys.forwardSpeed) * 3.6);
     arcadeSound.update(Math.abs(phys.forwardSpeed) * 3.6, phys.nitro.active, input.throttle, phys.slipSpeed * (phys.grip < 0.7 || phys.slipSpeed > 5 ? 1 : 0), frameDt);
   }
+  if (!run && arcadeSound.on) { if (title.isOpen || paused || onFoot) arcadeSound.silence(); else arcadeSound.update(Math.abs(phys.forwardSpeed) * 3.6, phys.nitro.active, input.throttle, phys.slipSpeed * (phys.grip < 0.7 || phys.slipSpeed > 5 ? 1 : 0), frameDt); }
   const onRoad = takePicks(frameDt);
   // ---------- tour ----------
   if (tour) {
@@ -1490,7 +1491,7 @@ function play(mode, e) {
   if (phone && title.isOpen) phone.closeMenu();
   title.show(false);
   setGameMode(mode);   // a fresh start of the mode (the background tour had the tuk-tuk at the title spot)
-  if (mode !== 'arcade') arcadeSound.musicPlayer.set(null);   // the music is Crazy Tuk's (menu / drive); the tour and the free ride are quiet
+  if (!run) { arcadeSound.setOn(true); arcadeSound.setSection(mode === 'free' ? 'drive' : null); }   // the free ride has the driving music too; the guided tour only the sounds of the road
   if (mode === 'tour' && tour) handleTourEvents();
   renderer.domElement.focus();
 }
