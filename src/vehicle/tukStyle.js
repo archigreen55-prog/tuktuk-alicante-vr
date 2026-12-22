@@ -16,7 +16,9 @@ function glowTexture() {
 
 export class TukStyle {
   // geo: the merged body (aSlot says which paint a vertex takes); ext: m the body is longer than the short one; shine: shineMaterial()
-  constructor(group, geo, ext, shine) { this.group = group; this.geo = geo; this.ext = ext; this.shine = shine; this.key = ''; this.extras = []; this.slot = geo.attributes.aSlot.array; }
+  constructor(group, geo, ext, shine) { this.group = group; this.ext = ext; this.shine = shine; this.key = ''; this.extras = []; this.setBody(geo, 'tuk', 0); }
+  // another body (tuktuk.js setCar): painted again by the next set()
+  setBody(geo, car, lift) { this.geo = geo; this.car = car; this.lift = lift; this.slot = geo.attributes.aSlot.array; this.key = ''; }
 
   set(style, name = '') {
     const s = cleanStyle(style), key = JSON.stringify(s) + name; if (key === this.key) return; this.key = key;
@@ -40,7 +42,7 @@ export class TukStyle {
     const livery = STYLE.livery[s.livery][0], pair = { stripes: [s.body === 6 ? 0x20242b : 0xffffff, 0], checker: [0xffffff, 0x15181c], ua: UA, bluewhite: [0xffffff, 0x2f7fd6] }[livery] || [];
     this.shine.setLivery(livery, pair[0], pair[1]);
     // --- on the roof ---
-    const top = STYLE.topper[s.topper][0], R = 1.985;
+    const top = this.car === 'sleigh' ? 'none' : STYLE.topper[s.topper][0], R = 1.985;
     if (top === 'taxi') { add(paint, box(0.7, 0.05, 0.24), 0x20242b, 0, R + 0.025, -0.4); add(glow, box(0.62, 0.2, 0.18), 0xffd23c, 0, R + 0.15, -0.4); for (let i = 0; i < 6; i++) add(paint, box(0.052, 0.05, 0.19), 0x15181c, -0.26 + i * 0.104, R + 0.1, -0.4); }
     else if (top === 'surf') {
       const b = new THREE.SphereGeometry(1, 20, 8); b.scale(0.28, 0.045, 1.35); add(paint, b, 0xf4f1ea, 0.12, R + 0.17, 0.75, 0, 0.12);
@@ -63,7 +65,7 @@ export class TukStyle {
       for (const x of [-0.63, 0.63]) add(glow, box(0.05, 0.035, 1.35), c, x, 0.315, 0.35);
       add(glow, box(1.2, 0.035, 0.05), c, 0, 0.325, rear);
       const m = mesh(new THREE.PlaneGeometry(2.9, 5), new THREE.MeshBasicMaterial({ map: glowTexture(), color: c, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), 'neon');
-      m.rotation.x = -Math.PI / 2; m.position.set(0, 0.09, 0.6); m.renderOrder = 2;
+      m.rotation.x = -Math.PI / 2; m.position.set(0, 0.09 - this.lift, 0.6); m.renderOrder = 2;
     }
     if (glow.length) mesh(mergeGeometries(glow), new THREE.MeshBasicMaterial({ vertexColors: true }), 'glow');
     if (name) {   // the plate at the back: the chase camera always sees it

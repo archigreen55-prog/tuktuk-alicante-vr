@@ -26,6 +26,7 @@ function slice(y0, y1, grow) {
 export function torso(o) {
   const out = [[lathe(CHEST), o.shirt]];
   if (o.stripes) for (let i = 0; i < 4; i++) out.push([slice(0.05 + i * 0.095, 0.09 + i * 0.095, 0.0025), o.stripes]);
+  if (o.belt) { out.push([slice(0.05, 0.105, 0.012), 0x1b1c1f], [box(0.07, 0.06, 0.012).translate(0, 0.078, -0.125), 0xe2ab35], [slice(-0.02, 0.03, 0.02), 0xf7f5f0]); for (const y of [0.18, 0.27]) out.push([ball(0.014, 8, 6).translate(0, y, -0.122), 0xf7f5f0]); out.push([box(0.035, 0.34, 0.012).translate(0, 0.25, -0.116), 0xf7f5f0]); }
   if (o.vest) { out.push([slice(0.01, 0.455, 0.012), o.vest]); out.push([slice(0.17, 0.205, 0.0145), 0xe9edf0]); for (const s of [-1, 1]) out.push([box(0.03, 0.26, 0.012).translate(s * 0.085, 0.3, 0.121), 0xe9edf0]); }
   return out;
 }
@@ -51,6 +52,10 @@ export function head(o) {
     const brim = lathe([[0.066, 0.11, 0.116], [0.06, 0.15, 0.156], [0.052, 0.19, 0.196], [0.058, 0.212, 0.218], [0.064, 0.213, 0.219], [0.06, 0.19, 0.196], [0.071, 0.15, 0.156], [0.078, 0.114, 0.12]], 22); out.push([brim, o.hatColor]);
     out.push([lathe([[0.07, 0.113, 0.119], [0.13, 0.105, 0.111], [0.165, 0.09, 0.096], [0.175, 0.05, 0.055], [0.172, 0.001, 0.001]], 18), o.hatColor], [lathe([[0.076, 0.1155, 0.1215], [0.1, 0.112, 0.118]], 18), 0x6b3a22]);
   }
+  if (o.hat === 'santa') {
+    out.push([lathe([[0.03, 0.118, 0.128], [0.045, 0.134, 0.144], [0.075, 0.134, 0.144], [0.09, 0.115, 0.125]], 18), 0xf7f5f0], [lathe([[0.08, 0.112, 0.122], [0.15, 0.095, 0.1, 0.01], [0.2, 0.066, 0.07, 0.035], [0.225, 0.042, 0.045, 0.08], [0.21, 0.026, 0.028, 0.125]], 16), o.hatColor], [ball(0.036, 10, 8).translate(0, 0.19, 0.15), 0xf7f5f0]);
+  }
+  if (o.beard) { out.push([ball(0.075, 14, 10).scale(1.05, 1.35, 0.72).translate(0, -0.105, -0.075), 0xf7f5f0]); for (const s of [-1, 1]) out.push([ball(0.034, 10, 6).scale(1.5, 0.6, 0.7).rotateZ(-s * 0.3).translate(s * 0.034, -0.042, -0.108), 0xffffff], [ball(0.04, 8, 6).scale(0.55, 1.5, 0.8).translate(s * 0.082, -0.045, -0.025), 0xf7f5f0]); }
   if (o.hat === 'helmet') {
     out.push([dome(0.142, 0.56, 20, 9).scale(0.95, 1.05, 1.06).translate(0, 0.04, 0.008), o.hatColor], [lathe([[0.026, 0.135, 0.15, 0.008], [0.036, 0.138, 0.153, 0.008], [0.046, 0.135, 0.15, 0.008]], 20), 0x1b1c1f]);
     out.push([box(0.19, 0.062, 0.05, 0.022).translate(0, 0.012, -0.108), 0x1b1c1f], [box(0.166, 0.044, 0.05, 0.02).translate(0, 0.012, -0.119), 0xb0641c]);   // goggles

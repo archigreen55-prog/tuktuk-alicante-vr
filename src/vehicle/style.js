@@ -9,14 +9,21 @@ export const STYLE = {
   livery: [['none'], ['stripes'], ['checker'], ['flames'], ['ua'], ['bluewhite']],
   neon: [['none'], ['cyan', 0x1ee8ff], ['magenta', 0xff2fd0], ['lime', 0x6dff3a], ['amber', 0xff8a1e]],
   topper: [['none'], ['taxi'], ['surf'], ['speakers'], ['garland'], ['santa']],
+  car: [['tuk'], ['monster'], ['sleigh']],   // the vehicle itself (0.27.1)
   rims: [['black', 0x161616], ['chrome', 0xd8dde2], ['gold', 0xe0a92e], ['red', 0xd62828], ['white', 0xf4f1ea]],
 };
 // the golden body is the prize of the championship: a gold medal on every track
 export const LOCKED = { body: { gold: 'garage.gold' } };
 export const unlocked = (k, id) => !(LOCKED[k] && LOCKED[k][id]) || loadSetting(LOCKED[k][id], false) === true;
 export const STYLE_KEYS = Object.keys(STYLE);
-export const DEFAULT_STYLE = { body: 0, roof: 0, livery: 0, neon: 0, topper: 0, rims: 0 };
+export const DEFAULT_STYLE = { body: 0, roof: 0, livery: 0, neon: 0, topper: 0, car: 0, rims: 0 };
 export const cleanStyle = (s) => Object.fromEntries(STYLE_KEYS.map((k) => { const i = Math.round(Number(s && s[k])); return [k, i >= 0 && i < STYLE[k].length ? i : 0]; }));
+
+// the other vehicles: the price in the garage; the sleigh is a Christmas present. They are as fast as the class says; the monster also climbs slopes that
+// stop the others and may leave the road
+export const CAR_PRICE = [0, 800, 0];
+export const carName = (s) => STYLE.car[cleanStyle(s).car][0];
+export const offroad = (T, car) => (car === 1 ? { ...T, slopeWallRise: 1.5, slopeScrape: 0.995 } : T);
 
 // upgrades: level 0..3 each, bought with the tips earned in Crazy Tuk and the races
 export const UPGRADES = ['motor', 'nitro', 'tyres'];
@@ -51,8 +58,11 @@ export const garage = {
   wallet: Math.max(0, Math.round(Number(loadSetting('garage.wallet', 300))) || 0),   // € to spend: a small gift to begin with
   name: cleanName(loadSetting('garage.name', '')),
   owned: cleanClass(loadSetting('garage.owned', 0)),   // the best class bought (they are bought in order)
+  cars: Math.round(Number(loadSetting('garage.cars', 0))) || 0,   // the bought vehicles, a bit each
+  hasCar(i) { return !CAR_PRICE[i] || !!(this.cars >> i & 1); },
+  buyCar(i) { if (this.hasCar(i) || CAR_PRICE[i] > this.wallet) return false; this.wallet -= CAR_PRICE[i]; this.cars |= 1 << i; this.style = { ...this.style, car: i }; this.save(); return true; },
   cls: Math.min(cleanClass(loadSetting('garage.cls', 0)), cleanClass(loadSetting('garage.owned', 0))),   // the one driven now
-  save() { saveSetting('garage.style', this.style); saveSetting('garage.ups', this.ups); saveSetting('garage.wallet', this.wallet); saveSetting('garage.name', this.name); saveSetting('garage.owned', this.owned); saveSetting('garage.cls', this.cls); },
+  save() { saveSetting('garage.style', this.style); saveSetting('garage.ups', this.ups); saveSetting('garage.wallet', this.wallet); saveSetting('garage.name', this.name); saveSetting('garage.owned', this.owned); saveSetting('garage.cls', this.cls); saveSetting('garage.cars', this.cars); },
   buyClass() { const C = CLASSES[this.owned + 1]; if (!C || C.price > this.wallet) return false; this.wallet -= C.price; this.cls = ++this.owned; this.save(); return true; },
   earn(v) { this.wallet += Math.max(0, Math.round(v) || 0); this.save(); },
   price(k) { return this.ups[k] < UP_MAX ? UP_PRICE[this.ups[k]] : null; },

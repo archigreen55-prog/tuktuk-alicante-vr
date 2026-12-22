@@ -1,9 +1,10 @@
 // Ghosts (0.21.0): a recorded race of a player or a bot: the position and the heading every STEP seconds. A friend's race travels as text inside a
 // link (no server): about 1 KB for two minutes. No three.js here: tools/make-race-bots.mjs and the tests run it in Node.
 // Binary, then base64url:
-//   u8 version | u8 track | u8 class (version 2) | u8 name length, name (UTF-8) | 6 × u8 style | u8 upgrades (2 bits each) | u16 time (0.1 s) | u16 n | i16 x0, z0 (0.1 m) | n × (i8 dx, i8 dz (QP m), i8 heading)
+//   u8 version | u8 track | u8 class (version 2) | u8 name length, name (UTF-8) | 6 × u8 style (the vehicle in the high half of the rims) | u8 upgrades (2 bits each) | u16 time (0.1 s) | u16 n | i16 x0, z0 (0.1 m) | n × (i8 dx, i8 dz (QP m), i8 heading)
 import { STYLE_KEYS, UPGRADES, cleanStyle, cleanUps, cleanName, cleanClass } from '../vehicle/style.js';
 
+const BYTES = STYLE_KEYS.filter((k) => k !== 'car');   // the vehicle (0.27.1) shares the byte of the rims: the links keep their length and an older game shows a plain tuk-tuk
 export const STEP = 0.5;        // s between samples
 const QPS = [0.15, 0.22, 0.3];  // m per unit of a step by class (127 units of 0.3 = 38 m in 0.5 s = 274 km/h; more is carried over to the next samples)
 const VERSION = 2, MAX_N = 1200;   // 10 minutes
@@ -23,10 +24,10 @@ const fromB64 = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '
 export function encodeGhost(g) {
   const name = new TextEncoder().encode(cleanName(g.name)), track = TRACKS.indexOf(g.track), n = Math.min(MAX_N, g.pts.length), cls = cleanClass(g.cls), QP = QPS[cls];
   if (track < 0 || n < 2) throw new Error('ghost: nothing to encode');
-  const buf = new Uint8Array(4 + name.length + STYLE_KEYS.length + 1 + 8 + n * 3), dv = new DataView(buf.buffer);
+  const buf = new Uint8Array(4 + name.length + BYTES.length + 1 + 8 + n * 3), dv = new DataView(buf.buffer);
   let o = 0; buf[o++] = VERSION; buf[o++] = track; buf[o++] = cls; buf[o++] = name.length; buf.set(name, o); o += name.length;
   const style = cleanStyle(g.style), ups = cleanUps(g.ups);
-  for (const k of STYLE_KEYS) buf[o++] = style[k];
+  for (const k of BYTES) buf[o++] = k === 'rims' ? style.rims | style.car << 4 : style[k];
   buf[o++] = UPGRADES.reduce((v, k, i) => v | ups[k] << (i * 2), 0);
   dv.setUint16(o, Math.min(65535, Math.round(g.time * 10))); o += 2; dv.setUint16(o, n); o += 2;
   let x = Math.round(g.pts[0][0] * 10) / 10, z = Math.round(g.pts[0][1] * 10) / 10;
@@ -47,7 +48,7 @@ export function decodeGhost(text) {
     const v = buf[o++]; if (v !== 1 && v !== VERSION) return null;   // 1: the links of 0.21-0.24, the first class
     const track = TRACKS[buf[o++]], cls = v === 1 ? 0 : buf[o++]; if (!QPS[cls]) return null; const QP = QPS[cls], ln = buf[o++]; if (!track || ln > 48) return null;
     const name = cleanName(new TextDecoder().decode(buf.subarray(o, o + ln))); o += ln;
-    const style = {}; for (const k of STYLE_KEYS) style[k] = buf[o++];
+    const style = {}; for (const k of BYTES) style[k] = buf[o++]; style.car = style.rims >> 4; style.rims &= 15;
     const u = buf[o++], ups = {}; UPGRADES.forEach((k, i) => { ups[k] = u >> (i * 2) & 3; });
     const time = dv.getUint16(o) / 10; o += 2; const n = dv.getUint16(o); o += 2;
     let x = dv.getInt16(o) / 10; o += 2; let z = dv.getInt16(o) / 10; o += 2;
