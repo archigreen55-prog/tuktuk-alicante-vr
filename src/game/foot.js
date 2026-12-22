@@ -6,9 +6,10 @@ import { WalkerView } from './walkerView.js';
 import { WalkCam } from './walkCam.js';
 import { FootSound } from '../audio/footSound.js';
 import { createFootUi } from '../ui/footUi.js';
+import { Valet, planWay } from './valet.js';
 import { t } from '../i18n.js';
 
-const NEAR = 5, SHOP = 3.2;   // m: to the tuk-tuk, to a shop door
+const NEAR = 7, SHOP = 3.2;   // m: to the tuk-tuk, to a shop door
 const ICON = { cafe: '☕', restaurant: '🍽', bar: '🍺', pharmacy: '⚕', bakery: '🥐', food: '🛒', fruit: '🍊', fashion: '👗', hair: '💇', optic: '👓', books: '📚', tech: '📱', bank: '🏦', hotel: '🏨', icecream: '🍦', goods: '🛍' };
 
 // The photoreal look draws some houses with domes, towers and stepped roofs, and raises the pavements of the Rambla: their real upper surface, from the meshes.
@@ -26,32 +27,47 @@ function surfaces(scene, city, ids, walk = []) {   // walk: meshes to climb (rea
   return { roofs, decks, paving: pave.length ? new HeightGrid(pave) : null };
 }
 
-export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys, horn, isPhone, touch, color, call, buzz, allowed, onChange }) {
-  let world = null, walker = null, view = null, on = false, leaving = 0, shop = null, stepAt = 0; const cam = new WalkCam(), sound = new FootSound(horn);
+export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys, horn, isPhone, touch, color, call, drive, warm, buzz, allowed, onChange }) {
+  let world = null, walker = null, view = null, ride = null, honk = 0, on = false, leaving = 0, shop = null, stepAt = 0; const cam = new WalkCam(), sound = new FootSound(horn);
   const ui = createFootUi({ isPhone, touch, buzz, onAct: () => api.act(), onDrag: (dx, dy) => cam.drag(dx, dy, isPhone ? 0.0062 : 0.0045) });
   function prepare() {   // on the first way out, not in the loading time of everybody
     if (world) return; const s = real ? surfaces(scene, city, ownRoofs(), real.walkable) : {};
-    world = new FootWorld({ city, groundY, bounds, cars: real ? real.footprints : [], ...s }); walker = new Walker(world); view = new WalkerView(scene, real ? 0.34 : 0);
+    world = new FootWorld({ city, groundY, bounds, cars: real ? real.footprints : [], ...s }); walker = new Walker(world); view = new WalkerView(scene, real ? 0.34 : 0); if (warm) warm(view.group);
   }
-  const toTuk = () => Math.hypot(phys.x - walker.x, phys.z - walker.z), near = () => toTuk() < NEAR && Math.abs(walker.y - groundY(phys.x, phys.z)) < 2.5;
+  const toTuk = () => Math.hypot(phys.x - walker.x, phys.z - walker.z), near = () => !ride && toTuk() < NEAR && Math.abs(walker.y - groundY(phys.x, phys.z)) < 2.5;
   // a free place beside the tuk-tuk: the driver's left, the right, behind, in front
   function place() {
     const h = phys.heading, f = [-Math.sin(h), -Math.cos(h)], r = [Math.cos(h), -Math.sin(h)];
     for (const [a, b] of [[-1.35, 0.1], [1.35, 0.1], [0, -2.9], [0, 2.4], [-1.35, -1.6], [1.35, -1.6]]) { const x = phys.x + r[0] * a + f[0] * b, z = phys.z + r[1] * a + f[1] * b, y = groundY(x, z), p = world.push(x, z, y); if (Math.hypot(p[0] - x, p[1] - z) < 0.15 && !world.solid(x, z, y + 1) && !world.overSea(x, z)) return [x, z]; }
     return null;
   }
+  // can he see that place from where he is (a tuk-tuk's height above the ground): houses hide it, distance does not
+  function hidden(x, z) {
+    const y0 = walker.y + 1.7, y1 = groundY(x, z) + 1.6, dx = x - walker.x, dz = z - walker.z, n = Math.ceil(Math.hypot(dx, dz) / 1.5);
+    for (let i = 1; i < n; i++) { const k = i / n; if (world.solid(walker.x + dx * k, walker.z + dz * k, y0 + (y1 - y0) * k)) return true; } return false;
+  }
+  // the called tuk-tuk comes by itself; where no street leads to him it stands on the nearest road, as before
+  function come() {
+    const way = planWay({ drive: drive(), tuk: [phys.x, phys.z], man: [walker.x, walker.z], fits: (x, z, h) => phys.fits(x, z, h), hidden, H: groundY });
+    if (!way) { call(walker.x, walker.z); arrived(); return; }
+    const [a, b] = [way.pts[0], way.pts[Math.min(4, way.pts.length - 1)]]; if (way.jump) phys.teleport(a[0], a[1], Math.atan2(a[0] - b[0], a[1] - b[1]));
+    ride = new Valet(way.pts, phys, (x, z) => phys.world.resolveCircle(x, z, 0.8)); ui.say(t('ft.coming'));
+  }
+  function arrived() { ride = null; honk = 0.55; const d = toTuk(); ui.say(near() ? t('ft.came') : t('ft.cameAt', { v: Math.round(d) })); }
+  function stopRide() { if (!ride) return; ride = null; if (!phys.fits(phys.x, phys.z, phys.heading)) call(phys.x, phys.z); }
   function out() {
     prepare(); const p = place(); leaving = 0; if (!p) { ui.say(t('ft.noRoom')); return; }
     walker.place(p[0], p[1], phys.heading); cam.reset(phys.heading); view.last = phys.heading; view.setColor(color()); view.show(true); on = true; ui.setOn(true); ui.say(t(isPhone ? 'ft.hintPhone' : 'ft.hintPc'), 5); buzz(20); onChange(true);
   }
-  function into() { if (!on) return; on = false; shop = null; view.show(false); sound.stop(); ui.setOn(false); onChange(false); }
+  function into() { if (!on) return; on = false; shop = null; honk = 0; stopRide(); view.show(false); sound.stop(); ui.setOn(false); onChange(false); }
   const api = {
     get on() { return on; }, get leaving() { return leaving > 0; }, get shop() { return shop; }, get walker() { return walker; }, get world() { return world; }, get view() { return view; }, cam, ui,
     // where the player is: the man or the tuk-tuk
     get x() { return on ? walker.x : phys.x; }, get z() { return on ? walker.z : phys.z; }, get heading() { return on ? walker.heading : phys.heading; },
     // how near the passers-by let him come before they jump aside: nobody minds a man on foot, a low flight scatters them
     get scare() { return !on ? 5 : walker.mode === 'fly' ? (walker.above < 3 ? 3.5 : 0) : 0.8; },
-    act() { if (!on) { if (allowed()) leaving = 4; } else if (near()) into(); else { call(walker.x, walker.z); const d = toTuk(); ui.say(near() ? t('ft.came') : t('ft.cameAt', { v: Math.round(d) })); } },
+    act() { if (!on) { if (allowed()) leaving = 4; } else if (near()) into(); else if (!ride) come(); },
+    prepare, get coming() { return !!ride; }, get honk() { return honk > 0.35 || (honk > 0 && honk < 0.2); },   // two short beeps when it is there
     end: into, hush: () => { ui.release(); sound.stop(); },   // a pause
     // keys: KeyboardInput; idle: the title or a menu is open. Returns true while he is out
     update(dt, keys, idle) {
@@ -59,6 +75,8 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
       if (keys.take('KeyX') && ok) api.act();
       if (leaving > 0) { leaving -= dt; if (!ok) leaving = 0; else if (Math.abs(phys.forwardSpeed) < 0.7) out(); }
       if (!on) { ui.update(dt, ok ? { ride: true } : null); return false; }
+      honk = Math.max(0, honk - dt);
+      if (ride) { ride.update(dt, walker); phys.teleport(ride.x, ride.z, ride.heading); phys.forwardSpeed = ride.v; phys.sampleGround(-Math.sin(ride.heading), -Math.cos(ride.heading), Math.cos(ride.heading), -Math.sin(ride.heading)); if (ride.done) { phys.forwardSpeed = 0; if (!phys.fits(ride.x, ride.z, ride.heading)) stopRide(); arrived(); } }
       const I = ui.input, kx = (keys.any('KeyD', 'ArrowRight') ? 1 : 0) - (keys.any('KeyA', 'ArrowLeft') ? 1 : 0), ky = (keys.any('KeyW', 'ArrowUp') ? 1 : 0) - (keys.any('KeyS', 'ArrowDown') ? 1 : 0);
       const wasRun = walker.mode, x0 = walker.x, z0 = walker.z;
       walker.update(dt, { x: kx || I.x, y: ky || I.y, yaw: cam.yaw, up: I.up || keys.any('Space'), down: I.down || keys.any('KeyQ'), boost: I.boost || keys.any('ShiftLeft', 'ShiftRight') });
@@ -68,7 +86,7 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
       if (wasRun === 'walk' && walker.mode === 'walk') { stepAt += Math.hypot(walker.x - x0, walker.z - z0); if (stepAt > 0.72 + walker.speed * 0.09) { stepAt = 0; sound.step(0.45 + walker.speed * 0.06); } }
       const floor = world.overSea(walker.x, walker.z) ? 0 : world.floor(walker.x, walker.z, walker.y); view.update(dt, walker, floor); sound.update(walker.thrust, walker.boost);
       shop = null; if (real && real.shopList && walker.mode === 'walk') { let bd = SHOP; for (const s of real.shopList) { const dx = walker.x - s.x, dz = walker.z - s.z; if (Math.abs(dx) > SHOP || Math.abs(dz) > SHOP || Math.abs(walker.y - s.y) > 2.5) continue; const d = Math.hypot(dx, dz); if (d < bd && dx * s.nx + dz * s.nz > 0) { bd = d; shop = s; } } }
-      ui.update(dt, { fly: walker.mode === 'fly', near: near(), height: Math.max(0, walker.y - floor), kmh: walker.speed * 3.6, shop: shop ? `${ICON[shop.kind] || '🛍'} ${shop.name}` : null });
+      ui.update(dt, { fly: walker.mode === 'fly', near: near(), coming: !!ride, height: Math.max(0, walker.y - floor), kmh: walker.speed * 3.6, shop: shop ? `${ICON[shop.kind] || '🛍'} ${shop.name}` : null });
       return true;
     },
     // puts the camera behind him; returns how much wider the view gets, degrees

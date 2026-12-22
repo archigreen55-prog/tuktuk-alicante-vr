@@ -23,9 +23,15 @@ export class MusicPlayer {
     const idx = (this.i[kind] = ((this.i[kind] ?? -1) + 1) % list.length);
     this.fadeOut();
     const el = new Audio(list[idx]); el.preload = 'auto'; el.loop = false;
-    el.addEventListener('error', () => { this.errors = (this.errors || 0) + 1; this.lastError = list[idx]; if (this.cur && this.cur.el === el) { this.cur = null; } }, { once: true });   // a missing file (the owner has not uploaded it yet): silence, noted for the report
+    // some hosts (a sandboxed page) refuse a media element but allow fetch(): the file is then read whole and played from memory
+    let again = false;
+    el.addEventListener('error', async () => {
+      if (!el.src || (this.cur && this.cur.el !== el)) return;
+      if (!again) { again = true; try { const r = await fetch(list[idx]); if (!r.ok) throw new Error(r.status); list[idx] = URL.createObjectURL(await r.blob()); if (this.cur && this.cur.el === el) { el.src = list[idx]; await el.play(); } return; } catch (e) { /* no such file */ } }
+      this.errors = (this.errors || 0) + 1; this.lastError = list[idx]; if (this.cur && this.cur.el === el) this.cur = null;
+    });
     el.volume = 0; this.cur = { el, kind, vol: 0, target: 1, done: false };
-    const p = el.play(); if (p && p.catch) p.catch(() => { /* no tap yet: it starts on the next call */ if (this.cur && this.cur.el === el) this.cur = null; });
+    const p = el.play(); if (p && p.catch) p.catch(() => { /* no tap yet: it starts on the next call */ if (this.cur && this.cur.el === el && !again && !el.error) this.cur = null; });
     this.fading.push(this.cur);
     this.tick();
   }
