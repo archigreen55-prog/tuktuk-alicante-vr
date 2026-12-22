@@ -40,6 +40,7 @@ export function paintNight({ strips, pools, H }) {
     const a = i / 4, b = j / 4, i0 = a | 0, j0 = b | 0, u = a - i0, v = b - j0, k = j0 * N + i0; out[q] = src[q]; out[q + 1] = src[q + 1]; out[q + 2] = src[q + 2];
     out[q + 3] = Math.max(0, Math.min(255, Math.round(((h[k] * (1 - u) + h[k + 1] * u) * (1 - v) + (h[k + N] * (1 - u) + h[k + N + 1] * u) * v) / TALL * 255)));
   }
+  for (let q = 0; q < out.length; q += 4) for (let k = 0; k < 3; k++) if (out[q + k] > 110) out[q + k] = 110 + 90 * (1 - Math.exp((110 - out[q + k]) / 90));   // many lamps in one place do not burn the walls white
   map.needsUpdate = true;
 }
 

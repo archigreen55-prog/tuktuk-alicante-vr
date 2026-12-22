@@ -102,7 +102,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const square = buildSquare({ mats, low }); group.add(square.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
-  const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], shops: placed, site: wideProps.site }) : null; if (xmas) scene.add(xmas.group);
+  const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], shops: placed, keepClear }) : null; if (xmas) scene.add(xmas.group);
   if (T.lamps > 1 && !T.night) {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'), rg = g.createRadialGradient(64, 64, 0, 64, 64, 64); rg.addColorStop(0, 'rgba(255,190,110,.55)'); rg.addColorStop(0.4, 'rgba(255,170,90,.2)'); rg.addColorStop(1, 'rgba(255,160,80,0)'); g.fillStyle = rg; g.fillRect(0, 0, 128, 128);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(9, 9).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: t, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0.55, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }), props.lamps.length + wideProps.lamps.length), M = new THREE.Matrix4();

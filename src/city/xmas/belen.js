@@ -7,7 +7,7 @@ import { sculpt } from '../real/sculpt.js';
 import { rand } from '../geo.js';
 
 const CX = 431.5, CZ = 91.5, AX = [-0.85, 0.527], AZ = [-0.527, -0.85];   // the group looks at the town hall
-const COLS = 8, ROWS = 4, RW = 256, RH = 512;
+const COLS = 8, RW = 256, RH = 512;
 const L = (a, ra, b, rb, k = 0.5) => [...a, ra, ...b, rb, k], ball = (p, r, k = 0.3) => [...p, r, p[0], p[1] + 0.01, p[2], r, k];
 
 // ---------- painted cloth ----------
@@ -94,24 +94,45 @@ const FIGURES = [
     { m: [...[-1, 1].flatMap((s) => [L([s * 0.5, 3.3, 0], 0.12, [s * 1.25, 3.2, 0], 0.12, 0.1), L([s * 1.25, 3.2, 0], 0.12, [s * 1.3, 2.5, 0], 0.12, 0.1), L([s * 1.3, 2.5, 0], 0.12, [s * 0.9, 1.9, 0], 0.12, 0.1)])], ax: [0, 0], paint: flat(GOLD) }] },
 ];
 
-export function buildBelen({ H, low }) {
-  const atlas = document.createElement('canvas'); atlas.width = COLS * RW; atlas.height = ROWS * RH * 2; const g = atlas.getContext('2d'), AH = ROWS * 2;
-  const P = [], N = [], U = [], C = [], I = []; let slot = 0; const cell = low ? 0.3 : 0.16, base = H(CX, CZ);
-  for (const f of FIGURES) for (const part of f.parts) {
+// The Christmas angel: a maroon bodice, praying hands, holly leaves for wings, a green skirt with gold scrolls (city photo)
+const leaf = (sx, up) => { const q = [], dx = sx * 0.86, dy = up ? 0.5 : -0.5; for (let i = 0; i < 6; i++) { const t = 0.35 + i * 0.34, w = 0.34 * Math.sin((i + 1) / 7 * 3.14) + 0.08; q.push(L([dx * t, 4.15 + dy * t, -0.34], w, [dx * (t + 0.3), 4.15 + dy * (t + 0.3), -0.36], w * 0.95, 0.06)); if (i % 2) for (const k of [-1, 1]) q.push(L([dx * t, 4.15 + dy * t, -0.35], 0.12, [dx * t - k * dy * (w + 0.26), 4.15 + dy * t + k * dx * sx * (w + 0.26) * sx, -0.36], 0.04, 0.05)); } return q; };
+const ANGEL = [{ name: 'angel', at: [0, 0], turn: 0, parts: [
+  { m: [L([0, 0.35, 0], 0.98, [0, 0.9, 0], 0.82), L([0, 0.9, 0], 0.8, [0, 3.0, 0], 0.4, 0.3)], ax: [0, 0], paint: cloth('#0f6a45', 211, (g) => { g.fillStyle = '#2a2233'; g.fillRect(RW * 0.3, RH * 0.1, RW * 0.4, RH * 0.36); g.fillStyle = '#e9d9b8'; g.fillRect(RW * 0.3, RH * 0.42, RW * 0.4, RH * 0.06); g.strokeStyle = GOLD; g.lineWidth = 11; for (const s of [-1, 1]) { g.beginPath(); g.arc(RW * (0.5 + s * 0.12), RH * 0.14, 24, 0, 6); g.stroke(); g.beginPath(); g.arc(RW * (0.5 + s * 0.1), RH * 0.52, 30, 0, 6); g.stroke(); } bands(g, [0.0, 0.62], GOLD, 10); }) },
+  { m: [L([0, 3.0, 0], 0.4, [0, 4.0, 0], 0.46, 0.2), L([-0.5, 4.1, 0], 0.22, [0.5, 4.1, 0], 0.22, 0.2), L([-0.62, 4.0, 0], 0.2, [-0.72, 3.4, 0.25], 0.18), L([-0.72, 3.4, 0.25], 0.18, [-0.16, 3.55, 0.62], 0.13), L([0.62, 4.0, 0], 0.2, [0.72, 3.4, 0.25], 0.18), L([0.72, 3.4, 0.25], 0.18, [0.16, 3.55, 0.62], 0.13)], ax: [0, 0], paint: cloth('#6e2436', 223) },
+  { m: [L([-0.06, 3.5, 0.68], 0.11, [-0.04, 3.98, 0.7], 0.07), L([0.06, 3.5, 0.68], 0.11, [0.04, 3.98, 0.7], 0.07), L([0, 4.2, 0.02], 0.17, [0, 4.55, 0.04], 0.15)], ax: [0, 0.4], paint: flat('#d9a98a') },
+  { m: headLimbs(0, 4.82, 0.08, 0.3), ax: [0, 0.08], paint: face('#e0b092', { hair: '#7a3a24', shut: true }) },
+  { m: [L([0, 5.0, -0.06], 0.34, [0, 4.75, -0.14], 0.36), L([-0.28, 4.9, 0.02], 0.17, [-0.36, 4.35, 0.05], 0.15), L([0.28, 4.9, 0.02], 0.17, [0.36, 4.35, 0.05], 0.15)], ax: [0, 0], paint: cloth('#7a3a24', 227) },
+  { m: [...leaf(-1, true), ...leaf(1, true)], ax: [0, -0.35], paint: cloth('#127a43', 229) }, { m: [...leaf(-1, false), ...leaf(1, false)], ax: [0, -0.35], paint: cloth('#0e6638', 233) }] }];
+
+for (const part of ANGEL[0].parts) for (const q of part.m) q[8] *= 0.3;   // a small figure melts less
+
+// spots: { x, z, y, ax, az } - where the group stands and which way its axes look
+function figures(list, spots, low, finest, rows) {
+  const atlas = document.createElement('canvas'), fine = low ? 0.5 : 1; atlas.width = COLS * RW * fine; atlas.height = rows * RH * fine; const g = atlas.getContext('2d'), AH = rows; g.scale(fine, fine);
+  const P = [], N = [], U = [], C = [], I = []; let slot = 0; const cell = finest * (low ? 1 : 0.55);
+  for (const f of list) for (const part of f.parts) {
     const col = slot % COLS, row = slot / COLS | 0; slot++; g.save(); g.beginPath(); g.rect(col * RW, row * RH, RW, RH); g.clip(); g.translate(col * RW, row * RH); part.paint(g); g.restore();
-    let p, n, sh, idx; if (part.m.isBufferGeometry) { p = part.m.attributes.position.array; n = part.m.attributes.normal.array; idx = part.m.index ? part.m.index.array : Array.from({ length: p.length / 3 }, (_, i) => i); } else { let least = 9; for (const q of part.m) least = Math.min(least, q[3], q[7]); const s = sculpt(part.m, Math.min(cell, Math.max(low ? 0.13 : 0.09, least * 0.62))); p = s.p; n = s.n; sh = s.shade; idx = s.i; }
+    let p, n, sh, idx; if (part.m.isBufferGeometry) { p = part.m.attributes.position.array; n = part.m.attributes.normal.array; idx = part.m.index ? part.m.index.array : Array.from({ length: p.length / 3 }, (_, i) => i); } else { let least = 9; for (const q of part.m) least = Math.min(least, q[3], q[7]); const s = sculpt(part.m, Math.min(cell, Math.max(cell * 0.45, least * 0.62))); p = s.p; n = s.n; sh = s.shade; idx = s.i; }
     let y0 = 1e9, y1 = -1e9; for (let i = 1; i < p.length; i += 3) { y0 = Math.min(y0, p[i]); y1 = Math.max(y1, p[i]); }
-    const put = (i, u) => { const c = Math.cos(f.turn), s = Math.sin(f.turn), rot = (x, z) => [x * c + z * s, -x * s + z * c], w = (x, z) => [x * AX[0] + z * AZ[0], x * AX[1] + z * AZ[1]], [lx, lz] = rot(p[i * 3], p[i * 3 + 2]), [wx, wz] = w(f.at[0] + lx, f.at[1] + lz), [nx, nz] = w(...rot(n[i * 3], n[i * 3 + 2]));
-      P.push(CX + wx, base + p[i * 3 + 1], CZ + wz); N.push(nx, n[i * 3 + 1], nz); const v = 1 - (p[i * 3 + 1] - y0) / (y1 - y0 || 1), k = sh ? sh[i] : 1; U.push((col + 0.015 + 0.97 * u) / COLS, 1 - (row + 0.01 + 0.98 * v) / AH); C.push(k, k, k); return P.length / 3 - 1; };
+    const put = (i, u) => { const c = Math.cos(f.turn), s = Math.sin(f.turn), rot = (x, z) => [x * c + z * s, -x * s + z * c], [lx, lz] = rot(p[i * 3], p[i * 3 + 2]), [nx, nz] = rot(n[i * 3], n[i * 3 + 2]);
+      P.push(f.at[0] + lx, p[i * 3 + 1], f.at[1] + lz); N.push(nx, n[i * 3 + 1], nz); const v = 1 - (p[i * 3 + 1] - y0) / (y1 - y0 || 1), k = sh ? sh[i] : 1; U.push((col + 0.015 + 0.97 * u) / COLS, 1 - (row + 0.01 + 0.98 * v) / AH); C.push(k, k, k); return P.length / 3 - 1; };
     const ang = (i) => Math.atan2(p[i * 3] - part.ax[0], p[i * 3 + 2] - part.ax[1]) / 6.2832 + 0.5, seen = new Map();
     for (let t = 0; t < idx.length; t += 3) { const u = [0, 1, 2].map((k) => ang(idx[t + k])), wrap = Math.max(...u) - Math.min(...u) > 0.5; for (let k = 0; k < 3; k++) { const far = wrap && u[k] < 0.5, key = idx[t + k] * 2 + (far ? 1 : 0); if (!seen.has(key)) seen.set(key, put(idx[t + k], far ? 1 : u[k])); I.push(seen.get(key)); } }   // the seam is at the back
   }
   const map = new THREE.CanvasTexture(atlas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = low ? 2 : 8;
   const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); geo.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); geo.setIndex(I);
-  const mat = new THREE.MeshLambertMaterial({ map, vertexColors: true }); mat.defines = { REAL_AMB: '0.34' };   // spotlights at the feet of the figures
-  const mesh = new THREE.Mesh(geo, mat); mesh.name = 'xmas belen'; mesh.castShadow = true;
+  const mat = new THREE.MeshLambertMaterial({ map, vertexColors: true }); mat.defines = { REAL_AMB: '0.32' };   // spotlights at the feet of the figures
+  return spots.map((q) => { const m = new THREE.Mesh(geo, mat); m.matrixAutoUpdate = false; m.matrix.makeBasis(new THREE.Vector3(q.ax[0], 0, q.ax[1]), new THREE.Vector3(0, 1, 0), new THREE.Vector3(q.az[0], 0, q.az[1])).setPosition(q.x, q.y, q.z); m.castShadow = true; m.name = 'xmas ' + list[0].name; return m; });
+}
+
+export function buildAngels({ H, low, at }) {   // at: [x, z, direction of the face]
+  return figures(ANGEL, at.map(([x, z, a]) => ({ x, z, y: H(x, z) + 0.15, ax: [Math.cos(a), -Math.sin(a)], az: [Math.sin(a), Math.cos(a)] })), low, 0.12, 1);
+}
+
+export function buildBelen({ H, low }) {
+  const [mesh] = figures(FIGURES, [{ x: CX, z: CZ, y: H(CX, CZ), ax: AX, az: AZ }], low, 0.3, 8);
   // the red fence round the group
   const ring = [], fp = [], fi = [], fu = []; for (let i = 0; i <= 36; i++) { const a = i / 36 * 6.2832, x = 1.4 + Math.cos(a) * 13.2, z = 0.4 + Math.sin(a) * 7.2, wx = CX + x * AX[0] + z * AZ[0], wz = CZ + x * AX[1] + z * AZ[1], y = H(wx, wz); fp.push(wx, y, wz, wx, y + 1.05, wz); fu.push(0.5, 0.5, 0.5, 0.5); if (i < 36) { if (i % 2 === 0) ring.push(wx, wz); const k = i * 2; fi.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
   const fg = new THREE.BufferGeometry(); fg.setAttribute('position', new THREE.Float32BufferAttribute(fp, 3)); fg.setIndex(fi); fg.computeVertexNormals(); const fence = new THREE.Mesh(fg, new THREE.MeshLambertMaterial({ color: 0x8e1620, side: THREE.DoubleSide })); fence.name = 'xmas fence';
-  return { meshes: [mesh, fence], footprint: ring, centre: [CX, CZ], light: [{ x: CX, z: CZ, r: 24, c: [215, 180, 135] }], tris: I.length / 3 };
+  return { meshes: [mesh, fence], footprint: ring, centre: [CX, CZ], light: [{ x: CX, z: CZ, r: 24, c: [215, 180, 135] }], tris: mesh.geometry.index.count / 3 };
 }
