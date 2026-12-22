@@ -26,10 +26,12 @@ export function placeShops({ shops, city, H, omit, photos, cuts }) {
       for (let j = Math.floor(run.u0[k] / run.bw); j <= (run.u0[k] + len) / run.bw && j < run.bays; j++) { const t = (j + 0.5) * run.bw - run.u0[k]; if (t < run.bw * 0.45 || t > len - run.bw * 0.45 || (run.bays > 1 && j % 5 === Math.floor(ihash(bi, 12, 12) * 3))) continue; add(ei, t, run.bw, `${bi}|${ei}|${j}`, gH, (b.y || 0) + rise); }
     }); }
   });
-  for (const [kind, name, x, z] of shops) {
+  // shops with an address choose first, and only a wall that looks at their street (the penalty is in metres)
+  const away = (c, sx, sz) => { const dx = sx - c.x, dz = sz - c.z, l = Math.hypot(dx, dz) || 1; return (dx * c.nx + dz * c.nz) / l < 0.35 ? 14 : 0; };
+  for (const [kind, name, x, z, sx, sz] of [...shops].sort((a, b) => b.length - a.length)) {
     let best = null, bd = 20;
-    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const c of grid.get((Math.floor(x / S) + i) + ',' + (Math.floor(z / S) + j)) || []) { const d = Math.hypot(c.x - x, c.z - z); if (d < bd && !taken.has(c.key)) { bd = d; best = c; } }
-    if (!best) continue; taken.add(best.key); out.push({ ...best, kind, name: name || WORD[kind], own: !!name });
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const c of grid.get((Math.floor(x / S) + i) + ',' + (Math.floor(z / S) + j)) || []) { const d = Math.hypot(c.x - x, c.z - z) + (sx === undefined ? 0 : away(c, sx, sz)); if (d < bd && !taken.has(c.key)) { bd = d; best = c; } }
+    if (!best) continue; taken.add(best.key); out.push({ ...best, kind, name: name || WORD[kind], own: !!name, off: bd });
   }
   return out;
 }
@@ -78,6 +80,30 @@ function windowAtlas(size) {
 const LOOK = { pharmacy: [['#f4f7f3', '#138a4a']], bakery: [['#5b2b1c', '#f6e3bd'], ['#ece0c8', '#6b3a1c']], food: [['#b3261e', '#ffffff'], ['#1f6b3a', '#ffffff'], ['#f2efe6', '#9c1f1a']], fruit: [['#2f5a34', '#f3efd8']], tech: [['#15181c', '#e9f3fa'], ['#f3f5f6', '#1b63a8']], bank: [['#eef0f0', '#1d3a5c'], ['#1d3a5c', '#ffffff']], icecream: [['#f7e7e6', '#b3424a']] };
 const ANY = [['#23201d', '#f3dfb4'], ['#ece4d4', '#3e3a33'], ['#1f2c38', '#eef4f8'], ['#2f4534', '#efe6c8'], ['#6e2a24', '#f7e6cf'], ['#f3f0e8', '#7a2f2a'], ['#3a3431', '#ffffff']];
 const FONT = ['600 34px Georgia, serif', '700 33px Helvetica, Arial, sans-serif', '500 35px "Trebuchet MS", Verdana, sans-serif', 'italic 600 36px Georgia, serif'];
+// the colours people know a chain by; the lettering and the emblems are drawn here, no logo file is used
+const BRANDS = [[/sabadell/i, '#ffffff', '#0a7bb8'], [/bbva/i, '#072146', '#ffffff'], [/caixabank/i, '#ffffff', '#1a75b0'], [/santander/i, '#e30a13', '#ffffff'], [/cajamar/i, '#ffffff', '#0b7d86'], [/bankinter|^ing\b/i, '#ff6a13', '#ffffff'], [/deutsche bank/i, '#ffffff', '#1a2a9c'], [/caja rural/i, '#0b7a45', '#ffffff'],
+  [/mercadona/i, '#ffffff', '#0b8043'], [/carrefour/i, '#ffffff', '#1c5aa6'], [/^spar\b/i, '#0b7a3f', '#ffffff'], [/covir/i, '#0b6b3a', '#ffffff'], [/masymas/i, '#ffffff', '#c8202f'], [/corte ingl|supercor/i, '#ffffff', '#0b8a43'], [/vodafone/i, '#e30a13', '#ffffff'], [/^orange/i, '#111111', '#ff7a00'], [/movistar/i, '#0b9de0', '#ffffff'], [/yoigo/i, '#6b1f86', '#ffffff'],
+  [/mcdonald|mccaf/i, '#26231f', '#ffc72c'], [/burger king/i, '#f4e9d8', '#d2321e'], [/^kfc/i, '#e00f2c', '#ffffff'], [/starbucks/i, '#0b6242', '#ffffff'], [/five guys/i, '#ffffff', '#cf1f2b'], [/domino/i, '#0b5f92', '#ffffff'], [/taco bell/i, '#6a2380', '#ffffff'], [/^subway/i, '#0b8a3c', '#ffd21f'], [/^vips/i, '#c8102e', '#ffffff'], [/telepizza/i, '#d8101f', '#ffffff'],
+  [/^zara|mango|bershka|stradivarius|massimo|tous|max mara|parfois|sephora|kiko/i, '#f6f5f2', '#111111'], [/benetton/i, '#0b8f47', '#ffffff'], [/levi/i, '#c41230', '#ffffff'], [/fnac/i, '#e0a21a', '#ffffff'], [/^once$/i, '#0b7a3f', '#ffffff'], [/mapfre/i, '#d81e05', '#ffffff'], [/ale-hop/i, '#ffffff', '#111111'], [/^cex/i, '#d8101f', '#ffffff']];
+// an emblem of the trade in a 48 x 48 box around 0, 0 (drawn in the colour of the letters)
+const EMBLEM = {
+  cafe(g) { g.fillRect(-13, -5, 20, 14); g.beginPath(); g.arc(8, 1, 5, -1.4, 1.4); g.stroke(); g.fillRect(-16, 12, 27, 3); for (const x of [-7, 1]) { g.beginPath(); g.moveTo(x, -8); g.quadraticCurveTo(x + 4, -12, x, -16); g.stroke(); } },
+  restaurant(g) { for (const x of [-11, -7, -3]) g.fillRect(x - 1, -16, 2, 10); g.fillRect(-12, -7, 10, 3); g.fillRect(-8.5, -6, 3, 22); g.beginPath(); g.moveTo(6, -16); g.quadraticCurveTo(14, -8, 9, 2); g.lineTo(6, 2); g.fill(); g.fillRect(6, 0, 3, 16); },
+  bar(g) { g.fillRect(-11, -8, 16, 23); g.beginPath(); g.arc(6, 3, 6, -1.5, 1.5); g.stroke(); for (const [x, r] of [[-9, 5], [-3, 6], [3, 5]]) { g.beginPath(); g.arc(x, -10, r, 0, 7); g.fill(); } },
+  bakery(g) { g.beginPath(); g.ellipse(0, 0, 17, 9, -0.5, 0, 7); g.fill(); g.globalCompositeOperation = 'destination-out'; g.lineWidth = 2; for (const x of [-7, 0, 7]) { g.beginPath(); g.moveTo(x - 3, -5 - x * 0.5); g.lineTo(x + 3, 5 - x * 0.5); g.stroke(); } g.globalCompositeOperation = 'source-over'; },
+  food(g) { g.beginPath(); g.moveTo(-17, -11); g.lineTo(-11, -11); g.lineTo(-7, 6); g.lineTo(11, 6); g.stroke(); g.beginPath(); g.moveTo(-10, -8); g.lineTo(15, -8); g.lineTo(11, 3); g.lineTo(-7, 3); g.fill(); for (const x of [-5, 9]) { g.beginPath(); g.arc(x, 12, 3, 0, 7); g.fill(); } },
+  fruit(g) { g.beginPath(); g.arc(-5, 3, 9, 0, 7); g.arc(5, 3, 9, 0, 7); g.fill(); g.beginPath(); g.ellipse(5, -11, 7, 3, -0.6, 0, 7); g.fill(); g.fillRect(-1, -11, 2, 7); },
+  fashion(g) { g.beginPath(); g.moveTo(-6, -13); g.quadraticCurveTo(0, -7, 6, -13); g.lineTo(17, -6); g.lineTo(13, 2); g.lineTo(9, 0); g.lineTo(9, 15); g.lineTo(-9, 15); g.lineTo(-9, 0); g.lineTo(-13, 2); g.lineTo(-17, -6); g.fill(); },
+  hair(g) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 7, 11, 4.5, 0, 7); g.stroke(); g.beginPath(); g.moveTo(s * 5, 7); g.lineTo(-s * 6, -15); g.stroke(); } },
+  optic(g) { for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 9, 1, 7, 0, 7); g.stroke(); } g.beginPath(); g.moveTo(-3, 0); g.quadraticCurveTo(0, -4, 3, 0); g.stroke(); },
+  books(g) { for (const s of [-1, 1]) { g.beginPath(); g.moveTo(s, -9); g.quadraticCurveTo(s * 9, -14, s * 17, -9); g.lineTo(s * 17, 11); g.quadraticCurveTo(s * 9, 6, s, 11); g.fill(); } },
+  tech(g) { g.strokeRect(-8, -15, 16, 30); g.fillRect(-3, 10, 6, 2); g.fillRect(-5, -11, 10, 18); },
+  bank(g) { g.beginPath(); g.moveTo(-16, -5); g.lineTo(0, -15); g.lineTo(16, -5); g.fill(); for (const x of [-12, -4, 4, 12]) g.fillRect(x - 2, -3, 4, 13); g.fillRect(-16, 11, 32, 4); },
+  hotel(g) { g.fillRect(-17, -9, 3, 22); g.fillRect(-17, 4, 34, 5); g.fillRect(14, 4, 3, 9); g.fillRect(-4, -3, 20, 6); g.beginPath(); g.arc(-9, -1, 4, 0, 7); g.fill(); },
+  icecream(g) { g.beginPath(); g.moveTo(-8, 0); g.lineTo(8, 0); g.lineTo(0, 17); g.fill(); for (const [x, y] of [[-5, -5], [5, -5], [0, -11]]) { g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill(); } },
+  goods(g) { g.fillRect(-12, -5, 24, 20); g.beginPath(); g.arc(0, -6, 7, Math.PI, 0); g.stroke(); },
+  pharmacy(g) { g.fillRect(-14, -5, 28, 10); g.fillRect(-5, -14, 10, 28); },
+};
 const SW = 384, SH = 48, COLS = 5, ROWS = 42;   // px of one sign; a 2048 px sheet holds 210
 
 export function buildShops({ list, low, aniso, T }) {
@@ -87,9 +113,11 @@ export function buildShops({ list, low, aniso, T }) {
   const glass = lit(map, 0.85), cells = new Map(), sorted = [...list].sort((a, b) => Math.floor(a.x / 320) - Math.floor(b.x / 320) || a.z - b.z), sheets = [];
   sorted.forEach((s, i) => {
     const sheet = Math.floor(i / (COLS * ROWS)), n = i % (COLS * ROWS), r = (k) => rand(Math.round(s.x * 7 + s.z * 13) + k * 31); if (!sheets[sheet]) { const px = low ? 1536 : 2048, c = canvas(px, px), g = c.getContext('2d'); g.scale(px / 2048, px / 2048); sheets[sheet] = { c, g }; }
-    const { g } = sheets[sheet], X = (n % COLS) * (SW + 24) + 8, Y = Math.floor(n / COLS) * SH, looks = LOOK[s.kind] || ANY, [bg, fg] = looks[Math.floor(r(1) * looks.length)];
-    g.fillStyle = bg; g.fillRect(X - 8, Y, SW + 24, SH); g.fillStyle = fg; g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = FONT[Math.floor(r(2) * FONT.length)]; const text = r(3) < 0.5 || s.kind === 'pharmacy' ? s.name.toUpperCase() : s.name;
-    if (s.kind === 'pharmacy') { g.fillRect(X + 18, Y + 20, 26, 9); g.fillRect(X + 26.5, Y + 11.5, 9, 26); g.fillText(text, X + SW / 2 + 20, Y + SH / 2 + 2, SW - 96); } else g.fillText(text, X + SW / 2, Y + SH / 2 + 2, SW - 24);
+    const { g } = sheets[sheet], X = (n % COLS) * (SW + 24) + 8, Y = Math.floor(n / COLS) * SH, looks = LOOK[s.kind] || ANY, brand = BRANDS.find(([re]) => re.test(s.name)), [bg, fg] = brand ? brand.slice(1) : looks[Math.floor(r(1) * looks.length)];
+    g.fillStyle = bg; g.fillRect(X - 8, Y, SW + 24, SH); g.fillStyle = g.strokeStyle = fg; g.textBaseline = 'middle'; g.textAlign = 'center'; g.font = brand ? FONT[1] : FONT[Math.floor(r(2) * FONT.length)]; const text = r(3) < 0.5 || s.kind === 'pharmacy' ? s.name.toUpperCase() : s.name;
+    // the emblem is drawn apart (one of them cuts holes) and stands left of the name; the round sign on the wall shows the same square
+    const em = canvas(SH, SH), h = em.getContext('2d'); h.translate(SH / 2, SH / 2); h.fillStyle = h.strokeStyle = fg; h.lineWidth = 2.6; h.lineCap = 'round'; EMBLEM[s.kind](h);
+    const tw = Math.min(g.measureText(text).width, SW - 72), x0 = X + SW / 2 - tw / 2; g.drawImage(em, X, Y); g.fillText(text, Math.max(x0, X + 54) + tw / 2, Y + SH / 2 + 2, SW - 72);
     const key = Math.floor(s.x / 160) + ',' + Math.floor(s.z / 160) + ',' + sheet; let q = cells.get(key); if (!q) cells.set(key, (q = { sheet, glass: new Bag(), sign: new Bag(), dark: new Bag() }));
     const w = Math.min(s.w - 0.24, 4.6) / 2, top = Math.min(3.05, s.h - 0.95), P = (u, y, o) => [s.x + s.dx * u + s.nx * o, s.y + y, s.z + s.dz * u + s.nz * o], N = [s.nx, 0, s.nz], k = KINDS.indexOf(s.kind), e = 0.004;
     const face = (bag, u0, u1, y0, y1, o, uv, c = 1) => bag.quad(P(u0, y0, o), P(u1, y0, o), P(u1, y1, o), P(u0, y1, o), N, uv, c);
@@ -99,6 +127,11 @@ export function buildShops({ list, low, aniso, T }) {
     const uv = [(X + 2) / 2048, 1 - (Y + SH - 1) / 2048, (X + SW - 2) / 2048, 1 - (Y + 1) / 2048], edge = [(X - 6) / 2048, uv[1], (X - 4) / 2048, uv[3]], y0 = top + 0.02, y1 = top + 0.02 + Math.min(0.62, w * 2 / 6.2 + 0.08);
     face(q.sign, -w - 0.08, w + 0.08, y0, y1, 0.16, uv); q.sign.quad(P(-w - 0.08, y1, 0), P(-w - 0.08, y1, 0.16), P(w + 0.08, y1, 0.16), P(w + 0.08, y1, 0), [0, 1, 0], edge, 0.9); q.sign.quad(P(-w - 0.08, y0, 0.16), P(-w - 0.08, y0, 0), P(w + 0.08, y0, 0), P(w + 0.08, y0, 0.16), [0, -1, 0], edge, 0.5);
     for (const d of [-1, 1]) q.sign.quad(P(d * (w + 0.08), y0, 0), P(d * (w + 0.08), y0, 0.16), P(d * (w + 0.08), y1, 0.16), P(d * (w + 0.08), y1, 0), [s.dx * d, 0, s.dz * d], edge, 0.8);
+    if (s.kind !== 'pharmacy') {   // a small sign across the pavement, read from along the street
+      const eu = [(X + 1) / 2048, uv[1], (X + SH - 1) / 2048, uv[3]], b0 = y1 - 0.06, b1 = y1 + 0.6, o0 = 0.2, o1 = 0.86, u = w - 0.05; if (w > 0.7) {
+        q.sign.quad(P(u + 0.035, b0, o1), P(u + 0.035, b0, o0), P(u + 0.035, b1, o0), P(u + 0.035, b1, o1), [s.dx, 0, s.dz], eu, 1); q.sign.quad(P(u - 0.035, b0, o0), P(u - 0.035, b0, o1), P(u - 0.035, b1, o1), P(u - 0.035, b1, o0), [-s.dx, 0, -s.dz], eu, 1);
+        q.sign.quad(P(u - 0.035, b0, o1), P(u + 0.035, b0, o1), P(u + 0.035, b1, o1), P(u - 0.035, b1, o1), N, edge, 0.8); q.dark.quad(P(u - 0.02, b1 - 0.12, 0), P(u - 0.02, b1 - 0.12, o0), P(u - 0.02, b1 - 0.07, o0), P(u - 0.02, b1 - 0.07, 0), [-s.dx, 0, -s.dz], [0, 0, 1, 1], 0.1); }
+    }
     if (s.kind === 'pharmacy') { const C = (a, b, c1, c2) => { for (const d of [-1, 1]) q.glass.quad(P(w + d * 0.04, y1 + a, 0.25 + c1), P(w + d * 0.04, y1 + a, 0.25 + c2), P(w + d * 0.04, y1 + b, 0.25 + c2), P(w + d * 0.04, y1 + b, 0.25 + c1), [s.dx * d, 0, s.dz * d], [0.901, 0.7, 0.902, 0.701], [0.02, 1.6, 0.3]); }; C(0.4, 0.62, 0, 0.72); C(0.15, 0.87, 0.25, 0.47); }   // the green cross
   });
   const signs = sheets.map((s) => { const t = texture(s.c, aniso); t.onUpdate = () => { s.c.width = s.c.height = 1; t.onUpdate = null; }; return lit(t, 0.4); })   /* the drawing is freed once it is on the GPU */, dark = make({ vertexColors: true });

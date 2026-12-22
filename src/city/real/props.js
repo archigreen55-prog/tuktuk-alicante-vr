@@ -27,7 +27,7 @@ function tree(seed, cards) {
 function geo(pos, nor, uv, col) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g; }
 function palm(fronds, seg, plain = 0) {
   const trunk = [], H = 7.4;
-  if (plain) trunk.push(paint(new THREE.CylinderGeometry(0.2, 0.245, H, 5, 1, true).translate(0, H / 2, 0), '#9b8b74')); else for (let i = 0; i < 18; i++) trunk.push(paint(new THREE.CylinderGeometry(0.245 - i * 0.003, 0.2 - i * 0.003, H / 18, 9, 1, true).translate(0, (i + 0.5) * H / 18, 0), i % 2 ? '#a89880' : '#8f7f69'));
+  if (plain) trunk.push(paint(new THREE.CylinderGeometry(0.25, 0.31, H, 5, 1, true).translate(0, H / 2, 0), '#9b8b74')); else for (let i = 0; i < 18; i++) trunk.push(paint(new THREE.CylinderGeometry(0.325 - i * 0.004, 0.26 - i * 0.004, H / 18, 9, 1, true).translate(0, (i + 0.5) * H / 18, 0), i % 2 ? '#a89880' : '#8f7f69'));
   if (!plain) trunk.push(paint(new THREE.SphereGeometry(0.42, 9, 6).scale(1, 1.25, 1).translate(0, H, 0), '#7a6238'));
   const pos = [], nor = [], uv = [], col = [];
   for (let i = 0; i < fronds; i++) {
@@ -42,7 +42,7 @@ function palm(fronds, seg, plain = 0) {
   }
   return { wood: merge(trunk), leaves: geo(pos, nor, uv, col) };
 }
-function lampPost() {
+export function lampPost() {
   const I = '#1c2023', iron = [cyl(0.2, 0.16, 0.5, 0, 0, 0, I, 12), cyl(0.13, 0.09, 0.5, 0, 0.5, 0, I, 12), cyl(0.065, 0.05, 3.1, 0, 1, 0, I), cyl(0.1, 0.1, 0.07, 0, 2.5, 0, I), cyl(0.05, 0.16, 0.22, 0, 4.05, 0, I), cyl(0.24, 0.03, 0.22, 0, 4.78, 0, I, 8)];
   return { iron: merge(iron), glow: merge([cyl(0.13, 0.21, 0.5, 0, 4.27, 0, '#ffffff', 8)]) };
 }

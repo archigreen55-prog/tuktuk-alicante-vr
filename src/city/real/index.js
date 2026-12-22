@@ -22,7 +22,7 @@ const LINE = [[279, 240], [268, 215], [253, 182], [248, 172], [231, 133], [222, 
 
 const TIMES = {
   evening: { sun: [-0.7, 0.27, 0.5], color: 0xff9d55, power: 6.5, hemi: [0xe0c4b8, 0x9a7658, 1.0], env: 0.8, fog: [0xd9a48c, 160, 1100], exposure: 0.92, windows: 1.5, shops: 1.35, sea: 0x7fa6b8, lamps: 5, sky: { turbidity: 5, rayleigh: 2.4, mie: 0.006, g: 0.82, cover: 0.42, density: 0.45 }, bloom: 0.16, amb: 0.34 },
-  day: { sun: [-0.5, 0.62, 0.42], color: 0xfff0dc, power: 4.6, hemi: [0xbfd8f5, 0xb59c74, 0.9], env: 0.6, fog: [0xc6d9e8, 260, 1150], exposure: 0.72, windows: 0.15, shops: 0.5, sea: 0x8fc0dc, lamps: 0.4, sky: { turbidity: 2, rayleigh: 1.1, mie: 0.004, g: 0.8, cover: 0.32, density: 0.35 }, bloom: 0.05, amb: 0.3 },
+  day: { sun: [-0.5, 0.62, 0.42], color: 0xfff0dc, power: 4.6, hemi: [0xbfd8f5, 0xb59c74, 0.9], env: 0.6, fog: [0xc6d9e8, 260, 1150], exposure: 0.72, windows: 0.15, shops: 0.5, sea: 0x8fc0dc, lamps: 0.4, sky: { turbidity: 2, rayleigh: 1.1, mie: 0.004, g: 0.8, cover: 0.24, density: 0.3 }, bloom: 0.05, amb: 0.3 },
 };
 const axis = new Axis(LINE);
 export const prepareTerrain = (terrain) => levelTerrain(terrain, axis);
@@ -107,6 +107,8 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   if (U.showSunDisc) U.showSunDisc.value = 1;
   const people = buildPeople({ axis, H: groundY, street, tables: props.tables, benches: props.benches, roadHalf: ROAD_HALF, kerb: KERB, low, amb: T.amb, env, envIntensity: T.env }); scene.add(people.group);
   const crowd = buildPeople({ H: groundY, low, amb: T.amb, env, envIntensity: T.env, roam: { roads: city.roads, dry: (x, z, id) => wideProps.site.roadFree(x, z, 0.3, id), free: (x, z) => x > bounds.minX + 3 && x < bounds.maxX - 3 && z > bounds.minZ + 3 && z < bounds.maxZ - 3 && axis.near(x, z).d > 22 && wideProps.site.wallFree(x, z, 0.35) } }); scene.add(crowd.group);
+  const guests = buildPeople({ axis: null, H: groundY, street: null, tables: wideProps.seats.map((q) => ({ ...q, pair: true })), benches: [], roadHalf: 0, kerb: 0, low, amb: T.amb, env, envIntensity: T.env }); scene.add(guests.group);   // on the Explanada
+  const seatNear = (x, z, d) => wideProps.seats.some((q) => Math.abs(q.x - x) < d && Math.abs(q.z - z) < d);
   // houses first: the ground, roads and people behind them are then never shaded
   if (low) scene.traverse((o) => { if (/^(buildings |far-buildings)/.test(o.name) || /^real b\d/.test(o.name)) o.renderOrder = -30; if (o.isGroup && o.name === 'ground') o.renderOrder = 0; });
   const farHouses = scene.getObjectByName('far-buildings'), detailed = group.children.filter((m) => /^real b/.test(m.name) && m.name !== 'real benches');
@@ -122,7 +124,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
 
   const last = new THREE.Vector3(1e9, 0, 0), look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
   function update(camera) {
-    camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); if (shopFronts.update) shopFronts.update(cp); const d = axis.near(cp.x, cp.z).d, near = d < 190 + (farHouses.visible ? 0 : 15); people.group.visible = d < 220; farHouses.visible = !near; for (const m of detailed) m.visible = near;
+    camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); if (shopFronts.update) shopFronts.update(cp); const d = axis.near(cp.x, cp.z).d, near = d < 190 + (farHouses.visible ? 0 : 15); people.group.visible = d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140); farHouses.visible = !near; for (const m of detailed) m.visible = near;
     at.set(cp.x + look.x * R * 0.7, groundY(cp.x, cp.z) + 4, cp.z + look.z * R * 0.7);
     if (at.distanceTo(last) > (low ? 12 : 6)) { last.copy(at); sun.target.position.copy(at); sun.position.copy(at).addScaledVector(dir, 260); sun.target.updateMatrixWorld(); sun.updateMatrixWorld(); renderer.shadowMap.needsUpdate = true; }
   }
@@ -139,9 +141,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   function warm(camera) {
     const V = new THREE.Vector4(), saved = []; renderer.getViewport(V); update(camera);
     scene.traverse((o) => { if (o.isMesh && o.material && (o.name !== 'balconies')) { saved.push([o, o.visible, o.frustumCulled]); if (/^(wide |real |far-buildings|buildings |ground |roads |parks|plazas)/.test(o.name)) o.visible = true; o.frustumCulled = false; } });
-    const shown = [people.group, crowd.group].map((g) => { const v = g.visible; g.visible = true; return [g, v]; });
+    const shown = [people.group, crowd.group, guests.group].map((g) => { const v = g.visible; g.visible = true; return [g, v]; });
     renderer.setViewport(0, 0, 16, 16); renderer.shadowMap.needsUpdate = true; renderer.render(scene, camera); renderer.setViewport(V);
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v; renderer.shadowMap.needsUpdate = true;
   }
-  return { shopList: placed, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
+  return { shopList: placed, render, update, warm, people, crowd, wideCounts: wideProps, tick: (dt, x, z) => { wide.tick(dt); crowd.tick(dt, x, z); if (guests.group.visible) guests.tick(dt, x, z); if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z); }, footprints: [...props.footprints, ...wideProps.footprints], stats: { ...stats, tris: Math.round(tris), ...props.counts, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) } };
 }

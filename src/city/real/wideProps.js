@@ -4,8 +4,9 @@ import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
 import { lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
-import { propGeometry, CAR_COLORS } from './props.js';
+import { propGeometry, lampPost, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
+import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
 
 const CELL = 80, SIZE = { lamp: 160, palm: 120, palmFar: 120, tree: 110 };   // m, the square cells of a layer (sparse layers: larger cells, fewer draw calls)
 const sizeOf = (layer) => SIZE[layer] || CELL;
@@ -20,7 +21,7 @@ function siteIndex(city) {
   city.roads.forEach((r, id) => { const p = pairs(r.p); for (let i = 1; i < p.length; i++) put(roads, p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], [p[i - 1][0], p[i - 1][1], p[i][0], p[i][1], r.w / 2, id, r.k], 12); });
   const dist = (s, x, z) => { const ex = s[2] - s[0], ez = s[3] - s[1], t = Math.max(0, Math.min(1, ((x - s[0]) * ex + (z - s[1]) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(x - s[0] - ex * t, z - s[1] - ez * t); };
   const at = (M, x, z) => M.get(key(Math.floor(x / S), Math.floor(z / S))) || [];
-  return { wallFree: (x, z, d) => at(walls, x, z).every((s) => dist(s, x, z) > d), roadFree: (x, z, d, own = -1) => at(roads, x, z).every((s) => s[5] === own || s[6] === 'pedestrian' || dist(s, x, z) > s[4] + d) };
+  return { wallFree: (x, z, d) => at(walls, x, z).every((s) => dist(s, x, z) > d), crossFree: (x, z, d) => at(roads, x, z).every((s) => ESPLANADE.test(city.roads[s[5]].n || '') || dist(s, x, z) > s[4] + d), roadFree: (x, z, d, own = -1) => at(roads, x, z).every((s) => s[5] === own || s[6] === 'pedestrian' || dist(s, x, z) > s[4] + d) };
 }
 const inside = (ring, x, z) => { let r = false; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) if ((ring[i + 1] > z) !== (ring[j + 1] > z) && x < (ring[j] - ring[i]) * (z - ring[i + 1]) / (ring[j + 1] - ring[i + 1]) + ring[i]) r = !r; return r; };
 
@@ -82,6 +83,9 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
       at += l;
     }
   });
+  // ---------- the Explanada ----------
+  const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
+  placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
   const expl = city.plazas.find((p) => p.k === 'explanada');
   for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
     if (expl && [0, -7, 7].some((d) => inside(expl.p, x + d * Math.sin(expl.axis), z + d * Math.cos(expl.axis)))) put('bush', x, z, rand(i + 2) * 6, 0.85 + rand(i + 3) * 0.45); }   // the planted beds under the palms of the promenade
@@ -89,7 +93,9 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
 
   // ---------- meshes ----------
   const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
-  const wide = { box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
+  const E = esplanadeGeometry(), L = lampPost();
+  const wide = { hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D],
+    box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 200 * D], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
     const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer]; counts[layer] = (counts[layer] || 0) + list.length;
@@ -99,13 +105,13 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const c = new THREE.Vector3(1e9, 0, 0);
   function update(p) { if (Math.hypot(p.x - c.x, p.z - c.z, p.y - c.y) < 4) return; c.copy(p); const up = Math.max(0, p.y - H(p.x, p.z) - 25); for (const o of items) { const d = Math.hypot(Math.max(0, Math.abs(p.x - o.x) - o.q), Math.max(0, Math.abs(p.z - o.z) - o.q), up); o.im.visible = d < o.far && d >= o.from; } }
   group.updateMatrixWorld(true);
-  return { group, update, footprints, lamps, counts, site };
+  return { group, update, footprints, lamps, counts, site, seats };
 }
 function bushGeometry() {   // a low clipped bush around a trunk: nine leaf cards on a dome
   const p = [], n = [], u = [], l = [];
   for (let k = 0; k < 9; k++) {
     const a = k / 9 * 6.283, c = Math.cos(a), s = Math.sin(a), r = 0.35 + 0.2 * (k % 2), v = [[-0.62, -0.08, r + 0.3], [0.62, -0.08, r + 0.3], [0.62, 0.85, r - 0.25], [-0.62, 0.85, r - 0.25]];
-    for (const [j, uv] of [[0, [0, 0]], [1, [1, 0]], [2, [1, 1]], [0, [0, 0]], [2, [1, 1]], [3, [0, 1]]]) { const [x, y, z] = v[j]; p.push(x * c + z * s, y, z * c - x * s); n.push(s * 0.6, 0.8, c * 0.6); u.push(...uv); l.push(...(y < 0 ? [0.4, 0.45, 0.35] : [0.95, 1, 0.8])); }
+    for (const [j, uv] of [[0, [0, 0]], [1, [1, 0]], [2, [1, 1]], [0, [0, 0]], [2, [1, 1]], [3, [0, 1]]]) { const [x, y, z] = v[j]; p.push(x * c + z * s, y, z * c - x * s); n.push(s * 0.6, 0.8, c * 0.6); u.push(...uv); l.push(...(y < 0 ? [0.32, 0.3, 0.3] : [0.78, 0.7, 0.68])); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(l, 3)); return g;
 }

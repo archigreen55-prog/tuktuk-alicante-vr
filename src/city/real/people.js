@@ -47,6 +47,7 @@ export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, 
   const list = [], R = (i, k) => rand(i * 613 + k * 7919 + 17), pick = (a, v) => a[Math.floor(v * a.length)];
   const person = (o) => { const i = list.length, kind = R(i, 1) < 0.48 ? 0 : R(i, 2) < 0.6 ? 1 : 2, p = { kind, scale: (kind ? 0.95 : 1.02) + (R(i, 3) - 0.5) * 0.1, skin: pick(SKIN, R(i, 4) ** 1.4), hair: pick(HAIR, R(i, 5)),  top: pick(TOPS, R(i, 6)), bottom: pick(BOTTOMS, R(i, 7)), shin: kind === 2 || R(i, 8) < 0.14 ? 1 : 0, sleeve: R(i, 9) < 0.3 ? 1 : 0, phase: R(i, 10) * 6.28, ...o }; if (p.shin && kind !== 2) p.sleeve = 1; if (p.skin.r < 0.4) p.hair = HAIR[3]; list.push(p); return p; };
   // walkers: two lanes on each pavement, one each way; a group is one to three people side by side
+  if (!axis) axis = { length: 0 };
   const LANE = [roadHalf + 2.95, roadHalf + 2.3], gapS = low ? 21 : 13;
   if (roam) for (let i = 0; i < (low ? 60 : 110); i++) person({ walk: true, roam: true, speed: 1.1 + 0.35 * R(i, 20), dodge: 0, turn: null, seg: null });
   else for (const side of [1, -1]) for (const dir of [1, -1]) for (let s = 6 + R(side + 5, dir + 5) * 8, g = 0; s < axis.length - 6; s += gapS * (0.6 + 0.9 * rand(g * 31 + side * 7 + dir * 3 + 40)), g++) {
@@ -55,6 +56,7 @@ export function buildPeople({ axis, H, street, tables, benches, roadHalf, kerb, 
   }
   // guests at the tables (the three chairs of props.js), a waiter now and then, people on the benches
   if (!roam) tables.forEach((T, i) => {
+    if (T.pair) { for (const k of [-1, 1]) if (rand(i * 5 + k + 960) < (low ? 0.28 : 0.5)) { const c = Math.cos(T.r), s = Math.sin(T.r); person({ x: T.x + k * 0.72 * c, z: T.z - k * 0.72 * s, y: T.y - 0.39, r: Math.atan2(-k * c, k * s), sit: true }); } return; }
     const taken = rand(i + 900) < (low ? 0.45 : 0.72) ? 1 + Math.floor(rand(i + 901) * 2.4) : 0;
     for (let k = 0; k < Math.min(3, taken); k++) { const a = k * 2.09, x = Math.cos(a) * 0.7, z = Math.sin(a) * 0.7, c = Math.cos(T.r), s = Math.sin(T.r), X = x * c + z * s, Z = -x * s + z * c; person({ x: T.x + X, z: T.z + Z, y: T.y - 0.39, r: Math.atan2(-X, -Z), sit: true }); }
     if (i % 2 === 0 && rand(i + 930) < 0.4) person({ x: T.x + 1.0, z: T.z + 0.75, y: T.y, r: Math.atan2(-1, -0.75), top: new THREE.Color('#ece9e2'), bottom: new THREE.Color('#17181a'), kind: 0, shin: 0, sleeve: 1 });

@@ -192,14 +192,20 @@ export function dressCity({ renderer, scene, city, tiles, mats, sets, tex, extra
   const GP = 'uniform highp sampler2DArray uGround; uniform sampler2D uAsphalt, uAsphaltN, uPaving, uPavingN, uStone, uMosaic; uniform vec3 uGAsphalt, uGPaving, uGStone; uniform float uAmb; varying vec3 vWPos; float gRough; vec3 gN;', relief = (n, uv) => (low ? 'vec3(0.0, 0.0, 1.0)' : `normalize(texture2D(${n}, ${uv}).xyz * 2.0 - 1.0)`);
   const surf = (s) => low ? s.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += diffuseColor.rgb * uAmb;') : s.replace('#include <roughnessmap_fragment>', 'float roughnessFactor = gRough;').replace('#include <normal_fragment_maps>', 'normal = normalize((viewMatrix * vec4(gN.x, gN.z, -gN.y, 0.0)).xyz);');
   const PAVE = `vec3 paving(vec2 wp, float s) { gRough = 0.8; gN = ${relief('uPavingN', 'wp / s')}; return texture2D(uPaving, wp / s).rgb * uGPaving * ${macro('uPaving', 'wp / 21.0')}; }`;
+  // the pale rosy slabs of the Explanada, laid in courses along the promenade
+  const ex = city.plazas.find((p) => p.k === 'explanada') || { centre: [1e6, 0], axis: 0 }, expl = { uExplanada: { value: new THREE.Vector4(ex.centre[0], ex.centre[1], Math.cos(ex.axis), Math.sin(ex.axis)) } };
+  const SLABS = `uniform vec4 uExplanada; vec3 slabs(vec2 wp, vec3 c) {
+  vec2 d = wp - uExplanada.xy, q = vec2(d.x * uExplanada.z + d.y * uExplanada.w, -d.x * uExplanada.w + d.y * uExplanada.z); float k = (1.0 - smoothstep(262.0, 275.0, abs(q.x))) * (1.0 - smoothstep(27.0, 31.0, abs(q.y))); if (k <= 0.0) return c;
+  float row = floor(q.y / 0.62); vec2 s = vec2(q.x / 1.25 + fract(row * 0.37) , q.y / 0.62), f = fract(s), w = fwidth(s); float joint = 1.0 - smoothstep(0.0, 1.0, min(min(f.x, 1.0 - f.x) * 1.25, min(f.y, 1.0 - f.y) * 0.62) / 0.014) ; joint *= clamp(1.3 - max(w.x, w.y) * 4.0, 0.0, 1.0);
+  float t = fract(sin(dot(vec2(floor(s.x), row), vec2(12.9898, 78.233))) * 43758.5453); vec3 b = vec3(0.60, 0.50, 0.43) * (0.9 + 0.2 * t) * (0.55 + 0.45 * dot(c, vec3(1.0)) / max(dot(vec3(0.5), vec3(1.0)), 0.01)); return mix(c, b * (1.0 - 0.5 * joint), k); }`;
   const roads = inject(new Mat(low ? {} : { roughness: 1, envMapIntensity: 0.65 }), 'wide-roads', {
-    vp: 'attribute vec4 aRoad; attribute float aTpl; varying vec4 vRoad; flat varying float vTpl; varying vec3 vWPos;', v: 'vRoad = aRoad; vTpl = aTpl; ' + wpos, uniforms: ground, more: surf,
-    fp: GP + ` varying vec4 vRoad; flat varying float vTpl; ${PAVE}
+    vp: 'attribute vec4 aRoad; attribute float aTpl; varying vec4 vRoad; flat varying float vTpl; varying vec3 vWPos;', v: 'vRoad = aRoad; vTpl = aTpl; ' + wpos, uniforms: { ...ground, ...expl }, more: surf,
+    fp: GP + ` varying vec4 vRoad; flat varying float vTpl; ${PAVE} ${SLABS}
 vec3 road() {
   int tpl = int(vTpl + 0.5); vec2 wp = vWPos.xz; float a = abs(vRoad.y), hw = vRoad.z, w = max(fwidth(vRoad.y), 0.004);
   if (tpl == ${TPL.SIDEWALK}) {   // paving with a stone kerb; the kerb's dark road side gives it height
-    vec3 c = paving(wp, 2.4); float kerb = clamp((a - hw) / w + 0.5, 0.0, 1.0) * clamp((hw + 0.24 - a) / w + 0.5, 0.0, 1.0); c = mix(c, texture2D(uStone, vRoad.xy / 2.0).rgb * uGStone * 1.2, kerb); return c * (1.0 - 0.3 * kerb * clamp((hw + 0.07 - a) / w + 0.5, 0.0, 1.0)); }
-  if (tpl == ${TPL.PED}) return paving(wp, 2.8) * vec3(1.12, 1.05, 0.98);
+    vec3 c = slabs(wp, paving(wp, 2.4)); float kerb = clamp((a - hw) / w + 0.5, 0.0, 1.0) * clamp((hw + 0.24 - a) / w + 0.5, 0.0, 1.0); c = mix(c, texture2D(uStone, vRoad.xy / 2.0).rgb * uGStone * 1.2, kerb); return c * (1.0 - 0.3 * kerb * clamp((hw + 0.07 - a) / w + 0.5, 0.0, 1.0)); }
+  if (tpl == ${TPL.PED}) return slabs(wp, paving(wp, 2.8) * vec3(1.12, 1.05, 0.98));
   if (tpl == ${TPL.COBBLE}) { gRough = 0.75; gN = vec3(0.0, 0.0, 1.0); return pow(texture(uGround, vec3(wp / 2.0, ${G.COBBLE}.0)).rgb, vec3(2.2)) * vec3(0.62, 0.55, 0.47) * ${macro('uPaving', 'wp / 13.0')}; }
   gN = ${relief('uAsphaltN', 'wp / 3.0')}; vec3 c = texture2D(uAsphalt, wp / 3.0).rgb * uGAsphalt * ${macro('uAsphalt', 'wp / 25.0')}; float wear = ${low ? '0.95' : 'texture2D(uAsphalt, wp / 1.3).g / 0.225'}; gRough = 0.78;
   c *= 1.0 - 0.18 * smoothstep(1.0, 0.0, abs(abs(vRoad.y) - hw * 0.5) / 0.55); c *= mix(1.0, 0.72, clamp((a - hw + 0.4) / 0.4, 0.0, 1.0) * step(0.5, hw));
@@ -208,18 +214,18 @@ vec3 road() {
 }`, map: 'diffuseColor.rgb = road();' });
   const plazas = inject(new Mat(low ? {} : { roughness: 1, envMapIntensity: 0.8 }), 'wide-plazas', {
     vp: 'attribute float aKind; flat varying float vKind; varying vec3 vWPos;', v: 'vKind = aKind; ' + wpos, more: surf,
-    uniforms: { ...ground, uExplanada: { value: (() => { const e = city.plazas.find((p) => p.k === 'explanada') || { centre: [0, 0], axis: 0 }; return new THREE.Vector4(e.centre[0], e.centre[1], Math.cos(e.axis), Math.sin(e.axis)); })() } },
-    fp: GP + ` flat varying float vKind; uniform vec4 uExplanada; ${PAVE}
-vec3 plaza() { vec2 wp = vWPos.xz; vec3 c = paving(wp, 2.8) * vec3(1.12, 1.05, 0.98);
+    uniforms: { ...ground, ...expl },
+    fp: GP + ` flat varying float vKind; ${PAVE} ${SLABS}
+vec3 plaza() { vec2 wp = vWPos.xz; vec3 c = slabs(wp, paving(wp, 2.8) * vec3(1.12, 1.05, 0.98));
   if (vKind > 0.5 && vKind < 1.5) { vec2 d = wp - uExplanada.xy, q = vec2(d.x * uExplanada.z + d.y * uExplanada.w, -d.x * uExplanada.w + d.y * uExplanada.z); c = pow(texture2D(uMosaic, q / vec2(${MOSAIC_ALONG}.0, ${MOSAIC_ACROSS}.0)).rgb, vec3(1.25)); c = mix(vec3(dot(c, vec3(0.33))), c, 0.75) * 0.72 + 0.03; c *= ${macro('uPaving', 'wp / 9.0')}; gRough = 0.36; gN = vec3(0.0, 0.0, 1.0); } return c; }`, map: 'diffuseColor.rgb = plaza();' });
   Object.assign(mats, { facade, roads, plazas });
   // ---- ground, parks, sea: the light materials with a photo in them ----
-  const wide = { uGrass: { value: extra.grass }, uEarth: { value: extra.earth }, uRock: { value: extra.rock }, uPaving: t('paving'), uGPaving: gain('paving') }, wv = 'varying vec3 vWPos; varying vec3 vWN;', wn = 'vWPos = position; vWN = normal;', gp = 'uniform sampler2D uGrass, uEarth, uRock, uPaving; uniform vec3 uGPaving; varying vec3 vWPos; varying vec3 vWN;';
+  const wide = { uGrass: { value: extra.grass }, uEarth: { value: extra.earth }, uRock: { value: extra.rock }, uPaving: t('paving'), uGPaving: gain('paving'), ...expl }, wv = 'varying vec3 vWPos; varying vec3 vWN;', wn = 'vWPos = position; vWN = normal;', gp = 'uniform sampler2D uGrass, uEarth, uRock, uPaving; uniform vec3 uGPaving; varying vec3 vWPos; varying vec3 vWN; ' + SLABS;
   const earth = `vec2 wp = vWPos.xz; float big = texture2D(uEarth, wp / 47.0).g / 0.178, st = smoothstep(0.82, 0.62, normalize(vWN).y); vec3 e = texture2D(uEarth, wp / 5.0).rgb * vec3(1.0, 1.35, 1.9);`;
   // phones: the paved town needs two look-ups, only the slopes blend earth and rock
   const LOW_GROUND = `vec2 wp = vWPos.xz; vec4 gd = vec4(dFdx(wp), dFdy(wp)); vec3 gn = normalize(vWN); float big = texture2D(uEarth, wp / 47.0).g / 0.178, town = (1.0 - smoothstep(36.0, 52.0, vWPos.y)) * smoothstep(0.93, 0.965, gn.y); vec3 gc = vec3(0.0);
 if (town < 1.0) gc = mix(textureGrad(uEarth, wp / 5.0, gd.xy / 5.0, gd.zw / 5.0).rgb * vec3(1.0, 1.35, 1.9), textureGrad(uRock, vec2(wp.x + wp.y, vWPos.y * 1.3 + wp.x * 0.3) / 16.0, gd.xy / 16.0, gd.zw / 16.0).rgb * vec3(1.7, 2.2, 3.4), smoothstep(0.82, 0.62, gn.y)) * clamp(0.45 + 0.55 * big, 0.6, 1.25);
-if (town > 0.0) gc = mix(gc, textureGrad(uPaving, wp / 3.4, gd.xy / 3.4, gd.zw / 3.4).rgb * uGPaving * vec3(1.3, 1.5, 1.8) * clamp(0.5 + 0.5 * big, 0.65, 1.2), town); diffuseColor.rgb = gc;`;
+if (town > 0.0) gc = mix(gc, textureGrad(uPaving, wp / 3.4, gd.xy / 3.4, gd.zw / 3.4).rgb * uGPaving * vec3(1.3, 1.5, 1.8) * clamp(0.5 + 0.5 * big, 0.65, 1.2), town); diffuseColor.rgb = slabs(wp, gc);`;
   let sea = null; const seen = new Set();
   scene.traverse((o) => {
     if (!o.isMesh) return; const n = o.name;
@@ -228,7 +234,7 @@ if (town > 0.0) gc = mix(gc, textureGrad(uPaving, wp / 3.4, gd.xy / 3.4, gd.zw /
       o.geometry.attributes.normal.array.fill(0); for (let i = 1; i < o.geometry.attributes.normal.array.length; i += 3) o.geometry.attributes.normal.array[i] = 1;
       if (!seen.has(o.material)) { seen.add(o.material); o.material.color.set(0xffffff); inject(o.material, 'wide-skirts', { vp: wv, v: wn, fp: gp, uniforms: wide, map: 'diffuseColor.rgb = vec3(0.4, 0.38, 0.35);', more: (s) => s.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal); vec3 nonPerturbedNormal = normal;') }); o.material.needsUpdate = true; }
     } else if (n === 'sea') sea = o;
-    else if (/^ground/.test(n) && !seen.has(o.material)) { seen.add(o.material); inject(o.material, 'wide-ground', { vp: wv, v: wn, fp: gp, uniforms: wide, map: low ? LOW_GROUND : `${earth} vec3 rk = texture2D(uRock, vec2(wp.x + wp.y, vWPos.y * 1.3 + wp.x * 0.3) / 16.0).rgb * vec3(1.7, 2.2, 3.4) * clamp(texture2D(uRock, vec2(wp.x - wp.y, vWPos.y) / 61.0).g / 0.085, 0.55, 1.5); vec3 gr = texture2D(uGrass, wp / 3.0).rgb * vec3(2.0, 3.4, 5.0); e = mix(e, gr, smoothstep(0.95, 1.3, big) * 0.5 * smoothstep(3.0, 20.0, vWPos.y)); e = mix(e, rk, st) * clamp(0.45 + 0.55 * big, 0.6, 1.25); float town = (1.0 - smoothstep(36.0, 52.0, vWPos.y)) * smoothstep(0.93, 0.965, normalize(vWN).y); diffuseColor.rgb = mix(e, texture2D(uPaving, wp / 3.4).rgb * uGPaving * vec3(1.3, 1.5, 1.8) * clamp(0.5 + 0.5 * big, 0.65, 1.2), town);` }); o.material.needsUpdate = true; }
+    else if (/^ground/.test(n) && !seen.has(o.material)) { seen.add(o.material); inject(o.material, 'wide-ground', { vp: wv, v: wn, fp: gp, uniforms: wide, map: low ? LOW_GROUND : `${earth} vec3 rk = texture2D(uRock, vec2(wp.x + wp.y, vWPos.y * 1.3 + wp.x * 0.3) / 16.0).rgb * vec3(1.7, 2.2, 3.4) * clamp(texture2D(uRock, vec2(wp.x - wp.y, vWPos.y) / 61.0).g / 0.085, 0.55, 1.5); vec3 gr = texture2D(uGrass, wp / 3.0).rgb * vec3(2.0, 3.4, 5.0); e = mix(e, gr, smoothstep(0.95, 1.3, big) * 0.5 * smoothstep(3.0, 20.0, vWPos.y)); e = mix(e, rk, st) * clamp(0.45 + 0.55 * big, 0.6, 1.25); float town = (1.0 - smoothstep(36.0, 52.0, vWPos.y)) * smoothstep(0.93, 0.965, normalize(vWN).y); diffuseColor.rgb = mix(e, texture2D(uPaving, wp / 3.4).rgb * uGPaving * vec3(1.3, 1.5, 1.8) * clamp(0.5 + 0.5 * big, 0.65, 1.2), town); diffuseColor.rgb = slabs(wp, diffuseColor.rgb);` }); o.material.needsUpdate = true; }
     else if (/^parks/.test(n) && !seen.has(o.material)) { seen.add(o.material); inject(o.material, 'wide-parks', { vp: wv, v: wn, fp: gp, uniforms: wide, map: `${earth} vec3 g = texture2D(uGrass, wp / 2.6).rgb * vec3(0.95, 3.7, 4.2) * clamp(0.4 + 0.6 * texture2D(uGrass, wp / 17.0).g / 0.048, 0.6, 1.5); diffuseColor.rgb = mix(g, e * 0.7, 0.6 * smoothstep(1.12, 1.4, big));` }); o.material.needsUpdate = true; }
   });
   const time = { value: 0 };
