@@ -14,7 +14,7 @@ export class LocalTown {
   hello() { Object.assign(this.core.players[0], this.me()); this.tell(); }
   wake() {} ping() {} send() {}
   tell() { this.view = this.core.view(this.now); this.on('room'); }
-  say(d) { if (d.t === 'say') { if (TOWN.say[d.i]) { this.on('emo', { from: this.you, i: d.i }); this.answer = { t: 1.4, i: d.i === 0 ? 0 : 3 }; } } else if ((d.t === 'take' || d.t === 'drop') && this.core.act(d.t, d.i, this.you, this.now)) this.tell(); }
+  say(d) { if (d.t === 'hail') { if (this.core.hail(d.i, this.now)) { this.on('fare', { i: d.i }); this.tell(); } return; } if (d.t === 'say') { if (TOWN.say[d.i]) { this.on('emo', { from: this.you, i: d.i }); this.answer = { t: 1.4, i: d.i === 0 ? 0 : 3 }; } } else if ((d.t === 'take' || d.t === 'drop') && this.core.act(d.t, d.i, this.you, this.now)) this.tell(); }
   // spots: where they stand at first
   tick(dt, me, spots) {
     const C = this.core, r = C.round; if (C.step(this.now)) this.tell(); if (this.closed) return;

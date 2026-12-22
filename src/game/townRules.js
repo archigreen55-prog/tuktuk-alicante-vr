@@ -3,6 +3,7 @@
 // with the computer's drivers (localTown.js). No DOM, no three.js, no input or output here.
 // Strangers meet here, children too: nobody can write anything. Names are picked from a list, talk is a choice of ready phrases.
 import { MISSION, MissionState, missionPlan } from './mission.js';
+import { FARE, newFare } from './fareRules.js';
 
 export const TOWN = {
   players: 8, count: 6,                  // in one town; towns that may be open at once
@@ -37,7 +38,8 @@ export function roundResult(r, id) { const own = r.done.filter((d) => d === id).
 
 // players: { id, token, nick, style, ups, known, off }: `known` after the first "me", nobody sees a player before it
 export class TownCore {
-  constructor(round = null) { this.round = round; this.players = []; }
+  // fares: the people waiting for a tour (fareRules.js), a number each; fareAt: ms when somebody new comes
+  constructor(round = null, fares = null) { this.round = round; this.players = []; this.fares = fares || []; this.fareAt = 0; }
   get here() { return this.players.filter((p) => !p.off); }
   add(p, now) {
     let id = Math.max(0, ...this.players.map((x) => x.id)) + 1; if (id > 250) for (id = 1; this.players.some((x) => x.id === id); id++);
@@ -47,7 +49,8 @@ export class TownCore {
   // the clock: lost players go, the round begins, ends, is followed by the next. Returns whether anything changed
   step(now, seed = crypto.getRandomValues(new Uint32Array(1))[0]) {
     const n = this.players.length; this.players = this.players.filter((p) => !p.off || now - p.off < TOWN.grace); let changed = n !== this.players.length, r = this.round;
-    if (!this.players.length) { this.round = null; return changed || !!r; }
+    if (!this.players.length) { this.round = null; this.fares = []; return changed || !!r; }
+    if (this.fares.length < FARE.nTown && (!this.fares.length || now >= this.fareAt)) { const first = !this.fares.length; do { const s = newFare(this.fares, FARE.town, (seed ^ Math.imul(this.fares.length + 1, 0x9e3779b1) ^ (now >>> 0)) >>> 0); if (s == null) break; this.fares.push(s); changed = true; } while (first && this.fares.length < FARE.nTown); this.fareAt = now + FARE.refill; }
     if (r && !r.end) {
       const S = roundState(r); for (const i of new Set(r.ride)) if (i && !this.players.some((p) => p.id === i)) { S.free(i); changed = true; } r.ride = S.ride;
       if (!S.left || now >= r.at + r.secs * 1000) { r.end = Math.min(now, r.at + r.secs * 1000); changed = true; }
@@ -59,12 +62,14 @@ export class TownCore {
     return changed;
   }
   // ms of the next moment something happens by itself
-  get next() { const r = this.round, t = this.players.filter((p) => p.off).map((p) => p.off + TOWN.grace); if (r) t.push(r.end ? r.end + TOWN.rest : r.at + r.secs * 1000); return t.length ? Math.min(...t) : null; }
+  get next() { const r = this.round, t = this.players.filter((p) => p.off).map((p) => p.off + TOWN.grace); if (this.fares.length < FARE.nTown && this.players.length) t.push(this.fareAt); if (r) t.push(r.end ? r.end + TOWN.rest : r.at + r.secs * 1000); return t.length ? Math.min(...t) : null; }
   // 'take' | 'drop' of job i by a player. Returns whether anything changed
   act(what, i, id, now) {
     const r = this.round; if (!r || r.end || now < r.at - 300 || !Number.isInteger(i)) return false; const S = roundState(r);
     if (r.kind === 'gifts') { if (what !== 'take' || !S.jobs[i] || S.done[i]) return false; S.done[i] = id; } else if (!(what === 'take' ? S.take(i, id, now) : S.drop(i, id, now))) return false;
     Object.assign(r, { ride: S.ride, done: S.done, since: S.since }); return true;
   }
-  view(now) { const r = this.round; return { mode: 'town', state: 'town', now, players: this.players.filter((p) => p.known).map(({ id, nick, style, ups, off, bot }) => ({ id, nick, style, ups, off: !!off, bot: !!bot })), round: r ? { no: r.no, kind: r.kind, seed: r.seed, n: r.n, secs: r.secs, at: r.at, end: r.end, ride: [...r.ride], done: [...r.done], since: [] } : null }; }
+  // the first who stops beside a group has it
+  hail(seed, now) { if (!this.fares.includes(seed)) return false; if (this.fares.length === FARE.nTown) this.fareAt = now + FARE.refill; this.fares = this.fares.filter((s) => s !== seed); return true; }
+  view(now) { const r = this.round; return { mode: 'town', state: 'town', now, fares: [...this.fares], players: this.players.filter((p) => p.known).map(({ id, nick, style, ups, off, bot }) => ({ id, nick, style, ups, off: !!off, bot: !!bot })), round: r ? { no: r.no, kind: r.kind, seed: r.seed, n: r.n, secs: r.secs, at: r.at, end: r.end, ride: [...r.ride], done: [...r.done], since: [] } : null }; }
 }

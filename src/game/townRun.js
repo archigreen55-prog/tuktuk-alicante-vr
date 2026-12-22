@@ -6,7 +6,7 @@ import { TOWN, roundState, roundResult } from './townRules.js';
 import { easeTo } from './race.js';
 
 export class TownRun extends MissionRun {
-  // g, besides what MissionRun needs: { view: TownView, foot, color(style) }
+  // g, besides what MissionRun needs: { view: TownView, foot, color(style), busy(): the passengers' seats belong to a tour (fares.js) }
   // more events: { type: 'round' | 'roundEnd' | 'gift' | 'mateGift' | 'came' | 'left' | 'said', ... }
   begin(v) {
     const { room, g } = this; this.free = true; this.mates = []; this.earned = 0; this.calm = 4; g.rivals.setup([]); g.view.clear(); g.tourists.dispose(); g.tourists.live = false;
@@ -15,7 +15,7 @@ export class TownRun extends MissionRun {
   }
   // a round begins, or the player comes into one
   start(r) {
-    this.round = r; this.state = roundState(r); this.secs = r.secs; this.job = -1; this.hold = 0; this.boarding = false; this.shown = null; this.closed = !!r.end; this.g.tourists.dispose(); this.g.tourists.live = false; this.giftsLeft();
+    this.round = r; this.state = roundState(r); this.secs = r.secs; this.job = -1; this.hold = 0; this.boarding = false; this.shown = null; this.closed = !!r.end; if (!this.g.busy()) { this.g.tourists.dispose(); this.g.tourists.live = false; } this.giftsLeft();
   }
   giftsLeft() { const S = this.state; this.g.view.setGifts(this.round.kind === 'gifts' && !this.round.end ? S.jobs.filter((_, i) => !S.done[i]).map((j) => this.where(j.from)) : []); }
   people(v, quiet = false) {
@@ -41,7 +41,7 @@ export class TownRun extends MissionRun {
     const was = this.state, now = this.state = roundState(r); this.round = r;
     if (r.kind === 'gifts') now.jobs.forEach((j, i) => { if (now.done[i] && !was.done[i]) { const p = this.crew.find((q) => q.id === now.done[i]), at = this.where(j.from); if (now.done[i] === you) { this.earned += TOWN.euro.gifts; this.job = -1; this.g.on({ type: 'gift', x: at[0], z: at[1], euro: TOWN.euro.gifts }); } else this.g.on({ type: 'mateGift', name: p ? this.g.name(p) : '' }); } });
     else { const mine = (S) => S.done.filter((d) => d === you).length, n = mine(now) - mine(was); this.earned += n * TOWN.euro.ship; this.changes(was, now); }
-    if (r.end && !this.closed) { this.closed = true; const q = roundResult(r, you); this.earned += q.bonus; this.g.tourists.live = false; if (this.shown != null || this.riding >= 0) { this.g.tourists.dispose(); this.shown = null; } this.g.on({ type: 'roundEnd', kind: r.kind, ...q }); }
+    if (r.end && !this.closed) { this.closed = true; const q = roundResult(r, you); this.earned += q.bonus; if (!this.g.busy()) this.g.tourists.live = false; if (this.shown != null || this.riding >= 0) { this.g.tourists.dispose(); this.shown = null; } this.g.on({ type: 'roundEnd', kind: r.kind, ...q }); }
     this.giftsLeft();
   }
   // somebody says one of the ready phrases
@@ -62,6 +62,7 @@ export class TownRun extends MissionRun {
     rivals.update(dt, cam); view.update(dt, cam);
     if (!this.running) { this.near = false; this.hold = 0; return; }
     const gifts = this.round.kind === 'gifts';
+    if (!gifts && this.g.busy()) { this.near = false; this.hold = 0; this.job = -1; return; }
     if (this.riding < 0) {
       const mates = this.mates.filter((m) => m.seen && !m.gone).map((m) => ({ x: m.x, z: m.z, busy: this.state.carries(m.id) >= 0 }));
       this.job = pickJob(this.state, (id) => this.where(id), me, mates, this.job);
@@ -75,6 +76,9 @@ export class TownRun extends MissionRun {
     this.hold = !walk && d < MISSION.reach && Math.abs(phys.forwardSpeed) < MISSION.stop && !(a.carry && this.boarding) ? this.hold + dt : 0;
     if (this.hold >= MISSION.board && this.asked <= 0) { this.asked = 0.8; room.say({ t: a.carry ? 'drop' : 'take', i: a.i }); }
   }
+  // free seats and nothing under way: a tour may begin
+  get idle() { return this.riding < 0 && this.asked <= 0 && this.after <= 0 && !this.boarding; }
+  lend() { this.shown = null; this.job = -1; this.hold = 0; }   // the group shown at the kerb makes room for the people of a tour
   // what the others are told about this player
   get report() {
     const { phys, foot, groundY } = this.g; if (!foot.on) return { x: phys.x, z: phys.z, h: phys.heading, vx: phys.vx, vz: phys.vz, w: phys.yawRate, phi: 0, s: 0, nitro: phys.nitro.active, down: false, done: false };

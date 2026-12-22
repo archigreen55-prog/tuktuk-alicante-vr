@@ -91,13 +91,13 @@ export class Tourists {
 
   // New group of `count` tourists standing at pos [x, z] (row along the road), facing [fx, fz]
   // seatFrom: the first seat index to use (2 = the second bench: Crazy Tuk keeps the first bench free so the driver is seen)
-  setup(count, pos, facing, seatFrom = 0) {
+  // r: the random numbers of their looks (the same ones = the same people)
+  setup(count, pos, facing, seatFrom = 0, r = Math.random) {
     this.dispose();
     const figs = [], geos = [], bones = [];
     const along = [-facing[1], facing[0]];
     for (let i = 0; i < count; i++) {
-      const r = Math.random;
-      const s = 0.92 + Math.random() * 0.16;
+      const s = 0.92 + r() * 0.16;
       const look = {
         skin: pick(SKIN, r()), shirt: pick(SHIRT, r()), legs: pick(LEGS, r()), hair: pick(HAIR, r()), shoes: pick(SHOES, r()),
         shorts: r() < 0.55, sleeves: r() < 0.35, glasses: r() < 0.5, camera: r() < 0.35, bag: r() < 0.3 ? pick([0x3d405b, 0xe07a5f, 0x81b29a], r()) : 0,
@@ -139,7 +139,9 @@ export class Tourists {
   }
 
   // walk to the tuk-tuk side next to the own seat, then hop in
-  board() {
+  // secs: they hurry so as to be there in time (0: they stroll)
+  board(secs = 0) {
+    this.hurry = secs;
     this.side = this.sideOf(this.figs.length ? this.figs[0].stand : [0, 0]);
     for (const f of this.figs) {
       const doorLocal = this.doorLocal(f);
@@ -147,6 +149,15 @@ export class Tourists {
       f.path = { from: [f.root.position.x, f.root.position.z], to: [door.x, door.z] };
       f.state = 'walkIn'; f.t = 0;
     }
+  }
+  // waiting at the kerb: they turn to the tuk-tuk at `to` and wave (on 0 | 1)
+  wave(dt, on, to) {
+    const k = this.waving = (this.waving || 0) + (on - (this.waving || 0)) * (1 - Math.exp(-dt * 5)); if (!on && k < 0.01) { if (k) for (const f of this.figs) this.standAt(f); this.waving = 0; return; }
+    this.figs.forEach((f, i) => {
+      if (f.state !== 'stand') return; f.t += dt; pose(f, 'stand', 0); const b = f.bones, p = f.root.position, s = Math.sin(f.t * 9 + i * 1.9), y0 = Math.atan2(-this.facing[0], -this.facing[1]); let a = Math.atan2(-(to.x - p.x), -(to.z - p.z)) - y0; a = Math.atan2(Math.sin(a), Math.cos(a));
+      f.root.rotation.y = y0 + a * k; p.y = this.groundY(p.x, p.z) + Math.max(0, Math.sin(f.t * 5 + i * 2)) * 0.07 * k; const [arm, fore, o] = i % 2 ? [B.lArm, B.lFore, -1] : [B.rArm, B.rFore, 1];
+      b[arm].rotation.x = -2.7 * k; b[arm].rotation.z = o * (0.25 + s * 0.35) * k; b[fore].rotation.x = 0.25 * k; b[B.spine].rotation.z = -s * 0.04 * k;
+    });
   }
   abortBoard() { for (const f of this.figs) this.standAt(f); }
   seatAll() { for (const f of this.figs) this.sit(f); }
@@ -265,12 +276,12 @@ export class Tourists {
       if (f.state === 'walkIn' || f.state === 'walkOut') {
         if (f.t < 0) continue;
         const [x0, z0] = f.path.from, [x1, z1] = f.path.to;
-        const L = Math.hypot(x1 - x0, z1 - z0), T = Math.max(0.3, L / WALK_SPEED);
+        const L = Math.hypot(x1 - x0, z1 - z0), T = Math.max(0.3, f.state === 'walkIn' && this.hurry ? Math.min(this.hurry, L / WALK_SPEED) : L / WALK_SPEED), pace = Math.max(1, L / T / WALK_SPEED);
         const k = Math.min(1, f.t / T);
         const wx = x0 + (x1 - x0) * k, wz = z0 + (z1 - z0) * k;
         f.root.position.set(wx, this.groundY(wx, wz), wz);
         if (L > 0.05) f.root.rotation.set(0, Math.atan2(-(x1 - x0), -(z1 - z0)), 0);
-        pose(f, 'walk', f.t * 7);
+        pose(f, 'walk', f.t * 7 * Math.min(2.2, pace));
         if (k >= 1) {
           if (f.state === 'walkIn') { f.state = 'hop'; f.t = 0; this.vehicle.add(f.root); const d = this.doorLocal(f); f.root.position.set(d.x, -(this.vehicle.userData.lift || 0), d.z); }
           else { f.state = 'gone'; f.root.visible = false; }

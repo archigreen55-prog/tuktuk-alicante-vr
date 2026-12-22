@@ -1,7 +1,7 @@
 // One copy of the common town (rules: src/game/townRules.js): who is in it, the common mission, the states passed on. It keeps nothing about anybody:
 // the players live in their sockets, only the mission is stored, and an empty town is wiped.
-// Client -> town: { t: 'me', nick, style, ups } | { t: 'take' | 'drop', i } | { t: 'say', i } | { t: 'ping', c } | { t: 'bye' } | the bytes of packState().
-// Town -> client: { t: 'room', you, token, ...view } | { t: 'pong', c, s } | { t: 'emo', from, i } | { t: 'no', why } | the states with the sender's number.
+// Client -> town: { t: 'me', nick, style, ups } | { t: 'take' | 'drop', i } | { t: 'hail', i } | { t: 'say', i } | { t: 'ping', c } | { t: 'bye' } | the bytes of packState().
+// Town -> client: { t: 'room', you, token, ...view } | { t: 'pong', c, s } | { t: 'emo', from, i } | { t: 'fare', i } | { t: 'no', why } | the states with the sender's number.
 import { DurableObject } from 'cloudflare:workers';
 import { STATE_BYTES, unpackState } from '../src/game/liveCode.js';
 import { TOWN, TownCore, cleanNick } from '../src/game/townRules.js';
@@ -10,7 +10,7 @@ import { cleanStyle, cleanUps } from '../src/vehicle/style.js';
 export class Town extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.rate = new Map();
-    ctx.blockConcurrencyWhile(async () => { this.core = new TownCore((await ctx.storage.get('round')) || null); for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a && !this.core.players.some((p) => p.id === a.id)) this.core.players.push({ ...a, off: 0, moved: Date.now(), said: 0 }); } });
+    ctx.blockConcurrencyWhile(async () => { this.core = new TownCore((await ctx.storage.get('round')) || null, await ctx.storage.get('fares')); for (const ws of ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (a && !this.core.players.some((p) => p.id === a.id)) this.core.players.push({ ...a, off: 0, moved: Date.now(), said: 0 }); } });
   }
   async fetch(req) {
     const C = this.core, token = new URL(req.url).searchParams.get('token') || '', pair = new WebSocketPair(), ws = pair[1], now = Date.now(); let p = token ? C.players.find((x) => x.token === token) : null;
@@ -23,7 +23,7 @@ export class Town extends DurableObject {
   async changed() {
     const C = this.core, now = Date.now(); C.step(now);
     if (!C.players.length) { await this.ctx.storage.deleteAlarm(); await this.ctx.storage.deleteAll(); return; }
-    await this.ctx.storage.put('round', C.round); await this.ctx.storage.setAlarm(Math.max(now + 100, C.next + 30));
+    await this.ctx.storage.put({ round: C.round, fares: C.fares }); await this.ctx.storage.setAlarm(Math.max(now + 100, C.next + 30));
     const v = C.view(now); for (const ws of this.ctx.getWebSockets()) { const p = this.player(ws); if (p) this.send(ws, JSON.stringify({ t: 'room', you: p.id, token: p.token, ...v })); }
   }
   send(ws, m) { try { ws.send(m); } catch { /* closing */ } }
@@ -41,6 +41,7 @@ export class Town extends DurableObject {
     if (d.t === 'say') { if (TOWN.say[d.i] && now - p.said > TOWN.sayGap) { p.said = now; for (const o of this.ctx.getWebSockets()) this.send(o, JSON.stringify({ t: 'emo', from: p.id, i: d.i })); } return; }
     if (d.t === 'me') { if (p.known && now - (p.dressed || 0) < 1000) return; p.dressed = now; Object.assign(p, { nick: cleanNick(d.nick), style: cleanStyle(d.style), ups: cleanUps(d.ups), known: true }); this.keep(ws, p); }
     else if (d.t === 'take' || d.t === 'drop') { if (!C.act(d.t, d.i, p.id, now)) return; }
+    else if (d.t === 'hail') { if (!C.hail(d.i, now)) return; this.send(ws, JSON.stringify({ t: 'fare', i: d.i })); }
     else if (d.t === 'bye') { C.remove(p.id); await this.changed(); ws.close(1000, 'bye'); return; }
     else return;
     await this.changed();

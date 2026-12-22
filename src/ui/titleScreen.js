@@ -72,6 +72,16 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-creditsFull { font-size: 13px; line-height: 1.5; color: #cfe3f5; } #overlay.ts .ts-creditsFull a { color: #ffd166; }
 #overlay.ts.garage .ts-mid, #overlay.ts.garage .ts-top, #overlay.ts.garage .ts-bottom, #overlay.ts.garage .ts-shade { display: none; }
 @media (orientation: landscape) and (max-width: 700px) { #overlay.ts .ts-side { width: 138px; } #overlay.ts .ts-big { width: 200px; } }
+/* a phone on its side: the logo on one line, everything above the bottom bar */
+@media (orientation: landscape) and (max-height: 480px) {
+  #overlay.ts .ts-mid { padding: 30px 14px 38px; gap: 6px; } #overlay.ts .ts-name { font-size: 38px; } #overlay.ts .ts-sub { margin-top: 2px; font-size: 16px; } #overlay.ts .ts-tag { margin-top: 3px; font-size: 13px; }
+  #overlay.ts .ts-menu { gap: 5px; } #overlay.ts .ts-side { gap: 8px; } #overlay.ts .ts-big { min-height: 88px; padding: 6px 14px; } #overlay.ts .ts-under { flex-wrap: nowrap; margin-top: 2px; } #overlay.ts .ts-under > * { white-space: nowrap; }
+  #overlay.ts .ts-bottom { align-items: center; padding: 0 14px 2px; } #overlay.ts .ts-credits { white-space: nowrap; }
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  #overlay.ts .ts-top { padding-top: 6px; } #overlay.ts .ts-mid { padding: 6px 14px 34px; gap: 4px; } #overlay.ts .ts-tag { display: none; } #overlay.ts .ts-name { font-size: 34px; } #overlay.ts .ts-mid-btn { min-height: 46px; padding: 4px 12px; } #overlay.ts .ts-side { gap: 6px; } #overlay.ts .ts-big { min-height: 76px; font-size: 24px; }
+  #overlay.ts .ts-best { padding: 5px 12px; font-size: 13px; }
+}
 @media (orientation: portrait) { #overlay.ts .ts-main { order: -1; } }
 /* PC and tablets: everything a notch larger */
 @media (min-width: 1000px) and (min-height: 600px) {
@@ -167,12 +177,13 @@ export function createTitleScreen({ root, api, isPhone }) {
     levelTxt.textContent = (lv.find(([id]) => id === levelSel.value) || [, ''])[1];
     const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = town.disabled = friends.disabled = !has; level.style.display = has ? '' : 'none';
   }
-  function refreshBest() { best.textContent = api.best ? api.best() : ''; }
+  const garageLine = () => { garSub.textContent = t('title.garageSub', { v: `${api.wallet ? api.wallet() : 0} €` }); };
+  function refreshBest() { best.textContent = api.best ? api.best() : ''; garageLine(); }
   function relabel() {
     name.textContent = t('title.crazy'); sub.textContent = t('title.sub'); tag.textContent = t('title.tag');
     bigTxt.textContent = '🛺 ' + t('title.crazy'); bigSub.textContent = t('title.crazySub');
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
-    raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garSub.textContent = t('title.garageSub');
+    raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garageLine();
     freeTxt.textContent = '🌴 ' + t('title.free'); freeSub.textContent = t('title.freeSub');
     town.textContent = '🌍 ' + t('town.title'); friends.textContent = '👥 ' + t('title.friends');
     rotate.textContent = t('title.rotate');
@@ -216,7 +227,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   return {
     setProgress, ready, show, refresh: () => { fillPickers(); refreshBest(); }, relabel,
     openHelp: () => { show(true); openDrawer(help); },
-    menuEl: menu, setGarage: (on) => root.classList.toggle('garage', !!on),
+    menuEl: menu, setGarage: (on) => { root.classList.toggle('garage', !!on); garageLine(); },
     setLive: (live) => root.classList.toggle('live', !!live),
     get isOpen() { return ui.open; }, get state() { return ui.state; },
     set onOpen(f) { ui.onOpen = f; }, set onClose(f) { ui.onClose = f; }, set onLang(f) { ui.onLang = f; },

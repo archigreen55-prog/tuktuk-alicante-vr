@@ -20,10 +20,11 @@ export class TukStyle {
   // another body (tuktuk.js setCar): painted again by the next set()
   setBody(geo, car, lift) { this.geo = geo; this.car = car; this.lift = lift; this.key = ''; }
 
-  set(style, name = '') {
-    const s = cleanStyle(style), key = JSON.stringify(s) + name; if (key === this.key) return; this.key = key;
+  // locked: seen in the garage before it is bought: all paint is grey
+  set(style, name = '', locked = false) {
+    const s = cleanStyle(style), key = JSON.stringify(s) + name + (locked ? ' locked' : ''); if (key === this.key) return; this.key = key; this.locked = locked;
     const hex = (k) => STYLE[k][s[k]][1];
-    const body = new THREE.Color(hex('body')), dark = body.clone().multiplyScalar(0.78), roof = new THREE.Color(hex('roof')), rim = new THREE.Color(s.rims ? hex('rims') : 0x3a3d42), col = this.col = [null, body, dark, roof, rim];
+    const body = new THREE.Color(hex('body')), dark = body.clone().multiplyScalar(0.78), roof = new THREE.Color(hex('roof')), rim = new THREE.Color(s.rims ? hex('rims') : 0x3a3d42), col = this.col = locked ? [null, 0x8b929a, 0x6f767e, 0x7d848c, 0x565c63].map((c) => c && new THREE.Color(c)) : [null, body, dark, roof, rim];
     this.copyPaint(this.geo);
     for (const m of this.extras) { m.removeFromParent(); m.geometry.dispose(); if (m.userData.own) { m.material.map.dispose(); } m.material.dispose(); }
     this.extras = [];

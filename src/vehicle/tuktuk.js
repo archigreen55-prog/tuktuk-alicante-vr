@@ -152,7 +152,7 @@ export function createTukTuk({ version = '', rival = false } = {}) {
     glass.geometry.dispose(); glass.geometry = car === 'limo' ? limoGlass() : windscreen(); glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : 0.55;
     api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
   };
-  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name) => { setCar(carName(style)); look.set(style, name); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
+  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), setStyle: (style, name, locked = false) => { setCar(carName(style)); look.set(style, name, locked); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
   return api;
 }
 
