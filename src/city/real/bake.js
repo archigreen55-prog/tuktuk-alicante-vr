@@ -59,10 +59,10 @@ int bi = int(aBld + 0.5); vec4 bld = texelFetch(uTable, ivec2(bi & ${w - 1}, bi 
 int skin = style == 5 ? 2 : style == 0 && ihash(bi, 8, 8) < 0.15 ? 1 : 0;   // 0 plaster, 1 brick, 2 stone
 vTint = style == 2 && ihash(bi, 6, 6) < 0.5 ? vec3(0.86, 0.81, 0.71) : uWalls[int(min(9.0, floor(ihash(bi, 7, 7) * 10.0)))]; if (skin == 1) vTint = vec3(0.85 + 0.3 * ihash(bi, 2, 2)); if (skin == 2) vTint = vec3(1.25, 1.18, 1.1);
 if (aWall.z < -0.5) { skin = style == 2 || (style == 1 && rr < 0.5) ? 3 : 0; vTint = skin == 3 ? vec3(1.15, 1.6, 2.0) : rr < 0.45 ? vec3(0.42, 0.24, 0.16) : vec3(0.42, 0.39, 0.35); }
-int bal = style == 1 ? (rb < 0.85 ? 1 : 0) : style == 2 ? (rb < 0.4 ? 1 : 0) : style != 0 ? 0 : rb < 0.3 ? 1 : rb < 0.78 ? (ihash(bi, 4, 4) < 0.5 ? 3 : 2) : 0; bool solid = style == 0 && ihash(bi, 5, 5) < 0.4; vec4 look = texelFetch(uLook, ivec2(bi & ${w - 1}, bi >> ${Math.log2(w)}), 0);
-if (look.a > 0.5) { int c = int(look.a + 0.5) - 1; bal = max(0, ((c / 4) & 3) - 1); solid = c >= 16; if (aWall.z > -0.5) { skin = c & 1; vTint = skin == 1 ? look.rgb * 3.2 : look.rgb; } }
+int bal = style == 1 ? (rb < 0.85 ? 1 : 0) : style == 2 ? (rb < 0.4 ? 1 : 0) : style != 0 ? 0 : rb < 0.3 ? 1 : rb < 0.78 ? (ihash(bi, 4, 4) < 0.5 ? 3 : 2) : 0; bool solid = style == 0 && ihash(bi, 5, 5) < 0.4; int more = 0; vec4 look = texelFetch(uLook, ivec2(bi & ${w - 1}, bi >> ${Math.log2(w)}), 0);
+if (look.a > 0.5) { int c = int(look.a + 0.5) - 1; bal = max(0, ((c / 4) & 3) - 1); solid = (c & 16) != 0; more = ((c >> 5) & 3) << 8; if (aWall.z > -0.5) { skin = c & 1; vTint = skin == 1 ? look.rgb * 3.2 : look.rgb; if (skin == 1 && int(aWall.z + 0.5) == 0) { skin = 0; vTint = vec3(0.66, 0.6, 0.51); } } }
 if (aWall.y < 2.2) bal = 0;   // balconies: 0 none, 1 every bay, 2 even bays, 3 odd bays
-int set = int(ihash(bi, 10, 10) * ${(SETS - 0.01).toFixed(2)}) * ${VAR}; vCode = ivec4(style, skin | (bal << 2) | (int(floor(ihash(bi, 12, 12) * 3.0)) << 4) | (solid ? 64 : 0) | (look.a > 0.5 ? 128 : 0), ${list(LAYERS.win)}[style] + set, ${list(LAYERS.bal)}[style] + set);
+int set = int(ihash(bi, 10, 10) * ${(SETS - 0.01).toFixed(2)}) * ${VAR}; vCode = ivec4(style, skin | (bal << 2) | (int(floor(ihash(bi, 12, 12) * 3.0)) << 4) | (solid ? 64 : 0) | (look.a > 0.5 ? 128 : 0) | more, ${list(LAYERS.win)}[style] + set, ${list(LAYERS.bal)}[style] + set);
 vHouse = vec4(bld.y, bld.z, aBase, aBld); vWall = aWall; vWPos = position; vWN = normal;`;
 export const LOW_FRAG = (fade) => /* glsl */ `
 uniform sampler2D uPlaster, uBrick, uStone, uRoof; uniform vec3 uGPlaster, uGBrick, uGStone; uniform highp sampler2DArray uUpper, uLower; uniform float uAmb; vec3 gEmit;
@@ -93,7 +93,8 @@ vec3 facade() {
   float a = t.a * 2.0 - 1.0; vec3 col = a < 0.0 ? vec3(0.0) : t.rgb + wall * a; gEmit = t.rgb * max(0.0, -a) * ${LIGHT.toFixed(1)};
   if (bal) {   // far away the balconies are painted
     float far = clamp((distance(vWPos, cameraPosition) - ${fade[0].toFixed(1)}) / ${(fade[1] - fade[0]).toFixed(1)}, 0.0, 1.0) * step(abs(at.x - 0.5) * bw, 1.35), yf = at.y * fH; bool sol = (vCode.y & 64) != 0; float rail = step(yf, 0.95) * far * (sol ? 1.0 : 0.5);
-    col = mix(col, sol ? wall : vec3(0.02), rail); gEmit *= 1.0 - rail; col = mix(col, vec3(0.62, 0.58, 0.5), step(fH - 0.14, yf) * far) * (1.0 - 0.45 * far * step(fH - 0.75, yf) * step(yf, fH - 0.14));
+    col = mix(col, (vCode.y & 256) != 0 ? GLASS : sol ? wall : vec3(0.02), rail); gEmit *= 1.0 - rail; col = mix(col, vec3(0.62, 0.58, 0.5), step(fH - 0.14, yf) * far) * (1.0 - 0.45 * far * step(fH - 0.75, yf) * step(yf, fH - 0.14));
+    if ((vCode.y & 512) != 0 && yf > fH - 1.0 && yf < fH - 0.14 && toldoAt(int(vHouse.w + 0.5), bay, f)) { col = mix(col, TOLDO[toldoOf(int(vHouse.w + 0.5))] * (yf < fH - 0.85 ? 0.75 : 1.0), far); gEmit *= 1.0 - far; }
   }
   return col;
 }`;

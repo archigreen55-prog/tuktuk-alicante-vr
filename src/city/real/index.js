@@ -14,7 +14,7 @@ import { Quads, buildingFacades, Axis, levelTerrain, buildStreet, ROAD_HALF, KER
 import { buildProps } from './props.js';
 import { buildPeople } from './people.js';
 import { pairs } from '../geo.js';
-import { ihash, dressCity } from './wide.js';
+import { dressCity } from './wide.js';
 export { applyLooks } from './wide.js';
 import { carvingAtlas } from './carvings.js';
 import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
@@ -54,8 +54,6 @@ export function prepareTerrain(terrain, city) {
   levelLuceros(terrain);
   levelShore(terrain, city);
   levelFort(terrain, city);
-  // the old town between the Rambla and the castle: low houses with tiled roofs, as the aerial pictures show (the map does not know their age)
-  city.buildings.forEach((b, i) => { const [x, z] = b.p; if ((b.s === 0 || b.s === 1) && b.h < 17 && x > 300 && x < 700 && z > -210 && z < 40 && ihash(i, 12, 5) < 0.72) b.s = 2; });
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
 }

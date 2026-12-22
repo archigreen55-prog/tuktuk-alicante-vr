@@ -7,7 +7,7 @@ import { reserved } from './santaMaria.js';
 import { plantFort } from './fort.js';
 import { PINE, DARK, SCRUB, plantCastle, pineFar, shrubFar, pineMaterial } from './castleWalk.js';
 import { inLuceros, plantLuceros, lucerosGeometry } from './luceros.js';
-import { lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
+import { GLASS, toldoAt, toldoOf, lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, lampPost, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
 import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
@@ -57,7 +57,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
           if (!hasBalcony(style, bi, j, run.bw)) { if (style === 0) for (let f = 0; f < L.floors; f++) if (ihash(bi + 50, j, f) < 0.1) box('box', t + run.bw * 0.36, L.gH + f * L.fH + 0.35, 0.75, 0.55, 0.05, 0.3, AC); continue; }
           const half = style === 1 ? 1.0 : style === 2 ? 0.9 : 1.4, w = Math.min(run.bw - 0.1, half * 2), dep = style === 0 ? 1.05 : 0.7;
           if (t < w / 2 || t > len - w / 2) continue;
-          for (let f = 0; f < L.floors; f++) { const y = L.gH + f * L.fH; box('box', t, y - 0.15, w, 0.15, 0, dep, TRIM); if (solid) { box('box', t, y, w, 0.95, dep - 0.1, 0.1, wall); for (const s of [-1, 1]) box('box', t + s * (w / 2 - 0.05), y, 0.1, 0.95, 0, dep - 0.1, wall); } else box('rail', t, y, w, 1, 0, dep - 0.04, null); }
+          for (let f = 0; f < L.floors; f++) { const y = L.gH + f * L.fH; box('box', t, y - 0.15, w, 0.15, 0, dep, TRIM); if (look && look.toldo && toldoAt(bi, j, f)) box('toldo', t, y + L.fH - 0.3, w - 0.1, 1.0, 0.03, dep / 1.3, toldoOf(bi)); if (solid) { const c = look && look.glass ? GLASS : wall, th = look && look.glass ? 0.04 : 0.1; box('box', t, y, w, 0.95, dep - th, th, c); for (const s of [-1, 1]) box('box', t + s * (w / 2 - th / 2), y, th, 0.95, 0, dep - th, c); } else box('rail', t, y, w, 1, 0, dep - 0.04, null); }
         }
       });
     }
@@ -101,7 +101,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const G = propGeometry(low), box = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0.5), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
   const E = esplanadeGeometry(), L = lampPost(), C = lucerosGeometry(G.palm.leaves);
   const wide = { topiary: [[[C.topiary, mats.leaf], [C.topiaryCore, mats.vertex, false]], 160 * D], cycas: [[[C.cycas, mats.frond]], 110 * D], hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D],
-    box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 55], treeFar: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 230 * D, 55], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], scrub: [[[bushGeometry(), mats.leaf, false]], low ? 45 : 80], scrubFar: [[[shrubFar(), pineMaterial(), false]], low ? 300 : 480, low ? 45 : 80], pine: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 60], pineFar: [[[pineFar(), pineMaterial(), false]], low ? 480 : 700, 60], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], low ? 340 : 520, 75 * D] };
+    box: [[[box, mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], toldo: [[[awningGeometry(), mats.awning, false]], near], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 55], treeFar: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 230 * D, 55], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], scrub: [[[bushGeometry(), mats.leaf, false]], low ? 45 : 80], scrubFar: [[[shrubFar(), pineMaterial(), false]], low ? 300 : 480, low ? 45 : 80], pine: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 60], pineFar: [[[pineFar(), pineMaterial(), false]], low ? 480 : 700, 60], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], low ? 340 : 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
     const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer]; counts[layer] = (counts[layer] || 0) + list.length;
