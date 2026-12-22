@@ -40,7 +40,7 @@ export function hasBalcony(style, bi, bay, bw) {
 }
 export const solidParapet = (style, bi) => LOOKS.has(bi) ? !!LOOKS.get(bi).solid : style === 0 && ihash(bi, 5, 5) < 0.4;
 
-export const WALLS = ['#eadfc9', '#e6cfa6', '#d9b48a', '#ece6da', '#d8c4a4', '#dfae8c', '#e9d9b8', '#cfc6b8', '#e8c9a8', '#dcd3c0'].map((h) => new THREE.Color(h));
+export const WALLS = ['#eadfc9', '#e6c183', '#d9b48a', '#f2ede3', '#e2cda9', '#dfa78a', '#f1eadb', '#d3cabd', '#e9c3ae', '#f4f1ea'].map((h) => new THREE.Color(h));
 export const SHUTTERS = ['#6a4a31', '#7b5a3c', '#e8e2d6', '#4d5a49', '#8a7a66', '#d9d2c4'].map((h) => new THREE.Color(h));
 export const wallColor = (style, bi) => (LOOKS.has(bi) ? new THREE.Color(LOOKS.get(bi).wall) : style === 5 ? new THREE.Color('#cdb48c') : style === 2 && ihash(bi, 6, 6) < 0.5 ? new THREE.Color('#efe9dc') : WALLS[Math.min(9, Math.floor(ihash(bi, 7, 7) * 10))].clone());
 
@@ -73,7 +73,8 @@ vec3 facade() {
   if (vWall.z < -0.5) {   // the roof: clay tiles on the old houses, a flat terrace elsewhere
     float r = ihash(bi, 9, 9);
     if (style == 2 || (style == 1 && r < 0.5)) return texture2D(uRoof, vWPos.xz / 3.2).rgb * vec3(1.15, 1.6, 2.0);
-    vec3 c = texture2D(uPlaster, vWPos.xz / 5.0).rgb * uGPlaster; return c * mix(vec3(0.42, 0.24, 0.16), vec3(0.42, 0.39, 0.35), step(0.45, r)) * (0.8 + 0.3 * texture2D(uPlaster, vWPos.xz / 31.0).g / 0.373);
+    vec3 c = texture2D(uPlaster, vWPos.xz / 5.0).rgb * uGPlaster; vec3 t = r < 0.24 ? vec3(0.46, 0.13, 0.09) : r < 0.45 ? vec3(0.50, 0.23, 0.13) : r < 0.60 ? vec3(0.62, 0.42, 0.33) : r < 0.82 ? vec3(0.70, 0.68, 0.64) : r < 0.94 ? vec3(0.44, 0.43, 0.41) : vec3(0.36, 0.41, 0.46);   // red and clay paving of the terraces, pale and grey membranes, sheet metal
+    return c * t * (0.8 + 0.3 * texture2D(uPlaster, vWPos.xz / 31.0).g / 0.373);
   }
   vec3 N = normalize(vWN), T = vec3(N.z, 0.0, -N.x), V = vWPos - cameraPosition; float dist = length(V); V /= dist;
   // does u run to the right (seen from outside) or to the left?
@@ -223,7 +224,7 @@ vec3 plaza() { vec2 wp = vWPos.xz; vec3 c = slabs(wp, paving(wp, 2.8) * vec3(1.1
   const wide = { uGrass: { value: extra.grass }, uEarth: { value: extra.earth }, uRock: { value: extra.rock }, uPaving: t('paving'), uGPaving: gain('paving'), ...expl }, wv = 'varying vec3 vWPos; varying vec3 vWN;', wn = 'vWPos = position; vWN = normal;', gp = 'uniform sampler2D uGrass, uEarth, uRock, uPaving; uniform vec3 uGPaving; varying vec3 vWPos; varying vec3 vWN; ' + SLABS;
   // the beach of the Postiguet: sand along its shore line (city.json, sea), wet and dark at the water
   const SAND = `float bseg(vec2 p, vec2 a, vec2 b) { vec2 d = b - a; float t = dot(p - a, d) / dot(d, d); return t < 0.0 ? 1e3 : length(p - a - d * min(t, 1.0)); }
-float park(vec2 p) { vec2 q = smoothstep(vec2(392.0, -470.0), vec2(404.0, -458.0), p) * (1.0 - smoothstep(vec2(600.0, -124.0), vec2(612.0, -112.0), p)); return q.x * q.y; }   // the Ereta park: earth, no paving
+float park(vec2 p) { vec2 q = smoothstep(vec2(392.0, -470.0), vec2(404.0, -458.0), p) * (1.0 - smoothstep(vec2(600.0, -124.0), vec2(612.0, -112.0), p)); vec2 f = smoothstep(vec2(-672.0, -812.0), vec2(-660.0, -800.0), p) * (1.0 - smoothstep(vec2(-350.0, -470.0), vec2(-338.0, -458.0), p)); return max(q.x * q.y, f.x * f.y); }   // the Ereta park and the hill of San Fernando: earth, no paving
 vec3 beach(vec2 p, vec3 c, float y) { if (p.x < 600.0 || p.y > 236.0) return c; float d = min(bseg(p, vec2(649.0, 212.0), vec2(848.0, -24.0)), bseg(p, vec2(840.0, -14.0), vec2(1016.0, -188.0))); if (d > 78.0) return c;
   float g = texture2D(uEarth, p / 2.7).g / 0.178, b = texture2D(uEarth, p / 31.0).g / 0.178; return mix(vec3(0.6, 0.5, 0.36) * (0.72 + 0.18 * g + 0.12 * b) * mix(0.55, 1.0, smoothstep(-0.75, 0.15, y)), c, smoothstep(76.0, 78.0, d)); }\n`;
   const earth = `vec2 wp = vWPos.xz; float big = texture2D(uEarth, wp / 47.0).g / 0.178, st = smoothstep(0.82, 0.62, normalize(vWN).y); vec3 e = texture2D(uEarth, wp / 5.0).rgb * vec3(1.0, 1.35, 1.9);`;

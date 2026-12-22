@@ -1,4 +1,4 @@
-// The long white electric tour tuk-tuk of Alicante (0.31.0), drawn after photos of a real one: a raked windscreen in a white cowl, teardrop lamps, a beak of a
+// The long white electric tour tuk-tuk of Alicante (0.32.0), drawn after photos of a real one: a raked windscreen in a white cowl, teardrop lamps, a beak of a
 // mudguard, six white bucket seats, open sides, a turquoise tail, a white canvas roof with clear panes. The frame is the cab's (tuktuk.js): the seats, the
 // bar and the pedal stay where they are. The writing and the pictures are decals from ONE drawn texture (one draw call).
 // The name, the phone and the web address of a real company are NOT in this repository: a private copy of the game gives them in
