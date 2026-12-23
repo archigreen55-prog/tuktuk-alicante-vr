@@ -15,7 +15,7 @@ export class TownRun extends MissionRun {
   }
   // a round begins, or the player comes into one
   start(r) {
-    this.round = r; this.state = roundState(r); this.secs = r.secs; this.job = -1; this.hold = 0; this.boarding = false; this.shown = null; this.closed = !!r.end; if (!this.g.busy()) { this.g.tourists.dispose(); this.g.tourists.live = false; } this.giftsLeft();
+    this.offer = null; this.yes = null; this.no = new Set(); this.round = r; this.state = roundState(r); this.secs = r.secs; this.job = -1; this.hold = 0; this.boarding = false; this.shown = null; this.closed = !!r.end; if (!this.g.busy()) { this.g.tourists.dispose(); this.g.tourists.live = false; } this.giftsLeft();
   }
   giftsLeft() { const S = this.state; this.g.view.setGifts(this.round.kind === 'gifts' && !this.round.end ? S.jobs.filter((_, i) => !S.done[i]).map((j) => this.where(j.from)) : []); }
   people(v, quiet = false) {
@@ -51,7 +51,7 @@ export class TownRun extends MissionRun {
     const { phys, tourists: T, rivals, view, foot } = this.g, room = this.room, walk = foot.on, me = walk ? foot.walker : phys;
     if (room.tick) { room.tick(dt, me, this.spots); if (this.over) return; }
     this.after = Math.max(0, this.after - dt); this.asked = Math.max(0, this.asked - dt); this.calm = walk ? 2 : Math.max(0, this.calm - dt);
-    this.near2 = false;
+    this.near2 = false; this.offer = null;
     for (const m of this.mates) {
       const q = room.remote(m.id); m.hitWait = Math.max(0, m.hitWait - dt); if (!q || m.gone) { if (m.gone) view.gone(m.id); continue; }
       if (Math.hypot(q.x - me.x, q.z - me.z) < TOWN.near) this.near2 = true;
@@ -73,9 +73,12 @@ export class TownRun extends MissionRun {
       const i = this.state.jobs.findIndex((j, k) => { const p = this.where(j.from); return !this.state.done[k] && Math.hypot(p[0] - me.x, p[1] - me.z) < TOWN.gifts.reach; }); if (i >= 0) { this.asked = 0.6; room.say({ t: 'take', i }); } this.near = false; return;
     }
     const a = this.aim, d = a ? Math.hypot(a.x - me.x, a.z - me.z) : Infinity; this.near = !walk && d < 45;
-    this.hold = !walk && d < MISSION.reach && Math.abs(phys.forwardSpeed) < MISSION.stop && !(a.carry && this.boarding) ? this.hold + dt : 0;
+    // nobody gets in unasked (0.54.0): the group at the kerb asks, he takes it or not
+    if (a && !a.carry) { if (this.yes !== null && (this.yes !== a.i || d > 60)) this.yes = null; if (!walk && d < 40 && this.yes === null && !this.no.has(a.i)) this.offer = a; if (d > 60) this.no.delete(a.i); } else this.yes = null;
+    this.hold = !walk && a && (a.carry || this.yes === a.i) && d < MISSION.reach && Math.abs(phys.forwardSpeed) < MISSION.stop && !(a.carry && this.boarding) ? this.hold + dt : 0;
     if (this.hold >= MISSION.board && this.asked <= 0) { this.asked = 0.8; room.say({ t: a.carry ? 'drop' : 'take', i: a.i }); }
   }
+  answer(ok) { const a = this.offer; if (!a) return false; if (ok) this.yes = a.i; else this.no.add(a.i); this.offer = null; return true; }
   // free seats and nothing under way: a tour may begin
   get idle() { return this.riding < 0 && this.asked <= 0 && this.after <= 0 && !this.boarding; }
   lend() { this.shown = null; this.job = -1; this.hold = 0; }   // the group shown at the kerb makes room for the people of a tour

@@ -12,6 +12,7 @@ export const WALK = {
   fly: 17, flyBoost: 34, climb: 11, sink: 12, flyAccel: 2.6, liftAccel: 5,
   softFall: 7,                // m/s: falling faster than this, the jetpack brakes by itself: nobody gets hurt
   seaGap: 1.1,                // m kept above the water
+  tumble: [1.15, 1.9], drag: 1.7, // s: rolling after a jump out of the moving tuk-tuk, slow ... fast; 1/s: how the ground brakes him
   ceiling: 230,               // m above the sea (the castle stands at 164)
 };
 const CELL = 16;
@@ -94,14 +95,17 @@ export class Walker {
   // heading: forward = (-sin h, -cos h), as for the tuk-tuk
   place(x, z, heading, y = null) {
     this.x = x; this.z = z; this.y = y ?? this.world.floor(x, z, this.world.groundY(x, z) + 0.3); this.heading = heading;
-    this.vx = 0; this.vz = 0; this.vy = 0; this.mode = 'walk'; this.held = 0; this.upWas = false; this.thrust = 0; this.boost = false; this.events = [];
+    this.vx = 0; this.vz = 0; this.vy = 0; this.mode = 'walk'; this.held = 0; this.upWas = false; this.thrust = 0; this.boost = false; this.tumble = this.rolled = 0; this.events = [];
   }
+  // out of the moving tuk-tuk (0.54.0): he flies off with its speed, rolls and gets up; no stick until then
+  roll(vx, vz) { const v = Math.hypot(vx, vz); this.vx = vx; this.vz = vz; this.heading = Math.atan2(-vx, -vz); this.tumble = WALK.tumble[0] + (WALK.tumble[1] - WALK.tumble[0]) * Math.min(1, v / 22); this.rolled = 0; }
   get speed() { return Math.hypot(this.vx, this.vz); }
   // the height above what is under him
   get above() { return this.y - this.world.floor(this.x, this.z, this.y); }
   // i: { x, y: the stick, right and forward, length 0..1; yaw: where the camera looks; up, down, boost }
   update(dt, i) {
     this.events.length = 0; const n = Math.max(1, Math.ceil(dt / (1 / 60)));
+    if (this.tumble > 0) { i = { ...i, x: 0, y: 0, up: false, boost: false }; this.rolled += dt; if (this.rolled >= this.tumble) { this.tumble = 0; this.events.push('up'); } }
     for (let k = 0; k < n; k++) this.step(dt / n, i);
     return this.events;
   }
@@ -110,7 +114,7 @@ export class Walker {
     const dx = dead ? 0 : (i.x * c - i.y * s) / Math.hypot(i.x, i.y), dz = dead ? 0 : (-i.x * s - i.y * c) / Math.hypot(i.x, i.y);
     this.boost = !!i.boost && !dead;
     const top = dead ? 0 : flying ? (this.boost ? WALK.flyBoost : WALK.fly) * l : this.boost ? WALK.sprint : l < 0.55 ? WALK.slow * (0.5 + l) : WALK.slow + (WALK.run - WALK.slow) * (l - 0.55) / 0.45;
-    const k = flying ? WALK.flyAccel : this.mode === 'fall' ? 2.5 : WALK.accel;
+    const k = flying ? WALK.flyAccel : this.tumble > 0 ? WALK.drag : this.mode === 'fall' ? 2.5 : WALK.accel;
     this.vx = near(this.vx, dx * top, k, dt); this.vz = near(this.vz, dz * top, k, dt);
     if (!dead) this.heading += turn(this.heading, Math.atan2(-dx, -dz)) * (1 - Math.exp(-dt * (flying ? 5 : WALK.turn)));
     this.held = i.up ? this.held + dt : 0;

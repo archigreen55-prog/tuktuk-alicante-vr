@@ -805,11 +805,16 @@ function endMission() {
 }
 // ---------- people on the street who want a tour (0.39.0): src/game/fares.js; in the free ride and in the common town ----------
 let fares = null, fareHud = false, fareCard = null;
-const offerUi = createOfferUi({ isPhone: IS_PHONE, onAnswer: (ok) => { buzz(20); if (fares) fares.answer(ok); } });
+const offerUi = createOfferUi({ isPhone: IS_PHONE, onAnswer: (ok) => { buzz(20); if (fares && fares.answer(ok)) return; if (mission && mission.free) mission.answer(ok); }, onHaggle: () => { buzz(12); if (fares) { fares.haggle(); fareSaid = ''; } }, onTurn: (d) => { buzz(6); if (fares) fares.turn(d); }, onName: () => { buzz(20); if (fares) fares.name(); } });
+let fareSaid = '';   // what the people answered to his price
 function offerFrame() {
-  const o = fares && !paused && (fares.offer || (fares.yes != null && fares.groups.get(fares.yes))); if (!o) { offerUi.set(null); return; }
+  const o = fares && !paused && (fares.offer || (fares.yes != null && fares.groups.get(fares.yes))); 
+  if (!o) {   // in the common town the people of the ship ask too: nobody gets in by himself
+    const a = mission && mission.free && !mission.over && !paused && mission.offer; offerUi.set(a ? { title: t('fare.ship'), text: t('fare.shipTo', { v: mission.g.title(mission.state.jobs[a.i].to) }) } : null); return;
+  }
   if (!mission) flashT = 0;   // the hint gives way to the card
-  const yes = fares.yes != null, K = FARE.kinds[o.kind]; offerUi.set({ yes, title: t(yes ? 'fare.wait' : 'fare.ask'), text: yes ? t(fares.still ? 'fare.coming' : 'fare.closer') : t('fare.what.' + o.kind, { v: euroWhole(K.euro), n: K.stops }) });
+  const yes = fares.yes != null, K = FARE.kinds[o.kind], h = o.h, v = euroWhole(h.offer), talk = fares.talk != null;
+  offerUi.set({ yes, title: yes ? t('fare.wait', { v }) : talk ? fareSaid || t('fare.say') : t('fare.ask', { v }), text: yes ? t(fares.still ? 'fare.coming' : 'fare.closer') : talk ? t(h.last ? 'fare.lastWord' : 'fare.now', { v }) : t('fare.what.' + o.kind, { n: K.stops }), take: v, haggle: true, talk: talk ? { ask: euroWhole(h.ask), firm: h.firm } : null });
 }
 // a tap on the people themselves (or on the sign over them) = yes
 function tapFare(px, py) {
@@ -833,15 +838,17 @@ function fareFrame(dt) {
   const me = foot.on ? { x: foot.x, z: foot.z } : phys; fares.frame(dt, me, !mission || mission.idle, !foot.on); offerFrame();
   const show = !!fares && !!fares.tour; if (show !== fareHud) { fareHud = show; missionAim = '-'; if (!mission) { arcadeHud.setCountdown(null); arcadeHud.show(show); arcadeFx.enable(show); } }
 }
-const fareSign = (f) => { const s = label(t('fare.sign.' + f.kind, { v: euroWhole(FARE.kinds[f.kind].euro) }), true); s.scale.multiplyScalar(1.7); return s; };
+const fareSign = (f, euro) => { const s = label(t('fare.sign.' + f.kind, { v: euroWhole(euro) }), true); s.scale.multiplyScalar(1.7); return s; };
 const placeName = (id) => { const sp = localizedSpec(), p = sp && sp.places[id]; return ((p && p.title) || city.tour.places[id].name || id).split(/ — |, | \(| \/ /)[0]; };
 function fareDash() {
   const R = fares.tour, a = fares.aim, me = foot.on ? foot : phys, v = Math.abs(phys.forwardSpeed), d = a ? Math.hypot(a.x - me.x, a.z - me.z) : null, slow = a && fares.near && v > FARE.stop ? ' · ' + t('mis.stop') : a && !a.carry && d < 70 && v > FARE.slow ? ' · ' + t('fare.slow') : '';
-  arcadeHud.update({ timeLeft: R.left, clock: null, pocket: FARE.kinds[R.kind].euro * R.seen / R.stops.length, stake: 0, combo: 1, effects: effects(), kmh: phys.forwardSpeed * 3.6, card: fareCard && fareCard.until > clock.t ? fareCard : null, off: false, gateIndex: R.at, gateCount: R.stops.length,
+  arcadeHud.update({ timeLeft: R.left, clock: null, pocket: R.euro * R.seen / R.stops.length, stake: 0, combo: 1, effects: effects(), kmh: phys.forwardSpeed * 3.6, card: fareCard && fareCard.until > clock.t ? fareCard : null, off: false, gateIndex: R.at, gateCount: R.stops.length,
     gateTitle: R.boarding ? t('fare.boarding') : R.late ? t('fare.late') : foot.on ? t('town.needTuk') : t(a.carry ? 'fare.last' : 'fare.show', { v: placeName(a.id) }) + slow, gateDist: d });
 }
 function fareEvent(ev) {
   if (ev.type === 'near') { arcadeSound.play('gate.ok'); buzz(25); }   // the card says the rest
+  else if (ev.type === 'price') { fareSaid = t(ev.how === 'last' ? 'fare.r.last' : 'fare.r.more'); arcadeSound.play('gate.ok'); buzz(25); }
+  else if (ev.type === 'walk') { const s = t('fare.r.gone'); arcadeSound.play('gate.ok'); buzz(60); if (mission) arcadeHud.pop(s, '#ff9f7c'); else flash(s, 3.5); }
   else if (ev.type === 'yes') { arcadeSound.play('gate.good'); driver.cheer(); }
   else if (ev.type === 'gone') { const s = t(ev.taken ? 'fare.taken' : 'fare.far'); if (mission) arcadeHud.pop(s, '#ffd166'); else flash(s, 3); }
   else if (ev.type === 'take') { arcadeSound.play('gate.good'); buzz(40); driver.cheer(); }
@@ -1252,7 +1259,7 @@ function frame(now, xrFrame) {
 
   // one-shot keys
   if (keys.take('KeyR') && !foot.on) resetToRoad();
-  if (keys.take('KeyY') && fares && !foot.on) fares.answer(true);
+  if (keys.take('KeyY') && !foot.on && !(fares && fares.answer(true)) && mission && mission.free) mission.answer(true);
   if (keys.take('KeyC') && !inVR && !foot.on) { setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; }
   if (keys.take('KeyF')) toggleStats();
   if (keys.take('KeyG')) nextStress();
@@ -1263,7 +1270,7 @@ function frame(now, xrFrame) {
   keys.read(frameDt, input);
   if (touch) touch.read(frameDt, input);
   const onFoot = foot.update(frameDt, keys, title.isOpen || (raceUi.sheetOpen && !inVR));
-  if (onFoot || foot.leaving) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = onFoot; input.nitro = false; input.reverseDelay = Infinity; if (onFoot) input.horn = foot.honk; }   // the empty tuk-tuk stands
+  if (onFoot || foot.leaving) { input.throttle = 0; input.brake = foot.rolling ? 0.35 : 1; input.steer = 0; input.handbrake = onFoot && !foot.rolling; input.nitro = false; input.reverseDelay = Infinity; if (onFoot) input.horn = foot.honk; }   // the empty tuk-tuk stands
   if (title.isOpen && !inVR) { input.throttle = 0; input.brake = 1; input.steer = 0; input.handbrake = false; input.nitro = false; input.horn = false; input.reverseDelay = Infinity; }   // the title: the tuk-tuk stands
 
   if (inVR) {

@@ -259,6 +259,9 @@ export class Tourists {
     }
   }
 
+  // those who stand at the kerb go away on foot, by [dx, dz], and disappear
+  leave(by) { for (const f of this.figs) { f.path = { from: [...f.stand], to: [f.stand[0] + by[0], f.stand[1] + by[1]] }; f.state = 'walkOut'; f.t = -Math.random() * 0.4; } }
+
   // the tuk-tuk side (-1 left, +1 right) a world point [x, z] is on
   sideOf(p) { return this.vehicle.worldToLocal(this.tmpV.set(p[0], 0, p[1])).x < 0 ? -1 : 1; }
   doorLocal(f) { return { x: (this.side || 1) * 1.05, z: f.seat.z }; }
