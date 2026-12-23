@@ -3,6 +3,8 @@
 // HTML. Hidden in VR (the headset shows the dashboard).
 import { euro, clock, moodColor } from './dashboard.js';
 import { t } from '../i18n.js';
+import { bookButton, bookLine } from './bookButton.js';
+import { IS_PHONE } from '../diag/device.js';
 import { iconOf, drawBadge, zoneColor } from './placeIcons.js';
 import { photoCreditText } from './placeDetail.js';
 
@@ -43,7 +45,7 @@ export class DesktopHud {
       card = `<div class="t">${t('dash.tourDone')} <span class="s">${'★'.repeat(panel.stars)}${'☆'.repeat(5 - panel.stars)}</span></div>` +
         `<div class="b">${t('dash.tipsV', { v: euro(panel.tips) })} · ${t('dash.time')} ${clock(panel.time)} / ${clock(panel.target)}<br>${esc(panel.events)}<br><i>${panel.review ? '«' + esc(panel.review) + '»' : ''}</i><br><span class="c">${esc(panel.best || '')}</span></div><div class="f">${esc(panel.footer || '')}</div>`;
     } else if (panel.text) card = `<div class="t">${esc(panel.text.title)}</div><div class="b">${esc(panel.text.body)}</div>`;
-    if (card !== this.lastCard) { this.card.innerHTML = card; this.lastCard = card; this.card.className = panel.mode === 'card' ? 'mode-card' : panel.mode === 'summary' ? 'mode-summary' : 'mode-text'; }
+    if (card !== this.lastCard) { this.card.innerHTML = card; this.lastCard = card; this.card.className = panel.mode === 'card' ? 'mode-card' : panel.mode === 'summary' ? 'mode-summary' : 'mode-text'; if (panel.mode === 'summary' && !IS_PHONE) { bookLine(this.card); bookButton(this.card, { late: true }); } }   // the phone has it beside its two buttons (phoneUi.js)
   }
 
   // heading-up map in the corner (desktop only), ~10 Hz from main

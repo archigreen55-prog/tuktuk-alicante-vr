@@ -138,11 +138,11 @@ export class Stories {
     if (v.ray[1] < -0.02) { const t = (v.ground - v.eye[1]) / v.ray[1]; if (t > 0 && t < 120) { const x = v.eye[0] + v.ray[0] * t, z = v.eye[2] + v.ray[2] * t; for (const s of this.list) if (!s.room && (s.kind === 'square' || s.kind === 'street')) { const d = this.distance(s, x, z); if (d < 4 && d < score) { score = d; best = s; } } } }   // the pavement of a square
     return best ? { story: best } : null;
   }
-  // the text in a language, ready for the card and for the voice
-  text(id, lang, places = null) {
-    const s = this.byId.get(id); if (!s) return null; const q = this.texts.get(id), p = (places && places[s.place || s.picture]) || null, c = this.clip(id, lang), name = s.name && (s.name[lang] || s.name.uk);
-    if (!q) { if (!p) return null; const say = c ? c.lines : sentences(p.fact); return { id, story: s, name: name || p.title, title: p.title, sub: '', fact: p.fact, long: p.long || [], questions: p.questions || [], sources: p.sources || [], photo: p.photo || null, icon: p.icon || '', sign: s.icon, say, clip: c }; }   // a place of TukTuk OS that is not in stories.json
-    const l = q[lang] || q.uk; return { id, story: s, name: l.name || name || l.title, title: l.title, sub: [q.by, q.year].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: l.questions || [], sources: q.sources || [], photo: q.photo || (s.place && p && p.photo) || null, icon: (p && p.icon) || '', sign: s.icon, say: c ? c.lines : l.short, spoken: c ? null : l.say || null, clip: c };
+  // the text in a language (else in English, else in Ukrainian), ready for the card and for the voice; `lang` of the answer is the language it is really in: a voice must read it in that one
+  text(id, want, places = null) {
+    const s = this.byId.get(id); if (!s) return null; const q = this.texts.get(id), p = (places && places[s.place || s.picture]) || null, lang = q ? [want, 'en', 'uk'].find((l) => q[l] && q[l].short) : (p && p.lang) || want, c = this.clip(id, lang), name = s.name && (s.name[want] || (want !== 'uk' && s.name.en) || s.name.uk);
+    if (!q) { if (!p) return null; const say = c ? c.lines : sentences(p.fact); return { id, lang, story: s, name: name || p.title, title: p.title, sub: '', fact: p.fact, long: p.long || [], questions: p.questions || [], sources: p.sources || [], photo: p.photo || null, icon: p.icon || '', sign: s.icon, say, clip: c }; }   // a place of TukTuk OS that is not in stories.json
+    const l = q[lang]; return { id, lang, story: s, name: l.name || name || l.title, title: l.title, sub: [q.by, q.year].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: l.questions || [], sources: q.sources || [], photo: q.photo || (s.place && p && p.photo) || null, icon: (p && p.icon) || '', sign: s.icon, say: c ? c.lines : l.short, spoken: c ? null : l.say || null, clip: c };
   }
   clip(id, lang) { const c = this.clips && this.clips[id] && this.clips[id][lang]; return c || null; }
   // the stories of a group in the order of the file

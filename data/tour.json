@@ -216,5 +216,21 @@
       "We booked a tour, not Formula 1!",
       "When the tuk-tuk took off, I forgot my own name."
     ]
+  },
+  "reviews_de": {
+    "great": ["Der schönste Ausflug unserer ganzen Kreuzfahrt!", "Sanft, interessant und mit Humor. Fünf Sterne!"],
+    "brakes": ["Schön, aber beim Bremsen flog mir fast das Handy weg.", "Unsere Stirn kennt jetzt das Armaturenbrett."],
+    "turns": ["Die Kurven fühlten sich an wie eine Achterbahn.", "Interessant, aber in den Kurven haben wir uns an allem festgehalten."],
+    "hits": ["Wir kennen die Wände von Alicante jetzt persönlich.", "Nette Tour, aber warum die Häuser rammen?"],
+    "late": ["Wir haben es gerade noch zum Schiff geschafft!", "Schön, aber es hat viel zu lange gedauert."],
+    "nitro": ["Wir haben eine Tour gebucht, nicht die Formel 1!", "Als das Tuk-Tuk losschoss, wusste ich meinen Namen nicht mehr."]
+  },
+  "reviews_es": {
+    "great": ["¡La mejor excursión de todo el crucero!", "Suave, interesante y con humor. ¡Cinco estrellas!"],
+    "brakes": ["Muy bonito, pero con un frenazo casi se me va volando el móvil.", "Nuestra frente ya conoce bien el salpicadero."],
+    "turns": ["Las curvas parecían una montaña rusa.", "Interesante, pero en las curvas nos agarramos a todo."],
+    "hits": ["Ya conocemos en persona las paredes de Alicante.", "Bonito tour, pero ¿por qué embestir las casas?"],
+    "late": ["¡Llegamos al barco por los pelos!", "Bonito, pero duró demasiado."],
+    "nitro": ["¡Reservamos un tour, no la Fórmula 1!", "Cuando el tuk-tuk salió disparado, olvidé hasta mi nombre."]
   }
 }

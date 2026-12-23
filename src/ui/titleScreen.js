@@ -11,11 +11,12 @@ import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { t, getLang, setLang, LANGS } from '../i18n.js';
 import { fillSettingsPanel } from './settingsPanel.js';
 import { fillHelpTables } from './help.js';
+import { bookPill } from './bookButton.js';
 
 const CSS = /* css */ `
 #overlay.ts.live { background: transparent; } #overlay.ts.live .ts-bg { opacity: 0; }
 #overlay.ts .ts-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0; font-size: 12px; z-index: 1; }
-#overlay.ts .ts-ver { opacity: .75; text-shadow: 0 1px 3px #000; }
+#overlay.ts .ts-ver { opacity: .75; text-shadow: 0 1px 3px #000; } #overlay.ts .ts-top .bk { margin: 0 auto 0 12px; }
 #overlay.ts .ts-lang { display: flex; border: 1px solid rgba(255, 255, 255, .55); border-radius: 9px; overflow: hidden; background: rgba(16, 22, 28, .45); }
 #overlay.ts .ts-lang button { font: 700 14px system-ui, sans-serif; padding: 6px 12px; min-width: 42px; min-height: 30px; border: 0; background: transparent; color: #cfe3f5; cursor: pointer; touch-action: manipulation; }
 #overlay.ts .ts-lang button.on { background: #ffd166; color: #222; }
@@ -98,7 +99,7 @@ export function createTitleScreen({ root, api, isPhone }) {
 
   el('div', 'ts-bg', null, root); el('div', 'ts-shade', null, root);
   const top = el('div', 'ts-top', null, root);
-  el('span', 'ts-ver', `v${api.version}`, top);
+  el('span', 'ts-ver', `v${api.version}`, top); bookPill(top);
   const langBox = el('div', 'ts-lang', null, top);
   const langBtns = LANGS.map(([id, label]) => { const b = el('button', null, label, langBox); b.dataset.lang = id; b.addEventListener('click', () => { setLang(id); }); return b; });
   const mid = el('div', 'ts-mid', null, root);

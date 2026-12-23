@@ -22,7 +22,7 @@ export function createStoryBook(g) {
     if (!data || !map) return null; S = new Stories({ data, map, when: g.when, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); return S;
   });
 
-  const talker = new Narrator({ onChange: () => { const mute = talker.on && talker.state.voice === 'text'; g.whisper(talker.on && !talker.state.paused && !mute); if (mute && !told0) { told0 = true; g.flash(t(talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'), 5); } draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines } = follow; follow = null; talker.play({ id, lang: getLang(), lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null, told0 = false;
+  const talker = new Narrator({ onChange: () => { const mute = talker.on && talker.state.voice === 'text'; g.whisper(talker.on && !talker.state.paused && !mute); if (mute && !told0) { told0 = true; g.flash(t(talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'), 5); } draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines, lang } = follow; follow = null; talker.play({ id, lang, lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null, told0 = false;
   const ui = createStoryUi({ isPhone: g.isPhone, setPaused: g.setPaused, onRead: () => cur && read(cur), onListen: () => cur && listen(cur), onHold: () => (talker.state && talker.state.paused ? talker.resume() : talker.pause()), onStop: () => { talker.stop(); after = null; drop(); }, onMore: () => { if (after) listen(after.id, true); }, onClose: drop, onPick: (id) => read(id) });
   const card = {};
 
@@ -37,8 +37,8 @@ export function createStoryBook(g) {
   }
   // part: false the short text, true the long one, 'all' both (the card); a recording holds the short text only
   function listen(id, part = false) {
-    const q = text(id); if (!q) return; after = null; heardLong = !!part; cur = id; if (how !== 'near') { how = 'tap'; until = time + KEEP; } const rest = part ? [...q.long, q.look, q.legend].filter(Boolean).flatMap(sentences) : [], clip = part === true ? null : q.clip; follow = clip && part ? { id, lines: rest } : null;
-    talker.play({ id, lang: getLang(), lines: part === true ? rest : clip || !part ? q.say : [...q.say, ...rest], clip, spoken: part === true ? null : q.spoken }); g.buzz(12);
+    const q = text(id); if (!q) return; after = null; heardLong = !!part; cur = id; if (how !== 'near') { how = 'tap'; until = time + KEEP; } const rest = part ? [...q.long, q.look, q.legend].filter(Boolean).flatMap(sentences) : [], clip = part === true ? null : q.clip; follow = clip && part ? { id, lang: q.lang, lines: rest } : null;
+    talker.play({ id, lang: q.lang, lines: part === true ? rest : clip || !part ? q.say : [...q.say, ...rest], clip, spoken: part === true ? null : q.spoken }); g.buzz(12);
   }
   function read(place) { const id = S && S.of(place), q = id && text(id); if (!q) return; if (talker.on && talker.id !== id) talker.stop(); if (how === 'tap' && cur !== id) { cur = null; how = ''; } g.page(q); find(id); }   // the line of the game does not stay on a story he has left for another one
   // the neighbours of a story in its group, for the arrows of the card

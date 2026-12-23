@@ -2,6 +2,7 @@
 // friend", the race menu (track, rivals, a pasted challenge) and the garage panel (main.js turns the camera round the tuk-tuk behind it).
 import { t } from '../i18n.js';
 import { createRoomUi, ROOM_CSS } from './roomUi.js';
+import { bookPill } from './bookButton.js';
 import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, CLASSES, NAME_MAX, cleanName, CAR_PRICE } from '../vehicle/style.js';
 
 const CSS = `
@@ -92,7 +93,7 @@ export function createRaceUi(api) {
     // r: Race.finish(); info: { title, tips, best (s | null), record }
     result(r, info) {
       view = 'result';
-      const c = card(), h = el('h2', null, null, c); el('span', null, t('race.finish'), h); el('small', null, info.title, h);
+      const c = card(), h = el('h2', null, null, c); el('span', null, t('race.finish'), h); el('small', null, info.title, h); bookPill(h);
       el('div', 'place', t('race.place', { n: r.place, m: r.rows.length }) + (r.place === 1 ? ' 🏆' : ''), c);
       if (r.friend) el('div', 'duel', t(r.friend.won ? 'race.won' : 'race.lost', { n: r.friend.name, s: Math.abs(r.friend.time - r.time).toFixed(1) }), c);
       el('div', 'money', t('race.earned', { v: euro(r.prize + info.tips), p: euro(r.prize), t: euro(info.tips) }) + (info.record ? ' · ' + t('race.record') : ''), c);
@@ -106,7 +107,7 @@ export function createRaceUi(api) {
     },
     // the table of a live race: rows [{ me, name, time | null, missed, off }]; final: everybody is in
     liveResult(r) {
-      const c = card(), h = el('h2', null, null, c); view = 'live'; el('span', null, t('race.finish'), h); el('small', null, r.title, h);
+      const c = card(), h = el('h2', null, null, c); view = 'live'; el('span', null, t('race.finish'), h); el('small', null, r.title, h); bookPill(h);
       el('div', 'place', t(r.final ? 'race.place' : 'live.placeNow', { n: r.place, m: r.rows.length }) + (r.final && r.place === 1 ? ' 🏆' : ''), c);
       el('div', 'money', t('race.earned', { v: euro(r.prize + r.tips), p: euro(r.prize), t: euro(r.tips) }) + (r.record ? ' · ' + t('race.record') : ''), c);
       const ol = el('ol', null, null, c);

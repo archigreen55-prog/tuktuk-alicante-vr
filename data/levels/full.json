@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "full",
-  "title": {"uk":"Повний тур","en":"Full tour","es":"Tour completo"},
+  "title": {"uk":"Повний тур","en":"Full tour","es":"Tour completo","de":"Ganze Tour"},
   "type": "standard",
   "start": {"place":"melia"},
   "time": {"mode":"auto","par":421},

@@ -1,107 +1,201 @@
 {
  "_help": [
-  "Рядки Crazy Tuk про місця: ≤ 90 знаків, складені зі short TukTuk OS (картка висить 3 секунди). Пише Claude, перевіряє власник (docs/translations-os-en.md, розділ 3). from — хеш short, з якого складено."
+  "Рядки Crazy Tuk про місця: ≤ 90 знаків, складені зі short TukTuk OS (картка висить 3 секунди). Пише Claude, перевіряє власник (docs/translations-os-en.md, розділ 3). de, es — переклад того самого рядка (0.68.0), names — назви місць, де англійська назва щось пояснює англійською. from — хеш short, з якого складено."
  ],
  "places": {
   "melia": {
    "uk": "Готель Meliá: тут тур починається й закінчується",
    "en": "Hotel Meliá: where every tour starts and ends",
+   "de": "Hotel Meliá: Hier beginnt und endet jede Tour",
+   "es": "Hotel Meliá: aquí empiezan y acaban todos los tours",
    "from": "f981e8a8"
   },
   "casaCarbonell": {
    "uk": "Casa Carbonell, 1920-ті: палац назло готелю? Так каже легенда",
    "en": "Casa Carbonell, 1920s: a palace built to spite a hotel? So goes the legend",
+   "de": "Casa Carbonell, 1920er: ein Palast aus Trotz gegen ein Hotel? So die Legende",
+   "es": "Casa Carbonell, años 20: ¿un palacio para fastidiar a un hotel? Eso dicen",
    "from": "a38e0e43"
   },
   "explanada": {
    "uk": "Explanada de España: хвилі з мільйонів мармурових плиток",
    "en": "Explanada de España: waves of millions of marble tiles",
+   "de": "Explanada de España: Wellen aus Millionen Marmorsteinchen",
+   "es": "Explanada de España: olas de millones de teselas de mármol",
    "from": "033adaca"
   },
   "canalejas": {
    "uk": "Бульвар Canalejas: бронзовий прем’єр і фікуси-велетні",
    "en": "Canalejas boulevard: a bronze prime minister and giant fig trees",
+   "de": "Paseo de Canalejas: ein Ministerpräsident aus Bronze und riesige Feigenbäume",
+   "es": "Paseo de Canalejas: un presidente de bronce y ficus gigantes",
    "from": "9cb07859"
   },
   "ficus": {
    "uk": "Фікуси з Австралії: крона до 30 м, коріння-лавки",
    "en": "Australian figs: a crown up to 30 m, roots like benches",
+   "de": "Feigenbäume aus Australien: Kronen bis 30 m, Wurzeln wie Bänke",
+   "es": "Ficus de Australia: copas de hasta 30 m y raíces como bancos",
    "from": "125ea8a1"
   },
   "brujas": {
    "uk": "Casa de las Brujas, 1898: леви, слони й жодної відьми",
    "en": "Casa de las Brujas, 1898: lions, elephants and not one witch",
+   "de": "Casa de las Brujas, 1898: Löwen, Elefanten und keine einzige Hexe",
+   "es": "Casa de las Brujas, 1898: leones, elefantes y ni una sola bruja",
    "from": "6ceba53f"
   },
   "university": {
    "uk": "Колишня ощадна каса 1923 року, тепер — університет у центрі",
    "en": "A 1923 savings bank, now a university in the city centre",
+   "de": "Eine Sparkasse von 1923, heute Universität mitten in der Stadt",
+   "es": "Una caja de ahorros de 1923, hoy universidad en pleno centro",
    "from": "0e2ea680"
   },
   "rambla": {
    "uk": "Rambla: колись міська стіна, тепер вулиця крамниць і ходів",
    "en": "Rambla: once a city wall, now a street of shops and processions",
+   "de": "Rambla: früher Stadtmauer, heute Straße der Läden und Umzüge",
+   "es": "La Rambla: antes muralla, hoy calle de tiendas y procesiones",
    "from": "3c72eae2"
   },
   "townHall": {
    "uk": "Мерія XVIII ст.: від її сходів міряли висоту над морем",
    "en": "Town hall, 18th c.: sea level for all Spain is measured from its steps",
+   "de": "Rathaus, 18. Jh.: An seiner Treppe misst Spanien seine Meereshöhe",
+   "es": "Ayuntamiento, s. XVIII: en su escalera se mide la altitud de toda España",
    "from": "07e98f2b"
   },
   "santaMaria": {
    "uk": "Santa María: найстаріший храм Аліканте, на місці мечеті",
    "en": "Santa María: the oldest church in Alicante, on a mosque site",
+   "de": "Santa María: die älteste Kirche von Alicante, wo einst eine Moschee stand",
+   "es": "Santa María: la iglesia más antigua de Alicante, donde hubo una mezquita",
    "from": "e67365b4"
   },
   "postiguet": {
    "uk": "Postiguet: міський пляж під замком і «Обличчям мавра»",
    "en": "Postiguet: the city beach under the castle and the “Moor’s Face”",
+   "de": "Postiguet: der Stadtstrand unter der Burg und dem „Gesicht des Mauren“",
+   "es": "Postiguet: la playa urbana bajo el castillo y la «Cara del Moro»",
    "from": "2802d5ee"
   },
   "marq": {
    "uk": "MARQ: археологічний музей, Європейський музей року 2004",
    "en": "MARQ: archaeological museum, European Museum of the Year 2004",
+   "de": "MARQ: archäologisches Museum, Europas Museum des Jahres 2004",
+   "es": "MARQ: museo arqueológico, Museo Europeo del Año 2004",
    "from": "122b18a2"
   },
   "castle": {
    "uk": "Санта-Барбара: 166 м над морем і найкращий вид на місто",
    "en": "Santa Bárbara: 166 m above the sea, the best view of the city",
+   "de": "Santa Bárbara: 166 m über dem Meer, der schönste Blick auf die Stadt",
+   "es": "Santa Bárbara: a 166 m sobre el mar, la mejor vista de la ciudad",
    "from": "c8e9f8bc"
   },
   "plazaDeToros": {
    "uk": "Plaza de Toros: арена, де місць майже як городян у 1888-му",
    "en": "Plaza de Toros: an arena with almost as many seats as citizens in 1888",
+   "de": "Plaza de Toros: 1888 fast so viele Plätze wie die Stadt Einwohner",
+   "es": "Plaza de Toros: en 1888, casi tantos asientos como vecinos",
    "from": "00b9a4b5"
   },
   "colegioSanAntonio": {
    "uk": "Школа францисканців з 1926 року, поруч церква з блакитним куполом",
    "en": "A Franciscan school since 1926, with a blue-domed church next door",
+   "de": "Eine Franziskanerschule seit 1926, daneben eine Kirche mit blauer Kuppel",
+   "es": "Colegio franciscano desde 1926, junto a una iglesia de cúpula azul",
    "from": "70bdcfdf"
   },
   "sanFernando": {
    "uk": "Замок San Fernando: проти Наполеона, але без жодного бою",
    "en": "San Fernando castle: built against Napoleon, never fought a battle",
+   "de": "Burg San Fernando: gegen Napoleon gebaut, nie gekämpft",
+   "es": "Castillo de San Fernando: hecho contra Napoleón, nunca entró en combate",
    "from": "d029ffc7"
   },
   "adda": {
    "uk": "ADDA: білий концертний зал 2011 року, суворий і сучасний",
    "en": "ADDA: a white concert hall from 2011, austere and modern",
+   "de": "ADDA: ein weißes Konzerthaus von 2011, streng und modern",
+   "es": "ADDA: un auditorio blanco de 2011, sobrio y moderno",
    "from": "535e19ff"
   },
   "mercado": {
    "uk": "Mercado Central, 1922: модерн, свіжа риба, хамон і спеції",
    "en": "Mercado Central, 1922: Art Nouveau, fresh fish, jamón and spices",
+   "de": "Mercado Central, 1922: Jugendstil, frischer Fisch, Jamón und Gewürze",
+   "es": "Mercado Central, 1922: modernismo, pescado fresco, jamón y especias",
    "from": "81c5b37e"
   },
   "luceros": {
    "uk": "Plaza de los Luceros: фонтан 1931 року й гуркіт маскле́ти",
    "en": "Plaza de los Luceros: a 1931 fountain and the thunder of the mascletà",
+   "de": "Plaza de los Luceros: ein Brunnen von 1931 und der Donner der Mascletà",
+   "es": "Plaza de los Luceros: una fuente de 1931 y el estruendo de la mascletà",
    "from": "13cc3bbb"
   },
   "sanFrancisco": {
    "uk": "Calle San Francisco: вулиця велетенських грибів і жабок",
    "en": "Calle San Francisco: the street of giant mushrooms and frogs",
+   "de": "Calle San Francisco: die Straße der Riesenpilze und Frösche",
+   "es": "Calle San Francisco: la calle de las setas gigantes y las ranas",
    "from": "b1083988"
+  }
+ },
+ "names": {
+  "canalejas": {
+   "de": "Paseo de Canalejas",
+   "es": "Paseo de Canalejas"
+  },
+  "brujas": {
+   "de": "Casa de las Brujas (Haus der Hexen)",
+   "es": "Casa de las Brujas"
+  },
+  "university": {
+   "de": "Universität, Calle San Fernando 40",
+   "es": "Sede Universitaria, Calle San Fernando 40"
+  },
+  "townHall": {
+   "de": "Ayuntamiento (Rathaus)",
+   "es": "Ayuntamiento"
+  },
+  "marq": {
+   "de": "MARQ (Archäologisches Museum)",
+   "es": "MARQ (Museo Arqueológico)"
+  },
+  "sanFrancisco": {
+   "de": "Calle San Francisco (die Straße der Pilze)",
+   "es": "Calle San Francisco (la calle de las setas)"
+  },
+  "ficus": {
+   "de": "Australische Feige (Ficus macrophylla)",
+   "es": "Ficus australiano (Ficus macrophylla)"
+  },
+  "plazaDeToros": {
+   "de": "Plaza de Toros (Stierkampfarena)",
+   "es": "Plaza de Toros"
+  },
+  "colegioSanAntonio": {
+   "de": "Colegio San Antonio de Padua (Franziskanerschule)",
+   "es": "Colegio San Antonio de Padua"
+  },
+  "ricoPerez": {
+   "de": "Fußballstadion José Rico Pérez",
+   "es": "Estadio José Rico Pérez"
+  },
+  "adda": {
+   "de": "ADDA (Konzerthaus der Provinz Alicante)",
+   "es": "ADDA (Auditorio de la Diputación de Alicante)"
+  },
+  "palmeral": {
+   "de": "Park El Palmeral",
+   "es": "Parque El Palmeral"
+  },
+  "estacion": {
+   "de": "Bahnhof",
+   "es": "Estación de tren"
   }
  }
 }

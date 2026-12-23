@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "centre",
-  "title": {"uk":"Центр","en":"City centre","es":"Centro"},
+  "title": {"uk":"Центр","en":"City centre","es":"Centro","de":"Zentrum"},
   "type": "standard",
   "start": {"place":"melia"},
   "time": {"mode":"auto","par":282},
