@@ -1,5 +1,5 @@
 {
- "_help": "Where a story stands: monument(s) of src/city/real/monuments.js, osm houses of city.json, p [x, z] in metres of the game, line [[x, z], ...] of a street, or room with e to the right, v into the church, y up. h: height, r: radius or half the width of a line, at: where the sign hangs (tools/place-stories.mjs), sign: its height, picture: the place of TukTuk OS whose drawing on the map opens it, name: the short name of a place, album: the group of stories inside it, halt: where the tuk-tuk is put to see it (the stop of the tour when it is not said), when: it stands there only while the streets are dressed for that season.",
+ "_help": "Where a story stands: monument(s) of src/city/real/monuments.js, osm houses of city.json, p [x, z] in metres of the game, line [[x, z], ...] of a street, or room with e to the right, v into the church, y up. h: height, r: radius or half the width of a line, at: where the sign hangs (tools/place-stories.mjs), sign: its height, picture: the place of TukTuk OS whose drawing on the map opens it, name: the short name of a place, album: the group of stories inside it, halt: where the tuk-tuk is put to see it (the stop of the tour when it is not said), when: it stands there only while the streets are dressed for that season. live: the poster columns, whose text is not in stories.json but follows the date (data/events.json, src/game/agenda.js).",
  "stories": {
   "nicolas": {"osm": ["way/83998999", "relation/1256494"], "at": [271.3, 24.3]},
   "estacion": {"osm": ["way/20987191"], "picture": "estacion", "at": [-772.6, 130.5]},
@@ -194,5 +194,11 @@
   "mercado": {"name": {"uk": "Центральний ринок", "en": "Central Market"}, "osm": ["way/21410214"], "icon": "🍅", "at": [-14.8, -234.2]},
   "luceros": {"name": {"uk": "Площа Лусерос", "en": "Luceros Square"}, "kind": "square", "icon": "⛲", "p": [-409.4, -28], "r": 26, "h": 8},
   "sanFrancisco": {"name": {"uk": "Вулиця з грибами", "en": "Mushroom Street"}, "kind": "street", "icon": "🍄", "at": [60, 204], "r": 5, "line": [[100.7, 197.2], [21.1, 211.4], [-42.1, 226]]}
+ },
+ "live": {
+  "cartelexplanada": {"monument": "cartel explanada", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5},
+  "cartelpuertadelmar": {"monument": "cartel puerta del mar", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5},
+  "cartelmercado": {"monument": "cartel mercado", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5},
+  "cartelpuerto": {"monument": "cartel puerto", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5}
  }
 }

@@ -2,7 +2,8 @@
 // here: tools/test-stories.mjs runs this file in Node.
 //   data/stories.json      the texts (statues, houses, streets, what is inside the basilica), the copy of TukTuk OS (tools/sync-stories.mjs)
 //   data/stories-map.json  where each of them is in the game: a monument (its name in src/city/real/monuments.js), houses (ids of OpenStreetMap), a point, a
-//                          line (a street, a park) or a spot inside a room; also the houses of the places of TukTuk OS (data/places-os.json), whose own texts are used
+//                          line (a street, a park) or a spot inside a room; also the houses of the places of TukTuk OS (data/places-os.json), whose own texts are used;
+//                          `live`: the poster columns, whose text changes with the date (agenda.js)
 export const NEAR = { drive: 26, foot: 11, room: 4.6 };   // m from the edge of the thing: from here its name is offered
 export const TAP = { far: 260, finger: 30, house: 45 };              // m; px round a sign; m to a house without a story that still gets an answer
 const MINOR = { range: 0.6, least: 8, behind: 6 };                    // a small story ("minor" in stories.json): it is offered from nearer, never from less than 8 m, and yields to a big one 6 m farther
@@ -52,8 +53,9 @@ const HEIGHT = { statue: 3.2, church: 14, house: 14, square: 1.5, street: 1.5 };
 export class Stories {
   // data, map: the two files; spec: data/tour.json with TukTuk OS merged in; places: city.tour.places; monuments: [{ name, x, z, r }]; H(x, z): the ground
   // when: the season the streets are dressed for; what stands there only then has the same word in stories-map.json
-  constructor({ data, map, when = '', spec = null, places = {}, buildings = [], monuments = [], H = () => 0 }) {
-    this.sight = new Sight(buildings); this.list = []; this.byId = new Map(); this.byPicture = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
+  // live(story, language): the text of the things under `live` of the map, or null: then they are left out
+  constructor({ data, map, when = '', spec = null, places = {}, buildings = [], monuments = [], H = () => 0, live = null }) {
+    this.live = live; this.sight = new Sight(buildings); this.list = []; this.byId = new Map(); this.byPicture = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
     const houses = new Map(buildings.map((b) => [b.id, b])), stones = new Map(monuments.map((m) => [m.name, m])); this.missing = [];
     const add = (id, m, rest) => {
       const s = { id, kind: m.kind || rest.kind || 'house', group: rest.group || m.group || 'sights', icon: rest.icon || m.icon || '', room: m.room || null, h: m.h || 0, r: m.r || 0, spots: [], houses: [], ...rest };
@@ -70,6 +72,7 @@ export class Stories {
       const p = places[id], o = spec && spec.places && spec.places[id]; if (!p || !p.p || !o || !(o.fact || (o.long && o.long.length))) continue;
       add(id, { ...m, ...(m.osm || m.monument || m.monuments || m.p || m.line ? {} : { p: p.p }) }, { group: m.group || 'sights', kind: m.kind || 'house', icon: m.icon || '📍', place: id, name: m.name || null, album: m.album || null, halt: m.halt || p.p });
     }
+    for (const [id, m] of Object.entries((live && map && map.live) || {})) if (stones.has(m.monument)) add(id, m, { group: m.group, kind: m.kind, icon: m.icon, live: true });
     for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (!m && map && map.places && map.places[t.id]) continue; if (m && m.when && m.when !== when) continue; if (m) add(t.id, m, { group: t.group, kind: t.kind || m.kind, icon: t.icon, picture: m.picture || null, halt: m.halt || null, minor: !!t.minor }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
     for (const s of this.list) if (s.picture) this.byPicture.set(s.picture, s.id);
   }
@@ -141,7 +144,7 @@ export class Stories {
   }
   // the text in a language (else in English, else in Ukrainian), ready for the card and for the voice; `lang` of the answer is the language it is really in: a voice must read it in that one
   text(id, want, places = null) {
-    const s = this.byId.get(id); if (!s) return null; const q = this.texts.get(id), p = (places && places[s.place || s.picture]) || null, lang = q ? [want, 'en', 'uk'].find((l) => q[l] && q[l].short) : (p && p.lang) || want, c = this.clip(id, lang), name = s.name && (s.name[want] || (want !== 'uk' && s.name.en) || s.name.uk);
+    const s = this.byId.get(id); if (!s) return null; if (s.live) return { ...this.live(s, want), id, story: s, sign: s.icon }; const q = this.texts.get(id), p = (places && places[s.place || s.picture]) || null, lang = q ? [want, 'en', 'uk'].find((l) => q[l] && q[l].short) : (p && p.lang) || want, c = this.clip(id, lang), name = s.name && (s.name[want] || (want !== 'uk' && s.name.en) || s.name.uk);
     if (!q) { if (!p) return null; const say = c ? c.lines : sentences(p.fact); return { id, lang, story: s, name: name || p.title, title: p.title, sub: '', fact: p.fact, long: p.long || [], questions: p.questions || [], sources: p.sources || [], photo: p.photo || null, icon: p.icon || '', sign: s.icon, say, clip: c }; }   // a place of TukTuk OS that is not in stories.json
     const l = q[lang]; return { id, lang, story: s, name: l.name || name || l.title, title: l.title, sub: [q.by, q.year].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: l.questions || [], sources: q.sources || [], photo: q.photo || (s.place && p && p.photo) || null, icon: (p && p.icon) || '', sign: s.icon, say: c ? c.lines : l.short, spoken: c ? null : l.say || null, clip: c };
   }

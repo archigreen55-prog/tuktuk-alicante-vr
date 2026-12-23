@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { t, getLang } from '../i18n.js';
 import { loadSetting, saveSetting } from '../settings.js';
 import { Stories, NEAR, TAP, sentences } from './stories.js';
+import { Agenda } from './agenda.js';
 import { StoryMarks } from './storyMarks.js';
 import { Narrator } from '../audio/narrator.js';
 import { createStoryUi } from '../ui/storyUi.js';
@@ -12,14 +13,15 @@ import { iconOf } from '../ui/placeIcons.js';
 
 export const PRIZE = { one: 5, group: 50 };   // €: for a story read or heard at its place, for a whole group of them
 const SLOW = 40, FAST = 47, KEEP = 12, HERE = 70, SIGNS = { drive: 85, foot: 55, room: 16 };   // km/h; s a tapped story stays; m from the thing that count as "there"; m from which the signs are drawn
+const SIGHTS = ['castle', 'mercado', 'luceros', 'santaMaria', 'postiguet', 'explanada', 'townHall', 'rambla', 'canalejas', 'plazaDeToros'];   // the signs on the map of a poster column, the first ones if two are too near
 const REST = { stop: 3, go: 8, after: 1 };   // km/h, km/h, s: the small stories (stories.js, minor) are offered to one who walks, and in the tuk-tuk only after it has stood for a moment
 
-// g: { scene, camera, version, city, groundY, when ('navidad' or ''), spec(), monuments, foot, phys, isPhone, setPaused, flash, buzz, earn, sound(name), whisper(on), showOnMap(x, z), page(open) }
+// g: { scene, camera, version, city, groundY, when ('navidad' or ''), day (a fixed date for the posters, or null), hang(faces, world): puts them on the columns, or null, spec(), monuments, foot, phys, isPhone, setPaused, flash, buzz, earn, sound(name), whisper(on), showOnMap(x, z), page(open) }
 export function createStoryBook(g) {
-  let S = null, cur = null, how = '', until = 0, left = null, wait = 0, beside = 0, time = 0, live = null, after = null, nowNear = null, room = null, still = 0; const found = new Set(loadSetting('stories.found', []) || []), v3 = new THREE.Vector3(), eye = new THREE.Vector3(), ray = new THREE.Vector3(), marks = new StoryMarks(g.scene);
+  let S = null, agenda = null, world = null, cur = null, how = '', until = 0, left = null, wait = 0, beside = 0, time = 0, live = null, after = null, nowNear = null, room = null, still = 0; const found = new Set(loadSetting('stories.found', []) || []), v3 = new THREE.Vector3(), eye = new THREE.Vector3(), ray = new THREE.Vector3(), marks = new StoryMarks(g.scene);
   const get = (f) => fetch(`data/${f}?v=${g.version}`).then((r) => (r.ok ? r.json() : null)).catch(() => null), text = (id) => { const q = S.text(id, getLang(), (g.spec() || {}).places); if (q) q.found = found.has(id); return q; };
-  const ready = Promise.all([get('stories.json'), get('stories-map.json'), get('stories-voice.json')]).then(([data, map, voice]) => {
-    if (!data || !map) return null; S = new Stories({ data, map, when: g.when, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); return S;
+  const ready = Promise.all([get('stories.json'), get('stories-map.json'), get('stories-voice.json'), g.hang && get('events.json')]).then(([data, map, voice, events]) => {
+    if (!data || !map) return null; if (events) agenda = new Agenda(events, g.day); S = new Stories({ live: agenda && ((s, lang) => ({ ...agenda.text(lang, t), album: t('ag.k.' + s.id) })), data, map, when: g.when, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); world = { city: g.city, pins: SIGHTS.map((id) => S.byId.get(id)).filter(Boolean).map((s) => [...s.at, s.icon]) }; if (agenda) g.hang(agenda.faces(), world); return S;
   });
 
   const talker = new Narrator({ onChange: () => { const mute = talker.on && talker.state.voice === 'text'; g.whisper(talker.on && !talker.state.paused && !mute); if (mute && !told0) { told0 = true; g.flash(t(talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'), 5); } draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines, lang } = follow; follow = null; talker.play({ id, lang, lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null, told0 = false;
@@ -79,13 +81,13 @@ export function createStoryBook(g) {
   }
   let told = null;
   function album(group = null) {
-    if (!S) return; const row = (s) => { const q = text(s.id), d = s.room ? null : S.distance(s, me().x, me().z); return { id: s.id, name: q.name, title: q.title, sub: q.sub, icon: q.icon, sign: q.sign, found: q.found, away: d == null ? '' : d < 1000 ? t('sto.away', { n: Math.max(5, Math.round(d / 5) * 5) }) : t('sto.awayKm', { n: (d / 1000).toFixed(1) }) }; };
+    if (!S) return; const row = (s) => { const q = text(s.id), d = s.room ? null : S.distance(s, me().x, me().z); return { id: s.id, name: q.album || q.name, title: q.title, sub: q.sub, icon: q.icon, sign: q.sign, found: q.found, away: d == null ? '' : d < 1000 ? t('sto.away', { n: Math.max(5, Math.round(d / 5) * 5) }) : t('sto.awayKm', { n: (d / 1000).toFixed(1) }) }; };
     ui.album({ found: S.list.filter((s) => found.has(s.id)).length, total: S.list.length, groups: S.groups.map((id) => { const all = S.group(id); return { id, found: all.filter((s) => found.has(s.id)).length, items: all.map(row) }; }) }, group);
   }
   addEventListener('tuktuk-lang', () => { talker.stop(); draw(); });
   return {
     ready, tap, frame, read, listen, album, step, ui, found, talker, card,
-    get data() { return S; }, get texts() { return S && { stories: [...S.texts.values()] }; }, get near() { return nowNear; }, get current() { return talker.id || cur; }, text: (id) => (S && S.of(id) ? text(S.of(id)) : null),
+    get data() { return S; }, get agenda() { return agenda; }, get world() { return world; }, get texts() { return S && { stories: [...S.texts.values()] }; }, get near() { return nowNear; }, get current() { return talker.id || cur; }, text: (id) => (S && S.of(id) ? text(S.of(id)) : null),
     key(code) { const id = talker.id || cur; if (code === 'KeyV' && talker.on) { talker.stop(); return true; } if (!id) return false; if (code === 'KeyB') read(id); else if (code === 'KeyV') listen(id); else return false; return true; },
     hold() { talker.pause(); }, stop() { talker.stop(); }, seen: find,
     offer(id) { if (!S || !S.of(id)) return false; let s = S.byId.get(S.of(id)); if (s.room && !room) s = S.outside(s); if (!s) return false; cur = s.id; how = 'tap'; until = time + KEEP * 2; left = null; draw(); return true; },
