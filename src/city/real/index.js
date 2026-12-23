@@ -44,6 +44,7 @@ import { levelFort, buildFort } from './fort.js';
 import { levelCliff, buildCliff } from './cliff.js';
 import { claimCanalejas, buildCanalejas, KIOSK } from './canalejas.js';
 import { buildMonuments } from './monuments.js';
+import { cartelMaterial, cartelFree } from './kiosk.js';
 import { figPrints } from './ficus.js';
 import { usePaths, buildPaths } from './paths.js';
 import { CASTLE_HOUSES } from './castleData.js';
@@ -109,7 +110,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
     slats: std({ roughness: 0.6 }), carve: std({ map: carvingAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }), lm: std({ map: TX.landmarkAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
     room: std({ ...room, emissive: 0xffffff, emissiveIntensity: T.windows, roughness: 0.06, metalness: 0.35, envMapIntensity: 1.7 }),
 
-    marq: std({ map: marqStone(), roughness: 0.9 }), marqart: std({ map: marqArt(), roughness: 0.5 }),
+    cartel: cartelMaterial({ low, dark: T.lamps > 1 ? (T.night ? 0.62 : 0.5) : 0, make: std }), marq: std({ map: marqStone(), roughness: 0.9 }), marqart: std({ map: marqArt(), roughness: 0.5 }),
     civic: std({ map: civicSheet(false), emissive: 0xffffff, emissiveMap: civicSheet(true), emissiveIntensity: T.lamps > 1 ? 1.5 : 0.05, roughness: 0.35, envMapIntensity: 0.9 }),
     paint: std({ map: TX.paintTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.6 }), bus: std({ map: TX.busTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     bark: std(bark), palmbark: std({ ...palmbark, color: new THREE.Color(palmbark.color ?? 0xffffff).multiply(new THREE.Color(0.55, 0.5, 0.47)) }), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
@@ -189,7 +190,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   const env = pm.fromScene(envScene, 0.02, 0.1, 2000).texture; for (const m of Object.values(mats)) if (m.isMeshStandardMaterial) { m.envMap = env; m.envMapIntensity *= T.env; }   // not scene.environment: the city's Lambert materials would mirror it
   if (U.showSunDisc) U.showSunDisc.value = 1;
   const people = buildPeople({ axis, H: groundY, street, tables: props.tables, benches: props.benches, roadHalf: ROAD_HALF, kerb: KERB, low, amb: T.amb, env, envIntensity: T.env }); scene.add(people.group);
-  const crowd = buildPeople({ H: groundY, low, amb: T.amb, env, envIntensity: T.env, roam: { roads: city.roads, dry: (x, z, id) => wideProps.site.roadFree(x, z, 0.3, id), free: (x, z) => x > bounds.minX + 3 && x < bounds.maxX - 3 && z > bounds.minZ + 3 && z < bounds.maxZ - 3 && axis.near(x, z).d > 22 && wideProps.site.wallFree(x, z, 0.35) } }); scene.add(crowd.group);
+  const crowd = buildPeople({ H: groundY, low, amb: T.amb, env, envIntensity: T.env, roam: { roads: city.roads, dry: (x, z, id) => wideProps.site.roadFree(x, z, 0.3, id), free: (x, z) => x > bounds.minX + 3 && x < bounds.maxX - 3 && z > bounds.minZ + 3 && z < bounds.maxZ - 3 && axis.near(x, z).d > 22 && wideProps.site.wallFree(x, z, 0.35) && cartelFree(x, z, 1.4) } }); scene.add(crowd.group);
   const guests = buildPeople({ axis: null, H: groundY, street: null, tables: wideProps.seats.map((q) => ({ ...q, pair: true })), benches: [], roadHalf: 0, kerb: 0, low, amb: T.amb, env, envIntensity: T.env }); scene.add(guests.group);   // on the Explanada
   const seatNear = (x, z, d) => wideProps.seats.some((q) => Math.abs(q.x - x) < d && Math.abs(q.z - z) < d);
   // houses first: the ground, roads and people behind them are then never shaded
