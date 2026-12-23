@@ -82,7 +82,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // the avenue of Doctor Gadea and Federico Soto: date palms down its middle, leafy trees on its pavements (photos); the map's palms stand the other way round
   const avenue = city.roads.filter((r) => /Doctor Gadea|Federico Soto/.test(r.n || '')).map((r) => pairs(r.p)), toAvenue = (x, z) => { let m = 1e9; for (const q of avenue) for (let i = 1; i < q.length; i++) { const [ax, az] = q[i - 1], dx = q[i][0] - ax, dz = q[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz))); m = Math.min(m, Math.hypot(x - ax - dx * t, z - az - dz * t)); } return m; };
   city.roads.forEach((r, id) => {
-    if (!/^(primary|secondary|tertiary|residential)$/.test(r.k)) return; const p = pairs(r.p), big = r.k !== 'residential', treed = !/Rafael Altamira|Sant Elm|Jorge Juan/.test(r.n || '') /* no trees there in the photos */ && (big || rand(id * 3 + 1) < 0.4), hw = r.w / 2, side0 = rand(id * 3 + 2) < 0.5 ? 1 : -1; let s = 5 + rand(id) * 4, at = 0, n = 0;
+    if (!/^(primary|secondary|tertiary|residential)$/.test(r.k)) return; const p = pairs(r.p), big = r.k !== 'residential', treed = !/Rafael Altamira|Sant Elm|Jorge Juan|^Carrer de Sant Joan$/.test(r.n || '') /* no trees there in the photos */ && (big || rand(id * 3 + 1) < 0.4), hw = r.w / 2, side0 = rand(id * 3 + 2) < 0.5 ? 1 : -1; let s = 5 + rand(id) * 4, at = 0, n = 0;
     for (let i = 1; i < p.length; i++) {
       const [ax, az] = p[i - 1], [bx, bz] = p[i], l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l;
       for (; s < at + l; s += 5.5, n++) {
