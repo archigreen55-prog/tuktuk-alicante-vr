@@ -8,6 +8,9 @@ import { paintNight } from './night.js';
 import { buildBelen, buildAngels } from './belen.js';
 import { Leds } from './led.js';
 import { giftArch, moonSeat, palaceShow, goldCurtain, palmLights } from './displays.js';
+import { fair, marketLight } from './fair.js';
+import { MARKET } from '../real/market.js';
+import { RIDE } from '../real/canalejas.js';
 import { storeWall } from '../real/avenue.js';
 import { pairs } from '../geo.js';
 
@@ -82,6 +85,9 @@ export function buildXmas({ city, H, low, lamps, shops, palms = [], keepClear = 
   const kit = { led, put, pool, round, H }; giftArch(kit, ...GIFT); clear('gift', GIFT[0], GIFT[1]); moonSeat(kit, ...MOON); clear('moon', MOON[0], MOON[1]);
   footprints.push(...palaceShow(kit, ...SHOW)); clear('palace', SHOW[0], SHOW[1]);
   { const W = storeWall(city, H); if (W) goldCurtain(kit, W, 6.3, 25.7, 2.35); }
+  // ---------- after press photos: the market on Federico Soto, the pink Mercado Central, the tree that is a ride (ride.js) ----------
+  footprints.push(...fair(kit, lamps)); { const b = city.buildings.find((q) => q.id === MARKET); if (b) marketLight(kit, b); }
+  pool(RIDE[0], RIDE[1], 17, [120, 150, 190]); led.glow([RIDE[0], H(...RIDE) + 6.5, RIDE[1]], 9, [0.07, 0.1, 0.16]);
   palmLights(led, H, palms, low); for (const [x, z] of palms) pool(x, z, 7, [120, 84, 40]);
   for (const r of [9, 20]) pool(-409, -28.3, r, [120, 112, 96]);   // the fountain of Luceros is floodlit
 
