@@ -151,6 +151,12 @@
 - Навантаження на телефонному режимі в шести точках: трикутників +1…+4 %, викликів малювання +7…+44.
 - Зразки: Varondán, Wikimedia Commons, CC BY-SA 4.0: «Edificio Plaza de Calvo Sotelo 11, Alicante 01», «Edificio plaza Calvo Sotelo 12, Alicante», «El Corte Inglés de Soto (antiguo Galerías Preciados), Alicante 01»–«03», «Edificio Alfonso el Sabio 1, Alicante 01», «02», «Edificio de los Representantes, Alicante 01», «02».
 
+## Ще п'ять церков (23.12.2026)
+- `chapels.js`: Maria Auxiliadora (way/22780277), La Misericordia (way/1267691583, фасад зі сходу), San Antonio de Padua (way/80695443), каплиця Santa Cruz (way/86300369) із низьким будинком поруч (way/269365848), монастир Monjas de la Sangre (relation/3607914).
+- Припущення: висоти на око; у Maria Auxiliadora і San Antonio задні частини, місце купола San Antonio; у Misericordia боки й дах; у монастирі на розі San Agustín бік із вікнами, місце купола й дахи навколо двору (за одним фото згори), північний і східний боки.
+- Зразки (Wikimedia Commons): Varondán «Iglesia de María Auxiliadora, Alicante», «Ermita de Santa Cruz, Alicante 01», «03» (CC BY-SA 4.0); Zarateman «Alicante - Iglesia de María Auxliadora y Casa Salesiana 1», «3», «Alicante - Convent de Canongesses de Sant Agustí (Monges de la Sang) 1–3»; Joanbanjo «Església de Maria Auxiliadora, Alacant», «Església de la mare de Déu de la Misericòrdia d'Alacant», «Campanar de l'església de la mare de Déu de la Misericòrdia d'Alacant», «Ermita de la santa Creu d'Alacant», «Convent de les agustines o de les monges de la Sang, Alacant», «Portada secundària…», «Vista del convent… des del parc de l'Ereta», «Exterior del convent de les Agustines d'Alacant», «Portada del convent de les agustines d'Alacant»; Carlos Quesada Granja «Parroquia de San Antonio de Padua»; Millars «Ermita de la Santa Creu d'Alacant 01» (CC BY-SA 3.0 або 4.0, роботи Zarateman у суспільному надбанні).
+- Навантаження на телефонному режимі в семи точках: трикутників 0…+3 %, викликів малювання +10…+28.
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
