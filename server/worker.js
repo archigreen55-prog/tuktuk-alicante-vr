@@ -1,17 +1,30 @@
 // The address of the live races and the championship table: /live/<code>?... is a WebSocket into the room with that code, /board the common table,
-// /town/<number> is a WebSocket into the common town, everything else is a copy of the game (static files).
+// /town/<number> is a WebSocket into the common town, /q/<card> the printed cards, /count the sums of the visits; everything else is a copy of the game (static files).
 import { cleanCode } from '../src/game/liveCode.js';
 import { TOWN } from '../src/game/townRules.js';
+import { follow } from './links.js';
+import { read, isOwner } from './count.js';
 export { Room } from './room.js';
 export { Board } from './board.js';
 export { Town } from './town.js';
+export { Count } from './count.js';
 
 // pages that may use it: the public game, this worker's own copy, a developer's machine
 const allowed = (origin, self) => { try { const u = new URL(origin); return u.origin === 'https://archigreen55-prog.github.io' || u.host === self || ['localhost', '127.0.0.1', 'game.local'].includes(u.hostname); } catch { return false; } };
 
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url), origin = req.headers.get('origin'), room = /^\/live\/([^/]+)$/.exec(url.pathname), board = /^\/board(\/ghost)?$/.test(url.pathname), town = /^\/town\/(\d)$/.exec(url.pathname);
+    const card = /^\/q\/([^/]*)\/?$/.exec(url.pathname), sums = () => env.COUNT.get(env.COUNT.idFromName('alicante'));
+    if (card) {   // a card was scanned: a person opens it (not the preview of a messenger), then on to the game. 302 and no-store: the next scan asks again, so the card can be led elsewhere
+      const [from, to] = follow(card[1]); if (req.method === 'GET' && [null, 'navigate'].includes(req.headers.get('sec-fetch-mode')) && !/bot|crawl|spider|preview|whatsapp|telegram|facebook/i.test(req.headers.get('user-agent') || '')) ctx.waitUntil(sums().add({ e: 'scan', from }));
+      return new Response(null, { status: 302, headers: { location: to, 'cache-control': 'no-store' } });
+    }
+    if (url.pathname === '/count') {
+      if (req.method === 'GET') return (await isOwner(req.headers.get('x-key'))) ? Response.json(await sums().sums(), { headers: { 'cache-control': 'no-store' } }) : new Response('key', { status: 403 });
+      if (req.method !== 'POST') return new Response(null, { status: 405 }); if (!allowed(origin, url.host)) return new Response('origin', { status: 403 });
+      const text = await req.text(), row = text.length < 300 ? read(text) : null; if (row) await sums().add(row); return new Response(null, { status: row ? 204 : 400 });
+    }
     if (!room && !board && !town) return env.ASSETS.fetch(req);
     if (!allowed(origin, url.host) && !(board && req.method === 'GET' && !origin)) return new Response('origin', { status: 403 });   // a same-page GET names no origin
     if (board) {
