@@ -9,7 +9,7 @@ import { flat } from './corners.js';
 import { CRUZ, part } from './santaCruzArt.js';
 import { WHITE, BLUE, SKY, RED, IRON, CLAY, RUBBLE, COPE, TILE, LEAF, DARK, pot, wallPot, trough, belly, awning, blind, rubble, lantern, azulejo, ring } from './cruzParts.js';
 import { POSTCARD as STAIR_FRONTS } from './cruzPostcard.js';
-import { GATE, drawGate, drawHill, drawPavement } from './cruzGate.js';
+import { GATE, EDGE, drawEdge, drawGate, drawHill, drawPavement } from './cruzGate.js';
 import { YARD } from './cruzLevel.js';
 import { cruzWays, clearLanes, lanesOf, inside, SQUARE, SQUARE_STEPS } from './cruzWays.js';
 import { drawStairs } from './cruzStairs.js';
@@ -225,7 +225,7 @@ export function buildLanes({ city, H, mats, low }) {
   for (const r of lanesOf(city)) { const p = pairs(r.p); for (let i = 1; i < p.length; i++) { const [a, c] = [p[i - 1], p[i]], l = Math.hypot(c[0] - a[0], c[1] - a[1]), nx = -(c[1] - a[1]) / l, nz = (c[0] - a[0]) / l, n = Math.max(1, Math.round(l / 1.2)), K = bin((a[0] + c[0]) / 2, (a[1] + c[1]) / 2).far;
     const on = (t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t], runs = Math.max(1, Math.round(l / 6)), steep = (j) => { const q = Math.min(runs - 1, Math.floor(((j + 0.5) / n) * runs)); return Math.abs(H(...on((q + 1) / runs)) - H(...on(q / runs))) / (l / runs) > 0.1; };   // there the steps lie on top
     for (let j = 0; j < n; j++) for (const s of [-1, 0]) { const P = [[j, s], [j + 1, s], [j + 1, s + 1], [j, s + 1]].map(([t, v]) => { const x = a[0] + ((c[0] - a[0]) * t) / n + nx * v * (r.w / 2 + 0.1), z = a[1] + ((c[1] - a[1]) * t) / n + nz * v * (r.w / 2 + 0.1); return [x, steep(j) ? H(x, z) + 0.02 : T(x, z) + 0.04, z]; }); if (!onStreet(P) && !cw?.steep(...on((j + 0.5) / n))) K.quad('paving', [P[3], P[2], P[1], P[0]], up, [P[3], P[2], P[1], P[0]].flatMap(([x, , z]) => [x / 2.4, z / 2.4]), PAVE); } } }
-  { const B = bin(241, -203), o = { k: B.k, far: B.far, H, city }; drawGate(o); drawPavement(o); const p = drawHill(o); for (let i = 0; i < p.length; i += 4) fences.push({ p: p.slice(i, i + 4), closed: false }); }
+  { const B = bin(241, -203), o = { k: B.k, far: B.far, H, city }; drawGate(o); drawPavement(o); drawEdge(o); fences.push({ p: EDGE, closed: false }); const p = drawHill(o); for (let i = 0; i < p.length; i += 4) fences.push({ p: p.slice(i, i + 4), closed: false }); }
   square({ bin, H, group, mats }); drawStairs({ bin, H, pot, lamps, low }); drawGarden({ bin });
   // red tables of the bars on the terrace, each with its stools and a pot
   for (const [x, z] of [[300.3, -236.6], [305.2, -238.9]]) if (gap(x, z) > 0.5) { const k = bin(x, z).k, y = H(x, z) + 0.05, RD = col('#c23a2c', 1.1); k.revolve('vertex', x, z, y, [[0.05, 0], [0.05, 0.72], [0.42, 0.73], [0.42, 0.77], [0, 0.78]], 8, RD); for (const a of [0.4, 2.5, 4.6]) { const X = x + Math.cos(a) * 0.78, Z = z + Math.sin(a) * 0.78; k.revolve('vertex', X, Z, y, [[0.17, 0], [0.15, 0.44], [0.19, 0.45], [0, 0.47]], 6, a < 1 ? col('#2f6fb8') : RD); } pot(k, x + 0.1, z, y + 0.78, 0.35, 0.8); }
