@@ -267,7 +267,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
       rows.push({ id, x, y, place, title: shortName(id) || (place && place.title) || placeTitle(id) || pl.name || id, target: isTarget, start, stop: tk && tk.kind === 'stop' ? stopNo.get(id) : 0, passed: !!tk, state: tk && tk.state, pri: isTarget || id === mark ? 0 : start ? 1 : tk && tk.kind === 'stop' ? 2 : tk ? 3 : 4 + (first < 0 ? 50 : first) / 100 });
     }
     rows.sort((a, b) => a.pri - b.pri); hits = [];
-    const list = editor ? [] : pins().map((q) => { const [x, y] = toScreen(q.x, q.z); return { ...q, x, y, now: q.id === mark }; }).filter((q) => near(q.x, q.y, 30)).sort((a, b) => b.now - a.now);
+    const list = editor ? [] : pins().map((q) => { const [x, y] = toScreen(q.x, q.z); return { ...q, x, y, now: q.id === mark }; }).filter((q) => near(q.x, q.y, 30)).sort((a, b) => !!a.small - !!b.small);
     drawPins(g, list.filter((q) => q.now), s, boxes, hits, names); drawPictures(g, rows, s, low, boxes, hits, names); drawPins(g, list.filter((q) => !q.now), s, boxes, hits, names); drawNames(g, names, boxes); drawStreets(g, built.names, view, toScreen, boxes);
     { const [x, y] = toScreen(860, 196); if (near(x, y, 60) && s > 0.3 && s < 2) { g.font = 'italic 600 16px system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = COL.water; g.fillText(t('map.sea'), x, y); } }
   }

@@ -85,13 +85,13 @@ export function drawPictures(g, rows, s, low, boxes, hits, names) {
     if (s >= 0.34 || strong) names.push({ text: r.title, x: r.x, y: r.y + 11, must: !!r.target, color: r.target ? '#c4210a' : '#2b2d42', px: low ? 12 : 13 });
   }
 }
-// the pins of the stories: [{ id, x, y, sign, found, title, now }]
+// the pins of the stories: [{ id, x, y, sign, found, title, now, small }], the big ones first; a small one is a dot until the houses are large
 export function drawPins(g, rows, s, boxes, hits, names) {
   const k = pinSize(s);
   for (const r of rows) {
-    const z = r.now ? Math.max(34, k + 6) : k, b = [r.x - z * 0.42, r.y - z * 1.15, r.x + z * 0.42, r.y];
-    if (r.now || (z && free(b, boxes))) { g.drawImage(pin(r.sign, r.found), r.x - z / 2, r.y - z * 1.13, z, z * 1.208); boxes.push(b); hits.push({ id: r.id, x: r.x, y: r.y - z * 0.6, box: b }); if (r.now || s >= 1.25) names.push({ text: r.title, x: r.x, y: r.y + 9, must: r.now, px: 12 }); }
-    else if (s >= 0.2) { g.beginPath(); g.arc(r.x, r.y, s < 0.4 ? 2.6 : 3.6, 0, 7); g.fillStyle = r.found ? '#e2a92b' : '#2b2d42'; g.fill(); g.lineWidth = 1.4; g.strokeStyle = '#fffaf0'; g.stroke(); if (s >= 0.4) hits.push({ id: r.id, x: r.x, y: r.y, box: [r.x - 4, r.y - 4, r.x + 4, r.y + 4] }); }
+    const z = r.now ? Math.max(34, k + 6) : r.small ? (s >= 1.25 ? Math.round(k * 0.8) : 0) : k, b = [r.x - z * 0.42, r.y - z * 1.15, r.x + z * 0.42, r.y];
+    if (r.now || (z && free(b, boxes))) { g.drawImage(pin(r.sign, r.found), r.x - z / 2, r.y - z * 1.13, z, z * 1.208); boxes.push(b); hits.push({ id: r.id, x: r.x, y: r.y - z * 0.6, box: b }); if (r.now || s >= (r.small ? 2 : 1.25)) names.push({ text: r.title, x: r.x, y: r.y + 9, must: r.now, px: 12 }); }
+    else if (s >= (r.small ? 0.5 : 0.2)) { g.beginPath(); g.arc(r.x, r.y, s < 0.4 || r.small ? 2.6 : 3.6, 0, 7); g.fillStyle = r.found ? '#e2a92b' : '#2b2d42'; g.fill(); g.lineWidth = 1.4; g.strokeStyle = '#fffaf0'; g.stroke(); if (s >= 0.4) hits.push({ id: r.id, x: r.x, y: r.y, box: [r.x - 4, r.y - 4, r.x + 4, r.y + 4] }); }
   }
 }
 export function drawNames(g, names, boxes) { for (const n of names) name(g, n.text, n.x, n.y, boxes, n); }

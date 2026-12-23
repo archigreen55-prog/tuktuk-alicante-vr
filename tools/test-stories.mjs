@@ -1,7 +1,7 @@
 // The stories of the places (data/stories.json, stories-map.json, stories-voice.json; src/game/stories.js): the texts are whole, every one has its place in the city,
 // its photo and its author, the finger and the neighbourhood find the right thing, and "Take me there" finds a road for each.
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { Stories, NEAR, sentences } from '../src/game/stories.js';
+import { Stories, NEAR, sentences, toOutline } from '../src/game/stories.js';
 import { applyStories, mergePlaces } from '../src/game/placesData.js';
 import { checkStories } from './check-stories.mjs';
 import { mark } from './sync-stories.mjs';
@@ -23,6 +23,13 @@ check(S.list.length === data.stories.length - Object.keys(map.places).filter((id
 { const lost = [], far = []; for (const s of S.list) { const p = S.stop(s.id, city.roads); if (!p) { lost.push(s.id); continue; } const o = s.room ? S.list.find((q) => q.album === s.group) : s, d = Math.hypot(p[0] - o.at[0], p[1] - o.at[1]); if (d > 60) far.push(`${s.id} ${Math.round(d)} m`); } check(!lost.length, '"Take me there" finds a road for every story', lost.join(', ')); check(far.length < 12, 'most of them stop near by', far.join(', ')); }
 { // on foot right in front of a statue or a sign that thing is offered
   const wrong = []; let n = 0; for (const s of S.list) { if (s.room || !s.spots.length || s.kind === 'square' || s.kind === 'street') continue; n++; const [x, z] = s.at, q = S.near({ x: x + 2.5, z: z + 2.5, dir: Math.atan2(2.5, 2.5) }, NEAR.foot); if (!q || q.id !== s.id) wrong.push(`${s.id} -> ${q && q.id}`); } check(wrong.length <= n * 0.1, `beside ${n} monuments their own story is offered`, wrong.join(', '));
+}
+{ // a finger on the wall of a house opens its story, whether big or small
+  const wrong = []; let n = 0; for (const s of S.list) { if (s.room || !s.houses.length || s.kind === 'square' || s.kind === 'street') continue; const o = s.houses.map((b) => ({ ...toOutline(b.p, ...s.at), y: (b.y || 0) + 2 })).sort((a, b) => a.d - b.d)[0], nx = (s.at[0] - o.x) / (o.d || 1), nz = (s.at[1] - o.z) / (o.d || 1); if (!o.d || o.d > 3) continue; n++; const hit = S.sight.first([s.at[0], o.y, s.at[1]], [nx, 0, nz], 12), k = hit ? hit.t / 2 : 6, q = S.pick({ px: 400, py: 150, eye: [s.at[0] + nx * k, o.y, s.at[1] + nz * k], ray: [-nx, 0, -nz], ground: 0, see: () => null }); if (!q || !q.story || q.story.id !== s.id) wrong.push(`${s.id} -> ${q && q.story ? q.story.id : 'nothing'}`); } check(n > 80 && !wrong.length, `a finger on the wall opens the story of ${n} houses`, wrong.join(', '));
+}
+{ // the small ones: silent for one who drives past, offered to one who walks up or stands, and never instead of a big one that is as near
+  const small = S.list.filter((s) => s.minor), at = (s) => ({ x: s.at[0], z: s.at[1], dir: 0 }), loud = [], lost = [], first = []; for (const s of small) { const q = S.near(at(s), NEAR.drive, null, false); if (q && q.minor) loud.push(s.id); const w = S.near(at(s), NEAR.foot); if (!w || (w.minor && w.id !== s.id)) lost.push(`${s.id} -> ${w && w.id}`); } for (const s of S.list) { if (s.minor || s.room || !s.houses.length) continue; const q = S.near(at(s), NEAR.foot); if (q && q.minor) first.push(`${s.id} -> ${q.id}`); }
+  check(small.length > 40 && small.every((s) => s.group === 'old' && s.houses.length + s.spots.length) && S.groups.at(-1) === 'old', `${small.length} small stories, their group is the last in the album`); check(!loud.length, 'who drives past is not shown the small ones', loud.join(', ')); check(!lost.length, 'who stands at the door is offered the house', lost.join(', ')); check(!first.length, 'a big one is never hidden by a small one', first.join(', '));
 }
 { const ids = Object.entries(map.stories).filter(([, m]) => m.picture).map(([id, m]) => [m.picture, id]); check(ids.every(([p, id]) => city.tour.places[p] && S.of(p) === id), 'the drawings of the map open their stories', ids.map((q) => q[0]).join(', ')); check(Object.keys(city.tour.places).every((p) => S.of(p)), 'no place of the map is without a story', Object.keys(city.tour.places).filter((p) => !S.of(p)).join(', ')); }
 check(sentences('Св. Марія. Так? Так!').length >= 2 && sentences('').length === 0, 'the sentences');

@@ -6593,6 +6593,3001 @@
     }
    ],
    "reviewed": false
+  },
+  {
+   "id": "ascensor",
+   "group": "houses",
+   "icon": "🛗",
+   "year": "1903",
+   "by": "Enrique Sánchez Sedeño",
+   "uk": {
+    "name": "Дім ліфта",
+    "title": "Casa del Ascensor, дім першого ліфта",
+    "short": [
+     "У цьому будинку з’явився перший ліфт Аліканте, тому його так і прозвали: Casa del Ascensor.",
+     "Замовив його 1903 року лікар Хосе Марія Ескердо, родом із Вільяхойоси."
+    ],
+    "long": [
+     "Раніше цінувалися нижні поверхи, бо туди менше йти сходами. Ліфт усе перевернув: що вище, то дорожче.",
+     "Архітектор Енріке Санчес Седеньйо, автор Каси-де-лас-Брухас, зібрав дім на металевих колонах і навіть не став їх ховати. Між ними червона цегла, арки з квітами й великі вітрини."
+    ],
+    "look": "Варто підняти голову: верхні вікна складаються в несправжню галерею, а карниз прикрашений керамікою."
+   },
+   "en": {
+    "name": "Lift House",
+    "title": "Casa del Ascensor, the house of the first lift",
+    "short": [
+     "This house got the first lift in Alicante, and the name stuck: Casa del Ascensor, the Lift House.",
+     "It was ordered in 1903 by José María Esquerdo, a doctor from Villajoyosa."
+    ],
+    "long": [
+     "In those days the lower floors were the prized ones, because there were fewer stairs to climb. The lift turned everything upside down: the higher, the dearer.",
+     "The architect Enrique Sánchez Sedeño, author of the Casa de las Brujas, put the house together on metal columns and did not even hide them. Between them are red brick, arches with flowers and large shop windows."
+    ],
+    "look": "It is worth looking up: the top windows form a false gallery, and the cornice is decorated with ceramics."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Casa del Ascensor, ser el primero",
+     "url": "https://alicanteplaza.es/casa-del-ascensor-ser-el-primero"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C131",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c101-c150-patrimonio-cultural-24012017r.pdf"
+    },
+    {
+     "title": "Domus: How elevators changed architecture",
+     "url": "https://www.domusweb.it/en/architecture/2022/03/08/how-elevators-changed-architecture.html"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/ascensor.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Rambla_de_M%C3%A9ndez_N%C3%BA%C3%B1ez,_Casa_del_Ascensor_1.jpg"
+    }
+   }
+  },
+  {
+   "id": "cineideal",
+   "group": "houses",
+   "icon": "🎬",
+   "year": "1925",
+   "by": "Juan Vicente Santafé",
+   "uk": {
+    "name": "Кінотеатр «Ідеаль»",
+    "title": "Cine Ideal, останній кінопалац двадцятих",
+    "short": [
+     "10 жовтня 1925 року тут уперше погасло світло й почався фільм «El maldito dinero», тобто «Кляті гроші».",
+     "З усіх кінотеатрів, які місто збудувало у двадцяті роки, уцілів тільки «Ідеаль»."
+    ],
+    "long": [
+     "Зала вміщала близько півтори тисячі глядачів. Білетери в уніформі проводили їх до місць із ліхтариками. Коли ремонтували Театро Прінсіпаль, сюди переїхали вистави й концерти.",
+     "Останній сеанс відбувся в лютому 2003 року. Середину будинку розібрали, залишилися фасади й дах. Власник планував тут готель, а містяни просять повернути сюди культуру."
+    ],
+    "look": "Прикраси тут геометричні, наче накреслені лінійкою: ця мода прийшла з Відня, від художників Сецесіону."
+   },
+   "en": {
+    "name": "Ideal Cinema",
+    "title": "Cine Ideal, the last film palace of the twenties",
+    "short": [
+     "On 10 October 1925 the lights went down here for the first time and the film “El maldito dinero”, “The Cursed Money”, began.",
+     "Of all the cinemas the city built in the twenties, only the Ideal has survived."
+    ],
+    "long": [
+     "The hall held about fifteen hundred people. Uniformed ushers showed them to their seats with torches. While the Teatro Principal was being repaired, plays and concerts moved here.",
+     "The last show was in February 2003. The inside of the building was pulled down; the fronts and the roof remain. The owner planned a hotel here, and the people of the city ask for culture to come back."
+    ],
+    "look": "The decoration is geometric, as if drawn with a ruler: this fashion came from Vienna, from the artists of the Secession."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: El Cine Ideal de Alicante cumple cien años",
+     "url": "https://alicanteplaza.es/alicanteplaza/alicante/el-cine-ideal-de-alicante-cumple-cien-anos-con-su-futuro-en-el-aire"
+    },
+    {
+     "title": "Alicante Plaza: Edificios emblemáticos",
+     "url": "https://alicanteplaza.es/alicanteplaza/emblematicos"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C261 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bancoespana",
+   "group": "houses",
+   "icon": "🏦",
+   "year": "1947",
+   "by": "José Yárnoz Larrosa",
+   "uk": {
+    "name": "Банк Іспанії",
+    "title": "Banco de España, банк, який чекав на мир",
+    "short": [
+     "Цей банк спроєктували 1936 року, в останні місяці миру, а відкрили аж 27 червня 1947-го.",
+     "Його автор, Хосе Ярнос Ларроса, перед тим розбудував головний Банк Іспанії в Мадриді."
+    ],
+    "long": [
+     "Колись на цьому місці був монастир капуцинок. Ділянку банк купив у міста 1935 року, але почалася війна, і будувати взялися лише після неї.",
+     "А саме відділення значно старше. Його відкрили ще 1858 року, і до 1874-го такі відділення мали тільки Аліканте й Валенсія."
+    ],
+    "look": "Білий камінь для фасаду привезли з Новельди. Зовні банк здається суцільною брилою, а всередині ховається велика зала, куди світло падає просто зі стелі."
+   },
+   "en": {
+    "name": "Bank of Spain",
+    "title": "Banco de España, the bank that waited for peace",
+    "short": [
+     "This bank was designed in 1936, in the last months of peace, but it only opened on 27 June 1947.",
+     "Its author, José Yárnoz Larrosa, had enlarged the head office of the Bank of Spain in Madrid."
+    ],
+    "long": [
+     "A convent of Capuchin nuns once stood on this site. The bank bought the land from the city in 1935, but the war broke out, and building only began after it.",
+     "The branch itself is much older. It opened back in 1858, and until 1874 only Alicante and Valencia had one."
+    ],
+    "look": "The white stone of the front came from Novelda. From outside the bank looks like a solid block, but inside there is a large hall where the light falls straight from the ceiling."
+   },
+   "sources": [
+    {
+     "title": "Banco de España: el edificio de la sucursal de Alicante",
+     "url": "https://repositorio.bde.es/bitstream/123456789/15124/1/alicante.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C198",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/bancoespana.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Banco_de_Espa%C3%B1a,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "torreprovincial",
+   "group": "houses",
+   "icon": "🏢",
+   "year": "1960",
+   "by": "Muñoz Llorens, Ruiz Olmos, Juan Vidal",
+   "uk": {
+    "name": "Торре Провінсіаль",
+    "title": "Torre Provincial, вежа в кінці Рамбли",
+    "short": [
+     "Цю вежу на тринадцять поверхів звела ощадна каса провінції, а відкрили її 1960 року.",
+     "На даху тоді був ресторан із нічним клубом «Pigalle»: так зветься квартал розваг у Парижі."
+    ],
+    "long": [
+     "Нагорі планували ще й квартири, але від них відмовилися. Тепер замість танців тут папери: у вежі працюють установи уряду Валенсійської спільноти."
+    ],
+    "look": "Вікна тут різні не випадково: розмір кожного залежить від кімнати за ним."
+   },
+   "en": {
+    "name": "Torre Provincial",
+    "title": "Torre Provincial, the tower at the end of the Rambla",
+    "short": [
+     "This tower of thirteen floors was put up by the provincial savings bank and opened in 1960.",
+     "On the roof there was a restaurant with a night club called “Pigalle”, like the nightlife district of Paris."
+    ],
+    "long": [
+     "Flats were planned for the upper floors too, but the idea was dropped. Now there is paperwork instead of dancing: the tower houses offices of the Valencian regional government."
+    ],
+    "look": "The windows differ for a reason: the size of each depends on the room behind it."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: la Torre Provincial",
+     "url": "https://alicanteplaza.es/consell-torre-provincial-alicante-licencia"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C183",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/torreprovincial.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torre_Provincial,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "hospitalrey",
+   "group": "houses",
+   "icon": "🏥",
+   "year": "1690",
+   "by": "Pedro Juan Violat",
+   "uk": {
+    "name": "Королівський госпіталь",
+    "title": "Hospital del Rey, найстаріший за межами старого міста",
+    "short": [
+     "Землю під цей будинок купили 1690 року, і це, мабуть, найстаріша споруда міста поза його старою частиною.",
+     "Спершу тут зберігали зерно, а потім лікували солдатів, аж до 1931 року."
+    ],
+    "long": [
+     "Креслив його Педро Хуан Віолат. Над дверима висів королівський герб, але 1868 року, коли в Іспанії скинули королеву, герб збили.",
+     "Тепер тут казарма Цивільної гвардії. Вона збирається переїхати в район Рабаса."
+    ],
+    "look": "Будинок стоїть літерою U: двір посередині дає світло внутрішнім кімнатам."
+   },
+   "en": {
+    "name": "King’s Hospital",
+    "title": "Hospital del Rey, the oldest one outside the old town",
+    "short": [
+     "The land for this building was bought in 1690, and it is probably the oldest one in the city outside the old town.",
+     "At first grain was stored here, and then soldiers were treated here, right up to 1931."
+    ],
+    "long": [
+     "It was drawn by Pedro Juan Violat. The royal arms hung above the door, but in 1868, when Spain overthrew its queen, they were knocked off.",
+     "Now it is a barracks of the Civil Guard, which is getting ready to move to the Rabasa district."
+    ],
+    "look": "The building is shaped like the letter U: the courtyard in the middle gives light to the inner rooms."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: ¿Se acuerda del Hospital del Rey?",
+     "url": "https://alicanteplaza.es/alicanteplaza/se-acuerda-del-hospital-del-rey"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C180",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sanroque",
+   "group": "houses",
+   "icon": "⛪",
+   "by": "José Guardiola Picó",
+   "uk": {
+    "name": "Каплиця Сан-Роке",
+    "title": "Ermita de San Roque, каплиця проти чуми",
+    "short": [
+     "Першу каплицю святого Роха, захисника від чуми, поставили тут 1559 року.",
+     "Він разом зі святим Миколаєм опікується містом, тож щоліта, у серпні, звідси до ратуші йде процесія."
+    ],
+    "long": [
+     "У шістдесятих роках дев’ятнадцятого століття склепіння ось-ось могло впасти. Каплицю розібрали, залишивши шість арок, а відбудував її архітектор Хосе Гуардіола Піко, на середньовічний лад.",
+     "Свято кварталу припадає на другий тиждень серпня: змагання з паельї просто на вулиці, оркестри й танці до ночі."
+    ],
+    "look": "Сусідній будинок, колишня школа 1900 року, вбраний так само, як каплиця: їх легко прийняти за одне ціле."
+   },
+   "en": {
+    "name": "San Roque chapel",
+    "title": "Ermita de San Roque, a chapel against the plague",
+    "short": [
+     "The first chapel of San Roque, the protector from the plague, was built here in 1559.",
+     "Together with Saint Nicholas he looks after the city, so every August a procession walks from here to the town hall."
+    ],
+    "long": [
+     "In the eighteen-sixties the vault was about to fall. The chapel was taken down, leaving six arches, and it was rebuilt by the architect José Guardiola Picó in a medieval manner.",
+     "The feast of the neighbourhood is in the second week of August: a paella contest right in the street, bands and dancing into the night."
+    ],
+    "look": "The house next door, a former school of 1900, is dressed like the chapel: it is easy to take them for one building."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Ermita de San Roque",
+     "url": "https://www.alicante.es/es/patrimonio-cultural/ermita-san-roque"
+    },
+    {
+     "title": "Alicante Turismo: San Roque festivities",
+     "url": "https://alicanteturismo.com/en/events/san-roque-festivities/"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C59 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sanroque.webp",
+    "credit": {
+     "author": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ermita_de_San_Roque,_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_91.JPG"
+    }
+   }
+  },
+  {
+   "id": "garrigos",
+   "group": "houses",
+   "icon": "💧",
+   "year": "1863",
+   "by": "Antonio Garrigós",
+   "uk": {
+    "name": "Колодязі Гарріґоса",
+    "title": "Pozos de Garrigós, дощ у скелі",
+    "short": [
+     "У скелі під замком вирубані величезні цистерни: сюди з гірських схилів збігав дощ.",
+     "Антоніо Гарріґос почав їх 1863 року, коли місту бракувало води."
+    ],
+    "long": [
+     "Дощ збирали з 54 тисяч квадратних метрів гори. Три зали вміщали 141, 275 і 425 тисяч літрів, найглибша найбільша. Воду розносили водоноси, а згодом продавали в крамниці на вулиці Майор.",
+     "1898 року до міста провели воду із Сакса, і цистерни залишилися без роботи. Відтоді вони були домівкою родини Гарріґос, сховищем від бомб на 600 людей, кінозалом і клубом. Тепер тут музей."
+    ],
+    "look": "У склепінні видно старі отвори: крізь них діставали воду й провітрювали цистерни.",
+    "legend": "Кажуть, одна з цистерн може бути значно старша, ще з мусульманських часів."
+   },
+   "en": {
+    "name": "Garrigós cisterns",
+    "title": "Pozos de Garrigós, rain inside the rock",
+    "short": [
+     "Huge cisterns are cut into the rock below the castle: the rain ran down here from the mountain slopes.",
+     "Antonio Garrigós began them in 1863, when the city was short of water."
+    ],
+    "long": [
+     "The rain was gathered from 54 thousand square metres of the mountain. Three halls held 141, 275 and 425 thousand litres, the innermost being the largest. Water carriers took it round the town, and later it was sold in a shop on Calle Mayor.",
+     "In 1898 water was piped to the city from Sax, and the cisterns were out of work. Since then they have been the home of the Garrigós family, a bomb shelter for 600 people, a cinema and a club. Now there is a museum here."
+    ],
+    "look": "In the vault you can see the old openings through which the water was drawn and the cisterns were aired.",
+    "legend": "They say one of the cisterns may be much older and go back to Muslim times."
+   },
+   "sources": [
+    {
+     "title": "Valencia Plaza: los aljibes que abastecieron Alicante en el XIX",
+     "url": "https://valenciaplaza.com/valenciaplaza/cien-mil-personas-descubren-los-aljibes-que-abastecieron-alicante-en-el-xix"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Pozos de Garrigós",
+     "url": "https://www.alicante.es/es/equipamientos/pozos-garrigos"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C69 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "institutojj",
+   "group": "houses",
+   "icon": "🎓",
+   "year": "1953",
+   "uk": {
+    "name": "Інститут Хорхе Хуана",
+    "title": "Instituto Jorge Juan і його сходи",
+    "short": [
+     "Цю школу заснували 1845 року, а сюди, на пагорб Тоссаль, вона переїхала 1953-го.",
+     "Кілька її учнів тепер стоять у місті пам’ятниками: Майсоннаве, Арнічес, Варела."
+    ],
+    "long": [
+     "Її відкрили 1 листопада 1845 року, і в першому класі було близько дев’яноста хлопців. Школа працювала в будинку Ла-Асеґурада, де тепер музей MACA. Перша учениця записалася аж 1908 року.",
+     "Старий будинок розсипався, і землю для нового подарував граф де Каса-Рохас. Ім’я мореплавця й ученого Хорхе Хуана школа носить із 1960 року."
+    ],
+    "look": "На сходах викладено герб міста з літерами A, L, L, A. Їх читають як давні імена Аліканте: Akra Leuka, Lucentum, Alicante."
+   },
+   "en": {
+    "name": "Jorge Juan school",
+    "title": "Instituto Jorge Juan and its stairs",
+    "short": [
+     "This school was founded in 1845 and moved here, to the Tossal hill, in 1953.",
+     "Some of its pupils now stand around the city as monuments: Maisonnave, Arniches, Varela."
+    ],
+    "long": [
+     "It opened on 1 November 1845, with about ninety boys in the first year. The school worked in the La Asegurada building, today’s MACA museum. The first girl did not enrol until 1908.",
+     "The old building was falling apart, and the land for a new one was a gift from the Count of Casa Rojas. The school has carried the name of the sailor and scientist Jorge Juan since 1960."
+    ],
+    "look": "The coat of arms of the city lies on the stairs with the letters A, L, L, A. They are read as the old names of Alicante: Akra Leuka, Lucentum, Alicante."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: la Medalla de la Ciudad al IES Jorge Juan",
+     "url": "https://www.alicante.es/es/node/28800"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: El escudo de Alicante",
+     "url": "https://www.alicante.es/es/contenidos/escudo-alicante"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C151",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "portalet",
+   "group": "houses",
+   "icon": "🏛️",
+   "year": "XVIII",
+   "uk": {
+    "name": "Палац Порталет",
+    "title": "Palau El Portalet, палац біля хвіртки",
+    "short": [
+     "Палац вісімнадцятого століття назвали на честь portalet, маленької брами в міському мурі.",
+     "Вулицею поруч до неї ходили люди, які прямували за мур, у монастир капуцинок."
+    ],
+    "long": [
+     "Тут жила родина Майсоннаве-О’Коннор, потім засідали республіканці й виходила їхня газета «La Federación», збиралося філармонічне товариство. Від 1900 до 1965 року тут містилося товариство торговців: воно й оздобило парадну залу.",
+     "Камінь для стін привезли з гори Серра-Гросса. Тепер тут виставка про сім найцікавіших будівель старого міста й колекція іспанських гітар."
+    ],
+    "look": "Уздовж фасаду тягнеться кам’яна стрічка: у листі ховаються обличчя."
+   },
+   "en": {
+    "name": "El Portalet Palace",
+    "title": "Palau El Portalet, the palace by the little gate",
+    "short": [
+     "This palace of the eighteenth century was named after the “portalet”, a little gate in the city wall.",
+     "The street beside it led there, and beyond the wall lay the convent of the Capuchin nuns."
+    ],
+    "long": [
+     "The Maisonnave-O’Connor family lived here, then the republicans met here and published their paper “La Federación”, and the philharmonic society gathered here. From 1900 to 1965 it was home to a society of merchants, who decorated the great hall.",
+     "The stone of the walls came from the Serra Grossa hill. Now it holds an exhibition about seven historic buildings of the old town and a collection of Spanish guitars."
+    ],
+    "look": "A stone band runs along the front: faces are hiding among the leaves."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Palacio El Portalet (tríptico)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/201906/palau-elportalet-triptico.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Palacio del Portalet",
+     "url": "https://www.alicante.es/es/node/11661"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C51 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/portalet.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_al_carrer_Llauradors_d%27Alacant.jpg"
+    }
+   }
+  },
+  {
+   "id": "salvetti",
+   "group": "houses",
+   "icon": "👑",
+   "year": "1887",
+   "uk": {
+    "name": "Палац Сальветті",
+    "title": "Palacio Salvetti, де ночував король",
+    "short": [
+     "Однієї лютневої ночі тут спав король Альфонсо Тринадцятий: він приїхав відкривати яхт-клуб.",
+     "А збудували дім 1887 року для італійського консула Артуро Сальветті."
+    ],
+    "long": [
+     "На згадку про ночівлю король подарував шпалери для зали зброї.",
+     "Потім тут працювали партійний осередок, бутик модельєра Ганнібала Лагуни й спільний офіс, а тепер у палаці квартири для гостей. Старі шибки міняти заборонено, тому сучасні поставили за ними."
+    ],
+    "look": "Варто порівняти палац із будинком 14 навпроти: той на тринадцять років молодший і значно ошатніший."
+   },
+   "en": {
+    "name": "Salvetti Palace",
+    "title": "Palacio Salvetti, where a king slept",
+    "short": [
+     "One February night King Alfonso XIII slept here: he had come to open the yacht club.",
+     "The house was built in 1887 for the Italian consul, Arturo Salvetti."
+    ],
+    "long": [
+     "In memory of that night the king gave the wallpaper for the arms room.",
+     "Later it held a party office, a boutique of the designer Hannibal Laguna and a shared office, and now there are flats for visitors. The old window panes may not be replaced, so the modern ones were fitted behind them."
+    ],
+    "look": "Compare the palace with number 14 across the street: that one is thirteen years younger and much more dressed up."
+   },
+   "sources": [
+    {
+     "title": "El Español: dormir en un palacio",
+     "url": "https://www.elespanol.com/alacant/economia/turisme/20230728/dormir-palacio-apartamentos-lujo-caros-alicante/782172072_0.html"
+    },
+    {
+     "title": "Alicante Plaza: El Palacio Salvetti renace",
+     "url": "https://alicanteplaza.es/el-palacio-salvetti-renace-convertido-en-unos-apartamentos-de-lujo-para-turistas"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C132 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C132",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c101-c150-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "adriatica",
+   "group": "houses",
+   "icon": "🚢",
+   "year": "1936",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Ла Адріатіка",
+    "title": "La Adriática, будинок-корабель",
+    "short": [
+     "Будинок 1936 року вигнутий, як борт корабля, а вікна тягнуться стрічками без видимої опори.",
+     "Його спроєктував Мігель Лопес: жодних завитків, самі лінії."
+    ],
+    "long": [
+     "Лопес народився у Валенсії, вивчився в Барселоні й так захоплювався новинками, що просив друзів надсилати йому поштою рекламу будівельних матеріалів. Після війни його на кілька років відсторонили від роботи в мерії.",
+     "Навпроти стоїть повна протилежність: Grupo Vitalicio 1943 року з вежею й прикрасами, наче нового стилю ніколи не було."
+    ],
+    "look": "Тут вигнуте все: стіни, поручні й навіть планки жалюзі повторюють одну й ту саму криву."
+   },
+   "en": {
+    "name": "La Adriática",
+    "title": "La Adriática, the house like a ship",
+    "short": [
+     "This house of 1936 is curved like the side of a ship, and its windows run in bands with no visible support.",
+     "It was designed by Miguel López: no scrolls, only lines."
+    ],
+    "long": [
+     "López was born in Valencia, studied in Barcelona and was so keen on novelties that he asked friends to post him advertisements for building materials. After the war he was kept out of his job at the town hall for several years.",
+     "Across the street stands its opposite: the Grupo Vitalicio of 1943 with a tower and ornaments, as if the new style had never existed."
+    ],
+    "look": "Everything bends here: the walls, the handrails and even the slats of the blinds follow the same curve."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: la trayectoria de Miguel López",
+     "url": "https://alicanteplaza.es/alicanteplaza/cultura/el-colegio-de-arquitectos-exhibe-en-el-mua-la-trayectoria-de-miguel-lopez"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C290",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/adriatica.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_La_Adri%C3%A1tica,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "galerias",
+   "group": "houses",
+   "icon": "🛍️",
+   "year": "1976",
+   "uk": {
+    "name": "Ґалеріас Пресіадос",
+    "title": "Galerías Preciados, універмаг-розвага",
+    "short": [
+     "23 квітня 1976 року тут відкрили універмаг «Galerías Preciados».",
+     "Сюди приходили, як на екскурсію: поїздити ескалатором, відчути кондиціонер і послухати платівки в навушниках."
+    ],
+    "long": [
+     "До того на цьому місці був кінотеатр «Чапі». У липні 1995 року універмаг проковтнув суперник, «El Corte Inglés», але люди досі кажуть «Корте Інглес, той, що Ґалеріас»."
+    ],
+    "look": "Вікон у будинку майже немає. Натомість пожежні сходи винесли назовні, і вони стали його прикрасою."
+   },
+   "en": {
+    "name": "Galerías Preciados",
+    "title": "Galerías Preciados, shopping as an outing",
+    "short": [
+     "On 23 April 1976 the department store “Galerías Preciados” opened here.",
+     "People came as if on an outing: to ride the escalators, feel the air conditioning and listen to records on headphones."
+    ],
+    "long": [
+     "Before that the Chapí cinema stood on this spot. In July 1995 the store was swallowed by its rival, “El Corte Inglés”, but people still say “the Corte Inglés of Galerías”."
+    ],
+    "look": "The building has almost no windows. The emergency stairs were put outside instead, and they became its ornament."
+   },
+   "sources": [
+    {
+     "title": "Diari Valencià: Fifty years of Galerías Preciados",
+     "url": "https://diarivalencia.cat/en/l-alacanti/alacant/fifty-years-of-galerias-preciados-a-new-way-of-shopping-in-alicante"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C321",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c301-c350-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/galerias.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Corte_Ingl%C3%A9s_de_Soto_(antiguo_Galer%C3%ADas_Preciados),_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "conservatorio",
+   "group": "houses",
+   "icon": "🎻",
+   "year": "1952",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Консерваторія",
+    "title": "Консерваторія, що була школою для сиріт",
+    "short": [
+     "Тепер тут учаться музики й танцю, а 1952 року це була школа для сиріт залізничників.",
+     "Від неї залишилося десять стінописів двох відомих художників міста."
+    ],
+    "long": [
+     "Гастон Кастельйо розписав їдальню тим, що радує дітей: сніданки, полуденки, квіти. Мануель Баеса населив ангелами актову залу й каплицю. 2018 року розписи почали реставрувати."
+    ],
+    "look": "Прикрас на фасаді немає зовсім, палацом його роблять величезні вікна-арки."
+   },
+   "en": {
+    "name": "Conservatoire",
+    "title": "The conservatoire that was a school for orphans",
+    "short": [
+     "Now music and dance are taught here, but in 1952 it was a school for the orphans of railway workers.",
+     "Ten murals by two well-known painters of the city remain from that time."
+    ],
+    "long": [
+     "Gastón Castelló painted the dining room with things children like: breakfasts, snacks, flowers. Manuel Baeza filled the assembly hall and the chapel with angels. The restoration of the murals began in 2018."
+    ],
+    "look": "There is no ornament on the front at all; it is the huge arched windows that make it look like a palace."
+   },
+   "sources": [
+    {
+     "title": "Valencia Plaza: la restauración de los murales de Castelló y Baeza",
+     "url": "https://valenciaplaza.com/arte-museos-fotografia-valencia-comunitat-valenciana/comienza-la-restauracion-de-los-murales-de-castello-y-baeza-en-alicante"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C255 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "misericordia",
+   "group": "houses",
+   "icon": "⛪",
+   "year": "1952",
+   "by": "Antonio Serrano Peral",
+   "uk": {
+    "name": "Церква Місерікордія",
+    "title": "Nuestra Señora de la Misericordia",
+    "short": [
+     "Перша церква стояла тут ще 1735 року, а цю відкрили в травні 1952-го.",
+     "Назва означає «милосердя»: поруч був дім, де годували й прихищали бідних."
+    ],
+    "long": [
+     "2011 року тут коронували статую Діви Надії, а почесною хрещеною була королева Софія."
+    ],
+    "look": "Над дахом видно купол, а на фасаді маленьку вежу із дзвонами."
+   },
+   "en": {
+    "name": "Misericordia church",
+    "title": "Nuestra Señora de la Misericordia",
+    "short": [
+     "The first church stood here back in 1735, and this one opened in May 1952.",
+     "The name means “mercy”: next to it was a house where the poor were fed and sheltered."
+    ],
+    "long": [
+     "In 2011 the statue of the Virgin of Hope was crowned here, with Queen Sofía as its honorary godmother."
+    ],
+    "look": "You can see a dome above the roof and a small tower with bells on the front."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Ni bombas ni invasión",
+     "url": "https://alicanteplaza.es/alicanteplaza/ni-bombas-ni-invasion-resiste-para-sus-vecinos"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C73 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/misericordia.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_de_la_mare_de_D%C3%A9u_de_la_Miseric%C3%B2rdia_d%27Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "montaneta",
+   "group": "sights",
+   "icon": "⛰️",
+   "uk": {
+    "name": "Площа Монтаньєта",
+    "title": "Plaza de la Montañeta, площа, що була горою",
+    "short": [
+     "Montañeta означає «гірка», і тут справді був пагорб заввишки близько двадцяти метрів.",
+     "На ньому стояли сторожова вежа й вітряк: його збудували під час війни з Наполеоном, щоб місто мало борошно."
+    ],
+    "long": [
+     "Жорна для вітряка губернатор забрав у мельника Хуана Ровіри. Той судився роками й навіть перестав платити податки, аж поки 31 грудня 1815 року мер не наказав повернути камені під загрозою штрафу у двісті дукатів.",
+     "Орендар утік звідти за рік, 1848-го млин ніхто не захотів купити, а 1867-го місто попросило знести руїну. Тепер навколо площі державні установи."
+    ],
+    "look": "Податкова служба вбрана, як італійський палац епохи Відродження, хоча їй немає й ста років."
+   },
+   "en": {
+    "name": "Montañeta Square",
+    "title": "Plaza de la Montañeta, a square that was a hill",
+    "short": [
+     "Montañeta means “little mountain”, and there really was a hill here, about twenty metres high.",
+     "A watchtower and a windmill stood on it: the mill was built during the war with Napoleon so that the city had flour."
+    ],
+    "long": [
+     "The governor took the millstones from a miller called Juan Rovira. He complained for years and even stopped paying taxes, until on 31 December 1815 the mayor ordered the stones to be returned under a fine of two hundred ducats.",
+     "The tenant left after a year, in 1848 nobody wanted to buy the mill, and in 1867 the city asked for the ruin to be pulled down. Now there are government offices around the square."
+    ],
+    "look": "The tax office is dressed like an Italian Renaissance palace, though it is less than a hundred years old."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Un molino en la Montañeta",
+     "url": "https://alicanteplaza.es/alicanteplaza/un-molino-en-la-montaneta"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C536",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c501-c550-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/montaneta.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Servicio_Provincial_de_Costas,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "estudiotel",
+   "group": "houses",
+   "icon": "🏙️",
+   "year": "1962",
+   "by": "Francisco Muñoz Llorens",
+   "uk": {
+    "name": "Вежа «Естудіотель»",
+    "title": "Estudiotel, найвищий будинок міста",
+    "short": [
+     "Це найвищий будинок Аліканте: 117 метрів і 35 поверхів.",
+     "Його закінчили 1962 року за проєктом Франсіско Муньйоса Льоренса, а люди звуть вежу ще й «Ріскаль»."
+    ],
+    "long": [
+     "Усередині є готель на 78 номерів."
+    ],
+    "look": "На південному боці поручні балконів складаються у великий геометричний візерунок."
+   },
+   "en": {
+    "name": "Estudiotel tower",
+    "title": "Estudiotel, the tallest building in the city",
+    "short": [
+     "This is the tallest building in Alicante: 117 metres and 35 floors.",
+     "It was finished in 1962 to a design by Francisco Muñoz Llorens, and people also call the tower “Riscal”."
+    ],
+    "long": [
+     "There is a hotel with 78 rooms inside."
+    ],
+    "look": "On the south side the parapets of the balconies form a large geometric pattern."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Estudiotel Alicante",
+     "url": "https://en.wikipedia.org/wiki/Estudiotel_Alicante"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/estudiotel.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_Riscal_i_subdelegaci%C3%B3,_Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "auxiliadora",
+   "group": "houses",
+   "icon": "⛪",
+   "year": "1914",
+   "by": "Juan Vicente Santafé",
+   "uk": {
+    "name": "Марія Ауксіліадора",
+    "title": "María Auxiliadora, церква зі скринькою в стіні",
+    "short": [
+     "22 лютого 1911 року мер поклав перший камінь цієї церкви, а в нього сховали металеву скриньку для нащадків.",
+     "У ній лежить тодішня газета «La Voz de Alicante», монети й медалі."
+    ],
+    "long": [
+     "Архітектор Хуан Вісенте Сантафе, автор кінотеатру «Ідеаль», працював безплатно. Церкву освятили 14 лютого 1914 року, а наступного дня на процесію вийшло близько двадцяти тисяч людей.",
+     "У травні 1931 року, коли в Іспанії палили церкви, тут знищили вівтар. Храм відбудували близько 1940 року."
+    ],
+    "look": "Усі двері й вікна тут закруглені, а фасад увінчаний кам’яною балюстрадою."
+   },
+   "en": {
+    "name": "María Auxiliadora",
+    "title": "María Auxiliadora, the church with a box in its wall",
+    "short": [
+     "On 22 February 1911 the mayor laid the first stone of this church, with a metal box for posterity hidden in it.",
+     "Inside are a newspaper of the day, “La Voz de Alicante”, coins and medals."
+    ],
+    "long": [
+     "The architect Juan Vicente Santafé, who also designed the Ideal cinema, worked for free. The church was blessed on 14 February 1914, and the next day about twenty thousand people came out for the procession.",
+     "In May 1931, when churches were burning across Spain, the altar was destroyed here. The church was rebuilt around 1940."
+    ],
+    "look": "All the doors and windows here are rounded, and a balustrade crowns the front."
+   },
+   "sources": [
+    {
+     "title": "La obra salesiana en la ciudad de Alicante",
+     "url": "https://salesian.online/wp-content/uploads/2024/02/La-obra-salesiana-en-la-ciudad-de-AlicanteLETTO.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C71 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/auxiliadora.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Mar%C3%ADa_Auxiliadora,_Alicante.jpg"
+    }
+   }
+  },
+  {
+   "id": "portalelche",
+   "group": "sights",
+   "icon": "🌳",
+   "uk": {
+    "name": "Портал-де-Ельче",
+    "title": "Plaza del Portal de Elche, брама на Ельче",
+    "short": [
+     "Тут стояла брама в міському мурі, і від неї починалася дорога на місто Ельче.",
+     "На цій площі колись вішали злочинців, тож мер Майсоннаве посадив тут дерево свободи, щоб про неї пам’ятали інше."
+    ],
+    "long": [
+     "Браму поставили 1558 року, а мур знесли 1821-го, і площа злилася з Рамблою. Назву вона міняла, щойно мінялася влада: площа Конституції, Фернандо Сьомого, знову Конституції, генерала Франко.",
+     "Кіоск посередині копія: старий розібрали 1975 року."
+    ],
+    "look": "Чотири велетні навколо кіоска це фікуси. Їхні стовбури внизу понад метр завширшки."
+   },
+   "en": {
+    "name": "Portal de Elche",
+    "title": "Plaza del Portal de Elche, the gate to Elche",
+    "short": [
+     "A gate in the city wall stood here, and the road to the town of Elche began at it.",
+     "Criminals used to be hanged in this square, so Mayor Maisonnave planted a tree of liberty here to give it a better memory."
+    ],
+    "long": [
+     "The gate was put up in 1558, the wall was pulled down in 1821, and the square became one with the Rambla. Its name changed with every government: Constitution Square, Ferdinand VII, Constitution again, General Franco.",
+     "The kiosk in the middle is a copy: the old one was taken down in 1975."
+    ],
+    "look": "The four giants around the kiosk are fig trees. Their trunks are over a metre wide at the base."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: El árbol de la libertad",
+     "url": "https://alicanteplaza.es/alicanteplaza/el-arbol-de-la-libertad"
+    },
+    {
+     "title": "Murcia Today: Plaza El Portal de Elche",
+     "url": "https://murciatoday.com/plaza-el-portal-de-elche-in-alicante-city_1575362-a.html"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C292",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "santisimafaz",
+   "group": "sights",
+   "icon": "✝️",
+   "uk": {
+    "name": "Площа Сантісіма-Фас",
+    "title": "Plaza de la Santísima Faz",
+    "short": [
+     "Площа названа на честь Санта-Фас, тканини, на якій, за переказом, залишилося обличчя Христа.",
+     "Навесні до монастиря, де вона зберігається, пішки йдуть близько трьохсот тисяч людей."
+    ],
+    "long": [
+     "Паломництво буває щороку, на другий четвер після Великодня: вісім кілометрів від собору Святого Миколая, з довгими очеретинами й гілочками розмарину в руках. Дорогою пригощають вином і анісовим печивом."
+    ],
+    "look": "На фонтані викарбуване те саме обличчя, а навпроти стоїть хрест із керамічною картиною.",
+    "legend": "Розповідають, що 17 березня 1489 року, під час тяжкої посухи, реліквію несли в процесії, і з правого ока на тканині скотилася сльоза. А невдовзі пішов дощ."
+   },
+   "en": {
+    "name": "Santísima Faz Square",
+    "title": "Plaza de la Santísima Faz",
+    "short": [
+     "The square is named after the Santa Faz, a cloth that is said to bear the face of Christ.",
+     "Every spring about three hundred thousand people walk to the monastery where it is kept."
+    ],
+    "long": [
+     "The pilgrimage is held every year on the second Thursday after Easter: eight kilometres from the cathedral of San Nicolás, with long canes and sprigs of rosemary in hand. On the way people are treated to wine and aniseed rolls."
+    ],
+    "look": "The same face is carved on the fountain, and opposite stands a cross with a ceramic picture.",
+    "legend": "They say that on 17 March 1489, during a terrible drought, the relic was carried in a procession, and a tear rolled down from the right eye on the cloth. Soon afterwards it began to rain."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Romería al Monasterio de la Santa Faz",
+     "url": "https://www.alicante.es/es/contenidos/romeria-al-monasterio-santa-faz"
+    },
+    {
+     "title": "Alicante Plaza: Breve resumen de la historia de la Santa Faz",
+     "url": "https://alicanteplaza.es/alicanteplaza/breve-resumen-de-la-historia-de-la-santa-faz-de-alicante"
+    },
+    {
+     "title": "Murcia Today: La Plaza de la Santísima Faz",
+     "url": "https://m.murciatoday.com/la-plaza-de-la-santísima-faz-in-alicante_1575335-a.html"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/santisimafaz.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_a_la_pla%C3%A7a_de_la_Sant%C3%ADsima_Fa%C3%A7,_1,_Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "plazaayuntamiento",
+   "group": "sights",
+   "icon": "🏛️",
+   "year": "1944",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Площа ратуші",
+    "title": "Plaza del Ayuntamiento, площа після вибуху",
+    "short": [
+     "Ця простора площа з’явилася після біди: 31 липня 1943 року поруч вибухнула зброярська крамниця «El Gato».",
+     "Загинули сімнадцять людей, серед них пожежники й поліцейські."
+    ],
+    "long": [
+     "Вибух і пожежа пошкодили сусідні будинки, а старий Морський консулат довелося знести. У серпні 1944 року мерія схвалила проєкт нової площі: рівний прямокутник з аркадами."
+    ],
+    "look": "На одному з несправжніх каменів фасаду архітектори залишили підпис: López y Muñoz. Знайти його нелегко, зате приємно."
+   },
+   "en": {
+    "name": "Town Hall Square",
+    "title": "Plaza del Ayuntamiento, a square after an explosion",
+    "short": [
+     "This wide square was born of a disaster: on 31 July 1943 the gunsmith’s shop “El Gato” exploded nearby.",
+     "Seventeen people were killed, firefighters and policemen among them."
+    ],
+    "long": [
+     "The blast and the fire damaged the houses around, and the old Consulate of the Sea had to be pulled down. In August 1944 the town hall approved the plan of a new square: an even rectangle with arcades."
+    ],
+    "look": "The architects left their signature on one of the imitation stones of the front: López y Muñoz. It is hard to find, and a pleasure to spot."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: La plaza que pudo ser y no fue",
+     "url": "https://alicanteplaza.es/alicanteplaza/la-plaza-que-pudo-ser-y-no-fue"
+    },
+    {
+     "title": "Alicante Plaza: La gran plaza del Ayuntamiento que nunca se hizo",
+     "url": "https://alicanteplaza.es/alicanteplaza/la-gran-plaza-del-ayuntamiento-que-nunca-se-hizo"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/plazaayuntamiento.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Plaza_del_Ayuntamiento_1.jpg"
+    }
+   }
+  },
+  {
+   "id": "telefonos",
+   "group": "old",
+   "icon": "☎️",
+   "minor": true,
+   "year": "1931",
+   "by": "Ignacio de Cárdenas, Paulino Payá",
+   "uk": {
+    "name": "Телефонна станція",
+    "title": "Central de Teléfonos",
+    "short": [
+     "Телефонну станцію відкрили 1931 року, за два тижні до того, як Іспанія стала республікою.",
+     "Це перша будівля міста з каркасом із залізобетону."
+    ],
+    "long": [
+     "Її автор, Ігнасіо де Карденас, збудував і славетну вежу телефонної компанії на Гран-Віа в Мадриді. Перший проєкт для Аліканте був дуже сучасний, але збудували звичніший, у місцевому смаку."
+    ],
+    "look": "Двері тут головні герої: вони стоять не посередині, і весь фасад через це несиметричний."
+   },
+   "en": {
+    "name": "Telephone exchange",
+    "title": "Central de Teléfonos",
+    "short": [
+     "The telephone exchange opened in 1931, two weeks before Spain became a republic.",
+     "It is the first building in the city with a frame of reinforced concrete."
+    ],
+    "long": [
+     "Its author, Ignacio de Cárdenas, also built the famous telephone company tower on the Gran Vía in Madrid. The first design for Alicante was very modern, but a more familiar one, to the local taste, was built."
+    ],
+    "look": "The door is the hero here: it is not in the middle, and that makes the whole front asymmetrical."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C240",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    },
+    {
+     "title": "Wikimedia Commons: Edificio Central de Teléfonos, Alicante",
+     "url": "https://commons.wikimedia.org/wiki/File:Edificio_Central_de_Tel%C3%A9fonos,_Alicante.jpg"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/telefonos.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Central_de_Tel%C3%A9fonos,_Alicante.jpg"
+    }
+   }
+  },
+  {
+   "id": "constitucion14",
+   "group": "old",
+   "icon": "🌀",
+   "minor": true,
+   "year": "1930",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Едіфісіо Альберола",
+    "title": "Edificio Alberola, колони із завитком",
+    "short": [
+     "Його будували з 1924 до 1930 року для заможних родин, і автором був Хуан Відаль.",
+     "Кручені колони архітектор запозичив у старих пам’яток міста."
+    ],
+    "long": [],
+    "look": "Засклені виступи по краях фасаду це їдальні: звідти найкраще видно, що діється на вулиці."
+   },
+   "en": {
+    "name": "Edificio Alberola",
+    "title": "Edificio Alberola, columns with a twist",
+    "short": [
+     "It was built from 1924 to 1930 for wealthy families, and its author was Juan Vidal.",
+     "The architect borrowed the twisted columns from the old monuments of the city."
+    ],
+    "long": [],
+    "look": "The glazed bays at the ends of the front are dining rooms: the best place to see what is going on in the street."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C241",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    },
+    {
+     "title": "Wikimedia Commons: Edificio Alberola, Alicante",
+     "url": "https://commons.wikimedia.org/wiki/File:Edificio_Alberola,_Alicante_01.jpg"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/constitucion14.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Alberola,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "bancocentral",
+   "group": "old",
+   "icon": "🏦",
+   "minor": true,
+   "year": "1949",
+   "by": "Luis de Sala y María",
+   "uk": {
+    "name": "Банко Сентраль",
+    "title": "Banco Central",
+    "short": [
+     "Банк 1949 року вбрали, як античний храм: такому хочеться довірити гроші.",
+     "Спроєктували його в Мадриді, як і майже всі великі банки країни."
+    ],
+    "long": [],
+    "look": "Угорі колон кам’яні завитки: це іонічний ордер, якому понад дві з половиною тисячі років."
+   },
+   "en": {
+    "name": "Banco Central",
+    "title": "Banco Central",
+    "short": [
+     "This bank of 1949 was dressed up as an ancient temple: just the sort of place to trust with money.",
+     "It was designed in Madrid, like nearly all the big banks of the country."
+    ],
+    "long": [],
+    "look": "There are stone scrolls at the top of the columns: this is the Ionic order, more than two and a half thousand years old."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C226",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/bancocentral.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_del_Banco_Central,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "gobiernomilitar",
+   "group": "old",
+   "icon": "⚔️",
+   "minor": true,
+   "year": "1932",
+   "by": "José Mendizábal Brunet",
+   "uk": {
+    "name": "Військове управління",
+    "title": "Gobierno Militar",
+    "short": [
+     "Цей палац звели військові для військових: проєкт 1927 року зробив інженер Хосе Мендісабаль Брунет.",
+     "До того тут була кавалерійська казарма, її знесли 1922 року."
+    ],
+    "long": [
+     "Прикраси та дах із сланцю нагадують Париж, а не Аліканте. 2004 року будинок розширили, і тепер це квартири."
+    ],
+    "look": "Угорі, у трикутнику над балконом, зберігся герб."
+   },
+   "en": {
+    "name": "Military headquarters",
+    "title": "Gobierno Militar",
+    "short": [
+     "The military built this palace for the military: engineer José Mendizábal Brunet designed it in 1927.",
+     "Before that a cavalry barracks stood here; it was pulled down in 1922."
+    ],
+    "long": [
+     "The ornaments and the slate dome bring Paris to mind rather than Alicante. In 2004 the building was enlarged, and now it is made up of flats."
+    ],
+    "look": "High up, in the pediment above the balcony, the coat of arms has survived."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C225",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/gobiernomilitar.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Gobierno_Militar,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "vitalicio",
+   "group": "old",
+   "icon": "🎩",
+   "minor": true,
+   "year": "1943",
+   "by": "Juan Vidal, Julio Ruiz Olmos",
+   "uk": {
+    "name": "Ґрупо Віталісіо",
+    "title": "Grupo Vitalicio, відповідь сусідові",
+    "short": [
+     "1943 року Хуан Відаль повернувся до веж і завитків, хоча навпроти вже сім років стояла гладенька «Адріатіка».",
+     "Так на одній вулиці зустрілися дві моди, які терпіти не могли одна одну."
+    ],
+    "long": [],
+    "look": "Вежа має два поверхи й вигинається всередину, наче талія."
+   },
+   "en": {
+    "name": "Grupo Vitalicio",
+    "title": "Grupo Vitalicio, an answer to the neighbour",
+    "short": [
+     "In 1943 Juan Vidal went back to towers and scrolls, although the smooth “Adriática” had stood opposite for seven years.",
+     "So two fashions that could not stand each other met in one street."
+    ],
+    "long": [],
+    "look": "The tower is two floors high and curves inwards like a waist."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C534",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c501-c550-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/vitalicio.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Grupo_Vitalicio,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "roig",
+   "group": "old",
+   "icon": "🧊",
+   "minor": true,
+   "year": "1936",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Едіфісіо Ройґ",
+    "title": "Edificio Roig, коробка й циліндр",
+    "short": [
+     "Мігель Лопес склав цей будинок 1936 року з двох фігур, коробки й циліндра.",
+     "Вулицю поруч прорубала через старі квартали республіканська мерія."
+    ],
+    "long": [],
+    "look": "Жодної прикраси, тільки поручні з металевих трубок. Смуги вікон чергуються зі смугами стін, і здається, ніби будинок нічого не важить."
+   },
+   "en": {
+    "name": "Edificio Roig",
+    "title": "Edificio Roig, a box and a cylinder",
+    "short": [
+     "Miguel López put this house of 1936 together from two shapes, a box and a cylinder.",
+     "The street beside it was cut through the old blocks by the republican town hall."
+    ],
+    "long": [],
+    "look": "No ornament, only handrails of metal tube. Bands of windows alternate with bands of wall, and the house seems to weigh nothing."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C520",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c501-c550-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/roig.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Roig,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "caturla",
+   "group": "old",
+   "icon": "🚪",
+   "minor": true,
+   "year": "1940",
+   "uk": {
+    "name": "Едіфісіо Катурла",
+    "title": "Edificio Caturla",
+    "short": [
+     "Гладкий кам’яний будинок 1940 року майже не має прикрас: тоді це вважали останнім словом моди.",
+     "Уся розкіш дісталася дерев’яним вхідним дверям, їх згадує навіть міська охоронна картка."
+    ],
+    "long": [],
+    "look": "Двері на головному фасаді, з боку Рамбли."
+   },
+   "en": {
+    "name": "Edificio Caturla",
+    "title": "Edificio Caturla",
+    "short": [
+     "This smooth stone house of 1940 has hardly any ornament: at the time that was the latest fashion.",
+     "All the luxury went to the wooden front door, which even the city’s protection record mentions."
+    ],
+    "long": [],
+    "look": "The door is on the main front, on the Rambla side."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C271",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/caturla.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Caturla,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "bancopopular",
+   "group": "old",
+   "icon": "📏",
+   "minor": true,
+   "year": "1902",
+   "by": "Nadal Cantó",
+   "uk": {
+    "name": "Банко Популар",
+    "title": "Banco Popular",
+    "short": [
+     "Цей будинок стоїть на Рамблі з 1902 року, і його половинки дзеркально однакові.",
+     "Архітектор Надаль Канто не любив випадковостей: кожне вікно має свою пару."
+    ],
+    "long": [],
+    "look": "Що вище, то менший балкон, а на останньому поверсі їх немає зовсім."
+   },
+   "en": {
+    "name": "Banco Popular",
+    "title": "Banco Popular",
+    "short": [
+     "This house has stood on the Rambla since 1902, and its two halves mirror each other.",
+     "The architect Nadal Cantó left nothing to chance: every window has its pair."
+    ],
+    "long": [],
+    "look": "The higher the floor, the smaller the balcony, and on the top floor there are none at all."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C46 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "roma",
+   "group": "old",
+   "icon": "🧱",
+   "minor": true,
+   "year": "1942",
+   "uk": {
+    "name": "Едіфісіо Рома",
+    "title": "Edificio Ciudad de Roma",
+    "short": [
+     "Під гладкою штукатуркою цього будинку 1942 року ховається залізний каркас.",
+     "Балкони обох фасадів загинаються до рогу, але на самому розі зникають, щоб видно було стіну від землі до даху."
+    ],
+    "long": [],
+    "look": "Поручні тут зі звичайних залізних труб, як на пароплаві."
+   },
+   "en": {
+    "name": "Edificio Roma",
+    "title": "Edificio Ciudad de Roma",
+    "short": [
+     "An iron frame hides under the smooth plaster of this house of 1942.",
+     "The balconies of both fronts fold towards the corner but vanish at the corner itself, so that the wall can be seen from the ground to the roof."
+    ],
+    "long": [],
+    "look": "The handrails are plain iron tubes, like on a steamship."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C149 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/roma.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Roma,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "marimon",
+   "group": "old",
+   "icon": "🔭",
+   "minor": true,
+   "year": "1940",
+   "by": "Juan Vidal, Julio Ruiz Olmos",
+   "uk": {
+    "name": "Едіфісіо Марімон",
+    "title": "Edificio Marimón",
+    "short": [
+     "Будинок 1940 року замовив Еварісто Марімон Лопес, а знають його ще як будинок страхової компанії «Seguros Bilbao».",
+     "Проєктували його Хуан Відаль і Хуліо Руїс Ольмос."
+    ],
+    "long": [],
+    "look": "Кутову кімнату засклили по колу: Рамблу звідти видно в обидва боки."
+   },
+   "en": {
+    "name": "Edificio Marimón",
+    "title": "Edificio Marimón",
+    "short": [
+     "This house of 1940 was ordered by Evaristo Marimón López, and it is also known by the name of the insurance company “Seguros Bilbao”.",
+     "It was designed by Juan Vidal and Julio Ruiz Olmos."
+    ],
+    "long": [],
+    "look": "The corner room is glazed all the way round: from there you can see the Rambla both ways."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C143 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    },
+    {
+     "title": "Wikimedia Commons: Edificio Marimón, Alicante",
+     "url": "https://commons.wikimedia.org/wiki/File:Edificio_Marim%C3%B3n,_Alicante_01.jpg"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/marimon.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Marim%C3%B3n,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "fenix",
+   "group": "old",
+   "icon": "🔥",
+   "minor": true,
+   "uk": {
+    "name": "Ла Уніон-і-ель-Фенікс",
+    "title": "La Unión y el Fénix",
+    "short": [
+     "У цьому будинку на десять поверхів прикрашені тільки два останні: унизу все гладеньке, нагорі бал.",
+     "Назва дісталася від страхової компанії «Союз і Фенікс»."
+    ],
+    "long": [],
+    "look": "На самому вершечку купол, а навколо нього тераси, щоб було видно круглі роги."
+   },
+   "en": {
+    "name": "La Unión y el Fénix",
+    "title": "La Unión y el Fénix",
+    "short": [
+     "Only the top two of the ten floors are decorated: everything is smooth below, and there is a ball on top.",
+     "The name comes from an insurance company, “The Union and the Phoenix”."
+    ],
+    "long": [],
+    "look": "There is a dome at the very top, with terraces around it that show off the rounded corners."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C146 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/fenix.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_La_Uni%C3%B3n_y_el_F%C3%A9nix,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "banesto",
+   "group": "old",
+   "icon": "🗝️",
+   "minor": true,
+   "uk": {
+    "name": "Банесто",
+    "title": "Banco Español de Crédito",
+    "short": [
+     "Банк узяв собі найкраще місце: ріг Рамбли й площі Портал-де-Ельче, і вхід зробив просто на розі.",
+     "Прикрасили його на старовинний іспанський лад, хоча був він зовсім новий."
+    ],
+    "long": [],
+    "look": "Кутова частина трохи вища за решту, і майже всі прикраси зібрані на ній."
+   },
+   "en": {
+    "name": "Banesto",
+    "title": "Banco Español de Crédito",
+    "short": [
+     "The bank took the best spot: the corner of the Rambla and the Portal de Elche, and put its entrance right on the corner.",
+     "It was dressed in an old Spanish style, although it was quite new."
+    ],
+    "long": [],
+    "look": "The corner is a little taller than the rest, and nearly all the ornament is gathered on it."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C195",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/banesto.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_del_Banco_Espa%C3%B1ol_de_Cr%C3%A9dito,_Alicante_02.jpg"
+    }
+   }
+  },
+  {
+   "id": "camposcarrera",
+   "group": "old",
+   "icon": "🪟",
+   "minor": true,
+   "year": "1901",
+   "by": "Enrique Sánchez Sedeño",
+   "uk": {
+    "name": "Кампос Каррера",
+    "title": "Casa Campos Carrera",
+    "short": [
+     "1901 року Енріке Санчес Седеньйо зібрав фасад із каменю різних кольорів, гладкого й шорсткого.",
+     "Сусід у будинку поважний: собор Святого Миколая."
+    ],
+    "long": [],
+    "look": "Вікна на балконах стоять парами, а над входом фасад виростає вище за дах."
+   },
+   "en": {
+    "name": "Campos Carrera",
+    "title": "Casa Campos Carrera",
+    "short": [
+     "In 1901 Enrique Sánchez Sedeño put the front together from stone of different colours, smooth and rough.",
+     "The house has a grand neighbour: the cathedral of San Nicolás."
+    ],
+    "long": [],
+    "look": "The balcony windows stand in pairs, and above the entrance the front rises higher than the roof."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C47 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/camposcarrera.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alacant,_casa_Campos_Carrera.JPG"
+    }
+   }
+  },
+  {
+   "id": "palaciodie",
+   "group": "old",
+   "icon": "🛎️",
+   "minor": true,
+   "uk": {
+    "name": "Палац де Діе",
+    "title": "Palacio de Die",
+    "short": [
+     "Старий палац із пісковику за собором тепер готель, і пускають туди тільки дорослих.",
+     "Відкрили його 2017 року, хоча роботи двічі зупинялися."
+    ],
+    "long": [],
+    "look": "Знизу балкони викладені плиткою: її видно, якщо стати просто під ними."
+   },
+   "en": {
+    "name": "Palacio de Die",
+    "title": "Palacio de Die",
+    "short": [
+     "The old sandstone palace behind the cathedral is a hotel now, and only adults are allowed.",
+     "It opened in 2017, although the works had stopped twice."
+    ],
+    "long": [],
+    "look": "The balconies are tiled underneath: you can see it if you stand right below them."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: hotel boutique en el Palacio de Die",
+     "url": "https://alicanteplaza.es/los-castillo-refuerzan-la-oferta-del-centro-con-el-estreno-de-su-hotel-boutique-en-el-palacio-de-die"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C52 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "monges",
+   "group": "old",
+   "icon": "🛏️",
+   "minor": true,
+   "year": "1912",
+   "uk": {
+    "name": "Лес Монжес",
+    "title": "Les Monges Palace",
+    "short": [
+     "У цьому будинку 1912 року є готель, який почався з чотирьох кімнат під назвою «Casa Peter».",
+     "Теперішня назва від вулиці Монахинь, на якій він стоїть."
+    ],
+    "long": [],
+    "look": "Балкони загинаються до круглого рогу й зупиняються перед ним."
+   },
+   "en": {
+    "name": "Les Monges",
+    "title": "Les Monges Palace",
+    "short": [
+     "This house of 1912 is home to a hotel that began with four rooms under the name of “Casa Peter”.",
+     "Its present name comes from the street of the Nuns where it stands."
+    ],
+    "long": [],
+    "look": "The balconies fold towards the rounded corner and stop just before it."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: el hotel boutique Les Monges",
+     "url": "https://alicanteplaza.es/el-hotel-boutique-les-monges-de-alicante-en-venta-picazo-se-jubila-sin-relevo-generacional"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C150 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/monges.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Hostal_Les_Monges_Palace_2.jpg"
+    }
+   }
+  },
+  {
+   "id": "altamira9",
+   "group": "old",
+   "icon": "🏛️",
+   "minor": true,
+   "by": "Antonio Ripoll",
+   "uk": {
+    "name": "Дім на Альтаміри, 9",
+    "title": "Calle Rafael Altamira, 9",
+    "short": [
+     "Дім середини дев’ятнадцятого століття вийшов на крок уперед, і сусіди стоять наче позаду нього.",
+     "Архітектор Антоніо Ріполь любив античність: спокій, рівні ряди й нічого зайвого."
+    ],
+    "long": [],
+    "look": "По краях фасаду парами стоять пілястри: пласкі колони із завитками вгорі."
+   },
+   "en": {
+    "name": "9 Calle Altamira",
+    "title": "Calle Rafael Altamira, 9",
+    "short": [
+     "This house of the middle of the nineteenth century took a step forward, and its neighbours seem to stand behind it.",
+     "The architect Antonio Ripoll loved antiquity: calm, even rows and nothing superfluous."
+    ],
+    "long": [],
+    "look": "Pairs of pilasters, flat columns with scrolls at the top, stand at both ends of the front."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C144 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/altamira9.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_al_carrer_Rafael_Altamira,_9,_Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "castanos14",
+   "group": "old",
+   "icon": "🖋️",
+   "minor": true,
+   "year": "1900",
+   "by": "Enrique Sánchez Sedeño",
+   "uk": {
+    "name": "Дім на Кастаньйос, 14",
+    "title": "Calle Castaños, 14",
+    "short": [
+     "1900 року господарі вже рахували гроші: поверхів тут більше, ніж у палаці Сальветті навпроти, бо квартири здавали.",
+     "Зате архітектор Санчес Седеньйо не пошкодував прикрас."
+    ],
+    "long": [],
+    "look": "На камені фасаду вирізані справжні малюнки: їх помічаєш, лише коли зупинишся."
+   },
+   "en": {
+    "name": "14 Calle Castaños",
+    "title": "Calle Castaños, 14",
+    "short": [
+     "By 1900 owners were counting their money: there are more floors here than in the Salvetti Palace opposite, because flats were let.",
+     "But the architect Sánchez Sedeño was generous with the ornament."
+    ],
+    "long": [],
+    "look": "Real drawings are carved into the stone of the front: you only notice them when you stop."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C122 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "montahud",
+   "group": "old",
+   "icon": "⚓",
+   "minor": true,
+   "year": "1941",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Едіфісіо Монтауд",
+    "title": "Edificio Montahud, круглі віконця",
+    "short": [
+     "У цьому будинку 1941 року є ілюмінатори, як на кораблі: Мігель Лопес їх обожнював.",
+     "А дах увінчує бетонна пергола, ніби верхня палуба."
+    ],
+    "long": [],
+    "look": "Круглі віконця сховалися по боках, під самим дахом."
+   },
+   "en": {
+    "name": "Edificio Montahud",
+    "title": "Edificio Montahud, round windows",
+    "short": [
+     "This house of 1941 has portholes like a ship: Miguel López adored them.",
+     "And a concrete pergola crowns the roof like an upper deck."
+    ],
+    "long": [],
+    "look": "The round windows are tucked away at the sides, right under the roof."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C239",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/montahud.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Montahud,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "edificiobardin",
+   "group": "old",
+   "icon": "🥐",
+   "minor": true,
+   "year": "1926",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Едіфісіо Бардін",
+    "title": "Edificio Bardín, дім консула",
+    "short": [
+     "Його збудував 1926 року французький консул Бардін, по одній великій квартирі на поверх.",
+     "Знавці пишуть: в Алької тоді озиралися на каталонців, у Денії на англійців, а в Аліканте на французів."
+    ],
+    "long": [
+     "Для прислуги тут були окремі сходи. А колони й фронтони Хуан Відаль позичив в античності."
+    ],
+    "look": "Вежа на розі має французький купол."
+   },
+   "en": {
+    "name": "Edificio Bardín",
+    "title": "Edificio Bardín, the consul’s house",
+    "short": [
+     "It was built in 1926 by the French consul, Bardín, with one large flat on each floor.",
+     "Experts say that in those days Alcoy looked to the Catalans, Denia to the English and Alicante to the French."
+    ],
+    "long": [
+     "The servants had a staircase of their own. And Juan Vidal borrowed the columns and pediments from antiquity."
+    ],
+    "look": "The corner tower has a French dome."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C287",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/edificiobardin.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_Bardin,_Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "sanfernando43",
+   "group": "old",
+   "icon": "🏠",
+   "minor": true,
+   "year": "1944",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Дім на Сан-Фернандо",
+    "title": "Calle San Fernando, 43",
+    "short": [
+     "Знавці вважають цей будинок найособистішим у Хуана Відаля: 1944 року він зібрав тут усе, що любив у народній архітектурі.",
+     "Підлоги балконів викладені керамікою, а дахи й карнизи черепицею."
+    ],
+    "long": [],
+    "look": "Угорі купол із ліхтариком, теж із черепиці, а на розі вікно з розірваними арками."
+   },
+   "en": {
+    "name": "43 San Fernando",
+    "title": "Calle San Fernando, 43",
+    "short": [
+     "Experts consider it Juan Vidal’s most personal house: in 1944 he gathered here everything he loved in folk architecture.",
+     "The balcony floors are laid with ceramics, and the roofs and eaves with tiles."
+    ],
+    "long": [],
+    "look": "At the top is a dome with a lantern, tiled as well, and on the corner a window with broken arches."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C192",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "miro89",
+   "group": "old",
+   "icon": "👯",
+   "minor": true,
+   "year": "1905",
+   "by": "Enrique Sánchez Sedeño",
+   "uk": {
+    "name": "Будинки 8 і 9",
+    "title": "Plaza Gabriel Miró, 8 і 9",
+    "short": [
+     "Два сусіди від одного архітектора, Енріке Санчеса Седеньйо: дев’ятий номер 1903 року, восьмий 1905-го.",
+     "Старший вийшов ошатніший: у ньому змішалися академія, модерн і місцева традиція."
+    ],
+    "long": [],
+    "look": "На другому поверсі дев’ятого номера виступ замурували вже пізніше, спершу він був легкий і засклений."
+   },
+   "en": {
+    "name": "Numbers 8 and 9",
+    "title": "Plaza Gabriel Miró, 8 and 9",
+    "short": [
+     "Two neighbours by one architect, Enrique Sánchez Sedeño: number nine is from 1903, number eight from 1905.",
+     "The older one is the smarter: academic style, Art Nouveau and local tradition are mixed in it."
+    ],
+    "long": [],
+    "look": "The bay on the first floor of number nine was walled up later; at first it was light and glazed."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C193",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C194",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/miro89.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Plaza_Gabriel_Mir%C3%B3,_8._Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "arquitectos",
+   "group": "old",
+   "icon": "📐",
+   "minor": true,
+   "year": "1882",
+   "by": "José Ramón Mas Font",
+   "uk": {
+    "name": "Колегія архітекторів",
+    "title": "Colegio de Arquitectos",
+    "short": [
+     "Архітектори провінції оселилися в чужому будинку: його 1882 року збудував Хосе Рамон Мас Фонт.",
+     "Разом із двома сусідами по вулиці Сан-Фернандо він утворює один рівний фасад, ніби це одна довга споруда."
+    ],
+    "long": [],
+    "look": "Варто пошукати межу між трьома будинками: вона майже непомітна."
+   },
+   "en": {
+    "name": "College of Architects",
+    "title": "Colegio de Arquitectos",
+    "short": [
+     "The architects of the province live in somebody else’s house: it was built in 1882 by José Ramón Mas Font.",
+     "Together with two neighbours on Calle San Fernando it makes one even front, as if it were a single long building."
+    ],
+    "long": [],
+    "look": "Try to find the seam between the three houses: it is almost invisible."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C481",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c451-c500-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/arquitectos.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Colegio_Territorial_de_Arquitectos_de_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "sanfrancisco13",
+   "group": "old",
+   "icon": "🍄",
+   "minor": true,
+   "uk": {
+    "name": "Клин на Сан-Франсіско",
+    "title": "Calle San Francisco, 13",
+    "short": [
+     "Будинок стоїть клином між трьома вулицями, як ніс корабля.",
+     "А перед ним вулиця з велетенськими грибами, тож нудьгувати йому не доводиться."
+    ],
+    "long": [],
+    "look": "Засклені виступи прикрашені в стилі модерн: квіти, завитки, жодної прямої лінії."
+   },
+   "en": {
+    "name": "San Francisco corner",
+    "title": "Calle San Francisco, 13",
+    "short": [
+     "The house is a wedge between three streets, like the bow of a ship.",
+     "And the street with the giant mushrooms runs in front of it, so it is never bored."
+    ],
+    "long": [],
+    "look": "The glazed bays are decorated in Art Nouveau style: the richest ornament of the front is there."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C196",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bailen18",
+   "group": "old",
+   "icon": "🌸",
+   "minor": true,
+   "uk": {
+    "name": "Дім на Байлен, 18",
+    "title": "Calle Bailén, 18",
+    "short": [
+     "За цим ошатним фасадом у стилі модерн ховаються рештки старого монастиря.",
+     "Вони в бічній стіні, спільній із сусідом."
+    ],
+    "long": [],
+    "look": "Прикрашене тут усе: балкони, кронштейни, карниз і засклені виступи по краях."
+   },
+   "en": {
+    "name": "18 Calle Bailén",
+    "title": "Calle Bailén, 18",
+    "short": [
+     "Behind this elegant Art Nouveau front hide the remains of an old convent.",
+     "They are in the side wall shared with the neighbour."
+    ],
+    "long": [],
+    "look": "Everything is decorated here: the balconies, the brackets, the cornice and the glazed bays at the ends."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C197",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "borja",
+   "group": "old",
+   "icon": "🎁",
+   "minor": true,
+   "year": "1934",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Каса Борха",
+    "title": "Casa Borja",
+    "short": [
+     "Мігель Лопес загорнув цей будинок у фасад, як подарунок у папір.",
+     "Проєкт 1934 року: самі горизонтальні смуги, вікно, стіна, вікно, стіна."
+    ],
+    "long": [],
+    "look": "Виступи стоять там, де ділянка найвужча: так архітектор додав кімнатам місця."
+   },
+   "en": {
+    "name": "Casa Borja",
+    "title": "Casa Borja",
+    "short": [
+     "Miguel López wrapped this house in its front like a present in paper.",
+     "The design is from 1934: nothing but horizontal bands, window, wall, window, wall."
+    ],
+    "long": [],
+    "look": "The bays are where the plot is narrowest: that is how the architect gave the rooms more space."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C465",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c451-c500-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/borja.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Borja,_Alicante.jpg"
+    }
+   }
+  },
+  {
+   "id": "sevilla",
+   "group": "old",
+   "icon": "⭕",
+   "minor": true,
+   "year": "1930",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Едіфісіо Севілья",
+    "title": "Edificio Sevilla, останній із трьох",
+    "short": [
+     "Хуан Відаль поставив біля площі Лусерос три будинки, і вцілів лише цей, 1930 року.",
+     "Його ріг круглий, як вежа."
+    ],
+    "long": [],
+    "look": "Кожен поверх має інші вікна й балкони, тож двох однакових рядів тут немає."
+   },
+   "en": {
+    "name": "Edificio Sevilla",
+    "title": "Edificio Sevilla, the last of three",
+    "short": [
+     "Juan Vidal put up three houses by Luceros Square, and only this one, from 1930, has survived.",
+     "Its corner is round like a tower."
+    ],
+    "long": [],
+    "look": "Every floor has different windows and balconies, so no two rows are the same."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C324",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c301-c350-patrimonio-cultural-24012017r.pdf"
+    },
+    {
+     "title": "Alicante Plaza: El extraordinario legado de Juan Vidal Ramos",
+     "url": "https://alicanteplaza.es/el-extraordinario-legado-de-juan-vidal-ramos"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sevilla.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Sevilla,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "baena",
+   "group": "old",
+   "icon": "🌊",
+   "minor": true,
+   "year": "1934",
+   "by": "Gabriel Penalva",
+   "uk": {
+    "name": "Едіфісіо Баена",
+    "title": "Edificio Baena",
+    "short": [
+     "Фасад цього будинку 1934 року хвилюється, як море у вітряний день.",
+     "Архітектор Габріель Пенальва змішав старе з новим: класичні шпилі й колони та прості сучасні вікна."
+    ],
+    "long": [],
+    "look": "Гострі шпилі нагорі це пінаклі, такі ставили ще на готичних соборах."
+   },
+   "en": {
+    "name": "Edificio Baena",
+    "title": "Edificio Baena",
+    "short": [
+     "The front of this house of 1934 ripples like the sea on a windy day.",
+     "The architect Gabriel Penalva mixed old and new: classical pinnacles and pilasters with plain modern windows."
+    ],
+    "long": [],
+    "look": "The pointed ornaments at the top are pinnacles, the kind that Gothic cathedrals wore."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C229",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/baena.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Baena,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "moraotero",
+   "group": "old",
+   "icon": "🔄",
+   "minor": true,
+   "year": "1934",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Едіфісіо Мора-Отеро",
+    "title": "Edificio Mora-Otero",
+    "short": [
+     "1934 року Хуан Відаль, майстер колон і куполів, несподівано спробував сучасний стиль.",
+     "Вийшли плавні смуги й криві лінії, а від давньої звички залишилася вежа."
+    ],
+    "long": [],
+    "look": "Засклений виступ стоїть не по центру, а трохи збоку: для Відаля це була справжня зухвалість."
+   },
+   "en": {
+    "name": "Edificio Mora-Otero",
+    "title": "Edificio Mora-Otero",
+    "short": [
+     "In 1934 Juan Vidal, a master of columns and domes, suddenly tried the modern style.",
+     "The result was flowing bands and curves, with a little tower left over from his old habits."
+    ],
+    "long": [],
+    "look": "The glazed bay is not in the middle but slightly to one side: for Vidal that was quite daring."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C228",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/moraotero.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Mora-Otero,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "soto10",
+   "group": "old",
+   "icon": "🚄",
+   "minor": true,
+   "year": "1935",
+   "by": "Luis Albert Ballesteros",
+   "uk": {
+    "name": "Дім на Сото, 10",
+    "title": "Avenida Federico Soto, 10",
+    "short": [
+     "Будинок 1935 року ніби мчить на швидкості: балкони, козирки й поручні летять паралельними лініями.",
+     "Автор, Луїс Альберт Бальєстерос із Валенсії, захоплювався німецькими архітекторами."
+    ],
+    "long": [],
+    "look": "Міська картка називає його аеродинамічною машиною. Ріг справді закруглений, як у локомотива."
+   },
+   "en": {
+    "name": "10 Federico Soto",
+    "title": "Avenida Federico Soto, 10",
+    "short": [
+     "This house of 1935 seems to be racing: balconies, canopies and handrails fly in parallel lines.",
+     "Its author, Luis Albert Ballesteros from Valencia, admired German architects."
+    ],
+    "long": [],
+    "look": "The city’s record calls it an aerodynamic machine. The corner really is rounded, like a locomotive."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C126",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c101-c150-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "calvosotelo11",
+   "group": "old",
+   "icon": "☀️",
+   "minor": true,
+   "year": "1956",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Вежа Мігеля Лопеса",
+    "title": "Plaza de Calvo Sotelo, 11",
+    "short": [
+     "На кожному з дев’яти поверхів цієї вежі 1956 року лише одна квартира.",
+     "Ділянка дісталася незручна, з п’ятьма кутами, а Мігель Лопес зробив із неї найпомітніший будинок площі."
+    ],
+    "long": [],
+    "look": "Тераси повернуті до сонця: саме вони й прикрашають фасад."
+   },
+   "en": {
+    "name": "Miguel López’s tower",
+    "title": "Plaza de Calvo Sotelo, 11",
+    "short": [
+     "There is only one flat on each of the nine floors of this tower of 1956.",
+     "The plot was an awkward one with five corners, and Miguel López turned it into the landmark of the square."
+    ],
+    "long": [],
+    "look": "The terraces are turned to the sun: they are the real ornament of the front."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C1128",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c654-c1130-patrimoniocultural240117r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/calvosotelo11.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Plaza_de_Calvo_Sotelo_11,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "codesa",
+   "group": "old",
+   "icon": "🎲",
+   "minor": true,
+   "year": "1946",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Едіфісіо Кодеса",
+    "title": "Edificio Codesa",
+    "short": [
+     "1946 року, коли в моді знову були колони, Мігель Лопес уперто збудував простий куб.",
+     "Верхній поверх він відсунув назад, щоб ріг здавався вищим."
+    ],
+    "long": [],
+    "look": "Вікна тягнуться рядами, а карниз на розі товстіший, ніж треба, і саме він додає руху."
+   },
+   "en": {
+    "name": "Edificio Codesa",
+    "title": "Edificio Codesa",
+    "short": [
+     "In 1946, when columns were back in fashion, Miguel López stubbornly built a plain cube.",
+     "He moved the top floor back so that the corner would look taller."
+    ],
+    "long": [],
+    "look": "The windows run in rows, and the cornice stands out, giving the corner some movement."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C523",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c501-c550-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/codesa.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Codesa,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "gomis",
+   "group": "old",
+   "icon": "🍽️",
+   "minor": true,
+   "year": "1922",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Каса Гоміс-Іборра",
+    "title": "Casa Gomis-Iborra",
+    "short": [
+     "Хуан Відаль хотів увінчати цей будинок паризьким дахом зі сланцю, але дах так і не збудували.",
+     "Квартири тут стоять навколо великого двору, куди виходять і сходи."
+    ],
+    "long": [],
+    "look": "Чотири засклені виступи це чотири їдальні: у двадцяті обідати любили на видноті."
+   },
+   "en": {
+    "name": "Casa Gomis-Iborra",
+    "title": "Casa Gomis-Iborra",
+    "short": [
+     "Juan Vidal wanted to crown this house with a Parisian slate roof, but it was never built.",
+     "The flats are arranged around a large courtyard, and so are the stairs."
+    ],
+    "long": [],
+    "look": "The four glazed bays are four dining rooms: in the twenties people liked to dine on view."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C242",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c201-c250-patrimonio-cultural240117r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "duquezaragoza",
+   "group": "old",
+   "icon": "🪶",
+   "minor": true,
+   "year": "1960",
+   "by": "Juan Antonio García Solera",
+   "uk": {
+    "name": "Дім Гарсії Солери",
+    "title": "Calle Duque de Zaragoza, 2",
+    "short": [
+     "Балкони цього будинку 1960 року висять у повітрі, і підпор під ними не видно.",
+     "Їхній автор, Гарсія Солера, пізніше спроєктував концертний зал ADDA."
+    ],
+    "long": [],
+    "look": "Увесь секрет у тонких металевих стрижнях, що з’єднують краї балконів від поверху до поверху."
+   },
+   "en": {
+    "name": "García Solera’s house",
+    "title": "Calle Duque de Zaragoza, 2",
+    "short": [
+     "The balconies of this house of 1960 hang in the air, with no visible supports beneath them.",
+     "Their author, García Solera, later designed the ADDA concert hall."
+    ],
+    "long": [],
+    "look": "The secret is in the thin metal rods that join the edges of the balconies from floor to floor."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C1117",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c654-c1130-patrimoniocultural240117r.pdf"
+    },
+    {
+     "title": "Alicante Plaza: un paseo por las obras de García Solera hasta el ADDA",
+     "url": "https://alicanteplaza.es/alicanteplaza/su-biografia-profesional-un-paseo-por-sus-obras-hasta-el-adda-su-proyecto-culmen"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "higiene",
+   "group": "old",
+   "icon": "🔬",
+   "minor": true,
+   "year": "1945",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Інститут гігієни",
+    "title": "Instituto Provincial de Higiene",
+    "short": [
+     "Мігель Лопес намалював цей інститут 1935 року, а збудували його аж за десять років, після війни.",
+     "Він лишився таким самим сучасним: форму тут вирішує робота, а не прикраси."
+    ],
+    "long": [],
+    "look": "У стінах є скляна цегла: вона пускає світло, але не дає зазирнути."
+   },
+   "en": {
+    "name": "Institute of Hygiene",
+    "title": "Instituto Provincial de Higiene",
+    "short": [
+     "Miguel López drew this institute in 1935, but it was built only ten years later, after the war.",
+     "It stayed just as modern: here work decides the shape, not ornament."
+    ],
+    "long": [],
+    "look": "There are glass bricks in the walls: they let the light in but not the eyes."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C114",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c101-c150-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "campoamorschool",
+   "group": "old",
+   "icon": "✏️",
+   "minor": true,
+   "year": "1927",
+   "uk": {
+    "name": "Школа Кампоамор",
+    "title": "Colegio Campoamor",
+    "short": [
+     "Цю школу зводили сім років, від 1920 до 1927-го, і вчаться в ній досі.",
+     "Її крила різної довжини, а двері просто на розі."
+    ],
+    "long": [],
+    "look": "Сходи стоять окремою вежею над входом: їх видно здалеку."
+   },
+   "en": {
+    "name": "Campoamor school",
+    "title": "Colegio Campoamor",
+    "short": [
+     "This school took seven years to build, from 1920 to 1927, and children still study in it.",
+     "Its wings are of different length, and the door is right on the corner."
+    ],
+    "long": [],
+    "look": "The stairs stand in a tower of their own above the entrance: you can see them from afar."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C116",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c101-c150-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "aduana",
+   "group": "old",
+   "icon": "📦",
+   "minor": true,
+   "year": "1912",
+   "uk": {
+    "name": "Митниця",
+    "title": "Aduana del Puerto",
+    "short": [
+     "Через цю митницю, збудовану в 1908–1912 роках, ішли товари з порту.",
+     "Три поверхи тут як три різні будинки: на кожному інші вікна."
+    ],
+    "long": [],
+    "look": "Фасад майже плаский, тож грають лише камінь, його колір і фактура."
+   },
+   "en": {
+    "name": "Customs house",
+    "title": "Aduana del Puerto",
+    "short": [
+     "Goods from the port passed through this customs house, built in 1908–1912.",
+     "Its three floors are like three different houses: the windows change on each."
+    ],
+    "long": [],
+    "look": "The front is almost flat, so only the materials play, with their colours and textures."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C258",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/aduana.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Aduana_de_Alicante.jpg"
+    }
+   }
+  },
+  {
+   "id": "galiana",
+   "group": "old",
+   "icon": "📈",
+   "minor": true,
+   "year": "1934",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Едіфісіо Ґаліана",
+    "title": "Edificio Galiana, дім, що підріс",
+    "short": [
+     "1934 року в цьому будинку було сім поверхів, а тепер десять.",
+     "Мігель Лопес закруглив йому ріг і поставив обличчям до моря."
+    ],
+    "long": [],
+    "look": "Білі смуги стін чергуються з темними смугами вікон, як на тільняшці."
+   },
+   "en": {
+    "name": "Edificio Galiana",
+    "title": "Edificio Galiana, the house that grew",
+    "short": [
+     "In 1934 this house had seven floors, and now it has ten.",
+     "Miguel López rounded its corner and turned it to face the sea."
+    ],
+    "long": [],
+    "look": "White bands of wall alternate with dark bands of windows, like on a sailor’s shirt."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C424",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c401-c450-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/galiana.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_Galiana,_Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "perpetuosocorro",
+   "group": "old",
+   "icon": "🩺",
+   "minor": true,
+   "year": "1944",
+   "by": "Miguel López",
+   "uk": {
+    "name": "Перпетуо Сокорро",
+    "title": "Hospital Perpetuo Socorro",
+    "short": [
+     "Лікарню Мігель Лопес почав 1944 року, а добудовували її ще двічі, 1948-го й 1969-го.",
+     "Перші дві частини схожі, як сестри, а третя вже зовсім інша."
+    ],
+    "long": [],
+    "look": "Круглі віконця, як ілюмінатори, залишилися на старішій частині."
+   },
+   "en": {
+    "name": "Perpetuo Socorro",
+    "title": "Hospital Perpetuo Socorro",
+    "short": [
+     "Miguel López began this hospital in 1944, and it was enlarged twice more, in 1948 and 1969.",
+     "The first two parts are like sisters, and the third is quite different."
+    ],
+    "long": [],
+    "look": "The round windows, like portholes, are on the older part."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C317",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c301-c350-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/perpetuosocorro.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cl%C3%ADnica_Perpetuo_Socorro,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "magisterio",
+   "group": "old",
+   "icon": "❓",
+   "minor": true,
+   "year": "1964",
+   "uk": {
+    "name": "Школа вчителів",
+    "title": "Escuela de Magisterio, загадка на пагорбі",
+    "short": [
+     "Тут учили майбутніх учителів, а от хто спроєктував будинок 1964 року, ніхто не знає.",
+     "Навіть міський каталог визнає: можливо, це був архітектор із Мадрида."
+    ],
+    "long": [],
+    "look": "Споруда майже не змінилася: такою її побачили перші студенти."
+   },
+   "en": {
+    "name": "Teachers’ school",
+    "title": "Escuela de Magisterio, a riddle on the hill",
+    "short": [
+     "Future teachers studied here, but nobody knows who designed this building of 1964.",
+     "Even the city’s catalogue admits it: perhaps it was an architect from Madrid."
+    ],
+    "long": [],
+    "look": "The building has hardly changed: this is how the first students saw it."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C254",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sanfernando15",
+   "group": "old",
+   "icon": "🎨",
+   "minor": true,
+   "uk": {
+    "name": "Мальований карниз",
+    "title": "Calle San Fernando, 13–15",
+    "short": [
+     "Найгарніше в цьому будинку під дахом: карниз із дерева й мальованої кераміки.",
+     "Там-таки, під дахом, колись була квартира консьєржа: чи не найкращий краєвид в усьому домі."
+    ],
+    "long": [],
+    "look": "Щоб побачити кераміку, треба підняти голову вище за балкони."
+   },
+   "en": {
+    "name": "The painted eaves",
+    "title": "Calle San Fernando, 13–15",
+    "short": [
+     "The best part of this house is under the roof: eaves of wood and painted ceramics.",
+     "Up there, under the roof, was the caretaker’s flat: perhaps the best view in the whole house."
+    ],
+    "long": [],
+    "look": "To see the ceramics you have to look up, past the balconies."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C291 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sanfernando15.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_al_carrer_sant_Ferran,_15,_Alacant.JPG"
+    }
+   }
+  },
+  {
+   "id": "bosch",
+   "group": "old",
+   "icon": "🐎",
+   "minor": true,
+   "uk": {
+    "name": "Палац маркіза Боша",
+    "title": "Palacio del Marqués de Bosch",
+    "short": [
+     "У палацу маркіза два обличчя: одне дивиться на вулицю Майор, друге на вулицю Хорхе Хуана, а між ними чималий перепад висоти.",
+     "На першому поверсі з боку Хорхе Хуана були стайні."
+    ],
+    "long": [],
+    "look": "Стіни складені з такого самого пісковику, як і сусідня ратуша."
+   },
+   "en": {
+    "name": "Bosch Palace",
+    "title": "Palacio del Marqués de Bosch",
+    "short": [
+     "The marquis’s palace has two faces: one looks at Calle Mayor, the other at Calle Jorge Juan, and the two streets lie at very different levels.",
+     "The stables were on the ground floor on the Jorge Juan side."
+    ],
+    "long": [],
+    "look": "The walls are of the same sandstone as the neighbouring town hall."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C53 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C53",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c51-c100-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "capuchinos",
+   "group": "old",
+   "icon": "🪵",
+   "minor": true,
+   "uk": {
+    "name": "Церква капуцинів",
+    "title": "Iglesia de los Capuchinos",
+    "short": [
+     "Коли точно збудували цю церкву, не записав ніхто: у міській картці так і сказано.",
+     "Зовні вона сувора, а всередині її накриває дерев’яна різьблена стеля."
+    ],
+    "long": [],
+    "look": "Бічні стіни підіймаються сходинками, і в кожній сходинці сховане вітражне вікно."
+   },
+   "en": {
+    "name": "Capuchin church",
+    "title": "Iglesia de los Capuchinos",
+    "short": [
+     "Nobody wrote down exactly when this church was built: the city’s record says so.",
+     "It is stern outside, and inside it is covered by a coffered wooden ceiling."
+    ],
+    "long": [],
+    "look": "The side walls rise in steps, and stained glass windows are hidden in the steps."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C75 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bovedas",
+   "group": "old",
+   "icon": "🧨",
+   "minor": true,
+   "uk": {
+    "name": "Пороховий склад",
+    "title": "Polvorín de los Ingleses, пороховий склад",
+    "short": [
+     "Під цими будинками ховаються кам’яні склепіння, де англійці тримали порох.",
+     "Це було під час війни за іспанську спадщину, коли вони захопили замок."
+    ],
+    "long": [
+     "Склад старший за ту війну: на плані 1656 року тут уже позначено «будинки, де лежить порох». Склепіння належать кільком господарям, бо лежать під їхніми квартирами. Один із них помітив, що під гіпсом тесаний камінь, і покликав археологів."
+    ],
+    "look": "З вулиці Мадрид видно замуровані арки: в одних двері, в інших вікна."
+   },
+   "en": {
+    "name": "Gunpowder store",
+    "title": "Polvorín de los Ingleses, the English gunpowder store",
+    "short": [
+     "Under these houses hide stone vaults where the English kept their gunpowder.",
+     "It was during the War of the Spanish Succession, when they held the castle."
+    ],
+    "long": [
+     "The store is older than that war: a plan of 1656 already marks “houses where the powder is kept” here. The vaults belong to several owners, because they lie under their flats. One of them noticed cut stone under the plaster and called the archaeologists."
+    ],
+    "look": "From Calle Madrid you can see the filled-in arches: some have doors in them, others windows."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C601",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c601-c650-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "centro14",
+   "group": "old",
+   "icon": "🎧",
+   "minor": true,
+   "year": "XVIII",
+   "uk": {
+    "name": "Сентро 14",
+    "title": "Palau Centre 14",
+    "short": [
+     "Заможна родина жила тут на другому поверсі, а слуги на третьому, під дахом.",
+     "Потім були пансіон, ресторан, а тепер це міський центр для молоді."
+    ],
+    "long": [],
+    "look": "З вісімнадцятого століття вцілів лише несиметричний фасад, а балкони на ньому вже нові."
+   },
+   "en": {
+    "name": "Centro 14",
+    "title": "Palau Centre 14",
+    "short": [
+     "A wealthy family lived here on the first floor, and the servants on the second, under the roof.",
+     "Then came a boarding house and a restaurant, and now it is the city’s youth centre."
+    ],
+    "long": [],
+    "look": "Only the asymmetrical front survives from the eighteenth century, and even its balconies are new."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Palacio Centre 14 (tríptico)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/201906/palau-centre14-triptico.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C277",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/centro14.webp",
+    "credit": {
+     "author": "Informatica.figueras",
+     "license": "Public domain",
+     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puertac14.jpg"
+    }
+   }
+  },
+  {
+   "id": "militares",
+   "group": "old",
+   "icon": "🎖️",
+   "minor": true,
+   "year": "1944",
+   "uk": {
+    "name": "Квартал військових",
+    "title": "Manzana de los Militares",
+    "short": [
+     "Коли місто розширювали, архітектори мріяли про квартали з садом посередині, і таким вийшов лише цей.",
+     "Квартири будували в сорокових роках для військових."
+    ],
+    "long": [],
+    "look": "На рогах кварталу стоять вежі, а дерева ховаються у дворі."
+   },
+   "en": {
+    "name": "Military block",
+    "title": "Manzana de los Militares",
+    "short": [
+     "When the city was being extended, the planners dreamed of blocks with a garden in the middle, and only this one turned out that way.",
+     "The flats were built in the forties for military families."
+    ],
+    "long": [],
+    "look": "Towers stand on the corners of the block, and the trees are hidden in the courtyard."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C586",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c551-c600-patrimonio-cultural-24012017r.pdf"
+    },
+    {
+     "title": "Wikimedia Commons: Manzana de los Militares, Alicante",
+     "url": "https://commons.wikimedia.org/wiki/File:Manzana_de_los_Militares,_Alicante_01.jpg"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/militares.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Manzana_de_los_Militares,_Alicante_01.jpg"
+    }
+   }
+  },
+  {
+   "id": "joaquincosta",
+   "group": "old",
+   "icon": "✌️",
+   "minor": true,
+   "year": "1936",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Едіфісіо Хоакін Коста",
+    "title": "Edificio Joaquín Costa",
+    "short": [
+     "Будинок 1936 року затиснуло між сусідами, тож Хуан Відаль дав йому дві вежі, щоб його помічали.",
+     "Прикрас уже менше, ніж він робив раніше, і всі вони геометричні."
+    ],
+    "long": [],
+    "look": "Обидві вежі стоять по краях, а між ними все дзеркально однакове."
+   },
+   "en": {
+    "name": "Joaquín Costa",
+    "title": "Edificio Joaquín Costa",
+    "short": [
+     "This house of 1936 is squeezed between its neighbours, so Juan Vidal gave it two towers to be noticed.",
+     "There is less ornament than he used to make, and all of it is geometric."
+    ],
+    "long": [],
+    "look": "The two towers stand at the ends, and everything between them is mirrored."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C464",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c451-c500-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "marbeuf",
+   "group": "old",
+   "icon": "🛡️",
+   "minor": true,
+   "uk": {
+    "name": "Палац Марбеф",
+    "title": "Palacio Marbeuf",
+    "short": [
+     "За цим фасадом два різні будинки: їх з’єднали й одягли однаково.",
+     "Частину палацу вже втрачено, а 2021 року місто взялося повернути йому життя: тут хочуть зробити виставкові зали."
+    ],
+    "long": [],
+    "look": "На фасаді зберігся родовий герб: його охороняє окремий закон."
+   },
+   "en": {
+    "name": "Marbeuf Palace",
+    "title": "Palacio Marbeuf",
+    "short": [
+     "There are two different houses behind this front: they were joined and dressed alike.",
+     "A part of the palace has already been lost, and in 2021 the city set about bringing it back to life: exhibition rooms are planned here."
+    ],
+    "long": [],
+    "look": "A family coat of arms survives on the front: it is protected by a law of its own."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: el Palacio Marbeuf como espacio cultural",
+     "url": "https://alicanteplaza.es/alicante-rehabilitara-el-palacio-marbeuf-como-espacio-cultural-con-obras-por-un-millon"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C54 (2020)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "fachada1730",
+   "group": "old",
+   "icon": "🧩",
+   "minor": true,
+   "uk": {
+    "name": "Фасад, що переїхав",
+    "title": "Calle Labradores, 4: фасад, що переїхав",
+    "short": [
+     "Цей фасад стояв поруч, за номером шість, аж поки на початку сімдесятих його не розібрали камінь по каменю.",
+     "Потім його склали тут, на новому будинку біля собору: так від старого палацу врятували хоча б обличчя."
+    ],
+    "long": [],
+    "look": "Камінь над вхідною аркою старший за решту будинку століть на два: каталог датує фасад 1730 роком, хоч і зі знаком питання."
+   },
+   "en": {
+    "name": "The front that moved",
+    "title": "Calle Labradores, 4: the front that moved",
+    "short": [
+     "This front used to stand next door, at number six, until it was taken apart stone by stone in the early seventies.",
+     "Then it was put together here, on a new building beside the cathedral: at least the face of the old palace was saved."
+    ],
+    "long": [],
+    "look": "The stone above the entrance arch is about two centuries older than the rest of the building: the catalogue dates the front to 1730, though with a question mark."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Catálogo de protecciones, ficha C285",
+     "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c251-c300-patrimonio-cultural-24012017r.pdf"
+    }
+   ],
+   "reviewed": false
   }
  ]
 }

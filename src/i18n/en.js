@@ -234,5 +234,5 @@ export default {
   'sto.found': '📖 +{v} € · {g}: {n} of {m}', 'sto.whole': '🏆 {g}: all found! +{v} €', 'sto.none': 'No story about this house yet. The nearest: {v}, {n} m',
   'sto.mute': '🔇 text only', 'sto.noVoice': '🔇 There is no voice here yet, so follow the text', 'sto.soundOn': '🔈 Turn the sound on with the round button at the top',
   'sto.marks': 'Story signs over the places', 'sto.auto': 'Audio guide starts by itself nearby', 'ph.stories': '📖 Stories of the town',
-  'sto.g.sights': 'Main sights', 'sto.g.basilica': 'Inside the basilica', 'sto.g.statues': 'Statues', 'sto.g.houses': 'Houses', 'sto.g.war': 'War and memory',
+  'sto.g.sights': 'Main sights', 'sto.g.basilica': 'Inside the basilica', 'sto.g.statues': 'Statues', 'sto.g.houses': 'Houses', 'sto.g.war': 'War and memory', 'sto.g.old': 'House by house',
 };
