@@ -157,6 +157,12 @@
 - Зразки (Wikimedia Commons): Varondán «Iglesia de María Auxiliadora, Alicante», «Ermita de Santa Cruz, Alicante 01», «03» (CC BY-SA 4.0); Zarateman «Alicante - Iglesia de María Auxliadora y Casa Salesiana 1», «3», «Alicante - Convent de Canongesses de Sant Agustí (Monges de la Sang) 1–3»; Joanbanjo «Església de Maria Auxiliadora, Alacant», «Església de la mare de Déu de la Misericòrdia d'Alacant», «Campanar de l'església de la mare de Déu de la Misericòrdia d'Alacant», «Ermita de la santa Creu d'Alacant», «Convent de les agustines o de les monges de la Sang, Alacant», «Portada secundària…», «Vista del convent… des del parc de l'Ereta», «Exterior del convent de les Agustines d'Alacant», «Portada del convent de les agustines d'Alacant»; Carlos Quesada Granja «Parroquia de San Antonio de Padua»; Millars «Ermita de la Santa Creu d'Alacant 01» (CC BY-SA 3.0 або 4.0, роботи Zarateman у суспільному надбанні).
 - Навантаження на телефонному режимі в семи точках: трикутників 0…+3 %, викликів малювання +10…+28.
 
+## Сім будинків старого міста й Рамбли (23.12.2026)
+- `oldtown.js`: Casa del Ascensor (way/266881086), Casa Campos Carrera (way/265435789), San Fernando 18 (way/269008949), Rafael Altamira 9 (way/268430903), plaza de la Santísima Faz 1 (way/268452771), San Nicolás 2–4 (way/268452761), Edificio Galiana (way/269122036).
+- Припущення: висоти на око; тильні стіни прості; у Campos Carrera бічні фасади, у San Nicolás увесь ритм вікон (фото знято вздовж вулиці), у Rafael Altamira 9 другий поверх балконів і карниз (фото старе, без верху), у Galiana перший поверх.
+- Зразки (Wikimedia Commons): Zarateman «Alicante - Rambla de Méndez Núñez, Casa del Ascensor 1–3», «Alicante - Plaza de Santa María 5», «8»; Joanbanjo «Alacant, casa Campos Carrera», «Edifici al carrer Rafael Altamira, 9, Alacant», «Edifici a la plaça de la Santísima Faç, 1, Alacant», «Edifici al carrer Sant Nicolau, 2-4, Alacant», «Edifici Galiana, Alacant», фото San Fernando 18 (CC BY-SA 3.0 або 4.0).
+- Навантаження на телефонному режимі в дев'яти точках: трикутників 0…+3 %, викликів малювання +27…+41.
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
