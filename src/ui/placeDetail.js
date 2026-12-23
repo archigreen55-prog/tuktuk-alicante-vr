@@ -7,7 +7,7 @@
 import { t } from '../i18n.js';
 import { sentences } from '../game/stories.js';
 import { POSTER, drawPoster } from './posters.js';
-import { bookLine, bookButton } from './bookButton.js';
+import { bookLine, bookButton, bookPill } from './bookButton.js';
 
 const CSS = /* css */ `
 .pd-layer { position: fixed; inset: 0; z-index: 97; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
@@ -38,7 +38,7 @@ const CSS = /* css */ `
 .pd-text p.soon { margin: 0 0 5px; font-size: 14px; } .pd-text p.small { margin: 8px 0 0; font-size: 12.5px; color: #9fb3c8; } .pd-text > .bk { display: flex; margin-top: 12px; } .pd-text > .bk-who { margin-top: 12px; }
 .pd-hear { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 2px solid #ffd166; border-radius: 12px; background: none; color: #ffd166; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
 .pd-foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; } .pd-foot button { flex: 1 1 30%; min-width: 0; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .3); background: none; color: #fff; font: 700 14px/1.15 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; overflow: hidden; text-overflow: ellipsis; }
-.pd-foot button.go { border-color: #ffd166; color: #ffd166; }
+.pd-foot button.go { border-color: #ffd166; color: #ffd166; } .pd-foot button.bk.pill { min-height: 44px; border-radius: 12px; }
 .pd-close { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: #ffd166; color: #222; cursor: pointer; touch-action: manipulation; }
 @media (max-height: 460px) and (orientation: landscape) { .pd-card { padding: 10px 12px; gap: 12px; } .pd-photo { flex-basis: 34%; } .pd-text h2 { font-size: 18px; } .pd-text p { font-size: 14px; margin-bottom: 7px; } .pd-close, .pd-hear { min-height: 40px; padding: 6px 12px; } }
 @media (orientation: portrait) { .pd-card { flex-direction: column; overflow-y: auto; } .pd-photo { flex-basis: auto; align-self: stretch; } .pd-card.agenda .pd-photo { align-self: center; width: 44vw; } .pd-text { overflow: visible; max-height: none; } }
@@ -120,6 +120,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
       const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.name || q.title}` : `${q.name || q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
       if (!pl.events) to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t(pl.events ? 'ag.map' : 'sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1], pl.id); }); } if (story.album) { const b = el('button', null, `⛪ ${t('sto.inside')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); B.album(story.album); }); } if (!pl.events) to(B.step(pl.id, 1), 1); else { const b = el('button', null, t('sto.album'), foot); b.addEventListener('click', () => { B.stop(); doClose(false); B.album(); }); }
       if (onGo && canGo(story)) { const b = el('button', 'go', `🛺 ${t('sto.go2')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onGo(pl.id); }); }
+      if (!pl.events) bookPill(foot, { text: 'book.see', place: pl.real });   // he has read about it: the way to the real tuk-tuk
     }
     voice(); text.scrollTop = 0;
   }

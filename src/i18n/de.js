@@ -10,7 +10,7 @@ export default {
   'sum.skill': 'Können', 'sum.skillLine': 'umgefahren {sm} · knapp vorbei {nm} · Drift {d} s → {v}', 'sum.dist': 'Strecke', 'sum.notReached': 'nicht erreicht',
   'sum.again': 'Noch einmal', 'sum.tour': 'Stadttour', 'sum.book': 'Echte Tour buchen', 'sum.trial': 'Testfahrt · ',
   'sum.note': 'Das ist ein Spiel. Auf der echten Tour fahren wir keine Wände um, aber Spaß macht sie genauso 😉',
-  'book.short': 'Tour buchen', 'book.how': 'WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk-Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.', 'book.open': 'WhatsApp öffnen',
+  'book.short': 'Tour buchen', 'book.see': 'In echt sehen', 'book.how': 'WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk-Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.', 'book.open': 'WhatsApp öffnen',
   'book.who': 'Diese Tour organisiert, verkauft und fährt {c}, NIF {n}. Wir zeigen die Tour nur und geben deine Anfrage weiter. {c} gibt dir die Quittung und ist für die Fahrt verantwortlich.',
   'rot.title': 'Dreh das Handy quer', 'rot.text': 'Das Spiel läuft nur im Querformat; solange das Handy hochkant ist, macht es Pause.',
   // ---- events on the way
