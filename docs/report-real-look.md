@@ -301,3 +301,18 @@ Google Street View не можна: правила забороняють зав
 - ADDA (`adda.js`, way/138298706): two photos, by Jesús Alenda (CC BY 2.0) and Victoriano Javier Tornel (CC BY-SA 2.0). The south and east sides are not on them and repeat the bands of the north corner; heights are measured by eye. The square keeps the palms of the map, the photo shows small trees.
 - Palace of the Diputación: stone fence with railings and gate, four figs, four date palms after a photo by Joaquin Hidrobo (Commons, Palaciodeladiputaciondealicante.jpg). Places along the fence are estimates; the tuk-tuk stops at the fence.
 - Load (q=low, navidad, six places): 1 to 7 % more triangles and 4 to 17 more draw calls than 0.65.1.
+
+## 0.70.0: what the phone draws, against the public 0.39.1 (23.12.2026)
+
+Measured at 75 places of the streets (one every ~450 m of road, both ways), phone mode, an ordinary frame without the shadow map:
+
+| | triangles, thousand: median | mean | 90 % | most | draw calls: median | most |
+|---|---|---|---|---|---|---|
+| public 0.39.1 | 318 | 362 | 596 | 674 | 168 | 328 |
+| 0.70.0 before the change | 351 | 453 | 808 | 923 | 194 | 313 |
+| 0.70.0 | 334 | 399 | 658 | 731 | 194 | 313 |
+
+The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
+sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
+twice as far on a computer). At street level the pictures before and after differ in 0 to 2 pixels, from the castle and from the air in at most 0.06 % of them.
+Memory of the page after the start: 365 MB against 371. Not measured on a phone: the counter (`src/count.js`, pace) will tell after the release.
