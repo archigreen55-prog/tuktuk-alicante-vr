@@ -333,3 +333,9 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - **Rubble** (`rubbleSheet` in `santaCruzArt.js`): a drawn tile of 2 m, nothing in it is copied from a photo.
 - **Walk** (`data/walks.json`, `src/game/walks.js`): the way up is found on the stairs and lanes of the map. `tools/test-cruz-walk.mjs` climbs every flight up and down, `tools/test-walks.mjs` follows the whole way.
 - By eye: the colours of what the photos do not show, the balconies of the upper floors, all pots.
+
+### 0.74.0–0.76.0: real hills, the row on Carrer de Sant Antoni, Carrer de Sant Joan
+
+- Beyond the edge of the map the ground now has its real heights (IGN, MDT05, CC BY 4.0; `tools/build-outskirts-dem.mjs`, `data/outskirts-dem.bin`): Serra Grossa and the coast to the north-east stand where they are.
+- Nine houses on the square of Carrer de Sant Antoni were lifted by the slope behind them to four or five floors. They now have one or two floors on the square and climb the hill in terraces, as in the photos by Varondán (`stepped()` in `santaCruz.js`). The rooms on the upper terraces are guesses.
+- Carrer de Sant Joan under the castle rock (`sanJuan.js`), after "Calle San Juan, Alicante" 01 and 02 by Varondán (Wikimedia Commons, CC BY-SA 4.0): the new row (relation/3609183), the white pair with the pergola (way/269011560) and ten old coloured houses. Backs, ground floors behind the cars and the colours of the houses farthest from the camera are guesses. The street has no trees, as in the photos.
