@@ -169,6 +169,11 @@
 - `src/city/real/slim.js`: нормалі та кольори нерухомих сіток стиснуто (Int8, half float), копію вершин у пам'яті сторінки прибрано після передачі на відеокарту, великі canvas спорожнено. У телефонному режимі без екрана: пам'ять сторінки 428 → 329 МБ, буфери відеокарти 180 → 160 МБ, ще 66 МБ canvas; текстури 283 МБ без змін. Повторно передати ці сітки на відеокарту не можна. Те, чим ходить водій (`PAVED`, `ROOFED`, `walkable`), лишається в пам'яті.
 - Під час їзди пам'ять не росте (25 точок).
 
+## Ще чотири будинки: Banco de Vizcaya, Torregrosa 10, Anta-Barrio, Torre Alicante (23.12.2026)
+- `gates.js`: Banco de Vizcaya на розі Рамбли й San Fernando (way/83999008; місце визначено за сусідами Fénix і Marimón на фото), López Torregrosa 10 на розі Pintor Sorolla (way/265998243), Edificio Reyes de Anta-Barrio (way/270281451), Torre Alicante (way/270523701).
+- Припущення: висоти на око (у OSM для Torre Alicante 47 м, на фото близько 24 поверхів); обрис самої вежі всередині контуру будинку, її низ, нижче крило не відтворено; тильні стіни прості.
+- Зразки (Wikimedia Commons, CC BY-SA 4.0 або 3.0): Varondán «Edificio del Banco de Vizcaya, Alicante», «… 02», «Edificio calle López Torregrosa 10, Alicante 01», «02», «Edificio Reyes de Anta-Barrio 01», «02», «Glorieta de la Estrella y edificio Reyes de Anta-Barrio, Alicante 01»; Zarateman «Alicante - Edificio Torre Alicante 1», «3», «4»; Joanbanjo «Edifici Alacant, Alacant».
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
