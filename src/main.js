@@ -22,7 +22,7 @@ import { editorEnabled } from './game/editorAccess.js';
 import { driveGraph } from './game/pathfind.js';
 import { createLevelEditor } from './ui/levelEditor.js';
 import { createSoundLab } from './ui/soundLab.js';
-import { ArcadeCam, freeBack } from './game/arcadeCam.js';
+import { ArcadeCam, freeBack, orbit } from './game/arcadeCam.js';
 import { ArcadeFx } from './game/arcadeFx.js';
 import { Smashables, SMASH_TYPES } from './game/smashables.js';
 import { WallsDebug, wallsReason } from './diag/wallsDebug.js';
@@ -66,6 +66,7 @@ import { LocalTown } from './game/localTown.js';
 import { TownRun } from './game/townRun.js';
 import { TownView } from './game/townView.js';
 import { createTownUi } from './ui/townUi.js';
+import { createOfferUi } from './ui/offerUi.js';
 import { cleanCode } from './game/liveCode.js';
 import { standing, medal, MEDALS, MEDAL_PRIZE } from './game/champ.js';
 import { tipShift } from './game/contact.js';
@@ -84,7 +85,7 @@ import { Bench, buildStations } from './diag/bench.js';
 import { buildReport } from './diag/report.js';
 import { createDiagUI } from './diag/ui.js';
 import { TouchControls } from './input/touchControls.js';
-import { verticalFov } from './input/touchMath.js';
+import { verticalFov, orbitDrag, lookReturn } from './input/touchMath.js';
 import './ui/press.js';
 import { createPhoneUi } from './ui/phoneUi.js';
 import { screenReport } from './ui/screenMode.js';
@@ -468,12 +469,13 @@ const touch = IS_PHONE && !benchOn ? new TouchControls({
 }) : null;
 const buzz = (ms) => { if (touch) touch.buzz(ms); };
 let camMode = params.get('cam') === 'chase' ? 'chase' : 'cockpit';
-let lookYaw = 0, lookPitch = 0, dragging = false;
+let lookYaw = 0, lookPitch = 0, dragging = false, lookIdle = 0, clickAt = null;
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
-renderer.domElement.addEventListener('mousedown', (e) => { if (e.button === 2) dragging = true; });
-addEventListener('mouseup', (e) => { if (e.button === 2) dragging = false; });
+renderer.domElement.addEventListener('mousedown', (e) => { if (e.button === 2 || (e.button === 0 && camMode === 'chase')) dragging = true; clickAt = e.button === 0 ? [e.clientX, e.clientY] : null; });
+addEventListener('mouseup', (e) => { dragging = false; lookIdle = 0; if (clickAt && e.button === 0 && !touch && Math.hypot(e.clientX - clickAt[0], e.clientY - clickAt[1]) < 6) tapFare(e.clientX, e.clientY); clickAt = null; });
 addEventListener('mousemove', (e) => {
   if (!dragging) return;
+  if (camMode === 'chase') { [lookYaw, lookPitch] = orbitDrag(lookYaw, lookPitch, e.movementX, e.movementY, 0.005); return; }   // round the tuk-tuk, as in the big driving games
   lookYaw = THREE.MathUtils.clamp(lookYaw - e.movementX * 0.004, -2.9, 2.9); // far enough to see the passengers
   lookPitch = THREE.MathUtils.clamp(lookPitch - e.movementY * 0.004, -1.0, 0.9);
 });
@@ -803,7 +805,23 @@ function endMission() {
 }
 // ---------- people on the street who want a tour (0.39.0): src/game/fares.js; in the free ride and in the common town ----------
 let fares = null, fareHud = false, fareCard = null;
-function endFares() { if (!fares) return; fares.end(); fares = null; if (fareHud) { fareHud = false; if (!mission) { arcadeHud.show(false); if (arcadeFx) arcadeFx.enable(false); } } }
+const offerUi = createOfferUi({ isPhone: IS_PHONE, onAnswer: (ok) => { buzz(20); if (fares) fares.answer(ok); } });
+function offerFrame() {
+  const o = fares && !paused && (fares.offer || (fares.yes != null && fares.groups.get(fares.yes))); if (!o) { offerUi.set(null); return; }
+  if (!mission) flashT = 0;   // the hint gives way to the card
+  const yes = fares.yes != null, K = FARE.kinds[o.kind]; offerUi.set({ yes, title: t(yes ? 'fare.wait' : 'fare.ask'), text: yes ? t(fares.still ? 'fare.coming' : 'fare.closer') : t('fare.what.' + o.kind, { v: euroWhole(K.euro), n: K.stops }) });
+}
+// a tap on the people themselves (or on the sign over them) = yes
+function tapFare(px, py) {
+  if (!fares || foot.on || inVR) return false; let best = 0, seed = null;
+  for (const [s, q] of fares.groups) {
+    const gy = groundY(...q.pos), a = tmpV.set(q.pos[0], gy, q.pos[1]).project(camera); if (a.z > 1) continue; const x = (a.x + 1) / 2 * innerWidth, y0 = (1 - a.y) / 2 * innerHeight; const b = tmpV.set(q.pos[0], gy + 3, q.pos[1]).project(camera), y1 = (1 - b.y) / 2 * innerHeight;
+    const h = Math.max(24, y0 - y1), d = Math.hypot(q.pos[0] - phys.x, q.pos[1] - phys.z); if (d < FARE.wave && Math.abs(px - x) < Math.max(34, h * 0.6) && py > y1 - 20 && py < y0 + 20 && 1 / d > best) { best = 1 / d; seed = s; }
+  }
+  return seed != null && fares.answer(true, seed);
+}
+if (touch) touch.hooks.tap = tapFare;
+function endFares() { offerUi.set(null); if (!fares) return; fares.end(); fares = null; if (fareHud) { fareHud = false; if (!mission) { arcadeHud.show(false); if (arcadeFx) arcadeFx.enable(false); } } }
 function fareFrame(dt) {
   const on = gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen && (!mission || (mission.free && !mission.over)); if (!on) { endFares(); return; }
   if (!fares) {
@@ -812,7 +830,7 @@ function fareFrame(dt) {
       mission ? { list: () => (live && live.view && live.view.fares) || [], hail: (i) => live && live.say({ t: 'hail', i }) } : null);
     if (!mission) { flash(t('fare.hint'), 5); if (camMode === 'cockpit') setCamMode('chase'); }   // from behind the people at the kerb are seen
   }
-  const me = foot.on ? { x: foot.x, z: foot.z } : phys; fares.frame(dt, me, !mission || mission.idle, !foot.on);
+  const me = foot.on ? { x: foot.x, z: foot.z } : phys; fares.frame(dt, me, !mission || mission.idle, !foot.on); offerFrame();
   const show = !!fares && !!fares.tour; if (show !== fareHud) { fareHud = show; missionAim = '-'; if (!mission) { arcadeHud.setCountdown(null); arcadeHud.show(show); arcadeFx.enable(show); } }
 }
 const fareSign = (f) => { const s = label(t('fare.sign.' + f.kind, { v: euroWhole(FARE.kinds[f.kind].euro) }), true); s.scale.multiplyScalar(1.7); return s; };
@@ -823,7 +841,9 @@ function fareDash() {
     gateTitle: R.boarding ? t('fare.boarding') : R.late ? t('fare.late') : foot.on ? t('town.needTuk') : t(a.carry ? 'fare.last' : 'fare.show', { v: placeName(a.id) }) + slow, gateDist: d });
 }
 function fareEvent(ev) {
-  if (ev.type === 'near') { arcadeSound.play('gate.ok'); if (mission) arcadeHud.pop(t('fare.near'), '#ffd166'); else flash(t('fare.near'), 2.5); }
+  if (ev.type === 'near') { arcadeSound.play('gate.ok'); buzz(25); }   // the card says the rest
+  else if (ev.type === 'yes') { arcadeSound.play('gate.good'); driver.cheer(); }
+  else if (ev.type === 'gone') { const s = t(ev.taken ? 'fare.taken' : 'fare.far'); if (mission) arcadeHud.pop(s, '#ffd166'); else flash(s, 3); }
   else if (ev.type === 'take') { arcadeSound.play('gate.good'); buzz(40); driver.cheer(); }
   else if (ev.type === 'go') { arcadeHud.flashText(t('fare.go.' + fares.tour.kind), '#ffd166'); passengers('cheer'); }
   else if (ev.type === 'see') {   // slowly past a sight: photos, its name and a line about it
@@ -1232,6 +1252,7 @@ function frame(now, xrFrame) {
 
   // one-shot keys
   if (keys.take('KeyR') && !foot.on) resetToRoad();
+  if (keys.take('KeyY') && fares && !foot.on) fares.answer(true);
   if (keys.take('KeyC') && !inVR && !foot.on) { setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; }
   if (keys.take('KeyF')) toggleStats();
   if (keys.take('KeyG')) nextStress();
@@ -1304,7 +1325,8 @@ function frame(now, xrFrame) {
   if (tour && tour.holdBrake) input.reverseDelay = Infinity;
 
   if (mission && !mission.free && !mission.running) { input.throttle = 0; input.brake = 1; input.nitro = false; input.reverseDelay = Infinity; }   // before the start and after the end
-  if (((mission && mission.near) || (fares && fares.near)) && input.brake > 0) input.reverseDelay = Infinity;   // holding the brake at the group keeps the tuk-tuk still
+  if (((mission && mission.hold > 0) || (fares && fares.still)) && input.brake > 0) input.reverseDelay = Infinity;   // stopped beside the group: the held brake does not turn into reverse. Only there: near them he may back up
+  if (fares && fares.still && (fares.tour ? fares.tour.boarding : !(input.throttle > 0))) { input.throttle = 0; input.brake = Math.max(input.brake, 0.7); input.nitro = false; input.reverseDelay = Infinity; }   // he said yes, or they are getting in: the tuk-tuk stops by itself (the gas pedal drives on)
   // the live race: nothing stops it. Left for another mode = left the room; behind the menu the tuk-tuk brakes
   if (live && liveCfg && raceCfg !== liveCfg && !mission && !title.isOpen) { liveCfg = null; live.leave(); }
   if ((liveRacing() || mission) && (paused || (rotateGuard && rotateGuard.portrait))) { input.throttle = 0; input.brake = 1; input.nitro = false; input.steer = 0; input.reverseDelay = Infinity; }
@@ -1454,7 +1476,8 @@ function frame(now, xrFrame) {
   if (run && !hudIn3D) minimap.radius += (150 + 250 * Math.max(0, Math.min(1, (phys.forwardSpeed - 16.7) / 25)) - minimap.radius) * (1 - Math.exp(-frameDt / 0.8));   // the phone map grows with the speed
   if (mapTimer <= 0) { mapTimer = 0.1; hud.drawMap(!inVR && mapOn && !title.isOpen, onFoot ? foot.x : x, onFoot ? foot.z : z, onFoot ? foot.cam.yaw : h, run ? null : target, routeNow, run && !run.done ? { list: run.gates.slice(run.next).map((g) => ({ x: g.p[0], z: g.p[1] })), next: 0, vias: run.gate ? run.gate.vias.slice(run.viaI).map((v) => ({ x: v.p[0], z: v.p[1] })) : [] } : spots().length ? { list: spots(), next: -1, vias: [] } : null, mapIcons(), onFoot ? [{ x: phys.x, z: phys.z, color: '#ffd166' }, ...(mission ? mission.mates.filter((m) => m.seen && !m.gone).map((m) => ({ x: m.x, z: m.z, color: bodyColor(m.style) })) : [])] : race || mission ? (race ? race.rivals : mission.mates.filter((m) => m.seen && !m.gone)).map((r) => ({ x: r.x, z: r.z, color: r.kind === 'friend' ? '#ffd166' : `#${STYLE.body[r.style.body][1].toString(16).padStart(6, '0')}` })) : null); }
 
-  if (touch && touch.visible) { const l = touch.update(frameDt); lookYaw = l.yaw; lookPitch = l.pitch; touch.setSpeed(phys.forwardSpeed * 3.6); }
+  if (touch && touch.visible) { const l = touch.update(frameDt, camMode === 'chase', Math.abs(phys.forwardSpeed) < 1.5); lookYaw = l.yaw; lookPitch = l.pitch; touch.setSpeed(phys.forwardSpeed * 3.6); touch.setReverse(phys.reversing || (Math.abs(phys.forwardSpeed) < 0.5 && !(fares && fares.still))); }
+  else if (camMode === 'chase' && !dragging && Math.abs(phys.forwardSpeed) > 1.5) { lookIdle += frameDt; lookYaw = lookReturn(lookYaw, lookIdle, frameDt); lookPitch = lookReturn(lookPitch, lookIdle, frameDt); }   // the mouse: back behind the tuk-tuk while it drives
   if (inVR) {
     // head pose comes from the headset, under xrRig
   } else if (onFoot && foot.on) {
@@ -1484,7 +1507,7 @@ function frame(now, xrFrame) {
       // Crazy Tuk (src/game/arcadeCam.js): higher and farther with the speed, a wider view, the nitro shakes it lightly,
       // never inside the tuk-tuk and never behind a wall
       if (!chaseInit) { arcadeCam.reset(); chaseInit = true; }
-      const c = arcadeCam.update(frameDt, { x, z, gy, heading: h, vx: phys.vx, vz: phys.vz, kmh: Math.abs(phys.forwardSpeed) * 3.6, nitro: phys.nitro.active }, world, groundY);
+      const c = arcadeCam.update(frameDt, { x, z, gy, heading: h, vx: phys.vx, vz: phys.vz, kmh: Math.abs(phys.forwardSpeed) * 3.6, nitro: phys.nitro.active, lookYaw, lookPitch }, world, groundY);
       camera.position.set(c.px, c.py, c.pz);
       chaseLook.set(c.lx, c.ly, c.lz);
       camera.lookAt(chaseLook);
@@ -1493,8 +1516,8 @@ function frame(now, xrFrame) {
       if (Math.abs(camera.fov - fovV) > 0.05) { camera.fov = fovV; camera.updateProjectionMatrix(); }
     } else {
       if (showcaseWas) { showcaseWas = false; chasePos.copy(camera.position); }
-      const back = freeBack(world, x, z, -Math.sin(h), -Math.cos(h), 7);   // a wall behind: nearer and higher
-      tmpV.set(Math.sin(h) * back + x, gy + 3.2 + (1 - back / 7) * 3, Math.cos(h) * back + z);
+      const a = h + lookYaw, [far, high] = orbit(7, 3.2, lookPitch), back = freeBack(world, x, z, -Math.sin(a), -Math.cos(a), far);   // a wall behind: nearer and higher
+      tmpV.set(Math.sin(a) * back + x, gy + high + (1 - back / far) * 3, Math.cos(a) * back + z);
       tmpV.y = Math.max(tmpV.y, groundY(tmpV.x, tmpV.z) + 1.5);
       if (!chaseInit) { chasePos.copy(tmpV); chaseInit = true; }
       chasePos.lerp(tmpV, 1 - Math.exp(-frameDt * 4));

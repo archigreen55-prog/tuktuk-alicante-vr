@@ -43,7 +43,7 @@ export default {
   // ---- full-screen map
   'map.me': '◎ To me', 'map.title': 'Map · game paused', 'map.km': '1 km', 'map.m': '{n} m', 'map.north': '↑ N', 'map.editor': 'Level editor',
   // ---- touch controls
-  'tc.brake': 'BRAKE', 'tc.gas': 'GAS', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
+  'tc.brake': 'BRAKE', 'tc.reverse': 'BACK', 'tc.gas': 'GAS', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
   // ---- phone interface: settings
     'set.steer': 'Steering', 'set.steerButtons': 'buttons', 'set.steerSlider': 'slider', 'set.gas': 'Gas pedal', 'set.gasAnalog': 'smooth', 'set.gasFull': 'full',
   'set.level': 'Crazy Tuk level', 'set.autoGas': 'The tuk-tuk holds the gas itself', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Field of view',
@@ -209,7 +209,9 @@ export default {
   'race.share': 'Challenge a friend', 'race.shareNote': 'Your friend gets a link and races your run.', 'race.copied': 'Link copied. Paste it into the chat with your friend.', 'race.copyByHand': 'Copy this link and send it to your friend:',
   'race.shareText': '{n} challenges you to a tuk-tuk race in Alicante: {tr}, {s}. Beat it!', 'race.again': 'Again', 'race.rematch': 'Hand the phone to a friend', 'race.menu': 'Main menu', 'race.invite': '{n} challenges you: {tr}, {s}', 'race.take': 'Accept', 'race.unavailable': 'The races did not load',
   'pick.coins': 'Coins go to the garage: {v} so far. They buy vehicles, engine and tyres', 'garage.carShort': 'Have a look for now. {v} more to go', 'garage.carLook': 'Have a look and buy it whenever you like',
-  'fare.hint': '🙋 People in the street wave at you. Stop beside them and take them for a ride', 'fare.near': '🙋 They want a tour: stop beside them', 'fare.sign.half': '30 min · {v}', 'fare.sign.hour': '1 h · {v}',
+  'fare.ask': '🙋 They want a tour', 'fare.what.half': '30 min · {v} · {n} sights', 'fare.what.hour': '1 hour · {v} · {n} sights', 'fare.yes': 'Take', 'fare.no': 'Not now',
+  'fare.wait': '👍 The tour is yours', 'fare.coming': 'Wait, they are coming', 'fare.closer': 'Drive closer and stop', 'fare.taken': 'Somebody else took them', 'fare.far': 'You drove off, they are still waiting',
+  'fare.hint': '🙋 Drive up to people and press Take. Drag to turn the camera', 'fare.sign.half': '30 min · {v}', 'fare.sign.hour': '1 h · {v}',
   'fare.boarding': 'Getting in, wait', 'fare.go.half': 'A 30-minute tour!', 'fare.go.hour': 'A one-hour tour!', 'fare.show': 'Show them: {v}', 'fare.slow': 'slower', 'fare.last': 'Drop them off: {v}', 'fare.late': 'The tour time is over: stop',
   'fare.done': 'Tour finished! +{v}, tip {t}', 'fare.part': '{n} of {m} shown. +{v}',
   'garage.title': 'Garage', 'garage.name': 'Name on the plate', 'garage.body': 'Body', 'garage.roof': 'Roof', 'garage.livery': 'Livery', 'garage.neon': 'Neon', 'garage.topper': 'On the roof', 'garage.rims': 'Rims', 'garage.tuning': 'Upgrades', 'garage.max': 'Maximum', 'garage.earn': 'Coins, tours and races earn money. Here it buys vehicles, speed and parts.',
