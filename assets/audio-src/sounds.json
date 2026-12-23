@@ -470,17 +470,9 @@
       }
     ]
   },
-  "_music": "Музика власника (Suno, безкоштовний тариф, ТЕСТОВА: до релізу буде замінена): файли в assets/audio-src/, build-sounds конвертує їх у assets/audio/music/*.m4a (стерео 128 кбіт/с, loudnorm −16 LUFS) і вписує в manifest.music. menu: заставка, відлік, підсумок; drive: під час їзди (список, по колу).",
+  "_music": "Власна музика гри: її складає й грає код, node tools/make-music.mjs (ноти в tools/lib/scores.mjs), без записів, семплів і сервісів, тож чужих прав на неї немає і вона може звучати в бізнесі. made = файл assets/audio/music/<made>.m4a. Інший трек: файл у assets/audio-src/ і { src, title, credit } з дозволом на комерційне використання.",
   "music": {
-    "menu": {
-      "src": "music-menu.mp3",
-      "title": "Sole de Julio"
-    },
-    "drive": [
-      {
-        "src": "music-drive-1.mp3",
-        "title": "Rumba de la Carrera"
-      }
-    ]
+    "menu": [{ "made": "menu-1", "title": "Tardes en la Explanada" }],
+    "drive": [{ "made": "drive-1", "title": "Rumba del Tuk" }, { "made": "drive-2", "title": "Fiesta en la Rambla" }]
   }
 }

@@ -21,4 +21,4 @@
 
 ## Музика
 
-`assets/audio/music/menu.mp3` і `drive-1.mp3` (див. `assets/audio/music/README.md`); шляхи задані в `sounds.json` → `music` і потрапляють у маніфест як є.
+Три мелодії гри складає й грає код: `node tools/make-music.mjs` (ноти в `tools/lib/scores.mjs`) пише `assets/audio/music/*.m4a`; список у `sounds.json` → `music`. Записів, семплів і сервісів там немає, тож музика може звучати в бізнесі. Тестові треки із Suno прибрано у 0.68.0: безкоштовний тариф не дає комерційних прав.

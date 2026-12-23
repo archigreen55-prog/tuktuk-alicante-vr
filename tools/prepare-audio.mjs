@@ -6,7 +6,7 @@
 //       "credit": "Thailand tuk tuk…: kyles, CC0, https://freesound.org/…" },
 //     { "src": "horn.wav", "slot": "sfx.horn", "gain": -3, "credit": "…" },          // sfx.<name>: one variant; the same slot again = one more variant
 //     // also: "max": longest effect in s; "slotGain": the slot's level in the game (manifest.gain); "attribution": { title, author, license, url } for CC BY works
-//     { "src": "drive.mp3", "slot": "music.drive" }, { "src": "menu.mp3", "slot": "music.menu", "credit": "Suno (test)" } ] }
+//     { "src": "drive.mp3", "slot": "music.drive", "credit": "…" }, { "made": "music/menu-1.m4a", "slot": "music.menu", "credit": "…" } ] }     // made: a piece of tools/make-music.mjs, already in assets/audio/
 // slots: sfx.<name> (see assets/audio/README.md), loops.<name> (engine | wind | squeal | nitro), music.menu, music.drive.
 // "trim": [from, to] seconds; "gain": dB after the loudness matching; "cfg": the loop's settings written into the manifest.
 import { readFile, writeFile, mkdir, unlink } from 'node:fs/promises';
@@ -25,6 +25,7 @@ manifest.credits = []; manifest.attribution = [];
 const counts = {};
 
 for (const it of map.items) {
+  if (it.made) { const to = it.slot.split('.')[1]; if (to === 'menu') manifest.music.menu = it.made; else (manifest.music[to] ||= []).push(it.made); manifest.credits.push(it.credit); console.log(`${it.slot.padEnd(18)} <- ${it.made}`); continue; }
   const src = path.join(SRC, it.src); if (!existsSync(src)) { console.warn(`нема файлу ${src}`); continue; }
   const dot = it.slot.indexOf('.'), kind = it.slot.slice(0, dot), name = it.slot.slice(dot + 1);   // sfx.hit.light -> kind sfx, name hit.light
   const trim = it.trim ? ['-ss', String(it.trim[0]), ...(it.trim[1] ? ['-to', String(it.trim[1])] : [])] : [];
@@ -51,7 +52,6 @@ for (const it of map.items) {
 }
 await writeFile(`${OUT}/manifest.json`, JSON.stringify(manifest, null, 2) + '\n');
 const credits = [`# Звуки й музика Crazy Tuk: подяки та ліцензії`, '', 'Згенеровано `tools/build-sounds.mjs` (`tools/prepare-audio.mjs`) з `assets/audio-src/sounds.json`. Роботи з ліцензією CC BY показані також у грі: рядок «Звуки: …» унизу сторінки й у меню ≡.', '',
-  ...(manifest.music.menu || manifest.music.drive ? ['Музика на етапі тестів створена автором проєкту в Suno. **Вона тестова й перед релізом буде замінена.**', ''] : []),
   ...manifest.credits.map((c) => `- ${c}`), ''];
 await writeFile(`${OUT}/CREDITS.md`, credits.join('\n'));
 console.log(`manifest.json і CREDITS.md оновлено`);

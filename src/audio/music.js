@@ -1,5 +1,5 @@
-// Music of Crazy Tuk: a menu / results track and the driving tracks (the owner's Suno tracks, TEST ones: they are replaced before a
-// release, see README "Credits and licences"). Plain <audio> elements with a cross-fade (two at a time), a track list that goes round
+// Music of Crazy Tuk: a menu / results track and the driving tracks, all the game's own (tools/make-music.mjs composes and plays them, nobody
+// else has a right to them). Plain <audio> elements with a cross-fade (two at a time), a track list that goes round
 // by itself, a "duck" for the pause menu, and the "Музика" switch. No file in the manifest = silence. Starts only after a tap.
 const FADE = 3;          // s of cross-fade between tracks / when the section changes
 const VOLUME = 0.32;     // the music's own level: quiet, in the background, under the reaction sounds (the effects are not touched)
