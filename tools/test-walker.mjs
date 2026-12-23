@@ -47,5 +47,9 @@ let sx = 0, sz = 0; for (let n = 0; n < 5000; n++) { const x = bounds.minX + ran
 w = new Walker(W); w.place(sx, sz, 0, 20); w.mode = 'fall'; go(w, 6, { down: true }); check(w.mode === 'fly' && w.y >= WALK.seaGap, 'over the water the jetpack holds him', w.y.toFixed(2));
 go(w, 90, { x: 1, boost: true }); check(w.x <= bounds.maxX && w.x > bounds.maxX - 3, 'the edge of the map holds', w.x.toFixed(1));
 
+// out of the moving tuk-tuk: he rolls on with its speed, the stick does nothing until he is up, no wall lets him through
+w = new Walker(W); w.place(city.start.x, city.start.z, 0); w.roll(0, -17); go(w, 0.5, { x: 1, up: true }); const far = Math.hypot(w.x - city.start.x, w.z - city.start.z); check(w.tumble > 0 && far > 4 && far < 9 && w.mode === 'walk', 'he rolls on', far.toFixed(1)); go(w, 1.6, {}); check(!w.tumble && w.speed < 1, 'and stands up', w.speed.toFixed(2));
+{ let through = 0; for (let n = 0; n < 400; n++) { const a = rand(n) * 6.283; w.place(city.start.x, city.start.z, 0); w.roll(Math.sin(a) * 21, Math.cos(a) * 21); go(w, 2.2, {}); if (W.solid(w.x, w.z, w.y + 1)) through++; } check(!through, 'never into a house', through); }
+
 const g = new HeightGrid([0, 5, 0, 10, 5, 0, 0, 5, 10, 10, 5, 0, 10, 9, 10, 0, 5, 10, 4, 20, 4, 5, 20, 4, 4, 20, 5]); check(Math.abs(g.at(1, 1) - 5) < 1e-3 && g.at(9.7, 9.7) > 8.5 && g.at(4.3, 4.3) === 20 && g.at(50, 0) === -Infinity, 'the height grid keeps the upper surface');
 console.log(bad ? `${bad} FAILED` : 'all ok'); process.exit(bad ? 1 : 0);

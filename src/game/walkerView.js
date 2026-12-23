@@ -110,6 +110,13 @@ export class WalkerView {
     this.t = 0; this.phase = 0; this.air = 0; this.lean = 0; this.bank = 0; this.move = 0; this.squash = 0; this.last = 0;
   }
   show(v) { this.group.visible = v; this.spot.visible = v; }
+  // he hits the ground, rolls over (once, or twice when fast) curled up, and stands up out of the last turn
+  roll(w) {
+    const b = this.b, k = clamp(w.rolled / w.tumble, 0, 1), turns = w.tumble > 1.5 ? 2 : 1, q = clamp(k / 0.82, 0, 1), curl = Math.min(1, k / 0.12) * (1 - THREE.MathUtils.smoothstep(k, 0.74, 1));
+    this.body.rotation.set(-Math.PI * 2 * turns * (1 - (1 - q) ** 1.6), 0, 0); this.body.position.y = mix(0.94, 0.4 + 0.1 * Math.abs(Math.sin(this.body.rotation.x)), curl); b[B.hips].position.y = AT[0][1];
+    b[B.spine].rotation.set(-0.75 * curl, 0, 0); b[B.head].rotation.set(-0.6 * curl, 0, 0);
+    for (const [leg, shin, foot, arm, fore, s] of [[B.lLeg, B.lShin, B.lFoot, B.lArm, B.lFore, -1], [B.rLeg, B.rShin, B.rFoot, B.rArm, B.rFore, 1]]) { b[leg].rotation.set(1.75 * curl, 0, s * 0.06); b[shin].rotation.x = -2 * curl; b[foot].rotation.x = -0.3 * curl; b[arm].rotation.set(1.1 * curl, 0, s * 0.12); b[fore].rotation.x = 1.5 * curl; }
+  }
   setColor(hex) { this.tank.color.set(hex); }
   // w: the Walker, floor: the height under him
   update(dt, w, floor) {
@@ -131,6 +138,7 @@ export class WalkerView {
       b[shin].rotation.x = -mix(knee + q * 1.7, 0.42 + (side > 0 ? 0.35 : 0) * (1 - Math.min(1, this.lean * 2)) - sway * e, a); b[foot].rotation.x = mix(clamp(-s * e * A * 0.35, -0.3, 0.3) + swing * 0.2 * this.move + q * 0.75, -0.55, a);
       b[arm].rotation.set(mix(-s * e * A * (0.75 + run * 0.35), 0.02, a), 0, side * mix(0.09 + run * 0.06, 0.0, a)); b[fore].rotation.x = mix(0.18 + run * 1.15 + Math.max(0, -s * e) * 0.3 * this.move, 1.5, a);
     }
+    if (w.tumble > 0) this.roll(w);
     const T = w.thrust; for (const [i, f] of this.flames.entries()) { f.visible = T > 0.03; const n = 0.9 + 0.13 * Math.sin(t * 61 + i * 2) + 0.1 * Math.sin(t * 37 + i); f.scale.set(0.75 + 0.35 * T, (0.35 + 0.85 * T) * n, 0.75 + 0.35 * T); f.rotation.x = -this.lean * 0.25; }
     const h = Math.max(0, w.y - floor), z = 0.8 + Math.min(3, h * 0.05); this.spot.position.set(w.x, floor + 0.03, w.z); this.spot.scale.set(z, 1, z); this.spot.material.opacity = h < 0.6 ? 1 : Math.max(0.35, 0.8 - h * 0.012);
   }

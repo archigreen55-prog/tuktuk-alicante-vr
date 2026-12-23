@@ -27,4 +27,5 @@ export function fareStops(f, where) {
 }
 // one more group at a place where nobody waits yet; null when there is none
 export function newFare(list, pool, seed) { const used = new Set(list.map((s) => fareOf(s, pool).from)); for (let i = 0; i < 60; i++) { const s = (seed + i * 7919) >>> 0; if (!used.has(fareOf(s, pool).from)) return s; } return null; }
-export function farePay(kind, seen, left) { const K = FARE.kinds[kind], full = seen >= K.stops; return { euro: Math.round(K.euro * Math.min(1, seen / K.stops)), tip: full ? Math.round(K.euro * FARE.tip * Math.max(0, left) / K.secs) : 0 }; }
+// euro: the price they agreed on (haggle.js)
+export function farePay(kind, seen, left, euro = FARE.kinds[kind].euro) { const K = FARE.kinds[kind], full = seen >= K.stops; return { euro: Math.round(euro * Math.min(1, seen / K.stops)), tip: full ? Math.round(euro * FARE.tip * Math.max(0, left) / K.secs) : 0 }; }

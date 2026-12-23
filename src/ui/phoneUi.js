@@ -45,7 +45,7 @@ html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; 
 .ph-menu .adv.open { display: grid; }
 .ph-menu .foot { grid-column: 1 / -1; font-size: 11.5px; color: #8ea2b5; line-height: 1.4; }
 .ph-menu .foot a { color: #a9c6e2; }
-.tc-root.summary .tc-horn, .tc-root.summary .tc-back, .tc-root.summary .tc-speed { display: none; }
+.tc-root.summary .tc-horn, .tc-root.summary .tc-back, .tc-root.summary .tc-ctr, .tc-root.summary .tc-speed { display: none; }
 `;
 
 const el = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };

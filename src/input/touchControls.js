@@ -39,6 +39,9 @@ const CSS = /* css */ `
 .tc-knob.drag { transition: none; }
 .tc-horn { left: calc(50% - var(--k) * 132px); bottom: 20px; width: calc(var(--k) * 54px); height: calc(var(--k) * 54px); border-radius: 50%; font-size: 24px; }
 .tc-back { left: calc(50% + var(--k) * 78px); bottom: 20px; width: calc(var(--k) * 54px); height: calc(var(--k) * 54px); border-radius: 50%; font-size: 30px; }
+/* the view is turned: one tap puts it straight again (0.54.0; it was a double tap) */
+.tc-ctr { left: calc(50% + var(--k) * 78px); bottom: calc(28px + var(--k) * 54px); width: calc(var(--k) * 54px); height: calc(var(--k) * 54px); border-radius: 50%; font-size: 28px; border-color: #ffd166; color: #ffd166; opacity: 0; visibility: hidden; transition: opacity .15s, visibility 0s .15s; }
+.tc-ctr.show { opacity: 1; visibility: visible; transition: opacity .15s; }
 .tc-speed { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); text-align: center; color: #fff; text-shadow: 0 1px 4px #000, 0 0 2px #000; pointer-events: none; line-height: 1; }
 /* Crazy Tuk and the races: the speed stands over the nitro, not over the back of the tuk-tuk */
 .tc-root.arc .tc-speed { left: auto; right: var(--edge); bottom: calc(26px + var(--k) * 218px); width: calc(var(--k) * 104px); transform: none; }
@@ -66,7 +69,7 @@ export class TouchControls {
     this.steerDir = 0; this.steer = 0; this.sliderOn = false; this.sliderValue = 0;
     this.gas = 0; this.brakeHeld = false; this.brakeT = 0; this.hand = false; this.nitro = false; this.horn = false; this.back = false;
     // look
-    this.yaw = 0; this.pitch = 0; this.idle = 9; this.drag = null; this.lastTap = { t: 0, x: 0, y: 0 };
+    this.yaw = 0; this.pitch = 0; this.idle = 9; this.drag = null; this.centring = false;
     this.build();
     this.resize();
     addEventListener('resize', () => this.resize());
@@ -92,6 +95,7 @@ export class TouchControls {
     this.nitroEl = mk('tc-btn tc-nitro'); this.nitroLab = mk('tc-lab', t('tc.nitro'), this.nitroEl);
     this.hornEl = mk('tc-btn tc-horn', '📯');
     this.backEl = mk('tc-btn tc-back', '⟲');
+    this.ctrEl = mk('tc-btn tc-ctr', '⌖'); this.ctrEl.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.buzz(8); this.centring = true; });
     this.speedEl = mk('tc-speed'); this.speedNum = mk('', '0', this.speedEl, 'b'); this.kmhLab = mk('', t('hud.kmh'), this.speedEl, 'span');
     addEventListener('tuktuk-lang', () => { this.revOn = null; this.gasLab.textContent = t('tc.gas'); this.handLab.textContent = t('tc.hand'); this.kmhLab.textContent = t('hud.kmh'); });
     this.menuEl = mk('tc-btn tc-sm tc-menu', '≡'); this.mapEl = mk('tc-btn tc-sm tc-map', '🗺'); this.camEl = mk('tc-btn tc-sm tc-cam', '📷'); this.fsEl = mk('tc-btn tc-sm tc-fs', '⛶');
@@ -172,7 +176,7 @@ export class TouchControls {
       if (this.drag) return;
       capture(L, e.pointerId);
       this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t0: e.timeStamp };   // timeStamp: when the finger touched, not when a busy frame got round to the event
-      this.idle = 0;
+      this.idle = 0; this.centring = false;
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag; if (!d || d.id !== e.pointerId || this.back) return;
@@ -182,13 +186,8 @@ export class TouchControls {
     const up = (e) => {
       const d = this.drag; if (!d || d.id !== e.pointerId) return;
       this.drag = null; this.idle = 0;
-      // a double tap = look straight ahead
       const now = e.timeStamp, moved = Math.hypot(e.clientX - d.x0, e.clientY - d.y0);
-      if (e.type === 'pointerup' && now - d.t0 < 250 && moved < 12) {
-        const lt = this.lastTap;
-        if (now - lt.t < 320 && Math.hypot(e.clientX - lt.x, e.clientY - lt.y) < 40) { this.yaw = 0; this.pitch = 0; this.lastTap = { t: 0, x: 0, y: 0 }; this.buzz(8); }
-        else { this.lastTap = { t: now, x: e.clientX, y: e.clientY }; if (this.hooks.tap) this.hooks.tap(e.clientX, e.clientY); }
-      }
+      if (e.type === 'pointerup' && now - d.t0 < 250 && moved < 12) { if (this.hooks.tap) this.hooks.tap(e.clientX, e.clientY); }
     };
     L.addEventListener('pointerup', up); L.addEventListener('pointercancel', up); L.addEventListener('lostpointercapture', up);
   }
@@ -237,11 +236,13 @@ export class TouchControls {
   // orbit: the camera turns round the tuk-tuk; rest: it stands, so the view stays where the player put it
   update(dt, orbit = false, rest = false) {
     this.orbit = orbit; if (!this.drag) this.idle = rest ? Math.min(this.idle, 1.2) : this.idle + dt;
-    if (this.back) { this.yaw = approach(this.yaw, orbit ? -Math.PI + 0.001 : BACK_YAW, dt); this.pitch = approach(this.pitch, 0, dt); }
+    if (this.centring) { this.yaw = approach(this.yaw, 0, dt); this.pitch = approach(this.pitch, 0, dt); if (!this.yaw && !this.pitch) this.centring = false; }
+    else if (this.back) { this.yaw = approach(this.yaw, orbit ? -Math.PI + 0.001 : BACK_YAW, dt); this.pitch = approach(this.pitch, 0, dt); }
     else if (!this.drag && this.cfg.lookReturn) { this.yaw = lookReturn(this.yaw, this.idle, dt); this.pitch = lookReturn(this.pitch, this.idle, dt); }
+    const off = !this.back && !this.centring && (Math.abs(this.yaw) > 0.12 || Math.abs(this.pitch) > 0.1); if (off !== this.ctrOn) { this.ctrOn = off; this.ctrEl.classList.toggle('show', off); }
     return { yaw: this.yaw, pitch: this.pitch };
   }
-  resetLook() { this.yaw = 0; this.pitch = 0; this.idle = 9; }
+  resetLook() { this.centring = false; this.yaw = 0; this.pitch = 0; this.idle = 9; }
 
   // a standing tuk-tuk goes back with the brake: the pedal says so
   setReverse(on) { if (on !== this.revOn) { this.revOn = on; this.brakeLab.textContent = t(on ? 'tc.reverse' : 'tc.brake'); } }
