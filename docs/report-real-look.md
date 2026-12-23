@@ -370,6 +370,10 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - Fixed: a dark strip 100 m long in the sky from the roof of Teatro Arniches (0.79.0).
 - Load at q=low: the boulevard 309 thousand triangles (was 257), the roundabout 309 (was 293). Not measured on a phone.
 
+### After 0.80.0: the monument to the Nativity
+
+- `statues.js`, `nativity`: by «Monumento a la Natividad en Alicante» and its 01–03 (Wikimedia Commons, Varondán, CC BY-SA 4.0). It stands on the boulevard of Óscar Esplà; the place is worked out from the paving, the railing and the bank sign on the photos, so it may be some twenty metres off. The words on the ribbon and the plate are left out.
+
 ### 0.81.0: the two bronzes of Puerta del Mar
 
 - `portStatues.js`, `guardian`: «Santos Ángeles Custodios» (Juan José Quirós Illán, 2022): the angel, the girl in the dress of a bellea, the block of red marble. It stood in the wrong place (571, 162) and was another figure; now (562.5, 177), measured from open street photos (Panoramax, January 2026): the striped tower stands behind it on the left, the castle on the right. The figures are by eye after the photos of the unveiling (alicante.es, only looked at, not used). A guess: the back of the wings.
