@@ -29,13 +29,14 @@ const wallOf = (k, b, base, T, side) => { const p = pairs(b.p), n = p.length, q 
 const crown = (W, T, c, h = 0.9) => W.rect('plaster', 0, W.L, T, T + h, 0, c);
 // deep terraces, floor by floor: some glazed in, some shaded, some open
 // o: G, f, n, wall, tray (colours), z depth, h parapet, cols (number of flats), rail: 'solid' | 'iron' | 'glass', glazed: one in how many stays open, awn: colours, cut: slanted ends
-function terraces(k, b, base, o) {
-  const { G = 4.4, f = 2.95, n, wall, band = wall, z = 1.3, h = 0.95, cols = 2, rail = 'solid', open = 3, awn = [], cut = 0.04, gap = 0, top = 0.9, bar = PALE } = o, T = G + n * f, [W, F] = start(k, b, base, G, o.ground || wall, T + top, o.side || wall), L = W.L, cw = L / cols;
+// soffit: the colour of the underside; begin: the start() of the table the house belongs to
+export function terraces(k, b, base, o, begin = start) {
+  const { G = 4.4, f = 2.95, n, wall, band = wall, z = 1.3, h = 0.95, cols = 2, rail = 'solid', open = 3, awn = [], cut = 0.04, gap = 0, top = 0.9, bar = PALE } = o, T = G + n * f, [W, F] = begin(k, b, base, G, o.ground || wall, T + top, o.side || wall), L = W.L, cw = L / cols;
   for (let r = 0; r < n; r++) { const y = G + r * f; for (const u of spread(0.2, L - 0.2, 2.9)) F.window(u, Math.min(2.4, L / Math.round(L / 2.9) - 0.4), y + 0.08, y + 2.4, { frame: bar, shutter: col('#b7a88f'), seed: r * 5 + u, leaves: (r * 3 + Math.round(u)) % 5 ? null : 'closed' }); }
   F.lay(0, L, [[G, T, 'plaster', wall]]); crown(W, T, wall, top);
   for (let r = 0; r < n; r++) for (let q = 0; q < cols; q++) {
     const y = G + r * f, u = cw * (q + 0.5), wd = cw - gap, B = body(W, u, wd, z, cut), M = B.L, v = (r * 5 + q * 7 + (o.seed || 0)) % 11, hp = rail === 'solid' ? h : 0.12, a = cut + 0.05, c = M - a;
-    B.rect('plaster', 0, M, y - 0.24, y + hp, 0, band); W.flat('plaster', u - wd / 2 + cut, u + wd / 2 - cut, y - 0.24, 0, z, -1, band.clone().multiplyScalar(0.7)); W.flat('plaster', u - wd / 2 + cut, u + wd / 2 - cut, y + 0.02, 0, z, 1, band);
+    B.rect('plaster', 0, M, y - 0.24, y + hp, 0, band); W.flat('plaster', u - wd / 2 + cut, u + wd / 2 - cut, y - 0.24, 0, z, -1, o.soffit || band.clone().multiplyScalar(0.7)); W.flat('plaster', u - wd / 2 + cut, u + wd / 2 - cut, y + 0.02, 0, z, 1, band);
     if (rail === 'iron') B.rail(0, M, y + 0.12, -0.03, 0.85, o.iron || STEEL, false); else if (rail === 'glass') { B.rect('vertex', 0, M, y + 0.12, y + 0.95, -0.03, o.pane || col('#8ea3a8')); B.rect('vertex', 0, M, y + 0.95, y + 1.02, -0.01, o.iron || STEEL); } else if (o.iron && !k.lite) B.box('vertex', 0, M, y + h + 0.12, y + h + 0.18, -0.08, -0.03, o.iron);
     if (v % open !== 0) ribbon(B, a, a + (c - a) * (v % 2 ? 1 : 0.55), y + (rail === 'solid' ? h : 0.98), y + f - 0.26, 1.0, o.blind || PALE, bar, r + q, -0.09);
     else if (awn.length && v % 3 !== 1) awning(B, a, c, y + f - 0.3, awn[(r + q) % awn.length], 0.55);
