@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "centre-mini",
-  "title": {"uk":"Центр-міні","en":"Centre mini","es":"Centro mini"},
+  "title": {"uk":"Центр-міні","en":"Centre mini","es":"Centro mini","de":"Zentrum mini"},
   "type": "standard",
   "start": {"place":"melia"},
   "time": {"mode":"auto","par":236},

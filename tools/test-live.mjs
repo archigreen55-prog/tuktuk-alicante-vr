@@ -41,5 +41,5 @@ await new Promise((r) => setTimeout(r, 300)); const f = mk('f'); f.room.join(cod
   for (let i = 1; i < x.room.view.mission.done.length; i++) { x.room.say({ t: 'take', i }); await new Promise((r) => setTimeout(r, 4200)); x.room.say({ t: 'drop', i }); await new Promise((r) => setTimeout(r, 200)); }
   check(await wait(() => x.room.view.state === 'lobby') && x.room.view.last.done.every(Boolean) && x.room.view.last.left > 60, 'everybody delivered: back to the lobby with the result', JSON.stringify(x.room.view.last)); x.room.leave();
 }
-const g = mk('g'); g.room.create(); await wait(() => g.room.view); let closed = 0; g.room.ws.addEventListener('close', (ev) => { closed = ev.code; }); for (let i = 0; i < 90; i++) g.room.ping(); check(await wait(() => closed === 4003), 'a flood is cut off'); g.room.leave();
+const g = mk('g'); g.room.create(); await wait(() => g.room.view); let closed = 0; g.room.ws.addEventListener('close', (ev) => { closed = ev.code; }); for (let i = 0; i < 130; i++) g.room.ping(); /* more than twice the limit of 60 a second: the turn of a second may split them */ check(await wait(() => closed === 4003), 'a flood is cut off'); g.room.leave();
 console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);

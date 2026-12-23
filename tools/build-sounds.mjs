@@ -42,10 +42,11 @@ if (wantA) {
       items.push({ src: x.file, slot: `${slot.kind === 'loop' ? 'loops' : 'sfx'}.${a.slot}`, max: a.max || 3, norm: a.norm !== false, slotGain: slot.gain, cfg: slot.cfg, credit: creditOf({ ...x.source, author: info.author || x.source.author }, x.source.type === 'kenney' ? x.source.name : label), ...(x.source.attribution ? { attribution: attrOf(x.source, label) } : {}) });
     }
   }
-  // the owner's music (sounds.json "music"): converted like the effects, credited as test music
+  // the music (sounds.json "music"): the game's own pieces are ready (tools/make-music.mjs), a file from outside is converted and needs its credit
   for (const [kind, list] of Object.entries(cfg.music || {})) for (const m of Array.isArray(list) ? list : [list]) {
+    if (m.made) { items.push({ made: `music/${m.made}.m4a`, slot: `music.${kind}`, credit: `«${m.title}»: власна музика гри, складена й зіграна кодом (tools/make-music.mjs), CC0` }); continue; }
     if (!existsSync(path.join(SRC, m.src))) { missing.push(`music.${kind} <- ${m.src}`); continue; }
-    items.push({ src: m.src, slot: `music.${kind}`, credit: `«${m.title || m.src}»: музика автора проєкту, зроблена в Suno (безкоштовний тариф); ТЕСТОВА, до релізу буде замінена` });
+    items.push({ src: m.src, slot: `music.${kind}`, credit: m.credit || `«${m.title || m.src}»: ліцензію не вказано, до випуску з'ясувати` });
   }
   console.log(`затверджені: ${items.length} файлів, не знайдено: ${missing.length}`);
   for (const m of missing) console.log('  немає: ' + m);

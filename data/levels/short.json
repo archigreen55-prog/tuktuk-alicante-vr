@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "short",
-  "title": {"uk":"Короткий тур","en":"Short tour","es":"Tour corto"},
+  "title": {"uk":"Короткий тур","en":"Short tour","es":"Tour corto","de":"Kurze Tour"},
   "type": "standard",
   "start": {"place":"melia"},
   "time": {"mode":"auto","par":325},

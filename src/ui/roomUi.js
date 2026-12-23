@@ -1,6 +1,7 @@
 // Playing with friends (0.33.0): the page "create a room or type the code", the room itself (the code, a QR picture, the four places, what to play,
 // "ready") and the result of the common mission. A part of raceUi.js, which lends its sheet and helpers (K).
 import { t } from '../i18n.js';
+import { bookPill } from './bookButton.js';
 import { STYLE, CLASSES, NAME_MAX, cleanName } from '../vehicle/style.js';
 import { LIVE, CODE_LEN } from '../game/liveCode.js';
 import { drawQr } from './qr.js';
@@ -93,7 +94,7 @@ export function createRoomUi(api, K) {
 
   // r: missionResult() with rows [{ me, name, groups }]; stats: the player's own account of all missions; best: a new best time
   function missionResult(r, stats, best) {
-    const c = K.card(), h = el('h2', null, null, c); K.view('mission'); el('span', null, t(r.won ? 'mis.won' : 'mis.lost'), h); el('small', null, t('room.mission'), h);
+    const c = K.card(), h = el('h2', null, null, c); K.view('mission'); el('span', null, t(r.won ? 'mis.won' : 'mis.lost'), h); el('small', null, t('room.mission'), h); bookPill(h);
     const s = el('div', 'stars', null, c); for (let i = 0; i < 3; i++) { const q = el('b', null, '★', s); if (i >= r.stars) { q.remove(); el('span', null, '★', s); } }
     el('div', 'duel', r.won ? t('mis.left', { s: Math.round(r.left) }) + (best ? ` · ${t('mis.best')}` : '') : t('mis.some', { n: r.groups, m: r.total }), c); el('div', 'money', t('mis.earned', { v: K.euro(r.euro) }), c);
     const ol = el('ol', null, null, c); r.rows.forEach((q) => { const li = el('li', q.me ? 'me' : null, null, ol); el('span', null, '🛺', li); el('span', null, q.me ? G.name || t('race.you') : q.name, li); el('b', null, t('mis.groups', { n: q.groups }), li); });

@@ -1,6 +1,6 @@
 # Photo textures of the photoreal street (`?look=real`)
 
-All from [Poly Haven](https://polyhaven.com), licence CC0 1.0 (no attribution required, given anyway). Changes: 1K version, recompressed JPEG, roughness at 512 px.
+All from [Poly Haven](https://polyhaven.com), licence CC0 1.0 (no attribution required, given anyway). Changes: 1K version; the colour as WebP (`color.webp`), relief and roughness as JPEG, roughness at 512 px. The palm bark is at half size. `plaster/wave.webp` is the relief of the plaster at 512 px, the waves of the sea on a phone.
 
 | Folder | Poly Haven asset | Authors |
 |---|---|---|

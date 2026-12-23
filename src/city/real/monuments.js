@@ -84,7 +84,7 @@ function ribbon(q, pts, w, t, c) {
     for (const s of [1, -1]) q.k.quad('vertex', C.map(([u, y]) => q.P(s * t, y, u)), Array(4).fill(F([s, 0, 0])), [0, 0, 1, 0, 1, 1, 0, 1], c); for (let j = 0; j < 4; j++) { const g = C[j], h = C[(j + 1) % 4], m = [h[1] - g[1], -(h[0] - g[0])], o = Math.hypot(...m) || 1; q.k.quad('vertex', [q.P(-t, g[1], g[0]), q.P(t, g[1], g[0]), q.P(t, h[1], h[0]), q.P(-t, h[1], h[0])], Array(4).fill(F([0, m[1] / o, m[0] / o])), [0, 0, 1, 0, 1, 1, 0, 1], c); } }
 }
 const SIGNS = [[[285, 90], [280, 68], [262, 58], [240, 66], [231, 90], [240, 112], [262, 120], [283, 108]], [[285, 80], [300, 200]], [[352, 45], [336, 72], [352, 92], [380, 84], [366, 104], [340, 106], [326, 124], [340, 140], [376, 126]], [[330, 120], [322, 200]], [[440, 112], [362, 192]], [[412, 122], [404, 176], [398, 204], [372, 218], [344, 210]], [[190, 106], [272, 200]], [[184, 134], [218, 114], [252, 128], [270, 160], [282, 200]], [[240, 164], [226, 186], [240, 208], [272, 206]]].map((l) => l.map(([x, y]) => [(305 - x) / 84, (600 - y) / 84]));
-function divine(q) { q.y += 1.45; for (const l of SIGNS) ribbon(q, l, 0.1, 0.17, col('#5e6b5c', 0.72)); q.y -= 1.45; q.square('vertex', 1.05, -0.3, 1.45, RUST); q.figure('diviner', 'vertex', 0, 1.45, 0, 0, 1, col('#5e6b5c', 0.75), 0, 1.4); }
+function divine(q) { q.y += 1.45; for (const l of SIGNS) ribbon(q, l, 0.1, 0.17, col('#7d8b7a', 1.05)); q.y -= 1.45; q.square('vertex', 1.05, -0.3, 1.45, RUST); q.figure('diviner', 'vertex', 0, 1.45, 0, 0, 1, col('#7d8b7a', 1.1), 0, 1.4); }
 // the bull run on Plaza de España: oxen and bulls, a rider with his pole, a low fence
 function bulls(q) {
   const oval = (m) => Array.from({ length: 32 }, (_, i) => { const a = i / 32 * 6.2832; return [Math.cos(a) * 9.2 * m, Math.sin(a) * 4.6 * m]; }), O = oval(1), c = col('#d9cbb2', 0.9);
@@ -100,7 +100,7 @@ function foguerer(q) {
 // Alicante to the Constitution (Arcadi Blasco): brown ceramic walls with round openings in the grass
 // five sculptures of brown concrete on pale slabs: broken outlines, one big eye, a row of small ones, the skin set with little blocks
 function constitution(q) {
-  const c = col('#8a6a4c', 0.95), W = [col('#7a5a3e', 0.9), col('#9a7855', 0.95), col('#64482f', 0.85), col('#8a6a4c', 0.95)], hole = col('#241c16'), F = (n) => [q.c * n[0] - q.s * n[2], n[1], q.s * n[0] + q.c * n[2]];
+  const c = col('#a98460', 1.35), W = [col('#94704f', 1.3), col('#b8946c', 1.35), col('#7d5d40', 1.25), col('#a98460', 1.35)], hole = col('#241c16'), F = (n) => [q.c * n[0] - q.s * n[2], n[1], q.s * n[0] + q.c * n[2]];
   const A = [[-1, 0], [1, 0], [0.92, 0.5], [0.72, 1], [0.5, 0.96], [-1, 0.34]], B = [[-1, 0], [1, 0], [1, 0.86], [0.6, 1], [0.1, 0.93], [-0.55, 1], [-1, 0.8]];
   for (const [x, s, w, h, T, eye] of [[0, 0, 3.0, 2.6, A, [1.55, 1.45, 0.34]], [-4.1, 1.5, 1.0, 2.5, B, [0, 1.7, 0.25]], [-4.4, -1.6, 0.8, 1.9, B, [0, 1.3, 0.2]], [-7.8, 0.2, 2.1, 2.4, A.map(([a, b]) => [-a, b]).reverse(), [-0.9, 1.3, 0.28]]]) {
     const z = 0.36, P = T.map(([a, b]) => [a * w, b * h + 0.22]), inP = (u, y) => { let r = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > y) !== (P[j][1] > y) && u < ((P[j][0] - P[i][0]) * (y - P[i][1])) / (P[j][1] - P[i][1]) + P[i][0]) r = !r; return r; };

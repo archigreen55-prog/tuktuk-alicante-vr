@@ -1,11 +1,11 @@
-// The live-race server (server/room.js) and a test copy of the game on one address. See docs/live-server.md. The public game stays on GitHub Pages.
+// The live-race server (server/room.js), the addresses of the printed cards, the counter and a copy of the game on one address. See docs/live-server.md.
 {
   "name": "crazy-tuk",
   "main": "server/worker.js",
   "workers_dev": true,
   "preview_urls": false,
   "compatibility_date": "2026-11-01",
-  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/live/*", "/town/*", "/board", "/board/*"] },
-  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "BOARD", "class_name": "Board" }, { "name": "TOWNS", "class_name": "Town" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Board"] }, { "tag": "v2", "new_sqlite_classes": ["Town"] }]
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": ["/live/*", "/town/*", "/board", "/board/*", "/count", "/q/*"] },
+  "durable_objects": { "bindings": [{ "name": "ROOMS", "class_name": "Room" }, { "name": "BOARD", "class_name": "Board" }, { "name": "TOWNS", "class_name": "Town" }, { "name": "COUNT", "class_name": "Count" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Room", "Board"] }, { "tag": "v2", "new_sqlite_classes": ["Town"] }, { "tag": "v3", "new_sqlite_classes": ["Count"] }]
 }

@@ -287,3 +287,32 @@ Google Street View не можна: правила забороняють зав
 - The lanes are paved from wall to wall. The drawn slope next to them is pressed down (`sinkGround`), because it stood up to 0.6 m above the height used for walking.
 - Not found on the map: the fountain of Calle Toledo. Names of bars and a guesthouse seen in the photos are left out.
 - Load (q=low, six places in the quarter): 0 to 4 % more triangles than 0.65.1.
+
+## 0.69.0: MARQ, railway station, bullring
+
+- **MARQ** (`marq.js`, way/22749867): towers, colonnade, round bays, terraces, tile picture (drawn anew), yellow street wall with fence (`streetWall`), three fig trees placed by eye. Photos by Concepcion AMAT ORTA (Wikimedia Commons, CC BY 3.0), used as reference only. By eye: all heights, the far end behind the wards, the north-western street wall is missing.
+- **Station** (`station.js`, way/20987191): granite wings, mirror boxes, clock, steps, six palms. Photos by Zarateman (CC0) and FDV (CC BY-SA 4.0). By eye: heights, sides, the roof of the long hall. The operator's logo is left out.
+- **Bullring** (`arena.js`): posters without a real event, cloth on the gallery rail, lower entrances in the stand, paler roof. Photos by Zarateman (CC0) and Varondán (CC BY-SA 4.0).
+- Load at q=low, navidad, against 0.65.1: MARQ square 207k to 319k triangles, station 201k to 217k, bullring 548k to 572k; draw calls +25, +15, +5. Not measured on a phone.
+
+## 0.67.0–0.68.0: statues, the pyramid, ADDA, the garden of the Diputación (23.12.2026)
+- Statues (`figures.js`, `monuments.js`, `statues.js`): faces, coats, El Adivinador with his signs, the ceramic walls of the monument to the Constitution, the bed of the Pieds-noirs. Seen by eye on photos from Wikimedia Commons: Carlos Quesada (El adivinador), Varondán (Constitución, Pieds-noirs, Miró, Varela), Foundling (Maisonnave), CC BY-SA 4.0. The faces are simple, not portraits.
+- Edificio Montreal, "La Pirámide" (`pyramid.js`, way/266286896): it stands outside the play area and is seen from afar. Storeys, lift towers and shop wings come from the building parts of OpenStreetMap, windows and colours from photos by Zarateman (CC0) and Choinowski (CC BY-SA 4.0). The garden is a guess. Its long faces never meet the sun of the game, so they are lifted in colour.
+- ADDA (`adda.js`, way/138298706): two photos, by Jesús Alenda (CC BY 2.0) and Victoriano Javier Tornel (CC BY-SA 2.0). The south and east sides are not on them and repeat the bands of the north corner; heights are measured by eye. The square keeps the palms of the map, the photo shows small trees.
+- Palace of the Diputación: stone fence with railings and gate, four figs, four date palms after a photo by Joaquin Hidrobo (Commons, Palaciodeladiputaciondealicante.jpg). Places along the fence are estimates; the tuk-tuk stops at the fence.
+- Load (q=low, navidad, six places): 1 to 7 % more triangles and 4 to 17 more draw calls than 0.65.1.
+
+## 0.70.0: what the phone draws, against the public 0.39.1 (23.12.2026)
+
+Measured at 75 places of the streets (one every ~450 m of road, both ways), phone mode, an ordinary frame without the shadow map:
+
+| | triangles, thousand: median | mean | 90 % | most | draw calls: median | most |
+|---|---|---|---|---|---|---|
+| public 0.39.1 | 318 | 362 | 596 | 674 | 168 | 328 |
+| 0.70.0 before the change | 351 | 453 | 808 | 923 | 194 | 313 |
+| 0.70.0 | 334 | 399 | 658 | 731 | 194 | 313 |
+
+The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
+sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
+twice as far on a computer). At street level the pictures before and after differ in 0 to 2 pixels, from the castle and from the air in at most 0.06 % of them.
+Memory of the page after the start: 365 MB against 371. Not measured on a phone: the counter (`src/count.js`, pace) will tell after the release.

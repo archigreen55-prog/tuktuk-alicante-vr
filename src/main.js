@@ -28,7 +28,6 @@ import { Smashables, SMASH_TYPES } from './game/smashables.js';
 import { WallsDebug, wallsReason } from './diag/wallsDebug.js';
 import { ArcadeSound } from './audio/arcadeSound.js';
 import { createArcadeHud } from './ui/arcadeHud.js';
-import { bookingLink } from './config.js';
 import { createTukTuk, SEATS } from './vehicle/tuktuk.js';
 import { Horn, shout } from './vehicle/horn.js';
 import { KeyboardInput } from './input/keyboard.js';
@@ -57,7 +56,8 @@ import { Minimap } from './ui/minimap.js';
 import { DesktopHud } from './ui/hud.js';
 import { clock as fmtClock, euro, euroWhole } from './ui/dashboard.js';
 import { IS_PHONE, UI, installRotateGuard } from './diag/device.js';
-import { t, pick, getLang } from './i18n.js';
+import { t, pick, field, getLang } from './i18n.js';
+import { startCount, count, Pace } from './count.js';
 import { garage, tuned, offroad, CLASSES, cleanClass, cleanStyle, STYLE } from './vehicle/style.js';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.js';
 import { Race, RaceLine, RACE, GRID } from './game/race.js';
@@ -214,9 +214,10 @@ const city = await (async () => {
   return JSON.parse(new TextDecoder().decode(buf));
 })();
 // tour texts and routes: edited by hand, so always fresh (no cache) and never fatal
+const { early = {} } = window.__boot || {};   // index.html has asked for them already
 let tourSpec = null, tourError = '';
 try {
-  const res = await fetch(`data/tour.json?t=${Date.now()}`, { cache: 'no-store' });
+  const res = await (early.tour || fetch(`data/tour.json?t=${Date.now()}`, { cache: 'no-store' }));
   const text = await res.text();
   try { tourSpec = JSON.parse(text); } catch (e) { tourError = `помилка в data/tour.json: ${e.message}`; }
   if (tourSpec && (!Array.isArray(tourSpec.tours) || !tourSpec.places)) { tourError = 'data/tour.json: немає "tours" або "places"'; tourSpec = null; }
@@ -281,7 +282,7 @@ const groundY = (x, z) => (terrain ? terrain.height(x, z) : 0);
 // photo facades and 3D models of landmarks (data/facades.json is edited by hand: always fresh, never fatal)
 let photos = null, models = null, facadeSpec = null;
 if (photoMode || modelMode) {
-  try { facadeSpec = await (await fetch(`data/facades.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch (e) { console.warn(`data/facades.json: ${e.message}`); }
+  try { facadeSpec = await (await (early.facades || fetch(`data/facades.json?t=${Date.now()}`, { cache: 'no-store' }))).json(); } catch (e) { console.warn(`data/facades.json: ${e.message}`); }
 }
 if (realLook && facadeSpec) for (const id of drawnIds()) delete facadeSpec[id];   // these are modelled in src/city/real: no photo walls and no scan
 if (photoMode && facadeSpec) {
@@ -405,8 +406,8 @@ const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 // Crazy Tuk's one-line facts in the language of the interface (data/tuktuk-os-arcade.json, merged into the places)
 const factsOf = (lang) => (tourSpec ? arcadeLines(tourSpec, lang) : null);
 const tourTitleOf = (tr) => (BUILTIN_TITLES[tr.id] ? BUILTIN_TITLES[tr.id] : { uk: tr.title || tr.id, en: tr.title_en || tr.title || tr.id });
-// data/tour.json (with the data of TukTuk OS merged in) in the language of the interface: the place titles and short texts (title_en, fact_en), the
-// reviews (reviews_en), the tour titles; the placeholder intro / outro become generic lines
+// data/tour.json (with the data of TukTuk OS merged in) in the language of the interface: the place titles and short texts (title_en, fact_en, ..., i18n.js
+// field()), the reviews (reviews_en), the tour titles; the placeholder intro / outro become generic lines
 let specMemo = null;   // { lang, spec }: the map asks for the titles every frame
 function localizedSpec() {
   if (!tourSpec) return null;
@@ -414,27 +415,24 @@ function localizedSpec() {
   if (specMemo && specMemo.lang === lang) return specMemo.spec;
   const places = {};
   const isStub = (v) => !v || /^(ЗАГЛУШКА|PLACEHOLDER)/.test(Array.isArray(v) ? v[0] || '' : v);
-  const en = lang === 'en';
   for (const [id, pl] of Object.entries(tourSpec.places)) {
     places[id] = {
-      ...pl, title: en ? pl.title_en || pl.title : pl.title, fact: (en && pl.fact_en) || pl.fact || '',
-      ...(pl.long ? { long: (en && pl.long_en) || pl.long } : {}), ...(pl.questions ? { questions: (en && pl.questions_en) || pl.questions } : {}),
+      ...pl, title: field(pl, 'title'), fact: field(pl, 'fact') || '', lang: lang === 'uk' || pl[`fact_${lang}`] ? lang : pl.fact_en ? 'en' : 'uk',   // lang: the language the text is really in
+      ...(pl.long ? { long: field(pl, 'long') } : {}), ...(pl.questions ? { questions: field(pl, 'questions') } : {}),
     };
   }
   const tours = tourSpec.tours.map((tr) => {
     const stops = tr.route.filter((r) => r.stop).map((r) => places[r.stop] && places[r.stop].title).filter(Boolean).join(', ');
-    const intro = isStub(tr.intro) ? t('tour.intro', { stops }) : lang === 'en' && tr.intro_en ? tr.intro_en : tr.intro;
-    const outro = isStub(tr.outro) ? t('tour.outro') : lang === 'en' && tr.outro_en ? tr.outro_en : tr.outro;
+    const intro = isStub(tr.intro) ? t('tour.intro', { stops }) : field(tr, 'intro'), outro = isStub(tr.outro) ? t('tour.outro') : field(tr, 'outro');
     return { ...tr, title: pick(tourTitleOf(tr)), intro, outro };
   });
-  const reviews = lang === 'en' && tourSpec.reviews_en ? tourSpec.reviews_en : tourSpec.reviews;
-  specMemo = { lang, spec: { ...tourSpec, places, tours, reviews } };
+  specMemo = { lang, spec: { ...tourSpec, places, tours, reviews: field(tourSpec, 'reviews') } };
   return specMemo.spec;
 }
 const soundAttribution = () => { const a = arcadeSound.attribution; return a.length ? t('credit.sounds') + a.map((x) => `«${esc(x.title)}», ${esc(x.author)}, <a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.license)}</a>`).join('; ') : ''; };
+const fullCredit = () => [t('credit.base'), soundAttribution(), t('credit.count')].filter(Boolean).join('<br>');
 arcadeSound.init(VERSION).then(() => { placeAttr(); });   // the sound files of assets/audio (manifest.json); none yet = silent
-const arcadeHud = createArcadeHud({ onAgain: () => startArcade(), onTour: () => setGameMode('tour'), bookLink: bookingLink(getLang()), showSpeed: !IS_PHONE,
-  onBookMissing: () => flash(t('msg.whatsapp'), 4, '#ff9f43') });
+const arcadeHud = createArcadeHud({ onAgain: () => startArcade(), onTour: () => setGameMode('tour'), showSpeed: !IS_PHONE });
 const trail = []; let trailLast = null;   // where the tuk-tuk has been during the tour (grey line on the full map)
 
 const buildMs = performance.now() - t0;
@@ -677,7 +675,7 @@ function startRace(ghost = null) {
   raceUi.close(); raceCfg = { level, ghost, cls: ghost ? ghost.cls : garage.cls }; play('race', { isTrusted: true });
 }
 function finishRace() {
-  const tips = run.result.tips, r = race.finish(), key = raceKey(run.level.id, runCls), best = loadSetting(key, null), record = !best || r.time < best;
+  count('end'); const tips = run.result.tips, r = race.finish(), key = raceKey(run.level.id, runCls), best = loadSetting(key, null), record = !best || r.time < best;
   raceRec.end(phys.x, phys.z, phys.heading);
   raceLast = { track: run.level.id, cls: runCls, name: garage.name, style: garage.style, ups: garage.ups, time: r.time, pts: raceRec.pts };
   garage.earn(tips + r.prize); if (record) saveSetting(key, r.time);
@@ -731,6 +729,7 @@ async function sendAll(ids = raceTracks.flatMap((l) => CLASSES.map((_, c) => `${
 // ---------- live races by a room code (0.23.0): src/game/live.js here, server/ there ----------
 // the server's address: this page's own host when the server serves it, else data/races/index.json "live"; ?live=ws://localhost:8787 for tests
 const liveUrl = (() => { const q = params.get('live'); if (q && /^ws:\/\/(localhost|127\.0\.0\.1|game\.local)(:\d+)?$/.test(q)) return q; return /\.workers\.dev$/.test(location.host) ? `wss://${location.host}` : raceServer; })();
+startCount({ url: liveUrl ? liveUrl.replace(/^ws/, 'http') + '/count' : null, params, phone: IS_PHONE, version: VERSION, test: params.has('live') }); const pace = new Pace();
 let live = null, liveCfg = null, livePaid = null;   // liveCfg: the raceCfg of the live race on the screen; livePaid: { race, eur } the prize already given
 let liveCode = liveUrl ? cleanCode((/[#&]k=[A-Za-z0-9]+/.exec(location.hash) || [])[0]) : null;   // the page was opened from an invitation
 let liveTown = liveUrl ? +(/[#&]t=([1-9])\b/.exec(location.hash) || [])[1] || 0 : 0;   // the page was opened from an invitation into the common town
@@ -867,7 +866,7 @@ function fareEvent(ev) {
     const facts = factsOf(getLang()), f = facts && facts[ev.id]; fareCard = { id: `${fares.tour.seed}.${ev.id}`, title: `📸 ${placeName(ev.id)}`, text: (f && (f.fact || f.text || (typeof f === 'string' ? f : ''))) || '', until: clock.t + 5 };
   } else if (ev.type === 'late') arcadeHud.flashText(t('fare.late'), '#ff7a5c');
   else if (ev.type === 'done') {
-    garage.earn(ev.euro + ev.tip); arcadeSound.play('gate.exact'); buzz(80); if (ev.seen === ev.total) driver.cheer(); const text = t(ev.seen === ev.total ? 'fare.done' : 'fare.part', { v: euroWhole(ev.euro), t: euroWhole(ev.tip), n: ev.seen, m: ev.total });
+    count('end'); garage.earn(ev.euro + ev.tip); arcadeSound.play('gate.exact'); buzz(80); if (ev.seen === ev.total) driver.cheer(); const text = t(ev.seen === ev.total ? 'fare.done' : 'fare.part', { v: euroWhole(ev.euro), t: euroWhole(ev.tip), n: ev.seen, m: ev.total });
     if (arcadeFx) arcadeFx.beacon.flash({ p: [phys.x, phys.z] }, 'exact', groundY(phys.x, phys.z)); if (mission) { mission.earned += ev.euro + ev.tip; arcadeHud.flashText(text, '#6fe06f'); } else flash(text, 5, '#6fe06f');
   }
 }
@@ -903,7 +902,7 @@ function missionEvent(ev) {
   else if (ev.type === 'mateDone') { arcadeHud.pop(t('mis.mateDone', { n: ev.name }), '#8ff0b4'); arcadeSound.play('gate.ok'); }
   else if (ev.type === 'hit') { arcadeSound.hit(ev.closing * 1.4); buzz(40 + Math.min(120, ev.closing * 14)); passengers('gasp', 2.5); if (arcadeFx) arcadeFx.sparks(ev.x, groundY(ev.x, ev.z) + 0.7, ev.z, ev.closing); }
   else if (ev.type === 'end') {
-    const r = mission.result, own = r.rows.find((q) => q.me), had = loadSetting('mission.stats', {}) || {}, best = r.won && r.left > (had.best || 0);
+    count('end'); const r = mission.result, own = r.rows.find((q) => q.me), had = loadSetting('mission.stats', {}) || {}, best = r.won && r.left > (had.best || 0);
     const stats = { runs: (had.runs || 0) + 1, wins: (had.wins || 0) + (r.won ? 1 : 0), groups: (had.groups || 0) + (own ? own.groups : 0), stars: (had.stars || 0) + r.stars, best: best ? Math.round(r.left) : had.best || 0 };
     saveSetting('mission.stats', stats); garage.earn(r.euro); if (r.won) { driver.cheer(); arcadeSound.play('combo'); } arcadeHud.show(false); raceUi.missionResult(r, stats, best);
   }
@@ -976,7 +975,7 @@ function handleRunEvents() {
     else if (ev.type === 'stuck') { resetToRoad(); comfort.flashBlack(0.25); arcadeHud.flashText(t(race ? 'msg.backOnRoad' : 'ev.stuck')); if (!race) arcadeHud.bonusTime(-3); }
     else if (ev.type === 'finish' && race) finishRace();
     else if (ev.type === 'finish') {
-      const r = ev.result, b = loadSetting(arcadeBestKey(), null);
+      const r = ev.result, b = loadSetting(arcadeBestKey(), null); count('end');
       const isRecord = !run.trial && (!b || r.tips > b.tips);
       if (isRecord) saveSetting(arcadeBestKey(), { tips: r.tips, stars: r.stars, time: Math.round(r.time) });
       if (!run.trial) garage.earn(r.tips);
@@ -1043,7 +1042,7 @@ function handleTourEvents() {
     else if (ev.type === 'boardAbort') tourists.abortBoard();
     else if (ev.type === 'seated') tourists.seatAll();
     else if (ev.type === 'dropoff') tourists.dropOff(tour.start.look);
-    else if (ev.type === 'summary') saveBest(tour.result);
+    else if (ev.type === 'summary') { saveBest(tour.result); count('end'); }
     else if (ev.type === 'oy') shout(horn, tour.group);
     else if (ev.type === 'stop') { photoMoment(); const pl = city.tour.places[ev.id]; if (pl) { const side = tuk.group.worldToLocal(tmpV.set(pl.look ? pl.look[0] : pl.p[0], 0, pl.look ? pl.look[1] : pl.p[1])).x < 0 ? -1 : 1; driver.point(side, 1.6); } }   // the guide shows the landmark
   }
@@ -1659,7 +1658,7 @@ function frame(now, xrFrame) {
   keys.endFrame(); resume.tick(frameDt);
   const frameMs = performance.now() - cpuStart;
   cpu.sum += frameMs; cpu.n++;
-  frameStats.frame(now, { calls: perf.calls, tris: perf.tris, cpuMs: frameMs, gpuMs: gpuLatest, renderMs, dashMs, tag: frameTag });
+  pace.frame(now, !title.isOpen && !inVR); frameStats.frame(now, { calls: perf.calls, tris: perf.tris, cpuMs: frameMs, gpuMs: gpuLatest, renderMs, dashMs, tag: frameTag });
 frameTag = '';
 }
 const loadedAt = performance.now();   // since the navigation start: how long the whole loading took
@@ -1744,7 +1743,7 @@ function play(mode, e) {
   horn.unlock();
   if (phone) phone.onStart({ gesture: !!(e && e.isTrusted) });
   if (phone && title.isOpen) phone.closeMenu();
-  title.show(false);
+  title.show(false); count('play');
   setGameMode(mode);   // a fresh start of the mode (the background tour had the tuk-tuk at the title spot)
   if (!run) { arcadeSound.setOn(true); arcadeSound.setSection(mode === 'mission' ? 'drive' : null); }   // no music in the free ride, the common town and the guided tour: only the sounds of the road
   if (mode === 'tour' && tour) handleTourEvents();
@@ -1766,11 +1765,11 @@ Object.assign(G, {
   tours: () => (tourSpec ? tourSpec.tours.map((tr) => [tr.id, pick(tourTitleOf(tr))]) : []), tour: () => tourId, setTour,
   canResume: () => !!link || !!resume.offer, resume: (e) => (link ? linkRide(e) : resumeRide(e)), resumeLabel: () => { const q = link && stories.text(link); return q ? t('title.toPlace', { v: q.name }) : t('title.resume'); },
   best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef, ...storyDefs],
-  credit: () => t('credit.base') + (soundAttribution() ? '<br>' + soundAttribution() : ''),
+  credit: fullCredit,
 });
 // on open: the menu track (Crazy Tuk keeps it on its countdown and summary)
 // one line over the game; the long list opens with a click
-function placeAttr() { $('attr').innerHTML = `<details><summary>© OpenStreetMap contributors · © IGN · <u>${t('title.creditsLink')}</u></summary>${t('credit.base')}${soundAttribution() ? '<br>' + soundAttribution() : ''}</details>`; }
+function placeAttr() { $('attr').innerHTML = `<details><summary>© OpenStreetMap contributors · © IGN · <u>${t('title.creditsLink')}</u></summary>${fullCredit()}</details>`; }
 title.onOpen = () => { titleAngle = 0; titleSpot(); arcadeSound.musicPlayer.set('menu'); if (rotateGuard) rotateGuard.quiet = true; $('attr').style.display = 'none'; };
 title.onClose = () => { chaseInit = false; cab.snap = true; if (rotateGuard) rotateGuard.quiet = false; $('attr').style.display = ''; };
 $('attr').style.display = 'none';
@@ -1867,13 +1866,13 @@ if (IS_PHONE || benchOn || params.has('diag')) {
       mapOn: () => mapOn,
       openDiagnostics: () => { if (diagUI) diagUI.open(); },
       applyFov, applyRes, version: VERSION, onStarted: () => { if (diagUI) diagUI.setVisible(true); },
-      get credit() { return this.creditBase + (soundAttribution() ? '<br>' + soundAttribution() : ''); },
+      get credit() { return fullCredit(); },
       get creditBase() { return t('credit.base'); },
       goHome, openHelp: () => helpLayer.open(),
     },
   });
 }
-G.vrButton = vrButton; title.ready(); title.relabel();   // the title's buttons: now, after the phone interface exists (its settings rows)
+G.vrButton = vrButton; title.ready(); title.relabel(); if ((performance.getEntriesByType('navigation')[0] || { type: 'navigate' }).type === 'navigate') count('open');   // not a reload; the title's buttons: now, after the phone interface exists (its settings rows)
 if (params.has('autostart')) play(titleBgMode);
 
 // test / debugging hook

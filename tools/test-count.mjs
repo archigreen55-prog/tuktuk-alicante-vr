@@ -1,0 +1,41 @@
+// The addresses of the printed cards and the counter against a running server: npx wrangler dev, then node tools/test-count.mjs [http://localhost:8787].
+// The sums are read only with the owner's key: COUNT_KEY=... node tools/test-count.mjs, without it that part is left out.
+import { readFileSync } from 'node:fs';
+import http from 'node:http';
+import https from 'node:https';
+import { CARDS, follow } from '../server/links.js';
+let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
+const base = process.argv[2] || 'http://localhost:8787', KEY = process.env.COUNT_KEY || '', langs = readFileSync('src/i18n.js', 'utf8');
+
+// the table: names that the game accepts in ?from=, addresses of this game, a language it speaks
+check(Object.entries(CARDS).every(([id, to]) => /^[a-z0-9-]{2,20}$/.test(id) && to.startsWith('/') && !to.startsWith('//') && new URLSearchParams(to.slice(2)).get('from') === id), 'every card names itself in its address');
+check(Object.values(CARDS).every((to) => langs.includes(`'${new URLSearchParams(to.slice(2)).get('lang')}'`)), 'the languages of the cards are languages of the game');
+check(follow('constructor')[1] === '/' && follow('TUK-ES')[0] === 'tuk-es', 'an unknown card opens the game, capitals do not matter');
+
+const sums = async () => { const r = await fetch(`${base}/count`, { headers: { 'x-key': KEY } }); return r.ok ? r.json() : null; };
+const of = (s, e, src) => (s ? s.visit.filter((r) => r.day === s.today && r.e === e && r.src === src).reduce((n, r) => n + r.n, 0) : 0);
+const send = async (o, h = {}) => (await fetch(`${base}/count`, { method: 'POST', headers: { origin: 'http://localhost', 'content-type': 'text/plain', ...h }, body: typeof o === 'string' ? o : JSON.stringify(o) })).status;
+// as a browser opens an address: fetch() of Node would call itself a script
+const scan = (id, h = {}) => new Promise((yes, no) => { (base.startsWith('https') ? https : http).get(`${base}/q/${id}`, { headers: { 'sec-fetch-mode': 'navigate', ...h } }, (r) => { r.resume(); yes({ status: r.statusCode, to: r.headers.location, keep: r.headers['cache-control'] }); }).on('error', no); });
+const before = await sums(), wait = () => new Promise((r) => { setTimeout(r, 400); });
+
+{ const r = await scan('port-de'); check(r.status === 302 && r.to === CARDS['port-de'] && r.keep === 'no-store', 'a card leads to the game in its language', r.to); }
+{ const r = await scan('no-such-card'); check(r.status === 302 && r.to === '/', 'an unknown card still opens the game'); }
+await scan('port-de', { 'user-agent': 'WhatsApp/2.23' }); await scan('port-de', { 'sec-fetch-mode': 'no-cors' });   // a preview in a messenger, a script
+{ const r = await fetch(`${base}/q/tuk-es`); check(r.ok && /<title>/.test(await r.text()), 'the address of a card opens the page'); }
+check(await send({ e: 'open', from: 'port-de' }) === 204 && await send({ e: 'play', from: 'port-de' }) === 204 && await send({ e: 'end' }) === 204 && await send({ e: 'book', from: 'invented' }) === 204, 'the steps of a visit are taken');
+check(await send({ e: 'pace', d: 'phone', v: '0.68.0', a: 47.3, m: 31.8, from: '' }) === 204, 'the smoothness is taken');
+check((await Promise.all(['', 'null', '[]', '{"e":"scan"}', '{"e":"buy"}', { e: 'pace', d: 'tv', v: '0.68.0', a: 50, m: 50 }, { e: 'pace', d: 'pc', v: '<b>', a: 50, m: 50 }, { e: 'pace', d: 'pc', v: '0.68.0', a: 'x', m: 50 }, { e: 'open', from: 'x'.repeat(400) }].map((o) => send(o)))).every((s) => s === 400), 'rubbish is refused');
+check(await send({ e: 'open' }, { origin: 'https://evil.example' }) === 403, 'another site is refused');
+check((await fetch(`${base}/count`)).status === 403 && (await fetch(`${base}/count`, { headers: { 'x-key': 'wrong' } })).status === 403, 'the sums are not shown without the key');
+check((await fetch(`${base}/count`, { method: 'DELETE' })).status === 405, 'nothing can be deleted from outside');
+await wait(); const after = await sums();
+if (KEY) {
+  check(!!after, 'the key opens the sums');
+  const grew = (e, src) => of(after, e, src) - of(before, e, src);
+  check(grew('scan', 'port-de') === 1 && grew('scan', 'other') === 1 && grew('scan', 'tuk-es') === 0, 'one scan is one scan, a preview in a messenger and a script are none', [grew('scan', 'port-de'), grew('scan', 'other'), grew('scan', 'tuk-es')].join(' '));
+  check(grew('open', 'port-de') === 1 && grew('play', 'port-de') === 1 && grew('end', '') === 1 && grew('book', 'other') === 1, 'the steps are counted by card');
+  check(after.pace.some((r) => r.day === after.today && r.d === 'phone' && r.v === '0.68.0' && r.a === 45 && r.m === 30), 'frames a second are rounded to five');
+  check(Object.keys(after).join() === 'today,visit,pace' && Object.keys(after.visit[0]).join() === 'day,e,src,n' && Object.keys(after.pace[0]).join() === 'day,v,d,a,m,n', 'nothing but sums is kept');
+} else console.log('--   COUNT_KEY is not given: the sums are not checked');
+console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);

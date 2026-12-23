@@ -22,19 +22,19 @@ export const LEVEL = {
 export const STAY = { margin: 1.0, grace: 0.5, timePenalty: 2, burn: 0.25 };
 export const stayRules = (level) => ({ ...STAY, ...Object.fromEntries(Object.entries(level.rules || {}).filter(([k, v]) => k in STAY && Number.isFinite(v))) });
 
-// the name in a language; falls back to uk, then any, then the id
+// the name in a language; else in English, then any, then the id
 export function levelTitle(level, lang = 'uk') {
   const t = level && level.title;
   if (!t) return level ? String(level.id) : '';
   if (typeof t === 'string') return t;
-  return t[lang] || t.uk || t.en || t.es || String(level.id);
+  return t[lang] || t.en || t.uk || t.es || String(level.id);
 }
 
 // the translations of the three tours that were already in the game (the owner's own levels get theirs when they are added to the game)
 export const BUILTIN_TITLES = {
-  short: { uk: 'Короткий тур', en: 'Short tour', es: 'Tour corto' },
-  castle: { uk: '30 хв: до замку', en: '30 min: to the castle', es: '30 min: al castillo' },
-  full: { uk: 'Повний тур', en: 'Full tour', es: 'Tour completo' },
+  short: { uk: 'Короткий тур', en: 'Short tour', es: 'Tour corto', de: 'Kurze Tour' },
+  castle: { uk: '30 хв: до замку', en: '30 min: to the castle', es: '30 min: al castillo', de: '30 Min.: zur Burg' },
+  full: { uk: 'Повний тур', en: 'Full tour', es: 'Tour completo', de: 'Ganze Tour' },
 };
 
 // a level made from a tour of data/tour.json (the three tours of the game; also the fallback when data/levels cannot be loaded)

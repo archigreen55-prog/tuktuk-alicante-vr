@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "id": "castle",
-  "title": {"uk":"30 хв: до замку","en":"30 min: to the castle","es":"30 min: al castillo"},
+  "title": {"uk":"30 хв: до замку","en":"30 min: to the castle","es":"30 min: al castillo","de":"30 Min.: zur Burg"},
   "type": "standard",
   "start": {"place":"melia"},
   "time": {"mode":"auto","par":571},

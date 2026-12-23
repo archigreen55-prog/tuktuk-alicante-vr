@@ -5,7 +5,8 @@
  "title": {
   "uk": "До вокзалу й назад у центр",
   "en": "Station Run",
-  "es": "Ruta de la estación"
+  "es": "Ruta de la estación",
+  "de": "Bahnhofsrunde"
  },
  "type": "standard",
  "start": {

@@ -4,6 +4,7 @@
 // second from main.js, nothing runs while the mode is off.
 import { euroWhole as euro, clock as fmtClock } from './dashboard.js';
 import { t } from '../i18n.js';
+import { bookButton, bookLine } from './bookButton.js';
 
 const CSS = `
 .ah { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; }
@@ -49,7 +50,7 @@ const CSS = `
 .ah-flash small { display: block; font-size: .55em; font-weight: 700; }
 .ah-count { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font: 900 120px/1 system-ui, sans-serif; text-shadow: 0 3px 10px #000; color: #ffd166; display: none; }
 .ah-sum { position: fixed; inset: 0; z-index: 60; display: none; overflow-y: auto; background: rgba(10, 14, 20, .86); color: #fff; font-family: system-ui, sans-serif; pointer-events: auto; touch-action: pan-y; }
-.ah-sum .card { margin: 8px auto; width: min(96vw, 820px); box-sizing: border-box; padding: 14px 18px 16px; border-radius: 14px; background: rgba(15, 30, 45, .97); }
+.ah-sum .card { margin: 8px auto 0; width: min(96vw, 820px); box-sizing: border-box; padding: 14px 18px 0; border-radius: 14px; background: rgba(15, 30, 45, .97); }
 .ah-sum h2 { margin: 0 0 4px; font-size: 22px; } .ah-sum h2 small { color: #9fb3c8; font-weight: 400; font-size: 14px; margin-left: 8px; }
 .ah-sum .big { font-size: 40px; font-weight: 900; color: #ffd166; line-height: 1.1; } .ah-sum .stars { font-size: 26px; color: #ffd166; letter-spacing: 2px; }
 .ah-sum .rec { color: #6fe06f; font-weight: 700; margin: 2px 0 6px; } .ah-sum .prev { color: #9fb3c8; font-size: 13px; }
@@ -57,17 +58,16 @@ const CSS = `
 .ah-sum .gates { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; margin: 8px 0; }
 .ah-sum .g { padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); font-size: 13px; } .ah-sum .g b { display: block; font-size: 14px; color: #ffd166; } .ah-sum .g i { color: #9fb3c8; font-style: normal; }
 .ah-sum .g.exact { border-left: 4px solid #6fe06f; } .ah-sum .g.good { border-left: 4px solid #ffd166; } .ah-sum .g.ok { border-left: 4px solid #9fb3c8; } .ah-sum .g.skipped { border-left: 4px solid #6c7a89; opacity: .75; } .ah-sum .g.missed { border-left: 4px solid #ff7a5c; opacity: .75; }
-.ah-sum .btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.ah-sum .bar { position: sticky; bottom: 0; margin: 10px -18px 0; padding: 9px 18px 12px; background: #0f1e2d; border-top: 1px solid rgba(255, 255, 255, .1); border-radius: 0 0 14px 14px; } .ah-sum .btns { display: flex; flex-wrap: wrap; gap: 10px; } .ah-sum .bk-who { margin-bottom: 8px; }
 .ah-sum button, .ah-sum a.b { font: 700 16px system-ui, sans-serif; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 2px solid #ffd166; background: rgba(16, 22, 28, .9); color: #ffd166; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; touch-action: manipulation; }
 .ah-sum button.main { background: #ffd166; color: #222; }
-.ah-sum a.b.book { border-color: #25d366; color: #25d366; opacity: 0; transition: opacity .4s; } .ah-sum a.b.book.show { opacity: 1; }
-.ah-sum .note { color: #9fb3c8; font-size: 13px; margin-top: 10px; }
+.ah-sum .note { color: #9fb3c8; font-size: 13px; margin: 2px 0 6px; }
 `;
 const el = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
 const KIND = (k) => t('kind.' + k);   // exact / good / ok / missed
 
-// onAgain(), onTour(), bookLink: string | null (null = the number is not set yet), showSpeed: PC (the phone shows its own)
-export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMissing }) {
+// onAgain(), onTour(), showSpeed: PC (the phone shows its own)
+export function createArcadeHud({ onAgain, onTour, showSpeed }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const root = el('div', 'ah', null, document.body);
   const top = el('div', 'ah-top', null, root), clockEl = el('div', 'ah-clock', '0:00', top);
@@ -133,6 +133,7 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
       el('div', 'stars', '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars), c);
       if (isRecord) el('div', 'rec', t('sum.record'), c);
       if (best && !isRecord) el('div', 'prev', t('sum.yourBest', { v: euro(best.tips), stars: '★'.repeat(best.stars) }), c);
+      el('div', 'note', t('sum.note'), c);
       const tbl = el('table', null, null, c);
       const row = (k, v) => { const tr = el('tr', null, null, tbl); el('td', null, k, tr); el('td', null, v, tr); };
       row(t('sum.time'), fmtClock(r.time) + (r.state === 'finished' ? t('sum.timeLeft', { s: Math.round(r.timeLeft), v: euro(r.bonus) }) : ''));
@@ -140,17 +141,13 @@ export function createArcadeHud({ onAgain, onTour, bookLink, showSpeed, onBookMi
       if (r.bonusGates) row(t('sum.bonus'), t('sum.bonusLine', { n: r.bonusTaken, m: r.bonusGates }));
       row(t('sum.max'), `${r.maxKmh} ${t('hud.kmh')}`); row(t('sum.hits'), String(r.hits));
       if (r.offRoad) row(t('sum.offRoad'), t('sum.offRoadLine', { n: r.offRoad, s: r.offRoadSecs, v: euro(r.offRoadBurnt) }));
-      if (r.nearMisses || r.driftSecs || r.smashed) row(t('sum.skill'), t('sum.skillLine', { sm: r.smashed || 0, nm: r.nearMisses, d: r.driftSecs, v: euro(r.skillTips) })); row('Шлях', `${(r.dist / 1000).toFixed(1)} км`);
+      if (r.nearMisses || r.driftSecs || r.smashed) row(t('sum.skill'), t('sum.skillLine', { sm: r.smashed || 0, nm: r.nearMisses, d: r.driftSecs, v: euro(r.skillTips) })); row(t('sum.dist'), `${(r.dist / 1000).toFixed(1)} ${t('hud.km')}`);
       const gl = el('div', 'gates', null, c);
       for (const g of gates) { const d = el('div', 'g ' + (g.kind || 'missed'), null, gl); el('b', null, g.title, d); el('i', null, (g.kind ? KIND(g.kind) : t('sum.notReached')) + (g.text ? ' · ' : ''), d); d.append(g.text || ''); }
-      const btns = el('div', 'btns', null, c);
+      const bar = el('div', 'bar', null, c); bookLine(bar); const btns = el('div', 'btns', null, bar);   // always on the screen, the table goes under it
       const again = el('button', 'main', t('sum.again'), btns); again.addEventListener('click', onAgain);
+      bookButton(btns, { late: true });
       const tourB = el('button', null, t('sum.tour'), btns); tourB.addEventListener('click', onTour);
-      const book = el('a', 'b book', t('sum.book'), btns);
-      if (bookLink) { book.href = bookLink; book.target = '_blank'; book.rel = 'noopener'; }
-      else { book.href = '#'; book.addEventListener('click', (e) => { e.preventDefault(); if (onBookMissing) onBookMissing(); }); }
-      setTimeout(() => book.classList.add('show'), 1500);   // not before a stray tap can land on it
-      el('div', 'note', t('sum.note'), c);
       sum.style.display = 'block'; sum.scrollTop = 0;
     },
     hideSummary() { sum.style.display = 'none'; },
