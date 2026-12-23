@@ -138,6 +138,13 @@
 - На телефоні детальні моделі тепер видно до 95 м (було 130), далі полегшені.
 - Зразки (Wikimedia Commons): Joanbanjo «Façana de la casa Bardín, Alacant», «Edifici Bardin d'Alacant», «Edifici Bardin, Alacant» (CC BY-SA 3.0); Varondán «Edificio Caja de Ahorros de Alicante -1», «-2», «Real Casino de Alicante 01», «02», «Edificio Plaza Gabriel Miró, 8. Alicante 01» (CC BY-SA 4.0).
 
+## Montahud, Borja, Roig, Sevilla, Torrent, Rafael Altamira 11 (23.12.2026)
+- `corners.js`: Edificio Montahud (way/265486438, Castaños 36), Edificio Borja (way/264343000, plaza de España 5), Edificio Roig (way/266881082, ріг Girona і Bailén), Edificio Sevilla (relation/3609281, avenida de la Estación 2), Casa Torrent (way/269005862, plaza Doctor Balmis 4), Rafael Altamira 11 (way/268430897) і 13 (way/268430896). Висоти за фото на око.
+- Адреси з міського каталогу охорони; контури звірено за сусідами й вивісками на фото. Вулиця Teniente Coronel Chápuli тепер Girona, тому Roig стоїть поруч із La Adriática.
+- Припущення: Rafael Altamira 13 (на фото лише край, решта за описом каталогу), задні й бічні боки, бік Casa Torrent на вулицю, праве крило Borja за деревами, нижні поверхи за вивісками.
+- Навантаження на телефонному режимі в шести точках: трикутників +0…+2 %, викликів малювання +7…+26.
+- Зразки (Wikimedia Commons): Varondán «Edificio Montahud, Alicante 01», «02», «Edificio Borja, Alicante», «Edificio Roig, Alicante 01»–«04», «Edificio Sevilla, Alicante 01», «02», «Edificio Torrent, Alicante 01»–«03», «Edificio Rafael Altamira 11, Alicante» (CC BY-SA 4.0); Gonzalogramàtica «Alacant, Casa Torrent» (суспільне надбання).
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
