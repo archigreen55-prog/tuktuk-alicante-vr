@@ -39,7 +39,7 @@ import { TOWERS, HEIGHTS, buildTowers } from './towers.js';
 import { PLAZA_MAR } from './plazaMarShape.js';
 import { buildPlazaMar } from './plazaMar.js';
 import { ARNICHES_YARD } from './arniches.js';
-import { levelPuertaMar, buildPuertaMar } from './puertaMar.js';
+import { levelDisc, levelPuertaMar, buildPuertaMar } from './puertaMar.js';
 import { claimBoulevard, buildBoulevard } from './boulevard.js';
 import { PYRAMID, buildPyramid } from './pyramid.js';
 import { buildOutskirts } from './outskirts.js';
@@ -78,7 +78,7 @@ export function prepareTerrain(terrain, city) {
   levelTerrain(terrain, axis);
   levelLuceros(terrain);
   levelShore(terrain, city);
-  levelPuertaMar(terrain); claimBoulevard(city); claimCanalejas(city); levelFort(terrain, city); levelCliff(terrain, city); for (const b of city.buildings) if (HEIGHTS[b.id]) b.h = HEIGHTS[b.id];   // the map gives the Riscal 14 m
+  levelPuertaMar(terrain); levelDisc(terrain, -738, 277, 11, 15); claimBoulevard(city); claimCanalejas(city); levelFort(terrain, city); levelCliff(terrain, city); for (const b of city.buildings) if (HEIGHTS[b.id]) b.h = HEIGHTS[b.id];   // the map gives the Riscal 14 m
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
   levelCruz(terrain, city);   // so does this one: the stairs and the square of Santa Cruz
