@@ -43,9 +43,10 @@ export function photoCreditHtml(photo) {
   const c = photo && photo.credit; if (!c || !c.author) return '';
   const lic = c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license);
   const who = c.sourceUrl ? `<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.author)}</a>` : esc(c.author);
-  return t('place.photoBy', { a: who, l: lic });
+  return t(byKey(photo), { a: who, l: lic });
 }
-export const photoCreditText = (photo) => (photo && photo.credit && photo.credit.author ? t('place.photoBy', { a: photo.credit.author, l: photo.credit.license }) : '');
+const byKey = (photo) => (photo.kind === 'portrait' ? 'place.portraitBy' : 'place.photoBy');   // a painted portrait of the person has a painter, not a photographer
+export const photoCreditText = (photo) => (photo && photo.credit && photo.credit.author ? t(byKey(photo), { a: photo.credit.author, l: photo.credit.license }) : '');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 // book(): the story book, or null while it loads; onMap(x, z, id): shows a story on the full map; canGo(story): he may be taken there now, onGo(id): takes him

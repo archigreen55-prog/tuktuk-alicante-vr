@@ -1481,14 +1481,14 @@
     "name": "Площа Лусерос",
     "title": "Plaza de los Luceros",
     "short": [
-     "Кругла площа з фонтаном 1931 року і чотирма вершниками на конях.",
+     "Кругла площа з фонтаном 1931 року і чотирма кіньми, біля яких граються діти.",
      "Це серце свята Хогерас: у червні тут щодня о другій дня гримить маскле́та — оглушлива піротехнічна «симфонія»."
     ],
     "long": [
-     "Фонтан створив скульптор Даніель Баньюльс Мартінес. У 1929 році він виграв конкурс з проєктом «Levante» («Схід»); фонтан споруджували в 1930-му й відкрили 11 травня 1931 року. Центральна колона — з барельєфами в «східному» стилі й жіночими фігурами. Навколо — чотири однакові скульптури коней з вершниками. Кажуть, «luceros» — це чотири блукаючі зорі нічного неба, які надихнули автора. Через коней площу якийсь час навіть називали «площею коней».",
+     "Фонтан створив скульптор Даніель Баньюльс Мартінес. У 1929 році він виграв конкурс з проєктом «Levante» («Левант», східне узбережжя Іспанії); фонтан споруджували в 1930-му й відкрили 11 травня 1931 року. Центральна колона — з барельєфами в «східному» стилі й жіночими фігурами. Навколо — чотири скульптури коней, і біля кожного двоє дітей: одна верхи, друга між ногами коня. Кажуть, «luceros» — це чотири блукаючі зорі нічного неба, які надихнули автора. Через коней площу якийсь час навіть називали «площею коней».",
      "Головна подія — Hogueras de San Juan, 20–24 червня. Щодня о 14:00 на Лусерос проходить маскле́та. Це не феєрверк у небі, а ритмічна серія вибухів, від яких трясеться земля й дзвенить у грудях. Звук такий потужний, що скульптури фонтану на час маскле́т закривають захисними коробами від вібрації.",
      "Під площею — станція трамвая-метро Luceros. Від неї центр міста розходиться у всі боки, а Авеню Альфонсо Мудрого веде до Рамбли й Старого міста.",
-     "Фонтан гарний з усіх боків: зробіть коло навколо площі й роздивіться всіх чотирьох вершників."
+     "Фонтан гарний з усіх боків: зробіть коло навколо площі й роздивіться усіх чотирьох коней."
     ],
     "questions": [
      {
@@ -1509,14 +1509,14 @@
     "name": "Luceros Square",
     "title": "Plaza de los Luceros",
     "short": [
-     "A round square with a fountain from 1931 and four horsemen on horses.",
+     "A round square with a fountain from 1931 and four horses with children playing around them.",
      "It is the heart of the Hogueras festival: in June, at two o'clock every afternoon, the mascletà thunders here, a deafening pyrotechnic “symphony”."
     ],
     "long": [
-     "The fountain was created by the sculptor Daniel Bañuls Martínez. In 1929 he won a competition with a project called “Levante” (“the East”); the fountain was built in 1930 and opened on 11 May 1931. The central column has bas-reliefs in an “eastern” style and female figures. Around it are four identical sculptures of horses with riders. They say “luceros” are the four wandering stars of the night sky that inspired the author. Because of the horses, the square was for a while even called the “square of the horses”.",
+     "The fountain was created by the sculptor Daniel Bañuls Martínez. In 1929 he won a competition with a project called “Levante” (Spain’s eastern coast); the fountain was built in 1930 and opened on 11 May 1931. The central column has bas-reliefs in an “eastern” style and female figures. Around it are four sculptures of horses, each with two children: one riding, the other between the horse’s legs. They say “luceros” are the four wandering stars of the night sky that inspired the author. Because of the horses, the square was for a while even called the “square of the horses”.",
      "The main event is the Hogueras de San Juan, 20–24 June. Every day at 14:00 the mascletà takes place on Luceros. It is not fireworks in the sky but a rhythmic series of explosions that make the ground shake and ring in your chest. The sound is so powerful that the fountain's sculptures are covered with protective boxes against vibration during the mascletàs.",
      "Under the square is the Luceros tram-metro station. From it the city centre spreads in all directions, and Avenida Alfonso el Sabio leads to the Rambla and the Old Town.",
-     "The fountain is beautiful from all sides: drive a loop around the square and look at all four horsemen."
+     "The fountain is beautiful from all sides: drive a loop around the square and look at all four horses."
     ],
     "questions": [
      {
@@ -1677,7 +1677,16 @@
      "url": "https://es.wikipedia.org/wiki/Concatedral_de_San_Nicol%C3%A1s_de_Bari"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/nicolas.webp",
+    "credit": {
+     "author": "PiotrMig",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alacant_co-cathedral.jpg"
+    }
+   }
   },
   {
    "id": "estacion",
@@ -1717,7 +1726,16 @@
      "url": "https://en.wikipedia.org/wiki/Alicante_railway_station"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/estacion.webp",
+    "credit": {
+     "author": "FDV",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Estacion-Alicante-Terminal-ADIF.jpg"
+    }
+   }
   },
   {
    "id": "teatro",
@@ -1762,7 +1780,16 @@
      "url": "https://www.teatroprincipaldealicante.com/en/history-architecture-and-city/"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/teatro.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Teatro_Principal,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "diputacion",
@@ -1801,7 +1828,16 @@
      "url": "https://www.alicante.es/es/patrimonio-cultural/diputacion-provincial-alicante"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/diputacion.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palau_de_la_Diputaci%C3%B3_-_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "cotacero",
@@ -1845,7 +1881,16 @@
      "url": "https://alicanteturismo.com/en/?p=284627"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cotacero.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cota_zero,_ajuntament_d%27Alacant.JPG"
+    }
+   }
   },
   {
    "id": "reina",
@@ -1939,7 +1984,16 @@
      "url": "https://www.comunitatvalenciana.com/es/alacant-alicante/alacant-alicante/monumentos/ermita-de-la-santa-cruz"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/santacruzbarrio.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Barri_de_la_santa_Creu_des_del_parc_de_l%27Ereta,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "belenes",
@@ -2023,7 +2077,16 @@
      "url": "https://alicanteplaza.es/siete-curiosidades-sobre-el-castillo-de-santa-barbara"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/caradelmoro.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cara_del_Moro,_Castell_de_santa_B%C3%A0rbara_d%27Alacant.JPG"
+    }
+   }
   },
   {
    "id": "mine",
@@ -2071,7 +2134,16 @@
      "url": "https://alicanteplaza.es/siete-curiosidades-sobre-el-castillo-de-santa-barbara"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/mine.webp",
+    "credit": {
+     "author": "H.Helmlechner",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_Castillo_de_Santa_B%C3%A1rbara_02.jpg"
+    }
+   }
   },
   {
    "id": "graffiti",
@@ -2112,7 +2184,16 @@
      "url": "https://alicanteplaza.es/siete-curiosidades-sobre-el-castillo-de-santa-barbara"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/graffiti.webp",
+    "credit": {
+     "author": "Foundling",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antiguo_grafiti,_Castillo_de_Santa_B%C3%A1rbara,_Alicante,_Espa%C3%B1a._01-04-2013.jpg"
+    }
+   }
   },
   {
    "id": "arnicheshouse",
@@ -2198,7 +2279,16 @@
      "url": "https://blogs.ua.es/teatroalicante/metodologia/"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/arnichestheatre.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Teatro_Arniches.jpg"
+    }
+   }
   },
   {
    "id": "meliahotel",
@@ -2242,7 +2332,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/noticia22570"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/meliahotel.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_hotel_Meli%C3%A1_Alicante_desde_el_Paseo_Volado.jpg"
+    }
+   }
   },
   {
    "id": "crownvirgin",
@@ -2342,7 +2441,16 @@
      "url": "https://campaners.com/php/campanar.php?numer=697"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/belltower.webp",
+    "credit": {
+     "author": "kallerna",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Basilica_of_St_Mary_Alicante.jpg"
+    }
+   }
   },
   {
    "id": "font",
@@ -2485,7 +2593,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/castello.webp",
+    "credit": {
+     "author": "Foundling",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Francisco_Castell%C3%B3_en_la_Bas%C3%ADlica_de_Santa_Mar%C3%ADa_de_Alicante.jpg"
+    }
+   }
   },
   {
    "id": "lapaz",
@@ -3448,7 +3565,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/los-leones-de-canalejas"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/lions.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Parque_de_Canalejas_6.jpg"
+    }
+   }
   },
   {
    "id": "dogs",
@@ -3492,7 +3618,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/dogs.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Parque_de_Canalejas_8.jpg"
+    }
+   }
   },
   {
    "id": "flautist",
@@ -3533,7 +3668,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/flautist.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuente_del_Ni%C3%B1o_Flautista_-1.jpg"
+    }
+   }
   },
   {
    "id": "maisonnave",
@@ -3551,9 +3695,9 @@
     ],
     "long": [
      "Пізніше він став міністром Першої Іспанської Республіки. Під час епідемії жовтої гарячки 1870 року допомагав хворому місту, а 1877-го заснував ощадну касу Аліканте й очолив її.",
-     "Помер він 1890 року в Мадриді, і того ж року міська рада вирішила поставити йому статую. Фігуру зробив Вісенте Баньюльс, а п’єдестал придумав архітектор Хосе Гуардіола Піко. Відтоді пам’ятник кілька разів переїжджав."
+     "Помер він 1890 року в Мадриді, і того ж року міська рада вирішила поставити йому статую. Бронзову фігуру Вісенте Баньюльс зробив 1894 року: застебнутий сюртук, а поверх нього довге пальто. П’єдестал придумав архітектор Хосе Гуардіола Піко. Відтоді пам’ятник кілька разів переїжджав."
     ],
-    "look": "Він дивиться на власний проспект: головну торгову вулицю міста назвали його ім’ям."
+    "look": "Напис «Славному синові Аліканте» звернений до його власного проспекту, а сам він дивиться в інший бік: після переїздів фігура й напис більше не збігаються."
    },
    "en": {
     "name": "Eleuterio Maisonnave",
@@ -3564,9 +3708,9 @@
     ],
     "long": [
      "Later he was a minister of the First Spanish Republic. During the yellow fever epidemic of 1870 he helped the stricken city, and in 1877 he founded the savings bank of Alicante and became its first president.",
-     "He died in Madrid in 1890, and the same year the council decided to give him a statue. Vicente Bañuls made the figure and the architect José Guardiola Picó designed the pedestal. Since then the monument has moved several times."
+     "He died in Madrid in 1890, and the same year the council decided to give him a statue. Vicente Bañuls made the bronze figure in 1894: a buttoned frock coat with a long overcoat on top. The architect José Guardiola Picó designed the pedestal. Since then the monument has moved several times."
     ],
-    "look": "He faces his own avenue: the main shopping street of the city bears his name."
+    "look": "The words “To an illustrious son of Alicante” face his own avenue, but he looks another way: after all the moves the figure and the inscription no longer match."
    },
    "sources": [
     {
@@ -3578,7 +3722,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/maisonnave.webp",
+    "credit": {
+     "author": "Foundling",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Eleuterio_Maisonnave.jpg"
+    }
+   }
   },
   {
    "id": "aguadora",
@@ -3595,8 +3748,8 @@
      "1898 року в Аліканте нарешті прийшла питна вода із Сакса, і місто вирішило увічнити цю подію."
     ],
     "long": [
-     "Дівчина виливає воду зі свого глека на фавна, а поруч граються троє дітей із риб’ячими хвостами. Скульпторові Вісенте Баньюльсу позувала його сусідка, сімнадцятирічна Сусана Льянерас Ріко. 2018 року її ім’ям назвали вулицю.",
-     "Фонтан замовив мер Рікардо Паскуаль дель Побіль 1916 року. А 1921-го архітектор Хуан Відаль додав навколо мозаїку з битої кераміки."
+     "Дівчина у фартуху нахиляє глечик і виливає воду на Пана, бога лісів і отар. Нижче троє маленьких фавнів із риб’ячими хвостами пускають воду з рота в мушлю. Скульпторові Вісенте Баньюльсу позувала його сусідка, сімнадцятирічна Сусана Льянерас Ріко. 2018 року її ім’ям назвали вулицю.",
+     "Круглий басейн старший за дівчину: його відкрили шістнадцятого жовтня 1898 року, на святі води із Сакса. Скульптуру мер Рікардо Паскуаль дель Побіль замовив 1916 року, а 1921-го архітектор Хуан Відаль додав навколо мозаїку з битої кераміки."
     ],
     "look": "Роздивись кольорову мозаїку басейну. Під час реставрації їй повернули первісні барви."
    },
@@ -3608,8 +3761,8 @@
      "In 1898 drinking water from Sax finally reached Alicante, and the city decided to celebrate it in stone."
     ],
     "long": [
-     "The girl pours water from her jar over a faun, and three children with fish tails play beside them. A neighbour of the sculptor Vicente Bañuls sat for the figure: seventeen-year-old Susana Llaneras Rico. In 2018 a street was named after her.",
-     "Mayor Ricardo Pascual del Pobil ordered the fountain in 1916. In 1921 the architect Juan Vidal added a mosaic of broken tiles around it."
+     "A girl in an apron tips her jar and pours water over Pan, the god of woods and flocks. Below, three little fauns with fish tails spout water from their mouths into a shell. A neighbour of the sculptor Vicente Bañuls sat for the figure: seventeen-year-old Susana Llaneras Rico. In 2018 a street was named after her.",
+     "The round basin is older than the girl: it was opened on 16 October 1898, at the feast for the water from Sax. Mayor Ricardo Pascual del Pobil ordered the sculpture in 1916, and in 1921 the architect Juan Vidal added a mosaic of broken tiles around it."
     ],
     "look": "Look at the coloured mosaic of the basin. The restorers brought back its first colours."
    },
@@ -3621,9 +3774,22 @@
     {
      "title": "Alicante Plaza: Alicante pasa revista a sus esculturas",
      "url": "https://alicanteplaza.es/alicanteplaza/alicante-pasa-revista-a-sus-esculturas"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/aguadora.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fuente_de_La_Aguadora,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "miro",
@@ -3672,7 +3838,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/miro.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Gabriel_Mir%C3%B3,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "icarus",
@@ -3717,7 +3892,16 @@
      "url": "https://www.alicante.es/es/noticias/alicante-conmemora-150-aniversario-del-origen-cota-0"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/icarus.webp",
+    "credit": {
+     "author": "Jumk18",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Regreso_de_%C3%8Dcaro_con_su_ala_de_surf.jpg"
+    }
+   }
   },
   {
    "id": "adivinador",
@@ -3756,7 +3940,16 @@
      "url": "https://aroundus.com/p/10216622-el-adivinador"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/adivinador.webp",
+    "credit": {
+     "author": "Carlos Quesada",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_adivinador.jpg"
+    }
+   }
   },
   {
    "id": "bulls",
@@ -3794,7 +3987,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/bulls.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_los_toros,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "foguerer",
@@ -3839,7 +4041,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/foguerer.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_al_Foguerer.jpg"
+    }
+   }
   },
   {
    "id": "campoamor",
@@ -3878,7 +4089,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/un-joven-poeta-gobernador-civil-de-alicante"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/campoamor.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Campoamor,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "constitution",
@@ -3919,7 +4139,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/constitution.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Constituci%C3%B3n,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "angels",
@@ -4000,7 +4229,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/varela.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Estatua_del_pintor_Emilio_Varela_-1.jpg"
+    }
+   }
   },
   {
    "id": "jorgejuan",
@@ -4048,7 +4286,17 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/jorgejuan.webp",
+    "kind": "portrait",
+    "credit": {
+     "author": "Rafael Tejeo",
+     "license": "Public domain",
+     "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Jorge_Juan_y_Santacilia.jpg"
+    }
+   }
   },
   {
    "id": "dario",
@@ -4057,29 +4305,29 @@
    "kind": "statue",
    "uk": {
     "name": "Рубен Даріо",
-    "title": "Рубен Даріо",
+    "title": "Поет, який дивиться на море",
     "short": [
-     "Цей поет народився в Нікарагуа, а змінив усю іспанську поезію.",
-     "Рубен Даріо очолив модернізм: новий, музичний стиль, який прийшов в Іспанію з Америки, а не навпаки."
+     "1914 року найславетніший поет Латинської Америки жив тут, на вулиці Сан-Фернандо, і записався до місцевого лікаря.",
+     "Рубен Даріо змінив усю іспанську поезію, а тепер стоїть біля моря, і це не випадково."
     ],
     "long": [
-     "Даріо народився 1867 року, а вже в двадцять один видав книжку «Блакить», із якої почався новий напрям. Він був консулом у Парижі, послом у Мадриді й кореспондентом аргентинської газети.",
-     "Коли з’явилося саме це погруддя, ми ще перевіряємо."
+     "Даріо народився 1867 року в Нікарагуа, а в двадцять один видав книжку «Блакить». Із неї почався модернізм: новий, музичний стиль, який прийшов в Іспанію з Америки, а не навпаки. До Аліканте поет приїхав уже тяжко хворим. Що йому прописав лікар Рікардо Аєла, так і лишилося таємницею, а за два роки Даріо помер.",
+     "Бронзове погруддя зробив Сантьяґо де Сантьяґо, а подарувала його Нікарагуа в липні 1974 року з однією умовою: поет має дивитися на море. Потім погруддя пошкодили, 1985 року прибрали, а згодом знайшли на складі. Відновленого Даріо повернули 11 листопада 2009 року."
     ],
-    "look": "Погруддя стоїть біля моря, у кінці пляжу Постіґет. Непогане місце для автора книжки «Блакить»."
+    "look": "На постаменті вибито його слова: «Бути іспанцем це знак шляхетності». А поруч видно уламок міського муру шістнадцятого століття."
    },
    "en": {
     "name": "Rubén Darío",
-    "title": "Rubén Darío",
+    "title": "The poet who looks at the sea",
     "short": [
-     "This poet was born in Nicaragua and changed all poetry in Spanish.",
-     "Rubén Darío led modernismo: a new, musical style that came to Spain from America, and not the other way round."
+     "In 1914 the most famous poet of Latin America lived here, in San Fernando street, and asked to see a local doctor.",
+     "Rubén Darío changed all poetry in Spanish, and now he stands by the sea, which is no accident."
     ],
     "long": [
-     "Darío was born in 1867, and at the age of twenty-one he published “Azul”, the book that started the new movement. He was a consul in Paris, an envoy in Madrid and a correspondent of an Argentine newspaper.",
-     "We are still checking when this bust was put up."
+     "Darío was born in Nicaragua in 1867, and at twenty-one he published “Azul”. That book started modernismo: a new, musical style that came to Spain from America, and not the other way round. He was already very ill when he came to Alicante. What doctor Ricardo Ayela prescribed remains a secret, and two years later Darío died.",
+     "The bronze bust is by Santiago de Santiago. Nicaragua gave it to the city in July 1974 on one condition: the poet had to look at the sea. Later it was damaged, taken away in 1985 and then found in a warehouse. Restored, Darío came back on 11 November 2009."
     ],
-    "look": "The bust stands by the sea, at the end of the Postiguet beach. Not a bad spot for the author of “Azul”, which means blue."
+    "look": "His words are carved on the pedestal: “To be Spanish is a mark of nobility”. Next to him you can see a piece of the sixteenth-century city wall."
    },
    "sources": [
     {
@@ -4089,9 +4337,36 @@
     {
      "title": "OpenStreetMap",
      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+     "title": "Alicante Plaza: La olvidada visita de Rubén Darío al doctor Ayela",
+     "url": "https://alicanteplaza.es/alicanteplaza/la-olvidada-visita-del-doctor-ayela-a-ruben-dario"
+    },
+    {
+     "title": "Nuevo Impulso: Rubén Darío vuelve a mirar al mar",
+     "url": "https://www.nuevoimpulso.net/2009/11/ruben-dario-vuelve-mirar-al-mar-35-anos.html"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Paseíto Ramiro",
+     "url": "https://www.alicante.es/es/patrimonio-cultural/paseito-ramiro"
+    },
+    {
+     "title": "Wikimedia Commons: inscripción en el pedestal",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_Rub%C3%A9n_Dar%C3%ADo,_Alicante,_Espa%C3%B1a.jpg"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "year": "1974",
+   "by": "Santiago de Santiago",
+   "photo": {
+    "src": "assets/tour/stories/dario.webp",
+    "credit": {
+     "author": "Foundling",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Rub%C3%A9n_Dar%C3%ADo,_Alicante,_Espa%C3%B1a.jpg"
+    }
+   }
   },
   {
    "id": "quijano",
@@ -4136,7 +4411,16 @@
      "url": "https://es.wikipedia.org/wiki/Trinitario_Gonz%C3%A1lez_de_Quijano"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/quijano.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pante%C3%B3n_de_Quijano_-1.jpg"
+    }
+   }
   },
   {
    "id": "frog",
@@ -4145,35 +4429,62 @@
    "kind": "statue",
    "uk": {
     "name": "Кам’яна жаба",
-    "title": "Кам’яна жаба",
+    "title": "Жаби з романтичного саду",
     "short": [
-     "У саду біля пантеону Кіхано живе кам’яна жаба.",
-     "Дорослі приходять сюди до губернатора, а діти до неї."
+     "Біля пантеону Кіхано живе пара кам’яних жаб, і це одна з них.",
+     "Вони прикрашали менший із двох ставків: дорослі приходили в цей сад до губернатора, а діти до жаб."
     ],
     "long": [
-     "Хто й коли її вирізав, ми ще шукаємо."
+     "Такі сади любили в дев’ятнадцятому столітті: вода, кам’яні звірі й штучна печера. Тутешня печера одна з небагатьох, що вціліли в місті. Довго в ній тримали садове приладдя, а 2011 року її відновили.",
+     "Хто вирізав жаб, невідомо: імені автора не знайшли й дослідники міських скульптур."
     ],
-    "look": "Жаба сидить на круглому камені біля доріжки."
+    "look": "Жаба задерла носа, ніби чекає на дощ. У справжньому саду шукай і другу."
    },
    "en": {
     "name": "The stone frog",
-    "title": "The stone frog",
+    "title": "The frogs of a romantic garden",
     "short": [
-     "A stone frog lives in the garden of the Quijano pantheon.",
-     "Grown-ups come here to see the governor, and children come to see the frog."
+     "A pair of stone frogs lives by the Quijano pantheon, and this is one of them.",
+     "They decorated the smaller of two ponds: grown-ups came to this garden for the governor, and children for the frogs."
     ],
     "long": [
-     "We are still looking for who carved it and when."
+     "Gardens like this were loved in the nineteenth century: water, stone animals and a man-made cave. The cave here is one of the few that survive in the city. For years gardeners kept their tools in it, and in 2011 it was restored.",
+     "Nobody knows who carved the frogs: even those who study the sculptures of the city have not found the name."
     ],
-    "look": "The frog sits on a round stone by the path."
+    "look": "The frog has its nose in the air, as if waiting for rain. In the real garden look for the second one too."
    },
    "sources": [
     {
      "title": "OpenStreetMap",
      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+     "title": "Diputación de Alicante: Jardines históricos de la provincia",
+     "url": "https://www.diputacionalicante.es/wp-content/uploads/2020/06/jardines_historicos_online.pdf"
+    },
+    {
+     "title": "Alicante Digital: El Panteón de Quijano",
+     "url": "https://www.alicante.digital/articulos/alicante/el-panteon-de-quijano"
+    },
+    {
+     "title": "Alicante, redescubriendo nuestra ciudad: Panteón de Quijano",
+     "url": "http://patrialicante2016.blogspot.com/2016/04/panteon-de-quijano.html"
+    },
+    {
+     "title": "Escultura y Arte: Fuente de las Ranas",
+     "url": "https://esculturayarte.com/026700/Fuente-de-las-Ranas-en-Alicante.html"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/frog.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Parc_de_Quijano_d%27Alacant,_escultura_de_granota.jpg"
+    }
+   }
   },
   {
    "id": "chapi",
@@ -4190,7 +4501,8 @@
     "long": [
      "Його найславетніша сарсуела «Ла Револьтоса» вийшла 1897 року. Чапі був серед засновників товариства, яке й досі захищає авторські права іспанських композиторів.",
      "Народився він 27 березня 1851 року, помер у Мадриді 1909-го. Площа перед головним театром носить його ім’я, і в день народження композитора сюди приносять квіти."
-    ]
+    ],
+    "look": "Напис на постаменті: «Аліканте своєму землякові, великому музикантові Чапі». А кути постаменту схожі на стовбури пальм."
    },
    "en": {
     "name": "Ruperto Chapí",
@@ -4202,7 +4514,8 @@
     "long": [
      "His most famous zarzuela, “La Revoltosa”, came out in 1897. Chapí was among the founders of the society that still protects the rights of Spanish composers.",
      "He was born on 27 March 1851 and died in Madrid in 1909. The square in front of the main theatre bears his name, and on his birthday flowers are brought here."
-    ]
+    ],
+    "look": "The words on the pedestal: “Alicante to its fellow countryman, the great musician Chapí”. The corners of the pedestal look like trunks of palms."
    },
    "sources": [
     {
@@ -4212,9 +4525,22 @@
     {
      "title": "Alicante Plaza: El Gil-Albert revive la figura de Chapí",
      "url": "https://alicanteplaza.es/alicanteplaza/cultura/el-gil-albert-revive-la-figura-de-chapi-con-una-charla-teatralizada-en-pleno-centro-de-alicante"
+    },
+    {
+     "title": "Wikimedia Commons: inscripción en el pedestal",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_Ruperto_Chap%C3%AD_01.jpg"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/chapi.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Ruperto_Chap%C3%AD_01.jpg"
+    }
+   }
   },
   {
    "id": "arniches",
@@ -4223,29 +4549,31 @@
    "kind": "statue",
    "uk": {
     "name": "Карлос Арнічес",
-    "title": "Карлос Арнічес",
+    "title": "Карлос Арнічес і муза театру",
     "short": [
-     "Цей аліканець навчив Мадрид сміятися з самого себе.",
-     "Карлос Арнічес народився тут 11 жовтня 1866 року, а прославився комедіями про простих мадридців."
+     "Цей аліканець навчив Мадрид сміятися з самого себе: Карлос Арнічес прославився комедіями про простих мадридців.",
+     "А постать на пам’ятнику не він, а Талія, муза театру."
     ],
     "long": [
-     "Його п’єси панували в іспанському комічному театрі на початку двадцятого століття: міські квартали, живе слово, жарти й музика.",
-     "Будинок, де він народився, за кілька кварталів звідси: на стіні є меморіальна дошка. А ще в Аліканте є театр його імені."
+     "Арнічес народився тут 11 жовтня 1866 року, а помер у Мадриді 16 квітня 1943-го. Він придумав власний жанр, «трагедію-гротеск»: смішно, а за сміхом видно біду. Ще він писав слова для сарсуел, і музику до них складав, зокрема, Руперто Чапі.",
+     "Портрет зробив Даніель Баньюльс, автор фонтана на площі Лусерос. Відкрили його 1948 року в замку Сан-Фернандо, а 1951-го перенесли сюди. Баньюльс помер, не закінчивши пам’ятника, тож маску дволикого Януса додав Хосе Ґутьєррес Карбонель, автор пам’ятника фогереру.",
+     "Будинок, де Арнічес народився, за кілька кварталів звідси: на стіні є меморіальна дошка. А ще в Аліканте є театр його імені."
     ],
-    "look": "Медальйон із портретом зробив Даніель Баньюльс, автор фонтана на площі Лусерос."
+    "look": "Знайди на постаменті профіль самого Арнічеса, а біля Талії маску з двома обличчями: трагедію й комедію."
    },
    "en": {
     "name": "Carlos Arniches",
-    "title": "Carlos Arniches",
+    "title": "Carlos Arniches and the muse of theatre",
     "short": [
-     "This man from Alicante taught Madrid to laugh at itself.",
-     "Carlos Arniches was born here on 11 October 1866 and became famous for comedies about the common people of Madrid."
+     "This man from Alicante taught Madrid to laugh at itself: Carlos Arniches became famous for comedies about ordinary people of the capital.",
+     "The figure on the monument is not him, though: it is Thalia, the muse of theatre."
     ],
     "long": [
-     "His plays ruled Spanish comic theatre in the early twentieth century: city courtyards, lively speech, jokes and music.",
-     "The house where he was born is a few blocks away, with a plaque on the wall. Alicante also has a theatre named after him."
+     "Arniches was born here on 11 October 1866 and died in Madrid on 16 April 1943. He invented a genre of his own, the “grotesque tragedy”: you laugh, and behind the laughter you see the trouble. He also wrote words for zarzuelas, and Ruperto Chapí was among those who composed the music.",
+     "The portrait is by Daniel Bañuls, who made the fountain in Luceros square. It was unveiled in the castle of San Fernando in 1948 and moved here in 1951. Bañuls died before he could finish the monument, so the two-faced mask of Janus was added by José Gutiérrez Carbonell, the author of the monument to the foguerer.",
+     "The house where Arniches was born is a few blocks away, with a plaque on the wall. And Alicante has a theatre named after him."
     ],
-    "look": "The medallion with his portrait was made by Daniel Bañuls, the author of the fountain in Luceros square."
+    "look": "Find the profile of Arniches himself on the pedestal, and by Thalia a mask with two faces: tragedy and comedy."
    },
    "sources": [
     {
@@ -4255,9 +4583,24 @@
     {
      "title": "Alicante Plaza: El barrio de San Francisco",
      "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: panel junto al monumento (foto)",
+     "url": "https://commons.wikimedia.org/wiki/File:Panel_Informativo_Monumento_a_Carlos_Arniches.jpg"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "year": "1948",
+   "by": "Daniel Bañuls",
+   "photo": {
+    "src": "assets/tour/stories/arniches.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Carlos_Arniches_01.jpg"
+    }
+   }
   },
   {
    "id": "balmis",
@@ -4275,7 +4618,8 @@
      "Експедиція вирушила з Ла-Коруньї тридцятого листопада 1803 року. Дітей щеплювали по черзі, одного за одним, і так вакцина не загинула дорогою. Про хлопчиків дбала Ісабель Сендаль, керівниця сирітського притулку.",
      "За три роки щеплення отримали сотні тисяч людей в Америці, на Філіппінах і в Китаї. Едвард Дженнер, винахідник вакцини, писав, що не знає в історії шляхетнішого прикладу людяності.",
      "2020 року іспанська армія назвала свою операцію проти коронавірусу «Бальміс»."
-    ]
+    ],
+    "look": "На табличці написано: «Народ Аліканте на пам’ять про Франсіско Хав’єра де Бальміса». Погруддя подарував місту Ротарі-клуб."
    },
    "en": {
     "name": "Doctor Balmis",
@@ -4288,7 +4632,8 @@
      "The expedition left A Coruña on 30 November 1803. The children were vaccinated in turn, one after another, and so the vaccine stayed alive on the way. Isabel Zendal, the head of the orphanage, looked after the boys.",
      "In three years hundreds of thousands of people were vaccinated in America, the Philippines and China. Edward Jenner, who invented the vaccine, wrote that he could not imagine a nobler example of philanthropy in history.",
      "In 2020 the Spanish army called its operation against the coronavirus “Balmis”."
-    ]
+    ],
+    "look": "The plaque says: “The people of Alicante in memory of Francisco Javier de Balmis”. The bust was a gift to the city from the Rotary Club."
    },
    "sources": [
     {
@@ -4298,9 +4643,22 @@
     {
      "title": "Alicante Plaza: Balmis y Jorge Juan, frente a frente",
      "url": "https://alicanteplaza.es/alicanteplaza/balmis-y-jorge-juan-frente-a-frente"
+    },
+    {
+     "title": "Wikimedia Commons: placa del busto",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_Francisco_Javier_Balmis_en_Alicante.jpg"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/balmis.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Francisco_Javier_Balmis_en_Alicante.jpg"
+    }
+   }
   },
   {
    "id": "barrejon",
@@ -4309,25 +4667,29 @@
    "kind": "statue",
    "uk": {
     "name": "Губернатор Барехон",
-    "title": "Губернатор Барехон",
+    "title": "Людина двох епідемій",
     "short": [
-     "Погруддя губернатора стоїть у маленькому саду на площі Кальво Сотело.",
-     "Площа значно старша за нього: вона існує з шістнадцятого століття."
+     "П’ятнадцятого вересня 1854 року від холери помер губернатор Кіхано, і того ж дня його місце зайняв відставний полковник Еухеніо Барехон.",
+     "А через шістнадцять років, уже мером, він допомагав Аліканте пережити жовту гарячку."
     ],
     "long": [
-     "Сад тут розбили в останній чверті дев’ятнадцятого століття, а 1977 року його перепланували. Про самого губернатора ми знаємо поки небагато, тож історія чекає на продовження."
+     "Холера того літа забрала в місті 1964 життя за сорок сім днів. Барехон, який оселився тут після служби, продовжив справу Кіхано. Жовту гарячку 1870 року привезли морем із Барселони, і вона забрала ще 1380 людей.",
+     "Помер він в Аліканте 4 лютого 1878 року: цей рік стоїть на табличці. Бронзове погруддя люди оплатили самі, збираючи гроші всім містом. Зробив його Антоніо Єрро, а колону під ним почали ставити 1884 року.",
+     "До 1939 року в Аліканте була й вулиця Барехона. Тепер це вулиця Португалії."
     ],
     "look": "Поруч, у будинку номер три на цій площі, народився композитор Оскар Еспла."
    },
    "en": {
     "name": "Governor Barrejón",
-    "title": "Governor Barrejón",
+    "title": "The man of two epidemics",
     "short": [
-     "The bust of the governor stands in a small garden in Calvo Sotelo square.",
-     "The square is much older than he is: it has been here since the sixteenth century."
+     "On 15 September 1854 governor Quijano died of cholera, and on the same day a retired colonel, Eugenio Barrejón, took his place.",
+     "Sixteen years later, by then the mayor, he helped Alicante to live through yellow fever."
     ],
     "long": [
-     "The garden was laid out in the last quarter of the nineteenth century and redesigned in 1977. We do not know much about the governor himself yet, so this story waits to be continued."
+     "The cholera of that summer took 1,964 lives in the city in forty-seven days. Barrejón, who had settled here after the army, went on with the work of Quijano. The yellow fever of 1870 came by sea from Barcelona and took another 1,380 people.",
+     "He died in Alicante on 4 February 1878: that year is on the plaque. The people paid for the bronze bust themselves, collecting money all over the city. It was made by Antonio Yerro, and the column under it was begun in 1884.",
+     "Until 1939 Alicante also had a Barrejón street. Now it is the street of Portugal."
     ],
     "look": "The composer Óscar Esplá was born next to it, at number three of this square."
    },
@@ -4339,9 +4701,28 @@
     {
      "title": "Alicante Plaza: El barrio de San Francisco",
      "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
+    },
+    {
+     "title": "Wikipedia: Eugenio Barrejón",
+     "url": "https://es.wikipedia.org/wiki/Eugenio_Barrej%C3%B3n"
+    },
+    {
+     "title": "Wikipedia: Plaza de Calvo Sotelo",
+     "url": "https://es.wikipedia.org/wiki/Plaza_de_Calvo_Sotelo"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "year": "1884",
+   "by": "Antonio Yerro",
+   "photo": {
+    "src": "assets/tour/stories/barrejon.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_Eugenio_Barrej%C3%B3n.jpg"
+    }
+   }
   },
   {
    "id": "warriors",
@@ -4379,7 +4760,16 @@
      "url": "https://www.alicante.es/es/node/6241"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/warriors.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Castell_de_la_santa_B%C3%A0rbara_d%27Alacant,_est%C3%A0tua_de_llancer.JPG"
+    }
+   }
   },
   {
    "id": "cannon",
@@ -4416,7 +4806,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/hostoria_del_castell_en_castella.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cannon.webp",
+    "credit": {
+     "author": "David Wiley",
+     "license": "CC BY 2.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cannon_in_Alicante.jpg"
+    }
+   }
   },
   {
    "id": "sempere",
@@ -4433,8 +4832,8 @@
      "Еусебіо Семпере склав її з полірованих трубок, які ніби пливуть, коли проходиш повз."
     ],
     "long": [
-     "Усередині сховано дванадцятигранник: із кожної грані стирчать трубки, а електричний мотор повертає всю кулю. Семпере подарував скульптуру місту тридцятого вересня 1978 року, того самого дня, коли передав йому свою колекцію картин.",
-     "Спершу зірка стояла на площі Портал-де-Ельче, а в дев’яностих переїхала сюди, у фонтан на площі, яку так і назвали: площа Зірки."
+     "Ця скульптура не вшановує жодного героя: головне в ній рух і світло. Усередині сховано дванадцятигранник, із кожної п’ятикутної грані стирчать сталеві трубки, а електричний мотор повертає всю кулю. Семпере подарував її місту тридцятого вересня 1978 року, того самого дня, коли передав йому свою колекцію картин, і присвятив другові, тодішньому мерові Амбросіо Лусіаньєсу.",
+     "Спершу зірка стояла на площі Портал-де-Ельче, а 1997 року переїхала сюди, і площу так і назвали: площа Зірки. Чашу фонтана архітектор Алехандро Ібарра накреслив п’ятикутною, як грані самої зірки, а світло задумав знизу, крізь скло."
     ],
     "look": "Рухайся повільно й не зводь очей зі зірки: візерунок змінюється навіть тоді, коли вона нерухома."
    },
@@ -4446,8 +4845,8 @@
      "Eusebio Sempere built it of polished tubes that seem to float as you go past."
     ],
     "long": [
-     "Hidden inside is a solid with twelve faces: tubes stick out of every face, and an electric motor turns the whole ball. Sempere gave the sculpture to the city on 30 September 1978, the same day he handed over his collection of paintings.",
-     "At first the star stood in Portal de Elche square, and in the nineties it moved here, to the fountain in a square that was named after it: the Star square."
+     "This sculpture honours no hero: what matters in it is movement and light. Hidden inside is a solid with twelve faces, steel tubes stick out of every five-sided face, and an electric motor turns the whole ball. Sempere gave it to the city on 30 September 1978, the same day he handed over his collection of paintings, and dedicated it to a friend, the mayor of the time, Ambrosio Luciáñez.",
+     "At first the star stood in Portal de Elche square, and in 1997 it moved here, to a square that was named after it: the Star square. The architect Alejandro Ybarra drew the basin of the fountain with five sides, like the faces of the star itself, and planned the light to come from below, through glass."
     ],
     "look": "Move slowly and keep your eyes on the star: the pattern changes even when it stands still."
    },
@@ -4455,9 +4854,82 @@
     {
      "title": "Ayuntamiento de Alicante: Ruta Sempere",
      "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/ruta-sempere-llocs-publics-trobar-lartista-eusebio-sempere/rutasempere-cas.pdf"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sempere.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Plaza_de_la_Estrella.jpg"
+    }
+   }
+  },
+  {
+   "id": "belengigante",
+   "group": "statues",
+   "icon": "🌟",
+   "kind": "statue",
+   "year": "2020",
+   "by": "Pachi",
+   "uk": {
+    "name": "Велетенський вертеп",
+    "title": "Вертеп із Книги рекордів",
+    "short": [
+     "Святий Йосиф тут заввишки сімнадцять метрів: дорослий турист дістає йому лише до щиколотки.",
+     "Першого грудня 2020 року ці фігури потрапили до Книги рекордів Гіннеса й відібрали перше місце в мексиканського Монтеррея."
+    ],
+    "long": [
+     "Марія стоїть навколішки, а все одно має понад десять метрів. Немовля Ісус вище за баскетбольний кошик. 2022 року до них прийшли три царі: Мельхіор, Каспар і Балтазар, і найвищий із них має шістнадцять метрів.",
+     "Фігури придумав місцевий художник Хосе Мануель Гарсія, якого всі звуть Пачі. Стиль він узяв у статуй самого Аліканте: в Аґуадори, Каналехаса, коней із Лусерос і пам’ятника фогереру. Синє вбрання Марії означає чистоту, тюрбан Йосифа надію, а біле вбрання дитини чистоту й радість.",
+     "Усередині перших трьох фігур близько тонни заліза: каркас зварили з труб. А зовні переважно легкий пінопласт, покритий захистом від вогню."
+    ],
+    "look": "Порівняй складки плащів із фігурами на фонтані Лусерос та з Аґуадорою: художник учився саме в них."
+   },
+   "en": {
+    "name": "The giant nativity scene",
+    "title": "The nativity scene from the book of records",
+    "short": [
+     "Saint Joseph is seventeen metres tall here: a grown-up tourist only reaches his ankle.",
+     "On 1 December 2020 these figures entered the Guinness World Records and took first place from Monterrey in Mexico."
+    ],
+    "long": [
+     "Mary is kneeling and is still more than ten metres tall. The baby Jesus is higher than a basketball hoop. In 2022 the three kings joined them, Melchior, Caspar and Balthazar, and the tallest of them measures sixteen metres.",
+     "The figures were designed by a local artist, José Manuel García, whom everyone calls Pachi. He took the style from the statues of Alicante itself: the Aguadora, Canalejas, the horses of Luceros and the monument to the foguerer. The blue of Mary’s clothes stands for purity, Joseph’s turban for hope, and the white of the child for purity and joy.",
+     "Inside the first three figures there is about a tonne of iron: a frame welded from tubes. The outside is mostly light foam, coated against fire."
+    ],
+    "look": "Compare the folds of the cloaks with the figures on the Luceros fountain and with the Aguadora: they were the artist’s teachers."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: El estilo del Belén Monumental",
+     "url": "https://www.alicante.es/es/noticias/estilo-del-belen-monumental-se-basa-modernismo-alicantino-principios-del-s-xx"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Guinness World Records",
+     "url": "https://www.alicante.es/es/noticias/guinness-world-records-sagrada-familia-alicante-es-belen-mas-grande-del-mundo"
+    },
+    {
+     "title": "Alicante Plaza: Reyes Magos y ángeles",
+     "url": "https://alicanteplaza.es/alicanteplaza/tres-artistas-alicantinos-construiran-los-reyes-magos-y-seis-angeles-para-la-navidad-a-lo-grande"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/belengigante.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bel%C3%A9n_Gigante_12.jpg"
+    }
+   }
   },
   {
    "id": "lamaignere",
@@ -4503,7 +4975,16 @@
      "url": "https://alicanteplaza.es/casa-carbonell-historia-y-curiosidades"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/lamaignere.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Lamaignere,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "chapuli",
@@ -4588,7 +5069,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/la-aguadora-de-banuls"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/correos.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_de_Correos_y_Tel%C3%A9grafos_de_Alicante_-1.jpg"
+    }
+   }
   },
   {
    "id": "alberola",
@@ -4627,7 +5117,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/alberola.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_Alberola,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "sedeuni",
@@ -4661,7 +5160,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sedeuni.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sede_Universitaria_Ciudad_de_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "maca",
@@ -4705,7 +5213,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/maca.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_de_l%27Assegurada,_Museu_d%27Art_Contemporani_d%27Alacant.jpg"
+    }
+   }
   },
   {
    "id": "gravina",
@@ -4747,7 +5264,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/gravina.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museu_de_Belles_Arts_d%27Alacant,_exterior.JPG"
+    }
+   }
   },
   {
    "id": "capuchinas",
@@ -4783,7 +5309,16 @@
      "url": "https://valenciaplaza.com/valenciaplaza/elobispadobuscaunanuevacongregacionparasalvarelconventodelascapuchinasdealicante"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/capuchinas.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Convent_de_les_Caputxines_d%27Alacant.JPG"
+    }
+   }
   },
   {
    "id": "gracia",
@@ -4822,7 +5357,16 @@
      "url": "https://alicantetoday.com/parroquia-de-nuestra-se%C3%B1ora-de-gracia-in-alicante-city_1575385-a.html"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/gracia.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iglesia_de_Nuestra_Se%C3%B1ora_de_Gracia,_Alicante_02.jpg"
+    }
+   }
   },
   {
    "id": "santacruz",
@@ -4860,7 +5404,16 @@
      "url": "https://alicanteturismo.com/en/monumentos/santa-cruz-neighborhood/"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/santacruz.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ermita_de_Santa_Cruz,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "sangre",
@@ -4901,7 +5454,16 @@
      "url": "https://es.wikipedia.org/wiki/Convento_de_la_Precios%C3%ADsima_Sangre_de_Cristo_(Alicante)"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sangre.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Convent_de_Canongesses_de_Sant_Agust%C3%AD_(Monges_de_la_Sang)_1.jpg"
+    }
+   }
   },
   {
    "id": "carlton",
@@ -4910,35 +5472,49 @@
    "year": "1955",
    "uk": {
     "name": "Готель «Карлтон»",
-    "title": "Готель із картинами на стінах",
+    "title": "Готель, де картини сховані всередині",
     "short": [
-     "Стіни старого готелю «Карлтон» 1955 року розписав Мануель Баеса.",
-     "Той самий художник прикрасив і хмарочос Ґран-Соль."
+     "1955 року художник Мануель Баеса розписав зали цього готелю: на одній стіні море, на другій поле, а на третій саме Аліканте з його найвідомішими будинками.",
+     "Потім він узявся за сусідній хмарочос Ґран-Соль, і там його картини вже бачить усе місто."
     ],
     "long": [
-     "Його величезні картини просто неба бачить усе місто, і квитка в музей для цього не треба."
+     "У цих розписах видно кубізм і трохи Пікассо, але світло в них середземноморське. Готелю давно немає: тепер це резиденція «Хорхе Хуан» Міністерства оборони, тож картини бачать лише її гості."
     ],
-    "look": "Знайди розпис і порівняй його з кольоровими панно Ґран-Соля."
+    "look": "Подивись угору на сусідній Ґран-Соль: ті величезні кольорові панно придумав той самий Баеса."
    },
    "en": {
     "name": "The Carlton hotel",
-    "title": "A hotel with pictures on the walls",
+    "title": "The hotel with its pictures hidden inside",
     "short": [
-     "Manuel Baeza painted the walls of the old Carlton hotel in 1955.",
-     "The same artist decorated the Gran Sol skyscraper."
+     "In 1955 the painter Manuel Baeza decorated the halls of this hotel: the sea on one wall, the fields on another, and on the third Alicante itself with its best-known buildings.",
+     "Then he took on the Gran Sol skyscraper next door, and there his pictures are seen by the whole city."
     ],
     "long": [
-     "His huge pictures in the open air are seen by the whole city, and you need no museum ticket for them."
+     "You can see cubism in these murals and a touch of Picasso, but the light in them is Mediterranean. The hotel is long gone: today it is the “Jorge Juan” residence of the Ministry of Defence, so only its guests see the pictures."
     ],
-    "look": "Find the mural and compare it with the coloured panels of the Gran Sol."
+    "look": "Look up at the Gran Sol next door: those huge coloured panels were designed by the same Baeza."
    },
    "sources": [
     {
      "title": "Каталог охорони міста Аліканте, картки будинків",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/carlton.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antiguo_Hotel_Carlton,_Alicante_01.jpg"
+    }
+   },
+   "by": "Manuel Baeza"
   },
   {
    "id": "gransol",
@@ -4954,10 +5530,10 @@
      "Це один із найвищих будинків міста, його закінчили 1971 року."
     ],
     "long": [
-     "Архітектор Мігель Лопес за дванадцять років до того оновив Еспланаду біля його підніжжя, а замолоду проєктував хрест на площі. Кольорові розписи на двох фасадах зробив Мануель Баеса.",
-     "На двадцять шостому поверсі є ресторан, звідки замок видно майже на рівні очей."
+     "Кольорові розписи на двох глухих стінах зробив Мануель Баеса. На північній мозаїка заввишки п’ятдесят сім метрів: рибалки, селяни й краєвиди узбережжя, складені з простих фігур. На західній над морем сходить велике сонце, бо саме так і перекладається назва: Gran Sol.",
+     "Архітектор Мігель Лопес за дванадцять років до того оновив Еспланаду біля його підніжжя, а замолоду проєктував хрест на площі. На двадцять шостому поверсі є ресторан, звідки замок видно майже на рівні очей."
     ],
-    "look": "Задери голову біля входу: веселка панно тягнеться до самого даху."
+    "look": "Обійди будинок: на одній стіні знайди сонце над морем, а на другій рибалок і селян."
    },
    "en": {
     "name": "Gran Sol",
@@ -4967,10 +5543,10 @@
      "It is one of the tallest buildings in the city, finished in 1971."
     ],
     "long": [
-     "Twelve years earlier its architect Miguel López had renewed the Explanada at its foot. The coloured murals on two façades are by Manuel Baeza.",
-     "There is a restaurant on the twenty-sixth floor, almost at eye level with the castle."
+     "The coloured pictures on the two blind walls are by Manuel Baeza. On the north side there is a mosaic fifty-seven metres tall: fishermen, farmers and views of the coast, put together from simple shapes. On the west side a great sun rises over the sea, and that is what the name means: Gran Sol.",
+     "Twelve years earlier the architect Miguel López had renewed the Explanada at its foot, and as a young man he designed the cross in the square. There is a restaurant on the twenty-sixth floor, almost at eye level with the castle."
     ],
-    "look": "Tilt your head back at the entrance: the panel runs up to the very roof."
+    "look": "Walk around the building: find the sun over the sea on one wall, and the fishermen and farmers on the other."
    },
    "sources": [
     {
@@ -4980,9 +5556,22 @@
     {
      "title": "Каталог охорони міста Аліканте, картки будинків",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/gransol.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alacant,_Gran_Sol.JPG"
+    }
+   }
   },
   {
    "id": "cajahorros",
@@ -5024,7 +5613,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/los-otros-escenarios-del-bombardeo-del-25-de-mayo-de-1938"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cajahorros.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Caja_de_Ahorros_de_Alicante_-1.jpg"
+    }
+   }
   },
   {
    "id": "bardin",
@@ -5066,7 +5664,16 @@
      "url": "https://es.wikipedia.org/wiki/Instituto_Alicantino_de_Cultura_Juan_Gil-Albert"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/bardin.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Fa%C3%A7ana_de_la_casa_Bard%C3%ADn,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "palas",
@@ -5100,7 +5707,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/palas.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Antiguo_Hotel_Palas_(inmueble_del_Ayuntamiento_de_Alicante)_1.jpg"
+    }
+   }
   },
   {
    "id": "torrent",
@@ -5138,7 +5754,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/torrent.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_Torrent,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "torregrosa",
@@ -5180,7 +5805,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/el-extraordinario-legado-de-juan-vidal-ramos"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/torregrosa.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edificio_calle_L%C3%B3pez_Torregrosa_10,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "casasocorro",
@@ -5220,7 +5854,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/casasocorro.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Casa_de_Socorro,_Alicante_04.jpg"
+    }
+   }
   },
   {
    "id": "casino",
@@ -5260,7 +5903,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/casino.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Real_Casino_de_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "busstation",
@@ -5268,32 +5920,38 @@
    "icon": "🚌",
    "uk": {
     "name": "Стара автостанція",
-    "title": "Стара автостанція",
+    "title": "Автостанція з мальованим путівником",
     "short": [
      "Шістдесят чотири роки звідси автобуси розвозили людей по всій провінції.",
-     "А над головами пасажирів висіли картини."
+     "А на стіні зали приїжджих зустрічала велика мальована карта міста: виходиш з автобуса й одразу бачиш, куди піти."
     ],
     "long": [
-     "У залі й досі збереглися розписи Гастона Кастельйо: Аліканте, його села й люди.",
+     "Дві стіни, кожна десять на вісім метрів, художник Гастон Кастельйо розписував пів року і закінчив 1948-го. На одній план Аліканте з найцікавішими будинками. На другій уся провінція за роботою: люди збирають виноград, жнуть, ліплять горщики, шиють взуття, роблять іграшки й тягнуть сіті, повні риби. Усі шістнадцять облич справжні: художникові позували живі люди.",
      "Тепер тут Еспасіо Сенека: концерти, виставки й ярмарки. А під площею поруч є сховище часів громадянської війни."
-    ]
+    ],
+    "look": "Якщо двері зали відчинені, зазирни всередину: розписи досі на двох бічних стінах."
    },
    "en": {
     "name": "The old bus station",
-    "title": "The old bus station",
+    "title": "The bus station with a painted guidebook",
     "short": [
      "For sixty-four years buses took people from here all over the province.",
-     "And pictures hung above the heads of the passengers."
+     "And on the wall of the hall a big painted map of the city met the newcomers: you got off the bus and saw at once where to go."
     ],
     "long": [
-     "The murals by Gastón Castelló are still in the hall: Alicante, its villages and its people.",
+     "The painter Gastón Castelló worked for half a year on two walls, each ten metres by eight, and finished them in 1948. One shows a plan of Alicante with its most interesting buildings. The other shows the whole province at work: people pick grapes, reap, shape pots, make shoes and toys and pull in nets full of fish. All sixteen faces are real: living people sat for the painter.",
      "Now it is the Espacio Séneca: concerts, exhibitions and fairs. And under the square next to it there is a shelter from the Civil War."
-    ]
+    ],
+    "look": "If the doors of the hall are open, look inside: the murals are still on the two side walls."
    },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: El Edificio Séneca",
      "url": "https://www.alicante.es/es/noticias/edificio-seneca-se-convierte-espacio-celebracion-eventos-alicante"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
    "reviewed": false
@@ -5339,7 +5997,16 @@
      "url": "https://es.wikipedia.org/wiki/Las_Cigarreras_(Alicante)"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cigarreras.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Centro_Cultural_Las_Cigarreras_1.jpg"
+    }
+   }
   },
   {
    "id": "archivo",
@@ -5375,7 +6042,16 @@
      "url": "https://www.alicante.es/es/patrimonio-cultural/palacio-maisonnave-archivo-municipal"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/archivo.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palau_Maisonnave_(Arxiu_Municipal),_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "fogueresmuseum",
@@ -5447,7 +6123,16 @@
      "url": "https://alicanteturismo.com/en/museos/the-ocean-race-museum/"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/oceanrace.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Museo_The_Ocean_Race_01.jpg"
+    }
+   }
   },
   {
    "id": "amerigo",
@@ -5482,7 +6167,16 @@
      "url": "https://www.worldtravelguide.net/?p=17293"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/amerigo.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Hospes_Am%C3%A9rigo_3.jpg"
+    }
+   }
   },
   {
    "id": "may25",
@@ -5501,7 +6195,7 @@
      "Поранених було близько тисячі. Бомби впали не лише на ринок: дві влучили в ощадну касу на вулиці Сан-Фернандо, інші на сусідні вулиці й редакцію газети.",
      "Площу за ринком назвали на честь цього дня, а саме бомбардування надовго лишилося темою, про яку в місті говорили пошепки. На ринку й досі зберігають сирену повітряної тривоги та годинник, який показує приблизний час нальоту."
     ],
-    "look": "Уночі пам’ятний знак світиться в бруківці. Постій тут хвилину тихо."
+    "look": "Знак у бруківці відкрили 25 травня 2013 року, рівно через сімдесят п’ять років. Уночі він світиться. Постій тут хвилину тихо."
    },
    "en": {
     "name": "25 May 1938",
@@ -5514,7 +6208,7 @@
      "About a thousand people were wounded. The bombs did not fall on the market alone: two hit the savings bank in San Fernando street, others the nearby streets and a newspaper office.",
      "The square behind the market was named after that day. The market still keeps the air-raid siren and a clock that shows the approximate time of the attack."
     ],
-    "look": "Stand here quietly for a minute."
+    "look": "The sign in the paving was unveiled on 25 May 2013, exactly seventy-five years later. At night it glows. Stand here quietly for a minute."
    },
    "sources": [
     {
@@ -5524,9 +6218,22 @@
     {
      "title": "OpenStreetMap",
      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+     "title": "Wikimedia Commons: inscripción en el suelo",
+     "url": "https://commons.wikimedia.org/wiki/File:Monument_a_les_v%C3%ADctimes_del_bombardeig_del_25_de_maig,_Alacant.JPG"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/may25.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monument_a_les_v%C3%ADctimes_del_bombardeig_del_25_de_maig,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "stanbrook",
@@ -5577,7 +6284,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/stanbrook.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Busto_del_capit%C3%A1n_del_Stanbrook,_Archibald_Dickson.jpg"
+    }
+   }
   },
   {
    "id": "piedsnoirs",
@@ -5618,7 +6334,16 @@
      "url": "https://pieds-noirs.stir.ac.uk/?p=2663"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/piedsnoirs.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_los_pieds-noirs,_Alicante.jpg"
+    }
+   }
   },
   {
    "id": "heroes",
@@ -5661,7 +6386,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/sendero-tossal-web.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/heroes.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_A_los_h%C3%A9roes_de_la_Guerra_de_la_Independencia_-1.jpg"
+    }
+   }
   },
   {
    "id": "cross",
@@ -5704,7 +6438,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/maisonnave-a-la-sombra-de-la-cruz"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cross.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cruz_de_los_Ca%C3%ADdos,_Alicante_01.jpg"
+    }
+   }
   },
   {
    "id": "seneca",
@@ -5797,7 +6540,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/refbalmis.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Refugio_antia%C3%A9reo_R46_Balmis,_Alicante_03.jpg"
+    }
+   }
   },
   {
    "id": "refcentre",

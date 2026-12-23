@@ -49,7 +49,8 @@ const HEIGHT = { statue: 3.2, church: 14, house: 14, square: 1.5, street: 1.5 };
 
 export class Stories {
   // data, map: the two files; spec: data/tour.json with TukTuk OS merged in; places: city.tour.places; monuments: [{ name, x, z, r }]; H(x, z): the ground
-  constructor({ data, map, spec = null, places = {}, buildings = [], monuments = [], H = () => 0 }) {
+  // when: the season the streets are dressed for; what stands there only then has the same word in stories-map.json
+  constructor({ data, map, when = '', spec = null, places = {}, buildings = [], monuments = [], H = () => 0 }) {
     this.sight = new Sight(buildings); this.list = []; this.byId = new Map(); this.byPicture = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
     const houses = new Map(buildings.map((b) => [b.id, b])), stones = new Map(monuments.map((m) => [m.name, m])); this.missing = [];
     const add = (id, m, rest) => {
@@ -67,7 +68,7 @@ export class Stories {
       const p = places[id], o = spec && spec.places && spec.places[id]; if (!p || !p.p || !o || !(o.fact || (o.long && o.long.length))) continue;
       add(id, { ...m, ...(m.osm || m.monument || m.monuments || m.p || m.line ? {} : { p: p.p }) }, { group: m.group || 'sights', kind: m.kind || 'house', icon: m.icon || '📍', place: id, name: m.name || null, album: m.album || null, halt: m.halt || p.p });
     }
-    for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (!m && map && map.places && map.places[t.id]) continue; if (m) add(t.id, m, { group: t.group, kind: t.kind || m.kind, icon: t.icon, picture: m.picture || null, halt: m.halt || null }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
+    for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (!m && map && map.places && map.places[t.id]) continue; if (m && m.when && m.when !== when) continue; if (m) add(t.id, m, { group: t.group, kind: t.kind || m.kind, icon: t.icon, picture: m.picture || null, halt: m.halt || null }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
     for (const s of this.list) if (s.picture) this.byPicture.set(s.picture, s.id);
   }
   // a place on the road from which the thing is seen well: for a place of TukTuk OS beside the stop of its tour, for the others some way before it, farther for a high house;
