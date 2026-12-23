@@ -14,11 +14,12 @@ const FLAG = [527.9, 161.1], POLE = 24, PALMS = [[533.5, 160.5], [537, 156.5], [
 const STONE = col('#e9e4d8', 1.02), OCHRE = col('#e0bd6c', 1.05), WATER = col('#a9cfd0', 1.1), RED = col('#c8202e', 1.15), YELLOW = col('#f6c21c', 1.15), POST = col('#e3e5e6'), KERB = col('#b9b4a8'), GRASS = new THREE.Color(1.35, 3.0, 1.5);
 export const inPuertaMar = (x, z) => Math.hypot(x - CX, z - CZ) < 11.5 || inside(ISLAND, x, z);
 
-// the height data has a mound where the fountain stands
-export function levelPuertaMar(terrain) {
-  const T = terrain, ys = []; for (let a = 0; a < 6.28; a += 0.2) ys.push(T.height(CX + Math.cos(a) * SOFT, CZ + Math.sin(a) * SOFT)); const y = ys.sort((a, b) => a - b)[ys.length >> 1];
-  for (let j = 0; j < T.rows; j++) for (let i = 0; i < T.cols; i++) { const x = T.x0 + i * T.dx, z = T.z0 + j * T.dz, r = Math.hypot(x - CX, z - CZ); if (r > SOFT) continue; const t = Math.max(0, (r - LEVEL) / (SOFT - LEVEL)); T.set(i, j, y + (T.height(x, z) - y) * t); }
+// the height data has a mound where a fountain stands: a flat disc to r0, back to the ground at r1
+export function levelDisc(T, cx, cz, r0, r1) {
+  const ys = []; for (let a = 0; a < 6.28; a += 0.2) ys.push(T.height(cx + Math.cos(a) * r1, cz + Math.sin(a) * r1)); const y = ys.sort((a, b) => a - b)[ys.length >> 1];
+  for (let j = 0; j < T.rows; j++) for (let i = 0; i < T.cols; i++) { const x = T.x0 + i * T.dx, z = T.z0 + j * T.dz, r = Math.hypot(x - cx, z - cz); if (r > r1) continue; const t = Math.max(0, (r - r0) / (r1 - r0)); T.set(i, j, y + (T.height(x, z) - y) * t); }
 }
+export const levelPuertaMar = (terrain) => levelDisc(terrain, CX, CZ, LEVEL, SOFT);
 export function buildPuertaMar({ H, mats, low, grass }) {
   const group = new THREE.Group(); group.name = 'real puerta del mar'; const Y = H(CX + 6, CZ), k = new Kit(false), seg = low ? 32 : 48;
   const rev = (pts, c) => k.revolve('trim', CX, CZ, Y, pts, seg, c);

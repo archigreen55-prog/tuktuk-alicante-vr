@@ -72,7 +72,7 @@ export function arniches(k, b, base) {
       const y = BOX + f * STEP, y1 = y + 1.7, top = y + STEP;
       if (f === first && first > 0) W.profile('trim', 0, W.L, [[0, y - 1.35], [OUT, y - 0.95], [OUT, y - 0.25], [0.12, y]], BAND);
       W.profile('trim', 0, W.L, [[0.12, y1], [OUT, y1 + 0.3], [OUT, top - 0.25], [0.12, top]], BAND);
-      if (f === last && open) W.rect('vertex', W.L - open, W.L, y, y1, -1.6, DARK);
+      if (f === last && open) W.rect('vertex', Math.max(0, W.L - open), W.L, y, y1, -1.6, DARK);
       const m = f === last ? W.L - open : W.L; if (m <= 0) continue; if (lite || plain) { W.rect('vertex', 0, m, y, y1, 0.06, GLASS); if (!plain) W.rect('vertex', 0, m, y + 1.5, y1, 0.08, FRAME); continue; }
       for (let i = 0; i < n; i++) { const x = i * w; if (x >= m - 0.1) break; const q = rand(f * 17.3 + i * 3.1 + W.L), cell = q > 0.93 ? 5 + Math.floor(q * 100) % 3 : Math.floor(q * 40) % 5, cx = cell % 4, cy = 1 - Math.floor(cell / 4); W.image('room', x + 0.17, x + w - 0.17, y + 0.12, y1, -0.05, [cx / 4 + 0.004, cy / 2 + 0.004, (cx + 1) / 4 - 0.004, (cy + 1) / 2 - 0.004]); W.rect('vertex', x + 0.17, x + w - 0.17, y, y + 0.12, 0.02, FRAME); W.box('vertex', x - 0.17, x + 0.17, y, y1, -0.05, 0.06, FRAME); }
       W.box('vertex', m - 0.17, m, y, y1, -0.05, 0.06, FRAME);

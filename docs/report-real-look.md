@@ -361,3 +361,11 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - `water.js`: the moving water of both fountains, taken out of `luceros.js`.
 - Load at q=low: at Puerta del Mar +4 % triangles (724 thousand), elsewhere as before. Not measured on a phone.
 - The advertising columns with events come from their own branch (0.78.0).
+
+### 0.80.0: the boulevard of Óscar Esplà, Glorieta de la Estrella
+
+- `boulevard.js`: the three middle strips of Avinguda d'Òscar Esplà (the edges follow from the carriageways in `data/city.json`): grooved paving in two tones, lawns, wavy railing, blue benches, palms, figs. By «Avenida Óscar Esplá -1» (Varondán, CC BY-SA 4.0), «… (hacia el sur)» and «… (hacia el norte)» (Carlos Quesada). A guess: the drawing of the paving is simplified, and so is the place of every tree and bench.
+- `statues.js`, `sempere`: the round fountain under the steel star, without water as in «Alicante - Plaza de la Estrella» (Zarateman, public domain). The mound of the height model is levelled (`levelDisc`).
+- The bulls on Plaza de España: no palms inside the fence (three points of the map stood there), bars in the fence.
+- Fixed: a dark strip 100 m long in the sky from the roof of Teatro Arniches (0.79.0).
+- Load at q=low: the boulevard 309 thousand triangles (was 257), the roundabout 309 (was 293). Not measured on a phone.
