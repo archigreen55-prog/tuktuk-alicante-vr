@@ -26,8 +26,9 @@ export function drawStairs({ bin, H, pot, lamps, low }) {
         for (const [k, u, v, sg] of [[0, a, d, -1], [1, b, c, 1]]) {
           const w = f.width(m, k); if (w.wall) continue; const N = Array(4).fill([p.nx * sg, 0, p.nz * sg]), to = w.far < 8 ? w.far + IN : w.d + (rises(m, k) ? 0.6 : 3.4), e = Math.max(1, Math.round((to - w.d) / 1.1));
           if (!W.other(f, u[0], u[1]) || !W.other(f, v[0], v[1])) K.far.quad('stone', [[u[0], y0 - 1.1, u[1]], [v[0], y1 - 1.1, v[1]], [v[0], y1, v[1]], [u[0], y0, u[1]]], N, [0, 0, (s1 - s0) / 2.6, 0, (s1 - s0) / 2.6, 0.42, 0, 0.42], ROUGH);
-          const at = (Q, o, y) => { const [x, z] = pt(Q, o * sg); return [x, o - w.d < 0.05 || W.square(x, z) ? y - 0.004 : H(x, z) + 0.05, z]; };
-          for (let g = 0; g < e; g++) { const o0 = w.d + (to - w.d) * g / e, o1 = w.d + (to - w.d) * (g + 1) / e, S = [at(p, o0, y0), at(p, o1, y0), at(q, o1, y1), at(q, o0, y1)]; if (W.other(f, (S[0][0] + S[2][0]) / 2, (S[0][2] + S[2][2]) / 2) || (w.far >= 8 && S.some(([x, , z]) => W.other(f, x, z)))) continue; K.far.quad('stone', S, UP, uv([o0 * sg, s0, o1 * sg, s0, o1 * sg, s1, o0 * sg, s1]), SLAB); }
+          const at = (Q, o, y) => { const [x, z] = pt(Q, o * sg); return [x, o - w.d < 0.05 || W.square(x, z) ? y - 0.004 : Math.min(H(x, z) + 0.05, y + 0.25), z]; };
+          for (let g = 0; g < e; g++) { const o0 = w.d + (to - w.d) * g / e, o1 = w.d + (to - w.d) * (g + 1) / e, S = [at(p, o0, y0), at(p, o1, y0), at(q, o1, y1), at(q, o0, y1)]; if (W.other(f, (S[0][0] + S[2][0]) / 2, (S[0][2] + S[2][2]) / 2) || (w.far >= 8 && S.some(([x, , z]) => W.other(f, x, z)))) continue; if (Math.max(...S.map((q) => q[1])) - Math.min(...S.map((q) => q[1])) > 0.7) continue;   // it would lean against the wall like a board
+            K.far.quad('stone', S, UP, uv([o0 * sg, s0, o1 * sg, s0, o1 * sg, s1, o0 * sg, s1]), SLAB); }
           if (w.far >= 8) { const S = [at(p, to, y0), at(q, to, y1)]; if (![S[0], S[1]].some(([x, , z]) => W.other(f, x, z))) K.far.quad('stone', [[S[0][0], S[0][1] - 1, S[0][2]], [S[1][0], S[1][1] - 1, S[1][2]], S[1], S[0]], N, [0, 0, 0.5, 0, 0.5, 0.4, 0, 0.4], ROUGH); }
         }
       }

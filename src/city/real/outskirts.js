@@ -24,7 +24,7 @@ function sheet(lit) {
 }
 const open = (a, i) => { const p = []; let x = 0, z = 0; for (; i < a.length; i += 2) { x += a[i]; z += a[i + 1]; p.push([x / 2, z / 2]); } return p; };
 
-export function buildOutskirts({ H, terrain, city, T, low, skirt, sea, pyramid, url = 'data/outskirts.json', dem = 'data/outskirts-dem.bin' }) {
+export function buildOutskirts({ H, terrain, city, T, low, skirt, sea, url = 'data/outskirts.json', dem = 'data/outskirts-dem.bin' }) {
   const CHUNK = low ? 760 : 480, group = new THREE.Group(); group.name = 'real outskirts'; const night = T.lamps > 1, stats = { tris: 0, houses: 0 }, R = city.meta.rect, D = terrain;
   // the ground: inside the terrain grid the drawn mesh, beyond it the lattice of outskirtsGrid.js, two triangles a cell, exactly as hills() draws them
   const { X, Z } = lattice(D), nx = X.v.length, y = new Float32Array(nx * Z.v.length), cell = (L, t) => { let a = 0, b = L.v.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (L.v[m] <= t) a = m; else b = m; } return a; };
@@ -80,7 +80,7 @@ export function buildOutskirts({ H, terrain, city, T, low, skirt, sea, pyramid, 
   // called when the first picture stands; pieces of a few milliseconds
   let started = null; const start = () => (started ||= (async () => {
     const [res, bin] = await Promise.all([fetch(url), fetch(dem)]); if (!res.ok || !bin.ok) throw new Error(`outskirts ${res.status} ${bin.status}`); const d = await res.json(), raw = new Int16Array(await bin.arrayBuffer()); if (raw.length !== y.length) throw new Error('outskirts: the heights belong to another grid');
-    heights(raw); if (skirt) hills(skirt); if (pyramid) { pyramid.position.y += ground(1166, -1168) - H(1166, -1168) + 0.15; pyramid.updateMatrix(); THREE.Object3D.prototype.updateMatrixWorld.call(pyramid, true); } const first = (a, i) => [a[i] / 2, a[i + 1] / 2];
+    heights(raw); if (skirt) hills(skirt); const first = (a, i) => [a[i] / 2, a[i + 1] / 2];
     d.r.forEach((a, i) => at(...first(a, 1)).jobs.push((c) => street(c.f, c.a, a, i + 0.5))); d.g.forEach((a, i) => at(...first(a, 0)).jobs.unshift((c) => park(c.f, a, i + 700))); d.b.forEach((a, i) => { if (low && ((a[0] < 2 && a.length < 14) || (a[0] < 7 && away(...first(a, 2)) > 560))) return; at(...first(a, 2)).jobs.push((c) => house(c.w, a, i + 0.123)); });
     for (const c of chunks.values()) { let t = performance.now(); for (const job of c.jobs) { job(c); if (performance.now() - t > 5) { await rest(); t = performance.now(); } } mesh(c.w, wallMat, 'houses'); mesh(c.f, flatMat, 'pavements and parks'); mesh(c.a, roadMat, 'streets'); c.w = c.f = c.a = c.jobs = null; await rest(); }
     chunks.clear(); plant(); return stats;

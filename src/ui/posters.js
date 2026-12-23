@@ -1,4 +1,4 @@
-// The posters of the kiosks (0.77.0, src/city/real/kiosk.js), drawn by code: flat colours like old travel posters, no logos and no photos. The same drawing is the
+// The posters of the kiosks (0.78.0, src/city/real/kiosk.js), drawn by code: flat colours like old travel posters, no logos and no photos. The same drawing is the
 // picture on the card (ui/placeDetail.js). An event without a drawing of its own gets a plain one with its sign. Words on a poster are Spanish, as in the street.
 import { COL } from './mapLook.js';
 

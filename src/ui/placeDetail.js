@@ -3,7 +3,7 @@
 // beside the card, Esc, or the Back button of the phone. Texts come in the language of the interface (main.js localizedSpec).
 // 0.60.0: the same card for every story of the town (src/game/storyBook.js): it can be read aloud with the sentence marked, has what to look for and the
 // legend apart from the facts, and leads to the neighbours of its group and to the map.
-// 0.77.0: the card of a poster column (src/game/agenda.js): the events of the next days beside their poster; the one that is in view, tapped or read aloud shows its own.
+// 0.78.0: the card of a poster column (src/game/agenda.js): the events of the next days beside their poster; the one that is in view, tapped or read aloud shows its own.
 import { t } from '../i18n.js';
 import { sentences } from '../game/stories.js';
 import { POSTER, drawPoster } from './posters.js';

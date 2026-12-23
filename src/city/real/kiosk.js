@@ -1,4 +1,4 @@
-// The poster columns of the town (0.77.0): round kiosks of our own design, green and gold, where people walk. What hangs on them follows the date (data/events.json,
+// The poster columns of the town (0.78.0): round kiosks of our own design, green and gold, where people walk. What hangs on them follows the date (data/events.json,
 // src/game/agenda.js) and is drawn by code (src/ui/posters.js) on one texture for all of them: three posters side by side, under them the band with the name
 // of the town. After dark the posters are lit from inside.
 import * as THREE from 'three';

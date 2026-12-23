@@ -1,4 +1,4 @@
-// What is on in the town (0.77.0): data/events.json by the date. The same answer hangs on the poster columns (src/city/real/kiosk.js), stands on their card
+// What is on in the town (0.78.0): data/events.json by the date. The same answer hangs on the poster columns (src/city/real/kiosk.js), stands on their card
 // (src/ui/placeDetail.js) and is read aloud. An event comes by itself some days before it begins and goes by itself when it is over. No DOM here:
 // tools/test-agenda.mjs runs this file in Node.
 //   { id, icon, poster, from, to: 'YYYY-MM-DDTHH:MM' by the clock of Alicante, days: how long before it hangs, story: its place on the map,
