@@ -196,3 +196,9 @@
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
+
+## Перша лінія Explanada (`firstline.js`) і нові пам'ятники (`statues.js`) (23.12.2026)
+- 19 будинків від way/268713517 до way/1534643762 на око за фото вулиці: Đuro Jiří, 29.01.2026, Panoramax, CC BY-SA 4.0. Знято вздовж бульвару, тому бічні й задні стіни та частина низів умовні. San Fernando 15 тепер має такий самий фасад і з боку Explanada.
+- 14 пам'ятників за фото з Wikimedia Commons (Varondán, Joanbanjo, Zarateman; моделі зроблено на око, фото не використано). Місця з OSM: Quijano, Héroes de la Independencia, лучник, гармата, Como una estrella (Sempere). Місця за фото з точністю до кількох метрів: жаба, Chapí, Arniches, Balmis, Barrejón, Gracias Alicante, списник, плита 25 de Mayo. Лицарі пересунуті на рівну терасу замку.
+- Місце невідоме, тож не поставлено: Natividad, Bocas que vuelan, колесо Rotary, EO, ротор тунелепрохідника, Tuno. Без фото: Velero (The Ocean Race), Despertar, Caídos del Ejército del Aire.
+- Навантаження в режимі телефона проти 0.53.0, 14 місць: трикутники 0…+6 %, виклики -1…+20.

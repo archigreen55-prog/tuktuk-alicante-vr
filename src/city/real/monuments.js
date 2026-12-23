@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { Kit, col } from './kit.js';
 import { sculpt, place } from './sculpt.js';
 import * as F from './figures.js';
+import { STATUES } from './statues.js';
 
 export const STONE = col('#e2c6a0', 0.95), PALE = col('#e9ddc6', 0.98), WHITE = col('#f1ede4', 1), GREY = col('#a8a297', 0.9), BRONZE = col('#4b4a40', 0.75), DARK = col('#35342f', 0.7), RUST = col('#6e3b26', 0.8), GRANITE = col('#c9bba6', 0.95);
 const ROSE = col('#d8b49c', 0.95), WATER = col('#6fa9a6', 0.9);
@@ -97,7 +98,8 @@ export const MONUMENTS = [
   ['lion a', -96.8, 522.2, -2.56, footed('lion', 0.95, 1.7, 1.05, PALE), 1.2], ['lion b', -103.9, 533.1, -2.56, footed('lion', 0.95, 1.7, 1.05, PALE), 1.2],   // at the gate to Carrer de Bilbao, from street photos
   ['flautist', -59.7, 487.7, 0.6, flautist, 3.8], ['maisonnave', -254.1, 245.9, 1.05, maisonnave, 1.8], ['aguadora', 89, 262, 2.6, waterCarrier, 5.7], ['miro', 96, 277, 2.6, bustOn(2.6, 0.45, WHITE), 0.7], ['cross', -237, 272.6, 1.05, cross, 2.4],
   ['icarus', 459, 246, 1.9, icarus, 0], ['adivinador', 514, 189, 0.4, divine, 1.3], ['bulls', 75.5, -700, 0.5, bulls, 9.3], ['foguerer', 83, -648, 1.2, foguerer, 4.5], ['campoamor', -18, -864, 0.3, campoamor, 0.9], ['constitution', 133, -95, -1.2, constitution, 0],
-  ['angels', 571, 162, 0.9, angels, 2.2], ['varela', 216, 294, 2.6, statue(0.1, 1.05, { coat: 1, hat: 1 }), 0.6], ['jorge juan', 38, 456, -2.5, bustOn(1.7, 0.4, GREY, { hair: 1 }, 'vertex', BRONZE), 0.6], ['dickson', 489, 243, 2.2, bustOn(1.5, 0.35, GREY, {}, 'vertex', BRONZE), 0.6], ['dario', 660, -16, 0.8, bustOn(1.6, 0.4, PALE, {}, 'vertex', BRONZE), 0.6],
+  ['angels', 571, 162, 0.9, angels, 2.2], ['varela', 213.4, 291.6, 2.6, statue(0.05, 1.05, { hat: 1, arms: [[[0.02, 1.14, 0.3], [0.28, 1.1, 0.12]], [[0.0, 1.14, -0.3], [0.26, 1.02, -0.22]]] }), 0.6], ['jorge juan', 38, 456, -2.5, bustOn(1.7, 0.4, GREY, { hair: 1 }, 'vertex', BRONZE), 0.6], ['dickson', 489, 243, 2.2, bustOn(1.5, 0.35, GREY, {}, 'vertex', BRONZE), 0.6], ['dario', 660, -16, 0.8, bustOn(1.95, 0.36, WHITE, { hair: 1 }, 'vertex', BRONZE), 0.6],
+  ...STATUES,
 ];
 export function buildMonuments({ H, mats, low, sea = 0 }) {
   const group = new THREE.Group(); group.name = 'real monuments'; const list = [], prints = []; let tris = 0;
