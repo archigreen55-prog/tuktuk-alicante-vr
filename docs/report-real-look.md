@@ -369,3 +369,7 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - The bulls on Plaza de España: no palms inside the fence (three points of the map stood there), bars in the fence.
 - Fixed: a dark strip 100 m long in the sky from the roof of Teatro Arniches (0.79.0).
 - Load at q=low: the boulevard 309 thousand triangles (was 257), the roundabout 309 (was 293). Not measured on a phone.
+
+### After 0.80.0: the monument to the Nativity
+
+- `statues.js`, `nativity`: by «Monumento a la Natividad en Alicante» and its 01–03 (Wikimedia Commons, Varondán, CC BY-SA 4.0). It stands on the boulevard of Óscar Esplà; the place is worked out from the paving, the railing and the bank sign on the photos, so it may be some twenty metres off. The words on the ribbon and the plate are left out.
