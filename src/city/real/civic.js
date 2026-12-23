@@ -57,7 +57,19 @@ function store(k, b, base) {
 }
 
 const CREAM = col('#fff4e4', 1.2), OCHRE = col('#deb06c', 1.06), WOOD = col('#4a2018'), IRON = col('#1b1d1e'), CLOTH = col('#f6f6f4');
-function palace(k, b, base) {
+// the garden of the palace: a stone foot with an iron railing between pillars, a gate opposite the porch; four date palms stand on the pavement
+const YARD = [[-516.7, -1.8], [-518.3, 2.6], [-583.5, 32.9], [-588, 31.6], [-627.9, -37.3], [-563.9, -77.3], [-558.5, -75.7]], GATE = 36.0, GAP = 2.2;
+export const PALACE_PALMS = [-566.5, 27.1, -556.5, 22.5, -543.8, 16.6, -533.8, 11.9], PALACE_FENCE = [{ p: YARD.flat(), closed: true }];
+function yard(k, H) {
+  const step = k.lite ? 9 : 4.6;
+  YARD.forEach((a, i) => { const c = YARD[(i + 1) % YARD.length], len = Math.hypot(c[0] - a[0], c[1] - a[1]), front = i === 1, n = Math.max(1, Math.round(len / step)), at = (u) => [a[0] + (c[0] - a[0]) * u / len, a[1] + (c[1] - a[1]) * u / len], us = front ? [...Array.from({ length: 7 }, (_, j) => (GATE - GAP) * j / 6), ...Array.from({ length: 8 }, (_, j) => GATE + GAP + (len - GATE - GAP) * j / 7)] : Array.from({ length: n + 1 }, (_, j) => len * j / n);
+    us.forEach((u, j) => { const q = at(u), y = H(q[0], q[1]), gate = front && (j === 6 || j === 7), h = gate ? 3.3 : 2.15, w = gate ? 0.42 : 0.24; k.revolve('stone', q[0], q[1], y, [[w * 1.41, -0.6], [w * 1.41, h], [w * 1.75, h + 0.05], [w * 1.75, h + 0.2], [0.02, h + (gate ? 0.75 : 0.42)]], 4, CREAM, { smooth: false });
+      if (j === us.length - 1) return; const r = at(us[j + 1]), W = new Wall(k, { a: q, b: r }, Math.min(y, H(r[0], r[1]))), up = Math.max(y, H(r[0], r[1])) - W.base;
+      if (front && j === 6) return; for (const z of [0]) { W.box('stone', 0, W.L, -0.6, up + 0.62, z - 0.16, z + 0.16, CREAM); W.rect('stone', 0, W.L, -0.6, up + 0.62, -0.16, CREAM); W.rail(0, W.L, up + 0.62, 0, 1.3, IRON, false); }
+    }); });
+}
+function palace(k, b, base, H) {
+  if (H) yard(k, H);
   const p = pairs(b.p), n = p.length, G = 6.1, EAVE = 15.2, TOWER = 20.6;
   const urn = (x, z, y, s = 1) => k.revolve('trim', x, z, base + y, [[0.24 * s, 0], [0.24 * s, 0.12 * s], [0.1 * s, 0.2 * s], [0.3 * s, 0.6 * s], [0.33 * s, 0.85 * s], [0.14 * s, 1.0 * s], [0.2 * s, 1.08 * s], [0.03 * s, 1.55 * s]], 8, OCHRE, { smooth: true });
   const cornice = (W, y, s = 1) => { W.profile('trim', -0.3 * s, W.L + 0.3 * s, [[0, y - 0.9 * s], [0.12, y - 0.8 * s], [0.16, y - 0.5 * s], [0.55 * s, y - 0.34 * s], [0.68 * s, y - 0.08], [0.72 * s, y], [0, y + 0.05]], OCHRE); if (!k.lite) for (let u = 0.1; u < W.L; u += 0.62) W.box('trim', u, u + 0.26, y - 0.62 * s, y - 0.38 * s, 0.1, 0.48 * s, OCHRE); };

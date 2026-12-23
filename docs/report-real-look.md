@@ -287,3 +287,10 @@ Google Street View не можна: правила забороняють зав
 - The lanes are paved from wall to wall. The drawn slope next to them is pressed down (`sinkGround`), because it stood up to 0.6 m above the height used for walking.
 - Not found on the map: the fountain of Calle Toledo. Names of bars and a guesthouse seen in the photos are left out.
 - Load (q=low, six places in the quarter): 0 to 4 % more triangles than 0.65.1.
+
+## 0.67.0–0.68.0: statues, the pyramid, ADDA, the garden of the Diputación (23.12.2026)
+- Statues (`figures.js`, `monuments.js`, `statues.js`): faces, coats, El Adivinador with his signs, the ceramic walls of the monument to the Constitution, the bed of the Pieds-noirs. Seen by eye on photos from Wikimedia Commons: Carlos Quesada (El adivinador), Varondán (Constitución, Pieds-noirs, Miró, Varela), Foundling (Maisonnave), CC BY-SA 4.0. The faces are simple, not portraits.
+- Edificio Montreal, "La Pirámide" (`pyramid.js`, way/266286896): it stands outside the play area and is seen from afar. Storeys, lift towers and shop wings come from the building parts of OpenStreetMap, windows and colours from photos by Zarateman (CC0) and Choinowski (CC BY-SA 4.0). The garden is a guess. Its long faces never meet the sun of the game, so they are lifted in colour.
+- ADDA (`adda.js`, way/138298706): two photos, by Jesús Alenda (CC BY 2.0) and Victoriano Javier Tornel (CC BY-SA 2.0). The south and east sides are not on them and repeat the bands of the north corner; heights are measured by eye. The square keeps the palms of the map, the photo shows small trees.
+- Palace of the Diputación: stone fence with railings and gate, four figs, four date palms after a photo by Joaquin Hidrobo (Commons, Palaciodeladiputaciondealicante.jpg). Places along the fence are estimates; the tuk-tuk stops at the fence.
+- Load (q=low, navidad, six places): 1 to 7 % more triangles and 4 to 17 more draw calls than 0.65.1.
