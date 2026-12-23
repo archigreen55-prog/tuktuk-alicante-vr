@@ -1,6 +1,7 @@
 // The stairs between the lanes of the Barrio de Santa Cruz (OpenStreetMap, highway=steps; data/city.json has only the level lanes): where they run, how wide
 // they are between the houses and how high every step lies. The ground takes these heights, so the man, the tuk-tuk, the houses and the pots all stand
 // on them. No three.js here: tools/test-cruz-walk.mjs climbs them in Node. cruzStairs.js draws them.
+import { levelLanes } from './cruzLevel.js';
 
 // p: the way from end to end; x: the points where another lane crosses, e: the ends: level for so many metres on each side; near: the steps go on to a wall that stands so many
 // metres farther than half of the stairs; own: from metre to metre cruzPostcard.js puts the plants
@@ -107,7 +108,7 @@ export const cruzWays = () => ways;
 // Before the city is built, after the other modules that change the ground. The parapet of the square is solid for the man too: the lane below it lies 4 m lower
 export function levelCruz(terrain, city, terrace = SQUARE) {
   for (const p of city.plazas) { const q = pairs(p.p), c = [0, 1].map((i) => q.reduce((a, v) => a + v[i], 0) / q.length); if (inRing(terrace.ring, ...c)) p.own = true; }   // santaCruz.js draws the square
-  const old = terrain.height.bind(terrain); ways = new CruzWays(old, city, terrace); terrain.height = (x, z) => ways.height(x, z) ?? old(x, z);
+  const old = levelLanes(terrain.height.bind(terrain), city, lanesOf(city), cast); ways = new CruzWays(old, city, terrace); terrain.height = (x, z) => ways.height(x, z) ?? old(x, z);
   city.footways = [...(city.footways || []), ...ways.list.map((f) => ({ p: f.p.flat(), w: 3.4 }))];   // for the maps
   const r = terrace.ring; for (let i = 1; i < r.length; i++) city.walls.push({ p: [...r[i], ...r[(i + 1) % r.length]], h: 1.3, closed: 0, own: true, solid: true, top: terrace.y + 1.3 });
   return ways;

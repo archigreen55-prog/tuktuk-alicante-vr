@@ -15,7 +15,7 @@ export function pathFree(x, z, d) { const i = Math.floor(x / G), j = Math.floor(
 
 // what stands along the paths (wideProps.js)
 export function plantPaths({ put, H, site, lampAt }) {
-  data.benches.forEach(([x, z, a]) => { if (!inCanalejas(x, z)) put('bench', x, z, -a, 1, fortTop(x, z) ?? H(x, z)); });
+  data.benches.forEach(([x, z, a]) => { if (!inCanalejas(x, z) && !(x > 278 && x < 306 && z > -222 && z < -203)) put('bench', x, z, -a, 1, fortTop(x, z) ?? H(x, z)); });
   data.paths.forEach(([k, w, p], id) => { if (inCanalejas(p[0], p[1])) return; let next = 6, n = 0; for (let i = 2; i < p.length; i += 2) { const ex = p[i] - p[i - 2], ez = p[i + 1] - p[i - 1], l = Math.hypot(ex, ez) || 1, ux = ex / l, uz = ez / l; for (let s = next; s < l; s += 3.4, n++) { const cx = p[i - 2] + ux * s, cz = p[i - 1] + uz * s, sd = n % 2 ? 1 : -1, at = (o) => [cx - uz * o * sd, cz + ux * o * sd];
     if (k === 'p' && n % 9 === 4) { const [x, z] = at(w / 2 + 0.5); if (site.wallFree(x, z, 1) && pathFree(x, z, 0.2)) { put('ironLamp', x, z, 0, 1, fortTop(x, z) ?? H(x, z)); lampAt(x, z); } }
     else if (rand(id * 7 + n) < 0.42 && x0(cx, cz)) { const [x, z] = at(w / 2 + 0.9 + rand(n + id) * 0.8), y = H(x, z); if (fortTop(x, z) === null && pathFree(x, z, 0.5) && site.wallFree(x, z, 1)) { const a = [x, z, rand(n) * 6, 0.7 + rand(n + 3) * 0.5, y - 0.1, GRASS[n % 3]]; put('scrub', ...a); put('scrubFar', ...a); } } } next = 3.4 - ((l - next) % 3.4); } });

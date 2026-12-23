@@ -8,7 +8,9 @@ import { Front, spread } from './rambla.js';
 import { flat } from './corners.js';
 import { CRUZ, part } from './santaCruzArt.js';
 import { WHITE, BLUE, SKY, RED, IRON, CLAY, RUBBLE, COPE, TILE, LEAF, DARK, pot, wallPot, trough, belly, awning, blind, rubble, lantern, azulejo, ring } from './cruzParts.js';
-import { POSTCARD } from './cruzPostcard.js';
+import { POSTCARD as STAIR_FRONTS } from './cruzPostcard.js';
+import { GATE, drawGate, drawHill, drawPavement } from './cruzGate.js';
+import { YARD } from './cruzLevel.js';
 import { cruzWays, clearLanes, lanesOf, inside, SQUARE, SQUARE_STEPS } from './cruzWays.js';
 import { drawStairs } from './cruzStairs.js';
 
@@ -21,7 +23,8 @@ export const QUARTER = { x0: 232, x1: 448, z0: -304, z1: -116, k: 0.2 };   // th
 export const closeFronts = (city) => { clearLanes(city); for (const b of city.buildings) if (PLAN[b.id]) SANTACRUZ_FRONTS[b.id][0][0] = (PLAN[b.id][0] + 1) % (b.p.length / 2); };
 
 const BLOOM = [new THREE.Color(7, 0.35, 4.5), new THREE.Color(8, 0.2, 0.7), new THREE.Color(4.5, 0.5, 7)], TILES = ['#3f78b4', '#e9e6da', '#7fa9cf', '#d9a648', '#e9e6da', '#2d5a92', '#8fb7a2'].map((h) => col(h)), PAVE = col('#fff1da', 1.45);
-const WALLS = [[WHITE, 1.55, 66], ['#f6ecd8', 1.4, 12], ['#cfe2ee', 1.12, 7], ['#e6b04e', 1.12, 7], ['#d98a62', 1.12, 6], ['#a83c32', 1.05, 3], ['#efe0a6', 1.12, 3]], TRIMS = [[BLUE, 45], [SKY, 12], ['#6b4a30', 25], ['#35604a', 8], ['#8b8f90', 10]];
+const WALLS = [[WHITE, 1.55, 66], ['#f6ecd8', 1.4, 12], ['#cfe2ee', 1.12, 7], ['#e6b04e', 1.12, 7], ['#d98a62', 1.12, 6], ['#a83c32', 1.05, 3], ['#efe0a6', 1.12, 3]], TRIMS = [[BLUE, 52], [SKY, 20], ['#6b4a30', 25], ['#35604a', 8], ['#8b8f90', 10]];
+const POSTCARD = { ...STAIR_FRONTS, ...GATE };
 const pick = (list, r) => { let s = r * list.reduce((a, q) => a + q[q.length - 1], 0); for (const q of list) if ((s -= q[q.length - 1]) <= 0) return q; return list[0]; };
 // read off the photos: [wall, k], trim, roof, what stands out
 const K = (wall, trim, roof, o = {}) => ({ wall: [wall, wall === WHITE ? 1.55 : 1.25], trim, roof, ...o });
@@ -33,7 +36,7 @@ const KNOWN = {
   'way/269497193': K(WHITE, null, 'terrace', { dado: 'band', band: '#5aa5e6', edge: '#5aa5e6', pergola: true }), 'way/269497202': K(WHITE, '#1d5fd0', 'terrace', { dado: 'band', band: '#1d5fd0', edge: '#1d5fd0', climb: true }), 'way/269497204': K(WHITE, '#7a4a34', 'red', { boxes: true, climb: true }),
   'way/269492600': K(WHITE, '#6b4a30', 'terrace', { blank: [4], dado: 'stone' }), 'way/269365815': K('#f3ded0', '#a8503f', 'red', { belly: true }),
   // the way in from Carrer d'Àlvarez: the blue front with the cat, the white house with the stone foot opposite
-  'way/269351336': K(WHITE, WHITE, 'terrace', { dado: 'band', band: '#1c56c4', high: 2.75, talavera: true, awning: 'stripes', belly: true }), 'way/269365843': K(WHITE, '#efe3c4', 'red', { dado: 'stone', talavera: true }),
+  'way/269351336': K(WHITE, WHITE, 'terrace', { low: true, hut: false, blank: [0, 2, 3], dado: 'band', band: '#1c56c4', high: 2.75, talavera: true, awning: 'stripes', belly: true }), 'way/269365843': K(WHITE, '#efe3c4', 'red', { dado: 'stone', talavera: true }),
   // Carrer de Sant Rafael, up the stairs, after two photos of Varondán: on the left a low wall with tiles on it, the white house with the mint door, a cream one with flowers on its
   // balconies, a white one with blue frames, one with balconies like boxes; on the right the blue number 22, the one with a red edge, and farther up a pink one and one with ochre hoods
   'way/269492857': K('#e4d9c6', null, 'tiles', { lv: 1, blank: [3], hut: false, low: true }), 'way/269492858': K(WHITE, null, 'terrace', { lv: 2, rough: [4], hut: true }), 'way/269492603': K('#f6ecd8', null, 'terrace', { lv: 2, boxes: true, dado: null, talavera: true }),
@@ -46,7 +49,7 @@ const KNOWN = {
 export const SANTACRUZ_KNOWN = Object.keys(KNOWN);
 const styleOf = (b) => {
   const id = Math.round(+b.id.split('/')[1]) % 1e6, r = (i) => rand(id * 7 + i * 131), w = pick(WALLS, r(1)), t = pick(TRIMS, r(2))[0], d = r(3);
-  return { r, talavera: r(11) < 0.3, belly: r(12) < 0.22, awning: r(13) < 0.12 ? 'stripes' : r(13) < 0.2 ? 'stripesG' : null, blind: r(14) < 0.16, climb: r(15) < 0.22, wall: [w[0], w[1]], trim: w[0] === '#a83c32' ? '#e8e2d4' : t, dado: d < 0.22 ? 'stone' : d < 0.42 && (t === BLUE || t === SKY) ? 'blue' : d < 0.52 ? 'tiles' : null, roof: r(4) < 0.58 ? 'terrace' : r(4) < 0.82 ? 'tiles' : 'red', hut: r(5) < 0.55, green: r(6) < 0.12, boxes: r(7) < 0.25, ...KNOWN[b.id] };
+  return { r, talavera: r(11) < 0.3, belly: r(12) < 0.22, awning: r(13) < 0.12 ? 'stripes' : r(13) < 0.2 ? 'stripesG' : null, blind: r(14) < 0.16, climb: r(15) < 0.22, wall: [w[0], w[1]], trim: w[0] === '#a83c32' ? '#e8e2d4' : t, dado: d < 0.22 ? 'stone' : d < 0.55 && (t === BLUE || t === SKY) ? 'blue' : d < 0.62 ? 'tiles' : null, roof: r(4) < 0.58 ? 'terrace' : r(4) < 0.82 ? 'tiles' : 'red', hut: r(5) < 0.55, green: r(6) < 0.12, boxes: r(7) < 0.25, ...KNOWN[b.id] };
 };
 const inRing = (p, x, z) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
 
@@ -57,14 +60,15 @@ function house(k, b, base, H) {
   const p = pairs(b.p), n = p.length, st = styleOf(b), { r } = styleOf({ id: b.id }), [front, ...others] = PLAN[b.id], lv = st.lv || b.lv || 2, f = 2.85, T = 0.2 + lv * f, wall = col(...st.wall), trim = st.trim ? col(st.trim) : null, shut = { frame: st.trim === '#6b4a30' || !st.trim ? col('#5a4030') : col('#f0eee8'), shutter: r(8) < 0.4 && trim ? trim : col('#d8cdb8') }, R = rand;
   const F0 = flat(k, b, base, (front + 1) % n, front), depth = ([x, z]) => Math.max(0, (F0.o.a[0] - x) * F0.n[0] + (F0.o.a[1] - z) * F0.n[1]), rise = (q) => Math.min(2.4, depth(q) * 0.2), tiled = st.roof === 'tiles', pa = tiled ? 0 : 0.4;
   const upper = others.map((q) => { const W = flat(k, b, base, (q + 1) % n, q), v = W.P(W.L / 2, 0, 1); return H(v[0], v[2]) + 2.2; });   // over a lane higher up the slope there is a floor at least
-  if (!st.low) base += Math.max(0, H(p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n) + 1.4 - base - T, ...upper.map((y) => y - base - T)); F0.base = base;   // the map's slope is smoother than the terraces cut into it
+  if (b.id === 'way/269351336') base = YARD.y - 0.25; else if (!st.low) base += Math.max(0, H(p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n) + 1.4 - base - T, ...upper.map((y) => y - base - T)); F0.base = base;   // the map's slope is smoother than the terraces cut into it
   for (let q = 0; q < n; q++) {
     const S = flat(k, b, base, (q + 1) % n, q), L = S.L, main = q === front, lane = main || others.includes(q); if (L < 0.05) continue;
     if (tiled) { const a = p[(q + 1) % n], c = p[q], ya = T + rise(a), yc = T + rise(c), N = S.N(0); if (ya + yc > 2 * T + 0.02) k.quad('plaster', [S.P(0, T), S.P(L, T), S.P(L, yc), S.P(0, ya)], [N, N, N, N], [0, T / 2.4, L / 2.4, T / 2.4, L / 2.4, yc / 2.4, 0, ya / 2.4], wall); }
     if ((b.e.charCodeAt(q) - 48) & 1 || L < 1.7) { if (st.rough?.includes(q)) rubble(S, 0, L, -12, T + pa, 0, RUBBLE); else S.rect('plaster', 0, L, -12, T + pa, 0, wall); continue; }
     const at = (u) => { const v = S.P(u, 0, 1.0); return H(v[0], v[2]) - base; }, gs = [0.1, 0.5, 0.9].map((t) => at(L * t)), g0 = Math.min(...gs), g1 = Math.max(...gs), F = new Front(S), cols = spread(0.25, L - 0.25, 2.25), dc = lane && L > 2.3 ? Math.floor(r(20 + q) * cols.length) : -1, doors = [];
     if (main && POSTCARD[b.id]) { POSTCARD[b.id]({ k, S, F, at, T, pa, wall, r, L }); if (tiled || k.lite) continue; if (st.roof === 'terrace') S.rail(0.1, L - 0.1, T + pa, -0.08, 0.65, IRON, false); continue; }
-    const plain = !lane && r(30 + q) < 0.35, least = lane ? Math.min(0, Math.floor((g0 - 0.2) / f)) : 0;   // where the stairs fall away below the ground floor, there are floors under it if (st.blank?.includes(q)) cols.length = 0;
+    const plain = !lane && r(30 + q) < 0.35, least = lane ? Math.min(0, Math.floor((g0 - 0.2) / f)) : 0;   // where the stairs fall away below the ground floor, there are floors under it
+    if (st.blank?.includes(q)) cols.length = 0;
     cols.forEach((u, i) => {
       const w = Math.min(1.05, L / cols.length - 0.5), gu = at(u); if (w < 0.5) return; const free = lane ? ahead(S, u) : 0;   // metres to the house across the lane
       if (i === dc && gu + 2.4 < T) { const h = F.open({ u0: u - w / 2, u1: u + w / 2, y0: gu - 0.05, y1: gu + 2.12, rise: 0, d: 0.22 }); doors.push(h); S.rect(k.lite ? 'vertex' : 'wood', h.u0, h.u1, h.y0, h.y1, k.lite ? 0.03 : -0.2, st.trim === '#8b8f90' || !trim || st.trim === WHITE ? DARK : trim); if (trim) ring(S, h, 0.11, trim); if (st.awning && !k.lite && i === dc && free > 2.8) awning(S, h.u0 - 0.45, h.u1 + 0.75, h.y1 + 0.42, st.awning); if (r(40 + q) < 0.7 && !k.lite) lantern(k, S, h.u1 + 0.4, gu + 1.75); }
@@ -79,6 +83,11 @@ function house(k, b, base, H) {
       if (lane && !k.lite && (st.talavera || r(60 + i + q) < 0.4) && i < cols.length - (st.talavera ? 0 : 1)) { const v = Math.min(L - 0.3, u + L / cols.length / 2), wide = st.talavera && L / cols.length > 1.9; for (let j = 0; j < 3; j++) for (const m of wide ? [-0.2, 0.2] : [j % 2 ? 0.12 : -0.12]) if (gu + 1.2 + j * 0.5 < T - 0.5) wallPot(S, v + m, gu + 1.15 + j * 0.5 + (m > 0 && wide ? 0.2 : 0), r(70 + j + i + m), st.talavera); }
     });
     if (st.climb && main && !k.lite) { const u = r(64) < 0.5 ? 0.1 : L - 1.5, c = r(65) < 0.6 ? 'bougain' : 'bush', a = at(u + 0.7); S.image('cruz', u + 0.35, u + 1.05, a, a + 1.5, 0.16, CRUZ.bush, LEAF); S.image('cruz', u, u + 1.5, a + 1.1, a + 2.7, 0.2, CRUZ[c], LEAF); S.image('cruz', u + 0.5, u + 1.9 > L ? L : u + 1.9, a + 2.0, a + 3.3, 0.24, CRUZ[c], LEAF); }
+    if (lane && !k.lite && !st.low) {   // what hangs on every front there: a cable from house to house, the number on a glazed tile, creepers over the bare stone
+      S.strip('vertex', 0, L, T - 0.5, 0.02, T - 0.47, 0.04, 0.3, 0.9, IRON); if (r(170 + q) < 0.6) S.box('vertex', L - 0.3, L - 0.27, g1, T - 0.5, 0, 0.03, IRON);
+      for (const h of doors) { const u = h.u0 - 0.42; if (u > 0.05) S.image('cruz', u, u + 0.2, h.y0 + 1.75, h.y0 + 1.95, 0.035, part('tilesB', 0, 0, 0.25, 0.25), LEAF); }
+    }
+    if (!k.lite && !doors.length && g0 < -1.5) for (let u = 0.5 + r(180 + q); u < L - 1; u += 1.8 + r(181 + Math.round(u)) * 2) { const c = r(190 + Math.round(u * 3)); if (c < 0.75) { const y = -0.04; S.image('cruz', u, u + 1.5, y - 1.3 - c, y, 0.1, CRUZ.vine, LEAF); if (c < 0.3) S.image('cruz', u + 0.3, u + 1.7, y - 1.2, y + 0.3, 0.16, CRUZ.bougain, LEAF); } }
     if (st.edge) S.rect('vertex', 0, L, T + pa - 0.24, T + pa - 0.02, 0.06, col(st.edge));
     const foot = g1 - g0 > 1 && !F.hs.some((h) => h.y0 < -0.05); F.lay(0, L, [[foot ? -0.05 : -12, T + pa, 'plaster', wall]]); if (foot) rubble(S, 0, L, -12, -0.05, 0, RUBBLE);   // a stone foot on the slope
     if (st.dado && lane && g1 - g0 >= 1.3) for (let u = 0; u < L - 0.05; u += 0.9) {   // beside stairs the foot goes up in steps
@@ -111,20 +120,20 @@ export const SANTACRUZ_BUILD = Object.fromEntries(SANTACRUZ_IDS.map((id) => [id,
 // ---------- the lanes: rubble walls with railings and pots where the ground falls away, stone faces where it climbs, lamps, steps ----------
 // the steep pieces of the lanes become steps (paths.js draws them)
 export function laneSteps(city, H, data) {
-  const open = (x, z) => { const W = cruzWays(); if (!W) return false; const { a, u, n, l } = W.front, s = (x - a[0]) * u[0] + (z - a[1]) * u[1], d = (x - a[0]) * n[0] + (z - a[1]) * n[1]; return s > -1 && s < l + 2 && d > -1 && d < 4; };
+  const open = (x, z) => { if (x < 264 && z > -216) return true; const W = cruzWays(); if (!W) return false; const { a, u, n, l } = W.front, s = (x - a[0]) * u[0] + (z - a[1]) * u[1], d = (x - a[0]) * n[0] + (z - a[1]) * n[1]; return s > -1 && s < l + 2 && d > -1 && d < 4; };
   for (const r of lanesOf(city)) { const p = pairs(r.p); let run = []; const flush = () => { if (run.length > 1) data.paths.push(['s', r.w - 1.1, run.flat()]); run = []; };
     for (let i = 1; i < p.length; i++) { const [a, c] = [p[i - 1], p[i]], l = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.max(1, Math.round(l / 6)); for (let j = 0; j < n; j++) { const q = (t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t], s = q(j / n), e = q((j + 1) / n); if (Math.abs(H(...e) - H(...s)) / (l / n) > 0.1 && !open((s[0] + e[0]) / 2, (s[1] + e[1]) / 2)) { if (!run.length) run.push(s); run.push(e); if (run.length > 2) flush(); } else flush(); } } flush(); }
 }
 // the drawn slope is coarser than the height used for walking and stands up to 0.6 m above it here: next to the lanes it is pressed down under the paving
 export function sinkGround(scene, city, H) {
-  const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2 + 4])), W = cruzWays(), pits = city.buildings.filter((b) => KNOWN[b.id]?.low).map((b) => pairs(b.p)), pit = (x, z) => pits.some((p) => inRing(p, x, z));   // pits: the houses that stand lower than the hill behind them
+  const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2 + 4])), W = cruzWays(), pits = city.buildings.filter((b) => KNOWN[b.id]?.low).map((b) => pairs(b.p)), pit = (x, z) => pits.some((p) => inRing(p, x, z)), yard = (x, z) => YARD.ring.some(([a, b]) => Math.hypot(x - a, z - b) < 2.6) || inRing(YARD.ring, x, z);   // pits: the houses that stand lower than the hill behind them
   const houses = city.buildings.map((b) => pairs(b.p)).filter((p) => inside(...p[0])), roofed = (x, z) => houses.some((p) => inRing(p, x, z));
   scene.traverse((o) => {
     if (!o.isMesh || !/^ground /.test(o.name)) return; const p = o.geometry.attributes.position; let hit = false;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i) + o.position.x, z = p.getZ(i) + o.position.z; if (!inside(x, z)) continue; const sq = W ? W.square(x, z) : 0;
       // under a house beside the stairs the hill goes down to the steps, or it would come out of the wall: the points of the mesh stand 4 m apart
-      const f = W && roofed(x, z) ? W.on(x, z, 5.5) : null, near = f || sq > 0 || (W && W.on(x, z, 1.4)) || pit(x, z) || strips.some(([x0, z0, x1, z1, w]) => { const ex = x1 - x0, ez = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * ex + (z - z0) * ez) / (ex * ex + ez * ez))); return Math.hypot(x - x0 - ex * t, z - z0 - ez * t) < w; });
-      if (near) { p.setY(i, Math.min(p.getY(i), H(x, z) - o.position.y - (sq === 1 ? 9 : pit(x, z) ? 6 : 0.75), f ? f.f.level(f.s) - 0.75 - o.position.y : Infinity)); hit = true; } }
+      const f = W && roofed(x, z) ? W.on(x, z, 5.5) : null, near = f || sq > 0 || (W && W.on(x, z, 1.4)) || pit(x, z) || yard(x, z) || strips.some(([x0, z0, x1, z1, w]) => { const ex = x1 - x0, ez = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * ex + (z - z0) * ez) / (ex * ex + ez * ez))); return Math.hypot(x - x0 - ex * t, z - z0 - ez * t) < w; });
+      if (near) { p.setY(i, Math.min(p.getY(i), H(x, z) - o.position.y - (sq === 1 ? 9 : pit(x, z) ? 6 : 0.75), f ? f.f.level(f.s) - 0.75 - o.position.y : Infinity, yard(x, z) ? YARD.y - 0.75 - o.position.y : Infinity)); hit = true; } }
     if (hit) p.needsUpdate = true;
   });
 }
@@ -155,7 +164,7 @@ export function buildLanes({ city, H, mats, low }) {
     for (let i = 1; i < p.length; i++) {
       const [a, c] = [p[i - 1], p[i]], l = Math.hypot(c[0] - a[0], c[1] - a[1]), nx = (-(c[1] - a[1]) / l) * sd, nz = ((c[0] - a[0]) / l) * sd, n = Math.max(1, Math.round(l / 2.2));
       for (let j = i === 1 ? 0 : 1; j <= n; j++) {
-        const x = a[0] + ((c[0] - a[0]) * j) / n + nx * o, z = a[1] + ((c[1] - a[1]) * j) / n + nz * o, y = H(x - nx * 0.4, z - nz * 0.4), g = H(x + nx * 2.2, z + nz * 2.2), free = gap(x, z) > 0.45 && gap(x + nx * 1.4, z + nz * 1.4) > 0.3 && !onRoad(x, z, r, 0) && !inRing(TERRACE.zone, x, z), k = !free ? 0 : g - y < -0.7 ? 1 : g - y > 0.7 ? 2 : 0;
+        const x = a[0] + ((c[0] - a[0]) * j) / n + nx * o, z = a[1] + ((c[1] - a[1]) * j) / n + nz * o, y = H(x - nx * 0.4, z - nz * 0.4), g = H(x + nx * 2.2, z + nz * 2.2), free = gap(x, z) > 0.45 && gap(x + nx * 1.4, z + nz * 1.4) > 0.3 && !onRoad(x, z, r, 0) && !inRing(TERRACE.zone, x, z) && !(cw && cw.square(x + nx * 1.6, z + nz * 1.6) > 0) && !(cw && cw.square(x + nx * 3.2, z + nz * 3.2) > 0), k = !free ? 0 : g - y < -0.7 ? 1 : g - y > 0.7 ? 2 : 0;
         if (run.length && (!k || (k === 2) !== kind)) { flush(); } if (k) { kind = k === 2; run.push({ x, z, y, g }); }
       }
     }
@@ -169,12 +178,13 @@ export function buildLanes({ city, H, mats, low }) {
   const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2])), up = Array(4).fill([0, 1, 0]);
   for (const b of city.buildings) for (const q of PLAN[b.id] || []) {
     const p = pairs(b.p), a = p[(q + 1) % p.length], c = p[q], dx = c[0] - a[0], dz = c[1] - a[1], l = Math.hypot(dx, dz), n = [-dz / l, dx / l], reach = (v) => { let d = 9; for (const [x0, z0, x1, z1, w] of strips) { const ex = x1 - x0, ez = z1 - z0, t = Math.max(0, Math.min(1, ((v[0] - x0) * ex + (v[1] - z0) * ez) / (ex * ex + ez * ez))); d = Math.min(d, Math.hypot(v[0] - x0 - ex * t, v[1] - z0 - ez * t) - w); } return Math.min(3.5, Math.max(0, d) + 0.25); }, m = Math.max(1, Math.round(l / (low ? 1.5 : 1))), J = low ? 2 : 3, K = bin((a[0] + c[0]) / 2, (a[1] + c[1]) / 2).far;
-    for (let i = 0; i < m; i++) for (let j = 0; j < J; j++) { const P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([u, v]) => { const x = a[0] + (dx * u) / m, z = a[1] + (dz * u) / m, d = (reach([x, z]) * v) / J, X = x + n[0] * d, Z = z + n[1] * d; return [X, T(X, Z) + 0.05 + 0.05 * (1 - v / J), Z]; }); if (!onStreet(P) && Math.max(...P.map((q) => q[1])) - Math.min(...P.map((q) => q[1])) < 2.2) K.quad('paving', P, up, P.flatMap(([x, , z]) => [x / 2.4, z / 2.4]), PAVE); }
+    for (let i = 0; i < m; i++) for (let j = 0; j < J; j++) { const P = [[i, j], [i + 1, j], [i + 1, j + 1], [i, j + 1]].map(([u, v]) => { const x = a[0] + (dx * u) / m, z = a[1] + (dz * u) / m, d = (reach([x, z]) * v) / J, X = x + n[0] * d, Z = z + n[1] * d; return [X, T(X, Z) + 0.05 + 0.05 * (1 - v / J), Z]; }); if (!onStreet(P) && Math.max(...P.map((q) => q[1])) - Math.min(...P.map((q) => q[1])) < 0.9) K.quad('paving', P, up, P.flatMap(([x, , z]) => [x / 2.4, z / 2.4]), PAVE); }
   }
   // the lanes themselves: pale limestone from edge to edge
   for (const r of lanesOf(city)) { const p = pairs(r.p); for (let i = 1; i < p.length; i++) { const [a, c] = [p[i - 1], p[i]], l = Math.hypot(c[0] - a[0], c[1] - a[1]), nx = -(c[1] - a[1]) / l, nz = (c[0] - a[0]) / l, n = Math.max(1, Math.round(l / 1.2)), K = bin((a[0] + c[0]) / 2, (a[1] + c[1]) / 2).far;
     const on = (t) => [a[0] + (c[0] - a[0]) * t, a[1] + (c[1] - a[1]) * t], runs = Math.max(1, Math.round(l / 6)), steep = (j) => { const q = Math.min(runs - 1, Math.floor(((j + 0.5) / n) * runs)); return Math.abs(H(...on((q + 1) / runs)) - H(...on(q / runs))) / (l / runs) > 0.1; };   // there the steps lie on top
     for (let j = 0; j < n; j++) for (const s of [-1, 0]) { const P = [[j, s], [j + 1, s], [j + 1, s + 1], [j, s + 1]].map(([t, v]) => { const x = a[0] + ((c[0] - a[0]) * t) / n + nx * v * (r.w / 2 + 0.1), z = a[1] + ((c[1] - a[1]) * t) / n + nz * v * (r.w / 2 + 0.1); return [x, steep(j) ? H(x, z) + 0.02 : T(x, z) + 0.04, z]; }); if (!onStreet(P)) K.quad('paving', [P[3], P[2], P[1], P[0]], up, [P[3], P[2], P[1], P[0]].flatMap(([x, , z]) => [x / 2.4, z / 2.4]), PAVE); } } }
+  { const B = bin(241, -203), o = { k: B.k, far: B.far, H, city }; drawGate(o); drawPavement(o); const p = drawHill(o); for (let i = 0; i < p.length; i += 4) fences.push({ p: p.slice(i, i + 4), closed: false }); }
   square({ bin, H, group, mats }); drawStairs({ bin, H, pot, lamps, low });
   // red tables of the bars on the terrace, each with its stools and a pot
   for (const [x, z] of [[300.3, -236.6], [305.2, -238.9]]) if (gap(x, z) > 0.5) { const k = bin(x, z).k, y = H(x, z) + 0.05, RD = col('#c23a2c', 1.1); k.revolve('vertex', x, z, y, [[0.05, 0], [0.05, 0.72], [0.42, 0.73], [0.42, 0.77], [0, 0.78]], 8, RD); for (const a of [0.4, 2.5, 4.6]) { const X = x + Math.cos(a) * 0.78, Z = z + Math.sin(a) * 0.78; k.revolve('vertex', X, Z, y, [[0.17, 0], [0.15, 0.44], [0.19, 0.45], [0, 0.47]], 6, a < 1 ? col('#2f6fb8') : RD); } pot(k, x + 0.1, z, y + 0.78, 0.35, 0.8); }
