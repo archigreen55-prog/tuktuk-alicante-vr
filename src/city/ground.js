@@ -21,14 +21,16 @@ export const groundColor = (c, y, slope) => c.copy(COL.low).lerp(COL.scrub, THRE
 
 // terrain: Terrain (src/city/terrain.js). Returns { group, heightAt(x, z) (height of the ground MESH, NaN outside), stats }
 // options.mask (from buildFootprintMask): the ground is not drawn where the flat layers lie
-export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1.4, far = 900, mask = null, bed = null } = {}) {
+export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1.4, far = 900, mask = null, bed = null, fine: careful = null } = {}) {
   const t0 = performance.now();
   const x0 = terrain.x0, z0 = terrain.z0, x1 = terrain.x1, z1 = terrain.z1;
   const N = GRID, sx = (x1 - x0) / (N - 1), sz = (z1 - z0) / (N - 1);
   const H = new Float32Array(N * N);
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) H[j * N + i] = terrain.height(x0 + i * sx, z0 + j * sz);
   const rtin = new Rtin(N);
-  const tile = rtin.tile(H);
+  // careful: { x0, x1, z0, z1, k }, a place whose slopes need a tighter bound (k times the usual error)
+  let tol = null; if (careful) { tol = new Float32Array(N * N).fill(1); for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const x = x0 + i * sx, z = z0 + j * sz; if (x > careful.x0 && x < careful.x1 && z > careful.z0 && z < careful.z1) tol[j * N + i] = careful.k; } }
+  const tile = rtin.tile(H, tol);
   const centre = [(x0 + x1) / 2, (z0 + z1) / 2];
   const group = new THREE.Group();
   group.name = 'ground';
