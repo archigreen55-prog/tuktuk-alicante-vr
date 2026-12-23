@@ -1,8 +1,10 @@
 // The city beyond the edge of the play area: every real outline and street up to 950 m farther (OpenStreetMap, data/outskirts.json), with one simple look for
 // all. It is there to be seen from inside, so that neither the last streets nor the flight over the roofs end in a desert. The file comes after the first screen
-// and is built piece by piece. The heights of the ground end with the play area; beyond it the edge goes on level, as src/city/ground.js draws it.
+// and is built piece by piece. The hills are those of the IGN terrain model (data/outskirts-dem.bin).
 import * as THREE from 'three';
 import { rand } from '../geo.js';
+import { groundColor } from '../ground.js';
+import { lattice } from './outskirtsGrid.js';
 
 const BAY = 3.1, FLOOR = 3.05, BAYS = 8, FLOORS = 8, STEP = 40, BLANK = [0.004, 0.996];   // one picture: eight bays by eight storeys; BLANK: a place on it without a window
 const WALLS = ['#ece2cf', '#d8bf9b', '#c4967a', '#efe9dd', '#b58a70', '#d9d2c6', '#e3c9a6', '#c99a72'].map((c) => new THREE.Color(c)), ROOFS = ['#b0705a', '#c8bfb0', '#a9a49b', '#b98a70', '#d3cabb', '#9f5a48'].map((c) => new THREE.Color(c));
@@ -22,12 +24,29 @@ function sheet(lit) {
 }
 const open = (a, i) => { const p = []; let x = 0, z = 0; for (; i < a.length; i += 2) { x += a[i]; z += a[i + 1]; p.push([x / 2, z / 2]); } return p; };
 
-export function buildOutskirts({ H, terrain, city, T, low, url = 'data/outskirts.json' }) {
+export function buildOutskirts({ H, terrain, city, T, low, skirt, sea, pyramid, url = 'data/outskirts.json', dem = 'data/outskirts-dem.bin' }) {
   const CHUNK = low ? 760 : 480, group = new THREE.Group(); group.name = 'real outskirts'; const night = T.lamps > 1, stats = { tris: 0, houses: 0 }, R = city.meta.rect, D = terrain;
-  // the skirt of the ground runs straight on from its edge, in pieces of 40 m
-  const edge = (t, a, b, h) => { const q = Math.min(b, Math.max(a, t)), i = Math.min(Math.ceil((b - a) / STEP) - 1, Math.floor((q - a) / STEP)), t0 = a + i * STEP, t1 = Math.min(b, t0 + STEP), k = (q - t0) / (t1 - t0 || 1); return h(t0) * (1 - k) + h(t1) * k; };
-  const ground = (x, z) => { const inX = x >= D.x0 && x <= D.x1, inZ = z >= D.z0 && z <= D.z1, cx = Math.min(D.x1, Math.max(D.x0, x)), cz = Math.min(D.z1, Math.max(D.z0, z)); if (inX && inZ) return H(x, z); if (inX) return edge(x, D.x0, D.x1, (t) => H(t, cz)); if (inZ) return edge(z, D.z0, D.z1, (t) => H(cx, t)); return H(cx, cz); };
+  // the ground: inside the terrain grid the drawn mesh, beyond it the lattice of outskirtsGrid.js, two triangles a cell, exactly as hills() draws them
+  const { X, Z } = lattice(D), nx = X.v.length, y = new Float32Array(nx * Z.v.length), cell = (L, t) => { let a = 0, b = L.v.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (L.v[m] <= t) a = m; else b = m; } return a; };
+  const ground = (x, z) => { if (x >= D.x0 && x <= D.x1 && z >= D.z0 && z <= D.z1) return H(x, z); const i = cell(X, x), j = cell(Z, z), k = j * nx + i, u = (x - X.v[i]) / (X.v[i + 1] - X.v[i]), v = (z - Z.v[j]) / (Z.v[j + 1] - Z.v[j]); return u >= v ? y[k] + u * (y[k + 1] - y[k]) + v * (y[k + nx + 1] - y[k + 1]) : y[k] + v * (y[k + nx] - y[k]) + u * (y[k + nx + 1] - y[k + nx]); };
+  function heights(raw) {   // on the edge itself the lattice takes the height of the drawn ground, so that the two meet
+    for (let k = 0; k < y.length; k++) y[k] = raw[k] / 10; const at = (i, j) => { const h = H(X.v[i], Z.v[j]); y[j * nx + i] = h < -0.2 ? -3 : h; };
+    for (let i = X.lo; i <= X.hi; i++) { at(i, Z.lo); at(i, Z.hi); } for (let j = Z.lo; j <= Z.hi; j++) { at(X.lo, j); at(X.hi, j); }
+  }
+  function hills(skirt) {   // takes the place of the level skirt of src/city/ground.js, with its material
+    const N = 12, c = new THREE.Color(); for (let J = 0; J < Z.v.length - 1; J += N) for (let I = 0; I < nx - 1; I += N) {
+      const p = [], n = [], col = [], ix = [], ids = new Map(), node = (i, j) => { const k = j * nx + i; let q = ids.get(k); if (q !== undefined) return q; const a = Math.max(0, i - 1), b = Math.min(nx - 1, i + 1), e = Math.max(0, j - 1), f = Math.min(Z.v.length - 1, j + 1), dx = (y[j * nx + b] - y[j * nx + a]) / (X.v[b] - X.v[a]), dz = (y[f * nx + i] - y[e * nx + i]) / (Z.v[f] - Z.v[e]), l = Math.hypot(dx, 1, dz); groundColor(c, y[k], Math.hypot(dx, dz)); p.push(X.v[i], y[k], Z.v[j]); n.push(-dx / l, 1 / l, -dz / l); col.push(c.r, c.g, c.b); ids.set(k, (q = ids.size)); return q; };
+      for (let j = J; j < Math.min(J + N, Z.v.length - 1); j++) for (let i = I; i < Math.min(I + N, nx - 1); i++) { if (i >= X.lo && i < X.hi && j >= Z.lo && j < Z.hi) continue; const k = j * nx + i; if (y[k] < -2 && y[k + 1] < -2 && y[k + nx] < -2 && y[k + nx + 1] < -2) continue; const a = node(i, j), b = node(i + 1, j), d = node(i, j + 1), e = node(i + 1, j + 1); ix.push(a, e, b, a, d, e); }
+      if (!ix.length) continue; const g = new THREE.BufferGeometry(); for (const [k, v] of [['position', p], ['normal', n], ['color', col]]) g.setAttribute(k, new THREE.Float32BufferAttribute(v, 3)); g.setIndex(ix); const m = new THREE.Mesh(g, skirt.material); m.name = 'real outskirts hills'; m.matrixAutoUpdate = false; m.renderOrder = skirt.renderOrder; m.receiveShadow = skirt.receiveShadow; group.add(m); stats.tris += ix.length / 3;
+    }
+    skirt.removeFromParent(); if (!sea) return;
+    // the sea of the map stops at the north-east corner; the coast goes on there
+    const p = [], from = sea.geometry.attributes, level = from.position.getY(0) + sea.position.y; for (let j = 0; j < Z.v.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const k = j * nx + i; if (X.v[i] < D.x1 - 1 || Z.v[j] > -150 || Math.min(y[k], y[k + 1], y[k + nx], y[k + nx + 1]) > -2) continue; const [a, b, e, f] = [X.v[i], X.v[i + 1], Z.v[j], Z.v[j + 1]]; p.push(a, level, e, a, level, f, b, level, f, a, level, e, b, level, f, b, level, e); }
+    if (!p.length) return; const g = new THREE.BufferGeometry(), n = p.length / 3; g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); for (const [k, a] of Object.entries(from)) if (k !== 'position') { const v = new a.array.constructor(n * a.itemSize); for (let i = 0; i < n; i++) for (let q = 0; q < a.itemSize; q++) v[i * a.itemSize + q] = a.array[q]; g.setAttribute(k, new THREE.BufferAttribute(v, a.itemSize, a.normalized)); }
+    const m = new THREE.Mesh(g, sea.material); m.name = 'real outskirts sea'; m.renderOrder = sea.renderOrder; m.matrixAutoUpdate = false; group.add(m);
+  }
   const wallMat = new THREE.MeshLambertMaterial({ vertexColors: true, map: sheet(false), ...(night ? { emissive: 0xffffff, emissiveMap: sheet(true), emissiveIntensity: 0.9 } : {}) }), flatMat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }), roadMat = new THREE.MeshLambertMaterial({ vertexColors: true, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -60 }), treeMat = new THREE.MeshLambertMaterial({ vertexColors: false });
+  const away = (x, z) => Math.hypot(Math.max(R.minX - x, 0, x - R.maxX), Math.max(R.minZ - z, 0, z - R.maxZ));   // m beyond the edge
   const buf = () => ({ p: [], n: [], uv: [], c: [], i: [] }), chunks = new Map(), at = (x, z) => { const k = Math.floor(x / CHUNK) + ',' + Math.floor(z / CHUNK); let c = chunks.get(k); if (!c) chunks.set(k, (c = { w: buf(), f: buf(), a: buf(), jobs: [] })); return c; };
   const put = (b, x, y, z, nx, ny, nz, u, v, c) => { b.p.push(x, y, z); b.n.push(nx, ny, nz); b.uv.push(u, v); b.c.push(c.r, c.g, c.b); return b.p.length / 3 - 1; };
   function house(b, [lv, hall, ...o], seed) {
@@ -60,8 +79,9 @@ export function buildOutskirts({ H, terrain, city, T, low, url = 'data/outskirts
   const rest = () => new Promise((r) => setTimeout(r, 12));
   // called when the first picture stands; pieces of a few milliseconds
   let started = null; const start = () => (started ||= (async () => {
-    const res = await fetch(url); if (!res.ok) throw new Error('outskirts ' + res.status); const d = await res.json(), first = (a, i) => [a[i] / 2, a[i + 1] / 2];
-    d.r.forEach((a, i) => at(...first(a, 1)).jobs.push((c) => street(c.f, c.a, a, i + 0.5))); d.g.forEach((a, i) => at(...first(a, 0)).jobs.unshift((c) => park(c.f, a, i + 700))); d.b.forEach((a, i) => { if (low && a[0] < 2 && a.length < 14) return; at(...first(a, 2)).jobs.push((c) => house(c.w, a, i + 0.123)); });
+    const [res, bin] = await Promise.all([fetch(url), fetch(dem)]); if (!res.ok || !bin.ok) throw new Error(`outskirts ${res.status} ${bin.status}`); const d = await res.json(), raw = new Int16Array(await bin.arrayBuffer()); if (raw.length !== y.length) throw new Error('outskirts: the heights belong to another grid');
+    heights(raw); if (skirt) hills(skirt); if (pyramid) { pyramid.position.y += ground(1166, -1168) - H(1166, -1168) + 0.15; pyramid.updateMatrix(); THREE.Object3D.prototype.updateMatrixWorld.call(pyramid, true); } const first = (a, i) => [a[i] / 2, a[i + 1] / 2];
+    d.r.forEach((a, i) => at(...first(a, 1)).jobs.push((c) => street(c.f, c.a, a, i + 0.5))); d.g.forEach((a, i) => at(...first(a, 0)).jobs.unshift((c) => park(c.f, a, i + 700))); d.b.forEach((a, i) => { if (low && ((a[0] < 2 && a.length < 14) || (a[0] < 7 && away(...first(a, 2)) > 560))) return; at(...first(a, 2)).jobs.push((c) => house(c.w, a, i + 0.123)); });
     for (const c of chunks.values()) { let t = performance.now(); for (const job of c.jobs) { job(c); if (performance.now() - t > 5) { await rest(); t = performance.now(); } } mesh(c.w, wallMat, 'houses'); mesh(c.f, flatMat, 'pavements and parks'); mesh(c.a, roadMat, 'streets'); c.w = c.f = c.a = c.jobs = null; await rest(); }
     chunks.clear(); plant(); return stats;
   })().catch((e) => { console.warn('outskirts: not loaded', e.message); return null; }));
