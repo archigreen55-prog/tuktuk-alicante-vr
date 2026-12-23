@@ -11,7 +11,7 @@ import { GLASS, toldoAt, toldoOf, lookOf, hasBalcony, solidParapet, wallColor, i
 import { propGeometry, lampPost, CAR_COLORS } from './props.js';
 import { awningOf } from './shops.js';
 import { plantFigs, figGeometry, nearFig } from './ficus.js';
-import { plantCanalejas, inCanalejas } from './canalejas.js';
+import { plantCanalejas, inCanalejas, acrossCanalejas } from './canalejas.js';
 import { plantPlay, playGeometry } from './play.js';
 import { plantPaths, benchGeometry } from './paths.js';
 import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
@@ -100,7 +100,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   plantPaths({ put, H, site, lampAt: (x, z) => lamps.push([x, z]) });
   plantLuceros({ put }); if (castle) plantCastle({ ...castle, city, put, H, site }); plantFort({ put, H, site, PINE, DARK, SCRUB });
   const expl = city.plazas.find((p) => p.k === 'explanada');
-  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; if (nearFig(x, z, 5)) continue; for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
+  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; if (nearFig(x, z, 5)) continue; if (acrossCanalejas(x, z)) { put('tree', x, z, rand(i) * 6, 1.0 + rand(i + 1) * 0.4); continue; } for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
     if (expl && [0, -7, 7].some((d) => inside(expl.p, x + d * Math.sin(expl.axis), z + d * Math.cos(expl.axis)))) put('bush', x, z, rand(i + 2) * 6, 0.85 + rand(i + 3) * 0.45); }   // the planted beds under the palms of the promenade
   scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) o.visible = false; });
 
