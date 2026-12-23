@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
 import { reserved } from './santaMaria.js';
-import { onStairs } from './cruzWays.js';
+import { cruzWays, onStairs } from './cruzWays.js';
 import { plantFort } from './fort.js';
 import { PINE, DARK, SCRUB, plantCastle, pineFar, shrubFar, pineMaterial } from './castleWalk.js';
 import { inLuceros, plantLuceros, lucerosGeometry } from './luceros.js';
@@ -39,7 +39,7 @@ const inside = (ring, x, z) => { let r = false; for (let i = 0, j = ring.length 
 
 export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts, low, bounds, keepClear, shops, castle }) {
   const group = new THREE.Group(); group.name = 'real wide'; const cells = new Cells(), site = siteIndex(city), wallFree = site.wallFree, styles = city.styles, footprints = [], counts = {};
-  site.wallFree = (x, z, d) => !reserved(x, z) && wallFree(x, z, d);
+  site.wallFree = (x, z, d) => !reserved(x, z) && cruzWays()?.garden(x, z) == null && wallFree(x, z, d);
   const X = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), Z = new THREE.Vector3(), P = new THREE.Vector3(), S = new THREE.Vector3(), Q = new THREE.Quaternion(), B = new THREE.Matrix4();
   const TRIM = new THREE.Color('#ded5c2'), IRON = new THREE.Color('#17181a'), AWN = ['#3f6b4e', '#b8703c', '#d8c9a4', '#7c2f2a'].map((h) => new THREE.Color(h)), AC = new THREE.Color('#c9c7c0'), MIR = new THREE.Color('#e9ebec'), PANE = new THREE.Color('#5d7480');
   // ---------- on the walls ----------
