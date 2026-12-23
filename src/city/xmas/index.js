@@ -12,7 +12,7 @@ import { storeWall } from '../real/avenue.js';
 import { pairs } from '../geo.js';
 
 const GOLD = [1.5, 0.98, 0.36], SOFT = [0.95, 0.66, 0.3], WHITE = [0.95, 1.0, 1.15], ART = [1.0, 1.0, 1.0], ROPE = [1.0, 0.86, 0.55], CHAMPAGNE = [205, 160, 98];
-const TREE = [79, -62], STAR = [9.5, -184.5], RING = [283, 249], GIFT = [-195, 122.5, 0.78, 0.63], MOON = [56, -100.5, -0.87, 0.494], SHOW = [-588, 18.2, 0.907, -0.421], ANGELS = [[180, -95, 2.2], [-535, -214, 1.0], [78, -716, 0.4]];
+const TREE = [55.5, -95.5], STAR = [9.5, -184.5], RING = [283, 249], GIFT = [-195, 122.5, 0.78, 0.63], MOON = [42.5, -123.5, -0.87, 0.494], SHOW = [-588, 18.2, 0.907, -0.421], ANGELS = [[180, -95, 2.2], [-535, -214, 1.0]];
 
 // garlands: motif, width and height of the panel, the lowest edge above the street, metres between two
 const KINDS = { stars: { w: 15, h: 2.8, y: 7.4, gap: 34 }, flake: { w: 12.5, h: 2.8, y: 6.6, gap: 32 }, baubles: { w: 13, h: 2.9, y: 7.6, gap: 30 }, small: { art: 'flake', w: 7.6, h: 1.75, y: 5.4, gap: 24 }, spray: { w: 7.6, h: 4.5, y: 6.0, gap: 30 },
