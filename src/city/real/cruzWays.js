@@ -127,7 +127,7 @@ export function levelCruz(terrain, city, terrace = SQUARE) {
     for (let j = 0; j < terrain.rows; j++) for (let i = 0; i < terrain.cols; i++) {
       const x = terrain.x0 + i * terrain.dx, z = terrain.z0 + j * terrain.dz; if (Math.abs(x - cx) > 25 || Math.abs(z - cz) > 25) continue; let best = 6, low = 0, front = Infinity;
       r.forEach((a, e) => { const b = r[(e + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l, t = Math.max(0, Math.min(l, (x - a[0]) * ux + (z - a[1]) * uz)), px = a[0] + ux * t, pz = a[1] + uz * t, d = Math.hypot(x - px, z - pz); if (e === 0) { front = d; return; } if (d < best) { best = d; const s = (cx - px) * -uz + (cz - pz) * ux > 0 ? -1 : 1; low = grid.height(px - uz * s * 7, pz + ux * s * 7); } });
-      if (best < 6 && best < front) terrain.set(i, j, Math.min(terrain.at(i, j), low));
+      if (best < 5 && best < front) terrain.set(i, j, Math.min(terrain.at(i, j), low));
     } }
   city.footways = [...(city.footways || []), ...ways.list.map((f) => ({ p: f.p.flat(), w: 3.4 }))];   // for the maps
   const r = terrace.ring; for (let i = 1; i < r.length; i++) city.walls.push({ p: [...r[i], ...r[(i + 1) % r.length]], h: 1.3, closed: 0, own: true, solid: true, top: terrace.y + 1.3 });

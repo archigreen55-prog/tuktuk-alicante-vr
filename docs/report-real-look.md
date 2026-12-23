@@ -341,3 +341,14 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - Beyond the edge of the map the ground now has its real heights (IGN, MDT05, CC BY 4.0; `tools/build-outskirts-dem.mjs`, `data/outskirts-dem.bin`): Serra Grossa and the coast to the north-east stand where they are.
 - Nine houses on the square of Carrer de Sant Antoni were lifted by the slope behind them to four or five floors. They now have one or two floors on the square and climb the hill in terraces, as in the photos by Varondán (`stepped()` in `santaCruz.js`). The rooms on the upper terraces are guesses.
 - Carrer de Sant Joan under the castle rock (`sanJuan.js`), after "Calle San Juan, Alicante" 01 and 02 by Varondán (Wikimedia Commons, CC BY-SA 4.0): the new row (relation/3609183), the white pair with the pergola (way/269011560) and ten old coloured houses. Backs, ground floors behind the cars and the colours of the houses farthest from the camera are guesses. The street has no trees, as in the photos.
+
+### 0.77.0: the map up to La Pirámide, Plaza Mar 2
+
+- The play area grew to the north-east (`tools/area.mjs`): 5006 houses instead of 4254, 1128 streets instead of 928. The old houses keep their ids, outlines and heights. New OSM elements were read from the map tiles and merged with `merge.py` and `merge2.py` (`/mnt/project-files/game/tools/real/`); new heights are IGN MDT05, the old lattice was kept. New data inside the old area was left out on purpose.
+- `STOP_AT` in `tools/build-city.mjs` keeps the stops of Postiguet and ADDA where they were, so races, records and tours do not change. The stadium Rico Pérez is still beyond the edge.
+- La Pirámide stands on a level terrace of the play terrain, `way/266286896` is no longer drawn as an ordinary block.
+- `plazaMarShape.js`, `plazaMar.js`: Plaza Mar 2 (`way/1457824001`). By photos (Wikimedia Commons: Zarateman, public domain; Carlos Quesada, CC BY-SA 4.0; Varondán): pillars, framed pink panels, the porch, the cinemas, the vault, posters, names, the footbridge. A guess: the back, the north-east side, the rows of parked cars, all numbers of bays. The tuk-tuk can drive on the lower car park (33.7 m, as in the height model); the upper one and its ramps are only drawn; the footbridge cannot be walked yet.
+- Brand names are plain letters, no logo files.
+- Santa Cruz: the ground no longer climbs through the wall of the square, and the paving beside the stairs does not lean on it.
+- Load at q=low, 9 views: the old centre is as before or lighter (far carriageway cells are left out at street level), near the new district up to a quarter more triangles (up to about 320 thousand). Not measured on a phone.
+- `test-valet.mjs`: 7 % instead of 5 % of the calls may take longer than 20 s, because the land round Plaza Mar 2 is open.

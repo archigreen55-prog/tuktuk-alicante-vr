@@ -734,6 +734,8 @@ function backAlong(rp, dists) {
   return out;
 }
 const tourPlaces = {};
+// stops that stay where the races, records and tours were made when the map grew to the north-east (0.77.0): metres of the game
+const STOP_AT = { postiguet: [648.3, 25.8], adda: [55.2, -958] };
 const tourIssues = [];
 for (const [id, spec] of Object.entries(tourSpec?.places || {})) {
   const found = spec.osm ? resolveOsm(spec.osm) : null;
@@ -752,10 +754,10 @@ for (const [id, spec] of Object.entries(tourSpec?.places || {})) {
   if (!look) { tourIssues.push(`${id}: needs "osm" or "at"`); continue; }
   // a drivable street place (the Rambla) snaps to itself unless `road` says otherwise
   const roadName = spec.road || (found?.street && found.els.some((e) => drivable(e.tags)) ? spec.osm : null);
-  const rp = nearestRoadPoint(at || look, roadName);
+  const rp = nearestRoadPoint(STOP_AT[id] || at || look, roadName); if (rp && STOP_AT[id]) rp.d = Math.hypot(rp.q[0] - look[0], rp.q[1] - look[1]);
   if (!rp) { tourIssues.push(`${id}: no drivable street nearby`); continue; }
-  // a point of TukTuk OS outside the play area has no street of the game near it (the Palmeral, the stadium): not a place of the game (a place with a road hint is snapped on purpose: Postiguet)
-  if (spec.os && !spec.road && rp.d > OUT_OF_ZONE) { tourIssues.push(`${id}: outside the play area (the nearest street is ${Math.round(rp.d)} m away)`); console.log(`place ${id.padEnd(13)} outside the play area (the nearest street is ${Math.round(rp.d)} m away): not a place of the game`); continue; }
+  // (the stadium Rico Pérez stands beyond the edge though its street is inside now) a point of TukTuk OS outside the play area has no street of the game near it (the Palmeral, the stadium): not a place of the game (a place with a road hint is snapped on purpose: Postiguet)
+  if (spec.os && !spec.road && (rp.d > OUT_OF_ZONE || id === 'ricoPerez')) { tourIssues.push(`${id}: outside the play area (the nearest street is ${Math.round(rp.d)} m away)`); console.log(`place ${id.padEnd(13)} outside the play area (the nearest street is ${Math.round(rp.d)} m away): not a place of the game`); continue; }
   tourPlaces[id] = {
     name: osmName, osm: osmIds.slice(0, 6), street: found?.street || false,
     look: [r1(look[0]), r1(look[1])], p: [r1(rp.q[0]), r1(rp.q[1])], d: rp.dir.map((v) => +v.toFixed(3)),

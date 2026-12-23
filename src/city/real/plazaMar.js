@@ -138,5 +138,7 @@ export function buildPlazaMar({ H, mats, low, T }) {
     const f = put(far.geometry, far.material, true); if (id === 'up') continue; const fine = [put(C.body, mats.carPaint, true), put(C.dark, mats.carDark, false)], u = list.reduce((a, q) => a + q[0], 0) / list.length, v = list.reduce((a, q) => a + q[1], 0) / list.length, [x, , z] = P(u, v, 0); near.push({ x, z, f, fine });
   }
   group.traverse((o) => { o.matrixAutoUpdate = false; }); group.updateMatrixWorld(true); const D = low ? 42 : 90;
-  return { group, fences, lamps, stats: { tris: body.userData.tris, cars: cars.length }, update: (eye) => { for (const c of near) { const on = Math.hypot(eye.x - c.x, eye.z - c.z) < D; c.f.visible = !on; for (const m of c.fine) m.visible = on; } } };
+  // from the centre of the town only the walls, the cornices and the names are left of it
+  const small = group.children.filter((o) => o.isInstancedMesh).concat(body.children.filter((m) => / (metal|room|stone)$/.test(m.name))), [mx, , mz] = P(100, 65, 0), FINE = low ? 420 : 800; let shown = true;
+  return { group, fences, lamps, stats: { tris: body.userData.tris, cars: cars.length }, update: (eye) => { const fine = Math.hypot(eye.x - mx, eye.z - mz) < FINE; if (fine !== shown) { shown = fine; for (const m of small) m.visible = fine; } if (!fine) return; for (const c of near) { const on = Math.hypot(eye.x - c.x, eye.z - c.z) < D; c.f.visible = !on; for (const m of c.fine) m.visible = on; } } };
 }
