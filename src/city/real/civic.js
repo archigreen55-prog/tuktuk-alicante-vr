@@ -22,6 +22,10 @@ export function civicSheet(lit) {
   R(lit ? '#000' : '#d9b98a', 512, 768, 512, 128); g.font = '500 46px Georgia, serif'; g.fillStyle = lit ? '#000' : '#6f6a64'; g.fillText('HOSPES', 768, 804, 300); g.fillText('AMÉRIGO', 768, 856, 330);
   // the tiled letters over the gate of the bullring (arena.js)
   for (const [x, w, t] of [[512, 210, 'PLAZA'], [722, 210, 'TOROS'], [932, 92, 'DE']]) { R(lit ? '#000' : '#20252e', x, 896, w, 128); if (lit) continue; R('#f4f1e8', x + 7, 903, w - 14, 114); g.fillStyle = '#1b2438'; g.font = '700 78px Georgia, serif'; g.fillText(t, x + w / 2, 964, w - 34); }
+  // signs of the waterfront (waterfront.js)
+  R(lit ? '#000' : '#e9dab4', 0, 768, 512, 128); if (!lit) { g.fillStyle = '#2b2722'; g.font = '700 92px Georgia, serif'; g.fillText('A D U A N A', 256, 834, 440); }
+  R(lit ? '#000' : '#7c8084', 0, 896, 256, 128); g.fillStyle = lit ? '#c98a5a' : '#e9a27a'; g.font = '700 66px Arial, sans-serif'; g.fillText('SAMOA', 128, 962, 230);
+  R(lit ? '#000' : '#efeeea', 256, 896, 256, 128); g.fillStyle = lit ? '#8a5cff' : '#7a54d8'; g.font = '700 38px Arial, sans-serif'; g.fillText('TOURIST', 402, 940, 180); g.fillText('INFO', 402, 984, 180); g.font = '700 92px Georgia, serif'; g.fillText('i', 288, 962);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 export const e = 0.002, PANEL = [e, 0.5 + e, 0.5 - e, 1 - e], GLASS = [0.5 + e, 0.5 + e, 1 - e, 1 - e], RIBS = [e, 0.25 + e, 0.5 - e, 0.5 - e], NAME = [0.5 + e, 0.375 + e, 1 - e, 0.5 - e], NAME2 = [0.5 + e, 0.25 + e, 1 - e, 0.375 - e], HOTEL = [0.5 + e, 0.125 + e, 1 - e, 0.25 - e];
