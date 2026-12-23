@@ -16,7 +16,7 @@ import { Pickups, PICK, feed, cornerSpeed } from './game/pickups.js';
 import { PickupsView } from './game/pickupsView.js';
 import { Arcade } from './game/arcade.js';
 import { levelFromTour, validateLevel, levelTitle, LEVEL, BUILTIN_TITLES } from './game/levels.js';
-import { mergePlaces, arcadeLines } from './game/placesData.js';
+import { mergePlaces, applyStories, arcadeLines } from './game/placesData.js';
 import { loadMine, saveMine } from './game/levelStore.js';
 import { editorEnabled } from './game/editorAccess.js';
 import { driveGraph } from './game/pathfind.js';
@@ -129,7 +129,7 @@ if (+params.get('nitro') > 0) TUNING.nitroMaxKmh = Math.min(160, +params.get('ni
 const $ = (id) => document.getElementById(id);
 // the loading screen (src/ui/titleScreen.js): the stage text and the share done (weights measured on the phone, docs/plan-title-screen.md 2)
 const G = {};   // filled when the game is up (play, levels, best...); the title screen calls through it
-const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
+const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
   tours: () => (G.tours ? G.tours() : []), tour: () => (G.tour ? G.tour() : ''), setTour: (id) => G.setTour && G.setTour(id), best: () => (G.best ? G.best() : ''), wallet: () => garage.wallet, hasTour: () => (G.hasTour ? G.hasTour() : true),
   get settingsDefs() { return G.settingsDefs ? G.settingsDefs() : []; }, get credit() { return G.credit ? G.credit() : ''; } };
 const title = createTitleScreen({ root: $('overlay'), isPhone: IS_PHONE, api: titleApi });
@@ -1164,9 +1164,10 @@ function mapIcons() {
 }
 // the full description of a place ("Read more" on the card of a stop); the game stands still while it is open, like for the full map
 const pauseFor = (p) => { paused = p; if (p) { foot.hush(); arcadeSound.silence(); } arcadeSound.duck(p); if (p && touch) touch.releaseAll(); if (!p) last = performance.now(); };
-const placeDetail = createPlaceDetail({ setPaused: pauseFor, book: () => (stories.data ? stories : null), onMap: (x, z) => fullMap.open({ x, z }) });
-// the stories of the town (0.56.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
-const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseFor, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
+const pauseOver = (p) => { if (p || !fullMap.isOpen) pauseFor(p); else fullMap.heading(); };   // a story that was opened from the map: the game stays paused when it closes
+const placeDetail = createPlaceDetail({ setPaused: pauseOver, book: () => (stories.data ? stories : null), onMap: (x, z, id) => fullMap.show({ x, z, id }), canGo: (s) => canGo() && (s.room ? !foot.inside : Math.hypot(s.at[0] - (foot.on ? foot : phys).x, s.at[1] - (foot.on ? foot : phys).z) > 45), onGo: (id) => goThere(id) });
+// the stories of the town (0.59.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
+const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
   earn: (v) => garage.earn(v), sound: (n) => arcadeSound.play(n), whisper: (on) => arcadeSound.whisper(on), page: (q) => placeDetail.show(q) });
 stories.card.onVoice = () => placeDetail.voice();
 // when: not in a race, not on the title; a guided tour and a mission have the top of the screen for themselves, there only a tap opens a story
@@ -1179,6 +1180,7 @@ const fullMap = createFullMap({
   canOpen: () => !renderer.xr.isPresenting && !(rotateGuard && rotateGuard.portrait),
   placeTitle: (id) => { const sp = localizedSpec(); return sp && sp.places[id] && sp.places[id].title; },
   placeSpec: (id) => { const sp = localizedSpec(); return sp && sp.places[id]; },   // the names of TukTuk OS in the language of the interface, in every mode
+  shortName: (id) => { const q = stories.text(id); return q ? q.name : ''; }, standsAt: (id) => stories.middle(id), pins: () => stories.pins(), onPick: (id) => stories.read(id), onBook: () => stories.album(), busy: () => placeDetail.isOpen || stories.ui.albumOpen,
 });
 { const mm = $('miniMap'); if (mm) { mm.style.cursor = 'pointer'; mm.addEventListener('click', () => fullMap.open()); } }
 // the level editor: only for the owner (src/game/editorAccess.js); not even created for anybody else
@@ -1706,6 +1708,18 @@ function resumeRide(e) {
   const r = resume.take(); if (!r) return; play('free', e); phys.teleport(r.x, r.z, r.h); if (!phys.fits(r.x, r.z, r.h)) resetToRoad();
   freeEuro = Number.isFinite(r.euro) ? Math.max(0, Math.min(10, r.euro)) : 0; cab.snap = true; chaseInit = false;
 }
+// "Take me there" on the card of a story, in the free ride only: the tuk-tuk stands on the road in front of the thing, and its story is offered
+const canGo = () => gameMode === 'free' && !mission && !race && !tour && !run && !title.isOpen && !inVR && !benchOn && !(fares && (fares.busy || fares.tour));
+function goThere(id) {
+  const p = canGo() && stories.stop(id, (x, z, h) => phys.fits(x, z, h)); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
+  // the camera looks at the thing; it goes back behind the tuk-tuk by itself on the way
+  const s = stories.data.byId.get(stories.current); if (s && s.at) { const turn = Math.atan2(-(s.at[0] - p[0]), -(s.at[1] - p[1])) - p[2]; lookYaw = Math.atan2(Math.sin(turn), Math.cos(turn)); lookPitch = 0; lookIdle = 0; if (touch) Object.assign(touch, { yaw: lookYaw, pitch: 0, idle: 0, centring: false }); }
+  return true;
+}
+// index.html?place=townHall (the ids of data/stories-map.json): a link to one place, for TukTuk OS and for friends; the title offers to ride there
+let link = params.get('place') || null;
+function linkRide(e) { const id = link; link = null; play('free', e); if (!goThere(id)) stories.read(id); }
+stories.ready.then((S) => { if (S && tourSpec) { applyStories(tourSpec, stories.texts); specMemo = null; } if (link && !(S && S.of(link))) link = null; if (link) title.relabel(); });
 // the player pressed a mode: close the title, start the mode; on a phone the full screen and the landscape lock go with the tap
 function play(mode, e) {
   if (!['arcade', 'tour', 'free', 'race', 'mission', 'town'].includes(mode)) mode = titleBgMode;
@@ -1732,7 +1746,7 @@ function goHome(keep = false) {
 Object.assign(G, {
   play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel,
   tours: () => (tourSpec ? tourSpec.tours.map((tr) => [tr.id, pick(tourTitleOf(tr))]) : []), tour: () => tourId, setTour,
-  canResume: () => !!resume.offer, resume: resumeRide,
+  canResume: () => !!link || !!resume.offer, resume: (e) => (link ? linkRide(e) : resumeRide(e)), resumeLabel: () => { const q = link && stories.text(link); return q ? t('title.toPlace', { v: q.name }) : t('title.resume'); },
   best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef, ...storyDefs],
   credit: () => t('credit.base') + (soundAttribution() ? '<br>' + soundAttribution() : ''),
 });

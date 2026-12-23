@@ -1,4 +1,4 @@
-// Reads a story aloud (0.58.0), sentence by sentence, with the sentence on the screen. The first voice that works is used: a ready recording (assets/stories),
+// Reads a story aloud (0.59.0), sentence by sentence, with the sentence on the screen. The first voice that works is used: a ready recording (assets/stories),
 // the voice of the page (only inside the Claude app, whose web view has no voice of its own), the voice of the phone or the computer. Without any of them the
 // sentences are only shown, each as long as it takes to read it. The same order as in the audio guide of TukTuk OS (client/src/guide/speakers.ts).
 const READ = (s) => 1300 + s.length * 58;   // ms to read a sentence
@@ -21,7 +21,8 @@ export class Narrator {
   get on() { return !!this.state; } get id() { return this.state && this.state.id; }
   set(p) { this.state = p && { ...this.state, ...p }; this.onChange(this.state); }
   // clip: { url, starts: [s], seconds }: a recording of exactly these lines
-  play({ id, lines, lang, clip = null, from = 0 }) { this.hush(); this.lang = lang; this.clip = clip; this.state = null; this.set({ id, lines, line: from, paused: false, voice: clip ? 'clip' : '' }); if (clip) this.playClip(from); else this.speak(from); }
+  // spoken: the same lines as they are pronounced (numbers in words), when they differ from what is shown
+  play({ id, lines, lang, clip = null, from = 0, spoken = null }) { this.hush(); this.lang = lang; this.clip = clip; this.spoken = spoken; this.state = null; this.set({ id, lines, line: from, paused: false, voice: clip ? 'clip' : '' }); if (clip) this.playClip(from); else this.speak(from); }
   playClip(from) {
     const a = this.audio || (this.audio = new Audio()), run = this.run, c = this.clip; a.preload = 'auto'; if (this.src !== c.url) { a.src = c.url; this.src = c.url; }
     a.ontimeupdate = () => { if (run !== this.run) return; let i = 0; while (i + 1 < c.starts.length && c.starts[i + 1] <= a.currentTime + 0.05) i++; if (this.state && i !== this.state.line) this.set({ line: i }); };
@@ -31,7 +32,7 @@ export class Narrator {
   }
   async speak(from) {
     const run = this.run, { lines } = this.state; for (let i = from; i < lines.length; i++) {
-      this.set({ line: i }); let said = false; for (const v of this.voices) { if (this.state.voice !== v.name) { this.state.voice = v.name; } said = await v.say(lines[i], this.lang); if (run !== this.run) return; if (said) { if (v !== this.voices[0] && !this.worked) { this.voices = [v, ...this.voices.filter((q) => q !== v)]; } this.worked = true; break; } } if (!said) break;
+      this.set({ line: i }); let said = false; for (const v of this.voices) { if (this.state.voice !== v.name) { this.state.voice = v.name; } said = await v.say((this.spoken && this.spoken[i]) || lines[i], this.lang); if (run !== this.run) return; if (said) { if (v !== this.voices[0] && !this.worked) { this.voices = [v, ...this.voices.filter((q) => q !== v)]; } this.worked = true; break; } } if (!said) break;
     }
     this.finish();
   }

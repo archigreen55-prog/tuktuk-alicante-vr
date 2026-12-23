@@ -1,7 +1,7 @@
 // The inside of the Basilica of Santa María, modelled after open photos (Wikimedia Commons, CC BY-SA): one nave with ribbed vaults, pointed side chapels, the
 // organ on its balcony and the gilded altar. It is a room of its own (src/game/foot.js, `rooms`): the city is not drawn while he is in it. The light is
 // worked out in one small shader and needs no lamps of the scene. The high altar and what stands in the chapels are photos of 2024, straightened, cut out and
-// given relief (0.58.0, basilicaPanels.js), each in its own chapel after the numbered plan of the church; they load when he comes to the door. The church has
+// given relief (0.59.0, basilicaPanels.js), each in its own chapel after the numbered plan of the church; they load when he comes to the door. The church has
 // more chapels than the five bays drawn here, so the Christ of the Souls and the font stand by the entrance. What stories tell about each of them:
 // data/stories.json. Local frame: x to the right, y up from the floor, v into the church from the front wall.
 import * as THREE from 'three';
@@ -104,7 +104,7 @@ function gate(b, cx, v) {
   const F = frame(cx, v, 0), top = (a) => 2.2 + 1.2 * prof(a / 1.2); for (let i = -7; i <= 7; i++) { const a = i * 0.158; b.bar('iron', [on(F, a, 0.04, -0.12), on(F, a, i % 2 ? 2.2 : top(a), -0.12)], 0.015, GATE, 4); }
   for (const y of [0.1, 1.0, 1.12, 2.2]) b.bar('iron', [on(F, -1.2, y, -0.12), on(F, 1.2, y, -0.12)], y > 2 ? 0.035 : 0.022, GATE, 5); for (let i = -5; i <= 5; i++) for (const e of [-1, 1]) leaf(b, F, i * 0.2, 2.24, -0.09, Math.PI / 2 + e * 1.1, 0.17, 0.4, e); b.bar('gold', [on(F, -1.18, 2.24, -0.09), on(F, 1.18, 2.24, -0.09)], 0.024, GOLD, 5);
   for (const s of [-1, 1]) { scroll(b, F, s * 0.72, 2.55, -0.1, 0.24, s); scroll(b, F, s * 0.36, 2.92, -0.1, 0.18, -s); for (let i = 0; i < 3; i++) scroll(b, F, s * (0.25 + i * 0.38), 0.55, -0.1, 0.15, i % 2 ? s : -s); } b.bar('gold', range(14, (t) => on(F, Math.cos(t * 6.283) * 0.16, 2.95 + Math.sin(t * 6.283) * 0.22, -0.08)), 0.03, GOLD, 5);
-  const z = v - 0.62, wood = rgb('#6a4226', 1.7), skin = rgb('#c79c74', 1.9);   // brighter than the wall: a lamp of its own stands before him b.box('wood', cx - 0.05, cx + 0.05, 0.9, 3.15, z - 0.04, z + 0.04, wood); b.box('wood', cx - 0.72, cx + 0.72, 2.58, 2.68, z - 0.04, z + 0.04, wood); b.box('stone', cx - 0.6, cx + 0.6, 0, 0.9, z - 0.2, z + 0.2, rgb('#e4dac6', 1.5));
+  const z = v - 0.62, wood = rgb('#6a4226', 1.7), skin = rgb('#c79c74', 1.9); b.box('wood', cx - 0.05, cx + 0.05, 0.9, 3.15, z - 0.04, z + 0.04, wood); b.box('wood', cx - 0.72, cx + 0.72, 2.58, 2.68, z - 0.04, z + 0.04, wood); b.box('stone', cx - 0.6, cx + 0.6, 0, 0.9, z - 0.2, z + 0.2, rgb('#e4dac6', 1.5));   // brighter than the wall: a lamp of its own stands before him
   b.turn('cloth', cx, z + 0.12, [[0.05, 1.32], [0.075, 1.75], [0.12, 2.0], [0.1, 2.15], [0.14, 2.42], [0.05, 2.54], [0.075, 2.6], [0.08, 2.72], [0.01, 2.8]], 9, skin); b.turn('cloth', cx, z + 0.12, [[0.13, 1.86], [0.15, 1.98], [0.12, 2.12]], 9, rgb('#f2eee6', 1.7)); for (const s of [-1, 1]) b.bar('cloth', [[cx + s * 0.1, 2.45, z + 0.12], [cx + s * 0.4, 2.52, z + 0.1], [cx + s * 0.64, 2.63, z + 0.07]], (t) => 0.045 - 0.018 * t, skin, 6);
 }
 // by the entrance: the font, the Christ of the Souls behind a rail, the bench under the portal of the Gothic Virgin, a frame with the name of Francesc Castelló

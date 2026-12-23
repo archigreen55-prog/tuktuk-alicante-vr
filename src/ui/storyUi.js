@@ -1,4 +1,4 @@
-// The line of a story (0.58.0): the name of what he is beside or has tapped, "read" and "listen"; while a story is read aloud the same line shows the
+// The line of a story (0.59.0): the name of what he is beside or has tapped, "read" and "listen"; while a story is read aloud the same line shows the
 // sentence, a pause and a close button. And the album: all the stories of the town by groups, the found ones with a tick. In the top middle: the tuk-tuk, the
 // pedals and the card of the passengers stay free on a low phone screen (880 x 307 in the Claude app).
 import { t } from '../i18n.js';
@@ -15,11 +15,12 @@ const CSS = /* css */ `
 .sb p { display: none; margin: 3px 10px 6px 8px; font-size: 15px; line-height: 1.32; font-weight: 600; } .sb.talk { width: min(478px, 53vw); border-radius: 22px; } .sb.talk p { display: block; } .sb.talk .read, .sb.talk .hear { display: none; } .sb:not(.talk) .stop, .sb:not(.talk) .hold, .sb:not(.talk) .more { display: none; }
 .sb .bar { display: none; height: 3px; margin: 0 12px 4px 10px; border-radius: 2px; background: rgba(255, 255, 255, .2); overflow: hidden; } .sb.talk .bar { display: block; } .sb .bar i { display: block; height: 100%; width: 0; background: #ffd166; transition: width .3s; }
 body.sb-on .ft-shop { top: 64px; } body.sb-talk .ft-say, body.sb-talk .ph-toast { top: 44%; } html.ui-phone body.sb-on #placeChip { top: 64px; }
-body.sb-low .sb { top: 78px; }   /* the clock and the way of a tour, a race or the common town are on top */
+@media (min-width: 941px) { .sb { max-width: min(600px, 60vw); } }   /* a computer: the keys are written on the buttons */
+body.sb-low .sb { top: 108px; }   /* the clock and the way of a tour, a race or the common town are on top */
 @media (max-height: 480px) and (min-width: 701px) { .sb { left: calc(50% + 41px); max-width: clamp(300px, 100vw - 414px, 478px); } .sb.talk { width: clamp(300px, 100vw - 414px, 478px); } }   /* between the map with "get out" and the round buttons */
 @media (max-width: 700px) { .sb { max-width: 74vw; } .sb.talk { width: 74vw; } }
 @media (prefers-reduced-motion: reduce) { .sb, .sb.on { transition: none; } }
-.al { position: fixed; inset: 0; z-index: 71; display: none; flex-direction: column; background: rgba(10, 16, 24, .97); color: #fff; font-family: system-ui, sans-serif; } .al.on { display: flex; }
+.al { position: fixed; inset: 0; z-index: 96; display: none; flex-direction: column; background: rgba(10, 16, 24, .97); color: #fff; font-family: system-ui, sans-serif; } .al.on { display: flex; }
 .al header { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px max(12px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left)); } .al h2 { flex: 1; margin: 0; font-size: 19px; line-height: 1.15; color: #ffd166; } .al h2 small { display: block; font-size: 13px; font-weight: 400; color: #b9c8d6; }
 .al header button { min-height: 44px; padding: 6px 16px; border: 0; border-radius: 12px; background: #ffd166; color: #222; font: 800 15px system-ui, sans-serif; cursor: pointer; }
 .al nav { flex: none; display: flex; gap: 8px; overflow-x: auto; padding: 0 14px 8px; scrollbar-width: none; } .al nav::-webkit-scrollbar { display: none; } .al nav button { flex: none; min-height: 40px; padding: 4px 14px; border-radius: 20px; border: 2px solid rgba(255, 255, 255, .28); background: none; color: #fff; font: 700 14px system-ui, sans-serif; cursor: pointer; } .al nav button.on { background: #fffaf0; border-color: #fffaf0; color: #22303c; }
@@ -42,7 +43,7 @@ export function createStoryUi({ isPhone, onRead, onListen, onHold, onStop, onMor
     // s: the text of a story (stories.js, text()) with `found`, or null; talk: the state of the narrator, or null; low: the top of the screen is taken
     set(s, talk = null, low = false, last = false) {
       const b = `${s ? 1 : 0}${talk ? 1 : 0}${low ? 1 : 0}`; if (b !== body) { body = b; bar.classList.toggle('on', !!s); bar.classList.toggle('talk', !!talk); document.body.classList.toggle('sb-on', !!s && !low); document.body.classList.toggle('sb-talk', !!talk && !low); document.body.classList.toggle('sb-low', low); }
-      if (!s) { shown = ''; return; } const k = `${s.id}|${s.name}|${s.found}|${last}`; if (k !== shown) { shown = k; sign(disc, s); disc.classList.toggle('ok', !!s.found); put(title, s.name); const long = s.name.length > 17; title.classList.toggle('two', long); put(sub, s.sub || ''); sub.style.display = s.sub && !long ? '' : 'none'; put(read, `📖 ${t('sto.read')}${key('B')}`); put(hear, `🔊 ${t('sto.listen')}${key('V')}`); put(more, t('sto.more')); more.style.display = last ? '' : 'none'; for (const [e, l] of [[hold, 'sto.pause'], [stop, 'sto.stop'], [hide, 'sto.hide']]) e.setAttribute('aria-label', t(l)); }
+      if (!s) { shown = ''; return; } const k = `${s.id}|${s.name}|${s.found}|${last}`; if (k !== shown) { shown = k; sign(disc, s); disc.classList.toggle('ok', !!s.found); put(title, s.name); const long = s.name.length > 15; title.classList.toggle('two', long); put(sub, s.sub || ''); sub.style.display = s.sub && !long ? '' : 'none'; put(read, `📖 ${t('sto.read')}${key('B')}`); put(hear, `🔊 ${t('sto.listen')}${key('V')}`); put(more, t('sto.more')); more.style.display = last ? '' : 'none'; for (const [e, l] of [[hold, 'sto.pause'], [stop, 'sto.stop'], [hide, 'sto.hide']]) e.setAttribute('aria-label', t(l)); }
       if (talk) { put(line, talk.lines[talk.line] || ''); put(hold, talk.paused ? '▶' : '❚❚'); fill.style.width = `${Math.round((talk.line + 1) / talk.lines.length * 100)}%`; }
     },
   };

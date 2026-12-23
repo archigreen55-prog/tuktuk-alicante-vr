@@ -1,4 +1,4 @@
-// The stories of the town (0.58.0): what can be read about or listened to, where it stands, what he is beside and what he has tapped. No DOM and no three.js
+// The stories of the town (0.59.0): what can be read about or listened to, where it stands, what he is beside and what he has tapped. No DOM and no three.js
 // here: tools/test-stories.mjs runs this file in Node.
 //   data/stories.json      the texts (statues, houses, streets, what is inside the basilica), the copy of TukTuk OS (tools/sync-stories.mjs)
 //   data/stories-map.json  where each of them is in the game: a monument (its name in src/city/real/monuments.js), houses (ids of OpenStreetMap), a point, a
@@ -50,7 +50,7 @@ const HEIGHT = { statue: 3.2, church: 14, house: 14, square: 1.5, street: 1.5 };
 export class Stories {
   // data, map: the two files; spec: data/tour.json with TukTuk OS merged in; places: city.tour.places; monuments: [{ name, x, z, r }]; H(x, z): the ground
   constructor({ data, map, spec = null, places = {}, buildings = [], monuments = [], H = () => 0 }) {
-    this.sight = new Sight(buildings); this.list = []; this.byId = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
+    this.sight = new Sight(buildings); this.list = []; this.byId = new Map(); this.byPicture = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
     const houses = new Map(buildings.map((b) => [b.id, b])), stones = new Map(monuments.map((m) => [m.name, m])); this.missing = [];
     const add = (id, m, rest) => {
       const s = { id, kind: m.kind || rest.kind || 'house', group: rest.group || m.group || 'sights', icon: rest.icon || m.icon || '', room: m.room || null, h: m.h || 0, r: m.r || 0, spots: [], houses: [], ...rest };
@@ -65,10 +65,32 @@ export class Stories {
     };
     for (const [id, m] of Object.entries((map && map.places) || {})) {   // the places of TukTuk OS: their own texts, the first point is the stop of the tour
       const p = places[id], o = spec && spec.places && spec.places[id]; if (!p || !p.p || !o || !(o.fact || (o.long && o.long.length))) continue;
-      add(id, { ...m, ...(m.osm || m.monument || m.monuments || m.p || m.line ? {} : { p: p.p }) }, { group: m.group || 'sights', kind: m.kind || 'house', icon: m.icon || '📍', place: id });
+      add(id, { ...m, ...(m.osm || m.monument || m.monuments || m.p || m.line ? {} : { p: p.p }) }, { group: m.group || 'sights', kind: m.kind || 'house', icon: m.icon || '📍', place: id, name: m.name || null, album: m.album || null, halt: m.halt || p.p });
     }
-    for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (m) add(t.id, m, { group: t.group, kind: t.kind, icon: t.icon }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
+    for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (!m && map && map.places && map.places[t.id]) continue; if (m) add(t.id, m, { group: t.group, kind: t.kind || m.kind, icon: t.icon, picture: m.picture || null }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
+    for (const s of this.list) if (s.picture) this.byPicture.set(s.picture, s.id);
   }
+  // a place on the road from which the thing is seen well: for a place of TukTuk OS beside the stop of its tour, for the others about 18 m before it, with no house in
+  // between: [x, z, heading] or null. fits(x, z, heading): the tuk-tuk can stand there
+  stop(id, roads, fits = () => true, far = 110) {
+    let s = this.byId.get(this.of(id)); if (s && s.room) s = this.outside(s); if (!s) return null; const [x, z] = s.at, from = s.halt, all = [];
+    for (const r of roads) {
+      if (/foot|steps|cycle|path|pedestrian|busway/.test(r.k)) continue; const p = r.p;
+      for (let i = 2; i < p.length; i += 2) {
+        const ax = p[i - 2], az = p[i - 1], dx = p[i] - ax, dz = p[i + 1] - az, l = Math.hypot(dx, dz); if (l < 2 || Math.min(Math.hypot(ax - x, az - z), Math.hypot(p[i] - x, p[i + 1] - z)) > far + l) continue;
+        for (let a = 1; a < l; a += 3) { const px = ax + dx * a / l, pz = az + dz * a / l, d = Math.hypot(px - x, pz - z); if (d > far) continue; for (const k of [1, -1]) { const ux = dx / l * k, uz = dz / l * k, c = ((x - px) * ux + (z - pz) * uz) / (d || 1); all.push([(from ? Math.hypot(px - from[0], pz - from[1]) + Math.max(0, 9 - d) * 2 : Math.abs(d - 18)) + (1 - c) * 26, px, pz, Math.atan2(-ux, -uz)]); } }
+      }
+    }
+    all.sort((a, b) => a[0] - b[0]); let n = 0, hidden = null; for (const q of all) {
+      if (++n > 400) break; if (this.sight.over(q[1], q[2]) || !fits(q[1], q[2], q[3])) continue; const dx = x - q[1], dz = z - q[2], d = Math.hypot(dx, dz); if (d < 3 || s.line || !this.sight.first([q[1], s.ground + 3, q[2]], [dx / d, 0, dz / d], d - 1.5)) return q.slice(1); hidden = hidden || q.slice(1);
+    } if (hidden) return hidden; return far < 300 ? this.stop(id, roads, fits, 400) : null;
+  }
+  // where the drawing of a place stands on the map: on its house (the point of the tour is the stop on the road)
+  middle(id) { const s = this.byId.get(this.of(id)); if (!s) return null; const b = s.houses[0]; if (!b) return s.at; let x = 0, z = 0; for (let i = 0; i < b.p.length; i += 2) { x += b.p[i]; z += b.p[i + 1]; } return [x * 2 / b.p.length, z * 2 / b.p.length]; }
+  // the building in which a thing stands
+  outside(s) { return this.list.find((q) => q.album === s.group) || null; }
+  // the story behind a place of the map: its own, or the one that has its picture
+  of(id) { return this.byId.has(id) ? id : this.byPicture.get(id) || null; }
   // where the sign of a house hangs when stories-map.json does not say (tools/place-stories.mjs writes it there): the middle of a long wall with open space in front
   front(b) {
     const p = b.p, s = area(p) > 0 ? 1 : -1; let best = -1, at = [p[0], p[1]];
@@ -76,7 +98,7 @@ export class Stories {
     return at;
   }
   // metres from (x, z) to the edge of the thing
-  distance(s, x, z) { let d = 1e9; for (const q of s.spots) d = Math.min(d, Math.max(0, Math.hypot(q.x - x, q.z - z) - q.r)); for (const b of s.houses) if (d > 0) d = Math.min(d, toOutline(b.p, x, z).d); if (s.line) for (let i = 1; i < s.line.length; i++) { const [ax, az] = s.line[i - 1], dx = s.line[i][0] - ax, dz = s.line[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); d = Math.min(d, Math.max(0, Math.hypot(ax + dx * t - x, az + dz * t - z) - (s.r || 8))); } return d; }
+  distance(s, x, z, line = true) { let d = 1e9; for (const q of s.spots) d = Math.min(d, Math.max(0, Math.hypot(q.x - x, q.z - z) - q.r)); for (const b of s.houses) if (d > 0) d = Math.min(d, toOutline(b.p, x, z).d); if (s.line && line) for (let i = 1; i < s.line.length; i++) { const [ax, az] = s.line[i - 1], dx = s.line[i][0] - ax, dz = s.line[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); d = Math.min(d, Math.max(0, Math.hypot(ax + dx * t - x, az + dz * t - z) - (s.r || 8))); } return d; }
   // what he is beside. me: { x, z, dir: the way he looks (0 = -z), room, e, v }, range: metres, was: the story offered before (it stays until another is clearly nearer)
   near(me, range, was = null) {
     let best = null, score = 1e9;
@@ -85,7 +107,7 @@ export class Stories {
       if (s.room) { d = Math.max(0, Math.hypot(s.e - me.e, s.v - me.v) - s.w * 0.5); to = Math.atan2(s.e - me.e, s.v - me.v); }   // in the room 0 looks along v
       else { if (!s.line && (Math.abs(s.at[0] - me.x) > range + 90 || Math.abs(s.at[1] - me.z) > range + 90)) continue; d = this.distance(s, me.x, me.z); to = Math.atan2(-(s.at[0] - me.x), -(s.at[1] - me.z)); }
       if (d > range * (s === was ? 1.25 : 1)) continue; const turn = Math.abs(Math.atan2(Math.sin(to - me.dir), Math.cos(to - me.dir)));
-      const q = d + (d < 1 ? 0 : turn / Math.PI * range * 0.5) + (s.houses.length && !s.spots.length ? 3 : 0) + (s.kind === 'square' || s.kind === 'street' ? 10 : 0) - (s === was ? 2.5 : 0); if (q < score) { score = q; best = s; }   // a statue before the house behind it, a house before the square
+      const q = d + (d < 1 ? 0 : turn / Math.PI * range * 0.5) + (s.houses.length && !s.spots.length ? 3 : 0) + (s.kind === 'square' || s.kind === 'street' || (s.line && this.distance(s, me.x, me.z, false) > d) ? 10 : 0) - (s === was ? 2.5 : 0); if (q < score) { score = q; best = s; }   // a statue before the house behind it, a house before the square
     }
     return best;
   }
@@ -108,9 +130,9 @@ export class Stories {
   }
   // the text in a language, ready for the card and for the voice
   text(id, lang, places = null) {
-    const s = this.byId.get(id); if (!s) return null; const name = (x) => String(x || '');
-    if (s.place) { const p = places && places[s.place]; if (!p) return null; const c = this.clip(id, lang), say = c ? c.lines : sentences(p.fact); return { id, story: s, name: name(p.title), title: name(p.title), sub: '', fact: p.fact, long: p.long || [], questions: p.questions || [], sources: p.sources || [], photo: p.photo || null, icon: p.icon || '', sign: s.icon, zone: p.zone, say, clip: c }; }
-    const t = this.texts.get(id), l = t[lang] || t.uk; return { id, story: s, name: l.name || l.title, title: l.title, sub: [t.by, t.year].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: [], sources: t.sources || [], photo: t.photo || null, icon: '', sign: s.icon, say: l.short, clip: null };
+    const s = this.byId.get(id); if (!s) return null; const q = this.texts.get(id), p = (places && places[s.place || s.picture]) || null, c = this.clip(id, lang), name = s.name && (s.name[lang] || s.name.uk);
+    if (!q) { if (!p) return null; const say = c ? c.lines : sentences(p.fact); return { id, story: s, name: name || p.title, title: p.title, sub: '', fact: p.fact, long: p.long || [], questions: p.questions || [], sources: p.sources || [], photo: p.photo || null, icon: p.icon || '', sign: s.icon, say, clip: c }; }   // a place of TukTuk OS that is not in stories.json
+    const l = q[lang] || q.uk; return { id, story: s, name: l.name || name || l.title, title: l.title, sub: [q.by, q.year].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: l.questions || [], sources: q.sources || [], photo: q.photo || (s.place && p && p.photo) || null, icon: (p && p.icon) || '', sign: s.icon, say: c ? c.lines : l.short, spoken: c ? null : l.say || null, clip: c };
   }
   clip(id, lang) { const c = this.clips && this.clips[id] && this.clips[id][lang]; return c || null; }
   // the stories of a group in the order of the file

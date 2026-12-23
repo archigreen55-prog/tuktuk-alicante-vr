@@ -29,6 +29,16 @@ export function mergePlaces(spec, os, en, arc) {
   return spec;
 }
 
+// The texts of data/stories.json (one source for the game, the site and the audio guide, 0.59.0) for the places of TukTuk OS: they take the place of the texts above. Returns spec.
+export function applyStories(spec, data) {
+  for (const s of (data && data.stories) || []) {
+    const p = s.place && spec && spec.places && spec.places[s.place]; if (!p || !s.uk) continue; const say = (l) => (l.short || []).join(' ');
+    p.fact = say(s.uk); if (s.uk.long) p.long = s.uk.long; if (s.uk.questions) p.questions = s.uk.questions; if (s.sources && s.sources.length) p.sources = s.sources;
+    if (s.en) { p.fact_en = say(s.en); if (s.en.long && s.en.long.length) p.long_en = s.en.long; if (s.en.questions) p.questions_en = s.en.questions; }
+  }
+  return spec;
+}
+
 // { placeId: one line } in the given language (English falls back to Ukrainian), for Crazy Tuk
 export function arcadeLines(spec, lang) {
   const out = {};

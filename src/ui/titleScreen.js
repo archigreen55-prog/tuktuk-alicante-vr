@@ -186,7 +186,7 @@ export function createTitleScreen({ root, api, isPhone }) {
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
     raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garageLine();
     freeTxt.textContent = '🌴 ' + t('title.free'); freeSub.textContent = t('title.freeSub');
-    goOn.textContent = '▶ ' + t('title.resume');
+    goOn.textContent = '▶ ' + (api.resumeLabel ? api.resumeLabel() : t('title.resume'));
     town.textContent = '🌍 ' + t('town.title'); friends.textContent = '👥 ' + t('title.friends');
     rotate.textContent = t('title.rotate');
     setBtn.textContent = t('title.settings'); helpBtn.textContent = t('title.help');

@@ -1,4 +1,4 @@
-// The stories of the town in the ride (0.58.0): offers the story of what he is beside, finds what his finger is on, opens the card or reads aloud, and keeps
+// The stories of the town in the ride (0.59.0): offers the story of what he is beside, finds what his finger is on, opens the card or reads aloud, and keeps
 // what he has found. The things and their places: stories.js; the line on the screen and the album: ui/storyUi.js; the signs in the city: storyMarks.js; the
 // voice: audio/narrator.js; the card: ui/placeDetail.js. Nothing here stops the ride except the card and the album.
 import * as THREE from 'three';
@@ -37,9 +37,9 @@ export function createStoryBook(g) {
   // part: false the short text, true the long one, 'all' both (the card); a recording holds the short text only
   function listen(id, part = false) {
     const q = text(id); if (!q) return; after = null; heardLong = !!part; cur = id; if (how !== 'near') { how = 'tap'; until = time + KEEP; } const rest = part ? [...q.long, q.look, q.legend].filter(Boolean).flatMap(sentences) : [], clip = part === true ? null : q.clip; follow = clip && part ? { id, lines: rest } : null;
-    talker.play({ id, lang: getLang(), lines: part === true ? rest : clip || !part ? q.say : [...q.say, ...rest], clip }); g.buzz(12);
+    talker.play({ id, lang: getLang(), lines: part === true ? rest : clip || !part ? q.say : [...q.say, ...rest], clip, spoken: part === true ? null : q.spoken }); g.buzz(12);
   }
-  function read(id) { const q = text(id); if (!q) return; if (talker.on && talker.id !== id) talker.stop(); g.page(q); find(id); }
+  function read(place) { const id = S && S.of(place), q = id && text(id); if (!q) return; if (talker.on && talker.id !== id) talker.stop(); g.page(q); find(id); }
   // the neighbours of a story in its group, for the arrows of the card
   function step(id, d) { const s = S.byId.get(id), all = S.group(s.group), q = all[(all.indexOf(s) + d + all.length) % all.length]; return q && q !== s ? q.id : null; }
 
@@ -73,7 +73,7 @@ export function createStoryBook(g) {
       const far = room ? SIGNS.room : foot ? SIGNS.foot : SIGNS.drive, list = []; if (loadSetting('stories.marks', true) !== false && !s.quiet) for (const q of S.list) { if ((q.room || null) !== (who.room || null)) continue; const dx = q.room ? q.e - who.e : q.at[0] - who.x, dz = q.room ? q.v - who.v : q.at[1] - who.z, d = Math.hypot(dx, dz); if (d > far) continue; const to = q.room ? Math.atan2(dx, dz) : Math.atan2(-dx, -dz); if (q.id === cur || d < 6 || Math.cos(to - who.dir) > 0.1) list.push([q.id === cur ? -1 : d, q]); }
       signs = list.sort((a, b) => a[0] - b[0]).slice(0, 6).map((x) => x[1]); draw();
     } else if (fresh) draw();
-    marks.update(dt, g.camera, signs.map((q) => { const place = q.place && (g.spec() || {}).places[q.place], o = { id: q.id, sign: q.icon, img: place ? iconOf(place) : null, found: found.has(q.id) }; if (q.room) { const at = room.made.at(q.e, q.v), y = room.made.y, hi = y + q.y + q.h + 0.15; q.mark = [at[0], lift(q, dt, at, hi, Math.min(hi, y + 1.7)), at[1]]; return { ...o, x: at[0], y: q.mark[1], z: at[1], d: 6 }; } return { ...o, x: q.at[0], y: lift(q, dt), z: q.at[1], d: Math.hypot(q.at[0] - me().x, q.at[1] - me().z) }; }), cur, room ? 1 : 0);
+    marks.update(dt, g.camera, signs.map((q) => { const place = (q.place || q.picture) && (g.spec() || {}).places[q.place || q.picture], o = { id: q.id, sign: q.icon, img: place && place.icon ? iconOf(place) : null, found: found.has(q.id) }; if (q.room) { const at = room.made.at(q.e, q.v), y = room.made.y, hi = y + q.y + q.h + 0.15; q.mark = [at[0], lift(q, dt, at, hi, Math.min(hi, y + 1.7)), at[1]]; return { ...o, x: at[0], y: q.mark[1], z: at[1], d: 6 }; } return { ...o, x: q.at[0], y: lift(q, dt), z: q.at[1], d: Math.hypot(q.at[0] - me().x, q.at[1] - me().z) }; }), cur, room ? 1 : 0);
   }
   let told = null;
   function album(group = null) {
@@ -83,11 +83,12 @@ export function createStoryBook(g) {
   addEventListener('tuktuk-lang', () => { talker.stop(); draw(); });
   return {
     ready, tap, frame, read, listen, album, step, ui, found, talker, card,
-    get data() { return S; }, get near() { return nowNear; }, get current() { return talker.id || cur; }, text: (id) => (S ? text(id) : null),
+    get data() { return S; }, get texts() { return S && { stories: [...S.texts.values()] }; }, get near() { return nowNear; }, get current() { return talker.id || cur; }, text: (id) => (S && S.of(id) ? text(S.of(id)) : null),
     key(code) { const id = talker.id || cur; if (code === 'KeyV' && talker.on) { talker.stop(); return true; } if (!id) return false; if (code === 'KeyB') read(id); else if (code === 'KeyV') listen(id); else return false; return true; },
     hold() { talker.pause(); }, stop() { talker.stop(); }, seen: find,
-    offer(id) { if (!S || !S.byId.has(id)) return false; cur = id; how = 'tap'; until = time + KEEP * 2; left = null; draw(); return true; },
+    offer(id) { if (!S || !S.of(id)) return false; let s = S.byId.get(S.of(id)); if (s.room && !room) s = S.outside(s); if (!s) return false; cur = s.id; how = 'tap'; until = time + KEEP * 2; left = null; draw(); return true; },
+    stop: (id, fits) => (S ? S.stop(id, g.city.roads, fits) : null), middle: (id) => (S ? S.middle(id) : null),
     // the pins of the full map: { id, x, z, sign, icon, found, title }
-    pins: () => (S ? S.list.filter((s) => !s.room && !s.place).map((s) => ({ id: s.id, x: s.at[0], z: s.at[1], sign: s.icon, found: found.has(s.id), title: text(s.id).name })) : []),
+    pins: () => (S ? S.list.filter((s) => !s.room && !s.place && !(s.picture && ((g.spec() || {}).places[s.picture] || {}).icon)).map((s) => ({ id: s.id, x: s.at[0], z: s.at[1], sign: s.icon, found: found.has(s.id), title: text(s.id).name })) : []),
   };
 }

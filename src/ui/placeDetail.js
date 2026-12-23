@@ -1,13 +1,13 @@
 // The full description of a place (0.20.2, "Read more" on the card of a stop of the Real tour): the photo with its author and licence, the short and the
 // long text of TukTuk OS, the guests' questions and the sources. The game stands still while it is open (like the full map). Close: the button, a tap
 // beside the card, Esc, or the Back button of the phone. Texts come in the language of the interface (main.js localizedSpec).
-// 0.56.0: the same card for every story of the town (src/game/storyBook.js): it can be read aloud with the sentence marked, has what to look for and the
+// 0.59.0: the same card for every story of the town (src/game/storyBook.js): it can be read aloud with the sentence marked, has what to look for and the
 // legend apart from the facts, and leads to the neighbours of its group and to the map.
 import { t } from '../i18n.js';
 import { sentences } from '../game/stories.js';
 
 const CSS = /* css */ `
-.pd-layer { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
+.pd-layer { position: fixed; inset: 0; z-index: 97; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
 .pd-layer.open { display: flex; }
 .pd-card { position: relative; width: min(96vw, 940px); max-height: 94vh; box-sizing: border-box; display: flex; gap: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(15, 26, 40, .97); box-shadow: 0 10px 40px rgba(0, 0, 0, .55); overflow: hidden; }
 .pd-photo { flex: 0 0 38%; display: flex; flex-direction: column; gap: 6px; align-self: flex-start; }
@@ -27,6 +27,7 @@ const CSS = /* css */ `
 .pd-box { margin: 4px 0 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, .07); border-left: 4px solid #7cc4ff; } .pd-box.legend { border-left-color: #c99bff; } .pd-text .pd-box b { display: block; margin-bottom: 2px; font-size: 13px; color: #9fd3ff; } .pd-text .pd-box.legend b { color: #d9bdff; } .pd-text .pd-box p { margin: 0; }
 .pd-hear { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 2px solid #ffd166; border-radius: 12px; background: none; color: #ffd166; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
 .pd-foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; } .pd-foot button { flex: 1 1 30%; min-width: 0; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .3); background: none; color: #fff; font: 700 14px/1.15 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; overflow: hidden; text-overflow: ellipsis; }
+.pd-foot button.go { border-color: #ffd166; color: #ffd166; }
 .pd-close { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: #ffd166; color: #222; cursor: pointer; touch-action: manipulation; }
 @media (max-height: 460px) and (orientation: landscape) { .pd-card { padding: 10px 12px; gap: 12px; } .pd-photo { flex-basis: 34%; } .pd-text h2 { font-size: 18px; } .pd-text p { font-size: 14px; margin-bottom: 7px; } .pd-close, .pd-hear { min-height: 40px; padding: 6px 12px; } }
 @media (orientation: portrait) { .pd-card { flex-direction: column; overflow-y: auto; } .pd-photo { flex-basis: auto; align-self: stretch; } .pd-text { overflow: visible; max-height: none; } }
@@ -45,15 +46,15 @@ export function photoCreditHtml(photo) {
 export const photoCreditText = (photo) => (photo && photo.credit && photo.credit.author ? t('place.photoBy', { a: photo.credit.author, l: photo.credit.license }) : '');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// book(): the story book, or null while it loads; onMap(x, z): shows a point on the full map
-export function createPlaceDetail({ setPaused, book = () => null, onMap = null }) {
+// book(): the story book, or null while it loads; onMap(x, z, id): shows a story on the full map; canGo(story): he may be taken there now, onGo(id): takes him
+export function createPlaceDetail({ setPaused, book = () => null, onMap = null, canGo = () => false, onGo = null }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const layer = el('div', 'pd-layer', null, document.body), card = el('div', 'pd-card', null, layer);
   const flashEl = el('div', 'pd-flash', null, document.body);
   const closeBtn = document.createElement('button'); closeBtn.className = 'pd-close'; closeBtn.id = 'placeClose';
   const hear = document.createElement('button'); hear.className = 'pd-hear'; hear.id = 'placeHear'; let spans = [];
   const photoBox = el('div', 'pd-photo', null, card), text = el('div', 'pd-text', null, card);
-  let open = false, pushed = false, ignorePop = false;
+  let open = false, pushed = false, ignorePop = false, since = 0;
 
   // a paragraph by sentences: the one that is being read is marked
   const say = (cls, body, parent) => { const p = el('p', cls, null, parent); for (const q of sentences(body)) { spans.push(el('span', null, q, p)); p.append(' '); } return p; };
@@ -79,7 +80,8 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null }
     }
     if (story) {
       const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.name || q.title}` : `${q.name || q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
-      to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t('sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1]); }); } to(B.step(pl.id, 1), 1);
+      to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t('sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1], pl.id); }); } if (story.album) { const b = el('button', null, `⛪ ${t('sto.inside')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); B.album(story.album); }); } to(B.step(pl.id, 1), 1);
+      if (onGo && canGo(story)) { const b = el('button', 'go', `🛺 ${t('sto.go2')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onGo(pl.id); }); }
     }
     voice(); text.scrollTop = 0;
   }
@@ -95,13 +97,15 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null }
     if (pushed && !fromPop) { pushed = false; ignorePop = true; setTimeout(() => { ignorePop = false; }, 600); try { history.back(); } catch (_) { ignorePop = false; } } else pushed = false;
   }
   closeBtn.addEventListener('click', () => doClose(false));
+  // a tap on the map opens the card before the click of the same finger comes: that click must not press what has just appeared under it
+  layer.addEventListener('click', (e) => { if (performance.now() - since < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
   layer.addEventListener('click', (e) => { if (e.target === layer) doClose(false); });
   // registered before the phone menu's popstate handler (created later), like the full map's: the Back button closes this first
   addEventListener('popstate', (e) => {
     if (ignorePop) { ignorePop = false; e.stopImmediatePropagation(); return; }
     if (open) { pushed = false; doClose(true); e.stopImmediatePropagation(); }
   });
-  addEventListener('keydown', (e) => { if (open && e.code === 'Escape') { doClose(false); e.preventDefault(); } });
+  addEventListener('keydown', (e) => { if (open && e.code === 'Escape') { doClose(false); e.preventDefault(); e.stopImmediatePropagation(); } });   // and no pause menu
   addEventListener('tuktuk-lang', () => { if (open && api.place) fill(api.place); });
   const api = {
     place: null, voice,
@@ -109,7 +113,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null }
     show(pl) { if (!pl) return; if (!open) { api.open(pl); return; } api.place = pl; fill(pl); const B = book(); if (B) B.seen(pl.id); },
     open(pl) {
       if (open || !pl) return;
-      api.place = pl; fill(pl); open = true; layer.classList.add('open'); setPaused(true);
+      api.place = pl; fill(pl); open = true; since = performance.now(); layer.classList.add('open'); setPaused(true);
       try { history.pushState({ placeDetail: true }, ''); pushed = true; } catch (_) { pushed = false; }
     },
     close: () => doClose(false),
