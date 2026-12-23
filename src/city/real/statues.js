@@ -75,20 +75,24 @@ function despertar(q) {
   for (let i = from; i < c.length; i += 3) { const y = p[i + 1] - O[1], a = Math.atan2(p[i + 2] - O[2], p[i] - O[0]), w = Math.sin(a * 9 + Math.sin(y * 2.3) * 1.4) * 0.5 + Math.sin(a * 23 + y * 1.7) * 0.3 + Math.sin(y * 7 + a * 3) * 0.2, m = Math.min(1, Math.max(0, 0.75 - y * 0.24 + w * 0.42)); c[i] *= A.r + (B.r - A.r) * m; c[i + 1] *= A.g + (B.g - A.g) * m; c[i + 2] *= A.b + (B.b - A.b) * m; }
 }
 
-// the fallen of the Air Force: a rough block and a pale pillar, a dark sail, the winged crest and three airmen behind the hedge
-function airmen(q) {
-  const LIGHT = col('#f0dcc4', 1.02), ROUGH = col('#e3c8a4', 0.98), DARK = col('#5b5c52', 0.8), n = Array(4).fill([q.c, 0, q.s]), m = Array(4).fill([-q.c, 0, -q.s]);
-  q.box('stone', -1.6, 1.0, -1.6, 1.9, -0.3, 0.5, ROUGH); q.box('trim', -0.9, 0.7, -1.0, 1.0, 0.5, 1.2, LIGHT); q.box('stone', -1.3, -0.4, -1.3, -0.6, 0.5, 3.1, ROUGH, 0.06); q.box('stone', -1.2, -0.4, 0.05, 0.75, 0.5, 5.0, ROUGH, 0.05);
-  q.box('trim', -1.35, -0.45, -0.72, 0.1, 0.5, 3.4, LIGHT, 0, 0.0); q.box('trim', -1.35, -0.45, -0.72, 0.1, 3.4, 4.0, LIGHT, 0.1, 0.14); q.box('trim', -1.25, -0.55, -0.58, -0.04, 4.0, 9.0, LIGHT, 0.03);
-  for (const [x, w] of [[0.12, n], [0.04, m]]) q.k.quad('vertex', [q.P(x, 2.9, 0.3), q.P(x, 4.6, 1.5), q.P(x, 8.0, 0.75), q.P(x, 5.2, 0.42)], w, [0, 0, 1, 0, 1, 1, 0, 1], DARK); q.turn3('vertex', 0.08, 0.36, 2.6, [[0.1, 0], [0.16, 0.12], [0.06, 0.3]], 8, DARK);
-  // the crest: a shield between two wings, laurel to its side
-  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) q.k.quad('vertex', [q.P(0.75, 2.3 + i * 0.1, 0.4 + s * 0.1), q.P(0.7, 2.25 + i * 0.16, 0.4 + s * (0.75 + i * 0.12)), q.P(0.66, 2.42 + i * 0.16, 0.4 + s * (0.85 + i * 0.13)), q.P(0.75, 2.42 + i * 0.1, 0.4 + s * 0.1)], n, [0, 0, 1, 0, 1, 1, 0, 1], i % 2 ? BRONZE : DARK);
-  q.k.quad('vertex', [q.P(0.75, 1.2, 0.25), q.P(0.75, 1.2, 0.55), q.P(0.8, 2.45, 1.0), q.P(0.8, 2.45, -0.2)], n, [0, 0, 1, 0, 1, 1, 0, 1], DARK); q.turn3('vertex', 0.8, 0.4, 2.35, [[0.02, -0.16], [0.14, 0], [0.02, 0.16]], 8, BRONZE); q.box('vertex', 0.45, 0.62, 1.05, 1.7, 1.2, 3.1, DARK, 0.03, 0.22);
-  for (const [x, s, t] of [[1.5, -0.35, 0.1], [1.35, 1.55, 0.35], [1.0, 2.25, 0.6]]) q.person('vertex', x, 0, s, t, 1.12, BRONZE, { jacket: 1, arms: [[[0.03, 1.15, 0.27], [0.16, 0.95, 0.2]], [[-0.02, 1.15, -0.27], [0.08, 0.9, -0.27]]], ...(s > 0 ? { hat: 1 } : {}) });
+// the Nativity (association of crib makers, 1984) on the boulevard of Óscar Esplà: a frame of ochre bronze with a comet and a ribbon, the family inside, on a block of washed concrete.
+// After open photos (Wikimedia Commons: Varondán); the place is read off the photos (the bank and the arcade behind it), to some twenty metres
+function nativity(q) {
+  const G = col('#b08a45', 1.05), L = col('#c9a667', 1.05), U = (px, py, d = 0) => [d, 1.2 + (1290 - py) / 522, -(px - 627) / 522], line = (P, r, c, d = 0) => { const n = q.k.lite ? 1 : 5, out = []; for (let i = 0; i < P.length - 1; i++) { const [a, b, e, f] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]]; for (let j = 0; j < n; j++) { const t = j / n; out.push([0, 1].map((k) => 0.5 * (2 * b[k] + (e[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * e[k] - f[k]) * t * t + (3 * b[k] - a[k] - 3 * e[k] + f[k]) * t ** 3))); } } out.push(P[P.length - 1]);
+    for (let i = 1; i < out.length; i++) { const t = (i - 0.5) / (out.length - 1), over = (u, v) => [u[0] + (u[0] - v[0]) * 0.12, u[1] + (u[1] - v[1]) * 0.12]; rod(q, U(...over(out[i - 1], out[i]), d), U(...over(out[i], out[i - 1]), d), r * (0.8 + 0.45 * t), c, 'vertex', 8); } };
+  q.square('trim', 0.4, -0.2, 0.18, GREY); q.square('trim', 0.46, 0.18, 1.2, col('#c8b9a0', 0.95), 0.01); q.box('vertex', 0.455, 0.48, -0.28, 0.28, 0.55, 1.03, G);
+  for (const m of [1, -1]) { q.box('vertex', -0.14, 0.02, m * 0.215 - 0.068, m * 0.215 + 0.068, 1.2, 3.0, G); q.box('vertex', -0.14, 0.02, m * 0.13 - 0.05, m * 0.13 + 0.05, 2.78, 3.0, G); } q.box('vertex', -0.14, 0.02, -0.283, 0.283, 2.86, 3.0, G);
+  for (const [w, y0, y1, d] of [[0.055, 2.55, 3.36, 0.03], [0.034, 2.55, 3.46, 0.045], [0.014, 2.5, 3.58, 0.06]]) q.box('vertex', -0.02, d, -w, w, y0, y1, L);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.2832 + 1.5708, b = (h) => [0.05, 2.43 + Math.sin(a + h) * 0.045, Math.cos(a + h) * 0.045], t = [0.05, 2.43 + Math.sin(a) * (i === 3 ? 0.2 : 0.14), Math.cos(a) * 0.14]; sheet(q, [b(-0.6), t, t, b(0.6)], [1, 0, 0], L); }
+  for (let i = 0; i < 8; i++) { const f = (j) => { const t = j / 4 - 1; return [0.09 - 0.04 * t * t, 2.62 + 0.08 * t * t, t * 0.34]; }, a = f(i), b = f(i + 1); sheet(q, [[a[0], a[1], a[2]], [b[0], b[1], b[2]], [b[0], b[1] + 0.11, b[2]], [a[0], a[1] + 0.11, a[2]]], [1, 0, 0], L); }
+  const ball = (px, py, r, d) => { const [x, y, z] = U(px, py, d); q.turn3('vertex', x, z, y, [[0, -r * 1.2], [r * 0.8, -r * 0.75], [r, 0], [r * 0.8, r * 0.75], [0, r * 1.15]], 8, L); };
+  ball(604, 855, 0.055, 0.1); line([[600, 895], [560, 930], [540, 1010], [548, 1090], [545, 1170], [505, 1285]], 0.048, L, 0.1); line([[610, 895], [622, 960], [600, 1010]], 0.04, L, 0.09); line([[545, 1060], [580, 1090]], 0.035, L, 0.13); line([[545, 1190], [600, 1260], [660, 1292]], 0.04, L, 0.1);
+  ball(642, 988, 0.052, 0.13); line([[655, 965], [695, 1020], [722, 1100], [715, 1170], [660, 1130]], 0.05, L, 0.1); line([[715, 1170], [680, 1220], [720, 1290]], 0.045, L, 0.1); line([[655, 1130], [605, 1170], [585, 1240]], 0.03, L, 0.12);
+  ball(600, 1048, 0.034, 0.17); line([[605, 1070], [635, 1105]], 0.042, L, 0.16); line([[610, 1070], [632, 1030]], 0.015, L, 0.17); line([[598, 1075], [570, 1088]], 0.015, L, 0.17);
 }
 
 export const STATUES = [
   ['quijano', 146, -632, 1.2, quijano, 4.2], ['frog', 158, -625, 2.4, frog, 0.7], ['chapi', 41.3, -38.6, 1.19, chapi, 1], ['arniches', -52, 497, 0.8, arniches, 1.1], ['balmis', -117, 293, 2.2, balmis, 0.6], ['barrejon', -205, 243, 1.3, barrejon, 1.1],
   ['pieds noirs', 6.4, 439, 2.4, pieds, 1.9], ['heroes', -449, -791, 0.6, heroes, 1.5], ['knights', 558, -316, 0.6, knights, 2.3], ['archer', 555, -353, 0.4, archer, 0.9], ['lancer', 545, -338, 0.3, lancer, 0.9], ['cannon', 535, -376, -0.9, cannon, 1.2],
-  ['caidos aire', 519.6, 166.6, 1.5, airmen, 1.9], ['sempere', -738, 277, 0, sempere, 10.2], ['25 de mayo', -26, -319, 1.5708, may25, 0], ['despertar', 840, -101, 0.65, despertar, 1],
+  ['sempere', -738, 277, 0, sempere, 10.2], ['25 de mayo', -26, -319, 1.5708, may25, 0], ['despertar', 840, -101, 0.65, despertar, 1], ['natividad', -738.4, 353, -0.19, nativity, 0.6],
 ];

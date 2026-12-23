@@ -369,3 +369,15 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - The bulls on Plaza de España: no palms inside the fence (three points of the map stood there), bars in the fence.
 - Fixed: a dark strip 100 m long in the sky from the roof of Teatro Arniches (0.79.0).
 - Load at q=low: the boulevard 309 thousand triangles (was 257), the roundabout 309 (was 293). Not measured on a phone.
+
+### After 0.80.0: the monument to the Nativity
+
+- `statues.js`, `nativity`: by «Monumento a la Natividad en Alicante» and its 01–03 (Wikimedia Commons, Varondán, CC BY-SA 4.0). It stands on the boulevard of Óscar Esplà; the place is worked out from the paving, the railing and the bank sign on the photos, so it may be some twenty metres off. The words on the ribbon and the plate are left out.
+
+### 0.81.0: the two bronzes of Puerta del Mar
+
+- `portStatues.js`, `guardian`: «Santos Ángeles Custodios» (Juan José Quirós Illán, 2022): the angel, the girl in the dress of a bellea, the block of red marble. It stood in the wrong place (571, 162) and was another figure; now (562.5, 177), measured from open street photos (Panoramax, January 2026): the striped tower stands behind it on the left, the castle on the right. The figures are by eye after the photos of the unveiling (alicante.es, only looked at, not used). A guess: the back of the wings.
+- `portStatues.js`, `conscripts`: OpenStreetMap calls `node/13610250128` a memorial to the fallen of the Air Force. It is «Al Soldado de Reemplazo» (Martín de Vidales, 2001): a sailor, a soldier and an airman, behind them the eagle with the sword, the sail and the wings with the crown, the signs of the three forces. By «Puerta del Mar, Alicante 04» (Varondán, CC BY-SA 4.0); place, turn and height of the pillar agree with an open street photo from the west. The key in `MONUMENTS` stays `caidos aire`. A guess: the back, and everything below the hedge. The two inscribed stones on the lawn are not drawn.
+- `puertaMar.js`: six small sago palms in the bed behind the angel.
+- `monuments.js`: a monument can say how near one must be to see it in full (`share`); these two 25 and 27 m at q=low, 47 and 51 m otherwise.
+- Load at q=low: on the square 689 thousand triangles (was 665), beside the angel 344 (was 323), beside the soldiers 435 to 448 (was 398). Building the two takes about 90 ms here. Not measured on a phone.
