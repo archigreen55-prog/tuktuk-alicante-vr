@@ -82,19 +82,20 @@ function drawn(name, aniso) {
 // Photo sets: the mean colour of the photo (linear) and the one wanted on the street; the ratio becomes the material colour
 export const PHOTO = {
   asphalt: [[0.241, 0.225, 0.213], [0.085, 0.083, 0.082]], plaster: [[0.414, 0.373, 0.358], [0.74, 0.73, 0.7]], brick: [[0.248, 0.154, 0.093], [0.44, 0.27, 0.17]],
-  paving: [[0.218, 0.178, 0.134], [0.45, 0.4, 0.34]], stone: [[0.409, 0.384, 0.36], [0.58, 0.51, 0.41]], bark: [[0.051, 0.033, 0.02], [0.8, 0.8, 0.8]], palmbark: [[0.344, 0.288, 0.228], [0.95, 0.95, 0.95]],
+  paving: [[0.218, 0.178, 0.134], [0.45, 0.4, 0.34]], stone: [[0.409, 0.384, 0.36], [0.58, 0.51, 0.41]], bark: [[0.051, 0.033, 0.02], [0.8, 0.8, 0.8]],
 };
-// photo set (color.jpg, normal.jpg, rough.jpg) or the drawn stand-in
-export async function surfaceSet(name, aniso) {
+// photo set (color.webp, normal.jpg, rough.jpg) or the drawn stand-in. flat (phones): the materials there have no relief, so only the colour is
+// downloaded; the sea of a phone takes its waves from a small copy of the plaster relief (wave.webp)
+export async function surfaceSet(name, aniso, flat = false) {
   if (!PHOTO[name]) return drawn(name, aniso);
-  const load = async (f, srgb) => { const t = await new THREE.TextureLoader().loadAsync(`assets/real/${name}/${f}.jpg`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; };
-  try { const [map, normalMap, roughnessMap] = await Promise.all([load('color', true), load('normal'), load('rough')]); const [mean, want] = PHOTO[name]; return { map, normalMap, roughnessMap, color: new THREE.Color(...want.map((w, i) => w / mean[i])) }; }
+  const load = async (f, srgb) => { const t = await new THREE.TextureLoader().loadAsync(`assets/real/${name}/${f}`); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; return t; };
+  try { const [map, normalMap, roughnessMap] = await Promise.all(flat ? [load('color.webp', true), name === 'plaster' ? load('wave.webp') : null, null] : [load('color.webp', true), load('normal.jpg'), load('rough.jpg')]); const [mean, want] = PHOTO[name]; return { map, normalMap, roughnessMap, color: new THREE.Color(...want.map((w, i) => w / mean[i])) }; }
   catch (e) { console.warn(`assets/real/${name}: ${e.message || 'not loaded'}`); return drawn(/bark/.test(name) ? 'plaster' : name, aniso); }
 }
 
 // a single colour photo for the wide city; without the file a plain colour
 export async function photo(name, aniso) {
-  let t; try { t = await new THREE.TextureLoader().loadAsync(`assets/real/${name}/color.jpg`); } catch (e) { console.warn(`assets/real/${name}: not loaded`); const c = canvas(4), g = c.getContext('2d'); g.fillStyle = { grass: '#514320', earth: '#96754f', rock: '#6b5334', roof: '#97522c' }[name]; g.fillRect(0, 0, 4, 4); t = new THREE.CanvasTexture(c); }
+  let t; try { t = await new THREE.TextureLoader().loadAsync(`assets/real/${name}/color.webp`); } catch (e) { console.warn(`assets/real/${name}: not loaded`); const c = canvas(4), g = c.getContext('2d'); g.fillStyle = { grass: '#514320', earth: '#96754f', rock: '#6b5334', roof: '#97522c' }[name]; g.fillRect(0, 0, 4, 4); t = new THREE.CanvasTexture(c); }
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 // ---------- rooms behind the glass ----------

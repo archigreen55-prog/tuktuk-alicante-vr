@@ -211,9 +211,10 @@ const city = await (async () => {
   return JSON.parse(new TextDecoder().decode(buf));
 })();
 // tour texts and routes: edited by hand, so always fresh (no cache) and never fatal
+const { early = {} } = window.__boot || {};   // index.html has asked for them already
 let tourSpec = null, tourError = '';
 try {
-  const res = await fetch(`data/tour.json?t=${Date.now()}`, { cache: 'no-store' });
+  const res = await (early.tour || fetch(`data/tour.json?t=${Date.now()}`, { cache: 'no-store' }));
   const text = await res.text();
   try { tourSpec = JSON.parse(text); } catch (e) { tourError = `помилка в data/tour.json: ${e.message}`; }
   if (tourSpec && (!Array.isArray(tourSpec.tours) || !tourSpec.places)) { tourError = 'data/tour.json: немає "tours" або "places"'; tourSpec = null; }
@@ -278,7 +279,7 @@ const groundY = (x, z) => (terrain ? terrain.height(x, z) : 0);
 // photo facades and 3D models of landmarks (data/facades.json is edited by hand: always fresh, never fatal)
 let photos = null, models = null, facadeSpec = null;
 if (photoMode || modelMode) {
-  try { facadeSpec = await (await fetch(`data/facades.json?t=${Date.now()}`, { cache: 'no-store' })).json(); } catch (e) { console.warn(`data/facades.json: ${e.message}`); }
+  try { facadeSpec = await (await (early.facades || fetch(`data/facades.json?t=${Date.now()}`, { cache: 'no-store' }))).json(); } catch (e) { console.warn(`data/facades.json: ${e.message}`); }
 }
 if (realLook && facadeSpec) for (const id of drawnIds()) delete facadeSpec[id];   // these are modelled in src/city/real: no photo walls and no scan
 if (photoMode && facadeSpec) {

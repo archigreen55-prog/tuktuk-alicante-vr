@@ -6,7 +6,7 @@ function field(limbs) {
     let d = 9;
     for (const s of L) {
       const px = x - s.x0, py = y - s.y0, pz = z - s.z0; let t = (px * s.dx + py * s.dy + pz * s.dz) / s.ll; t = t < 0 ? 0 : t > 1 ? 1 : t;
-      const e = Math.hypot(px - s.dx * t, py - s.dy * t, pz - s.dz * t) - s.r0 - s.dr * t, h = s.k - Math.abs(d - e); d = Math.min(d, e) - (h > 0 ? h * h / (4 * s.k) : 0);
+      const qx = px - s.dx * t, qy = py - s.dy * t, qz = pz - s.dz * t, e = Math.sqrt(qx * qx + qy * qy + qz * qz) - s.r0 - s.dr * t, h = s.k - Math.abs(d - e); d = (d < e ? d : e) - (h > 0 ? h * h / (4 * s.k) : 0);   // Math.hypot is ten times slower, and this runs millions of times at the start
     }
     return d;
   };
@@ -19,8 +19,9 @@ export function sculpt(limbs, cell) {
   for (let k = 0; k < nz; k++) for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) V[at(i, j, k)] = f(o[0] + i * cell, o[1] + j * cell, o[2] + k * cell);
   const id = new Int32Array(V.length).fill(-1), p = [], nn = [], shade = [], idx = [], C = [];
   for (let c = 0; c < 8; c++) C.push([c & 1, (c >> 1) & 1, c >> 2]);
+  const STEP = C.map(([a, b, c]) => at(a, b, c)), v = new Float64Array(8);
   for (let k = 0; k < nz - 1; k++) for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) {
-    let m = 0, sx = 0, sy = 0, sz = 0; const v = C.map(([a, b, c]) => V[at(i + a, j + b, k + c)]); if (v.every((q) => q > 0) || v.every((q) => q <= 0)) continue;
+    let m = 0, sx = 0, sy = 0, sz = 0, out = 0; const q = at(i, j, k); for (let a = 0; a < 8; a++) if ((v[a] = V[q + STEP[a]]) > 0) out++; if (out === 0 || out === 8) continue;
     for (let a = 0; a < 8; a++) for (const bit of [1, 2, 4]) { const b = a | bit; if (b === a || (v[a] > 0) === (v[b] > 0)) continue; const t = v[a] / (v[a] - v[b]); sx += C[a][0] + (C[b][0] - C[a][0]) * t; sy += C[a][1] + (C[b][1] - C[a][1]) * t; sz += C[a][2] + (C[b][2] - C[a][2]) * t; m++; }
     const x = o[0] + (i + sx / m) * cell, y = o[1] + (j + sy / m) * cell, z = o[2] + (k + sz / m) * cell, e = cell * 0.5; let gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e); const l = Math.hypot(gx, gy, gz) || 1; gx /= l; gy /= l; gz /= l;
     const w = 0.16, open = Math.max(0, Math.min(1, f(x + gx * w, y + gy * w, z + gz * w) / w)); id[at(i, j, k)] = p.length / 3; p.push(x, y, z); nn.push(gx, gy, gz); shade.push(0.5 + 0.5 * open);

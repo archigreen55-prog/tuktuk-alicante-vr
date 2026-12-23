@@ -90,7 +90,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const t0 = performance.now(), T = TIMES[params.get('time') || timeOfDay()] || TIMES.evening, low = params.has('q') ? params.get('q') === 'low' : isPhone, aniso = Math.min(low ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
   usePaths(paths);
   if (T.night) installNight(city.meta.rect);
-  const [plaster, asphalt, brick, paving, stone, bark, palmbark] = await Promise.all(['plaster', 'asphalt', 'brick', 'paving', 'stone', 'bark', 'palmbark'].map((n) => TX.surfaceSet(n, aniso)));
+  const [plaster, asphalt, brick, paving, stone, bark] = await Promise.all(['plaster', 'asphalt', 'brick', 'paving', 'stone', 'bark'].map((n) => TX.surfaceSet(n, aniso, low)));
   const sets = { plaster, asphalt, brick, paving, stone }, [grass, earth, rock, roof] = await Promise.all(['grass', 'earth', 'rock', 'roof'].map((n) => TX.photo(n, aniso)));
   const std = (o) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, ...o }), room = TX.roomAtlas();
   const leaf = { alphaTest: 0.42, side: THREE.DoubleSide, roughness: 0.75 };
@@ -102,7 +102,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
 
     civic: std({ map: civicSheet(false), emissive: 0xffffff, emissiveMap: civicSheet(true), emissiveIntensity: T.lamps > 1 ? 1.5 : 0.05, roughness: 0.35, envMapIntensity: 0.9 }),
     paint: std({ map: TX.paintTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.6 }), bus: std({ map: TX.busTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
-    bark: std(bark), palmbark: std({ ...palmbark, color: new THREE.Color(palmbark.color ?? 0xffffff).multiply(new THREE.Color(0.55, 0.5, 0.47)) }), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
+    bark: std(bark), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
     carPaint: new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.35, envMapIntensity: 1.5, vertexColors: true }), carDark: std({ roughness: 0.16, envMapIntensity: 1.4 }),
     trimBox: std({ ...plaster, vertexColors: false, normalMap: null, roughnessMap: null, map: null, color: 0xffffff, roughness: 0.85 }), awning: std({ vertexColors: false, side: THREE.DoubleSide, roughness: 0.95 }), railWide: std({ vertexColors: false, map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
     tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),

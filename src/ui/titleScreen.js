@@ -1,8 +1,9 @@
 // The title screen and the loading screen (0.19.0, docs/plan-title-screen.md sections 1–2; the layout follows the mock-ups
 // docs/img/mock-title-landscape-en.png and mock-title-portrait-uk.png). One layer (#overlay) in two states: 'loading' (logo, progress bar,
 // a rotating tip) and 'menu' (the big Crazy Tuk button with the level line under it, Real tour and Free ride at its side, the record
-// pill, EN | UA, Settings, Help). The background: a static picture (assets/title-bg.jpg) until the city is built, then the live 3D city
-// behind a translucent shade (main.js places the camera while the screen is open). Portrait on a phone: one column, the big button full
+// pill, EN | UA, Settings, Help). The background: a static picture (assets/title-bg.webp) until the city is built, then the live 3D city
+// behind a translucent shade (main.js places the camera while the screen is open). The rules and the first picture of the loading state are in index.html:
+// it stands before this file has arrived, and this module goes on from the share it has reached (window.__boot). Portrait on a phone: one column, the big button full
 // width, the two others side by side, a dashed card asking to turn the phone (the game itself needs landscape: phone.onStart asks for it).
 // api: { play(mode, e), levels() -> [[id, name]], level(), setLevel(id), tours() -> [[id, name]], tour(), setTour(id), best() -> string,
 //        settingsDefs -> [{ label (key), options|check, get, set }], credit (html, the full credits), version, vrButton?, hasTour() }
@@ -12,29 +13,12 @@ import { fillSettingsPanel } from './settingsPanel.js';
 import { fillHelpTables } from './help.js';
 
 const CSS = /* css */ `
-#overlay.ts { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; background: #10161c; user-select: none; }
-#overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.jpg) center 70% / cover no-repeat; transition: opacity .8s; }
 #overlay.ts.live { background: transparent; } #overlay.ts.live .ts-bg { opacity: 0; }
-#overlay.ts .ts-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 24, .45) 0%, rgba(10, 16, 24, .12) 40%, rgba(10, 16, 24, .55) 100%); }
 #overlay.ts .ts-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0; font-size: 12px; z-index: 1; }
 #overlay.ts .ts-ver { opacity: .75; text-shadow: 0 1px 3px #000; }
 #overlay.ts .ts-lang { display: flex; border: 1px solid rgba(255, 255, 255, .55); border-radius: 9px; overflow: hidden; background: rgba(16, 22, 28, .45); }
 #overlay.ts .ts-lang button { font: 700 14px system-ui, sans-serif; padding: 6px 12px; min-width: 42px; min-height: 30px; border: 0; background: transparent; color: #cfe3f5; cursor: pointer; touch-action: manipulation; }
 #overlay.ts .ts-lang button.on { background: #ffd166; color: #222; }
-#overlay.ts .ts-mid { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 16px 30px; min-height: 0; }
-#overlay.ts .ts-logo { text-align: center; line-height: 1; animation: ts-in .45s ease-out; }
-#overlay.ts .ts-name { font-size: 56px; font-weight: 900; letter-spacing: .01em; color: #ffd166; text-shadow: 0 3px 0 #9a6400, 0 7px 18px rgba(0, 0, 0, .6); }
-#overlay.ts .ts-sub { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: .35em; text-indent: .35em; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
-#overlay.ts .ts-tag { margin-top: 8px; font-size: 14px; font-weight: 600; color: #e3edf7; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); }
-@keyframes ts-in { from { transform: scale(.92); opacity: 0; } to { transform: none; opacity: 1; } }
-/* loading */
-#overlay.ts .ts-load { width: min(520px, 90vw); text-align: center; }
-#overlay.ts .ts-bar { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .18); overflow: hidden; }
-#overlay.ts .ts-fill { height: 100%; width: 0; border-radius: 6px; background: #ffd166; transition: width .35s ease-out, background .3s; }
-#overlay.ts .ts-fill.done { background: #6fe06f; }
-#overlay.ts .ts-stage { margin-top: 6px; font-size: 13px; color: #e6eef5; text-shadow: 0 1px 4px #000; }
-#overlay.ts .ts-tip { margin-top: 8px; font-size: 13px; line-height: 1.35; color: #ffe9b3; min-height: 2.7em; text-shadow: 0 1px 4px #000; }
-#overlay.ts .ts-tip b { color: #ffd166; }
 /* menu: the big button (with the level line under it) and the two side buttons */
 #overlay.ts .ts-menu { display: flex; flex-direction: column; align-items: center; gap: 8px; }
 #overlay.ts .ts-row { display: flex; align-items: flex-start; gap: 14px; }
@@ -74,19 +58,16 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 @media (orientation: landscape) and (max-width: 700px) { #overlay.ts .ts-side { width: 138px; } #overlay.ts .ts-big { width: 200px; } }
 /* a phone on its side: the logo on one line, everything above the bottom bar */
 @media (orientation: landscape) and (max-height: 480px) {
-  #overlay.ts .ts-mid { padding: 30px 14px 38px; gap: 6px; } #overlay.ts .ts-name { font-size: 38px; } #overlay.ts .ts-sub { margin-top: 2px; font-size: 16px; } #overlay.ts .ts-tag { margin-top: 3px; font-size: 13px; }
   #overlay.ts .ts-menu { gap: 5px; } #overlay.ts .ts-side { gap: 8px; } #overlay.ts .ts-big { min-height: 88px; padding: 6px 14px; } #overlay.ts .ts-under { flex-wrap: nowrap; margin-top: 2px; } #overlay.ts .ts-under > * { white-space: nowrap; }
   #overlay.ts .ts-bottom { align-items: center; padding: 0 14px 2px; } #overlay.ts .ts-credits { white-space: nowrap; }
 }
 @media (orientation: landscape) and (max-height: 350px) {
-  #overlay.ts .ts-top { padding-top: 6px; } #overlay.ts .ts-mid { padding: 6px 14px 34px; gap: 4px; } #overlay.ts .ts-tag { display: none; } #overlay.ts .ts-name { font-size: 34px; } #overlay.ts .ts-mid-btn { min-height: 46px; padding: 4px 12px; } #overlay.ts .ts-side { gap: 6px; } #overlay.ts .ts-big { min-height: 76px; font-size: 24px; }
+  #overlay.ts .ts-top { padding-top: 6px; } #overlay.ts .ts-mid-btn { min-height: 46px; padding: 4px 12px; } #overlay.ts .ts-side { gap: 6px; } #overlay.ts .ts-big { min-height: 76px; font-size: 24px; }
   #overlay.ts .ts-best { padding: 5px 12px; font-size: 13px; }
 }
 @media (orientation: portrait) { #overlay.ts .ts-main { order: -1; } }
 /* PC and tablets: everything a notch larger */
 @media (min-width: 1000px) and (min-height: 600px) {
-  #overlay.ts .ts-name { font-size: 76px; } #overlay.ts .ts-sub { font-size: 30px; } #overlay.ts .ts-tag { font-size: 17px; }
-  #overlay.ts .ts-mid { gap: 18px; }
   #overlay.ts .ts-big { width: 320px; min-height: 140px; font-size: 32px; } #overlay.ts .ts-big small { font-size: 15px; }
   #overlay.ts .ts-side { width: 220px; } #overlay.ts .ts-mid-btn { min-height: 64px; font-size: 19px; } #overlay.ts .ts-mid-btn small { font-size: 13px; }
   #overlay.ts .ts-level { font-size: 15px; } #overlay.ts .ts-best { font-size: 16px; padding: 8px 20px; }
@@ -95,8 +76,6 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 }
 /* portrait: one column (the mock-up docs/img/mock-title-portrait-uk.png) */
 @media (orientation: portrait) {
-  #overlay.ts .ts-mid { justify-content: flex-start; padding: 70px 24px 76px; gap: 14px; }
-  #overlay.ts .ts-name { font-size: 46px; } #overlay.ts .ts-sub { font-size: 22px; } #overlay.ts .ts-tag { font-size: 13px; }
   #overlay.ts .ts-menu { width: 100%; gap: 12px; flex: 1; align-self: stretch; }
   #overlay.ts .ts-row { flex-direction: column; width: 100%; gap: 12px; }
   #overlay.ts .ts-main { width: 100%; } #overlay.ts .ts-big { width: 100%; min-height: 88px; }
@@ -114,7 +93,8 @@ const el = (tag, cls, text, parent) => { const e = document.createElement(tag); 
 export function createTitleScreen({ root, api, isPhone }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   root.className = 'ts'; root.textContent = '';
-  const ui = { state: 'loading', open: true, progress: 0, tip: Math.floor(Math.random() * TIPS), onOpen: null, onClose: null, onLang: null };
+  const boot = window.__boot || { share: 0 }; boot.draw = null;
+  const ui = { state: 'loading', open: true, progress: boot.share, tip: Math.floor(Math.random() * TIPS), onOpen: null, onClose: null, onLang: null };
 
   el('div', 'ts-bg', null, root); el('div', 'ts-shade', null, root);
   const top = el('div', 'ts-top', null, root);
@@ -204,13 +184,14 @@ export function createTitleScreen({ root, api, isPhone }) {
   // the loading progress: never backwards; the text is the stage, the number the share done
   function setProgress(frac, text) {
     if (frac != null) ui.progress = Math.max(ui.progress, Math.min(1, frac));
-    fill.style.width = `${Math.round(ui.progress * 100)}%`;
+    ui.progress = Math.max(ui.progress, boot.share); fill.style.width = `${Math.round(ui.progress * 100)}%`;
     if (text != null) stage.textContent = `${text} ${Math.round(ui.progress * 100)} %`;
   }
   const tipInterval = setInterval(() => { if (ui.state !== 'loading') return; ui.tip++; showTip(); }, 3500);
   function ready() {
     if (ui.state !== 'loading') return;
     setProgress(1, t('st.ready')); fill.classList.add('done');
+    dispatchEvent(new Event('tuktuk-ready'));   // index.html: the service worker may keep the files now
     setTimeout(() => { ui.state = 'menu'; clearInterval(tipInterval); load.style.display = 'none'; menu.style.display = ''; fillPickers(); refreshBest(); }, 300);
   }
   function show(open) {

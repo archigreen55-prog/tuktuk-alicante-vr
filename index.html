@@ -66,11 +66,11 @@
       if (el && el !== window && (el.src || el.href)) {
         const msg = `не завантажився ресурс: ${el.src || el.href}`;
         // a picture or a sound that did not come puts no red strip over the game: something else stands in its place, and the report names it
-        if (/^(IMG|AUDIO|VIDEO|SOURCE)$/.test(el.tagName)) { if (D.missing.length < 50) D.missing.push({ t: stamp(), msg }); } else D.addError(msg);
+        if (/^(IMG|AUDIO|VIDEO|SOURCE|LINK)$/.test(el.tagName)) { if (D.missing.length < 50) D.missing.push({ t: stamp(), msg }); } else { D.addError(msg); if (el.type === 'module' && D.stuck) D.stuck(); }
       }
       else D.addError(`${e.message || 'помилка'}${e.filename ? ` (${e.filename.split('/').slice(-2).join('/')}:${e.lineno})` : ''}`);
     }, true);
-    window.addEventListener('unhandledrejection', (e) => D.addError(`необроблений промис: ${text(e.reason)}`));
+    window.addEventListener('unhandledrejection', (e) => { D.addError(`необроблений промис: ${text(e.reason)}`); if (D.stuck) D.stuck(); });
     if (diagOn) {
       for (const level of ['log', 'info', 'warn', 'error']) {
         const orig = console[level];
@@ -89,6 +89,27 @@
 <style>
   html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe3f5; font-family: system-ui, sans-serif; }
   canvas { display: block; }
+  /* the loading screen: here and not in src/ui/titleScreen.js, because it stands before the code has arrived (the markup is at the bottom of this page) */
+  #overlay.ts { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; background: #10161c; user-select: none; }
+  #overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.webp) center 70% / cover no-repeat; transition: opacity .8s; }
+  #overlay.ts .ts-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 24, .45) 0%, rgba(10, 16, 24, .12) 40%, rgba(10, 16, 24, .55) 100%); }
+  #overlay.ts .ts-mid { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 16px 30px; min-height: 0; }
+  #overlay.ts .ts-logo { text-align: center; line-height: 1; }
+  #overlay.ts .ts-name { font-size: 56px; font-weight: 900; letter-spacing: .01em; color: #ffd166; text-shadow: 0 3px 0 #9a6400, 0 7px 18px rgba(0, 0, 0, .6); }
+  #overlay.ts .ts-sub { margin-top: 6px; font-size: 24px; font-weight: 800; letter-spacing: .35em; text-indent: .35em; color: #fff; text-shadow: 0 2px 6px rgba(0, 0, 0, .8); }
+  #overlay.ts .ts-tag { margin-top: 8px; font-size: 14px; font-weight: 600; color: #e3edf7; text-shadow: 0 1px 6px rgba(0, 0, 0, .9); min-height: 1em; }
+  #overlay.ts .ts-load { width: min(520px, 90vw); text-align: center; }
+  #overlay.ts .ts-bar { height: 10px; border-radius: 6px; background: rgba(255, 255, 255, .18); overflow: hidden; }
+  #overlay.ts .ts-fill { height: 100%; width: 0; border-radius: 6px; background: #ffd166; transition: width .35s ease-out, background .3s; }
+  #overlay.ts .ts-fill.done { background: #6fe06f; }
+  #overlay.ts .ts-stage { margin-top: 6px; font-size: 13px; color: #e6eef5; text-shadow: 0 1px 4px #000; min-height: 1.2em; }
+  #overlay.ts .ts-tip { margin-top: 8px; font-size: 13px; line-height: 1.35; color: #ffe9b3; min-height: 2.7em; text-shadow: 0 1px 4px #000; }
+  #overlay.ts .ts-tip b { color: #ffd166; }
+  #overlay.ts .ts-again { margin-top: 10px; min-height: 48px; padding: 8px 26px; border: 0; border-radius: 14px; background: #ffd166; color: #222; font: 800 17px system-ui, sans-serif; cursor: pointer; touch-action: manipulation; }
+  @media (orientation: landscape) and (max-height: 480px) { #overlay.ts .ts-mid { padding: 30px 14px 38px; gap: 6px; } #overlay.ts .ts-name { font-size: 38px; } #overlay.ts .ts-sub { margin-top: 2px; font-size: 16px; } #overlay.ts .ts-tag { margin-top: 3px; font-size: 13px; } }
+  @media (orientation: landscape) and (max-height: 350px) { #overlay.ts .ts-mid { padding: 6px 14px 34px; gap: 4px; } #overlay.ts .ts-tag { display: none; } #overlay.ts .ts-name { font-size: 34px; } }
+  @media (min-width: 1000px) and (min-height: 600px) { #overlay.ts .ts-name { font-size: 76px; } #overlay.ts .ts-sub { font-size: 30px; } #overlay.ts .ts-tag { font-size: 17px; } #overlay.ts .ts-mid { gap: 18px; } }
+  @media (orientation: portrait) { #overlay.ts .ts-mid { justify-content: flex-start; padding: 70px 24px 76px; gap: 14px; } #overlay.ts .ts-name { font-size: 46px; } #overlay.ts .ts-sub { font-size: 22px; } #overlay.ts .ts-tag { font-size: 13px; } }
   #attr { position: fixed; right: 6px; bottom: 4px; font-size: 12px; background: rgba(255, 255, 255, .75); padding: 2px 6px; border-radius: 4px; z-index: 5; }
   #attr a { color: #245; } #attr summary { cursor: pointer; list-style: none; } #attr details[open] { max-width: 640px; }
   /* desktop copy of the tour UI (the dashboard is small in the laptop cockpit view) */
@@ -106,8 +127,8 @@
 <script type="importmap">
 {
   "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/",
+    "three": "./vendor/three/three.min.js?v=0.186.1",
+    "three/addons/": "./vendor/three/addons/",
     "./src/audio/arcadeSound.js": "./src/audio/arcadeSound.js?v=0.65.1",
     "./src/audio/footSound.js": "./src/audio/footSound.js?v=0.65.1",
     "./src/audio/music.js": "./src/audio/music.js?v=0.65.1",
@@ -328,8 +349,24 @@
   // carries ?v=<version> too (import map above). Versions are set by tools/bump-version.mjs.
   {
     const PAGE_VERSION = '0.65.1';
-    // installable app (manifest.webmanifest: full screen, landscape); the worker does nothing with the network (sw.js)
-    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    // Everything the first screen needs is asked for at once: the modules (the import map above), the data and the photos of the walls. Left to itself the
+    // browser finds them one after another, and on mobile data every step costs a round trip (docs/STATUS.md, "Перший запуск"). A name that is missing here
+    // only comes later; tools/test-preload.mjs compares the lists with the files. window.__boot: the share of them that has come, for the loading screen.
+    {
+      const q = new URLSearchParams(location.search), phone = window.__diag.ui === 'phone', real = (q.get('look') || (/OculusBrowser/.test(navigator.userAgent) ? 'old' : 'real')) === 'real';
+      const { imports } = JSON.parse(document.querySelector('script[type=importmap]').textContent);
+      const DATA = ['city.json', 'terrain.bin', 'places-os.json', 'places-os.en.json', 'tuktuk-os-arcade.json', 'smashables.json', 'levels/index.json', 'levels/centre.json', 'levels/centre-mini.json', 'levels/short.json', 'levels/castle.json', 'levels/full.json', 'races/index.json', 'races/bots.json', 'races/race-explanada.json', 'races/race-luceros.json', 'races/race-barrio.json', 'races/race-puerto.json', 'races/race-estacion.json', 'races/race-castle.json', 'house-looks.json', 'signs.json', 'shops.json', 'paths.json'];
+      const WALLS = ['asphalt', 'bark', 'brick', 'earth', 'grass', 'paving', 'plaster', 'rock', 'roof', 'stone'].map((n) => n + '/color.webp').concat(phone ? ['plaster/wave.webp'] : ['asphalt', 'bark', 'brick', 'paving', 'plaster', 'stone'].flatMap((n) => [n + '/normal.jpg', n + '/rough.jpg']));
+      const B = window.__boot = { n: 0, of: 0, share: 0, early: {} }, step = () => { B.n++; B.share = 0.3 * B.n / B.of; if (B.draw) B.draw(); };
+      const add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; if (as) { l.as = as; l.crossOrigin = 'anonymous'; } if (as === 'image') l.fetchPriority = 'low'; l.onload = l.onerror = step; l.href = href; B.of++; document.head.append(l); };
+      if (performance.setResourceTimingBufferSize) performance.setResourceTimingBufferSize(900);   // sw.js is told what was loaded
+      for (const [k, href] of Object.entries(imports)) if (!k.endsWith('/')) add('modulepreload', href);
+      for (const f of DATA) add('preload', `data/${f}?v=${PAGE_VERSION}`, 'fetch');
+      if (real) for (const f of WALLS) add('preload', 'assets/real/' + f, 'image');
+      for (const f of ['tour', 'facades']) { B.early[f] = fetch(`data/${f}.json?t=${Date.now()}`, { cache: 'no-store' }); B.early[f].catch(() => {}); }   // edited by hand, so never from a cache
+    }
+    // installable app (manifest.webmanifest: full screen, landscape); the worker keeps the files of this visit, so the next one starts at once and without internet (sw.js)
+    if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then((r) => { const keep = () => r.active.postMessage({ keep: performance.getEntriesByType('resource').map((x) => x.name), page: PAGE_VERSION }), soon = () => setTimeout(keep, 5000); if (window.__game) soon(); else addEventListener('tuktuk-ready', soon, { once: true }); }).catch(() => {}));
     fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then(({ version }) => {
       const url = new URL(location.href);
       if (version && version !== PAGE_VERSION && url.searchParams.get('v') !== version) {
@@ -345,7 +382,28 @@
 </script>
 </head>
 <body>
-<div id="overlay"></div>
+<div id="overlay" class="ts"><div class="ts-bg"></div><div class="ts-shade"></div><div class="ts-mid"><div class="ts-logo"><div class="ts-name">CRAZY TUK</div><div class="ts-sub">ALICANTE</div><div class="ts-tag"></div></div><div class="ts-load"><div class="ts-bar"><div class="ts-fill"></div></div><div class="ts-stage"></div><div class="ts-tip"></div></div></div></div>
+<script>
+  // The loading screen until src/ui/titleScreen.js takes it over: the share of the files that have come. And what to do when they do not come.
+  {
+    const TEXT = {
+      en: ['Tuk-tuk racing through the real streets of Alicante', 'Loading', 'The connection was lost. The game needs the internet only to load.', 'Try again'],
+      uk: ['Перегони на тук-туку справжніми вулицями Аліканте', 'Завантажую', 'Зникло з’єднання. Інтернет потрібен грі лише для завантаження.', 'Спробувати ще раз'],
+      es: ['Carreras en tuk-tuk por las calles reales de Alicante', 'Cargando', 'Se ha perdido la conexión. El juego solo necesita internet para cargarse.', 'Intentar de nuevo'],
+      de: ['Tuk-Tuk-Rennen durch die echten Straßen von Alicante', 'Wird geladen', 'Die Verbindung ist abgebrochen. Das Spiel braucht nur zum Laden Internet.', 'Noch einmal versuchen'],
+    };
+    let lang = new URLSearchParams(location.search).get('lang'); const root = document.getElementById('overlay'), B = window.__boot, $ = (c) => root.querySelector(c), has = navigator.languages || [navigator.language || 'en'];
+    if (!TEXT[lang]) { try { lang = JSON.parse(localStorage.getItem('tuktuk.lang')); } catch { /* storage blocked */ } }
+    if (!TEXT[lang]) lang = has.some((l) => /^uk/i.test(l)) ? 'uk' : has.map((l) => l.slice(0, 2).toLowerCase()).find((l) => TEXT[l]) || 'en';   // as in src/i18n.js
+    const T = TEXT[lang]; $('.ts-tag').textContent = T[0];
+    B.draw = () => { const f = $('.ts-fill'), s = $('.ts-stage'); if (f) f.style.width = Math.round(B.share * 100) + '%'; if (s) s.textContent = `${T[1]} ${Math.round(B.share * 100)} %`; }; B.draw();
+    window.__diag.stuck = () => {
+      if (window.__game || $('.ts-again')) return; B.draw = null;
+      const load = $('.ts-load'); if (!load) return; $('.ts-stage').textContent = T[2]; $('.ts-tip').textContent = '';
+      const b = document.createElement('button'); b.className = 'ts-again'; b.textContent = T[3]; b.onclick = () => location.reload(); load.append(b); addEventListener('online', () => location.reload(), { once: true });
+    };
+  }
+</script>
 <div id="debug"></div>
 <div id="tourHud"></div>
 <div id="tourCard"></div>
