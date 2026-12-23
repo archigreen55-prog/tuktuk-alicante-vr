@@ -15,6 +15,7 @@ import { buildProps } from './props.js';
 import { buildPeople } from './people.js';
 import { pairs } from '../geo.js';
 import { dressCity } from './wide.js';
+import { slim, freeCanvases } from './slim.js';
 export { applyLooks } from './wide.js';
 import { carvingAtlas } from './carvings.js';
 import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
@@ -212,7 +213,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     const shown = [people.group, crowd.group, guests.group].map((g) => { const v = g.visible; g.visible = true; return [g, v]; });
     renderer.setViewport(0, 0, 16, 16); renderer.render(scene, camera); renderer.setViewport(V);
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;
+    const canvases = freeCanvases(scene, renderer); console.log(`city memory: ${Math.round(packed / 1048576)} MB of vertices and ${Math.round(canvases / 1048576)} MB of canvases left to the GPU`);
   }
+  const packed = slim(scene, [...square.walkable, ...fort.walkable]);
   // one line per field: several branches add to this list
   return {
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js

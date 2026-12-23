@@ -153,6 +153,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   freeBtn.addEventListener('click', (e) => api.play('free', e));
   const under = el('div', 'ts-under', null, menu), friends = el('button', 'ts-friends', '', under); friends.id = 'friendsBtn'; friends.addEventListener('click', () => api.openFriends());
   const town = el('button', 'ts-friends', ''); town.id = 'townBtn'; under.insertBefore(town, friends); friends.classList.add('second'); town.addEventListener('click', () => api.openTown());
+  const goOn = el('button', 'ts-friends', ''); goOn.id = 'resumeBtn'; goOn.style.display = 'none'; menu.insertBefore(goOn, row); goOn.addEventListener('click', (e) => api.resume(e));   // after a reload in the middle of a free ride
   const best = el('div', 'ts-best', '', under); best.id = 'best';
   const rotate = el('div', 'ts-rotate', '', menu);
   // bottom bar: the short credits (the full list in a drawer), Settings, Help, the VR button
@@ -178,13 +179,14 @@ export function createTitleScreen({ root, api, isPhone }) {
     const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = town.disabled = friends.disabled = !has; level.style.display = has ? '' : 'none';
   }
   const garageLine = () => { garSub.textContent = t('title.garageSub', { v: `${api.wallet ? api.wallet() : 0} €` }); };
-  function refreshBest() { best.textContent = api.best ? api.best() : ''; garageLine(); }
+  function refreshBest() { goOn.style.display = api.canResume && api.canResume() ? '' : 'none'; best.textContent = api.best ? api.best() : ''; garageLine(); }
   function relabel() {
     name.textContent = t('title.crazy'); sub.textContent = t('title.sub'); tag.textContent = t('title.tag');
     bigTxt.textContent = '🛺 ' + t('title.crazy'); bigSub.textContent = t('title.crazySub');
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
     raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garageLine();
     freeTxt.textContent = '🌴 ' + t('title.free'); freeSub.textContent = t('title.freeSub');
+    goOn.textContent = '▶ ' + t('title.resume');
     town.textContent = '🌍 ' + t('town.title'); friends.textContent = '👥 ' + t('title.friends');
     rotate.textContent = t('title.rotate');
     setBtn.textContent = t('title.settings'); helpBtn.textContent = t('title.help');

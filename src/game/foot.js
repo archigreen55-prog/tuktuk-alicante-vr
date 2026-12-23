@@ -8,6 +8,7 @@ import { Indoors } from './indoors.js';
 import { FootSound } from '../audio/footSound.js';
 import { createFootUi } from '../ui/footUi.js';
 import { Valet, planWay } from './valet.js';
+import { PAVED, ROOFED } from '../city/real/slim.js';
 import { t } from '../i18n.js';
 
 const NEAR = 7, SHOP = 3.2;   // m: to the tuk-tuk, to a shop door
@@ -16,7 +17,7 @@ const ICON = { cafe: '☕', restaurant: '🍽', bar: '🍺', pharmacy: '⚕', ba
 // The photoreal look draws some houses with domes, towers and stepped roofs, and raises the pavements of the Rambla: their real upper surface, from the meshes.
 function surfaces(scene, city, ids, walk = []) {   // walk: meshes to climb (real.walkable)
   const near = [], pave = [], push = (out, m) => { const p = m.geometry.attributes.position, ix = m.geometry.index, e = m.matrixWorld.elements, n = ix ? ix.count : p.count; for (let i = 0; i < n; i++) { const k = ix ? ix.getX(i) : i, x = p.getX(k), y = p.getY(k), z = p.getZ(k); out.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); } };
-  scene.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || !m.geometry.attributes.position) return; if (/^real street\|(paving|asphalt)$/.test(m.name)) push(pave, m); else if (/^real (landmark|house) far .*(plaster|stone|stone2|trim|brick|lm|slats)$/.test(m.name) || /^real b\d+\|plaster$/.test(m.name)) push(near, m); });
+  scene.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || !m.geometry.attributes.position) return; if (PAVED.test(m.name)) push(pave, m); else if (ROOFED.test(m.name)) push(near, m); });
   const roofs = new Map(), boxes = city.buildings.filter((b) => ids.has(b.id)).map((b) => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < b.p.length; i += 2) { x0 = Math.min(x0, b.p[i]); x1 = Math.max(x1, b.p[i]); z0 = Math.min(z0, b.p[i + 1]); z1 = Math.max(z1, b.p[i + 1]); } return { b, x0, x1, z0, z1, list: [] }; });
   for (let i = 0; i < near.length; i += 9) {
     const lx = Math.min(near[i], near[i + 3], near[i + 6]), hx = Math.max(near[i], near[i + 3], near[i + 6]), lz = Math.min(near[i + 2], near[i + 5], near[i + 8]), hz = Math.max(near[i + 2], near[i + 5], near[i + 8]), hy = Math.max(near[i + 1], near[i + 4], near[i + 7]);
