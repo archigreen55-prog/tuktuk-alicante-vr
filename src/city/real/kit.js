@@ -6,7 +6,7 @@ import { ROOM, PHOTO } from './textures.js';
 
 export const col = (h, k = 1) => new THREE.Color(h).multiplyScalar(k);
 const WHITE = col('#ffffff'), GLASS = col('#1c2226');
-const W1 = [1, 1, 1], MEAN = { plaster: PHOTO.plaster[1], trim: PHOTO.plaster[1], stone: PHOTO.stone[1], stone2: PHOTO.stone[1], brick: PHOTO.brick[1], slats: [0.75, 0.75, 0.75], wood: W1, metal: W1, iron: W1, cloth: W1, cloth2: W1, vertex: W1 };   // what a surface looks like from afar
+const W1 = [1, 1, 1], MEAN = { plaster: PHOTO.plaster[1], trim: PHOTO.plaster[1], stone: PHOTO.stone[1], stone2: PHOTO.stone[1], brick: PHOTO.brick[1], slats: [0.75, 0.75, 0.75], wood: W1, metal: W1, iron: W1, cloth: W1, cloth2: W1, tile: [0.36, 0.135, 0.05], vertex: W1 };   // what a surface looks like from afar
 const TILE = { plaster: 2.4, stone: 2.6, trim: 3, brick: 1.5 };   // metres per texture tile
 // cells of the landmark sheet (textures.js: landmarkAtlas), [s0, t0, s1, t1]
 export const CELL = { balusters: [0, 0.75, 0.25, 1], clock: [0.25, 0.75, 0.5, 1], coat: [0.5, 0.75, 0.75, 1], tiles: [0.75, 0.75, 1, 1], crest: [0, 0.625, 0.25, 0.75], swag: [0.25, 0.625, 0.5, 0.75], door: [0.5, 0.5, 0.625, 0.75], medal: [0.625, 0.625, 0.75, 0.75], scales: [0, 0, 0.5, 0.5], blue: [0.5, 0, 1, 0.5], sign1: [0.75, 0.625, 0.875, 0.75], sign2: [0.875, 0.625, 1, 0.75], sign3: [0.75, 0.5625, 1, 0.625] };

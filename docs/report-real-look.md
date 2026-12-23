@@ -122,6 +122,14 @@
 - Дані: `NODE_USE_ENV_PROXY=1 node tools/fetch-art.mjs` -> `data/raw/art.osm.json`.
 - Зразки (Wikimedia Commons): Zarateman (суспільне надбання), Joanbanjo, Varondán, Kolforn, Foundling, Benoît Prieur, Jumk18, Carlos Quesada, Manuel Ramallo (ліцензії на сторінках файлів).
 
+## Доріжки парків, церкви центру, MACA (23.12.2026)
+- `paths.js` + `data/paths.json` (`tools/build-paths.mjs`, з OSM): 199 доріжок і 28 сходів, 130 лавок, 20 спортмайданчиків, зокрема на San Fernando. Ширина, поруччя, ліхтарі, світла трава й розмітка типові. Стежки замку Santa Bárbara лишилися в `castlePath.js`.
+- `churches.js`: Nuestra Señora de Gracia (way/22736202), ермітаж San Roque (way/269541557), монастир Capuchinas (way/33197893), музей MACA (way/22588102). Висоти за фото на око.
+- San Roque в OSM не підписана: контур знайдено за координатами фото й формою ділянки. Її північний бік і задні боки всіх чотирьох є припущенням. У Capuchinas фото показує один ріг; решту стін і місце дверей повторено за ним. У MACA справжні лише фасад на площу й західний бік.
+- Без відкритих фото зовні: Monjas de la Sangre (relation/3607914), ермітаж Santa Cruz (way/86300369). Стоять у типовому вигляді.
+- Новий матеріал `tile`: фото черепиці для дахів і куполів у `Kit`.
+- Зразки (Wikimedia Commons): Zarateman «Alicante - Iglesia de Nuestra Señora de Gracia 01–08» (суспільне надбання); Varondán «Iglesia de Nuestra Señora de Gracia, Alicante 01–05» (CC BY-SA 4.0); Joanbanjo «Església de la Mare de Déu de Gràcia d'Alacant, exterior», «Campanar de l'ermita de sant Roc, Alacant», «Vista de l'ermita de sant Roc des del parc de l'Ereta», «Convent de les Caputxines d'Alacant», «Alacant, MACA» (CC BY-SA 3.0); Diego Delso «Ermita de San Roque, Alicante, España, 2014-07-04, DD 91» (CC BY-SA); Lumadel17 «Fachada ermita san roque» (суспільне надбання); Tijs Huisman «Ermita de San Roque (Alicante)» (CC BY-SA 4.0).
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
