@@ -38,7 +38,7 @@ export class DesktopHud {
     }
     if (status !== this.lastStatus) { this.status.innerHTML = status; this.lastStatus = status; }
     let card = '';
-    if (panel.mode === 'card') card = `${panel.photo ? `<img class="ph" src="${esc(panel.photo)}" alt="">` : ''}<div class="cb"><div class="t">${esc(panel.title)} <span class="c">${esc(panel.counter || '')}</span></div><div class="b">${esc(panel.body || '')}</div>${panel.credit ? `<div class="c">${esc(panel.credit)}</div>` : ''}${panel.more ? `<button class="more" data-more>${esc(t('place.more'))}</button>` : ''}<div class="f">${esc(panel.footer || '')}</div></div>`;
+    if (panel.mode === 'card') card = `${panel.photo ? `<img class="ph" src="${esc(panel.photo)}" alt="" onerror="this.remove()">` : ''}<div class="cb"><div class="t">${esc(panel.title)} <span class="c">${esc(panel.counter || '')}</span></div><div class="b">${esc(panel.body || '')}</div>${panel.credit ? `<div class="c">${esc(panel.credit)}</div>` : ''}${panel.more ? `<button class="more" data-more>${esc(t('place.more'))}</button>` : ''}<div class="f">${esc(panel.footer || '')}</div></div>`;
     else if (panel.mode === 'summary') {
       card = `<div class="t">${t('dash.tourDone')} <span class="s">${'★'.repeat(panel.stars)}${'☆'.repeat(5 - panel.stars)}</span></div>` +
         `<div class="b">${t('dash.tipsV', { v: euro(panel.tips) })} · ${t('dash.time')} ${clock(panel.time)} / ${clock(panel.target)}<br>${esc(panel.events)}<br><i>${panel.review ? '«' + esc(panel.review) + '»' : ''}</i><br><span class="c">${esc(panel.best || '')}</span></div><div class="f">${esc(panel.footer || '')}</div>`;

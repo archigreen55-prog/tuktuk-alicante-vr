@@ -13,12 +13,14 @@ export function iconOf(place) {
   let e = cache.get(place.icon);
   if (!e) {
     const img = new Image(); e = { img, ok: false, failed: false };
-    img.onload = () => { e.ok = true; }; img.onerror = () => { e.failed = true; };
+    img.onload = () => { e.ok = true; };
+    img.onerror = () => { if (e.again) { e.failed = true; return; } e.again = true; setTimeout(() => { img.src = `${place.icon}${version ? `${version}&` : '?'}again`; }, 2500); };   // a bad connection: once more
     img.decoding = 'async'; img.src = place.icon + version;
     cache.set(place.icon, e);
   }
   return e.ok ? e.img : null;
 }
+export const iconFailed = (place) => { const e = place && cache.get(place.icon); return !!e && e.failed; };
 
 // a round badge: the picture inside a ring (the picture is drawn at 1.15 × the radius: the illustrations have air round them)
 export function drawBadge(g, img, x, y, r, ring = '#10161c', lineWidth = 2.5, bg = '#fffaf0') {

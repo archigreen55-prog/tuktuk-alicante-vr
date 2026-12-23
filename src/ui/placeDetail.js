@@ -24,8 +24,8 @@ const CSS = /* css */ `
 .pd-text details { margin: 0 0 6px; background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 8px 10px; font-size: 14.5px; line-height: 1.4; }
 .pd-text summary { cursor: pointer; font-weight: 700; color: #ffd166; } .pd-text details p { margin: 6px 0 0; }
 .pd-text ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; } .pd-text li a { color: #9fd3ff; word-break: break-word; }
-.pd-text p.sub { margin: 1px 0 0; font-size: 13px; line-height: 1.3; color: #9fb3c8; } .pd-name { flex: 1; min-width: 0; } .pd-sign { flex: none; width: 46px; height: 46px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; background: #fffaf0; border: 3px solid #ffd166; font-size: 24px; line-height: 1; }
-.pd-card.plain { width: min(94vw, 720px); } .pd-card.plain .pd-photo { display: none; } .pd-text span.now { background: rgba(255, 209, 102, .3); border-radius: 4px; box-shadow: 0 0 0 3px rgba(255, 209, 102, .3); }
+.pd-text p.sub { margin: 1px 0 0; font-size: 13px; line-height: 1.3; color: #9fb3c8; } .pd-name { flex: 1; min-width: 0; } .pd-sign { flex: none; width: 46px; height: 46px; box-sizing: border-box; display: none; place-items: center; border-radius: 50%; background: #fffaf0; border: 3px solid #ffd166; font-size: 24px; line-height: 1; }
+.pd-card.plain { width: min(94vw, 720px); } .pd-card.plain .pd-photo { display: none; } .pd-card.plain .pd-sign { display: grid; } .pd-text span.now { background: rgba(255, 209, 102, .3); border-radius: 4px; box-shadow: 0 0 0 3px rgba(255, 209, 102, .3); }
 .pd-box { margin: 4px 0 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, .07); border-left: 4px solid #7cc4ff; } .pd-box.legend { border-left-color: #c99bff; } .pd-text .pd-box b { display: block; margin-bottom: 2px; font-size: 13px; color: #9fd3ff; } .pd-text .pd-box.legend b { color: #d9bdff; } .pd-text .pd-box p { margin: 0; }
 .pd-hear { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 2px solid #ffd166; border-radius: 12px; background: none; color: #ffd166; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
 .pd-foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; } .pd-foot button { flex: 1 1 30%; min-width: 0; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .3); background: none; color: #fff; font: 700 14px/1.15 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; overflow: hidden; text-overflow: ellipsis; }
@@ -61,14 +61,18 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
 
   // a paragraph by sentences: the one that is being read is marked
   const say = (cls, body, parent) => { const p = el('p', cls, null, parent); for (const q of sentences(body)) { spans.push(el('span', null, q, p)); p.append(' '); } return p; };
+  // the photo of a place; if it does not come, once more, then the drawing of the place, then the card without a picture
+  function picture(pl) {
+    const ph = pl.photo, img = el('img', '', null, photoBox), credit = el('div', 'pd-credit', null, photoBox), ways = [ph && [ph.src, ph], ph && [`${ph.src}?again`, ph], pl.icon && [pl.icon, null]].filter(Boolean); img.decoding = 'async';
+    const next = () => { if (img.parentNode !== photoBox) return; const w = ways.shift(), p = w && w[1]; card.classList.toggle('plain', !w); if (!w) return; img.className = p ? '' : 'icon'; img.alt = (p && p.alt) || pl.title; credit.innerHTML = p ? photoCreditHtml(p) : ''; img.src = w[0]; };
+    img.onerror = next; next();
+  }
   function fill(pl) {
     const B = book(), story = B && pl.story ? pl.story : null; spans = [];
     closeBtn.textContent = t('place.close');
     photoBox.textContent = ''; text.textContent = '';
-    const ph = pl.photo, img = el('img', ph ? '' : 'icon', null, photoBox); img.alt = (ph && ph.alt) || pl.title; img.decoding = 'async'; card.classList.toggle('plain', !ph && !pl.icon);
-    if (ph) img.src = ph.src; else if (pl.icon) img.src = pl.icon; else img.style.display = 'none';
-    if (ph) { const cr = el('div', 'pd-credit', null, photoBox); cr.innerHTML = photoCreditHtml(ph); }
-    const head = el('div', 'pd-head', null, text); if (story) head.appendChild(slot); if (story && !ph && !pl.icon) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); const under = [pl.name && pl.name !== pl.title ? pl.name : '', pl.sub].filter(Boolean).join(' · '); if (under) el('p', 'sub', under, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
+    picture(pl);
+    const head = el('div', 'pd-head', null, text); if (story) head.appendChild(slot); if (story) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); const under = [pl.name && pl.name !== pl.title ? pl.name : '', pl.sub].filter(Boolean).join(' · '); if (under) el('p', 'sub', under, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
     mute = el('p', 'mute', null, text); mute.style.display = 'none';
     if (pl.fact) say('short', pl.fact, text);
     for (const para of pl.long || []) say(null, para, text);

@@ -1,6 +1,6 @@
 // The look of the full map (0.60.0), the same as the drawn map of the TukTuk OS site (client/public/map/tourist-style.json there): its colours, its pictures of
 // the places standing on the ground, and our own pins of the stories. fullMap.js owns the view and the finger; this file only knows how things are drawn.
-import { iconOf } from './placeIcons.js';
+import { iconFailed, iconOf } from './placeIcons.js';
 
 export const COL = { land: '#f6f1e7', sea: '#a9d4e2', shore: '#e9dcc0', park: '#dfe7cc', plaza: '#efe6d4', building: '#ebe1cf', buildingEdge: '#d8cab1', shade: '#d9cdb6', road: '#ffffff', roadEdge: '#e0d4bf', ped: '#ece3d3', palm: '#b4c890', street: '#8b7b67', water: '#4f8499' };
 
@@ -11,9 +11,10 @@ export const pictureSize = (s, low) => Math.round((s < 0.15 ? 0 : s < 0.34 ? 32 
 export const pinSize = (s) => (s < 0.5 ? 0 : s < 0.8 ? 21 : s < 1.3 ? 25 : 30);
 
 const sprites = new Map();
-// a drawing (SVG) turned into pixels once; null until it has loaded
-export function picture(place) {
-  const img = iconOf(place); if (!img) return null; let c = sprites.get(place.icon); if (!c) { c = document.createElement('canvas'); c.width = c.height = 220; c.getContext('2d').drawImage(img, 0, 0, 220, 220); sprites.set(place.icon, c); } return c;
+// a drawing (SVG) turned into pixels once; null until it has loaded. If it does not come at all, the round sign of the story stands there
+export function picture(place, sign = '') {
+  const img = iconOf(place), failed = !img && sign && iconFailed(place); if (!img && !failed) return null; let c = sprites.get(place.icon);
+  if (!c) { c = document.createElement('canvas'); c.width = c.height = 220; const g = c.getContext('2d'); if (img) g.drawImage(img, 0, 0, 220, 220); else g.drawImage(pin(sign), 30, 24, 160, 193); sprites.set(place.icon, c); } return c;
 }
 // the pin of a story: the same round sign as over the thing in the city; found ones have a gold ring
 export function pin(sign, found) {
@@ -72,11 +73,11 @@ const free = (a, boxes) => !boxes.some((b) => a[0] < b[2] && a[2] > b[0] && a[1]
 function name(g, text, x, y, boxes, { must = false, color = '#2b2d42', px = 13 } = {}) {
   g.font = `700 ${px}px system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; const w = g.measureText(text).width, b = [x - w / 2 - 2, y - px * 0.62, x + w / 2 + 2, y + px * 0.62]; if (!must && !free(b, boxes)) return; boxes.push(b); g.lineJoin = 'round'; g.lineWidth = 3.5; g.strokeStyle = 'rgba(255, 252, 244, .95)'; g.strokeText(text, x, y); g.fillStyle = color; g.fillText(text, x, y);
 }
-// the pictures of the places. rows: [{ id, title, x, y (px), place, target, start, stop: number, state, passed, pri }], the most important first
+// the pictures of the places. rows: [{ id, title, x, y (px), place, sign, target, start, stop: number, state, passed, pri }], the most important first
 export function drawPictures(g, rows, s, low, boxes, hits, names) {
   const size = pictureSize(s, low);
   for (const r of rows) {
-    const strong = r.target || r.start || r.stop, img = size || strong ? picture(r.place) : null; let k = strong ? Math.max(40, size) : size, box = null;
+    const strong = r.target || r.start || r.stop, img = size || strong ? picture(r.place, r.sign) : null; let k = strong ? Math.max(40, size) : size, box = null;
     if (img) for (const z of strong ? [k] : [k, Math.round(k * 0.66)]) { const b = [r.x - z * 0.4, r.y - z * FOOT, r.x + z * 0.4, r.y + z * 0.06]; if (strong || free(b, boxes)) { k = z; box = b; break; } }
     if (r.target) { g.beginPath(); g.ellipse(r.x, r.y, k * 0.55 + 5 * Math.sin(performance.now() / 300), k * 0.24 + 2.4 * Math.sin(performance.now() / 300), 0, 0, 7); g.fillStyle = 'rgba(255, 64, 32, .34)'; g.fill(); }
     if (!box) { g.beginPath(); g.arc(r.x, r.y, strong ? 9 : 4.5, 0, 7); g.fillStyle = r.target ? '#ff4020' : r.start ? '#2e9e57' : r.stop ? '#ff8a00' : '#c9803c'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#fffaf0'; g.stroke(); hits.push({ id: r.id, x: r.x, y: r.y, box: [r.x - 6, r.y - 6, r.x + 6, r.y + 6] }); boxes.push([r.x - 6, r.y - 6, r.x + 6, r.y + 6]); if (strong && !r.stop) names.push({ text: r.title, x: r.x, y: r.y + 20, must: !!r.target, color: r.target ? '#c4210a' : '#2b2d42', px: low ? 12 : 13 }); continue; }

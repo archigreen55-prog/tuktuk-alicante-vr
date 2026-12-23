@@ -31,7 +31,7 @@ const CSS = `
 @media (max-height: 460px) { .fm .fm-title { padding: 5px 12px; font-size: 13px; } .fm .fm-title small { font-size: 12px; } }
 `;
 
-export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPaused, canOpen = () => true, placeTitle = () => '', placeSpec = () => null, shortName = () => '', standsAt = () => null, pins = () => [], onPick = () => {}, onBook = null, busy = () => false }) {
+export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPaused, canOpen = () => true, placeTitle = () => '', placeSpec = () => null, shortName = () => '', standsAt = () => null, pins = () => [], signOf = () => '', onPick = () => {}, onBook = null, busy = () => false }) {
   let root = null, cv = null, g = null, built = null;
   let open = false, pushed = false, ignorePop = false, dirty = false, raf = 0;
   const view = { cx: 0, cz: 0, s: 0.5, W: 0, H: 0, dpr: 1 };
@@ -263,8 +263,8 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     const stopNo = new Map(); let n = 0; for (const it of items) if (it.kind === 'stop') stopNo.set(it.place.id, ++n);
     for (const [id, pl] of Object.entries(city.tour.places)) {
       const tk = inTour.get(id), start = !!tour && tour.start.id === id, isTarget = !!target && Math.hypot(target.x - pl.p[0], target.z - pl.p[1]) < 1, at = (!editor && !start && !isTarget && !(tk && tk.kind === 'stop') && standsAt(id)) || pl.p, [x, y] = toScreen(at[0], at[1]), first = FIRST.indexOf(id); if (!near(x, y, 50)) continue;   // a stop of the tour is drawn at the stop, any other place on its house
-      const place = (spec && spec.places[id]) || placeSpec(id); if (place && place.icon && !picture(place)) waiting = true; if (place && !place.icon && !isTarget && !start && !tk) continue;   // a pin of a story stands there
-      rows.push({ id, x, y, place, title: shortName(id) || (place && place.title) || placeTitle(id) || pl.name || id, target: isTarget, start, stop: tk && tk.kind === 'stop' ? stopNo.get(id) : 0, passed: !!tk, state: tk && tk.state, pri: isTarget || id === mark ? 0 : start ? 1 : tk && tk.kind === 'stop' ? 2 : tk ? 3 : 4 + (first < 0 ? 50 : first) / 100 });
+      const place = (spec && spec.places[id]) || placeSpec(id), sign = signOf(id); if (place && place.icon && !picture(place, sign)) waiting = true; if (place && !place.icon && !isTarget && !start && !tk) continue;   // a pin of a story stands there
+      rows.push({ id, x, y, place, sign, title: shortName(id) || (place && place.title) || placeTitle(id) || pl.name || id, target: isTarget, start, stop: tk && tk.kind === 'stop' ? stopNo.get(id) : 0, passed: !!tk, state: tk && tk.state, pri: isTarget || id === mark ? 0 : start ? 1 : tk && tk.kind === 'stop' ? 2 : tk ? 3 : 4 + (first < 0 ? 50 : first) / 100 });
     }
     rows.sort((a, b) => a.pri - b.pri); hits = [];
     const list = editor ? [] : pins().map((q) => { const [x, y] = toScreen(q.x, q.z); return { ...q, x, y, now: q.id === mark }; }).filter((q) => near(q.x, q.y, 30)).sort((a, b) => !!a.small - !!b.small);

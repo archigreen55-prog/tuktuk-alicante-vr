@@ -1181,7 +1181,7 @@ const fullMap = createFullMap({
   canOpen: () => !renderer.xr.isPresenting && !(rotateGuard && rotateGuard.portrait),
   placeTitle: (id) => { const sp = localizedSpec(); return sp && sp.places[id] && sp.places[id].title; },
   placeSpec: (id) => { const sp = localizedSpec(); return sp && sp.places[id]; },   // the names of TukTuk OS in the language of the interface, in every mode
-  shortName: (id) => { const q = stories.text(id); return q ? q.name : ''; }, standsAt: (id) => stories.middle(id), pins: () => stories.pins(), onPick: (id) => stories.read(id), onBook: () => stories.album(), busy: () => placeDetail.isOpen || stories.ui.albumOpen,
+  shortName: (id) => { const q = stories.text(id); return q ? q.name : ''; }, standsAt: (id) => stories.middle(id), pins: () => stories.pins(), signOf: (id) => stories.signOf(id), onPick: (id) => stories.read(id), onBook: () => stories.album(), busy: () => placeDetail.isOpen || stories.ui.albumOpen,
 });
 { const mm = $('miniMap'); if (mm) { mm.style.cursor = 'pointer'; mm.addEventListener('click', () => fullMap.open()); } }
 // the level editor: only for the owner (src/game/editorAccess.js); not even created for anybody else
@@ -1715,7 +1715,7 @@ const canGo = () => gameMode === 'free' && !mission && !race && !tour && !run &&
 // a road sign between the camera, 7 m behind (x, z), and what it looks at along (ux, uz)
 const signInView = (x, z, ux, uz) => !!signs && signs.signs.some(([, sx, sz]) => { const a = (sx - x) * ux + (sz - z) * uz + 7, b = Math.abs((sx - x) * uz - (sz - z) * ux); return a > 0 && a < 13 && b < 0.7 + a * 0.09; });
 function goThere(id) {
-  const p = canGo() && stories.stop(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6 && !signInView(x, z, ux, uz)); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
+  const p = canGo() && stories.halt(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6 && !signInView(x, z, ux, uz)); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
   // the camera turns to the thing and looks up at it; it goes back behind the tuk-tuk by itself on the way
   const s = stories.data.byId.get(stories.current); if (s && s.at) { const turn = Math.atan2(-(s.at[0] - p[0]), -(s.at[1] - p[1])) - p[2], tall = s.ground + s.h - groundY(p[0], p[1]) > 5; lookYaw = Math.atan2(Math.sin(turn), Math.cos(turn)); lookPitch = tall ? 0.2 : 0; lookIdle = 0; if (touch) Object.assign(touch, { yaw: lookYaw, pitch: lookPitch, idle: 0, centring: false });
     gaze = { x: s.at[0], z: s.at[1], y: s.ground + Math.min(s.h, 24) * 0.6, yaw: lookYaw, pitch: lookPitch, k: 0, go: false }; }   // a small thing too: the line of its story would lie over it
