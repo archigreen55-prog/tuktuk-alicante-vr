@@ -1,4 +1,4 @@
-// The stories of the town in the ride (0.56.0): offers the story of what he is beside, finds what his finger is on, opens the card or reads aloud, and keeps
+// The stories of the town in the ride (0.58.0): offers the story of what he is beside, finds what his finger is on, opens the card or reads aloud, and keeps
 // what he has found. The things and their places: stories.js; the line on the screen and the album: ui/storyUi.js; the signs in the city: storyMarks.js; the
 // voice: audio/narrator.js; the card: ui/placeDetail.js. Nothing here stops the ride except the card and the album.
 import * as THREE from 'three';
@@ -48,6 +48,9 @@ export function createStoryBook(g) {
     g.camera.getWorldPosition(eye); ray.set(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2, 0.5).unproject(g.camera).sub(eye).normalize(); const inv = g.camera.matrixWorldInverse;
     return { px, py, eye: [eye.x, eye.y, eye.z], ray: [ray.x, ray.y, ray.z], ground: g.groundY(me().x, me().z), see: (x, y, z) => { if (v3.set(x, y, z).applyMatrix4(inv).z > -0.3) return null; v3.applyMatrix4(g.camera.projectionMatrix); return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]; } };
   }
+  // a sign that would be above the screen (he is close, the phone lies on its side) slides down along the thing, under the line with the name
+  const LOW = () => Math.min(122, innerHeight * 0.4), row = (x, y, z) => { if (v3.set(x, y, z).applyMatrix4(g.camera.matrixWorldInverse).z > -0.3) return null; return (1 - v3.applyMatrix4(g.camera.projectionMatrix).y) / 2 * innerHeight; };
+  function lift(q, dt) { const lo = q.ground + 1.3, a = row(q.at[0], q.signY, q.at[1]), b = a == null ? null : row(q.at[0], lo, q.at[1]), want = a == null || b == null || a >= LOW() || b - a < 1 ? q.signY : q.signY - Math.min(1, (LOW() - a) / (b - a)) * (q.signY - lo); q.shown = q.shown == null || Math.abs(q.shown - want) > 6 ? want : q.shown + (want - q.shown) * Math.min(1, dt * 7); return q.shown; }
   const spot = () => (room ? { id: room.id, at: room.made.at, y: room.made.y } : null);
   let signs = [];
   function tap(px, py) {
@@ -70,7 +73,7 @@ export function createStoryBook(g) {
       const far = room ? SIGNS.room : foot ? SIGNS.foot : SIGNS.drive, list = []; if (loadSetting('stories.marks', true) !== false && !s.quiet) for (const q of S.list) { if ((q.room || null) !== (who.room || null)) continue; const dx = q.room ? q.e - who.e : q.at[0] - who.x, dz = q.room ? q.v - who.v : q.at[1] - who.z, d = Math.hypot(dx, dz); if (d > far) continue; const to = q.room ? Math.atan2(dx, dz) : Math.atan2(-dx, -dz); if (q.id === cur || d < 6 || Math.cos(to - who.dir) > 0.1) list.push([q.id === cur ? -1 : d, q]); }
       signs = list.sort((a, b) => a[0] - b[0]).slice(0, 6).map((x) => x[1]); draw();
     } else if (fresh) draw();
-    marks.update(dt, g.camera, signs.map((q) => { const place = q.place && (g.spec() || {}).places[q.place], o = { id: q.id, sign: q.icon, img: place ? iconOf(place) : null, found: found.has(q.id) }; if (q.room) { const [x, z] = room.made.at(q.e, q.v); return { ...o, x, y: room.made.y + q.y + q.h + 0.15, z, d: 6 }; } return { ...o, x: q.at[0], y: q.signY, z: q.at[1], d: Math.hypot(q.at[0] - me().x, q.at[1] - me().z) }; }), cur, room ? 1 : 0);
+    marks.update(dt, g.camera, signs.map((q) => { const place = q.place && (g.spec() || {}).places[q.place], o = { id: q.id, sign: q.icon, img: place ? iconOf(place) : null, found: found.has(q.id) }; if (q.room) { const [x, z] = room.made.at(q.e, q.v); return { ...o, x, y: room.made.y + q.y + q.h + 0.15, z, d: 6 }; } return { ...o, x: q.at[0], y: lift(q, dt), z: q.at[1], d: Math.hypot(q.at[0] - me().x, q.at[1] - me().z) }; }), cur, room ? 1 : 0);
   }
   let told = null;
   function album(group = null) {

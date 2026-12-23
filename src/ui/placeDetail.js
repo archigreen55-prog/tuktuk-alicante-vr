@@ -64,7 +64,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null }
     const ph = pl.photo, img = el('img', ph ? '' : 'icon', null, photoBox); img.alt = (ph && ph.alt) || pl.title; img.decoding = 'async'; card.classList.toggle('plain', !ph && !pl.icon);
     if (ph) img.src = ph.src; else if (pl.icon) img.src = pl.icon; else img.style.display = 'none';
     if (ph) { const cr = el('div', 'pd-credit', null, photoBox); cr.innerHTML = photoCreditHtml(ph); }
-    const head = el('div', 'pd-head', null, text); if (story && !ph && !pl.icon) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); if (pl.sub) el('p', 'sub', pl.sub, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
+    const head = el('div', 'pd-head', null, text); if (story && !ph && !pl.icon) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); const under = [pl.name && pl.name !== pl.title ? pl.name : '', pl.sub].filter(Boolean).join(' · '); if (under) el('p', 'sub', under, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
     if (pl.fact) say('short', pl.fact, text);
     for (const para of pl.long || []) say(null, para, text);
     for (const [k, v] of [['look', pl.look], ['legend', pl.legend]]) if (v) { const d = el('div', `pd-box ${k}`, null, text); el('b', null, t('sto.' + k), d); say(null, v, d); }
@@ -78,7 +78,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null }
       for (const s of pl.sources) { const li = el('li', null, null, ul), a = el('a', null, s.title || s.url, li); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; }
     }
     if (story) {
-      const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.title}` : `${q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
+      const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.name || q.title}` : `${q.name || q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
       to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t('sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1]); }); } to(B.step(pl.id, 1), 1);
     }
     voice(); text.scrollTop = 0;

@@ -1,4 +1,4 @@
-// The stories of the town (0.56.0): what can be read about or listened to, where it stands, what he is beside and what he has tapped. No DOM and no three.js
+// The stories of the town (0.58.0): what can be read about or listened to, where it stands, what he is beside and what he has tapped. No DOM and no three.js
 // here: tools/test-stories.mjs runs this file in Node.
 //   data/stories.json      the texts (statues, houses, streets, what is inside the basilica), the copy of TukTuk OS (tools/sync-stories.mjs)
 //   data/stories-map.json  where each of them is in the game: a monument (its name in src/city/real/monuments.js), houses (ids of OpenStreetMap), a point, a
@@ -59,7 +59,7 @@ export class Stories {
         for (const o of m.osm || []) { const b = houses.get(o); if (b) { s.houses.push(b); if (!this.byHouse.has(o)) this.byHouse.set(o, id); } else this.missing.push(`${id}: дім ${o}`); }
         if (m.p) s.spots.push({ x: m.p[0], z: m.p[1], r: m.r || 0.6 }); s.line = m.line || null; if (!s.spots.length && !s.houses.length && !s.line) { this.missing.push(`${id}: немає місця`); return; }
         s.h = m.h || (s.houses.length ? Math.max(...s.houses.map((b) => b.h)) : HEIGHT[s.kind] || 3); s.at = m.at || (s.spots[0] ? [s.spots[0].x, s.spots[0].z] : s.houses[0] ? this.front(s.houses[0]) : s.line[s.line.length >> 1]);   // where its sign hangs
-        s.ground = H(s.at[0], s.at[1]); s.signY = s.ground + (m.sign || (s.houses.length && !s.spots.length ? 4.2 : Math.min(9, s.h + 0.7)));
+        s.ground = H(s.at[0], s.at[1]); s.signY = s.ground + (m.sign || (s.houses.length && !s.spots.length ? 3.4 : Math.min(9, s.h + 0.7)));
       }
       this.list.push(s); this.byId.set(id, s);
     };
@@ -85,7 +85,7 @@ export class Stories {
       if (s.room) { d = Math.max(0, Math.hypot(s.e - me.e, s.v - me.v) - s.w * 0.5); to = Math.atan2(s.e - me.e, s.v - me.v); }   // in the room 0 looks along v
       else { if (!s.line && (Math.abs(s.at[0] - me.x) > range + 90 || Math.abs(s.at[1] - me.z) > range + 90)) continue; d = this.distance(s, me.x, me.z); to = Math.atan2(-(s.at[0] - me.x), -(s.at[1] - me.z)); }
       if (d > range * (s === was ? 1.25 : 1)) continue; const turn = Math.abs(Math.atan2(Math.sin(to - me.dir), Math.cos(to - me.dir)));
-      const q = d + (d < 1 ? 0 : turn / Math.PI * range * 0.5) + (s.houses.length && !s.spots.length ? 3 : 0) + (s.kind === 'square' || s.kind === 'street' ? 7 : 0) - (s === was ? 2.5 : 0); if (q < score) { score = q; best = s; }   // a statue before the house behind it, a house before the square
+      const q = d + (d < 1 ? 0 : turn / Math.PI * range * 0.5) + (s.houses.length && !s.spots.length ? 3 : 0) + (s.kind === 'square' || s.kind === 'street' ? 10 : 0) - (s === was ? 2.5 : 0); if (q < score) { score = q; best = s; }   // a statue before the house behind it, a house before the square
     }
     return best;
   }
@@ -97,7 +97,7 @@ export class Stories {
       for (const s of this.list) { if (s.room !== room.id) continue; const [x, z] = room.at(s.e, s.v), a = v.see(x, room.y + s.y, z), b = v.see(x, room.y + s.y + s.h, z); if (!a || !b) continue; const h = Math.max(36, Math.abs(a[1] - b[1])), w = Math.max(24, h / s.h * s.w * 0.6), cy = (a[1] + b[1]) / 2, ox = Math.abs(v.px - (a[0] + b[0]) / 2) / w, oy = Math.abs(v.py - cy) / (h * 0.6); if (ox > 1 || oy > 1) continue; const q = vec(x, room.y + s.y, z).l * (0.6 + ox + oy); if (q < score) { score = q; best = s; } }
       return best ? { story: best } : null;
     }
-    for (const s of signs) { const p = v.see(s.at[0], s.signY, s.at[1]); if (!p) continue; const q = Math.hypot(p[0] - v.px, p[1] - v.py); if (q < TAP.finger && q < score) { const e = vec(s.at[0], s.signY, s.at[1]), h = this.sight.first(v.eye, e.d, e.l - 1.2); if (!h) { score = q; best = s; } } } if (best) return { story: best };
+    for (const s of signs) { const y = s.shown ?? s.signY, p = v.see(s.at[0], y, s.at[1]); if (!p) continue; const q = Math.hypot(p[0] - v.px, p[1] - 14 - v.py); if (q < TAP.finger && q < score) { const e = vec(s.at[0], y, s.at[1]), h = this.sight.first(v.eye, e.d, e.l - 1.2); if (!h) { score = q; best = s; } } } if (best) return { story: best };
     const wall = this.sight.first(v.eye, v.ray, far), reach = wall ? wall.t + 2.5 : far;
     for (const s of this.list) { if (s.room || s.kind === 'square' || s.kind === 'street') continue; for (const q of s.spots) { const e = vec(q.x, s.ground + s.h * 0.5, q.z); if (e.l > reach + q.r) continue; const a = v.see(q.x, s.ground, q.z), b = v.see(q.x, s.ground + s.h, q.z); if (!a || !b) continue; const h = Math.max(30, a[1] - b[1]), w = Math.max(20, h / s.h * Math.max(0.7, q.r * 0.9)); if (Math.abs(v.px - a[0]) > w || v.py < b[1] - 14 || v.py > a[1] + 14) continue; if (e.l < score) { score = e.l; best = s; } } } if (best) return { story: best };
     if (wall) { const id = this.byHouse.get(wall.b.id); return id ? { story: this.byId.get(id) } : { house: wall.b, t: wall.t }; }
