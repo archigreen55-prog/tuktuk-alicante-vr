@@ -17,6 +17,8 @@ const CSS = /* css */ `
 .pd-text { flex: 1; min-width: 0; overflow-y: auto; padding-right: 6px; max-height: calc(94vh - 28px); -webkit-overflow-scrolling: touch; }
 .pd-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; background: rgba(15, 26, 40, .97); padding-bottom: 6px; }
 .pd-text h2 { margin: 4px 0 0; font-size: 21px; color: #ffd166; }
+.pd-slot { display: none; flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .1); } .pd-slot.on { display: block; }
+.pd-text p.mute { color: #ffd98a; font-size: 13px; margin: 0 0 6px; }
 .pd-text p { margin: 0 0 9px; font-size: 15px; line-height: 1.45; color: #e8eef5; } .pd-text p.short { font-weight: 600; color: #fff; }
 .pd-text h3 { margin: 14px 0 6px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #9fb3c8; }
 .pd-text details { margin: 0 0 6px; background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 8px 10px; font-size: 14.5px; line-height: 1.4; }
@@ -52,7 +54,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
   const layer = el('div', 'pd-layer', null, document.body), card = el('div', 'pd-card', null, layer);
   const flashEl = el('div', 'pd-flash', null, document.body);
   const closeBtn = document.createElement('button'); closeBtn.className = 'pd-close'; closeBtn.id = 'placeClose';
-  const hear = document.createElement('button'); hear.className = 'pd-hear'; hear.id = 'placeHear'; let spans = [];
+  const hear = document.createElement('button'); hear.className = 'pd-hear'; hear.id = 'placeHear'; let spans = [], mute = null; const slot = document.createElement('div'); slot.className = 'pd-slot';
   const photoBox = el('div', 'pd-photo', null, card), text = el('div', 'pd-text', null, card);
   let open = false, pushed = false, ignorePop = false, since = 0;
 
@@ -65,7 +67,8 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
     const ph = pl.photo, img = el('img', ph ? '' : 'icon', null, photoBox); img.alt = (ph && ph.alt) || pl.title; img.decoding = 'async'; card.classList.toggle('plain', !ph && !pl.icon);
     if (ph) img.src = ph.src; else if (pl.icon) img.src = pl.icon; else img.style.display = 'none';
     if (ph) { const cr = el('div', 'pd-credit', null, photoBox); cr.innerHTML = photoCreditHtml(ph); }
-    const head = el('div', 'pd-head', null, text); if (story && !ph && !pl.icon) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); const under = [pl.name && pl.name !== pl.title ? pl.name : '', pl.sub].filter(Boolean).join(' · '); if (under) el('p', 'sub', under, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
+    const head = el('div', 'pd-head', null, text); if (story) head.appendChild(slot); if (story && !ph && !pl.icon) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); const under = [pl.name && pl.name !== pl.title ? pl.name : '', pl.sub].filter(Boolean).join(' · '); if (under) el('p', 'sub', under, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
+    mute = el('p', 'mute', null, text); mute.style.display = 'none';
     if (pl.fact) say('short', pl.fact, text);
     for (const para of pl.long || []) say(null, para, text);
     for (const [k, v] of [['look', pl.look], ['legend', pl.legend]]) if (v) { const d = el('div', `pd-box ${k}`, null, text); el('b', null, t('sto.' + k), d); say(null, v, d); }
@@ -87,7 +90,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
   }
   // the button and the marked sentence follow the narrator
   function voice() {
-    const B = book(), s = B && B.talker.state, on = !!s && api.place && s.id === api.place.id; hear.textContent = on && !s.paused ? `❚❚ ${t('sto.pause')}` : `🔊 ${t(on ? 'sto.go' : 'sto.listen')}`;
+    const B = book(), s = B && B.talker.state, on = !!s && api.place && s.id === api.place.id; if (mute) { const say0 = on && s.voice === 'text'; mute.style.display = say0 ? '' : 'none'; if (say0) mute.textContent = t(B.talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'); } slot.classList.toggle('on', on && B.talker.sound !== null); hear.textContent = on && !s.paused ? `❚❚ ${t('sto.pause')}` : `🔊 ${t(on ? 'sto.go' : 'sto.listen')}`;
     const line = on ? s.lines[s.line] : null; let hit = null; for (const e of spans) { const now = !!line && !hit && e.textContent === line; e.classList.toggle('now', now); if (now) hit = e; } if (hit && open) hit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   hear.addEventListener('click', () => { const B = book(); if (!B || !api.place) return; const s = B.talker.state; if (s && s.id === api.place.id) { if (s.paused) B.talker.resume(); else B.talker.pause(); } else B.listen(api.place.id, 'all'); });
@@ -108,7 +111,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
   addEventListener('keydown', (e) => { if (open && e.code === 'Escape') { doClose(false); e.preventDefault(); e.stopImmediatePropagation(); } });   // and no pause menu
   addEventListener('tuktuk-lang', () => { if (open && api.place) fill(api.place); });
   const api = {
-    place: null, voice,
+    place: null, voice, get slot() { return open ? slot : null; },   // the place for the sound button of the Claude app
     // another text in the open card
     show(pl) { if (!pl) return; if (!open) { api.open(pl); return; } api.place = pl; fill(pl); const B = book(); if (B) B.seen(pl.id); },
     open(pl) {

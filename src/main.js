@@ -1170,7 +1170,7 @@ const placeDetail = createPlaceDetail({ setPaused: pauseOver, book: () => (stori
 // the stories of the town (0.60.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
 const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
   earn: (v) => garage.earn(v), sound: (n) => arcadeSound.play(n), whisper: (on) => arcadeSound.whisper(on), page: (q) => placeDetail.show(q) });
-stories.card.onVoice = () => placeDetail.voice();
+stories.card.onVoice = () => placeDetail.voice(); stories.card.slot = () => placeDetail.slot;
 // when: not in a race, not on the title; a guided tour and a mission have the top of the screen for themselves, there only a tap opens a story
 const storyTime = () => (title.isOpen || inVR || benchOn || run ? null : { quiet: !!(tour || mission), low: !!(tour || mission || (fares && fares.tour)), held: offerUi.open, kmh: Math.abs(phys.forwardSpeed) * 3.6 });
 hud.onMore = (recent) => { const pl = recent ? tour && tour.recent && tour.recent.place : tour && tour.card && tour.card.place; if (pl) placeDetail.open((pl.id && stories.text(pl.id)) || pl); };

@@ -232,6 +232,7 @@ export default {
   'sto.read': 'Read', 'sto.listen': 'Listen', 'sto.more': 'More ▸', 'sto.pause': 'Pause', 'sto.go': 'Go on', 'sto.stop': 'Stop', 'sto.hide': 'Hide', 'sto.look': '👀 Take a closer look', 'sto.legend': '✨ Legend', 'sto.inside': 'What is inside', 'sto.go2': 'Take me there', 'sto.map': 'On the map',
   'sto.album': '📖 Stories of the town', 'sto.count': 'Found {n} of {m}. Drive or walk up to a place: the first story gives +5 €, a whole set +50 € more', 'sto.seen': 'found', 'sto.new': 'inside the basilica', 'sto.away': '{n} m away', 'sto.awayKm': '{n} km away',
   'sto.found': '📖 +{v} € · {g}: {n} of {m}', 'sto.whole': '🏆 {g}: all found! +{v} €', 'sto.none': 'No story about this house yet. The nearest: {v}, {n} m',
+  'sto.mute': '🔇 text only', 'sto.noVoice': '🔇 There is no voice here yet, so follow the text', 'sto.soundOn': '🔈 Turn the sound on with the round button at the top',
   'sto.marks': 'Story signs over the places', 'sto.auto': 'Audio guide starts by itself nearby', 'ph.stories': '📖 Stories of the town',
   'sto.g.sights': 'Main sights', 'sto.g.basilica': 'Inside the basilica', 'sto.g.statues': 'Statues', 'sto.g.houses': 'Houses', 'sto.g.war': 'War and memory',
 };
