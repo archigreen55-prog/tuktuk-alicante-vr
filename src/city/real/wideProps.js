@@ -17,6 +17,7 @@ import { plantFigs, figGeometry, nearFig } from './ficus.js';
 import { plantCanalejas, inCanalejas, acrossCanalejas } from './canalejas.js';
 import { plantPlay, playGeometry } from './play.js';
 import { plantCruz } from './santaCruz.js';
+import { cartelFree } from './kiosk.js';
 import { plantPaths, benchGeometry } from './paths.js';
 import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
 
@@ -77,7 +78,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), s.length ? S.set(...s) : S.setScalar(s)), c); };
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
   const stage = city.buildings.find((b) => b.id === CONCHA), [sx, sz] = stage ? pairs(stage.p).reduce((a, q, i, l) => [a[0] + q[0] / l.length, a[1] + q[1] / l.length], [0, 0]) : [1e6, 1e6];   // no street trees and benches under the shell of La Concha
-  const okay = (x, z) => !onStairs(x, z) && Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
+  const okay = (x, z) => !onStairs(x, z) && cartelFree(x, z) && Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
   const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
   const onLine = (x, z, ux, uz) => { for (let a = -4; a <= 4; a++) for (let b = -2.5; b <= 2.5; b++) if (line.has(Math.round((x + ux * a - uz * b) / 2) + ',' + Math.round((z + uz * a + ux * b) / 2))) return true; return false; };
   // the avenue of Doctor Gadea and Federico Soto: date palms down its middle, leafy trees on its pavements (photos); the map's palms stand the other way round

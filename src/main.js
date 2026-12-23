@@ -42,6 +42,7 @@ import { createWalks } from './game/walks.js';
 import { WalkMarks } from './game/walkMarks.js';
 import { createWalkUi } from './ui/walkUi.js';
 import { MONUMENTS } from './city/real/monuments.js';
+import { hangPosters } from './city/real/kiosk.js';
 import { iconOf, setIconVersion, drawBadge, zoneColor } from './ui/placeIcons.js';
 import { XRRig } from './xr/xrRig.js';
 import { ComfortOverlay, VIGNETTE_LEVELS } from './comfort/vignette.js';
@@ -1170,7 +1171,7 @@ const pauseFor = (p) => { paused = p; if (p) { foot.hush(); arcadeSound.silence(
 const pauseOver = (p) => { if (p || !fullMap.isOpen) pauseFor(p); else fullMap.heading(); };   // a story that was opened from the map: the game stays paused when it closes
 const placeDetail = createPlaceDetail({ setPaused: pauseOver, book: () => (stories.data ? stories : null), onMap: (x, z, id) => fullMap.show({ x, z, id }), canGo: (s) => canGo() && (s.room ? !foot.inside : Math.hypot(s.at[0] - (foot.on ? foot : phys).x, s.at[1] - (foot.on ? foot : phys).z) > 45), onGo: (id) => goThere(id) });
 // the stories of the town (0.60.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
-const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, when: real && real.festive ? 'navidad' : '', spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
+const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, when: real && real.festive ? 'navidad' : '', day: params.get('day'), hang: real ? hangPosters : null, spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
   earn: (v) => garage.earn(v), sound: (n) => arcadeSound.play(n), whisper: (on) => arcadeSound.whisper(on), page: (q) => placeDetail.show(q) });
 stories.card.onVoice = () => placeDetail.voice(); stories.card.slot = () => placeDetail.slot;
 // when: not in a race, not on the title; a guided tour and a mission have the top of the screen for themselves, there only a tap opens a story

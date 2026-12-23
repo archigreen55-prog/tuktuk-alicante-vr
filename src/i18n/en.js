@@ -242,4 +242,6 @@ export default {
   'sto.mute': '🔇 text only', 'sto.noVoice': '🔇 There is no voice here yet, so follow the text', 'sto.soundOn': '🔈 Turn the sound on with the round button at the top',
   'sto.marks': 'Story signs over the places', 'sto.auto': 'Audio guide starts by itself nearby', 'ph.stories': '📖 Stories of the town',
   'sto.g.sights': 'Main sights', 'sto.g.basilica': 'Inside the basilica', 'sto.g.statues': 'Statues', 'sto.g.houses': 'Houses', 'sto.g.war': 'War and memory', 'sto.g.old': 'House by house',
+  'sto.g.agenda': 'What’s on', 'ag.name': 'What’s on', 'ag.title': 'What’s on in Alicante', 'ag.map': 'Map of the town', 'ag.now': 'on now', 'ag.later': 'Later', 'ag.none': 'No big events in the next few days. The map of the centre is on the column: pick a place and go.', 'ag.check': 'Times can change: check the official page before you go.',
+  'ag.k.cartelexplanada': 'Column on the Explanada', 'ag.k.cartelpuertadelmar': 'Column at Puerta del Mar', 'ag.k.cartelmercado': 'Column by the market', 'ag.k.cartelpuerto': 'Column by the port',
 };
