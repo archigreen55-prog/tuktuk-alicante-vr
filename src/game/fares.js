@@ -15,7 +15,12 @@ export class Fares {
   // the passengers' seats are taken by a tour, or are about to be
   get busy() { return !!this.tour || this.out > 0 || this.asked > 0; }
   where(id) { return this.g.places[id].p; }
-  kerb(id) { const p = this.g.places[id], n = sideNormal(p), at = (o) => [p.p[0] + n[0] * o, p.p[1] + n[1] * o]; let o = p.w / 2 + 1.6; while (o > p.w / 2 - 0.4 && !this.g.fits(...at(o))) o -= 0.4; return { pos: at(o), face: [-n[0], -n[1]] }; }
+  // beside the road at the sight; where a building stands on the kerb (the stage of La Concha), some steps along the road
+  kerb(id) {
+    const p = this.g.places[id], n = sideNormal(p), [dx, dz] = p.d || [0, 0], at = (o, s) => [p.p[0] + dx * s + n[0] * o, p.p[1] + dz * s + n[1] * o], from = p.w / 2 + 1.6;
+    for (const s of [0, -5, 5, -10, 10, -15, 15, -20, 20]) for (let o = from; o > p.w / 2 - 0.8; o -= 0.4) if (this.g.fits(...at(o, s))) return { pos: at(o, s), face: [-n[0], -n[1]] };
+    return { pos: at(p.w / 2 - 0.4, 0), face: [-n[0], -n[1]] };
+  }
   get waiting() { return this.tour ? [] : this.list.map((s) => { const p = this.where(fareOf(s, this.pool).from); return { x: p[0], z: p[1] }; }); }
   get aim() { const T = this.tour; if (!T || T.boarding || T.late) return null; const id = T.stops[T.at], p = this.where(id); return { x: p[0], z: p[1], id, carry: T.at === T.stops.length - 1, i: T.at }; }
 

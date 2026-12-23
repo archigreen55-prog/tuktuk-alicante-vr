@@ -1,48 +1,20 @@
-// The waterfront between the Explanada and the Postiguet beach, redrawn by eye after open photos (La Concha: Varondán, Wikimedia Commons; the rest:
-// Đuro Jiří, Panoramax; docs/report-real-look.md): the bandshell, the tourist office on its slanted struts, the old customs house, three seaside cafés.
-// The south wing of the customs house, the backs and the plans of the sails are a guess.
+// The waterfront between the Explanada and the Postiguet beach, redrawn by eye after open photos (Đuro Jiří,
+// Panoramax; docs/report-real-look.md): the tourist office on its slanted struts, the old customs house, three seaside cafés.
+// The bandshell La Concha is in concha.js. The south wing of the customs house, the backs and the plans of the sails are a guess.
 import { pairs } from '../geo.js';
 import { Wall, col } from './kit.js';
 import { Front, spread, slab } from './rambla.js';
 import { rest, frame, flat, ribbon } from './corners.js';
 import { BentWall, roofline } from './estels.js';
 
-const w = (n) => 'way/' + n, SHELL = w(515871894), INFO = w(1025678113), CUSTOMS = w(156841467), SAMOA = w(119312919), MEDI = w(1107971350), MIRAMAR = w(1107971351);
-export const WATERFRONT_IDS = [SHELL, INFO, CUSTOMS, SAMOA, MEDI, MIRAMAR];
-export const WATERFRONT_FRONTS = { [SHELL]: [[8, 4]], [INFO]: [[2, 1]], [CUSTOMS]: [[0, 3]], [SAMOA]: [[1, 0]], [MEDI]: [[3, 1]], [MIRAMAR]: [[6, 1]] };
+const w = (n) => 'way/' + n, INFO = w(1025678113), CUSTOMS = w(156841467), SAMOA = w(119312919), MEDI = w(1107971350), MIRAMAR = w(1107971351);
+export const WATERFRONT_IDS = [INFO, CUSTOMS, SAMOA, MEDI, MIRAMAR];
+export const WATERFRONT_FRONTS = { [INFO]: [[2, 1]], [CUSTOMS]: [[0, 3]], [SAMOA]: [[1, 0]], [MEDI]: [[3, 1]], [MIRAMAR]: [[6, 1]] };
 const WHITE = col('#f3f2ee', 1.12), STEEL = col('#8d9296'), DARK = col('#2a3035'), PANE = col('#4d6168', 0.8), WOOD = col('#4a3b34', 0.9);
 // pictures on the bottom left of the store's sheet (civic.js)
 const SIGN = { aduana: [0.002, 0.127, 0.498, 0.248], samoa: [0.002, 0.002, 0.248, 0.123], info: [0.252, 0.002, 0.498, 0.123] };
 // a thin post between two points
 const post = (k, base, A, B, r, c) => { const d = [B[0] - A[0], B[2] - A[2]], l = Math.hypot(...d), t = l > 0.05 ? [-d[1] / l, d[0] / l] : [1, 0], f = [-t[1], t[0]]; for (const [m, s] of [[t, 1], [t, -1], [f, 1], [f, -1]]) { const o = m === t ? f : t, q = (P, e) => [P[0] + m[0] * r * s + o[0] * r * e, base + P[1], P[2] + m[1] * r * s + o[1] * r * e], n = [m[0] * s, 0, m[1] * s]; k.quad('vertex', [q(A, -1), q(A, 1), q(B, 1), q(B, -1)], [n, n, n, n], [0, 0, 1, 0, 1, 1, 0, 1], c); } };
-
-// ---------- La Concha: a back wall that rises, bends forward and opens into a wide round canopy ----------
-function concha(k, b, base) {
-  const C = col('#e8c179', 1.1), RIM = col('#f0d79c', 1.1), LAT = col('#8a5040'), p = pairs(b.p), A = p[13], B = p[15], M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], l = Math.hypot(B[0] - A[0], B[1] - A[1]), R = [(A[0] - B[0]) / l, (A[1] - B[1]) / l], F = [R[1], -R[0]];   // R: along the wall, F: towards the promenade
-  const at = (s, y, d) => [M[0] + R[0] * s + F[0] * d, base + y, M[1] + R[1] * s + F[1] * d];
-  // the profile of the shell from the ground to its tip: how far forward, how high, how wide to either side
-  const ROWS = [[0.0, -0.6, 4.1, 4.1], [-0.25, 1.6, 4.0, 4.0], [-0.2, 3.2, 4.0, 4.1], [0.25, 4.7, 4.2, 4.5], [1.1, 6.0, 4.6, 5.1], [2.4, 7.0, 5.0, 5.7], [4.0, 7.65, 5.2, 6.0], [5.6, 7.95, 4.9, 5.8], [6.9, 8.0, 4.1, 5.0], [7.8, 7.95, 2.9, 3.7], [8.3, 7.85, 1.3, 1.9]], n = k.lite ? 4 : 12, T = 0.34;
-  const nor = ROWS.map((_, i) => { const a = ROWS[Math.max(0, i - 1)], c = ROWS[Math.min(ROWS.length - 1, i + 1)], d = c[0] - a[0], y = c[1] - a[1], h = Math.hypot(d, y); return [y / h, -d / h]; });   // to the inside: forward and down
-  const V = (i, j, out) => { const [d, y, a, c] = ROWS[i], s = -a + ((a + c) * j) / n, q = out ? T : 0, droop = i > 4 ? -0.12 * (s / 5) ** 2 : 0; return at(s, y - nor[i][1] * q + droop, d - nor[i][0] * q); }, N = (i, g) => [F[0] * nor[i][0] * g, nor[i][1] * g, F[1] * nor[i][0] * g];
-  for (let i = 1; i < ROWS.length; i++) for (let j = 0; j < n; j++) for (const [out, g] of [[false, 1], [true, -1]]) k.quad('plaster', [V(i - 1, j, out), V(i - 1, j + 1, out), V(i, j + 1, out), V(i, j, out)], [N(i - 1, g), N(i - 1, g), N(i, g), N(i, g)], [j * 0.35, i * 0.6, j * 0.35 + 0.35, i * 0.6, j * 0.35 + 0.35, i * 0.6 + 0.6, j * 0.35, i * 0.6 + 0.6], C);
-  for (const [j, s] of [[0, -1], [n, 1]]) for (let i = 1; i < ROWS.length; i++) { const q = [R[0] * s, 0, R[1] * s]; k.quad('plaster', [V(i - 1, j, false), V(i - 1, j, true), V(i, j, true), V(i, j, false)], [q, q, q, q], [0, i, 0.15, i, 0.15, i + 1, 0, i + 1], RIM); }
-  { const i = ROWS.length - 1, q = [F[0], 0, F[1]]; for (let j = 0; j < n; j++) k.quad('plaster', [V(i, j, false), V(i, j + 1, false), V(i, j + 1, true), V(i, j, true)], [q, q, q, q], [0, 0, 0.3, 0, 0.3, 0.15, 0, 0.15], RIM); }
-  // round openings and lamps in the ceiling
-  if (!k.lite) {
-    const on = (i, s) => { const t = i - Math.floor(i), a = ROWS[Math.floor(i)], c = ROWS[Math.floor(i) + 1], f = (q) => a[q] + (c[q] - a[q]) * t; return at(s, f(1) - 0.12 * (s / 5) ** 2 - 0.03, f(0)); };
-    for (let r = 0; r < 7; r++) for (let q = 0; q < 7; q++) { const s = -3.0 + q * 1.05 + (r % 2) * 0.5, m = on(4.6 + r * 0.42, s), e = 0.13, P = (a) => [m[0] + Math.cos(a) * e, m[1], m[2] + Math.sin(a) * e], c = (r * 3 + q) % 6 ? col('#5a4a34') : col('#cfe6f5', 1.2); for (let a = 0; a < 8; a += 2) k.plate('vertex', [m, P(a * Math.PI / 4), P((a + 1) * Math.PI / 4), P((a + 2) * Math.PI / 4)], c, undefined, false); }
-    for (const s of [-3.4, -1.9, -0.4, 1.2, 2.8, 4.2]) { const m = on(7.4, s), e = 0.2; k.plate('vertex', [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => [m[0] + (R[0] * x + F[0] * z) * e, m[1] - 0.02, m[2] + (R[1] * x + F[1] * z) * e]), col('#6d6458'), undefined, false); }
-  }
-  // the stage behind a flared parapet, brick lattices in its foot
-  const ring = [12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0, 19, 18, 17].map((i) => p[i]), S = new BentWall(k, ring, base), L = S.L, y1 = 1.75;
-  S.profile('plaster', 0, L, [[-0.12, -0.6], [-0.12, 0.62], [0.0, 0.7], [0.05, 1.3], [0.22, y1 - 0.06], [0.2, y1], [-0.12, y1]], C); S.rect('plaster', 0, L, 1.3, y1, -0.14, C); k.polygon('stone', p, base + 1.3, col('#b7a58a'));
-  if (!k.lite) { for (const u of spread(0.6, L - 0.6, 2.5)) { S.rect('vertex', u - 0.8, u + 0.8, 0.06, 0.58, -0.1, LAT); for (let i = 0; i < 6; i++) for (let j = 0; j < 2; j++) S.rect('vertex', u - 0.74 + i * 0.25, u - 0.74 + i * 0.25 + 0.14, 0.12 + j * 0.23, 0.26 + j * 0.23, -0.09, col('#331a14')); }
-    S.box('plaster', L * 0.3 - 0.6, L * 0.3 + 0.6, -0.4, 1.8, 0, 0.3, C); S.rect('vertex', L * 0.3 - 0.38, L * 0.3 + 0.38, 0.55, 1.45, 0.31, col('#4a2f26')); S.box('vertex', 0.2, L - 0.2, y1 + 0.3, y1 + 0.35, -0.08, -0.03, DARK); for (const u of spread(0.2, L - 0.2, 1.8)) S.box('vertex', u - 0.02, u + 0.02, y1, y1 + 0.3, -0.07, -0.04, DARK);
-    // the coat of arms on the back wall, the lighting frame in front of it
-    const W = new Wall(k, { a: [at(-4, 0, 0)[0], at(-4, 0, 0)[2]], b: [at(4, 0, 0)[0], at(4, 0, 0)[2]] }, base), z = W.n[0] * F[0] + W.n[1] * F[1] > 0 ? 1 : -1, X = z > 0 ? W : new Wall(k, { a: W.o.b, b: W.o.a }, base); X.box('trim', 3.55, 4.45, 2.4, 4.0, -0.1, 0.12, col('#a8895c')); X.art('coat', 4, 3.2, 0.75, 1.1, 0.13, col('#c9a874'));
-    for (const [u, e] of [[0.9, 0.3], [2.6, 0.3], [6.0, 0.3], [7.3, 0.3]]) for (const s of [0, e]) X.box('vertex', u + s - 0.02, u + s + 0.02, 1.3, 4.6, 0.75, 0.79, STEEL); for (const y of [4.4, 4.65]) X.box('vertex', 0.8, 7.7, y, y + 0.04, 0.75, 0.79, STEEL); for (let u = 0.9; u < 7.6; u += 0.5) X.box('vertex', u, u + 0.03, 4.4, 4.65, 0.76, 0.78, STEEL); }
-  b.h = base + 1.4 - (b.y || 0);
-}
 
 // ---------- the tourist office: a white folded box on slanted struts, a glazed gallery on its left ----------
 function info(k, b, base) {
@@ -129,4 +101,4 @@ const cafe = (split, hut) => (k, b, base) => {
   b.h = base + 3.2 - (b.y || 0);
 };
 
-export const WATERFRONT_BUILD = { [SHELL]: concha, [INFO]: info, [CUSTOMS]: customs, [SAMOA]: samoa, [MEDI]: cafe([[1, 2, [2, 3], [6, 7], 7, 0], [[2, 3], 3, 4, 5, 6, [6, 7]]], [[600, 130], [600.5, 136]]), [MIRAMAR]: cafe([[0, 1, 2, [2, 7], 8], [2, 3, 4, [4, 7], [7, 8]], [4, 5, 6, 7, [4, 7]]], [[645, 94], [649, 90]]) };
+export const WATERFRONT_BUILD = { [INFO]: info, [CUSTOMS]: customs, [SAMOA]: samoa, [MEDI]: cafe([[1, 2, [2, 3], [6, 7], 7, 0], [[2, 3], 3, 4, 5, 6, [6, 7]]], [[600, 130], [600.5, 136]]), [MIRAMAR]: cafe([[0, 1, 2, [2, 7], 8], [2, 3, 4, [4, 7], [7, 8]], [4, 5, 6, 7, [4, 7]]], [[645, 94], [649, 90]]) };
