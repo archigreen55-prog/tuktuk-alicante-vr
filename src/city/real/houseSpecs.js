@@ -65,6 +65,20 @@ export const HOUSES = {
   'way/269125363': { block: 'jorge', from: 'j23', front: [3], pitch: 3.3, wall: ['plaster', '#b28460', 1.05], base: ['stone', '#c9bca6', 1.25], trim: ['#fbfaf5', 1.2], frame: '#efeee8', shutter: '#d8d4c8', iron: '#1b1d1e',
     gf: { h: 4.9, type: 'windows', y0: 1.7, top: 4.1, w: 1.6, rise: 0.35, door: { 3: 0 } },
     floors: [{ y0: 5.2, y1: 7.5, w: 1.2, bal: 'each', sur: 'crest' }, { y0: 8.9, y1: 11.1, w: 1.15, bal: 'each', sur: 'crest', band: true }, { y0: 12.4, y1: 14.2, w: 1.1, bal: 'each', sur: 'crest', band: true }], top: { y: 15.5, type: 'eaves', wood: '#54301f' } },
+  // ---- Carrer de Sant Josep, the north side of the lane to the cathedral, after two views along it ("Alicante - panoramio" 10 and 44):
+  // rows of iron balconies on slabs, a grey house, a yellow one with flower pots, a blue one, a cream one; axes and widths are guesses
+  'way/265435782': { block: 'josep', from: 'nx168, nx171', front: [8], pitch: 2.9, wall: ['plaster', '#dcd8ce', 1.1], base: ['stone', '#d9d2c2', 1.3], trim: ['#f0ece0', 1.12], frame: '#5a5650', shutter: '#8c8a82', iron: '#17191a',
+    gf: { h: 4.0, type: 'shops', w: 0.6, top: 3.0 },
+    floors: [{ y0: 4.3, y1: 6.7, w: 1.15, bal: 'long', sur: 'flat', closed: 0.3 }, { y0: 7.7, y1: 9.9, w: 1.1, bal: 'each', sur: 'flat', closed: 0.3 }, { y0: 11.0, y1: 13.1, w: 1.1, bal: 'each', sur: 'flat', closed: 0.3 }, { y0: 14.1, y1: 15.9, w: 1.0, bal: 'each', closed: 0.3 }], top: { y: 16.9, type: 'cornice' } },
+  'way/265435790': { block: 'josep', from: 'nx168, nx171', front: [6], pitch: 2.9, wall: ['plaster', '#ecd68e', 1.1], base: ['stone', '#e2d6bc', 1.3], trim: ['#f3ebd4', 1.12], frame: '#6a4c34', shutter: '#6b5a44', iron: '#17191a',
+    gf: { h: 3.9, type: 'shops', w: 0.62, top: 3.0 },
+    floors: [{ y0: 4.2, y1: 6.5, w: 1.15, bal: 'each', sur: 'flat', closed: 0.3 }, { y0: 7.5, y1: 9.6, w: 1.1, bal: 'each', sur: 'flat', closed: 0.3 }, { y0: 10.6, y1: 12.5, w: 1.05, bal: 'each', sur: 'flat', closed: 0.3 }], top: { y: 13.6, type: 'eaves' } },
+  'way/265435788': { block: 'josep', from: 'nx168', front: [4], pitch: 3.1, wall: ['plaster', '#8fb0d2', 1.08], base: ['stone', '#e2d6bc', 1.3], trim: ['#f3ecdc', 1.12], frame: '#ece9e0', shutter: '#dcd8cc', iron: '#17191a',
+    gf: { h: 3.8, type: 'shops', w: 0.62, top: 2.95 },
+    floors: [{ y0: 4.1, y1: 6.3, w: 1.1, bal: 'each', sur: 'flat', closed: 0.3 }, { y0: 7.5, y1: 9.5, w: 1.05, bal: 'each', sur: 'flat', closed: 0.3 }], top: { y: 10.7, type: 'cornice' } },
+  'way/265435781': { block: 'josep', from: 'nx168, nx171', front: [6], pitch: 3.2, wall: ['plaster', '#f0dfba', 1.1], base: ['stone', '#e2d6bc', 1.3], trim: ['#f5ecd6', 1.14], frame: '#6a4c34', shutter: '#4c5f4a', iron: '#17191a',
+    gf: { h: 3.9, type: 'shops', w: 0.62, top: 3.0 },
+    floors: [{ y0: 4.2, y1: 6.5, w: 1.15, bal: 'each', sur: 'crest', closed: 0.3 }, { y0: 7.5, y1: 9.6, w: 1.1, bal: 'each', sur: 'crest', closed: 0.3 }, { y0: 10.6, y1: 12.5, w: 1.05, bal: 'each', sur: 'flat', closed: 0.3 }], top: { y: 13.6, type: 'cornice' } },
 };
 // arches over a street: from a to b, left to right as seen from the square
 export const ARCHES = [{ block: 'plaza', a: [456.3, 85.4], b: [452.3, 90.2], top: 5.6, h: 6.5, wall: '#ffe9c8' }];
