@@ -13,12 +13,12 @@ import { iconOf } from '../ui/placeIcons.js';
 export const PRIZE = { one: 5, group: 50 };   // €: for a story read or heard at its place, for a whole group of them
 const SLOW = 40, FAST = 47, KEEP = 12, HERE = 70, SIGNS = { drive: 85, foot: 55, room: 16 };   // km/h; s a tapped story stays; m from the thing that count as "there"; m from which the signs are drawn
 
-// g: { scene, camera, version, city, groundY, spec(), monuments, foot, phys, isPhone, setPaused, flash, buzz, earn, sound(name), whisper(on), showOnMap(x, z), page(open) }
+// g: { scene, camera, version, city, groundY, when ('navidad' or ''), spec(), monuments, foot, phys, isPhone, setPaused, flash, buzz, earn, sound(name), whisper(on), showOnMap(x, z), page(open) }
 export function createStoryBook(g) {
   let S = null, cur = null, how = '', until = 0, left = null, wait = 0, beside = 0, time = 0, live = null, after = null, nowNear = null, room = null; const found = new Set(loadSetting('stories.found', []) || []), v3 = new THREE.Vector3(), eye = new THREE.Vector3(), ray = new THREE.Vector3(), marks = new StoryMarks(g.scene);
   const get = (f) => fetch(`data/${f}?v=${g.version}`).then((r) => (r.ok ? r.json() : null)).catch(() => null), text = (id) => { const q = S.text(id, getLang(), (g.spec() || {}).places); if (q) q.found = found.has(id); return q; };
   const ready = Promise.all([get('stories.json'), get('stories-map.json'), get('stories-voice.json')]).then(([data, map, voice]) => {
-    if (!data || !map) return null; S = new Stories({ data, map, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); return S;
+    if (!data || !map) return null; S = new Stories({ data, map, when: g.when, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); return S;
   });
 
   const talker = new Narrator({ onChange: () => { const mute = talker.on && talker.state.voice === 'text'; g.whisper(talker.on && !talker.state.paused && !mute); if (mute && !told0) { told0 = true; g.flash(t(talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'), 5); } draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines } = follow; follow = null; talker.play({ id, lang: getLang(), lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null, told0 = false;

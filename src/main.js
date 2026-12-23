@@ -1168,7 +1168,7 @@ const pauseFor = (p) => { paused = p; if (p) { foot.hush(); arcadeSound.silence(
 const pauseOver = (p) => { if (p || !fullMap.isOpen) pauseFor(p); else fullMap.heading(); };   // a story that was opened from the map: the game stays paused when it closes
 const placeDetail = createPlaceDetail({ setPaused: pauseOver, book: () => (stories.data ? stories : null), onMap: (x, z, id) => fullMap.show({ x, z, id }), canGo: (s) => canGo() && (s.room ? !foot.inside : Math.hypot(s.at[0] - (foot.on ? foot : phys).x, s.at[1] - (foot.on ? foot : phys).z) > 45), onGo: (id) => goThere(id) });
 // the stories of the town (0.60.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
-const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
+const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, when: real && real.festive ? 'navidad' : '', spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
   earn: (v) => garage.earn(v), sound: (n) => arcadeSound.play(n), whisper: (on) => arcadeSound.whisper(on), page: (q) => placeDetail.show(q) });
 stories.card.onVoice = () => placeDetail.voice(); stories.card.slot = () => placeDetail.slot;
 // when: not in a race, not on the title; a guided tour and a mission have the top of the screen for themselves, there only a tap opens a story
@@ -1712,11 +1712,13 @@ function resumeRide(e) {
 }
 // "Take me there" on the card of a story, in the free ride only: the tuk-tuk stands on the road in front of the thing, and its story is offered
 const canGo = () => gameMode === 'free' && !mission && !race && !tour && !run && !title.isOpen && !inVR && !benchOn && !(fares && (fares.busy || fares.tour));
+// a road sign between the camera, 7 m behind (x, z), and what it looks at along (ux, uz)
+const signInView = (x, z, ux, uz) => !!signs && signs.signs.some(([, sx, sz]) => { const a = (sx - x) * ux + (sz - z) * uz + 7, b = Math.abs((sx - x) * uz - (sz - z) * ux); return a > 0 && a < 13 && b < 0.7 + a * 0.09; });
 function goThere(id) {
-  const p = canGo() && stories.stop(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
+  const p = canGo() && stories.stop(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6 && !signInView(x, z, ux, uz)); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
   // the camera turns to the thing and looks up at it; it goes back behind the tuk-tuk by itself on the way
   const s = stories.data.byId.get(stories.current); if (s && s.at) { const turn = Math.atan2(-(s.at[0] - p[0]), -(s.at[1] - p[1])) - p[2], tall = s.ground + s.h - groundY(p[0], p[1]) > 5; lookYaw = Math.atan2(Math.sin(turn), Math.cos(turn)); lookPitch = tall ? 0.2 : 0; lookIdle = 0; if (touch) Object.assign(touch, { yaw: lookYaw, pitch: lookPitch, idle: 0, centring: false });
-    gaze = tall ? { x: s.at[0], z: s.at[1], y: s.ground + Math.min(s.h, 24) * 0.6, yaw: lookYaw, pitch: lookPitch, k: 0, go: false } : null; }
+    gaze = { x: s.at[0], z: s.at[1], y: s.ground + Math.min(s.h, 24) * 0.6, yaw: lookYaw, pitch: lookPitch, k: 0, go: false }; }   // a small thing too: the line of its story would lie over it
   return true;
 }
 // the look goes up to the thing, no farther than the roof of the tuk-tuk stays in the picture, until he drives off or turns the camera himself
