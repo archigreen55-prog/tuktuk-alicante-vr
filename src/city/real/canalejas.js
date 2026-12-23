@@ -94,7 +94,7 @@ function ride(H, mats, low) {
 
 export function buildCanalejas({ H, mats, low, grass, earth, festive }) {
   const group = new THREE.Group(); group.name = 'real canalejas'; if (!ring) return { group, update() {}, tick() {}, footprints: [], tris: 0 };
-  mats.fortEarth ||= new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); mats.lawn = new THREE.MeshLambertMaterial({ map: grass, vertexColors: true });
+  mats.fortEarth ||= new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); mats.lawn ||= new THREE.MeshLambertMaterial({ map: grass, vertexColors: true });
   const floor = new Kit(false), near = new Kit(false), far = new Kit(true), D = (s) => Math.max(0.2, depth(s) - 0.15); ground(floor, 'fortEarth', 0.2, LEN, 0.1, 1.5, 0.05, SAND, H, 4.5); ground(floor, 'fortEarth', 0.2, LEN, P1, D, 0.05, SAND, H, 4.5);
   const cuts = [2, ...GATES.flat(), LEN - 3]; for (let i = 0; i < cuts.length; i += 2) { const [a, b] = [cuts[i] + 0.4, cuts[i + 1] - 0.4]; ground(floor, 'lawn', a, b, 0.3, 1.45, 0.11, GRASS, H, 4.5); ground(floor, 'lawn', a, b, 4.15, 7.2, 0.11, GRASS, H, 4.5); ground(floor, 'lawn', a, b, (s) => depth(s) - 5, (s) => depth(s) - 0.3, 0.11, GRASS, H, 4.5); for (const f of [() => 7.2, (s) => depth(s) - 5.2]) ground(floor, 'vertex', a, b, f, (s) => f(s) + 0.2, 0.16, KERB, H, 4.5); }
   for (const k of [near, far]) { beds(k, H); kiosk(k, H); carousel(k, H); for (const [a, b] of GATES) for (const s of [a, b]) for (const [t0, t1] of [[4.2, 6.6]]) { const [x, z] = at(s, (t0 + t1) / 2), q = new Spot(k, x, z, AX, H(x, z), 0.1); q.box('trim', -0.18, 0.18, -(t1 - t0) / 2, (t1 - t0) / 2, -0.2, 0.55, WHITE); q.box('trim', -0.24, 0.24, -0.24 + (t1 - t0) / 2, 0.24 + (t1 - t0) / 2, -0.2, 0.95, WHITE, 0.03); } }
