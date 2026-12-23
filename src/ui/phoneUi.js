@@ -151,6 +151,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     clearTimeout(armed); armed = 0; resetBtn.classList.remove('armed'); resetBtn.textContent = t('ph.resetRoad'); api.resetToRoad(); closeMenu();
   }, left, 'ph-btn danger');
   act('ph.map', () => { closeMenu(); api.openMap(); });
+  if (api.openStories) act('ph.stories', () => { closeMenu(); api.openStories(); });
   act('ph.help', () => { if (api.openHelp) api.openHelp(); });
   const homeBtn = act('ph.home', () => { closeMenu(); if (api.goHome) api.goHome(); });   // the title screen (0.19.0)
   const rowOf = (parent, d) => addRow(parent, d);

@@ -1,0 +1,3889 @@
+{
+ "_help": "Stories of statues, houses and pictures. The texts of the 26 sights are in places-os.json (TukTuk OS). Where each one stands: stories-map.json. reviewed: true once the owner, a guide, has read it.",
+ "stories": [
+  {
+   "id": "nicolas",
+   "group": "sights",
+   "icon": "🎅",
+   "kind": "church",
+   "year": "1662",
+   "by": "Agustín Bernardino",
+   "uk": {
+    "name": "Собор Сан-Ніколас",
+    "title": "Собор справжнього Санта-Клауса",
+    "short": [
+     "Цей собор присвячено святому Миколаєві з Барі, від якого пішов Санта-Клаус.",
+     "Шостого грудня, у його день, святий їде містом верхи на коні й завертає на різдвяний ярмарок."
+    ],
+    "long": [
+     "Церкву збудували між 1616 і 1662 роками, без зайвих прикрас: так любив будувати Хуан де Еррера, учителем якого й був архітектор Агустін Бернардіно. Купол підіймається майже на сорок п’ять метрів.",
+     "Усередині тихий клуатр, розкішна каплиця Причастя і новий орган на дві тисячі триста вісімдесят дві труби, який зазвучав 2021 року."
+    ],
+    "look": "Знайди синій купол над дахами. Його видно з багатьох вулиць старого міста.",
+    "legend": "Біля скульптури святого стоїть діжка з трьома дітьми. За легендою, м’ясник їх убив, а Миколай повернув до життя."
+   },
+   "en": {
+    "name": "San Nicolás",
+    "title": "The church of the real Santa Claus",
+    "short": [
+     "This co-cathedral is dedicated to Saint Nicholas of Bari, from whom Santa Claus comes.",
+     "On the sixth of December, his day, the saint rides through the city on a horse and calls at the Christmas market."
+    ],
+    "long": [
+     "The church was built between 1616 and 1662 without much decoration: that is how Juan de Herrera liked to build, and the architect Agustín Bernardino was his pupil. The dome rises almost forty-five metres.",
+     "Inside there is a quiet cloister, a lavish Communion chapel and a new organ with two thousand three hundred and eighty-two pipes, first heard in 2021."
+    ],
+    "look": "Find the blue dome above the roofs. It can be seen from many streets of the old town.",
+    "legend": "Next to the figure of the saint there is a tub with three children. According to the legend a butcher killed them, and Nicholas brought them back to life."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Concatedral de San Nicolás de Bari",
+     "url": "https://es.wikipedia.org/wiki/Concatedral_de_San_Nicol%C3%A1s_de_Bari"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "estacion",
+   "group": "sights",
+   "icon": "🚂",
+   "kind": "house",
+   "year": "1858",
+   "uk": {
+    "name": "Вокзал",
+    "title": "Вокзал, з якого почалося літо",
+    "short": [
+     "Четвертого січня 1858 року сюди прийшов перший потяг із Мадрида.",
+     "Відтоді мадридці їздять до Аліканте на море."
+    ],
+    "long": [
+     "У березні почали возити пасажирів, а в травні залізницю урочисто відкрила королева Ізабелла Друга. Для столиці це був найближчий шлях до моря.",
+     "Старий фасад повністю перебудували наприкінці шістдесятих років минулого століття. З 2013 року сюди приходять швидкісні поїзди."
+    ],
+    "look": "Від вокзалу до моря тягнеться прямий проспект. Проїдь ним і порахуй, за скільки хвилин побачиш воду."
+   },
+   "en": {
+    "name": "The station",
+    "title": "The station where summer began",
+    "short": [
+     "On the fourth of January 1858 the first train from Madrid arrived here.",
+     "Ever since then the people of Madrid have been coming to Alicante for the sea."
+    ],
+    "long": [
+     "In March it began to carry passengers, and in May queen Isabel the Second solemnly opened the railway. For the capital this was the shortest way to the sea.",
+     "The old façade was completely rebuilt in the late nineteen-sixties. High-speed trains have come here since 2013."
+    ],
+    "look": "A straight avenue runs from the station towards the sea. Drive along it and count how many minutes it takes to see the water."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Alicante railway station",
+     "url": "https://en.wikipedia.org/wiki/Alicante_railway_station"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "teatro",
+   "group": "sights",
+   "icon": "🎭",
+   "kind": "house",
+   "year": "1847",
+   "by": "Emilio Jover",
+   "uk": {
+    "name": "Головний театр",
+    "title": "Театр, який збудували купці",
+    "short": [
+     "Аліканте хотіло мати справжній театр, як у великих містах, і купці скинулися на нього самі.",
+     "Театр відкрили 25 вересня 1847 року, він коштував дев’ятсот шістдесят тисяч реалів."
+    ],
+    "long": [
+     "Першою виставою була «Гусман Добрий», а зала вміщала тисячу сто п’ятдесят дев’ять глядачів. Архітектор Еміліо Ховер поставив при вході шість гладких колон, наче в грецькому храмі.",
+     "У громадянську війну бомби зруйнували частину будівлі. Відбудував її Хуан Відаль, і 1941 року завіса піднялася знову."
+    ],
+    "look": "Порахуй колони на фасаді."
+   },
+   "en": {
+    "name": "Teatro Principal",
+    "title": "The theatre the merchants built",
+    "short": [
+     "Alicante wanted a real theatre like the big cities had, and the merchants chipped in for it themselves.",
+     "It was opened on 25 September 1847 and cost nine hundred and sixty thousand reales."
+    ],
+    "long": [
+     "The first play was “Guzmán the Good”, and the house held one thousand one hundred and fifty-nine people. The architect Emilio Jover put six smooth columns at the entrance, like in a Greek temple.",
+     "In the Civil War a bomb destroyed part of the theatre. Juan Vidal rebuilt it, and in 1941 the curtain went up again."
+    ],
+    "look": "Count the columns on the façade."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Por qué se construyó el Teatro Principal",
+     "url": "https://alicanteplaza.es/por-que-se-construyo-el-teatro-principal-en-alicante"
+    },
+    {
+     "title": "Teatro Principal de Alicante: historia",
+     "url": "https://www.teatroprincipaldealicante.com/en/history-architecture-and-city/"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "diputacion",
+   "group": "sights",
+   "icon": "🏛️",
+   "kind": "house",
+   "year": "1931",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Палац провінції",
+    "title": "Палац провінції",
+    "short": [
+     "Звідси керують усією провінцією Аліканте, від пляжів до гірських сіл.",
+     "Палац спроєктував Хуан Відаль 1928 року."
+    ],
+    "long": [
+     "Дві вежі-куби стоять по боках, а посередині широкі сходи: усе симетрично, як у справжньому палаці. У саду перед входом ховаються керамічні лави, погруддя й фонтан."
+    ],
+    "look": "Зайди в сад і пройди від брами до сходів просто посередині."
+   },
+   "en": {
+    "name": "The province palace",
+    "title": "The palace of the province",
+    "short": [
+     "The whole province of Alicante, from the beaches to the mountain villages, is run from here.",
+     "Juan Vidal designed the palace in 1928."
+    ],
+    "long": [
+     "Two cube-shaped towers stand at the sides and wide stairs are in the middle: everything is symmetrical, as in a real palace. Tiled benches, busts and a fountain hide in the garden in front of the entrance."
+    ],
+    "look": "Go into the garden and walk from the gate to the stairs right along the middle."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Diputación Provincial de Alicante",
+     "url": "https://www.alicante.es/es/patrimonio-cultural/diputacion-provincial-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cotacero",
+   "group": "sights",
+   "icon": "📏",
+   "kind": "statue",
+   "year": "1874",
+   "uk": {
+    "name": "Нульова сходинка",
+    "title": "Сходинка, від якої міряють гори",
+    "short": [
+     "Коли в Іспанії кажуть «шістсот метрів над рівнем моря», то це метри над морем саме в Аліканте.",
+     "На першій сходинці парадних сходів ратуші є бронзова позначка: три метри сорок сантиметрів над водою."
+    ],
+    "long": [
+     "Рівень моря вимірювали біля порту чотири роки, від 1870 до 1874. Від цієї точки потім пішли лінії вимірів по всій країні, і перша позначка опинилася тут, у ратуші.",
+     "Поруч на сходах стоїть скульптура Сальвадора Далі, «Іоанн Хреститель». А під сусідньою будівлею можна побачити мури ісламського міста, вхід безплатний."
+    ],
+    "look": "Знайди парадний вхід між двома парами кручених колон. Сходи одразу за ним."
+   },
+   "en": {
+    "name": "The zero step",
+    "title": "The step that mountains are measured from",
+    "short": [
+     "When people in Spain say “six hundred metres above sea level”, they mean above the sea right here in Alicante.",
+     "There is a bronze mark on the first step of the main staircase of the town hall: three metres forty centimetres above the water."
+    ],
+    "long": [
+     "The level of the sea was measured by the port for four years, from 1870 to 1874. From this point the lines of measurement went all over the country, and the first mark ended up here, in the town hall.",
+     "A sculpture by Salvador Dalí, “Saint John the Baptist”, stands by the staircase. And under the building next door you can see the walls of the Islamic city, for free."
+    ],
+    "look": "Find the main entrance between the two pairs of twisted columns. The stairs are right behind it."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: 150 aniversario de la cota cero",
+     "url": "https://www.alicante.es/es/noticias/alicante-conmemora-150-aniversario-del-origen-cota-0"
+    },
+    {
+     "title": "Alicante Turismo: La Ciudad Descubierta",
+     "url": "https://alicanteturismo.com/en/?p=284627"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "reina",
+   "group": "sights",
+   "icon": "🌊",
+   "kind": "statue",
+   "uk": {
+    "name": "Сходинки Королеви",
+    "title": "Сходинки Королеви",
+    "short": [
+     "Ці сходи спускаються просто в море.",
+     "Саме тут від 1870 до 1874 року міряли, де в Іспанії починається нуль."
+    ],
+    "long": [
+     "Середземне море майже не має припливів, тому вода стоїть рівно, і міряти зручно. Звідси рахують висоту кожної гори в країні.",
+     "Сюди ж приходять, щоб згадати моряків, які не повернулися: лавровий вінок кладуть просто на воду."
+    ],
+    "look": "Спустись до нижньої сходинки. Нижче на суходолі Іспанії, за її власним рахунком, уже нічого немає."
+   },
+   "en": {
+    "name": "The Queen’s Steps",
+    "title": "The Queen’s Steps",
+    "short": [
+     "These steps go down right into the sea.",
+     "From 1870 to 1874 people measured here where zero begins in Spain."
+    ],
+    "long": [
+     "The Mediterranean has almost no tides, so the water stands level and is easy to measure. The height of every mountain in the country is counted from here.",
+     "People also come here to remember the sailors who did not return: a laurel wreath is laid right on the water."
+    ],
+    "look": "Go down to the lowest step."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: 150 aniversario de la cota cero",
+     "url": "https://www.alicante.es/es/noticias/alicante-conmemora-150-aniversario-del-origen-cota-0"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Virgen del Carmen",
+     "url": "https://www.alicante.es/es/node/22116"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "belenes",
+   "group": "sights",
+   "icon": "🐑",
+   "kind": "house",
+   "uk": {
+    "name": "Музей вертепів",
+    "title": "Музей вертепів",
+    "short": [
+     "У цьому домі Різдво триває цілий рік.",
+     "Тут зібрали різдвяні вертепи з Іспанії, Італії, Перу, Японії, Китаю й навіть Африки."
+    ],
+    "long": [
+     "Є вертеп зі скла, дерева й глини, а є велика сцена з аліканськими селянами замість пастухів. Музей стоїть у домі дев’ятнадцятого століття, у якому зберегли старий колодязь для дощової води. Вхід безплатний.",
+     "Аліканте взагалі любить вертепи з розмахом. 2020 року Книга рекордів Гіннеса визнала тутешній найбільшим у світі: Йосип заввишки вісімнадцять метрів."
+    ]
+   },
+   "en": {
+    "name": "Nativity museum",
+    "title": "The museum of nativity scenes",
+    "short": [
+     "In this house it is Christmas all year round.",
+     "Nativity scenes from Spain, Italy, Peru, Japan, China and even Africa are gathered here."
+    ],
+    "long": [
+     "There is one made of glass slag, and there is a large scene with the country folk of Alicante. The museum is in a house of the nineteenth century with an old cistern for rainwater. Entrance is free.",
+     "Alicante likes its nativity scenes big. In 2020 Guinness World Records recognised the local one as the largest in the world: its Joseph is eighteen metres tall."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Museo de Belenes",
+     "url": "https://www.alicante.es/es/equipamientos/museo-belenes"
+    },
+    {
+     "title": "Wikipedia: Belén Gigante",
+     "url": "https://es.wikipedia.org/wiki/Bel%C3%A9n_Gigante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "caradelmoro",
+   "group": "sights",
+   "icon": "🗿",
+   "kind": "statue",
+   "uk": {
+    "name": "Обличчя мавра",
+    "title": "Обличчя мавра",
+    "short": [
+     "Подивись звідси на скелю під замком: чоло, ніс, підборіддя.",
+     "Кам’яного велетня видно з пляжу Постігет, і в місті його знають усі."
+    ],
+    "long": [
+     "Скелю так обточили вода й вітер, а решту домалювала уява."
+    ],
+    "look": "Найкраще його видно збоку, з пляжу. Спершу знайди ніс.",
+    "legend": "У халіфа була донька Кантара, і до неї сваталися двоє. Альмансор привіз кораблі прянощів, а Алі пообіцяв привести в місто воду. Поки він копав канал, вони з Кантарою закохалися, та халіф віддав перевагу багатству. Закохані загинули, халіф помер із горя, і його обличчя закам’яніло на горі. А місто, кажуть, назвали на честь двох: Алікантара."
+   },
+   "en": {
+    "name": "The Face of the Moor",
+    "title": "The Face of the Moor",
+    "short": [
+     "Look from here at the rock under the castle: a forehead, a nose, a chin.",
+     "The stone giant can be seen from Postiguet beach, and everybody in the city knows him."
+    ],
+    "long": [
+     "Water and wind carved the rock, and imagination did the rest."
+    ],
+    "look": "He is best seen from the side, from the beach. Find the nose first.",
+    "legend": "A caliph had a daughter, Cántara, and two men asked for her hand. Almanzor brought ships full of spices, and Alí promised to bring water to the city. While he was digging the canal, he and Cántara fell in love, but the caliph chose riches. The lovers perished, the caliph died of grief, and his face turned to stone on the mountain. And the city, they say, was named after the two of them: Alicántara."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: ¿Conoce la leyenda de Ali Cántara?",
+     "url": "https://alicanteplaza.es/alicanteplaza/conoce-la-leyenda-de-ali-cantara"
+    },
+    {
+     "title": "Alicante Plaza: Siete curiosidades sobre el Castillo de Santa Bárbara",
+     "url": "https://alicanteplaza.es/siete-curiosidades-sobre-el-castillo-de-santa-barbara"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "mine",
+   "group": "sights",
+   "icon": "💣",
+   "kind": "statue",
+   "year": "1709",
+   "uk": {
+    "name": "Вибух 1709 року",
+    "title": "Вибух під замком",
+    "short": [
+     "Узимку 1709 року під цією горою прорили тунель і заклали в нього майже сімдесят тонн пороху.",
+     "Французький генерал показав міну ворожому комендантові й запропонував здатися."
+    ],
+    "long": [
+     "Комендант Річардс спустився, усе побачив і повернувся до своїх солдатів. Четвертого березня гора здригнулася: загинув він сам і близько двадцяти його людей.",
+     "Замок не здався й після вибуху. Гарнізон пішов лише через півтора місяця, у квітні."
+    ],
+    "look": "Подивись із цієї тераси вниз: десь під цими скелями й був тунель."
+   },
+   "en": {
+    "name": "The mine of 1709",
+    "title": "The explosion under the castle",
+    "short": [
+     "In the winter of 1709 a tunnel was dug under this mountain and almost seventy tonnes of gunpowder were put into it.",
+     "The French general showed the mine to the enemy commander and offered him to surrender."
+    ],
+    "long": [
+     "Commander Richards went down, saw everything and went back to his soldiers. On the fourth of March the mountain shook: he died himself, with about twenty of his men.",
+     "The castle did not surrender even after the explosion. The garrison left only a month and a half later, in April."
+    ],
+    "look": "Look down from this terrace: the tunnel was somewhere under these rocks."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: historia del Castillo de Santa Bárbara",
+     "url": "https://www.alicante.es/sites/default/files/documentos/patrimonio-cultural/castell-santa-barbara/castillo-santa-barbara-historia-detallada.pdf"
+    },
+    {
+     "title": "Wikipedia: Siege of Alicante",
+     "url": "https://en.wikipedia.org/wiki/Siege_of_Alicante"
+    },
+    {
+     "title": "Alicante Plaza: Siete curiosidades sobre el Castillo de Santa Bárbara",
+     "url": "https://alicanteplaza.es/siete-curiosidades-sobre-el-castillo-de-santa-barbara"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "graffiti",
+   "group": "sights",
+   "icon": "✏️",
+   "kind": "statue",
+   "uk": {
+    "name": "Малюнки темниці",
+    "title": "Кораблі на стінах темниці",
+    "short": [
+     "На стінах замку збереглися малюнки, яким сотні років.",
+     "У старих кухнях хтось вуглиною намалював кораблі, які бачив у порту."
+    ],
+    "long": [
+     "А в камерах в’язні громадянської війни дряпали свої імена, дні й навіть дошки для шашок та хрестиків-нуликів. Наприкінці вісімдесятих їх обережно перемалювали, щоб зберегти."
+    ],
+    "legend": "Кажуть, замком досі ходить привид Ніколаса Періса. Він не віддав ключів від міста навіть тоді, коли король Арагону взяв фортецю."
+   },
+   "en": {
+    "name": "Dungeon drawings",
+    "title": "Ships on the dungeon walls",
+    "short": [
+     "Drawings hundreds of years old survive on the walls of the castle.",
+     "In the old kitchens somebody drew in charcoal the ships he could see in the port."
+    ],
+    "long": [
+     "And in the cells prisoners of the Civil War scratched their names and even boards for draughts and noughts and crosses. In the late nineteen-eighties they were carefully traced to preserve them."
+    ],
+    "legend": "They say the ghost of Nicolás Peris still walks the castle. He did not give up the keys of the city even when the king of Aragon took the fortress."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Los graffiti del Castillo de Santa Bárbara",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202003/graffiti-del-castillo-santa-barba.pdf"
+    },
+    {
+     "title": "Alicante Plaza: Siete curiosidades sobre el Castillo de Santa Bárbara",
+     "url": "https://alicanteplaza.es/siete-curiosidades-sobre-el-castillo-de-santa-barbara"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "arnicheshouse",
+   "group": "sights",
+   "icon": "🍼",
+   "kind": "statue",
+   "year": "1866",
+   "uk": {
+    "name": "Дім Арнічеса",
+    "title": "Тут народився Арнічес",
+    "short": [
+     "На цій стіні є дошка: одинадцятого жовтня 1866 року тут народився Карлос Арнічес.",
+     "Він поїхав до Мадрида й смішив його кілька десятиліть."
+    ],
+    "long": [
+     "Його комедії були такі живі, що їхні герої заговорили говіркою мадридських кварталів, і вже не розбереш, хто в кого навчився: письменник у вулиці чи вулиця в нього."
+    ],
+    "look": "Бронзовий Арнічес сидить у парку Каналехас. Поїдь до нього в гості."
+   },
+   "en": {
+    "name": "The Arniches house",
+    "title": "Arniches was born here",
+    "short": [
+     "There is a plaque on this wall: on the eleventh of October 1866 Carlos Arniches was born here.",
+     "He left for Madrid and made it laugh for decades."
+    ],
+    "long": [
+     "His comedies were so lively that nobody can tell any more who learned from whom: the writer from the street, or the street from him."
+    ],
+    "look": "The bust of Arniches is in the Canalejas park. Go and visit him."
+   },
+   "sources": [
+    {
+     "title": "OpenStreetMap: дошка на будинку",
+     "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+     "title": "Wikipedia: Carlos Arniches",
+     "url": "https://en.wikipedia.org/wiki/Carlos_Arniches"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "crownvirgin",
+   "group": "basilica",
+   "icon": "👑",
+   "kind": "statue",
+   "year": "1728",
+   "by": "Juan Bautista Borja",
+   "uk": {
+    "name": "Богородиця з короною",
+    "title": "Корона, яка опускається",
+    "short": [
+     "Стань подалі від дверей, дивись на Богородицю над входом і йди до неї.",
+     "Кам’яна корона, що висить над нею, поволі опуститься їй просто на голову."
+    ],
+    "long": [
+     "Цю оптичну ілюзію придумав скульптор Хуан Баутіста Борха 1728 року. Корона й фігура стоять на різній глибині, тому для того, хто підходить, вони рухаються назустріч. Професор місцевого університету назвав її «обманом зору, якому три століття».",
+     "Борха лишив і підпис: на бічних дверях вирізані маленькі замки або вежі. А над усіма трьома входами дивляться на тебе кам’яні маски."
+    ],
+    "look": "Спробуй просто зараз: відійди до краю площі й підійди пішки."
+   },
+   "en": {
+    "name": "The crowned Virgin",
+    "title": "The crown that comes down",
+    "short": [
+     "Stand well away from the door, look at the Virgin above the entrance and walk towards her.",
+     "The stone crown that hangs above her will slowly come down right onto her head."
+    ],
+    "long": [
+     "The sculptor Juan Bautista Borja devised this optical illusion in 1728. The crown and the figure stand at different depths, so for a person walking up they move towards each other. A professor of the local university called it “a three-century-old trick of the eye”.",
+     "Borja left a signature too: little castles or towers are carved on a side door. And stone masks look at you from above all three entrances."
+    ],
+    "look": "Try it right now: go to the edge of the square and walk up to the door."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "belltower",
+   "group": "basilica",
+   "icon": "🔔",
+   "kind": "tower",
+   "uk": {
+    "name": "Стара дзвіниця",
+    "title": "Вежа з камерою для втікачів",
+    "short": [
+     "Праворуч від входу стоїть вежа з п’ятьма кутами і п’ятьма дзвонами.",
+     "Посередині її кручених сходів є кімнатка, де ховалися ті, хто просив у церкви притулку."
+    ],
+    "long": [
+     "Колись церква мала право притулку: людину, яка встигла сюди забігти, не можна було схопити. На стінах кімнатки й досі видно написи, зроблені за кілька століть.",
+     "Дві вежі однакові лише здалеку. Права стоїть із чотирнадцятого століття, а ліву добудували у вісімнадцятому."
+    ],
+    "look": "Відійди на площу й порівняй вежі. На лівій знайди годинник, а на правій маленьке вікно з ґратами."
+   },
+   "en": {
+    "name": "The old bell tower",
+    "title": "The tower with a cell for fugitives",
+    "short": [
+     "To the right of the entrance stands a tower with five corners and five bells.",
+     "Halfway up its spiral stairs there is a small room where those who asked the church for asylum used to hide."
+    ],
+    "long": [
+     "The church once had the right of asylum: a person who managed to run in here could not be seized. Notes made over several centuries can still be seen on the walls of the room.",
+     "The two towers look alike only from afar. The right one is from the fourteenth century, and the left one was added in the eighteenth."
+    ],
+    "look": "Step back into the square and compare the towers. Find the clock on the left one and the little barred window on the right one."
+   },
+   "sources": [
+    {
+     "title": "Табличка в самій базиліці (фото, Wikimedia Commons)",
+     "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_41.jpg"
+    },
+    {
+     "title": "Alicante Turismo: The Santa María Basilica",
+     "url": "https://alicanteturismo.com/en/?p=176876"
+    },
+    {
+     "title": "Campaners.com: Basílica de Santa Maria",
+     "url": "https://campaners.com/php/campanar.php?numer=697"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "font",
+   "group": "basilica",
+   "icon": "💧",
+   "kind": "statue",
+   "year": "XVI",
+   "uk": {
+    "name": "Мармурова купіль",
+    "title": "Мармурова купіль",
+    "short": [
+     "Цю мармурову купіль вирізали в шістнадцятому столітті, за часів Відродження.",
+     "Міський путівник називає її величезною, і не перебільшує."
+    ],
+    "long": [
+     "Біля купелі починалося життя кожного, хто народився в парафії. У травні 1914 року тут охрестили й Франсеска Кастельйо, якого через вісімдесят сім років проголосили блаженним. Його портрет висить поруч."
+    ],
+    "look": "Обійди купіль і роздивись різьблення на мармурі."
+   },
+   "en": {
+    "name": "The marble font",
+    "title": "The marble font",
+    "short": [
+     "This marble font was carved in the sixteenth century, in the age of the Renaissance.",
+     "The city guide calls it enormous, and that is no exaggeration."
+    ],
+    "long": [
+     "The life of everyone born in the parish began by the font. In May 1914 Francesc Castelló was baptised here too, and eighty-seven years later he was declared blessed. His portrait hangs nearby."
+    ],
+    "look": "Walk round the font and look at the carving on the marble."
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: The Santa María Basilica",
+     "url": "https://alicanteturismo.com/en/?p=176876"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cristoanimas",
+   "group": "basilica",
+   "icon": "✝️",
+   "kind": "chapel",
+   "year": "1735",
+   "by": "Bautista Vera Morelló",
+   "uk": {
+    "name": "Христос Душ",
+    "title": "Христос Душ",
+    "short": [
+     "Це розп’яття вирізав Баутіста Вера Морельйо 1735 року.",
+     "Воно старше за золотий головний вівтар."
+    ],
+    "long": [
+     "Того самого різьбяра знає весь старий Аліканте: Баутісті Вері приписують і «Маринеру», Богородицю з монастиря Крові Христової за кілька вулиць звідси."
+    ]
+   },
+   "en": {
+    "name": "The Christ of the Souls",
+    "title": "The Christ of the Souls",
+    "short": [
+     "This crucifix was carved by Bautista Vera Morelló in 1735.",
+     "It is older than the golden high altar."
+    ],
+    "long": [
+     "All of old Alicante knows this carver: “La Marinera”, the Virgin of the convent of the Blood of Christ a few streets from here, is by a Bautista Vera too."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    },
+    {
+     "title": "Wikipedia: Convento de la Sangre",
+     "url": "https://es.wikipedia.org/wiki/Convento_de_la_Precios%C3%ADsima_Sangre_de_Cristo_(Alicante)"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "castello",
+   "group": "basilica",
+   "icon": "✉️",
+   "kind": "picture",
+   "year": "1914",
+   "uk": {
+    "name": "Франсеск Кастельйо",
+    "title": "Хлопець, який написав три листи",
+    "short": [
+     "Франсеск Кастельйо народився в Аліканте 1914 року й за дванадцять днів був охрещений у цій церкві.",
+     "Він став хіміком і мав наречену, Маріону."
+    ],
+    "long": [
+     "У вересні 1936 року його засудили в Лериді за те, що він назвався католиком. Перед розстрілом двадцятидворічний Франсеск написав три листи: рідним, учителеві й нареченій. Він просив Маріону не сумувати й бути щасливою.",
+     "2001 року папа Іван Павло Другий проголосив його блаженним."
+    ]
+   },
+   "en": {
+    "name": "Francesc Castelló",
+    "title": "The young man who wrote three letters",
+    "short": [
+     "Francesc Castelló was born in Alicante in 1914 and was baptised in this church twelve days later.",
+     "He became a chemist and had a fiancée, Mariona."
+    ],
+    "long": [
+     "In September 1936 he was sentenced in Lleida for saying that he was a Catholic. Before he was shot, twenty-two-year-old Francesc wrote three letters: to his family, to his teacher and to his fiancée. He asked Mariona not to grieve and to be happy.",
+     "In 2001 pope John Paul the Second declared him blessed."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Francesc de Paula Castelló Aleu",
+     "url": "https://en.wikipedia.org/wiki/Francesc_de_Paula_Castell%C3%B3_Aleu"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "lapaz",
+   "group": "basilica",
+   "icon": "🕊️",
+   "kind": "chapel",
+   "year": "1861",
+   "by": "Juan Ferrándiz Guitaví",
+   "uk": {
+    "name": "Богородиця Миру",
+    "title": "Богородиця Миру",
+    "short": [
+     "Її вирізав Хуан Феррандіс Гітаві 1861 року.",
+     "На Страсному тижні фігура залишає каплицю й виходить у місто."
+    ],
+    "long": [
+     "Аліканте святкує Страсний тиждень просто на вулицях: великі скульптури з дерева несуть на плечах десятки людей, крок у крок. Чимало з них решту року живуть саме в цій церкві."
+    ]
+   },
+   "en": {
+    "name": "Our Lady of Peace",
+    "title": "Our Lady of Peace",
+    "short": [
+     "She was carved by Juan Ferrándiz Guitaví in 1861.",
+     "In Holy Week the figure leaves her chapel and goes out into the city."
+    ],
+    "long": [
+     "Alicante celebrates Holy Week right in the streets: dozens of people carry large wooden sculptures on their shoulders, step by step. For the rest of the year many of them live in this very church."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sanjose",
+   "group": "basilica",
+   "icon": "🪚",
+   "kind": "chapel",
+   "uk": {
+    "name": "Святий Йосип",
+    "title": "Каплиця святого Йосипа",
+    "short": [
+     "Йосип тримає на руках малого Ісуса серед золотих кручених колон.",
+     "У день святого Йосипа, дев’ятнадцятого березня, в Іспанії святкують День батька."
+    ],
+    "long": [
+     "Кручені колони барокові майстри дуже любили: через завитки здається, що вівтар рухається. Їх називають соломоновими, за легендою про храм царя Соломона. Такі самі, лише кам’яні, стоять біля дверей аліканської ратуші."
+    ],
+    "look": "Порахуй, скільки обертів робить одна колона.",
+    "legend": "Чому кожен Хосе в Іспанії ще й Пепе? Кажуть, біля імені Йосипа ченці писали дві літери пе, «названий батько» латиною. Мовознавці в це не дуже вірять, але історію люблять усі."
+   },
+   "en": {
+    "name": "Saint Joseph",
+    "title": "The chapel of Saint Joseph",
+    "short": [
+     "Joseph holds the little Jesus in his arms among golden twisted columns.",
+     "On Saint Joseph’s day, the nineteenth of March, Spain celebrates Father’s Day."
+    ],
+    "long": [
+     "Baroque masters loved twisted columns: the spirals make the altar seem to move. They are called Solomonic, after the legend of the temple of king Solomon. Columns like these, only of stone, stand at the door of Alicante town hall."
+    ],
+    "look": "Count how many turns one column makes.",
+    "legend": "Why is every José in Spain also a Pepe? They say that monks wrote two letters P next to the name of Joseph, Latin for “putative father”. Linguists do not quite believe it, but everybody loves the story."
+   },
+   "sources": [
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    },
+    {
+     "title": "Universidad de Piura: el hipocorístico Pepe",
+     "url": "https://www.udep.edu.pe/castellanoactual/el-hipocoristico-pepe/"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "carmen",
+   "group": "basilica",
+   "icon": "⚓",
+   "kind": "chapel",
+   "uk": {
+    "name": "Богородиця Кармен",
+    "title": "Богородиця Кармен",
+    "short": [
+     "Вона опікується моряками й рибалками.",
+     "1944 року її коронували просто біля моря, на площі дель Мар."
+    ],
+    "long": [
+     "Братство каже, що це була перша в Аліканте Богородиця Кармен із короною. На сімдесят п’яту річницю, у жовтні 2019 року, хода знову пройшла містом до тієї самої площі, а біля Сходинок Королеви в море поклали лавровий вінок на згадку про тих, хто не повернувся."
+    ],
+    "look": "Арка довкола фігури розходиться золотими завитками. Знайди на голові корону."
+   },
+   "en": {
+    "name": "Our Lady of Carmen",
+    "title": "Our Lady of Carmen",
+    "short": [
+     "She looks after sailors and fishermen.",
+     "In 1944 she was crowned right by the sea, in the Plaza del Mar."
+    ],
+    "long": [
+     "Her brotherhood says she was the first Virgin of Carmen to be crowned in Alicante. For the seventy-fifth anniversary, in October 2019, the procession walked through the city to the same square again, and a laurel wreath was laid at the Queen’s Steps in memory of those lost at sea."
+    ],
+    "look": "Golden scrolls spread round the figure. Find the crown on her head."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: 75 Aniversario de la Coronación de la Virgen del Carmen",
+     "url": "https://www.alicante.es/es/node/22116"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "medicos",
+   "group": "basilica",
+   "icon": "⚕️",
+   "kind": "chapel",
+   "uk": {
+    "name": "Святі лікарі",
+    "title": "Святі лікарі",
+    "short": [
+     "Косма й Даміан були близнюками й лікарями.",
+     "За свою роботу вони не брали грошей, тому греки прозвали їх безсрібниками."
+    ],
+    "long": [
+     "Їх вважають покровителями хірургів, аптекарів і близнюків, а свято припадає на двадцять шосте вересня. За ними висить картина, на якій Ісус повертає до життя Лазаря."
+    ],
+    "look": "Поглянь, що тримає кожен із братів. Одному дали пальмову гілку: так позначали мучеників.",
+    "legend": "Кажуть, одного разу вони вві сні пришили людині чужу ногу, і вона прижилася. Цю історію художники малювали за сотні років до справжніх пересадок."
+   },
+   "en": {
+    "name": "The holy doctors",
+    "title": "The holy doctors",
+    "short": [
+     "Cosmas and Damian were twins and doctors.",
+     "They took no money for their work, so the Greeks called them “the unmercenaries”."
+    ],
+    "long": [
+     "They are the patrons of surgeons, chemists and twins, and their day is the twenty-sixth of September. Behind them hangs a picture of Jesus bringing Lazarus back to life."
+    ],
+    "look": "See what each brother is holding. One has a palm branch: that is how martyrs were marked.",
+    "legend": "They say that once, in a dream, they gave a man somebody else’s leg, and it took. Artists painted this story hundreds of years before real transplants."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Saints Cosmas and Damian",
+     "url": "https://en.wikipedia.org/wiki/Saints_Cosmas_and_Damian"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "organ",
+   "group": "basilica",
+   "icon": "🎹",
+   "kind": "organ",
+   "year": "1653",
+   "uk": {
+    "name": "Орган",
+    "title": "Орган",
+    "short": [
+     "Міський путівник датує цей валенсійський бароковий орган 1653 роком.",
+     "Його й досі вмикають під час служби."
+    ],
+    "long": [
+     "Попередній орган згорів у пожежі 1484 року. А громадянська війна знову не пожаліла церкви: у ній палили речі, а потім влаштували військовий склад. Одні джерела пишуть, що тоді згорів і старий орган, інші, що він уцілів. Ми це ще з’ясовуємо."
+    ],
+    "look": "Орган висить над каплицею святих лікарів. Стань навпроти, біля правої стіни: звідти видно всі труби."
+   },
+   "en": {
+    "name": "The organ",
+    "title": "The organ",
+    "short": [
+     "The city guide dates this Valencian baroque organ to 1653.",
+     "It is still played during the services."
+    ],
+    "long": [
+     "The organ before it burned in the fire of 1484. The Civil War did not spare the church either: things were burned in it, and then it became an army store. Some sources say the old organ burned then too, others say it survived. We are still finding out."
+    ],
+    "look": "The organ hangs above the chapel of the holy doctors. Stand opposite, by the right wall: you can see all the pipes from there."
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: The Santa María Basilica",
+     "url": "https://alicanteturismo.com/en/?p=176876"
+    },
+    {
+     "title": "Alicante Plaza: Historia de la basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/historia-de-la-basilica-de-santa-maria-de-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "soledad",
+   "group": "basilica",
+   "icon": "🤍",
+   "kind": "chapel",
+   "year": "XIX",
+   "uk": {
+    "name": "Богородиця Самотності",
+    "title": "Богородиця Самотності",
+    "short": [
+     "Її зображають у день, коли син уже помер, а воскресіння ще не настало.",
+     "Тому вона стоїть сама, зі складеними руками."
+    ],
+    "long": [
+     "Скульптуру зробив невідомий майстер у дев’ятнадцятому столітті, а традиція її братства сягає сімнадцятого. Відродили його 1982 року.",
+     "В іспанських церквах такі фігури вбирають у справжній одяг: сукню, плащ, мереживо."
+    ],
+    "look": "Під фігурою є скляна скриня. Нахились і зазирни."
+   },
+   "en": {
+    "name": "Our Lady of Solitude",
+    "title": "Our Lady of Solitude",
+    "short": [
+     "She is shown on the day when her son is already dead and the resurrection has not yet come.",
+     "That is why she stands alone, with her hands folded."
+    ],
+    "long": [
+     "An unknown master made the sculpture in the nineteenth century, and the tradition of her brotherhood goes back to the seventeenth. It was revived in 1982.",
+     "In Spanish churches figures like this wear real clothes: a dress, a cloak, lace."
+    ],
+    "look": "There is a glass case under the figure. Bend down and look inside."
+   },
+   "sources": [
+    {
+     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "altar",
+   "group": "basilica",
+   "icon": "✨",
+   "kind": "altar",
+   "year": "XVIII",
+   "uk": {
+    "name": "Головний вівтар",
+    "title": "Головний вівтар",
+    "short": [
+     "Золотий вівтар зробили у вісімнадцятому столітті, у пишному стилі рококо.",
+     "Він присвячений Успінню Богородиці, на честь якого церкву назвали ще 1248 року."
+    ],
+    "long": [
+     "До нього тут стояв готичний вівтар із чотирнадцятьма картинами, його приписують майстрові Родріго де Осоні. Посередині була кам’яна Богородиця, вона й досі в цій церкві.",
+     "Картини розійшлися світом. «Різдво» і «Поклоніння волхвів» 1923 року продали на аукціоні в Лондоні, а тепер вони в музеї Прадо. «Голгофа» лишилася зовсім поруч, у музеї в палаці Гравіна.",
+     "Полотна для нового вівтаря писав художник Антоніо Вільянуева. Зберігся рахунок від серпня 1756 року: двадцять п’ять лібр за них."
+    ],
+    "look": "Стань у проході посередині нави. Так видно весь вівтар одразу, від підлоги до склепіння."
+   },
+   "en": {
+    "name": "The high altar",
+    "title": "The high altar",
+    "short": [
+     "The golden altar was made in the eighteenth century, in the lavish rococo style.",
+     "It is dedicated to the Assumption of the Virgin, whose name the church received back in 1248."
+    ],
+    "long": [
+     "Before it a Gothic altarpiece with fourteen paintings stood here, attributed to the master Rodrigo de Osona. A stone Virgin was in the middle, and she is still in this church.",
+     "The paintings travelled the world. The Nativity and the Adoration of the Magi were sold at an auction in London in 1923, and now they are in the Prado museum. The Calvary stayed very near, in the museum in the Gravina palace.",
+     "The painter Antonio Villanueva worked on the canvases for the new altar. The bill of August 1756 survives: twenty-five libras for them."
+    ],
+    "look": "Stand in the aisle in the middle of the nave. From there you see the whole altar at once, from the floor to the vault."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
+    },
+    {
+     "title": "Alicante Plaza: Historia de la basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/historia-de-la-basilica-de-santa-maria-de-alicante"
+    },
+    {
+     "title": "Museo del Prado: The Adoration of the Magi",
+     "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-magi/cfc45fc4-f60d-4d99-83c2-b2934f99a491"
+    },
+    {
+     "title": "Generalitat Valenciana: Antonio Villanueva",
+     "url": "https://cultura.gva.es/"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "vault",
+   "group": "basilica",
+   "icon": "⭐",
+   "kind": "vault",
+   "year": "XVI",
+   "uk": {
+    "name": "Склепіння",
+    "title": "Склепіння, що тримає саме себе",
+    "short": [
+     "Підведи голову: цю стелю не тримає жодна колона.",
+     "Кам’яні ребра передають вагу на стіни, а стіни підпирають каплиці."
+    ],
+    "long": [
+     "Саме тому каплиці стоять рядами між товстими опорами, а нава така широка й порожня. Це готика середземноморських міст: не висока, як на півночі, зате простора.",
+     "Там, де ребра сходяться, вставлено замкові камені. Без них склепіння впало б."
+    ],
+    "look": "Полічи ребра, які сходяться над вівтарем. Там стіна має п’ять граней."
+   },
+   "en": {
+    "name": "The vault",
+    "title": "A vault that holds itself",
+    "short": [
+     "Look up: not a single column holds this ceiling.",
+     "Stone ribs carry the weight to the walls, and the chapels prop up the walls."
+    ],
+    "long": [
+     "That is why the chapels stand in rows between thick supports, and the nave is so wide and empty. This is the Gothic of the Mediterranean towns: not as tall as in the north, but roomy.",
+     "Keystones sit where the ribs meet. Without them the vault would fall."
+    ],
+    "look": "Count the ribs that meet above the altar. The wall has five sides there."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Historia de la basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/historia-de-la-basilica-de-santa-maria-de-alicante"
+    },
+    {
+     "title": "Alicante Turismo: The Santa María Basilica",
+     "url": "https://alicanteturismo.com/en/?p=176876"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "socorro",
+   "group": "basilica",
+   "icon": "🩴",
+   "kind": "icon",
+   "uk": {
+    "name": "Ікона із сандалею",
+    "title": "Ікона, на якій спадає сандаля",
+    "short": [
+     "Придивись до ніг дитини: одна сандаля злетіла й висить на ремінці.",
+     "Малий Ісус побачив двох ангелів зі списом і хрестом, злякався й кинувся до мами."
+    ],
+    "long": [
+     "Це Богородиця Неустанної Помочі, одна з найвідоміших ікон світу. Давній оригінал намалювали на Криті, і з 1866 року він у Римі. Грецькі літери біля голів означають «Матір Божа» та «Ісус Христос».",
+     "А золотий вівтар довкола зробили неоготичним: гострі вежки й арки, наче маленький собор."
+    ],
+    "look": "Знайди обох ангелів угорі та сандалю внизу. Її легко пропустити.",
+    "legend": "Кажуть, ікону з Криту викрав купець, а його шестирічній доньці наснилося, у якій римській церкві та має висіти."
+   },
+   "en": {
+    "name": "The icon with a sandal",
+    "title": "The icon with a falling sandal",
+    "short": [
+     "Look at the feet of the child: one sandal has come off and hangs by its strap.",
+     "The little Jesus saw two angels with a spear and a cross, got frightened and rushed to his mother."
+    ],
+    "long": [
+     "This is Our Lady of Perpetual Help, one of the best known icons in the world. The old original was painted in Crete, and since 1866 it has been in Rome. The Greek letters by the heads mean “Mother of God” and “Jesus Christ”.",
+     "The golden altar around it is neo-Gothic: sharp little towers and arches, like a tiny cathedral."
+    ],
+    "look": "Find both angels at the top and the sandal at the bottom. It is easy to miss.",
+    "legend": "They say a merchant stole the icon from Crete, and his six-year-old daughter saw in a dream which church in Rome it should hang in."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Our Lady of Perpetual Help",
+     "url": "https://en.wikipedia.org/wiki/Our_Lady_of_Perpetual_Help"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "pilar",
+   "group": "basilica",
+   "icon": "🏺",
+   "kind": "chapel",
+   "uk": {
+    "name": "Богородиця Пілар",
+    "title": "Богородиця на колоні",
+    "short": [
+     "Маленька Богородиця Пілар стоїть на колоні: іспанською pilar це і є стовп.",
+     "Її день, дванадцяте жовтня, водночас національне свято Іспанії."
+    ],
+    "long": [
+     "Головна її святиня у Сарагосі. За переказом, Богородиця з’явилася там апостолові Якову на березі річки Ебро, стоячи на стовпі з яшми. Відтоді Пілар стало ще й дуже поширеним жіночим ім’ям."
+    ]
+   },
+   "en": {
+    "name": "The Virgin of Pilar",
+    "title": "The Virgin on a pillar",
+    "short": [
+     "The little Virgin of Pilar stands on a column: pilar is simply the Spanish for pillar.",
+     "Her day, the twelfth of October, is also the national day of Spain."
+    ],
+    "long": [
+     "Her main shrine is in Zaragoza. The story goes that the Virgin appeared there to the apostle James on the bank of the Ebro, standing on a pillar of jasper. Since then Pilar has also been a very common name for women."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Our Lady of the Pillar",
+     "url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Pillar"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "firepaint",
+   "group": "basilica",
+   "icon": "🔥",
+   "kind": "picture",
+   "year": "1756",
+   "by": "Antonio Villanueva",
+   "uk": {
+    "name": "Картина про пожежу",
+    "title": "Картина про пожежу",
+    "short": [
+     "Тридцять першого серпня 1484 року ця церква горіла.",
+     "Тривогу били солдати й гармати кораблів у порту, але вівтар, хор і орган згоріли."
+    ],
+    "long": [
+     "Наступного дня священник знайшов серед попелу маленьку скриньку з освяченими гостіями. Вона була ціла. У місті це назвали дивом, і 1602 року на згадку про нього встановили свято.",
+     "Картину про ту ніч написав Антоніо Вільянуева. За неї заплатили сімдесят лібр і ще двадцять за раму."
+    ],
+    "look": "Знайди на картині полум’я над церквою і людей, які дивляться на нього.",
+    "legend": "Хроніст Вірáвенс писав, що на дні скриньки лишилися круглі сліди від трьох гостій."
+   },
+   "en": {
+    "name": "The painting of the fire",
+    "title": "The painting of the fire",
+    "short": [
+     "On the thirty-first of August 1484 this church was burning.",
+     "Soldiers and the guns of the ships in the port raised the alarm, but the altar, the choir and the organ burned down."
+    ],
+    "long": [
+     "The next day a priest found a small chest with consecrated hosts among the ashes. It was whole. The town called it a miracle, and in 1602 a feast was established in memory of it.",
+     "The painting of that night is by Antonio Villanueva. He was paid seventy libras for it, and twenty more for the frame."
+    ],
+    "look": "Find the flames above the church in the painting, and the people who are watching them.",
+    "legend": "The chronicler Viravens wrote that the round marks of three hosts stayed on the bottom of the chest."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
+    },
+    {
+     "title": "Generalitat Valenciana: Antonio Villanueva",
+     "url": "https://cultura.gva.es/"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "inmaculada",
+   "group": "basilica",
+   "icon": "🌟",
+   "kind": "chapel",
+   "year": "XVI",
+   "uk": {
+    "name": "Каплиця Непорочної",
+    "title": "Каплиця Непорочної",
+    "short": [
+     "За цими дверима зовсім інша епоха: каплиця кінця шістнадцятого століття, доба Відродження.",
+     "Її стеля складена з кам’яних квадратів, наче величезна плитка шоколаду."
+    ],
+    "long": [
+     "Скульптуру Богородиці вирізав валенсієць Хосе Естеве Бонет у вісімнадцятому столітті. Під час громадянської війни її пошкодили.",
+     "У підлозі лежить мармурова плита роду Скорція, власників каплиці."
+    ],
+    "look": "Порівняй стелю тут і в наві: там ребра сходяться зіркою, а тут лише рівні квадрати."
+   },
+   "en": {
+    "name": "The Immaculate",
+    "title": "The chapel of the Immaculate",
+    "short": [
+     "Behind this door is another age: a chapel of the late sixteenth century, the Renaissance.",
+     "Its ceiling is made of stone squares, like a huge bar of chocolate."
+    ],
+    "long": [
+     "The sculpture of the Virgin was carved by José Esteve Bonet of Valencia in the eighteenth century. It was damaged in the Civil War.",
+     "A marble slab of the Scorcia family, who owned the chapel, lies in the floor."
+    ],
+    "look": "Compare the ceiling here and in the nave: there the ribs meet in a star, and here there are only even squares."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Iglesia de Santa María",
+     "url": "https://www.alicante.es/es/node/422"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "scorcia",
+   "group": "basilica",
+   "icon": "🛡️",
+   "kind": "picture",
+   "uk": {
+    "name": "Плита роду Скорція",
+    "title": "Плита роду Скорція",
+    "short": [
+     "Під цією мармуровою плитою поховано шляхетну родину Скорція.",
+     "Латинський напис згадує графів Лаваньї, а це містечко біля Генуї."
+    ],
+    "long": [
+     "Італійці для Аліканте не дивина: порт торгував з усім Середземним морем, і купці з Генуї оселялися тут цілими родинами. На гербі під шоломом звір стоїть на задніх лапах."
+    ],
+    "look": "Напис іде довкола плити чотирма сторонами. Щоб дочитати його, доведеться обійти її колом."
+   },
+   "en": {
+    "name": "The Scorcia slab",
+    "title": "The slab of the Scorcia family",
+    "short": [
+     "The noble Scorcia family is buried under this marble slab.",
+     "The Latin inscription mentions the counts of Lavagna, a town near Genoa."
+    ],
+    "long": [
+     "Italians were nothing strange for Alicante: the port traded with the whole Mediterranean, and merchants from Genoa settled here with their families. On the coat of arms, under the helmet, a beast stands on its hind legs."
+    ],
+    "look": "The inscription runs along all four sides of the slab. To finish reading it you have to walk round it."
+   },
+   "sources": [
+    {
+     "title": "Wikimedia Commons: фото плити",
+     "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_28.jpg"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Iglesia de Santa María",
+     "url": "https://www.alicante.es/es/node/422"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "animas",
+   "group": "basilica",
+   "icon": "🕯️",
+   "kind": "picture",
+   "uk": {
+    "name": "Душі чистилища",
+    "title": "Вівтар душ чистилища",
+    "short": [
+     "Унизу картини люди стоять у полум’ї й тягнуть руки вгору.",
+     "Це чистилище: ангели вже витягують перших."
+    ],
+    "long": [
+     "Чорне дерево із золотом у таких вівтарях не для краси, а для настрою: тут молилися за померлих. Угорі праворуч видно Богородицю, до якої всі й звертаються.",
+     "Перед картиною стоїть Ісус, який падає під хрестом. Такі фігури на Страсному тижні виносять на вулиці міста."
+    ],
+    "look": "Знайди ангела, який тримає когось за руку."
+   },
+   "en": {
+    "name": "Souls in purgatory",
+    "title": "The altar of the souls in purgatory",
+    "short": [
+     "At the bottom of the painting people stand in the flames and stretch their hands up.",
+     "This is purgatory: the angels are already pulling out the first of them."
+    ],
+    "long": [
+     "Black wood with gold in altars like this is about mood, not beauty: people prayed for the dead here. At the top right you can see the Virgin, whom they all turn to.",
+     "In front of the painting stands Jesus falling under the cross. Figures like this are carried out into the streets in Holy Week."
+    ],
+    "look": "Find the angel who is holding somebody by the hand."
+   },
+   "sources": [
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    },
+    {
+     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cristomar",
+   "group": "basilica",
+   "icon": "🌊",
+   "kind": "chapel",
+   "year": "1942",
+   "by": "Antonio Castillo Lastrucci",
+   "uk": {
+    "name": "Христос Моря",
+    "title": "Христос Моря",
+    "short": [
+     "Ця скульптура має найморськіше ім’я в місті: Cristo del Mar, Христос Моря.",
+     "Теперішню фігуру зробив севільський майстер Антоніо Кастільйо Ластруччі 1942 року."
+    ],
+    "long": [
+     "Братство Христа Моря існує з 1917 року, а сама традиція ще старша, з дев’ятнадцятого століття. Ця фігура з’явилася після громадянської війни, у роки якої церкву пограбували.",
+     "Стоїть він у каплиці Причастя, під куполом."
+    ]
+   },
+   "en": {
+    "name": "The Christ of the Sea",
+    "title": "The Christ of the Sea",
+    "short": [
+     "This sculpture has the most seafaring name in the city: Cristo del Mar, the Christ of the Sea.",
+     "The present figure was made by the Seville master Antonio Castillo Lastrucci in 1942."
+    ],
+    "long": [
+     "The brotherhood of the Christ of the Sea has existed since 1917, and the tradition is older still, from the nineteenth century. The figure is from the years after the Civil War, when the church had been looted.",
+     "He stands in the Communion chapel, under a dome."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
+    },
+    {
+     "title": "Alicante Plaza: Historia de la basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/historia-de-la-basilica-de-santa-maria-de-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sanantonio",
+   "group": "basilica",
+   "icon": "🔎",
+   "kind": "chapel",
+   "uk": {
+    "name": "Святий Антоній",
+    "title": "Святий Антоній",
+    "short": [
+     "До нього звертаються, коли щось загубили: ключі, гаманець чи кохання.",
+     "Святий Антоній Падуанський народився в Лісабоні, а його день тринадцяте червня."
+    ],
+    "long": [
+     "Чому саме загублене? За переказом, у Антонія зникла книга з його нотатками. Він помолився, і злодій сам приніс її назад."
+    ]
+   },
+   "en": {
+    "name": "Saint Anthony",
+    "title": "Saint Anthony",
+    "short": [
+     "People turn to him when they have lost something: keys, a wallet or love.",
+     "Saint Anthony of Padua was born in Lisbon, and his day is the thirteenth of June."
+    ],
+    "long": [
+     "Why lost things? The story goes that a book with Anthony’s own notes disappeared. He prayed, and the thief brought it back himself."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Anthony of Padua",
+     "url": "https://en.wikipedia.org/wiki/Anthony_of_Padua"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "juanes",
+   "group": "basilica",
+   "icon": "🖼️",
+   "kind": "picture",
+   "uk": {
+    "name": "Два Іоанни",
+    "title": "Два Іоанни",
+    "short": [
+     "На цій старій дошці стоять два святі з одним іменем.",
+     "Ліворуч Іоанн Хреститель з ягням, праворуч Іоанн Богослов із чашею."
+    ],
+    "long": [
+     "Тло за ними золоте, з візерунком дорогої тканини, а підлога викладена плиткою. Так малювали наприкінці п’ятнадцятого століття, коли старе золоте тло зустрілося з новою модою на справжній простір."
+    ],
+    "look": "Глянь на ноги святих: обидва стоять босі на холодній плитці.",
+    "legend": "Кажуть, Іоанна Богослова хотіли отруїти вином із чаші. Він благословив її, отрута вийшла змією, і святий випив без шкоди."
+   },
+   "en": {
+    "name": "The two Johns",
+    "title": "The two Johns",
+    "short": [
+     "Two saints with the same name stand on this old panel.",
+     "John the Baptist with a lamb is on the left, John the Evangelist with a chalice is on the right."
+    ],
+    "long": [
+     "The background behind them is gold, with the pattern of an expensive cloth, and the floor is tiled. This is how people painted at the end of the fifteenth century, when the old gold background met the new fashion for real space."
+    ],
+    "look": "Look at the feet of the saints: both of them are barefoot on the cold tiles.",
+    "legend": "They say somebody wanted to poison John the Evangelist with wine from the chalice. He blessed it, the poison came out as a snake, and the saint drank without harm."
+   },
+   "sources": [
+    {
+     "title": "Wikimedia Commons: фото картини",
+     "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_16.jpg"
+    },
+    {
+     "title": "Wikipedia: John the Apostle",
+     "url": "https://en.wikipedia.org/wiki/John_the_Apostle"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "gothicvirgin",
+   "group": "basilica",
+   "icon": "🗿",
+   "kind": "statue",
+   "year": "XV",
+   "uk": {
+    "name": "Готична Богородиця",
+    "title": "Готична Богородиця",
+    "short": [
+     "Ця кам’яна Богородиця пережила пожежу, обстріл і громадянську війну.",
+     "У п’ятнадцятому столітті вона стояла посередині старого головного вівтаря."
+    ],
+    "long": [
+     "Її вирізали з пісковику, м’якого місцевого каменю. Імені майстра ніхто не знає. Картини, які колись її оточували, тепер висять у музеях Мадрида й Аліканте, а вона єдина лишилася вдома."
+    ],
+    "look": "Придивись до складок одягу: камінь тут падає м’яко, як тканина."
+   },
+   "en": {
+    "name": "The Gothic Virgin",
+    "title": "The Gothic Virgin",
+    "short": [
+     "This stone Virgin lived through a fire, a bombardment and a civil war.",
+     "In the fifteenth century she stood in the middle of the old high altar."
+    ],
+    "long": [
+     "She is carved of sandstone, and nobody knows the name of the master. The paintings that used to surround her now hang in museums in Madrid and Alicante, and she alone has stayed at home."
+    ],
+    "look": "Look closely at the folds of her clothes: the stone falls softly here, like cloth."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
+    },
+    {
+     "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
+     "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "lions",
+   "group": "statues",
+   "icon": "🦁",
+   "kind": "statue",
+   "year": "1940",
+   "uk": {
+    "name": "Мармурові леви",
+    "title": "Леви з приватного саду",
+    "short": [
+     "Ці леви переїхали сюди з чужого саду.",
+     "Колись вони прикрашали заміську садибу «Буена Віста» біля Сан-Хуана, а 1932 року родина Прітц подарувала їх місту."
+    ],
+    "long": [
+     "Вирізали їх із каррарського мармуру, того самого каменю, з яким працював Мікеланджело. Після дарунка скульптури вісім років чекали свого місця: у парк їх поставили лише 1940-го.",
+     "Разом із левами місто отримало кам’яних псів і хлопчика з флейтою. Усі вони й досі живуть поруч, у парку Каналехас."
+    ],
+    "look": "Леви стоять біля входу в парк. Пройди алеєю далі: там пси й маленький флейтист із того самого саду."
+   },
+   "en": {
+    "name": "Marble lions",
+    "title": "Lions from a private garden",
+    "short": [
+     "These lions moved here from somebody’s garden.",
+     "They used to decorate the Buena Vista country house near San Juan, and in 1932 the Prytz family gave them to the city."
+    ],
+    "long": [
+     "They are carved of Carrara marble, the same stone Michelangelo worked with. After the gift the sculptures waited eight years for their place: they were put in the park only in 1940.",
+     "Together with the lions the city received stone dogs and a boy with a flute. They all still live next to each other in the Canalejas park."
+    ],
+    "look": "The lions stand at the entrance to the park. Walk on along the avenue: the dogs and the little flute player from the same garden are there."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Los leones de Canalejas",
+     "url": "https://alicanteplaza.es/alicanteplaza/los-leones-de-canalejas"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "dogs",
+   "group": "statues",
+   "icon": "🐕",
+   "kind": "statue",
+   "year": "1940",
+   "uk": {
+    "name": "Кам’яні пси",
+    "title": "Кам’яні пси",
+    "short": [
+     "Ці мармурові мастифи колись стерегли заміську садибу родини Прітц.",
+     "Тепер у них роботи більше: вони стережуть цілий міський парк."
+    ],
+    "long": [
+     "Пси приїхали з садиби «Буена Віста» разом із левами й хлопчиком-флейтистом. Родина подарувала їх місту 1932 року, а на теперішні місця їх поставили 1940-го.",
+     "Мастиф здавна охороняв іспанські отари й садиби, тож для воріт заміського будинку вибір був дуже звичний."
+    ],
+    "look": "Знайди в парку всіх кам’яних псів. Підказка: вони стоять недалеко одне від одного, біля доріжок."
+   },
+   "en": {
+    "name": "Stone dogs",
+    "title": "Stone dogs",
+    "short": [
+     "These marble mastiffs used to guard the country house of the Prytz family.",
+     "Now they have more work: they guard a whole city park."
+    ],
+    "long": [
+     "The dogs came from the Buena Vista estate together with the lions and the boy with the flute. The family gave them to the city in 1932, and they were put in their present places in 1940.",
+     "For centuries mastiffs guarded Spanish flocks and estates, so they were a natural choice for the gate of a country house."
+    ],
+    "look": "Find all the stone dogs in the park. A hint: they stand not far from each other, by the paths."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Los leones de Canalejas",
+     "url": "https://alicanteplaza.es/alicanteplaza/los-leones-de-canalejas"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "flautist",
+   "group": "statues",
+   "icon": "🎶",
+   "kind": "statue",
+   "uk": {
+    "name": "Хлопчик із флейтою",
+    "title": "Хлопчик із флейтою",
+    "short": [
+     "Маленький музикант грає посеред фонтана в парку Каналехас.",
+     "Він із того самого саду, що й мармурові леви та пси."
+    ],
+    "long": [
+     "Фігуру привезли з садиби «Буена Віста», яка належала родині Прітц. У парку для хлопчика зробили окремий фонтан, тож тепер його музика звучить разом із водою."
+    ],
+    "look": "Обійди фонтан довкола: хлопчика видно між деревами з усіх доріжок."
+   },
+   "en": {
+    "name": "The boy with a flute",
+    "title": "The boy with a flute",
+    "short": [
+     "A little musician plays in the middle of a fountain in the Canalejas park.",
+     "He comes from the same garden as the marble lions and dogs."
+    ],
+    "long": [
+     "The figure was brought from the Buena Vista estate of the Prytz family. In the park the boy got a fountain of his own, so now his music sounds together with the water."
+    ],
+    "look": "Walk round the fountain: the boy can be seen between the trees from every path."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Los leones de Canalejas",
+     "url": "https://alicanteplaza.es/alicanteplaza/los-leones-de-canalejas"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "maisonnave",
+   "group": "statues",
+   "icon": "🎩",
+   "kind": "statue",
+   "year": "1895",
+   "by": "Vicente Bañuls",
+   "uk": {
+    "name": "Елеутеріо Майсоннаве",
+    "title": "Елеутеріо Майсоннаве",
+    "short": [
+     "Це перший мер Аліканте, якого обрали самі мешканці.",
+     "Майсоннаве виграв вибори в січні 1869 року, коли йому було лише двадцять вісім."
+    ],
+    "long": [
+     "Пізніше він став міністром Першої Іспанської Республіки. Під час епідемії жовтої гарячки 1870 року допомагав хворому місту, а 1877-го заснував ощадну касу Аліканте й очолив її.",
+     "Помер він 1890 року в Мадриді, і того ж року міська рада вирішила поставити йому статую. Фігуру зробив Вісенте Баньюльс, а п’єдестал придумав архітектор Хосе Гуардіола Піко. Відтоді пам’ятник кілька разів переїжджав."
+    ],
+    "look": "Він дивиться на власний проспект: головну торгову вулицю міста назвали його ім’ям."
+   },
+   "en": {
+    "name": "Eleuterio Maisonnave",
+    "title": "Eleuterio Maisonnave",
+    "short": [
+     "This is the first mayor of Alicante elected by the people themselves.",
+     "Maisonnave won the vote in January 1869, when he was only twenty-eight."
+    ],
+    "long": [
+     "Later he was a minister of the First Spanish Republic. During the yellow fever epidemic of 1870 he helped the stricken city, and in 1877 he founded the savings bank of Alicante and became its first president.",
+     "He died in Madrid in 1890, and the same year the council decided to give him a statue. Vicente Bañuls made the figure and the architect José Guardiola Picó designed the pedestal. Since then the monument has moved several times."
+    ],
+    "look": "He faces his own avenue: the main shopping street of the city bears his name."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Maisonnave, a la sombra de la cruz",
+     "url": "https://alicanteplaza.es/alicanteplaza/maisonnave-a-la-sombra-de-la-cruz"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "aguadora",
+   "group": "statues",
+   "icon": "💧",
+   "kind": "statue",
+   "year": "1918",
+   "by": "Vicente Bañuls",
+   "uk": {
+    "name": "Аґуадора",
+    "title": "Аґуадора, дівчина з водою",
+    "short": [
+     "Цей фонтан поставили на честь звичайної води з крана.",
+     "1898 року в Аліканте нарешті прийшла питна вода із Сакса, і місто вирішило увічнити цю подію."
+    ],
+    "long": [
+     "Дівчина виливає воду зі свого глека на фавна, а поруч граються троє дітей із риб’ячими хвостами. Скульпторові Вісенте Баньюльсу позувала його сусідка, сімнадцятирічна Сусана Льянерас Ріко. 2018 року її ім’ям назвали вулицю.",
+     "Фонтан замовив мер Рікардо Паскуаль дель Побіль 1916 року. А 1921-го архітектор Хуан Відаль додав навколо мозаїку з битої кераміки."
+    ],
+    "look": "Роздивись кольорову мозаїку басейну. Під час реставрації їй повернули первісні барви."
+   },
+   "en": {
+    "name": "La Aguadora",
+    "title": "La Aguadora, the water carrier",
+    "short": [
+     "This fountain was put up in honour of plain drinking water.",
+     "In 1898 drinking water from Sax finally reached Alicante, and the city decided to celebrate it in stone."
+    ],
+    "long": [
+     "The girl pours water from her jar over a faun, and three children with fish tails play beside them. A neighbour of the sculptor Vicente Bañuls sat for the figure: seventeen-year-old Susana Llaneras Rico. In 2018 a street was named after her.",
+     "Mayor Ricardo Pascual del Pobil ordered the fountain in 1916. In 1921 the architect Juan Vidal added a mosaic of broken tiles around it."
+    ],
+    "look": "Look at the coloured mosaic of the basin. The restorers brought back its first colours."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: La Aguadora de Bañuls",
+     "url": "https://alicanteplaza.es/alicanteplaza/la-aguadora-de-banuls"
+    },
+    {
+     "title": "Alicante Plaza: Alicante pasa revista a sus esculturas",
+     "url": "https://alicanteplaza.es/alicanteplaza/alicante-pasa-revista-a-sus-esculturas"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "miro",
+   "group": "statues",
+   "icon": "📖",
+   "kind": "statue",
+   "year": "1935",
+   "by": "José Samper Ruiz",
+   "uk": {
+    "name": "Габріель Міро",
+    "title": "Габріель Міро",
+    "short": [
+     "Ця площа носить ім’я письменника, який народився за кілька кроків звідси.",
+     "Габріель Міро з’явився на світ 1879 року на вулиці Кастаньйос, у будинку номер двадцять."
+    ],
+    "long": [
+     "Міро писав повільно й дуже зримо: про світло, запахи й пам’ять. Найвідоміші його романи розповідають про вигадане місто Олеса, у якому легко впізнати сусідню Оріуелу.",
+     "Він помер у Мадриді 1930 року, а через п’ять років, у травні 1935-го, на площі відкрили це погруддя."
+    ],
+    "look": "За погруддям ростуть велетенські фікуси. Обхват найтовщого стовбура перевищує десять метрів."
+   },
+   "en": {
+    "name": "Gabriel Miró",
+    "title": "Gabriel Miró",
+    "short": [
+     "This square bears the name of a writer who was born a few steps away.",
+     "Gabriel Miró came into the world in 1879 at number twenty, Castaños street."
+    ],
+    "long": [
+     "Miró wrote slowly and very vividly: about light, smells and memory. His best known novels are set in the invented town of Oleza, in which it is easy to recognise nearby Orihuela.",
+     "He died in Madrid in 1930, and five years later, in May 1935, this bust was unveiled in the square."
+    ],
+    "look": "Giant fig trees grow behind the bust. The thickest trunk is more than ten metres round."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: El barrio de San Francisco",
+     "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
+    },
+    {
+     "title": "Wikipedia: Gabriel Miró",
+     "url": "https://en.wikipedia.org/wiki/Gabriel_Mir%C3%B3"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "icarus",
+   "group": "statues",
+   "icon": "🏄",
+   "kind": "statue",
+   "year": "1999",
+   "by": "Esperanza d’Ors",
+   "uk": {
+    "name": "Ікар",
+    "title": "Ікар із дошкою для серфінгу",
+    "short": [
+     "Ікар таки долетів, але крила йому більше не потрібні: тепер у нього дошка для серфінгу.",
+     "Так жартує скульпторка Есперанса д’Орс, а повна назва твору звучить як «Повернення Ікара з дошкою для серфінгу»."
+    ],
+    "long": [
+     "Фігура з бронзи й алюмінію має близько чотирьох метрів. Її поставили 1999 року на самому краю набережної, і коштувала вона приблизно вісім мільйонів песет.",
+     "2020 року статую довелося обгородити: підлітки в соцмережах влаштували змагання, хто стрибне з неї на причал."
+    ],
+    "look": "Поруч, біля сходів у воду, вимірюють рівень моря, від якого рахують висоту всіх гір Іспанії."
+   },
+   "en": {
+    "name": "Icarus",
+    "title": "Icarus with a surfboard",
+    "short": [
+     "Icarus made it after all, but he no longer needs wings: now he has a surfboard.",
+     "That is the joke of the sculptor Esperanza d’Ors, and the full title is “The return of Icarus with his surfboard”."
+    ],
+    "long": [
+     "The figure of bronze and aluminium is about four metres tall. It was put on the very edge of the quay in 1999 and cost around eight million pesetas.",
+     "In 2020 the statue had to be fenced off: teenagers on social networks were competing in jumping from it onto the quay."
+    ],
+    "look": "Next to it, by the steps into the water, the sea level is measured from which the height of every mountain in Spain is counted."
+   },
+   "sources": [
+    {
+     "title": "El Español: Ícaro y Agamenón",
+     "url": "https://www.elespanol.com/alacant/cultura/20241208/icaro-agamenon-ciudad-alicante/906659485_0.html"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: 150 aniversario de la Cota 0",
+     "url": "https://www.alicante.es/es/noticias/alicante-conmemora-150-aniversario-del-origen-cota-0"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "adivinador",
+   "group": "statues",
+   "icon": "🔮",
+   "kind": "statue",
+   "year": "2010",
+   "by": "Juan Ripollés",
+   "uk": {
+    "name": "Віщун",
+    "title": "Віщун",
+    "short": [
+     "Віщун має одразу кілька облич, а над головою в нього крутяться цифри.",
+     "Бронзову фігуру заввишки майже вісім метрів зробив художник Хуан Ріпольєс."
+    ],
+    "long": [
+     "Статую подарував місту банк у липні 2010 року. Вона важить близько чотирьох тонн, але в березні 2022-го буря все одно зламала її верхівку."
+    ],
+    "look": "Обійди статую довкола й порахуй обличчя. З кожного боку віщун дивиться інакше."
+   },
+   "en": {
+    "name": "El Adivinador",
+    "title": "The Fortune-teller",
+    "short": [
+     "The Fortune-teller has several faces at once, and numbers whirl above its head.",
+     "The bronze figure, almost eight metres high, was made by the artist Juan Ripollés."
+    ],
+    "long": [
+     "A bank gave the statue to the city in July 2010. It weighs about four tonnes, yet in March 2022 a storm still broke its top."
+    ],
+    "look": "Walk round the statue and count the faces. From each side the Fortune-teller looks different."
+   },
+   "sources": [
+    {
+     "title": "Around Us: El Adivinador",
+     "url": "https://aroundus.com/p/10216622-el-adivinador"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bulls",
+   "group": "statues",
+   "icon": "🐂",
+   "kind": "statue",
+   "by": "Nacho Martín",
+   "uk": {
+    "name": "Бики біля арени",
+    "title": "Енсьєрро: бики біжать на арену",
+    "short": [
+     "П’ять бронзових биків і вершник мчать просто до арени.",
+     "Так виглядало енсьєрро: день, коли биків гнали до арени просто вулицями."
+    ],
+    "long": [
+     "Скульптор Начо Мартін поставив свою групу біля самої арени: вершник веде п’ятьох биків туди, де на них уже чекає публіка."
+    ],
+    "look": "Стань перед першим биком. Саме так бачили їх люди, які бігли попереду."
+   },
+   "en": {
+    "name": "The bulls",
+    "title": "Encierro: bulls running to the ring",
+    "short": [
+     "Five bronze bulls and a rider race straight towards the bullring.",
+     "This is what an encierro looked like: the day when the bulls were driven to the ring right through the streets."
+    ],
+    "long": [
+     "The sculptor Nacho Martín placed his group right by the ring: a rider leads five bulls to where the public is already waiting for them."
+    ],
+    "look": "Stand in front of the first bull. That is how the people running ahead saw them."
+   },
+   "sources": [
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "foguerer",
+   "group": "statues",
+   "icon": "🔥",
+   "kind": "statue",
+   "year": "1982",
+   "by": "José Gutiérrez Carbonell",
+   "uk": {
+    "name": "Пам’ятник фогереру",
+    "title": "Пам’ятник фогереру",
+    "short": [
+     "Фогерер цілий рік будує величезні фігури, щоб однієї ночі їх спалити.",
+     "Чоловік, жінка й дитина на цьому пам’ятнику означають покоління, що передають свято Оґерас одне одному."
+    ],
+    "long": [
+     "Головне свято Аліканте триває в червні, у дні святого Хуана. По всьому місту ставлять сатиричні споруди заввишки з будинок, а в ніч на двадцять п’яте червня їх спалюють.",
+     "Пам’ятник зробив Хосе Ґутьєррес Карбонель 1982 року з бетону, каменю, мармуру та бронзи."
+    ],
+    "look": "Знайди на пам’ятнику три покоління: чоловіка, жінку й дитину."
+   },
+   "en": {
+    "name": "The Foguerer",
+    "title": "Monument to the Foguerer",
+    "short": [
+     "All year a foguerer builds huge figures only to burn them in one night.",
+     "The man, the woman and the child of this monument stand for the generations that hand the Hogueras festival on to each other."
+    ],
+    "long": [
+     "The main festival of Alicante is in June, around St John’s day. Satirical structures as tall as houses rise all over the city, and on the night before the twenty-fifth of June they are burned.",
+     "José Gutiérrez Carbonell made the monument in 1982 of concrete, stone, marble and bronze."
+    ],
+    "look": "Find the three generations on the monument: a man, a woman and a child."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Monumento al foguerer",
+     "url": "https://kids.kiddle.co/Monumento_al_foguerer"
+    },
+    {
+     "title": "Каталог охорони міста, картки пам’ятників",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "campoamor",
+   "group": "statues",
+   "icon": "✒️",
+   "kind": "statue",
+   "uk": {
+    "name": "Рамон де Кампоамор",
+    "title": "Рамон де Кампоамор, поет-губернатор",
+    "short": [
+     "Поет Рамон де Кампоамор став губернатором Аліканте, коли йому був тридцять один рік.",
+     "Він наказав усім селам провінції до п’ятнадцятого грудня побілити фасади."
+    ],
+    "long": [
+     "Губернатором він пробув приблизно з 1848 до 1851 року. Тут поет і одружився: з Ґільєрміною О’Горман, у каплиці садиби Абріль.",
+     "За його часів завершили цю алею, а 1917 року, до сторіччя від народження поета, її назвали його ім’ям."
+    ],
+    "look": "На постаменті коротко написано: «Аліканте Кампоаморові»."
+   },
+   "en": {
+    "name": "Ramón de Campoamor",
+    "title": "Ramón de Campoamor, the poet governor",
+    "short": [
+     "The poet Ramón de Campoamor became governor of Alicante at the age of thirty-one.",
+     "He ordered every village of the province to whitewash its houses by the fifteenth of December."
+    ],
+    "long": [
+     "He was governor from about 1848 to 1851. Here the poet also got married: to Guillermina O’Gorman, in the chapel of the Abril estate.",
+     "This promenade was finished in his time, and in 1917, a hundred years after his birth, it was given his name."
+    ],
+    "look": "The pedestal says simply: “Alicante to Campoamor”."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Un joven poeta, gobernador civil de Alicante",
+     "url": "https://alicanteplaza.es/alicanteplaza/un-joven-poeta-gobernador-civil-de-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "constitution",
+   "group": "statues",
+   "icon": "📜",
+   "kind": "statue",
+   "year": "1986",
+   "by": "Arcadi Blasco",
+   "uk": {
+    "name": "Пам’ятник Конституції",
+    "title": "Пам’ятник Конституції",
+    "short": [
+     "Після майже сорока років диктатури Іспанія 1978 року прийняла нову конституцію.",
+     "Цим пам’ятником 1986 року їй подякували жителі Аліканте."
+    ],
+    "long": [
+     "Автор, Аркаді Бласко із сусіднього Мучамеля, починав як кераміст і до великих скульптур прийшов через глину. Пам’ятник стоїть на початку Рамбли, де щодня проходять тисячі людей."
+    ]
+   },
+   "en": {
+    "name": "The Constitution",
+    "title": "Monument to the Constitution",
+    "short": [
+     "After almost forty years of dictatorship Spain adopted a new constitution in 1978.",
+     "With this monument the people of Alicante said thank you for it in 1986."
+    ],
+    "long": [
+     "Its author, Arcadi Blasco from nearby Mutxamel, began as a potter and came to large sculpture through clay. The monument stands at the top of the Rambla, where thousands of people pass every day."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Turisme Mutxamel: Ruta Alicante",
+     "url": "https://turisme.mutxamel.org/wp-content/uploads/2025/03/RUTA-ALICANTE.pdf"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "angels",
+   "group": "statues",
+   "icon": "👮",
+   "kind": "statue",
+   "uk": {
+    "name": "Ангели-охоронці",
+    "title": "Ангели-охоронці",
+    "short": [
+     "Ангели-охоронці в Іспанії мають офіційну роботу: вони покровителі національної поліції.",
+     "Їхній день поліцейські святкують другого жовтня."
+    ],
+    "long": [
+     "Пам’ятник стоїть недалеко від пляжу Постіґет. Про дату й автора ми поки не знайшли надійного джерела, тож розповідаємо лише те, що видно."
+    ],
+    "look": "Стань так, щоб за пам’ятником було видно замок: виходить одне з найкращих фото набережної."
+   },
+   "en": {
+    "name": "The guardian angels",
+    "title": "Guardian angels",
+    "short": [
+     "Guardian angels have an official job in Spain: they are the patrons of the National Police.",
+     "The police celebrate their day on the second of October."
+    ],
+    "long": [
+     "The monument stands near the Postiguet beach. We have not yet found a reliable source for its date and author, so we only tell what can be seen."
+    ],
+    "look": "Stand so that the castle is behind the monument: it makes one of the best photos of the seafront."
+   },
+   "sources": [
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "varela",
+   "group": "statues",
+   "icon": "🎨",
+   "kind": "statue",
+   "year": "2024",
+   "uk": {
+    "name": "Еміліо Варела",
+    "title": "Еміліо Варела",
+    "short": [
+     "Здається, цей чоловік зараз почне малювати пальми Еспланади.",
+     "Еміліо Варела справді писав їх багато разів, тому 2024 року бронзовий художник повернувся на своє улюблене місце."
+    ],
+    "long": [
+     "Варела народився поруч, у районі Сан-Франсіско, на вулиці Барона де Фінестрат, і вчився в Мадриді у славетного Хоакіна Сорольї. Він малював місто, сади навколо нього, натюрморти й багато автопортретів.",
+     "Фігуру заввишки метр сімдесят відлили за сімейними фотографіями: одяг, капелюх і окуляри точно такі, як були в художника."
+    ],
+    "look": "Подивись, куди звернений його пензель, і стань поруч: побачиш Еспланаду очима художника."
+   },
+   "en": {
+    "name": "Emilio Varela",
+    "title": "Emilio Varela",
+    "short": [
+     "It looks as if this man is about to paint the palms of the Explanada.",
+     "Emilio Varela really did paint them many times, and in 2024 the artist in bronze came back to his favourite spot."
+    ],
+    "long": [
+     "Varela was born nearby, in the San Francisco district, in Barón de Finestrat street, and studied in Madrid with the famous Joaquín Sorolla. He painted the city, the gardens around it, still lifes and many self-portraits.",
+     "The figure, one metre seventy tall, was cast after family photographs: the clothes, the hat and the glasses are just like the artist’s own."
+    ],
+    "look": "See where his brush is pointing and stand next to him: you will see the Explanada through a painter’s eyes."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: escultura de Emilio Varela",
+     "url": "https://www.alicante.es/es/node/43269"
+    },
+    {
+     "title": "Alicante Plaza: El barrio de San Francisco",
+     "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "jorgejuan",
+   "group": "statues",
+   "icon": "⚓",
+   "kind": "statue",
+   "year": "2025",
+   "uk": {
+    "name": "Хорхе Хуан",
+    "title": "Хорхе Хуан, моряк і шпигун",
+    "short": [
+     "Цей моряк виміряв Землю, а потім поїхав шпигувати до Лондона.",
+     "Хорхе Хуан народився 1713 року в Новельді, за пів години дороги звідси."
+    ],
+    "long": [
+     "Дев’ять років разом із французькими вченими він міряв довжину одного градуса біля екватора. Так довели, що Земля сплюснута біля полюсів, як і передбачав Ньютон.",
+     "1749 року під ім’ям містера Джозуеса він оселився в Лондоні, вивідав секрети англійських корабелів і переманив до Іспанії близько пів сотні майстрів. Його портрет був на найбільшій іспанській банкноті, десять тисяч песет.",
+     "Погруддя поставили зовсім недавно, у червні 2025 року."
+    ]
+   },
+   "en": {
+    "name": "Jorge Juan",
+    "title": "Jorge Juan, sailor and spy",
+    "short": [
+     "This sailor measured the Earth and then went to London as a spy.",
+     "Jorge Juan was born in 1713 in Novelda, half an hour’s drive from here."
+    ],
+    "long": [
+     "For nine years he and French scientists measured the length of one degree near the equator. That proved that the Earth is flattened at the poles, as Newton had predicted.",
+     "In 1749, under the name of Mr Josues, he settled in London, learned the secrets of English shipbuilders and brought about fifty craftsmen over to Spain. His portrait was on the largest Spanish banknote, ten thousand pesetas.",
+     "The bust was put up only recently, in June 2025."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Jorge Juan y Santacilia",
+     "url": "https://en.wikipedia.org/wiki/Jorge_Juan_y_Santacilia"
+    },
+    {
+     "title": "Alicante Plaza: Balmis y Jorge Juan, frente a frente",
+     "url": "https://alicanteplaza.es/alicanteplaza/balmis-y-jorge-juan-frente-a-frente"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "dario",
+   "group": "statues",
+   "icon": "🖋️",
+   "kind": "statue",
+   "uk": {
+    "name": "Рубен Даріо",
+    "title": "Рубен Даріо",
+    "short": [
+     "Цей поет народився в Нікарагуа, а змінив усю іспанську поезію.",
+     "Рубен Даріо очолив модернізм: новий, музичний стиль, який прийшов в Іспанію з Америки, а не навпаки."
+    ],
+    "long": [
+     "Даріо народився 1867 року, а вже в двадцять один видав книжку «Блакить», із якої почався новий напрям. Він був консулом у Парижі, послом у Мадриді й кореспондентом аргентинської газети.",
+     "Коли з’явилося саме це погруддя, ми ще перевіряємо."
+    ],
+    "look": "Погруддя стоїть біля моря, у кінці пляжу Постіґет. Непогане місце для автора книжки «Блакить»."
+   },
+   "en": {
+    "name": "Rubén Darío",
+    "title": "Rubén Darío",
+    "short": [
+     "This poet was born in Nicaragua and changed all poetry in Spanish.",
+     "Rubén Darío led modernismo: a new, musical style that came to Spain from America, and not the other way round."
+    ],
+    "long": [
+     "Darío was born in 1867, and at the age of twenty-one he published “Azul”, the book that started the new movement. He was a consul in Paris, an envoy in Madrid and a correspondent of an Argentine newspaper.",
+     "We are still checking when this bust was put up."
+    ],
+    "look": "The bust stands by the sea, at the end of the Postiguet beach. Not a bad spot for the author of “Azul”, which means blue."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Rubén Darío",
+     "url": "https://en.wikipedia.org/wiki/Rub%C3%A9n_Dar%C3%ADo"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "quijano",
+   "group": "statues",
+   "icon": "🕯️",
+   "kind": "statue",
+   "year": "1857",
+   "by": "Francisco Morell",
+   "uk": {
+    "name": "Пантеон Кіхано",
+    "title": "Пантеон Кіхано",
+    "short": [
+     "Губернатор Тріно Гонсалес де Кіхано пробув в Аліканте менше місяця, а місто пам’ятає його вже понад півтора століття.",
+     "Він приїхав у серпні 1854 року, коли тут лютувала холера."
+    ],
+    "long": [
+     "Багато хто тікав: із вісімнадцяти тисяч мешканців місто покинули вісім. А Кіхано тридцять шість годин їхав назустріч епідемії. Він наказав крамарям відчинити крамниці й не задирати цін, зробив ліки безплатними, а хворим і здоровим удень і вночі варили рисову горчату. Сам ходив до хворих і роздавав гроші з власної кишені.",
+     "П’ятнадцятого вересня Кіхано помер від холери. Кажуть, його останні слова були: «Знаю, що помру, але помираю щасливим». Гроші на пантеон люди зібрали самі, архітектором був Франсіско Морель, а відкрили його 1857 року."
+    ],
+    "look": "Навколо обеліска чотири скульптури: віра, мужність, милосердя й поміркованість. А в саду є штучний грот."
+   },
+   "en": {
+    "name": "Panteón de Quijano",
+    "title": "Panteón de Quijano",
+    "short": [
+     "Governor Trino González de Quijano spent less than a month in Alicante, yet the city has remembered him for more than a century and a half.",
+     "He arrived in August 1854, when cholera was raging here."
+    ],
+    "long": [
+     "Many people fled: eight thousand of the eighteen thousand inhabitants left the city. Quijano travelled thirty-six hours towards the epidemic. He ordered the shops to open and not to raise prices, made medicine free, and had rice horchata cooked day and night for the sick and the healthy. He visited the sick himself and gave away money from his own pocket.",
+     "On the fifteenth of September Quijano died of cholera. It is said that his last words were: “I know I am going to die, but I die happy”. People raised the money for the pantheon themselves, the architect was Francisco Morell, and it was opened in 1857."
+    ],
+    "look": "Four sculptures stand around the obelisk: faith, courage, charity and temperance. And there is an artificial grotto in the garden."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Por qué el gobernador Quijano fue recibido como un héroe",
+     "url": "https://alicanteplaza.es/por-que-el-gobernador-quijano-fue-recibido-como-un-heroe"
+    },
+    {
+     "title": "Wikipedia: Trinitario González de Quijano",
+     "url": "https://es.wikipedia.org/wiki/Trinitario_Gonz%C3%A1lez_de_Quijano"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "frog",
+   "group": "statues",
+   "icon": "🐸",
+   "kind": "statue",
+   "uk": {
+    "name": "Кам’яна жаба",
+    "title": "Кам’яна жаба",
+    "short": [
+     "У саду біля пантеону Кіхано живе кам’яна жаба.",
+     "Дорослі приходять сюди до губернатора, а діти до неї."
+    ],
+    "long": [
+     "Хто й коли її вирізав, ми ще шукаємо."
+    ],
+    "look": "Жаба сидить на круглому камені біля доріжки."
+   },
+   "en": {
+    "name": "The stone frog",
+    "title": "The stone frog",
+    "short": [
+     "A stone frog lives in the garden of the Quijano pantheon.",
+     "Grown-ups come here to see the governor, and children come to see the frog."
+    ],
+    "long": [
+     "We are still looking for who carved it and when."
+    ],
+    "look": "The frog sits on a round stone by the path."
+   },
+   "sources": [
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "chapi",
+   "group": "statues",
+   "icon": "🎼",
+   "kind": "statue",
+   "uk": {
+    "name": "Руперто Чапі",
+    "title": "Руперто Чапі",
+    "short": [
+     "Син перукаря з Вільєни в дев’ять років уже грав у міському оркестрі, а в п’ятнадцять ним диригував.",
+     "Згодом Руперто Чапі став одним із найвідоміших композиторів сарсуели, іспанської оперети."
+    ],
+    "long": [
+     "Його найславетніша сарсуела «Ла Револьтоса» вийшла 1897 року. Чапі був серед засновників товариства, яке й досі захищає авторські права іспанських композиторів.",
+     "Народився він 27 березня 1851 року, помер у Мадриді 1909-го. Площа перед головним театром носить його ім’я, і в день народження композитора сюди приносять квіти."
+    ]
+   },
+   "en": {
+    "name": "Ruperto Chapí",
+    "title": "Ruperto Chapí",
+    "short": [
+     "The son of a barber from Villena, at nine he already played in the town band, and at fifteen he conducted it.",
+     "Later Ruperto Chapí became one of the best known composers of zarzuela, the Spanish operetta."
+    ],
+    "long": [
+     "His most famous zarzuela, “La Revoltosa”, came out in 1897. Chapí was among the founders of the society that still protects the rights of Spanish composers.",
+     "He was born on 27 March 1851 and died in Madrid in 1909. The square in front of the main theatre bears his name, and on his birthday flowers are brought here."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Ruperto Chapí",
+     "url": "https://en.wikipedia.org/wiki/Ruperto_Chap%C3%AD"
+    },
+    {
+     "title": "Alicante Plaza: El Gil-Albert revive la figura de Chapí",
+     "url": "https://alicanteplaza.es/alicanteplaza/cultura/el-gil-albert-revive-la-figura-de-chapi-con-una-charla-teatralizada-en-pleno-centro-de-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "arniches",
+   "group": "statues",
+   "icon": "🎭",
+   "kind": "statue",
+   "uk": {
+    "name": "Карлос Арнічес",
+    "title": "Карлос Арнічес",
+    "short": [
+     "Цей аліканець навчив Мадрид сміятися з самого себе.",
+     "Карлос Арнічес народився тут 11 жовтня 1866 року, а прославився комедіями про простих мадридців."
+    ],
+    "long": [
+     "Його п’єси панували в іспанському комічному театрі на початку двадцятого століття: міські квартали, живе слово, жарти й музика.",
+     "Будинок, де він народився, за кілька кварталів звідси: на стіні є меморіальна дошка. А ще в Аліканте є театр його імені."
+    ],
+    "look": "Медальйон із портретом зробив Даніель Баньюльс, автор фонтана на площі Лусерос."
+   },
+   "en": {
+    "name": "Carlos Arniches",
+    "title": "Carlos Arniches",
+    "short": [
+     "This man from Alicante taught Madrid to laugh at itself.",
+     "Carlos Arniches was born here on 11 October 1866 and became famous for comedies about the common people of Madrid."
+    ],
+    "long": [
+     "His plays ruled Spanish comic theatre in the early twentieth century: city courtyards, lively speech, jokes and music.",
+     "The house where he was born is a few blocks away, with a plaque on the wall. Alicante also has a theatre named after him."
+    ],
+    "look": "The medallion with his portrait was made by Daniel Bañuls, the author of the fountain in Luceros square."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Carlos Arniches",
+     "url": "https://en.wikipedia.org/wiki/Carlos_Arniches"
+    },
+    {
+     "title": "Alicante Plaza: El barrio de San Francisco",
+     "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "balmis",
+   "group": "statues",
+   "icon": "💉",
+   "kind": "statue",
+   "uk": {
+    "name": "Лікар Бальміс",
+    "title": "Франсіско Хав’єр Бальміс",
+    "short": [
+     "Лікар з Аліканте вирішив захистити від віспи пів світу, коли холодильників іще не було.",
+     "Вакцину через океан він перевіз у живих людях: у двадцяти двох хлопчиках-сиротах."
+    ],
+    "long": [
+     "Експедиція вирушила з Ла-Коруньї тридцятого листопада 1803 року. Дітей щеплювали по черзі, одного за одним, і так вакцина не загинула дорогою. Про хлопчиків дбала Ісабель Сендаль, керівниця сирітського притулку.",
+     "За три роки щеплення отримали сотні тисяч людей в Америці, на Філіппінах і в Китаї. Едвард Дженнер, винахідник вакцини, писав, що не знає в історії шляхетнішого прикладу людяності.",
+     "2020 року іспанська армія назвала свою операцію проти коронавірусу «Бальміс»."
+    ]
+   },
+   "en": {
+    "name": "Doctor Balmis",
+    "title": "Francisco Javier Balmis",
+    "short": [
+     "A doctor from Alicante decided to protect half the world from smallpox when there were no refrigerators yet.",
+     "He carried the vaccine across the ocean in living people: in twenty-two orphan boys."
+    ],
+    "long": [
+     "The expedition left A Coruña on 30 November 1803. The children were vaccinated in turn, one after another, and so the vaccine stayed alive on the way. Isabel Zendal, the head of the orphanage, looked after the boys.",
+     "In three years hundreds of thousands of people were vaccinated in America, the Philippines and China. Edward Jenner, who invented the vaccine, wrote that he could not imagine a nobler example of philanthropy in history.",
+     "In 2020 the Spanish army called its operation against the coronavirus “Balmis”."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Balmis Expedition",
+     "url": "https://en.wikipedia.org/wiki/Balmis_Expedition"
+    },
+    {
+     "title": "Alicante Plaza: Balmis y Jorge Juan, frente a frente",
+     "url": "https://alicanteplaza.es/alicanteplaza/balmis-y-jorge-juan-frente-a-frente"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "barrejon",
+   "group": "statues",
+   "icon": "🏛️",
+   "kind": "statue",
+   "uk": {
+    "name": "Губернатор Барехон",
+    "title": "Губернатор Барехон",
+    "short": [
+     "Погруддя губернатора стоїть у маленькому саду на площі Кальво Сотело.",
+     "Площа значно старша за нього: вона існує з шістнадцятого століття."
+    ],
+    "long": [
+     "Сад тут розбили в останній чверті дев’ятнадцятого століття, а 1977 року його перепланували. Про самого губернатора ми знаємо поки небагато, тож історія чекає на продовження."
+    ],
+    "look": "Поруч, у будинку номер три на цій площі, народився композитор Оскар Еспла."
+   },
+   "en": {
+    "name": "Governor Barrejón",
+    "title": "Governor Barrejón",
+    "short": [
+     "The bust of the governor stands in a small garden in Calvo Sotelo square.",
+     "The square is much older than he is: it has been here since the sixteenth century."
+    ],
+    "long": [
+     "The garden was laid out in the last quarter of the nineteenth century and redesigned in 1977. We do not know much about the governor himself yet, so this story waits to be continued."
+    ],
+    "look": "The composer Óscar Esplá was born next to it, at number three of this square."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: senderos por el centro",
+     "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/senderos-centro-val.pdf"
+    },
+    {
+     "title": "Alicante Plaza: El barrio de San Francisco",
+     "url": "https://alicanteplaza.es/alicanteplaza/el-barrio-de-san-francisco"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "warriors",
+   "group": "statues",
+   "icon": "🛡️",
+   "kind": "statue",
+   "by": "Mam Romero",
+   "uk": {
+    "name": "Залізні воїни",
+    "title": "Залізні воїни замку",
+    "short": [
+     "Замок Санта-Барбара й досі має варту, тільки тепер вона із заліза.",
+     "Воїнів зварив Мігель Анхель Мартінес Ромеро, якого тут знають як Мам Ромеро."
+    ],
+    "long": [
+     "Колись їх було більше. 2016 року двох, мавра й християнина, перевезли на площу Сан-Блас: біля старих мурів туристи приймали їх за справжню історію."
+    ],
+    "look": "Між лучником, вершниками й гарматою легко уявити облогу. Поглянь туди, куди вони цілять: звідти й приходив ворог."
+   },
+   "en": {
+    "name": "The iron warriors",
+    "title": "The iron warriors of the castle",
+    "short": [
+     "Santa Bárbara castle still has guards, only now they are made of iron.",
+     "The warriors were welded by Miguel Ángel Martínez Romero, known here as Mam Romero."
+    ],
+    "long": [
+     "There used to be more of them. In 2016 two, a Moor and a Christian, were moved to San Blas square: next to the old walls visitors took them for real history."
+    ],
+    "look": "Among the archer, the riders and the cannon it is easy to imagine a siege. Look where they aim: that is where the enemy came from."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: esculturas de Mam Romero",
+     "url": "https://www.alicante.es/es/node/6241"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cannon",
+   "group": "statues",
+   "icon": "💣",
+   "kind": "statue",
+   "uk": {
+    "name": "Гармата",
+    "title": "Гармата на мурах",
+    "short": [
+     "Звідси гармаші бачили кожен корабель за багато кілометрів.",
+     "Замок стоїть на висоті понад сто шістдесят метрів, тож ядро летіло далеко в море."
+    ],
+    "long": [
+     "Найстрашніше тут сталося під землею. 1709 року французи підвели під скелю міну: близько півтори тисячі квінталів пороху. Вони навіть запросили англійського коменданта Річардса спуститися й подивитися на неї. Той побачив міну, але здатися відмовився і четвертого березня загинув разом із двома десятками вояків."
+    ],
+    "look": "Подивись уздовж ствола: під тобою порт, а далі острів Табарка, якщо день ясний."
+   },
+   "en": {
+    "name": "The cannon",
+    "title": "A cannon on the walls",
+    "short": [
+     "From here the gunners could see every ship many kilometres away.",
+     "The castle stands more than a hundred and sixty metres high, so a cannonball flew far out to sea."
+    ],
+    "long": [
+     "The worst thing happened here underground. In 1709 the French dug a mine under the rock: about fifteen hundred quintals of gunpowder. They even invited the English governor, Richards, to come down and look at it. He saw the mine, refused to surrender, and on the fourth of March he died with some twenty of his men."
+    ],
+    "look": "Look along the barrel: the port is below you, and beyond it Tabarca island, if the day is clear."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: historia del castillo",
+     "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/hostoria_del_castell_en_castella.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sempere",
+   "group": "statues",
+   "icon": "⭐",
+   "kind": "statue",
+   "year": "1978",
+   "by": "Eusebio Sempere",
+   "uk": {
+    "name": "«Як зірка»",
+    "title": "«Як зірка» Еусебіо Семпере",
+    "short": [
+     "Ця сталева зірка вміє обертатися й міняти візерунок просто на очах.",
+     "Еусебіо Семпере склав її з полірованих трубок, які ніби пливуть, коли проходиш повз."
+    ],
+    "long": [
+     "Усередині сховано дванадцятигранник: із кожної грані стирчать трубки, а електричний мотор повертає всю кулю. Семпере подарував скульптуру місту тридцятого вересня 1978 року, того самого дня, коли передав йому свою колекцію картин.",
+     "Спершу зірка стояла на площі Портал-де-Ельче, а в дев’яностих переїхала сюди, у фонтан на площі, яку так і назвали: площа Зірки."
+    ],
+    "look": "Рухайся повільно й не зводь очей зі зірки: візерунок змінюється навіть тоді, коли вона нерухома."
+   },
+   "en": {
+    "name": "“Like a star”",
+    "title": "“Like a star” by Eusebio Sempere",
+    "short": [
+     "This steel star was made to turn and change its pattern before your eyes.",
+     "Eusebio Sempere built it of polished tubes that seem to float as you go past."
+    ],
+    "long": [
+     "Hidden inside is a solid with twelve faces: tubes stick out of every face, and an electric motor turns the whole ball. Sempere gave the sculpture to the city on 30 September 1978, the same day he handed over his collection of paintings.",
+     "At first the star stood in Portal de Elche square, and in the nineties it moved here, to the fountain in a square that was named after it: the Star square."
+    ],
+    "look": "Move slowly and keep your eyes on the star: the pattern changes even when it stands still."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Ruta Sempere",
+     "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/ruta-sempere-llocs-publics-trobar-lartista-eusebio-sempere/rutasempere-cas.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "lamaignere",
+   "group": "houses",
+   "icon": "⚓",
+   "year": "1918",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Каса Ламеньєр",
+    "title": "Каса Ламеньєр, сусідка Карбонеля",
+    "short": [
+     "Цей будинок стояв на Еспланаді раніше за славетну Каса Карбонель.",
+     "Його 1918 року закінчив архітектор Хуан Відаль для морського агента Хосе Ламеньєра."
+    ],
+    "long": [
+     "Спершу будинок мав п’ять поверхів і вежу. У п’ятдесятих роках надбудували ще два поверхи, і вежа зникла.",
+     "Через кілька років той самий Відаль збудував поруч Каса Карбонель, і вона затьмарила всю вулицю. Так архітектор переміг самого себе."
+    ],
+    "look": "Порівняй два будинки одного автора: різьблення, балкони, верхні поверхи.",
+    "legend": "Кажуть, саме тут заможному Енріке Карбонелю відмовили у квартирі. Тоді він нібито вирішив збудувати власний дім, ще розкішніший, просто поруч."
+   },
+   "en": {
+    "name": "Casa Lamaignère",
+    "title": "Casa Lamaignère, the neighbour of Carbonell",
+    "short": [
+     "This house stood on the Explanada before the famous Casa Carbonell.",
+     "The architect Juan Vidal finished it in 1918 for the shipping agent José Lamaignère."
+    ],
+    "long": [
+     "At first the house had five floors and a tower. In the nineteen-fifties two more floors were added, and the tower disappeared.",
+     "A few years later the same Vidal built Casa Carbonell next door, and it outshone the whole street. So the architect beat himself."
+    ],
+    "look": "Compare the two houses by one author: the carving, the balconies, the top floors.",
+    "legend": "They say that wealthy Enrique Carbonell was refused a flat right here. Then he supposedly decided to build a house of his own, even more lavish, right next door."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Secretos de la mançana d’or de l’Esplanada",
+     "url": "https://alicanteplaza.es/secrets-mancana-dor-de-lesplanada"
+    },
+    {
+     "title": "Alicante Plaza: Casa Carbonell, historia y curiosidades",
+     "url": "https://alicanteplaza.es/casa-carbonell-historia-y-curiosidades"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "chapuli",
+   "group": "houses",
+   "icon": "🎀",
+   "by": "Juan Vicente Santafé",
+   "uk": {
+    "name": "Каса Чапулі",
+    "title": "Дім Марії Чапулі",
+    "short": [
+     "Цей ошатний будинок замовила жінка: Марія Чапулі, дружина Федеріко Сото.",
+     "Проєктував його Хуан Вісенте Сантафе на початку десятих років минулого століття."
+    ],
+    "long": [
+     "Ім’я її чоловіка в місті чути щодня: на його честь названо широкий проспект Федеріко Сото. А її ім’я лишилося в будинку на Еспланаді, з найкращим краєвидом.",
+     "Квартал, де стоять Чапулі, Ламеньєр і Карбонель, жартома звуть «золотим яблуком» Еспланади: іспанською manzana означає і яблуко, і квартал."
+    ]
+   },
+   "en": {
+    "name": "Casa Chápuli",
+    "title": "The house of María Chápuli",
+    "short": [
+     "This smart house was ordered by a woman: María Chápuli, the wife of Federico Soto.",
+     "Juan Vicente Santafé designed it in the early nineteen-tens."
+    ],
+    "long": [
+     "You hear her husband’s name in the city every day: the wide Federico Soto avenue is named after him. Her name has stayed in a house on the Explanada, with the best view.",
+     "The block with Chápuli, Lamaignère and Carbonell is jokingly called “the golden apple” of the Explanada: in Spanish manzana means both an apple and a city block."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Secretos de la mançana d’or de l’Esplanada",
+     "url": "https://alicanteplaza.es/secrets-mancana-dor-de-lesplanada"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "correos",
+   "group": "houses",
+   "icon": "✉️",
+   "year": "1916",
+   "by": "Luis Ferrero",
+   "uk": {
+    "name": "Стара пошта",
+    "title": "Стара пошта",
+    "short": [
+     "Понад сто років звідси відправляли листи з Аліканте на весь світ.",
+     "Будинок пошти 1916 року спроєктував Луїс Ферреро."
+    ],
+    "long": [
+     "А на початку тут шуміло море. 1591 року Філіп Другий поставив на березі склад солі, і площу звали Пласа-де-лас-Баркас, площа човнів. Потім на місці складу по черзі були лікарня, в’язниця, кіно й театр сарсуели.",
+     "2023 року будинок пошти купив уряд Валенсійської спільноти, і тепер тут його представництво."
+    ],
+    "look": "Поруч у сквері росте один із найбільших фікусів міста."
+   },
+   "en": {
+    "name": "The old post office",
+    "title": "The old post office",
+    "short": [
+     "For more than a hundred years letters from Alicante left from here for the whole world.",
+     "Luis Ferrero designed the post office in 1916."
+    ],
+    "long": [
+     "In the beginning the sea was here. In 1591 Philip the Second had a salt store built on the shore, and the square was called Plaza de las Barcas, the square of boats. Later a hospital, a prison, a cinema and an operetta theatre stood on the site one after another.",
+     "In 2023 the government of the Valencian Community bought the post office, and now it has its office here."
+    ],
+    "look": "One of the biggest fig trees of the city grows in the garden next to it."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Alicante Plaza: El edificio de Correos",
+     "url": "https://alicanteplaza.es/edificio-correos-acercar-ivf-alicante"
+    },
+    {
+     "title": "Alicante Plaza: La aguadora de Bañuls",
+     "url": "https://alicanteplaza.es/alicanteplaza/la-aguadora-de-banuls"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "alberola",
+   "group": "houses",
+   "icon": "🏰",
+   "by": "José Guardiola Picó",
+   "uk": {
+    "name": "Каса Альберола",
+    "title": "Каса Альберола",
+    "short": [
+     "Її легко впізнати за круглою вежею з керамічним куполом.",
+     "Проєкт зробив Хосе Гуардіола Піко, міський архітектор кінця дев’ятнадцятого століття."
+    ],
+    "long": [
+     "Колись будинок був удвічі більший. У шістдесятих роках частину знесли, і таких втрат у центрі тоді було багато. Вежа вціліла, а з 2019 року всередині готель.",
+     "Гуардіола Піко доклав руку до пів міста: переробив арену для кориди, облаштував Еспланаду й придумав п’єдестал для Майсоннаве."
+    ],
+    "look": "Знайди місце, де будинок ніби обрізали."
+   },
+   "en": {
+    "name": "Casa Alberola",
+    "title": "Casa Alberola",
+    "short": [
+     "It is easy to recognise by its round tower with a ceramic dome.",
+     "It was designed by José Guardiola Picó, the city architect of the late nineteenth century."
+    ],
+    "long": [
+     "The house used to be twice as big. In the nineteen-sixties a part of it was pulled down, and the centre lost a lot in those years. The tower survived, and since 2019 there has been a hotel inside.",
+     "Guardiola Picó had a hand in half of the city: he rebuilt the bullring, laid out the Explanada and designed the pedestal for Maisonnave."
+    ],
+    "look": "Find the place where the house looks as if it had been cut off."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sedeuni",
+   "group": "houses",
+   "icon": "🎓",
+   "uk": {
+    "name": "Палацик Гоміса",
+    "title": "Палацик мера",
+    "short": [
+     "У цьому палацику жила родина мера Гоміса.",
+     "У п’ятдесятих тут учили комерції, а тепер це міський дім університету Аліканте."
+    ],
+    "long": [
+     "Сам університет стоїть за містом, у Сан-Вісенте, на місці старого військового летовища. А сюди студенти й усі охочі приходять на лекції, виставки й кіно."
+    ]
+   },
+   "en": {
+    "name": "The Gómiz palace",
+    "title": "The mayor’s little palace",
+    "short": [
+     "The family of mayor Gómiz lived in this little palace.",
+     "In the nineteen-fifties commerce was taught here, and now it is the city house of the University of Alicante."
+    ],
+    "long": [
+     "The university itself stands outside the city, in San Vicente, on the site of an old military airfield. Here students and everyone else come for lectures, exhibitions and films."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "maca",
+   "group": "houses",
+   "icon": "🎨",
+   "kind": "house",
+   "year": "1685",
+   "uk": {
+    "name": "Музей MACA",
+    "title": "Найстаріший дім, найновіше мистецтво",
+    "short": [
+     "Стара частина цього музею, Каса де ла Асегурада, найдавніша цивільна будівля Аліканте: 1685 рік.",
+     "Тут зберігали зерно, порох і навіть в’язнів."
+    ],
+    "long": [
+     "Була тут і школа комерції, і тимчасова ратуша. А в сімдесятих роках художник Еусебіо Семпере подарував місту свою збірку: Міро, Пікассо, Далі, Ґріса, Ґонсалеса. Так старий склад став музеєм сучасного мистецтва.",
+     "2011 року до нього додали нову світлу будівлю, її спроєктували Соль Мадрідехос і Хуан Карлос Санчо."
+    ],
+    "look": "Знайди межу, де старий камінь зустрічається з новою стіною."
+   },
+   "en": {
+    "name": "MACA museum",
+    "title": "The oldest house, the newest art",
+    "short": [
+     "The old part of this museum, the Casa de la Asegurada, is the oldest civil building in Alicante: 1685.",
+     "Grain, gunpowder and even prisoners were kept here."
+    ],
+    "long": [
+     "It was also a school of commerce and a temporary town hall. In the nineteen-seventies the artist Eusebio Sempere gave the city his collection: Miró, Picasso, Dalí, Gris, González. So the old store became a museum of modern art.",
+     "In 2011 a new bright building was added, designed by Sol Madridejos and Juan Carlos Sancho."
+    ],
+    "look": "Find the line where the old stone meets the new wall."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Museum of Contemporary Art of Alicante",
+     "url": "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Alicante"
+    },
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "gravina",
+   "group": "houses",
+   "icon": "🖼️",
+   "uk": {
+    "name": "Палац Гравіна",
+    "title": "Палац графа Луміареса",
+    "short": [
+     "Цей палац будували шістдесят років: від 1748 до 1808.",
+     "Тепер тут музей образотворчого мистецтва, від шістнадцятого століття до початку двадцятого."
+    ],
+    "long": [
+     "Тут зберігають «Голгофу» зі старого вівтаря базиліки Санта-Марія. Є й багато картин Еміліо Варели, учня Сорольї та головного живописця міста.",
+     "Стіни складені з каменю місцевої гори Сан-Хуліан."
+    ],
+    "look": "Варелу ти можеш зустріти й на вулиці: бронзовий художник стоїть із палітрою неподалік Еспланади."
+   },
+   "en": {
+    "name": "Gravina Palace",
+    "title": "The palace of the count of Lumiares",
+    "short": [
+     "This palace took sixty years to build: from 1748 to 1808.",
+     "Now it is a museum of fine arts, from the sixteenth century to the early twentieth."
+    ],
+    "long": [
+     "The Calvary from the old altar of the Santa María basilica is kept here. There are also many paintings by Emilio Varela, a pupil of Sorolla and the main painter of the city.",
+     "The walls are built of stone from the local San Julián hill."
+    ],
+    "look": "You can meet Varela in the street too: a bronze painter with his palette stands near the Explanada."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Museo de Bellas Artes Gravina",
+     "url": "https://es.wikipedia.org/wiki/Museo_de_Bellas_Artes_Gravina"
+    },
+    {
+     "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
+     "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "capuchinas",
+   "group": "houses",
+   "icon": "🔔",
+   "kind": "church",
+   "year": "1947",
+   "uk": {
+    "name": "Монастир капуцинок",
+    "title": "Монастир, який переїхав",
+    "short": [
+     "Черниці-капуцинки прийшли з Мурсії 1672 року й прожили в Аліканте понад триста п’ятдесят років.",
+     "Останні три сестри поїхали звідси в липні 2024."
+    ],
+    "long": [
+     "Старий монастир стояв там, де тепер будівля Банку Іспанії. Його знищили 1931 року, а цей збудували після громадянської війни. Месу тут служать і досі."
+    ]
+   },
+   "en": {
+    "name": "The Capuchin convent",
+    "title": "The convent that moved",
+    "short": [
+     "The Capuchin nuns came from Murcia in 1672 and lived in Alicante for more than three hundred and fifty years.",
+     "The last three sisters left in July 2024."
+    ],
+    "long": [
+     "The old convent stood where the Bank of Spain building is now. It was destroyed in 1931, and this one was built after the Civil War. Mass is still said here."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Valencia Plaza: El Obispado busca una congregación para las Capuchinas",
+     "url": "https://valenciaplaza.com/valenciaplaza/elobispadobuscaunanuevacongregacionparasalvarelconventodelascapuchinasdealicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "gracia",
+   "group": "houses",
+   "icon": "🗼",
+   "kind": "church",
+   "year": "1951",
+   "by": "Antonio Serrano Peral",
+   "uk": {
+    "name": "Церква Ґрасія",
+    "title": "Церква Богородиці Милосердя",
+    "short": [
+     "Тут по черзі були монастир, казарма, церква й згарище.",
+     "Теперішню церкву відкрили в грудні 1951 року."
+    ],
+    "long": [
+     "Спершу на цьому місці жили францисканці. 1836 року монастир віддали солдатам, 1859-го тут знову почали молитися, а 1936-го церкву спалили. Нову, з вежею майже сорок метрів, збудував Антоніо Серрано Пераль."
+    ],
+    "look": "Вежу добре видно здалеку. Спробуй знайти її від арени для кориди."
+   },
+   "en": {
+    "name": "The Gracia church",
+    "title": "The church of Our Lady of Grace",
+    "short": [
+     "A monastery, a barracks, a church and a burnt ruin stood here one after another.",
+     "The present church was opened in December 1951."
+    ],
+    "long": [
+     "First Franciscans lived in this place. In 1836 the monastery was given to soldiers, in 1859 people began to pray here again, and in 1936 the church was burned. Antonio Serrano Peral built the new one, with a tower of almost forty metres."
+    ],
+    "look": "The tower is easy to see from afar. Try to find it from the bullring."
+   },
+   "sources": [
+    {
+     "title": "Alicante Today: Parroquia de Nuestra Señora de Gracia",
+     "url": "https://alicantetoday.com/parroquia-de-nuestra-se%C3%B1ora-de-gracia-in-alicante-city_1575385-a.html"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "santacruz",
+   "group": "houses",
+   "icon": "⛪",
+   "kind": "church",
+   "year": "1830",
+   "uk": {
+    "name": "Каплиця Санта-Крус",
+    "title": "Каплиця над білим кварталом",
+    "short": [
+     "Маленька каплиця Санта-Крус стоїть майже над усіма дахами старого міста.",
+     "Перший храм тут освятили 1271 року на рештках мечеті, на прохання королеви Віоланти."
+    ],
+    "long": [
+     "Теперішня споруда з 1830 року. На Страсному тижні саме звідси вирушає найулюбленіша хода міста: важкі скульптури несуть крутими сходами вниз, а потім назад угору."
+    ],
+    "look": "Озирнись біля дверей: звідси видно і море, і порт, і замок."
+   },
+   "en": {
+    "name": "Santa Cruz chapel",
+    "title": "The chapel above the white quarter",
+    "short": [
+     "The little chapel of Santa Cruz stands above almost all the roofs of the old town.",
+     "The first church here was consecrated in 1271 on the remains of a mosque, at the request of queen Violant."
+    ],
+    "long": [
+     "The present building is from 1830. In Holy Week the best loved procession of the city starts right here: heavy sculptures are carried down the steep steps, and then back up."
+    ],
+    "look": "Turn round at the door: you can see the sea, the port and the castle from here."
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: Santa Cruz neighborhood",
+     "url": "https://alicanteturismo.com/en/monumentos/santa-cruz-neighborhood/"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "sangre",
+   "group": "houses",
+   "icon": "🤫",
+   "kind": "church",
+   "year": "1670",
+   "by": "Bartolomé Pons",
+   "uk": {
+    "name": "Монастир Крові",
+    "title": "Монастир Крові Христової",
+    "short": [
+     "За цими стінами триста років нашарувалося стільки, що вистачить на роман.",
+     "Єзуїти збудували церкву 1670 року, а 1767-го їх вигнали з усієї Іспанії."
+    ],
+    "long": [
+     "Потім тут жили люди з острова Табарка, яких викупили з північноафриканського полону, а згодом черниці. 1931 року монастир підпалили, але обличчя Богородиці, яку в місті звуть Маринерою, врятували з вогню.",
+     "Черниці пішли в липні 2019 року, і відтоді будинок стоїть порожній."
+    ],
+    "look": "Прислухайся: це одна з найтихіших вуличок старого міста."
+   },
+   "en": {
+    "name": "The Blood convent",
+    "title": "The convent of the Blood of Christ",
+    "short": [
+     "Enough has happened behind these walls in three hundred years for a whole novel.",
+     "The Jesuits built the church in 1670, and in 1767 they were expelled from all of Spain."
+    ],
+    "long": [
+     "Then people from the island of Tabarka, ransomed from captivity in North Africa, lived here, and later nuns. In 1931 the convent was set on fire, but the face of the Virgin whom the city calls La Marinera was saved from the flames.",
+     "The nuns left in July 2019, and the house has been empty since."
+    ],
+    "look": "Listen: this is one of the quietest little streets of the old town."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Convento de la Preciosísima Sangre de Cristo",
+     "url": "https://es.wikipedia.org/wiki/Convento_de_la_Precios%C3%ADsima_Sangre_de_Cristo_(Alicante)"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "carlton",
+   "group": "houses",
+   "icon": "🖌️",
+   "year": "1955",
+   "uk": {
+    "name": "Готель «Карлтон»",
+    "title": "Готель із картинами на стінах",
+    "short": [
+     "Стіни старого готелю «Карлтон» 1955 року розписав Мануель Баеса.",
+     "Той самий художник прикрасив і хмарочос Ґран-Соль."
+    ],
+    "long": [
+     "Його величезні картини просто неба бачить усе місто, і квитка в музей для цього не треба."
+    ],
+    "look": "Знайди розпис і порівняй його з кольоровими панно Ґран-Соля."
+   },
+   "en": {
+    "name": "The Carlton hotel",
+    "title": "A hotel with pictures on the walls",
+    "short": [
+     "Manuel Baeza painted the walls of the old Carlton hotel in 1955.",
+     "The same artist decorated the Gran Sol skyscraper."
+    ],
+    "long": [
+     "His huge pictures in the open air are seen by the whole city, and you need no museum ticket for them."
+    ],
+    "look": "Find the mural and compare it with the coloured panels of the Gran Sol."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "gransol",
+   "group": "houses",
+   "icon": "🏨",
+   "year": "1971",
+   "by": "Miguel López González",
+   "uk": {
+    "name": "Ґран-Соль",
+    "title": "Ґран-Соль",
+    "short": [
+     "Дев’яносто сім метрів, тридцять один поверх і картини на бічних стінах.",
+     "Це один із найвищих будинків міста, його закінчили 1971 року."
+    ],
+    "long": [
+     "Архітектор Мігель Лопес за дванадцять років до того оновив Еспланаду біля його підніжжя, а замолоду проєктував хрест на площі. Кольорові розписи на двох фасадах зробив Мануель Баеса.",
+     "На двадцять шостому поверсі є ресторан, звідки замок видно майже на рівні очей."
+    ],
+    "look": "Задери голову біля входу: веселка панно тягнеться до самого даху."
+   },
+   "en": {
+    "name": "Gran Sol",
+    "title": "The Gran Sol",
+    "short": [
+     "Ninety-seven metres, thirty-one floors and pictures on the side walls.",
+     "It is one of the tallest buildings in the city, finished in 1971."
+    ],
+    "long": [
+     "Twelve years earlier its architect Miguel López had renewed the Explanada at its foot. The coloured murals on two façades are by Manuel Baeza.",
+     "There is a restaurant on the twenty-sixth floor, almost at eye level with the castle."
+    ],
+    "look": "Tilt your head back at the entrance: the panel runs up to the very roof."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: Gran Sol",
+     "url": "https://en.wikipedia.org/wiki/Gran_Sol"
+    },
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cajahorros",
+   "group": "houses",
+   "icon": "🏦",
+   "year": "1923",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Ощадна каса",
+    "title": "Дім, у який влучили дві бомби",
+    "short": [
+     "Ощадну касу збудував Хуан Відаль між 1918 і 1923 роками.",
+     "Двадцять п’ятого травня 1938 року сюди влучили дві бомби."
+    ],
+    "long": [
+     "Вхід тримають кам’яні жінки, каріатиди. Їх вирізав Вісенте Баньюльс, автор Каналехаса й Аґуадори. А заснував касу ще 1877 року Елеутеріо Майсоннаве, той самий, що стоїть на площі біля власного проспекту. Тепер у будинку консерваторія."
+    ],
+    "look": "Знайди каріатид: вони терпляче тримають будинок уже понад сто років."
+   },
+   "en": {
+    "name": "The savings bank",
+    "title": "The house hit by two bombs",
+    "short": [
+     "Juan Vidal built the savings bank between 1918 and 1923.",
+     "On the twenty-fifth of May 1938 two bombs hit it."
+    ],
+    "long": [
+     "Stone women, caryatids, hold up the entrance. They were carved by Vicente Bañuls, the author of Canalejas and La Aguadora. And the bank itself was founded back in 1877 by Eleuterio Maisonnave, the same man who stands in the square by his own avenue. Now there is a music school in the building."
+    ],
+    "look": "Find the caryatids: they have been patiently holding the house for more than a hundred years."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Alicante Plaza: Los otros escenarios del bombardeo del 25 de mayo de 1938",
+     "url": "https://alicanteplaza.es/alicanteplaza/los-otros-escenarios-del-bombardeo-del-25-de-mayo-de-1938"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "bardin",
+   "group": "houses",
+   "icon": "📚",
+   "year": "1901",
+   "by": "Enrique Sánchez Sedeño",
+   "uk": {
+    "name": "Каса Бардін",
+    "title": "Каса Бардін",
+    "short": [
+     "Цей будинок 1901 року спроєктував Енріке Санчес Седеньйо, автор Каси-де-лас-Брухас.",
+     "З 2008 року тут Інститут культури імені Хуана Хіль-Альберта."
+    ],
+    "long": [
+     "Хіль-Альберт був письменником з Алькоя. Це йому належить фраза, яку в місті знають усі: «бути в Аліканте означає бути на Еспланаді». До неї звідси один квартал."
+    ],
+    "look": "Порівняй його з Касою-де-лас-Брухас: рука та сама, а настрій інший."
+   },
+   "en": {
+    "name": "Casa Bardín",
+    "title": "Casa Bardín",
+    "short": [
+     "This house of 1901 was designed by Enrique Sánchez Sedeño, the author of the Casa de las Brujas.",
+     "Since 2008 it has been the Juan Gil-Albert institute of culture."
+    ],
+    "long": [
+     "Gil-Albert was a writer from Alcoy. He is the author of a phrase everyone in the city knows: “to be in Alicante is to be on the Explanada”. It is one block from here."
+    ],
+    "look": "Compare it with the Casa de las Brujas: the hand is the same, the mood is different."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Wikipedia: Instituto Juan Gil-Albert",
+     "url": "https://es.wikipedia.org/wiki/Instituto_Alicantino_de_Cultura_Juan_Gil-Albert"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "palas",
+   "group": "houses",
+   "icon": "🎩",
+   "uk": {
+    "name": "Готель «Палас»",
+    "title": "Палац, що був готелем",
+    "short": [
+     "Наприкінці вісімнадцятого століття тут мешкали графи де Сото Амено.",
+     "Потім їхній палац став готелем «Палас», а тепер у ньому Торгова палата."
+    ],
+    "long": [
+     "Стояв він у найкращому місці: перед вікнами порт, поруч дорога до пляжу."
+    ]
+   },
+   "en": {
+    "name": "The Palas hotel",
+    "title": "A palace that was a hotel",
+    "short": [
+     "In the late eighteenth century the counts of Soto Ameno lived here.",
+     "Then their palace became the Palas hotel, and now it houses the Chamber of Commerce."
+    ],
+    "long": [
+     "It stood in the best place: the port in front of the windows, the way to the beach next to it."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "torrent",
+   "group": "houses",
+   "icon": "🌿",
+   "year": "1911",
+   "by": "Enrique Sánchez Sedeño",
+   "uk": {
+    "name": "Каса Торрент",
+    "title": "Каса Торрент",
+    "short": [
+     "1911 рік, час модернізму: архітектори тоді любили квіти, завитки й плавні лінії.",
+     "Архітектор той самий, що вигадав Касу-де-лас-Брухас, Енріке Санчес Седеньйо."
+    ],
+    "long": [
+     "Площа перед будинком раніше звалася Торрентс, а тепер носить ім’я лікаря Бальміса. Під сквером сховався бункер часів громадянської війни."
+    ],
+    "look": "Роздивись балкони й рами вікон."
+   },
+   "en": {
+    "name": "Casa Torrent",
+    "title": "Casa Torrent",
+    "short": [
+     "The year 1911, the age of Art Nouveau: architects loved flowers, scrolls and flowing lines.",
+     "The architect is the one who invented the Casa de las Brujas, Enrique Sánchez Sedeño."
+    ],
+    "long": [
+     "The square in front of the house used to be called Torrents, and now it bears the name of doctor Balmis. A shelter from the Civil War is hidden under the garden."
+    ],
+    "look": "Look at the balconies and the window frames."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "torregrosa",
+   "group": "houses",
+   "icon": "📐",
+   "year": "1928",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Дім Хуана Відаля",
+    "title": "Кутовий дім Хуана Відаля",
+    "short": [
+     "Його 1928 року спроєктував Хуан Відаль, найвідоміший архітектор Аліканте.",
+     "За три роки до того він закінчив Каса Карбонель."
+    ],
+    "long": [
+     "Відаль учився в Барселоні в Доменека-і-Монтанера й був знайомий із Гауді. Вдома він збудував ледь не пів центру: палац провінції, лікарню, у якій тепер музей MARQ, ощадну касу, кінотеатр «Сентраль» на Рамблі."
+    ],
+    "look": "Після цієї історії пошукай Відаля самостійно: його будинки майже завжди найошатніші в кварталі."
+   },
+   "en": {
+    "name": "A Juan Vidal house",
+    "title": "A corner house by Juan Vidal",
+    "short": [
+     "Juan Vidal, the best known architect of Alicante, designed it in 1928.",
+     "Three years earlier he had finished Casa Carbonell."
+    ],
+    "long": [
+     "Vidal studied in Barcelona under Domènech i Montaner and knew Gaudí. At home he built almost half of the centre: the palace of the province, the hospital that is now the MARQ museum, the savings bank, the Central cinema on the Rambla."
+    ],
+    "look": "After this story look for Vidal yourself: his houses are almost always the smartest in the block."
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Alicante Plaza: El extraordinario legado de Juan Vidal Ramos",
+     "url": "https://alicanteplaza.es/alicanteplaza/el-extraordinario-legado-de-juan-vidal-ramos"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "casasocorro",
+   "group": "houses",
+   "icon": "🚑",
+   "year": "1927",
+   "by": "Juan Vidal",
+   "uk": {
+    "name": "Каса-де-Сокорро",
+    "title": "Будинок допомоги",
+    "short": [
+     "Шостого січня 1927 року тут відкрили Каса-де-Сокорро, будинок першої допомоги.",
+     "Лікували всіх і безплатно."
+    ],
+    "long": [
+     "Лікарі звідси ходили на виклики додому, робили щеплення й доглядали покинутих дітей. А споруду придумав Хуан Відаль: гарну й тоді, коли ти просто зламав руку."
+    ]
+   },
+   "en": {
+    "name": "Casa de Socorro",
+    "title": "The house of help",
+    "short": [
+     "On the sixth of January 1927 the Casa de Socorro, a first-aid house, was opened here.",
+     "Everybody was treated, and for free."
+    ],
+    "long": [
+     "Doctors went out on calls from here, gave vaccinations and looked after abandoned children. Juan Vidal designed the building."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Edificios emblemáticos",
+     "url": "https://alicanteplaza.es/alicanteplaza/emblematicos"
+    },
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "casino",
+   "group": "houses",
+   "icon": "♠️",
+   "uk": {
+    "name": "Королівське казино",
+    "title": "Королівське казино",
+    "short": [
+     "Тут не рулетка: це клуб, де місто читало газети, танцювало й сперечалося.",
+     "Йому вже понад сто вісімдесят років."
+    ],
+    "long": [
+     "Повна назва Реаль Лісео Касіно. 1983 року після ремонту його відкривала королівська родина. Адреса відповідна: Еспланада, шістнадцять, із балконами просто на пальми."
+    ],
+    "look": "Глянь на вікна другого поверху: звідти найкраще видно хвилі мозаїки."
+   },
+   "en": {
+    "name": "Real Liceo Casino",
+    "title": "The Royal Casino",
+    "short": [
+     "It is not about roulette: this is a club where the city read newspapers, danced and argued.",
+     "It is more than a hundred and eighty years old."
+    ],
+    "long": [
+     "The full name is Real Liceo Casino. In 1983, after repairs, it was opened by the royal family. The address suits it: Explanada, number sixteen, with balconies right over the palms."
+    ],
+    "look": "Look at the windows of the first floor: the waves of the mosaic are best seen from there."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: El Real Liceo Casino",
+     "url": "https://alicanteplaza.es/alicanteplaza/la-gastronomia-hara-juego-en-el-real-casino-liceo-de-alicante"
+    },
+    {
+     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "busstation",
+   "group": "houses",
+   "icon": "🚌",
+   "uk": {
+    "name": "Стара автостанція",
+    "title": "Стара автостанція",
+    "short": [
+     "Шістдесят чотири роки звідси автобуси розвозили людей по всій провінції.",
+     "А над головами пасажирів висіли картини."
+    ],
+    "long": [
+     "У залі й досі збереглися розписи Гастона Кастельйо: Аліканте, його села й люди.",
+     "Тепер тут Еспасіо Сенека: концерти, виставки й ярмарки. А під площею поруч є сховище часів громадянської війни."
+    ]
+   },
+   "en": {
+    "name": "The old bus station",
+    "title": "The old bus station",
+    "short": [
+     "For sixty-four years buses took people from here all over the province.",
+     "And pictures hung above the heads of the passengers."
+    ],
+    "long": [
+     "The murals by Gastón Castelló are still in the hall: Alicante, its villages and its people.",
+     "Now it is the Espacio Séneca: concerts, exhibitions and fairs. And under the square next to it there is a shelter from the Civil War."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: El Edificio Séneca",
+     "url": "https://www.alicante.es/es/noticias/edificio-seneca-se-convierte-espacio-celebracion-eventos-alicante"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cigarreras",
+   "group": "houses",
+   "icon": "🚬",
+   "year": "1801",
+   "uk": {
+    "name": "Фабрика сигарниць",
+    "title": "Фабрика, де керували жінки",
+    "short": [
+     "1884 року на цій тютюновій фабриці працювало понад шість тисяч жінок.",
+     "Сигарниці заробляли самі, мали свою профспілку й нікого не боялися."
+    ],
+    "long": [
+     "Малюків приносили з собою в плетених колисках. 1844 року тут спалахнула страшна пожежа, а в цехах були тисячі людей, і сусіди бігли їх рятувати. 1908-го робітниці зламали нові машини, що забирали в них роботу, і відвезли їх назад у порт.",
+     "Фабрика закрилася 2009 року. Тепер у цих стінах музика, виставки й театр."
+    ],
+    "look": "Пройди вздовж стін: цілий квартал був однією фабрикою."
+   },
+   "en": {
+    "name": "Las Cigarreras",
+    "title": "The factory where women were in charge",
+    "short": [
+     "In 1884 more than six thousand women worked in this tobacco factory.",
+     "The cigar makers earned their own money, had their own union and were afraid of nobody."
+    ],
+    "long": [
+     "They brought their babies along in wicker cradles. In 1844 a terrible fire broke out while thousands of people were in the workshops, and the neighbours ran to save them. In 1908 the workers broke the new machines that were taking their jobs, and carted them back to the port.",
+     "The factory closed in 2009. Now there is music, exhibitions and theatre within these walls."
+    ],
+    "look": "Walk along the walls: the whole block was one factory."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Lo que nadie le ha contado de la Fábrica",
+     "url": "https://alicanteplaza.es/lo-que-nadie-le-ha-contado-de-la-fabrica"
+    },
+    {
+     "title": "Wikipedia: Las Cigarreras",
+     "url": "https://es.wikipedia.org/wiki/Las_Cigarreras_(Alicante)"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "archivo",
+   "group": "houses",
+   "icon": "🗄️",
+   "uk": {
+    "name": "Палац Майсоннаве",
+    "title": "Пам’ять міста",
+    "short": [
+     "У цьому палаці живуть старі карти, листи й фотографії Аліканте.",
+     "Палац Майсоннаве збудували приблизно триста років тому, а міський архів тут із дев’яностих."
+    ],
+    "long": [
+     "Над входом висить герб, але порожній: на ньому квіти й маска, а родинного знака немає. Під сусіднім рогом археологи знайшли давній цвинтар шостого й сьомого століть."
+    ],
+    "look": "Знайди порожній герб над аркою."
+   },
+   "en": {
+    "name": "Maisonnave Palace",
+    "title": "The memory of the city",
+    "short": [
+     "Old maps, letters and photographs of Alicante live in this palace.",
+     "The Maisonnave palace was built about three hundred years ago, and the city archive moved in in the nineteen-nineties."
+    ],
+    "long": [
+     "There is a coat of arms above the entrance, but it is blank: flowers and a mask, and no family sign. Under the next corner archaeologists found an old cemetery of the sixth and seventh centuries."
+    ],
+    "look": "Find the blank coat of arms above the arch."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Palacio Maisonnave. Archivo Municipal",
+     "url": "https://www.alicante.es/es/patrimonio-cultural/palacio-maisonnave-archivo-municipal"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "fogueresmuseum",
+   "group": "houses",
+   "icon": "🔥",
+   "uk": {
+    "name": "Музей Хогерас",
+    "title": "Музей урятованих ляльок",
+    "short": [
+     "Наприкінці червня Аліканте палить велетенські скульптури просто на перехрестях.",
+     "А тут живуть ті ляльки, які люди проголосували врятувати."
+    ],
+    "long": [
+     "Свято Хогерас існує з 1928 року. За кілька місяців художники будують цілі вежі з ляльок, щоб у ніч на двадцять п’яте червня вони згоріли за кілька хвилин. Кожного року глядачі обирають одну, яку вогонь не чіпає. Її називають «помилуваною»."
+    ]
+   },
+   "en": {
+    "name": "Fogueres museum",
+    "title": "The museum of the saved puppets",
+    "short": [
+     "At the end of June Alicante burns giant sculptures right at its crossroads.",
+     "And here live the puppets that people voted to save."
+    ],
+    "long": [
+     "The Hogueras festival has existed since 1928. Artists spend months building whole towers of puppets, only for them to burn in minutes. Every year the public chooses figures that the fire will not touch. They are called “pardoned”."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: Fogueres Museum",
+     "url": "https://alicanteturismo.com/en/museos/fogueres-museum/"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Museu de Fogueres",
+     "url": "https://www.alicante.es/es/equipamientos/museu-fogueres"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "oceanrace",
+   "group": "houses",
+   "icon": "⛵",
+   "uk": {
+    "name": "Музей Ocean Race",
+    "title": "Звідси починається навколосвітня гонка",
+    "short": [
+     "З 2008 року перегони яхт навколо світу стартують саме в Аліканте.",
+     "У цьому музеї можна зайти на борт яхти «Малама», яка перемогла 2023 року."
+    ],
+    "long": [
+     "Екіпажі проходять океани й живуть тижнями на човні, де майже немає де спати. Тут можна й самому стати за кермо на тренажері. А ще є «Бразил один», яхта з гонки 2005 року."
+    ]
+   },
+   "en": {
+    "name": "Ocean Race museum",
+    "title": "A race around the world starts here",
+    "short": [
+     "Since 2008 the round-the-world yacht race has started right in Alicante.",
+     "In this museum you can go on board the Malama, the yacht that won in 2023."
+    ],
+    "long": [
+     "Crews cross the oceans and live for weeks on a boat with hardly any room to sleep. Here you can take the wheel yourself on a simulator. And there is Brasil 1, a yacht from the 2005 race."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: The Ocean Race Museum",
+     "url": "https://alicanteturismo.com/en/museos/the-ocean-race-museum/"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "amerigo",
+   "group": "houses",
+   "icon": "🛎️",
+   "year": "XVI",
+   "uk": {
+    "name": "Готель «Амеріго»",
+    "title": "Готель у монастирі",
+    "short": [
+     "Колись тут жили домініканські ченці, а тепер туристи з валізами.",
+     "Монастир шістнадцятого століття перетворили на готель «Амеріго»."
+    ],
+    "long": [
+     "Товсті стіни залишили, а кімнати зробили сучасними. Таких перетворень у старому місті чимало: монастир тут легко стає готелем, палац архівом, а зерновий склад музеєм."
+    ]
+   },
+   "en": {
+    "name": "The Amérigo hotel",
+    "title": "A hotel in a monastery",
+    "short": [
+     "Dominican friars used to live here, and now tourists with suitcases do.",
+     "The sixteenth-century monastery was turned into the Amérigo hotel."
+    ],
+    "long": [
+     "The thick walls stayed, and the rooms became modern. There are many changes like this in the old town: a monastery easily becomes a hotel, a palace an archive, and a granary a museum."
+    ]
+   },
+   "sources": [
+    {
+     "title": "World Travel Guide: Hospes Amérigo",
+     "url": "https://www.worldtravelguide.net/?p=17293"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "may25",
+   "group": "war",
+   "icon": "🕊️",
+   "kind": "statue",
+   "year": "1938",
+   "uk": {
+    "name": "25 травня 1938 року",
+    "title": "Двадцять п’яте травня 1938 року",
+    "short": [
+     "Того ранку на ринку було повно людей, бо привезли рибу.",
+     "Італійські літаки, союзники Франко, скинули бомби на місто, і загинуло понад триста цивільних."
+    ],
+    "long": [
+     "Поранених було близько тисячі. Бомби впали не лише на ринок: дві влучили в ощадну касу на вулиці Сан-Фернандо, інші на сусідні вулиці й редакцію газети.",
+     "Площу за ринком назвали на честь цього дня, а саме бомбардування надовго лишилося темою, про яку в місті говорили пошепки. На ринку й досі зберігають сирену повітряної тривоги та годинник, який показує приблизний час нальоту."
+    ],
+    "look": "Уночі пам’ятний знак світиться в бруківці. Постій тут хвилину тихо."
+   },
+   "en": {
+    "name": "25 May 1938",
+    "title": "The twenty-fifth of May 1938",
+    "short": [
+     "That morning the market was full of people, because fish had come in.",
+     "Italian planes, allies of Franco, dropped bombs on the city, and more than three hundred civilians were killed."
+    ],
+    "long": [
+     "About a thousand people were wounded. The bombs did not fall on the market alone: two hit the savings bank in San Fernando street, others the nearby streets and a newspaper office.",
+     "The square behind the market was named after that day. The market still keeps the air-raid siren and a clock that shows the approximate time of the attack."
+    ],
+    "look": "Stand here quietly for a minute."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Los otros escenarios del bombardeo del 25 de mayo de 1938",
+     "url": "https://alicanteplaza.es/alicanteplaza/los-otros-escenarios-del-bombardeo-del-25-de-mayo-de-1938"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "stanbrook",
+   "group": "war",
+   "icon": "🚢",
+   "kind": "statue",
+   "year": "1939",
+   "by": "Luis Gámez Lomeña",
+   "uk": {
+    "name": "Капітан Діксон",
+    "title": "Капітан «Стенбрука»",
+    "short": [
+     "Капітанові Арчибальду Діксону наказали забрати з Аліканте апельсини, тютюн і шафран.",
+     "А він забрав людей: понад дві тисячі шістсот біженців на одному вантажному судні."
+    ],
+    "long": [
+     "Це була ніч на двадцять дев’яте березня 1939 року, останні дні громадянської війни. «Стенбрук» вийшов у море так перевантажений, що люди стояли на палубі впритул, і довіз усіх до Орана в Алжирі.",
+     "У листопаді того самого року, вже під час Другої світової, судно потопив німецький підводний човен. Капітан Діксон і весь його екіпаж загинули.",
+     "Погруддя на набережній відкрили тридцятого березня 2014 року."
+    ],
+    "look": "Поглянь від погруддя на порт: із цих причалів відходив останній великий корабель із біженцями."
+   },
+   "en": {
+    "name": "Captain Dickson",
+    "title": "The captain of the Stanbrook",
+    "short": [
+     "Captain Archibald Dickson had orders to take oranges, tobacco and saffron from Alicante.",
+     "He took people instead: more than two thousand six hundred refugees on one cargo ship."
+    ],
+    "long": [
+     "It was the night before the twenty-ninth of March 1939, the last days of the Civil War. The Stanbrook put to sea so overloaded that people stood packed on the deck, and she brought them all to Oran in Algeria.",
+     "In November of the same year, already in the Second World War, a German submarine sank the ship. Captain Dickson and his whole crew were lost.",
+     "The bust on the seafront was unveiled on 30 March 2014."
+    ],
+    "look": "Look from the bust at the port: the last big ship with refugees left from these quays."
+   },
+   "sources": [
+    {
+     "title": "Wikipedia: SS Stanbrook",
+     "url": "https://en.wikipedia.org/wiki/SS_Stanbrook"
+    },
+    {
+     "title": "Atlas Obscura: Archibald Dickson Memorial",
+     "url": "https://www.atlasobscura.com/places/archibald-dixon-memorial"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "piedsnoirs",
+   "group": "war",
+   "icon": "🧳",
+   "kind": "statue",
+   "year": "2014",
+   "by": "Toni Marí Sart",
+   "uk": {
+    "name": "«Дякуємо, Аліканте»",
+    "title": "«Дякуємо, Аліканте»",
+    "short": [
+     "Один чоловік приїхав із двома валізами, другий уже розкриває йому обійми.",
+     "Так місто згадує літо 1962 року, коли з Алжиру тікали тисячі людей."
+    ],
+    "long": [
+     "Вони мали французькі паспорти, але в багатьох дідусі були іспанцями. Із квітня по серпень до Іспанії переїхало близько п’ятдесяти тисяч таких родин і одинаків, і сімдесят відсотків зійшли на берег саме в Аліканте.",
+     "Пам’ятник заввишки два метри тридцять відкрили в жовтні 2014 року. Його подарували ті, кого місто колись прийняло."
+    ],
+    "look": "Між двома фігурами є кілька кроків порожнечі. Стань посередині: це і є дорога, яку вони подолали."
+   },
+   "en": {
+    "name": "“Thank you, Alicante”",
+    "title": "“Thank you, Alicante”",
+    "short": [
+     "One man has just arrived with two suitcases, the other is already opening his arms to him.",
+     "This is how the city remembers the summer of 1962, when thousands of people fled from Algeria."
+    ],
+    "long": [
+     "They had French passports, but many of their grandparents were Spanish. From April to August about fifty thousand of them moved to Spain, and seventy per cent landed right here in Alicante.",
+     "The monument, two metres thirty high, was unveiled in October 2014."
+    ],
+    "look": "There are a few steps of empty space between the two figures. Stand in the middle: that is the way they had to come."
+   },
+   "sources": [
+    {
+     "title": "University of Stirling: Pieds-noirs memorials",
+     "url": "https://pieds-noirs.stir.ac.uk/?p=2663"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "heroes",
+   "group": "war",
+   "icon": "⚔️",
+   "kind": "statue",
+   "uk": {
+    "name": "Герої 1812 року",
+    "title": "Герої війни з Наполеоном",
+    "short": [
+     "У січні 1812 року французький генерал Монбрен підійшов до міста й запропонував йому здатися.",
+     "Губернатор Антоніо де ла Крус відповів гарматним залпом."
+    ],
+    "long": [
+     "Шістнадцятого січня Монбрен відступив. Аліканте й Кадіс належать до небагатьох великих міст Іспанії, яких Наполеон так і не взяв.",
+     "Замок Сан-Фернандо на цьому пагорбі добудували якраз тоді, але стріляти йому не довелося."
+    ],
+    "look": "Звідси видно обидва замки одразу. Знайди Санта-Барбару на горі навпроти."
+   },
+   "en": {
+    "name": "The heroes of 1812",
+    "title": "Heroes of the war against Napoleon",
+    "short": [
+     "In January 1812 the French general Montbrun came up to the city and asked it to surrender.",
+     "Governor Antonio de la Cruz answered with a salvo of artillery."
+    ],
+    "long": [
+     "On the sixteenth of January Montbrun withdrew. Alicante and Cádiz are among the few large cities of Spain that Napoleon never took.",
+     "San Fernando castle on this hill was finished just then, but it never had to fire."
+    ],
+    "look": "You can see both castles from here. Find Santa Bárbara on the mountain opposite."
+   },
+   "sources": [
+    {
+     "title": "Alicante Plaza: Alicante (y Cádiz) únicas ciudades españolas no conquistadas por Napoleón",
+     "url": "https://alicanteplaza.es/alicanteplaza/alicante-y-cadiz-unicas-ciudades-espanolas-no-conquistadas-por-napoleon"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: sendero del Tossal",
+     "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/sendero-tossal-web.pdf"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "cross",
+   "group": "war",
+   "icon": "✝️",
+   "kind": "statue",
+   "year": "1939",
+   "by": "Miguel López, Miguel Abad Miró",
+   "uk": {
+    "name": "Хрест полеглих",
+    "title": "Хрест полеглих",
+    "short": [
+     "Цей бетонний хрест заввишки дев’ять з половиною метрів з’явився 1939 року, щойно закінчилася громадянська війна.",
+     "Такі хрести тоді ставили по всій Іспанії: на честь полеглих із боку переможців."
+    ],
+    "long": [
+     "Проєктували його архітектори Мігель Лопес і Мігель Абад Міро. Пізніше Лопес разом із колегою оновив Еспланаду, яку знає весь світ.",
+     "У тіні хреста тепер стоїть Елеутеріо Майсоннаве, республіканський мер і міністр. Дві різні Іспанії опинилися поруч на одній площі."
+    ]
+   },
+   "en": {
+    "name": "The Cross of the Fallen",
+    "title": "The Cross of the Fallen",
+    "short": [
+     "This concrete cross, nine and a half metres high, appeared in 1939, as soon as the Civil War was over.",
+     "Crosses like this were put up all over Spain then, for the fallen on the winning side."
+    ],
+    "long": [
+     "It was designed by the architects Miguel López and Miguel Abad Miró. Later López and a colleague renewed the Explanada that the whole world knows.",
+     "Eleuterio Maisonnave, a republican mayor and minister, now stands in the shadow of the cross. Two different Spains ended up side by side in one square."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Каталог охорони міста, картка C265",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
+    },
+    {
+     "title": "Alicante Plaza: Maisonnave, a la sombra de la cruz",
+     "url": "https://alicanteplaza.es/alicanteplaza/maisonnave-a-la-sombra-de-la-cruz"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "seneca",
+   "group": "war",
+   "icon": "🚨",
+   "kind": "square",
+   "year": "1937",
+   "uk": {
+    "name": "Сховище Сенека",
+    "title": "Сховище Сенека",
+    "short": [
+     "Під цією площею є сховище, у якому люди ховалися від бомб.",
+     "За роки громадянської війни на Аліканте налітали сімдесят один раз."
+    ],
+    "long": [
+     "Влітку 1938 року місто мало п’ятдесят п’ять сховищ на тридцять вісім тисяч людей і планувало ще тридцять сім. Сховище на площі Сенеки, номер тридцять один у списку, згадують уже в документі від березня 1937 року.",
+     "2015 року його відкрили для відвідувачів: можна спуститися сходами й посидіти на тих самих лавках."
+    ],
+    "look": "Входи до сховищ маленькі й непомітні. Уяви, що сюди треба встигнути за кілька хвилин після сирени."
+   },
+   "en": {
+    "name": "The Séneca shelter",
+    "title": "The Séneca shelter",
+    "short": [
+     "Under this square there is a shelter where people hid from the bombs.",
+     "During the Civil War Alicante was raided seventy-one times."
+    ],
+    "long": [
+     "In the summer of 1938 the city had fifty-five shelters for thirty-eight thousand people and planned thirty-seven more. The one in Séneca square, number thirty-one on the list, is mentioned in a document as early as March 1937.",
+     "It was opened to visitors in 2015: you can go down the stairs into it."
+    ],
+    "look": "The entrances to the shelters are small and easy to miss. Imagine having a few minutes to get here after the siren."
+   },
+   "sources": [
+    {
+     "title": "Lozano, Lumbreras: refugios antiaéreos de Alicante, Lucentum 2015",
+     "url": "https://doaj.org/article/b250c8a329d44b87b5bce65f4ab0a85c"
+    },
+    {
+     "title": "Vozpópuli: los refugios de Alicante",
+     "url": "https://www.vozpopuli.com/actualidad/en-1937-alicante-obligo-a-construir-refugios-antiaereos-en-los-nuevos-edificios-un-ano-despues-ya-habia-55-para-mas-de-38000-personas-y-hoy-los-de-las-plazas-seneca-y-balmis-se-visitan-con-guia.html"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "refbalmis",
+   "group": "war",
+   "icon": "🔦",
+   "kind": "square",
+   "uk": {
+    "name": "Сховище Бальміс",
+    "title": "Сховище Бальміс",
+    "short": [
+     "Під площею лікаря Бальміса сховалися шість кімнат і сто дев’яносто вісім квадратних метрів темряви.",
+     "Це сховище номер сорок шість громадянської війни."
+    ],
+    "long": [
+     "Стіни в ньому товсті, а коридори ламані: так вибухова хвиля не проходила наскрізь. Нагорі тепер спокійний сквер, а відвідувати сховище можна з екскурсією з 2015 року."
+    ],
+    "look": "Знайди в сквері погруддя самого Бальміса: у нього теж є історія, дуже зворушлива."
+   },
+   "en": {
+    "name": "The Balmis shelter",
+    "title": "The Balmis shelter",
+    "short": [
+     "Six rooms and a hundred and ninety-eight square metres of darkness are hidden under the square of doctor Balmis.",
+     "This is shelter number forty-six of the Civil War."
+    ],
+    "long": [
+     "Above it there is a quiet garden now, and since 2015 the shelter can be visited with a guide."
+    ],
+    "look": "Find the bust of Balmis himself in the garden: he has a story too, and a very moving one."
+   },
+   "sources": [
+    {
+     "title": "Lozano, Lumbreras: refugios antiaéreos de Alicante, Lucentum 2015",
+     "url": "https://doaj.org/article/b250c8a329d44b87b5bce65f4ab0a85c"
+    },
+    {
+     "title": "Vozpópuli: los refugios de Alicante",
+     "url": "https://www.vozpopuli.com/actualidad/en-1937-alicante-obligo-a-construir-refugios-antiaereos-en-los-nuevos-edificios-un-ano-despues-ya-habia-55-para-mas-de-38000-personas-y-hoy-los-de-las-plazas-seneca-y-balmis-se-visitan-con-guia.html"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "refcentre",
+   "group": "war",
+   "icon": "🎧",
+   "kind": "house",
+   "uk": {
+    "name": "Центр сховищ",
+    "title": "Центр історії сховищ",
+    "short": [
+     "У цій старій машинній залі розповідають, як місто жило під бомбами.",
+     "Звідси починаються екскурсії до сховищ Сенека й Бальміс."
+    ],
+    "long": [
+     "Громадянська війна тривала з 1936 до 1939 року, і Аліканте лишалося республіканським майже до її останнього дня. Порт і вокзал були цілями для авіації, тому сховища копали просто під площами."
+    ]
+   },
+   "en": {
+    "name": "The shelters centre",
+    "title": "The shelters centre",
+    "short": [
+     "This old engine house tells how the city lived under the bombs.",
+     "Tours of the Séneca and Balmis shelters start here."
+    ],
+    "long": [
+     "The Civil War lasted from 1936 to 1939, and Alicante stayed republican almost to its last day. The port and the station were targets for the planes, so shelters were dug right under the squares."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Lozano, Lumbreras: refugios antiaéreos de Alicante, Lucentum 2015",
+     "url": "https://doaj.org/article/b250c8a329d44b87b5bce65f4ab0a85c"
+    },
+    {
+     "title": "Vozpópuli: los refugios de Alicante",
+     "url": "https://www.vozpopuli.com/actualidad/en-1937-alicante-obligo-a-construir-refugios-antiaereos-en-los-nuevos-edificios-un-ano-despues-ya-habia-55-para-mas-de-38000-personas-y-hoy-los-de-las-plazas-seneca-y-balmis-se-visitan-con-guia.html"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  }
+ ]
+}

@@ -31,7 +31,7 @@ const CSS = /* css */ `
 `;
 const capture = (el, id) => { try { el.setPointerCapture(id); } catch { /* the pointer ended meanwhile */ } };
 
-export function createFootUi({ isPhone, touch, onAct, onDrag, buzz }) {
+export function createFootUi({ isPhone, touch, onAct, onDrag, onTap = () => {}, buzz }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const mk = (cls, parent, tag = 'div') => { const e = document.createElement(tag); e.className = cls; parent.appendChild(e); return e; };
   const look = mk('ft-look' + (isPhone ? '' : ' pc'), document.body), root = mk('ft-root' + (isPhone ? ' phone' : ''), document.body);
@@ -48,10 +48,10 @@ export function createFootUi({ isPhone, touch, onAct, onDrag, buzz }) {
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) zone.addEventListener(ev, (e) => { if (e.pointerId === sid) home(); });
 
   // the view
-  let lid = null, lx = 0, ly = 0;
-  look.addEventListener('pointerdown', (e) => { if (lid !== null) return; capture(look, e.pointerId); lid = e.pointerId; lx = e.clientX; ly = e.clientY; });
-  look.addEventListener('pointermove', (e) => { if (e.pointerId !== lid) return; onDrag(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY; });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) look.addEventListener(ev, (e) => { if (e.pointerId === lid) lid = null; });
+  let lid = null, lx = 0, ly = 0, lt = 0, lm = 0;
+  look.addEventListener('pointerdown', (e) => { if (lid !== null) return; capture(look, e.pointerId); lid = e.pointerId; lx = e.clientX; ly = e.clientY; lt = performance.now(); lm = 0; });
+  look.addEventListener('pointermove', (e) => { if (e.pointerId !== lid) return; const dx = e.clientX - lx, dy = e.clientY - ly; lm += Math.abs(dx) + Math.abs(dy); onDrag(dx, dy); lx = e.clientX; ly = e.clientY; });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) look.addEventListener(ev, (e) => { if (e.pointerId !== lid) return; lid = null; if (ev === 'pointerup' && lm < 12 && performance.now() - lt < 300) onTap(e.clientX, e.clientY); });   // a short touch: a monument, a house, an altar
 
   // the buttons
   const btn = (cls, sign, key) => {

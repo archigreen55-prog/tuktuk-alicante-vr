@@ -1,7 +1,10 @@
 // The full description of a place (0.20.2, "Read more" on the card of a stop of the Real tour): the photo with its author and licence, the short and the
 // long text of TukTuk OS, the guests' questions and the sources. The game stands still while it is open (like the full map). Close: the button, a tap
 // beside the card, Esc, or the Back button of the phone. Texts come in the language of the interface (main.js localizedSpec).
+// 0.56.0: the same card for every story of the town (src/game/storyBook.js): it can be read aloud with the sentence marked, has what to look for and the
+// legend apart from the facts, and leads to the neighbours of its group and to the map.
 import { t } from '../i18n.js';
+import { sentences } from '../game/stories.js';
 
 const CSS = /* css */ `
 .pd-layer { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
@@ -19,8 +22,13 @@ const CSS = /* css */ `
 .pd-text details { margin: 0 0 6px; background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 8px 10px; font-size: 14.5px; line-height: 1.4; }
 .pd-text summary { cursor: pointer; font-weight: 700; color: #ffd166; } .pd-text details p { margin: 6px 0 0; }
 .pd-text ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; } .pd-text li a { color: #9fd3ff; word-break: break-word; }
+.pd-text p.sub { margin: 1px 0 0; font-size: 13px; line-height: 1.3; color: #9fb3c8; } .pd-name { flex: 1; min-width: 0; } .pd-sign { flex: none; width: 46px; height: 46px; box-sizing: border-box; display: grid; place-items: center; border-radius: 50%; background: #fffaf0; border: 3px solid #ffd166; font-size: 24px; line-height: 1; }
+.pd-card.plain { width: min(94vw, 720px); } .pd-card.plain .pd-photo { display: none; } .pd-text span.now { background: rgba(255, 209, 102, .3); border-radius: 4px; box-shadow: 0 0 0 3px rgba(255, 209, 102, .3); }
+.pd-box { margin: 4px 0 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, .07); border-left: 4px solid #7cc4ff; } .pd-box.legend { border-left-color: #c99bff; } .pd-text .pd-box b { display: block; margin-bottom: 2px; font-size: 13px; color: #9fd3ff; } .pd-text .pd-box.legend b { color: #d9bdff; } .pd-text .pd-box p { margin: 0; }
+.pd-hear { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 2px solid #ffd166; border-radius: 12px; background: none; color: #ffd166; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+.pd-foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; } .pd-foot button { flex: 1 1 30%; min-width: 0; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .3); background: none; color: #fff; font: 700 14px/1.15 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; overflow: hidden; text-overflow: ellipsis; }
 .pd-close { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: #ffd166; color: #222; cursor: pointer; touch-action: manipulation; }
-@media (max-height: 460px) and (orientation: landscape) { .pd-card { padding: 10px 12px; gap: 12px; } .pd-photo { flex-basis: 34%; } .pd-text h2 { font-size: 18px; } .pd-text p { font-size: 14px; margin-bottom: 7px; } .pd-close { min-height: 40px; padding: 6px 12px; } }
+@media (max-height: 460px) and (orientation: landscape) { .pd-card { padding: 10px 12px; gap: 12px; } .pd-photo { flex-basis: 34%; } .pd-text h2 { font-size: 18px; } .pd-text p { font-size: 14px; margin-bottom: 7px; } .pd-close, .pd-hear { min-height: 40px; padding: 6px 12px; } }
 @media (orientation: portrait) { .pd-card { flex-direction: column; overflow-y: auto; } .pd-photo { flex-basis: auto; align-self: stretch; } .pd-text { overflow: visible; max-height: none; } }
 .pd-flash { position: fixed; inset: 0; z-index: 69; background: #fff; opacity: 0; pointer-events: none; }
 .pd-flash.on { animation: pdflash .32s ease-out; } @keyframes pdflash { 0% { opacity: .75; } 100% { opacity: 0; } }
@@ -37,23 +45,29 @@ export function photoCreditHtml(photo) {
 export const photoCreditText = (photo) => (photo && photo.credit && photo.credit.author ? t('place.photoBy', { a: photo.credit.author, l: photo.credit.license }) : '');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function createPlaceDetail({ setPaused }) {
+// book(): the story book, or null while it loads; onMap(x, z): shows a point on the full map
+export function createPlaceDetail({ setPaused, book = () => null, onMap = null }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const layer = el('div', 'pd-layer', null, document.body), card = el('div', 'pd-card', null, layer);
   const flashEl = el('div', 'pd-flash', null, document.body);
   const closeBtn = document.createElement('button'); closeBtn.className = 'pd-close'; closeBtn.id = 'placeClose';
+  const hear = document.createElement('button'); hear.className = 'pd-hear'; hear.id = 'placeHear'; let spans = [];
   const photoBox = el('div', 'pd-photo', null, card), text = el('div', 'pd-text', null, card);
   let open = false, pushed = false, ignorePop = false;
 
+  // a paragraph by sentences: the one that is being read is marked
+  const say = (cls, body, parent) => { const p = el('p', cls, null, parent); for (const q of sentences(body)) { spans.push(el('span', null, q, p)); p.append(' '); } return p; };
   function fill(pl) {
+    const B = book(), story = B && pl.story ? pl.story : null; spans = [];
     closeBtn.textContent = t('place.close');
     photoBox.textContent = ''; text.textContent = '';
-    const ph = pl.photo, img = el('img', ph ? '' : 'icon', null, photoBox); img.alt = (ph && ph.alt) || pl.title; img.decoding = 'async';
+    const ph = pl.photo, img = el('img', ph ? '' : 'icon', null, photoBox); img.alt = (ph && ph.alt) || pl.title; img.decoding = 'async'; card.classList.toggle('plain', !ph && !pl.icon);
     if (ph) img.src = ph.src; else if (pl.icon) img.src = pl.icon; else img.style.display = 'none';
     if (ph) { const cr = el('div', 'pd-credit', null, photoBox); cr.innerHTML = photoCreditHtml(ph); }
-    const head = el('div', 'pd-head', null, text); el('h2', null, pl.title, head); head.appendChild(closeBtn);
-    if (pl.fact) el('p', 'short', pl.fact, text);
-    for (const para of pl.long || []) el('p', null, para, text);
+    const head = el('div', 'pd-head', null, text); if (story && !ph && !pl.icon) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); if (pl.sub) el('p', 'sub', pl.sub, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
+    if (pl.fact) say('short', pl.fact, text);
+    for (const para of pl.long || []) say(null, para, text);
+    for (const [k, v] of [['look', pl.look], ['legend', pl.legend]]) if (v) { const d = el('div', `pd-box ${k}`, null, text); el('b', null, t('sto.' + k), d); say(null, v, d); }
     if (pl.questions && pl.questions.length) {
       el('h3', null, t('place.questions'), text);
       for (const q of pl.questions) { const d = el('details', null, null, text); el('summary', null, q.q, d); el('p', null, q.a, d); }
@@ -63,8 +77,18 @@ export function createPlaceDetail({ setPaused }) {
       const ul = el('ul', null, null, text);
       for (const s of pl.sources) { const li = el('li', null, null, ul), a = el('a', null, s.title || s.url, li); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; }
     }
-    text.scrollTop = 0;
+    if (story) {
+      const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.title}` : `${q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
+      to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t('sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1]); }); } to(B.step(pl.id, 1), 1);
+    }
+    voice(); text.scrollTop = 0;
   }
+  // the button and the marked sentence follow the narrator
+  function voice() {
+    const B = book(), s = B && B.talker.state, on = !!s && api.place && s.id === api.place.id; hear.textContent = on && !s.paused ? `❚❚ ${t('sto.pause')}` : `🔊 ${t(on ? 'sto.go' : 'sto.listen')}`;
+    const line = on ? s.lines[s.line] : null; let hit = null; for (const e of spans) { const now = !!line && !hit && e.textContent === line; e.classList.toggle('now', now); if (now) hit = e; } if (hit && open) hit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  hear.addEventListener('click', () => { const B = book(); if (!B || !api.place) return; const s = B.talker.state; if (s && s.id === api.place.id) { if (s.paused) B.talker.resume(); else B.talker.pause(); } else B.listen(api.place.id, 'all'); });
   function doClose(fromPop) {
     if (!open) return;
     open = false; layer.classList.remove('open'); setPaused(false);
@@ -80,7 +104,9 @@ export function createPlaceDetail({ setPaused }) {
   addEventListener('keydown', (e) => { if (open && e.code === 'Escape') { doClose(false); e.preventDefault(); } });
   addEventListener('tuktuk-lang', () => { if (open && api.place) fill(api.place); });
   const api = {
-    place: null,
+    place: null, voice,
+    // another text in the open card
+    show(pl) { if (!pl) return; if (!open) { api.open(pl); return; } api.place = pl; fill(pl); const B = book(); if (B) B.seen(pl.id); },
     open(pl) {
       if (open || !pl) return;
       api.place = pl; fill(pl); open = true; layer.classList.add('open'); setPaused(true);

@@ -30,9 +30,9 @@ function surfaces(scene, city, ids, walk = []) {   // walk: meshes to climb (rea
   return { roofs, decks, paving: pave.length ? new HeightGrid(pave) : null };
 }
 
-export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys, horn, isPhone, touch, color, call, drive, warm, buzz, allowed, onChange }) {
+export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys, horn, isPhone, touch, color, call, drive, warm, buzz, allowed, onChange, onTap }) {
   let world = null, walker = null, view = null, ride = null, honk = 0, on = false, leaving = 0, rolling = false, shop = null, stepAt = 0; const cam = new WalkCam(), sound = new FootSound(horn);
-  const ui = createFootUi({ isPhone, touch, buzz, onAct: () => api.act(), onDrag: (dx, dy) => cam.drag(dx, dy, isPhone ? 0.0062 : 0.0045) });
+  const ui = createFootUi({ isPhone, touch, buzz, onTap, onAct: () => api.act(), onDrag: (dx, dy) => cam.drag(dx, dy, isPhone ? 0.0062 : 0.0045) });
   function prepare() {   // on the first way out, not in the loading time of everybody
     if (world) return; const s = real ? surfaces(scene, city, ownRoofs(), real.walkable) : {};
     world = new FootWorld({ city, groundY, bounds, cars: real ? real.footprints : [], ...s }); walker = new Walker(world); view = new WalkerView(scene, real ? 0.34 : 0); if (warm) warm(view.group);

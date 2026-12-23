@@ -320,13 +320,14 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
   }
 
   // ------------------------------------------------------------------ open / close
-  function doOpen() {
+  // at: { x, z }: the map opens there instead of round the player
+  function doOpen(at = null) {
     if (open || !canOpen()) return;
     if (!built) build();
     ensureDom();
     open = true; root.style.display = 'block';
     resize();
-    const tk = (editor && editor.initialView && editor.initialView()) || getTuk();
+    const tk = (editor && editor.initialView && editor.initialView()) || (at && Number.isFinite(at.x) ? at : getTuk());
     view.cx = tk.x; view.cz = tk.z; view.s = Math.min(MAX_SCALE, Math.max(editor && tk.s ? tk.s : 0.9, fitScale()));
     titleEl.textContent = editor ? editor.title || t('map.editor') : t('map.title');
     clampView(); plan = null; anim = null; ptrs.clear(); pinch = null; drag = null;
