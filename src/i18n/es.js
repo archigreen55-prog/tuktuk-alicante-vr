@@ -10,7 +10,7 @@ export default {
   'sum.skill': 'Destreza', 'sum.skillLine': 'derribados {sm} · por los pelos {nm} · derrape {d} s → {v}', 'sum.dist': 'Distancia', 'sum.notReached': 'sin llegar',
   'sum.again': 'Otra vez', 'sum.tour': 'Tour tranquilo', 'sum.book': 'Reservar el tour real', 'sum.trial': 'Prueba · ',
   'sum.note': 'Es un juego. En el tour real no tiramos paredes, pero se disfruta igual 😉',
-  'book.short': 'Reservar tour', 'book.how': 'Se abre WhatsApp con un mensaje listo. La empresa de tuk-tuks te contesta allí: la hora, la ruta y el precio.', 'book.open': 'Abrir WhatsApp',
+  'book.short': 'Reservar tour', 'book.see': 'Verlo en persona', 'book.how': 'Se abre WhatsApp con un mensaje listo. La empresa de tuk-tuks te contesta allí: la hora, la ruta y el precio.', 'book.open': 'Abrir WhatsApp',
   'book.who': 'Organiza, vende y realiza el tour {c}, NIF {n}. Somos intermediarios: mostramos el tour y enviamos tu reserva. {c} te da el recibo y responde del servicio.',
   'rot.title': 'Gira el móvil', 'rot.text': 'El juego solo funciona en horizontal; mientras el móvil está en vertical, queda en pausa.',
   // ---- events on the way

@@ -10,7 +10,7 @@ export default {
   'sum.skill': 'Skill', 'sum.skillLine': 'smashed {sm} · near misses {nm} · drift {d} s → {v}', 'sum.dist': 'Distance', 'sum.notReached': 'not reached',
   'sum.again': 'Again', 'sum.tour': 'Real tour', 'sum.book': 'Book the real tour', 'sum.trial': 'Test drive · ',
   'sum.note': "It's a game. On the real tour we don't break walls, but the thrill is the same 😉",
-  'book.short': 'Book a tour', 'book.how': 'WhatsApp opens with a ready message. The tuk-tuk company answers you there: the time, the route, the price.', 'book.open': 'Open WhatsApp',
+  'book.short': 'Book a tour', 'book.see': 'See it for real', 'book.how': 'WhatsApp opens with a ready message. The tuk-tuk company answers you there: the time, the route, the price.', 'book.open': 'Open WhatsApp',
   'book.who': 'This tour is organised, sold and operated by {c}, tax ID {n}. We only show the tour and pass on your booking. {c} gives you the receipt and is responsible for the ride.',
   'rot.title': 'Turn the phone sideways', 'rot.text': 'The game runs only sideways; while the phone is upright, it is paused.',
   // ---- events on the way

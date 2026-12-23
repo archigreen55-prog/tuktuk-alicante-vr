@@ -13,10 +13,12 @@ export const BOOKING = {
     es: 'Quiero el tour real después de jugar a Crazy Tuk',
     de: 'Ich habe Crazy Tuk gespielt und möchte die echte Tour machen',
   },
+  // what is added when he comes from the card of a place; the name after it is the Spanish one, which the company knows
+  see: { uk: 'Хочу побачити: ', en: 'I would like to see: ', es: 'Quiero ver: ', de: 'Ich möchte sehen: ' },
 };
-// the link for the button, or null while the number is not set
-export function bookingLink(lang = 'en') {
-  const n = String(BOOKING.whatsapp || '').replace(/\D/g, '');
+// the link for the button, or null while the number is not set; place: the name of what he has just read about
+export function bookingLink(lang = 'en', place = '') {
+  const n = String(BOOKING.whatsapp || '').replace(/\D/g, ''), say = (o) => o[lang] || o.en;
   if (!n) return null;
-  return `https://wa.me/${n}?text=${encodeURIComponent(BOOKING.text[lang] || BOOKING.text.en)}`;
+  return `https://wa.me/${n}?text=${encodeURIComponent(say(BOOKING.text) + (place ? `. ${say(BOOKING.see)}${place}` : ''))}`;
 }
