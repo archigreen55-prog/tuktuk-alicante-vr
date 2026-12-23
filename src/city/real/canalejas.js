@@ -1,17 +1,19 @@
 // Parque de Canalejas: sandy ground between lawns and hedges, brick beds round the giant figs, benches, globe lamps, the café kiosk, the old carousel
 // and, at Christmas, the tree that is a ride. Places from OpenStreetMap, the look by eye after open photos (docs/report-real-look.md).
-// The spot and the look of the Christmas ride are a guess: newspapers only say that it stands in this park, is 13 m high and carries ball-shaped cabins.
+// The ride itself is in xmas/ride.js; its spot is a guess: newspapers only say that it stands in this park.
 import * as THREE from 'three';
 import { pairs, rand } from '../geo.js';
 import { Kit, col } from './kit.js';
 import { Spot } from './monuments.js';
 import { FIGS, nearFig } from './ficus.js';
+import { buildRide } from '../xmas/ride.js';
 
 const O = [-38.1, 425.5], E = [-0.5486, 0.8361], N = [0.8361, 0.5486], AX = Math.atan2(E[1], E[0]), TURN = Math.atan2(-E[1], E[0]), LEN = 305;
 const at = (s, t) => [O[0] + E[0] * s + N[0] * t, O[1] + E[1] * s + N[1] * t], back = (x, z) => [(x - O[0]) * E[0] + (z - O[1]) * E[1], (x - O[0]) * N[0] + (z - O[1]) * N[1]];   // s along Carrer del Doctor Ramón y Cajal, t from it to the sea
 export const KIOSK = 'way/825140859';
 const GATES = [[49, 57], [115, 124], [167, 175], [208, 218]], gate = (s) => GATES.some(([a, b]) => s > a && s < b);
-const RIDE = at(47, 13), CAROUSEL = [-42, 533];
+export const RIDE = at(47, 13);
+const CAROUSEL = [-42, 533];
 const SAND = new THREE.Color(1.75, 1.95, 2.15), LITTER = new THREE.Color(1.15, 0.85, 0.6), GRASS = new THREE.Color(1.35, 3.0, 1.5), BRICK = col('#c98363', 1.0), CAP = col('#d9a184', 1), WOOD = col('#6b2d1c'), IRON = col('#23282a'), WHITE = col('#ece6da'), KERB = col('#cfc3ad');
 let ring = null;
 
@@ -76,22 +78,6 @@ function cyclePath(floor, near, cuts, H) {
   }
   for (const [a, b] of GATES) { const n = Math.round((b - a) / 0.75); for (let i = 0; i < n; i++) ground(floor, 'vertex', a + (b - a) * i / n, a + (b - a) * (i + 1) / n, 0.3, P1 + 0.1, 0.13, STRIPE[i % 2], H, 4); }
 }
-// the ride: a fir of lights 13 m high, ball cabins on arms go round and rise among its branches
-function ride(H, mats, low) {
-  const [x, z] = RIDE, y = H(x, z) + 0.06, k = new Kit(false), group = new THREE.Group(), green = col('#2f8a44', 1.5), dark = col('#1f6a34', 1.4), red = col('#c4252a'), gold = col('#e9b645'), seg = low ? 16 : 24;
-  k.revolve('vertex', x, z, y, [[6.6, -0.2], [6.6, 0.45], [6.3, 0.5], [0, 0.5]], seg, col('#d8d3c8')); k.revolve('vertex', x, z, y, [[6.62, 0.1], [6.66, 0.1], [6.66, 0.35], [6.62, 0.35]], seg, red); k.revolve('vertex', x, z, y, [[1.6, 0.5], [1.3, 2.6]], 12, red);
-  const zig = (a) => 1 + 0.045 * Math.cos(a * 12); for (let i = 0; i < 7; i++) { const r = 3.7 * (1 - i / 7.6), h = 2.4 + i * 1.42; k.revolve('vertex', x, z, y, [[r * 0.45, h + 0.35], [r, h - 0.25], [r * 0.93, h + 0.05], [r * 0.5, h + 1.55]], seg, i % 2 ? green : dark, { twist: zig, smooth: true }); }
-  const lit = new THREE.MeshBasicMaterial({ vertexColors: true }), L = new Kit(false), bulb = (a, r, h, w, c) => L.revolve('lit', x + Math.cos(a) * r, z + Math.sin(a) * r, y + h, [[0, -w], [w, 0], [0, w]], 4, c), hot = [col('#ffd58a', 1.9), col('#ff5a48', 1.7), col('#7fd0ff', 1.6), col('#8dff9c', 1.4)];
-  const n = low ? 150 : 260; for (let i = 0; i < n; i++) { const t = i / n, a = t * 6.2832 * 9; bulb(a, 3.9 * (1 - t * 0.9), 2.3 + t * 9.6, 0.1, hot[[0, 1, 0, 2, 0, 3][i % 6]]); }
-  for (let i = 0; i < 36; i++) bulb(i / 36 * 6.2832, 6.5, 0.6, 0.06, hot[0]); for (let i = 0; i < 5; i++) { const a = i / 5 * 6.2832 + 0.31, P = (b, r) => [x + Math.cos(AX) * Math.cos(b) * r, y + 12.55 + Math.sin(b) * r, z + Math.sin(AX) * Math.cos(b) * r], nn = [-Math.sin(AX), 0, Math.cos(AX)]; for (const s of [-1, 1]) L.quad('lit', [[x, y + 12.55, z], P(a - 0.63, 0.3), P(a, 0.85), P(a + 0.63, 0.3)], Array(4).fill(nn.map((v) => v * s)), [0, 0, 1, 0, 1, 1, 0, 1], hot[0]); }
-  group.add(k.build(mats, 'real ride tree'), L.build({ lit }, 'real ride lights'));
-  const spin = new THREE.Group(); spin.position.set(x, y, z); const c = new Kit(false), M = 8, balls = [red, gold, col('#2b6fb5'), col('#d9d9df')];
-  for (let i = 0; i < M; i++) { const a = i / M * 6.2832, u = Math.cos(a), v = Math.sin(a), R = 5.1, w = 0.07; for (const [nx, ny, nz] of [[-v, 0, u], [v, 0, -u]]) c.quad('vertex', [[u * 1.2, 2.2, v * 1.2], [u * R, 2.75, v * R], [u * R, 2.95, v * R], [u * 1.2, 2.5, v * 1.2]].map(([p, q, r]) => [p + nx * w, q, r + nz * w]), Array(4).fill([nx, ny, nz]), [0, 0, 1, 0, 1, 1, 0, 1], gold); c.revolve('vertex', u * R, v * R, 0, [[0.03, 2.1], [0.03, 2.85]], 4, gold); const B = balls[i % 4]; c.revolve('vertex', u * R, v * R, 0.05, [[0.25, 0.1], [0.72, 0.4], [0.86, 0.85]], 12, B, { smooth: true }); c.revolve('vertex', u * R, v * R, 0.05, [[0.86, 1.5], [0.7, 1.85], [0.3, 2.08], [0.12, 2.1]], 12, B, { smooth: true }); for (let j = 0; j < 4; j++) c.revolve('vertex', u * R + Math.cos(j * 1.571) * 0.83, v * R + Math.sin(j * 1.571) * 0.83, 0, [[0.03, 0.85], [0.03, 1.6]], 4, gold); c.revolve('vertex', u * R, v * R, 0, [[0.8, 0.9], [0, 0.6]], 8, col('#3a2620')); }
-  const C = new Kit(false); for (let i = 0; i < M; i++) { const a = i / M * 6.2832, u = Math.cos(a) * 5.1, v = Math.sin(a) * 5.1; for (let j = 0; j < 10; j++) { const b = j / 10 * 6.2832; C.revolve('lit', u + Math.cos(b) * 0.88, v + Math.sin(b) * 0.88, 0.95, [[0, -0.05], [0.05, 0], [0, 0.05]], 3, hot[0]); } C.revolve('lit', u, v, 1.95, [[0.28, -0.14], [0.12, -0.2], [0, -0.2]], 6, hot[0]); }
-  const cab = c.build(mats, 'real ride cabins'); cab.add(...C.build({ lit }, 'real ride cabin lights').children); spin.add(cab); for (const m of cab.children) { m.castShadow = false; m.matrixAutoUpdate = false; } group.add(spin); let t = 0;
-  return { group, spin, x, z, tick(dt) { t += dt; const u = t % 60, up = Math.max(0, Math.min(1, (u - 6) / 10, (54 - u) / 10)), e = up * up * (3 - 2 * up); spin.rotation.y += dt * 0.42 * Math.max(0.12, Math.min(1, u / 5, (60 - u) / 5)); spin.position.y = y + 0.35 + e * (2.6 + 0.5 * Math.sin(t * 0.5)); } };
-}
-
 export function buildCanalejas({ H, mats, low, grass, earth, festive }) {
   const group = new THREE.Group(); group.name = 'real canalejas'; if (!ring) return { group, update() {}, tick() {}, footprints: [], tris: 0 };
   mats.fortEarth ||= new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); mats.lawn ||= new THREE.MeshLambertMaterial({ map: grass, vertexColors: true });
@@ -99,7 +85,7 @@ export function buildCanalejas({ H, mats, low, grass, earth, festive }) {
   const cuts = [2, ...GATES.flat(), LEN - 3]; for (let i = 0; i < cuts.length; i += 2) { const [a, b] = [cuts[i] + 0.4, cuts[i + 1] - 0.4]; ground(floor, 'lawn', a, b, 0.3, 1.45, 0.11, GRASS, H, 4.5); ground(floor, 'lawn', a, b, 4.15, 7.2, 0.11, GRASS, H, 4.5); ground(floor, 'lawn', a, b, (s) => depth(s) - 5, (s) => depth(s) - 0.3, 0.11, GRASS, H, 4.5); for (const f of [() => 7.2, (s) => depth(s) - 5.2]) ground(floor, 'vertex', a, b, f, (s) => f(s) + 0.2, 0.16, KERB, H, 4.5); }
   for (const k of [near, far]) { beds(k, H); kiosk(k, H); carousel(k, H); for (const [a, b] of GATES) for (const s of [a, b]) for (const [t0, t1] of [[4.2, 6.6]]) { const [x, z] = at(s, (t0 + t1) / 2), q = new Spot(k, x, z, AX, H(x, z), 0.1); q.box('trim', -0.18, 0.18, -(t1 - t0) / 2, (t1 - t0) / 2, -0.2, 0.55, WHITE); q.box('trim', -0.24, 0.24, -0.24 + (t1 - t0) / 2, 0.24 + (t1 - t0) / 2, -0.2, 0.95, WHITE, 0.03); } }
   cyclePath(floor, near, cuts, H);
-  const F = floor.build(mats, 'real canalejas floor'), A = near.build(mats, 'real canalejas'), B = far.build(mats, 'real canalejas far', true); for (const m of F.children) m.castShadow = false; group.add(F, A, B); const R = festive ? ride(H, mats, low) : null; if (R) group.add(R.group); group.updateMatrixWorld(true);
+  const F = floor.build(mats, 'real canalejas floor'), A = near.build(mats, 'real canalejas'), B = far.build(mats, 'real canalejas far', true); for (const m of F.children) m.castShadow = false; group.add(F, A, B); const R = festive ? buildRide({ H, mats, low, at: RIDE, turn: AX }) : null; if (R) group.add(R.group); group.updateMatrixWorld(true);
   const foot = (x, z, r, n = 8) => Array.from({ length: n }, (_, i) => [x + Math.cos(AX + (i + 0.5) / n * 6.2832) * r, z + Math.sin(AX + (i + 0.5) / n * 6.2832) * r]).flat(), footprints = [foot(...CAROUSEL, 5.4, 12), ...FIGS.filter(([x, z]) => inCanalejas(x, z)).map(([x, z, kind]) => foot(x, z, kind === 'big' ? 5.6 : 3.3))]; if (R) footprints.push(foot(R.x, R.z, 6.6, 12));
   const LIM = low ? 90 : 160; let on = true;
   return { group, footprints, tris: F.userData.tris + A.userData.tris, ride: !!R, moving: R && R.spin,

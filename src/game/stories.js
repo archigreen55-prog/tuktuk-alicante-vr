@@ -8,6 +8,9 @@ export const NEAR = { drive: 26, foot: 11, room: 4.6 };   // m from the edge of 
 export const TAP = { far: 260, finger: 30, house: 45 };              // m; px round a sign; m to a house without a story that still gets an answer
 const MINOR = { range: 0.6, least: 8, behind: 6 };                    // a small story ("minor" in stories.json): it is offered from nearer, never from less than 8 m, and yields to a big one 6 m farther
 
+// the year of a thing as the line under its name says it; a century is a Roman number in the data
+const CENT = { XIV: 14, XV: 15, XVI: 16, XVII: 17, XVIII: 18, XIX: 19, XX: 20 }, AGE = { uk: (r) => `${r} століття`, en: (r) => `${CENT[r]}th century`, es: (r) => `Siglo ${r}`, de: (r) => `${CENT[r]}. Jahrhundert` };
+const aged = (y, lang) => (CENT[y] && AGE[lang] ? AGE[lang](y) : y);
 // sentences for the voice and the subtitles: "19.5 m", "D. Carlos", "XVIII ст." do not end one
 export function sentences(text) {
   const out = []; let from = 0; const s = String(text || '').trim();
@@ -147,7 +150,7 @@ export class Stories {
   text(id, want, places = null) {
     const s = this.byId.get(id); if (!s) return null; if (s.live) return { ...this.live(s, want), id, story: s, sign: s.icon }; const q = this.texts.get(id), p = (places && places[s.place || s.picture]) || null, lang = q ? [want, 'en', 'uk'].find((l) => q[l] && q[l].short) : (p && p.lang) || want, c = this.clip(id, lang), name = s.name && (s.name[want] || (want !== 'uk' && s.name.en) || s.name.uk);
     if (!q) { if (!p) return null; const say = c ? c.lines : sentences(p.fact); return { id, lang, story: s, name: name || p.title, real: name || p.title, title: p.title, sub: '', fact: p.fact, long: p.long || [], questions: p.questions || [], sources: p.sources || [], photo: p.photo || null, icon: p.icon || '', sign: s.icon, say, clip: c }; }   // a place of TukTuk OS that is not in stories.json
-    const l = q[lang], own = q.es || q.en || l; return { id, lang, story: s, name: l.name || name || l.title, real: own.name || own.title, title: l.title, sub: [q.by, q.year].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: l.questions || [], sources: q.sources || [], photo: q.photo || (s.place && p && p.photo) || null, icon: (p && p.icon) || '', sign: s.icon, say: c ? c.lines : l.short, spoken: c ? null : l.say || null, clip: c };
+    const l = q[lang], own = q.es || q.en || l; return { id, lang, story: s, name: l.name || name || l.title, real: own.name || own.title, title: l.title, sub: [q.by, aged(q.year, lang)].filter(Boolean).join(' · '), fact: l.short.join(' '), long: l.long || [], look: l.look || '', legend: l.legend || '', questions: l.questions || [], sources: q.sources || [], photo: q.photo || (s.place && p && p.photo) || null, icon: (p && p.icon) || '', sign: s.icon, say: c ? c.lines : l.short, spoken: c ? null : l.say || null, clip: c };
   }
   clip(id, lang) { const c = this.clips && this.clips[id] && this.clips[id][lang]; return c || null; }
   // the stories of a group in the order of the file

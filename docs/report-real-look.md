@@ -381,3 +381,8 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - `puertaMar.js`: six small sago palms in the bed behind the angel.
 - `monuments.js`: a monument can say how near one must be to see it in full (`share`); these two 25 and 27 m at q=low, 47 and 51 m otherwise.
 - Load at q=low: on the square 689 thousand triangles (was 665), beside the angel 344 (was 323), beside the soldiers 435 to 448 (was 398). Building the two takes about 90 ms here. Not measured on a phone.
+
+### 0.84.0: mistakes on the owner's screenshots
+
+- `monuments.js`, `bulls`: one rider behind the herd instead of two, grey worn bronze instead of almost black, pale ground, as on «Monumento a los toros, Alicante» 01 and 05 (Varondán, CC BY-SA 4.0).
+- `cruzGate.js`, `drawEdge`: where Carrer de Sant Antoni ends for cars the pavement hung over the slope and a house showed under it. A stone wall with a rail now carries it; it is solid for the tuk-tuk. No photo of this side: the wall copies the one beside it.

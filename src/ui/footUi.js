@@ -1,6 +1,7 @@
 // The controls of the man on foot (0.26.0). Phone: a stick that appears under the left thumb, the view turns with a drag anywhere else, up / down / boost on the
 // right. PC: W A S D, the mouse, Space, Q, Shift, X. In the tuk-tuk only the "get out" button of this file is on the screen.
 import { t } from '../i18n.js';
+import { inColumn } from './topColumn.js';
 
 const CSS = /* css */ `
 .ft-root, .ft-look { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-family: system-ui, sans-serif; }
@@ -21,12 +22,12 @@ const CSS = /* css */ `
 .ft-act.near { background: #ffd166; color: #222; }
 .ft-root:not(.phone) .ft-act { bottom: 84px; } .ft-root:not(.phone) .ft-info { bottom: 140px; } .ft-root:not(.phone) .ft-keys { bottom: 170px; }   /* above the credits */
 .ft-root.phone .ft-act.ride { left: var(--edgeL); bottom: calc(28px + var(--k) * 96px); transform: none; }
-@media (max-height: 350px) { .ft-root.phone .ft-act.ride { left: calc(max(8px, env(safe-area-inset-left)) + 126px); right: auto; top: 64px; bottom: auto; transform: none; } }   /* a low screen: beside the map, not on it */
+@media (max-height: 405px) { .ft-root.phone .ft-act.ride { left: calc(max(8px, env(safe-area-inset-left)) + 126px); right: auto; top: 64px; bottom: auto; transform: none; padding: 8px 12px; font-size: 14px; } }   /* a low screen: beside the map, not on it and not under the card of the passengers */
 .ft-info { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); color: #fff; font: 700 16px system-ui, sans-serif; text-shadow: 0 1px 4px #000, 0 0 2px #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ft-keys { position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); color: #fff; background: rgba(16, 22, 28, .7); border-radius: 10px; padding: 6px 12px; font: 13px system-ui, sans-serif; white-space: nowrap; }
 .ft-shop { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 16px; border-radius: 18px; background: rgba(16, 22, 28, .8); color: #fff; font: 700 16px system-ui, sans-serif; }
 html.ph-msg .ft-say { visibility: hidden; }
-.ft-say { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); max-width: 70vw; padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 18px/1.25 system-ui, sans-serif; text-align: center; }
+.ft-say { position: absolute; left: 50%; top: max(24%, var(--col, 0px)); transform: translateX(-50%); max-width: 70vw; padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 18px/1.25 system-ui, sans-serif; text-align: center; }
 .tc-root.onfoot > .tc-zone, .tc-root.onfoot > .tc-pedal, .tc-root.onfoot > .tc-hand, .tc-root.onfoot > .tc-nitro, .tc-root.onfoot > .tc-horn, .tc-root.onfoot > .tc-back, .tc-root.onfoot > .tc-ctr, .tc-root.onfoot > .tc-speed, .tc-root.onfoot > .tc-cam, .tc-root.onfoot > .tc-tip { display: none !important; }
 @media (max-width: 760px) { .ft-info { bottom: 70px; font-size: 14px; } .ft-act { font-size: 14px; padding: 6px 12px; } }
 `;
@@ -63,9 +64,9 @@ export function createFootUi({ isPhone, touch, onAct, onDrag, onTap = () => {}, 
   const up = btn('ft-up', '▲', 'up'), down = btn('ft-down', '▼', 'down'), boost = btn('ft-boost', '⚡', 'boost');
   const act = mk('ft-act', root, 'button'); act.tabIndex = -1; act.addEventListener('pointerdown', (e) => e.stopPropagation()); act.addEventListener('click', () => { act.blur(); buzz(12); onAct(); });
   const info = mk('ft-info', root), keysEl = mk('ft-keys', root), shop = mk('ft-shop', root), sayEl = mk('ft-say', root); let sayT = 0, keysT = 0;
-  const resize = () => { root.style.setProperty('--k', Math.max(0.68, Math.min(1.12, innerHeight / 412)).toFixed(3)); home(); }; addEventListener('resize', resize);
+  const resize = () => { root.style.setProperty('--k', Math.max(0.68, Math.min(1.12, innerHeight / 412)).toFixed(3)); home(); }; addEventListener('resize', resize); resize();   // the size of the buttons counts from the start: "get out" stands above the steering
   const release = () => { home(); lid = null; for (const e of [up, down, boost]) e._end(); };
-  for (const e of [info, keysEl, shop, sayEl, act, zone, up, down, boost]) show(e, false);
+  for (const e of [info, keysEl, shop, sayEl, act, zone, up, down, boost]) show(e, false); inColumn(shop, 6, () => shop.style.display !== 'none');
   addEventListener('blur', release);
 
   return {

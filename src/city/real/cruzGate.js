@@ -65,6 +65,21 @@ export function drawGate({ k, far, H, city }) {
   // on the right, where the ground falls away: a low wall of rough stones and a rusty rail
   const e = [[248.1, -199.1], [245.6, -197.2], [243.6, -194.6]]; for (let i = 1; i < e.length; i++) { const [a, b] = [e[i - 1], e[i]], h = Math.max(H(...a), H(...b)); low(b, a, h - y + 0.6, false); const N = wallOf(k, b, a), t = h + 0.6; for (const u of [0.05, N.L / 2, N.L - 0.1]) N.box('vertex', u, u + 0.05, t, t + 0.75, -0.03, 0.03, RUST); for (const v of [0.25, 0.48, 0.7]) N.box('vertex', 0, N.L, t + v, t + v + 0.035, -0.02, 0.02, RUST); }
 }
+// the lower side of the street where it ends: a wall of rough stones with the same rusty rail carries the pavement over the slope, from the rail beside the lane on
+export const EDGE = [[243.6, -194.6], [241.7, -192.6], [237.4, -191.2], [223.2, -196.8], [216.6, -198.9]];
+export function drawEdge({ k, far, H }) {
+  for (let i = 1; i < EDGE.length; i++) {
+    const a = EDGE[i - 1], b = EDGE[i], n = Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2), at = (t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    for (let j = 0; j < n; j++) {
+      const p = at(j / n), q = at((j + 1) / n), y = Math.max(H(...p), H(...q)) + 0.42, g = Math.min(H(...p), H(...q)) - 3;
+      for (const [u, v, s] of [[p, q, 2], [q, p, 3]]) { const F = new Wall(far, { a: u, b: v, seed: s + j }, 0); rubble(F, 0, F.L, g, y, 0.2, RUBBLE); F.flat('stone', 0, F.L, y, -0.2, 0.24, 1, COPE); for (const e of [0, F.L]) F.side('stone', e, g, y, -0.2, 0.2, e ? 1 : -1, RUBBLE); }
+      // the pavement ends a little before the wall: a strip along its foot, towards the middle of the street
+      const l = Math.hypot(q[0] - p[0], q[1] - p[1]), m = [(q[1] - p[1]) / l * 1.2, -(q[0] - p[0]) / l * 1.2], d = m[0] * (232 - p[0]) + m[1] * (-200 - p[1]) > 0 ? 1 : -1, f = [p, q, [q[0] + m[0] * d, q[1] + m[1] * d], [p[0] + m[0] * d, p[1] + m[1] * d]].map(([x, z]) => [x, H(x, z) + 0.055, z]);
+      if (d > 0) f.reverse(); far.quad('paving', f, Array(4).fill([0, 1, 0]), f.flatMap(([x, , z]) => [x / 2.4, z / 2.4]), PAVED);
+      const N = new Wall(k, { a: p, b: q, seed: j }, 0); N.box('vertex', 0, 0.05, y, y + 0.75, -0.03, 0.03, RUST); for (const v of [0.25, 0.48, 0.7]) N.box('vertex', 0, N.L, y + v, y + v + 0.035, -0.02, 0.02, RUST);
+    }
+  }
+}
 // along the uphill side of the street outside: a wall of rough stones with a clipped hedge on it, as far as the hill is steep there; line: where it runs, from the yard on
 const HILL = [[235.9, -204.9], [230.5, -205.6], [224, -207.9], [217.5, -210.2], [211.5, -212.3]];
 export function drawHill({ far, H }) {
