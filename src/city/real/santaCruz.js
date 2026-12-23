@@ -25,7 +25,7 @@ const pick = (list, r) => { let s = r * list.reduce((a, q) => a + q[q.length - 1
 // read off the photos: [wall, k], trim, roof, what stands out
 const K = (wall, trim, roof, o = {}) => ({ wall: [wall, 1.2], trim, roof, ...o });
 const KNOWN = {
-  'way/269497206': K(WHITE, BLUE, 'terrace', { dado: 'stone', hut: true, green: true }), 'way/269497183': K(WHITE, BLUE, 'terrace', { dado: 'stone' }), 'way/269497185': K(WHITE, BLUE, 'terrace', { dado: 'stone' }), 'way/269497198': K(WHITE, BLUE, 'terrace', { dado: 'blue' }), 'way/269497204': K(WHITE, BLUE, 'terrace', { dado: 'blue' }), 'way/269497202': K(WHITE, SKY, 'terrace', { dado: 'blue' }),
+  'way/269497206': K(WHITE, BLUE, 'terrace', { dado: 'stone', hut: true, green: true }), 'way/269497185': K(WHITE, BLUE, 'terrace', { dado: 'stone' }), 'way/269497198': K(WHITE, BLUE, 'terrace', { dado: 'blue' }), 'way/269497204': K(WHITE, BLUE, 'terrace', { dado: 'blue' }), 'way/269497202': K(WHITE, SKY, 'terrace', { dado: 'blue' }),
   'way/269497210': K(WHITE, '#5a3f33', 'red', { boxes: true }), 'way/269492598': K(WHITE, '#6b4a30', 'terrace', { picture: true }), 'way/269492601': K('#e8bd5c', '#6b4a30', 'terrace'), 'way/269497191': K('#dfa93c', '#6b4a30', 'terrace'),
 };
 export const SANTACRUZ_KNOWN = Object.keys(KNOWN);

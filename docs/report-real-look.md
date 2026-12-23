@@ -232,7 +232,7 @@ Google Street View не можна: правила забороняють зав
 - Після злиття з 0.39.2 три балки на спині мушлі La Concha тимчасово вимкнено: крізь тонку плиту вони світилися білими цятками (`beams` у `concha.js`).
 
 ## Barrio de Santa Cruz: білі й сині будиночки під замком (`santaCruz.js`) (23.12.2026)
-- 118 будинків. Лише 10 (`KNOWN`) зіставлено з конкретними будинками на фото, на око. Решта має справжні контур, висоту й місце з OSM, а кольори, вікна, балкони, квіти й тераси складено в стилі кварталу. На карті прогресу вони «частково».
+- 118 будинків. Лише 9 (`KNOWN`) зіставлено з конкретними будинками на фото, на око. Решта має справжні контур, висоту й місце з OSM, а кольори, вікна, балкони, квіти й тераси складено в стилі кварталу. На карті прогресу вони «частково».
 - Фото, Wikimedia Commons, CC BY-SA 4.0 (Joanbanjo частково також 3.0), використано лише як зразок: Joanbanjo «Barri de la santa Creu des del parc de l'Ereta, Alacant», «Vista del barri de la santa Creu des del parc de l'Ereta, Alacant», «Vista d'Alacant i el barri de la santa Creu des del parc de l'Ereta», «Placeta mirador del barri de Santa Creu, Alacant», «Barri de la santa Creu, Alacant», «Carrer del barri de la santa Creu d'Alacant»; Falk2 «J29 459 Alicante, barrio de Santa Cruz», «J29 472 Alicante, Plaza Santa Cruz»; Varondán «Calle San Roque, Alicante», «Alicante desde la calle San Antonio».
 - Вулички: підпірні стінки з поруччям, сходи, ліхтарі, горщики, червоні столики на терасі Carrer de Sant Antoni. Місця горщиків, ліхтарів і столиків умовні, назв барів немає.
 - Рельєф у кварталі дрібніший (`terrain.fine`), бо груба сітка ховала вулички. Низькі стіни OSM, що перетинали вулички, обрізано; міський мур лишився.
