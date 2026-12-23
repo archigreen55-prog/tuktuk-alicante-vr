@@ -2,7 +2,7 @@
 // pedals on the right, handbrake / nitro above them, horn and "look back" in the middle, free area = look around.
 // Pointer Events with pointer capture: a finger that started on a pedal stays that pedal wherever it slides, and
 // several fingers work at once. The numbers (ramps, curves) live in touchMath.js, shared with tools/test-touch.mjs.
-import { steerRamp, sliderSteer, gasFromY, brakeRamp, lookDrag, lookReturn, approach, BACK_YAW } from './touchMath.js';
+import { steerRamp, sliderSteer, gasFromY, brakeRamp, lookDrag, orbitDrag, lookReturn, approach, BACK_YAW } from './touchMath.js';
 import { t } from '../i18n.js';
 
 const CSS = /* css */ `
@@ -93,7 +93,7 @@ export class TouchControls {
     this.hornEl = mk('tc-btn tc-horn', '📯');
     this.backEl = mk('tc-btn tc-back', '⟲');
     this.speedEl = mk('tc-speed'); this.speedNum = mk('', '0', this.speedEl, 'b'); this.kmhLab = mk('', t('hud.kmh'), this.speedEl, 'span');
-    addEventListener('tuktuk-lang', () => { this.brakeLab.textContent = t('tc.brake'); this.gasLab.textContent = t('tc.gas'); this.handLab.textContent = t('tc.hand'); this.kmhLab.textContent = t('hud.kmh'); });
+    addEventListener('tuktuk-lang', () => { this.revOn = null; this.gasLab.textContent = t('tc.gas'); this.handLab.textContent = t('tc.hand'); this.kmhLab.textContent = t('hud.kmh'); });
     this.menuEl = mk('tc-btn tc-sm tc-menu', '≡'); this.mapEl = mk('tc-btn tc-sm tc-map', '🗺'); this.camEl = mk('tc-btn tc-sm tc-cam', '📷'); this.fsEl = mk('tc-btn tc-sm tc-fs', '⛶');
     this.bindZone(); this.bindHold(this.brakeEl, (on) => { this.brakeHeld = on; }, true); this.bindGas();
     this.bindHold(this.handEl, (on) => { this.hand = on; }); this.bindHold(this.nitroEl, (on) => { this.nitro = on; });
@@ -176,7 +176,7 @@ export class TouchControls {
     });
     L.addEventListener('pointermove', (e) => {
       const d = this.drag; if (!d || d.id !== e.pointerId || this.back) return;
-      [this.yaw, this.pitch] = lookDrag(this.yaw, this.pitch, e.clientX - d.x, e.clientY - d.y);
+      [this.yaw, this.pitch] = (this.orbit ? orbitDrag : lookDrag)(this.yaw, this.pitch, e.clientX - d.x, e.clientY - d.y);
       d.x = e.clientX; d.y = e.clientY; this.idle = 0;
     });
     const up = (e) => {
@@ -187,7 +187,7 @@ export class TouchControls {
       if (e.type === 'pointerup' && now - d.t0 < 250 && moved < 12) {
         const lt = this.lastTap;
         if (now - lt.t < 320 && Math.hypot(e.clientX - lt.x, e.clientY - lt.y) < 40) { this.yaw = 0; this.pitch = 0; this.lastTap = { t: 0, x: 0, y: 0 }; this.buzz(8); }
-        else this.lastTap = { t: now, x: e.clientX, y: e.clientY };
+        else { this.lastTap = { t: now, x: e.clientX, y: e.clientY }; if (this.hooks.tap) this.hooks.tap(e.clientX, e.clientY); }
       }
     };
     L.addEventListener('pointerup', up); L.addEventListener('pointercancel', up); L.addEventListener('lostpointercapture', up);
@@ -234,14 +234,17 @@ export class TouchControls {
   }
   clearHint(b) { b.classList.remove('hint'); if (b._tip) { b._tip.remove(); b._tip = null; } }
   // the head: returns { yaw, pitch } for the cab camera
-  update(dt) {
-    if (!this.drag) this.idle += dt;
-    if (this.back) { this.yaw = approach(this.yaw, BACK_YAW, dt); this.pitch = approach(this.pitch, 0, dt); }
+  // orbit: the camera turns round the tuk-tuk; rest: it stands, so the view stays where the player put it
+  update(dt, orbit = false, rest = false) {
+    this.orbit = orbit; if (!this.drag) this.idle = rest ? Math.min(this.idle, 1.2) : this.idle + dt;
+    if (this.back) { this.yaw = approach(this.yaw, orbit ? -Math.PI + 0.001 : BACK_YAW, dt); this.pitch = approach(this.pitch, 0, dt); }
     else if (!this.drag && this.cfg.lookReturn) { this.yaw = lookReturn(this.yaw, this.idle, dt); this.pitch = lookReturn(this.pitch, this.idle, dt); }
     return { yaw: this.yaw, pitch: this.pitch };
   }
   resetLook() { this.yaw = 0; this.pitch = 0; this.idle = 9; }
 
+  // a standing tuk-tuk goes back with the brake: the pedal says so
+  setReverse(on) { if (on !== this.revOn) { this.revOn = on; this.brakeLab.textContent = t(on ? 'tc.reverse' : 'tc.brake'); } }
   // speed (km/h) in the middle; nitro ring: { state: 'ready' | 'active' | 'charge', level 0..1, left s }
   setSpeed(kmh) { const t = String(Math.round(Math.abs(kmh))); if (this.speedNum.textContent !== t) this.speedNum.textContent = t; }
   setNitro(n) {

@@ -35,11 +35,16 @@ function away(world, x, z) {
   const l = Math.hypot(px, pz); return l > CAM.side ? [px / l * CAM.side, pz / l * CAM.side] : [px, pz];
 }
 
+// the player's finger turns the view round the tuk-tuk (0.48.0): yaw to the left, pitch up; [distance, height above the tuk-tuk] for a pitch
+export function orbit(dist, height, pitch, pivot = 1.1) {
+  const r = Math.hypot(dist, height - pivot), e = Math.max(0.04, Math.min(1.3, Math.atan2(height - pivot, dist) - pitch)); return pitch ? [r * Math.cos(e), pivot + r * Math.sin(e)] : [dist, height];
+}
+
 export class ArcadeCam {
   constructor() { this.reset(); }
   reset() { this.yaw = null; this.dist = CAM.dist[0]; this.k = 0; this.turbo = 0; this.fov = 0; this.shakeK = 0; this.t = 0; this.ax = this.az = 0; }
 
-  // s: { x, z, gy, heading, vx, vz, kmh, nitro }; world: CollisionWorld (penetration) or null; groundAt(x, z)
+  // s: { x, z, gy, heading, vx, vz, kmh, nitro, lookYaw, lookPitch }; world: CollisionWorld (penetration) or null; groundAt(x, z)
   // returns { px, py, pz, lx, ly, lz, fovAdd, roll }
   update(dt, s, world, groundAt) {
     this.t += dt;
@@ -57,9 +62,8 @@ export class ArcadeCam {
     this.fov += ((s.nitro ? CAM.fovNitro : 0) - this.fov) * (1 - Math.exp(-dt * (s.nitro ? 4 : 2)));
     this.shakeK += ((s.nitro ? 1 : 0) - this.shakeK) * (1 - Math.exp(-dt * 8));
     this.turbo += (clamp01((s.kmh - CAM.turboKmh) / CAM.turboSpan) - this.turbo) * (1 - Math.exp(-dt * 3));
-    const wantDist = CAM.dist[0] + (CAM.dist[1] - CAM.dist[0]) * this.k + CAM.distTurbo * this.turbo;
-    const height = CAM.height[0] + (CAM.height[1] - CAM.height[0]) * this.k;
-    const fx = Math.cos(this.yaw), fz = Math.sin(this.yaw);   // unit vector the camera looks along (horizontal)
+    const [wantDist, height] = orbit(CAM.dist[0] + (CAM.dist[1] - CAM.dist[0]) * this.k + CAM.distTurbo * this.turbo, CAM.height[0] + (CAM.height[1] - CAM.height[0]) * this.k, s.lookPitch || 0), turn = s.lookYaw || 0;
+    const fx = Math.cos(this.yaw - turn), fz = Math.sin(this.yaw - turn);   // unit vector the camera looks along (horizontal)
 
     // how far back the way is free: march from the tuk-tuk along -f, a wall ends it
     const free = world ? freeBack(world, s.x, s.z, fx, fz, wantDist) : wantDist;
@@ -83,7 +87,7 @@ export class ArcadeCam {
       py += (Math.sin(t * 53.3) + Math.sin(t * 29.1)) * 0.5 * a;
       roll = (Math.sin(t * 47) + Math.sin(t * 23.3)) * 0.5 * 0.012 * this.shakeK;
     }
-    const ahead = 3 + 5 * this.k + 4 * this.turbo;
+    const ahead = (3 + 5 * this.k + 4 * this.turbo) * Math.max(0, Math.cos(turn));   // turned aside: the tuk-tuk itself is in the middle
     return { px, py, pz, lx: s.x + fx * ahead, ly: s.gy + 1.1, lz: s.z + fz * ahead, fovAdd: CAM.fovAdd * this.k + CAM.fovTurbo * this.turbo + this.fov, roll };
   }
 }

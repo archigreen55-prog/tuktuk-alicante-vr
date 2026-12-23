@@ -44,6 +44,10 @@ export function lookDrag(yaw, pitch, dx, dy, k = 0.0055) {
 }
 
 // the head returns to the front after `delay` s without a touch (tau = 0.3 s); looking back moves in 0.3 s
+// round the tuk-tuk (the camera behind it): all the way round, no end stop
+export const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+export function orbitDrag(yaw, pitch, dx, dy, k = 0.0065) { return [wrap(yaw - dx * k), clamp(pitch - dy * k, LOOK_PITCH[0], 0.45)]; }
+
 export function lookReturn(v, idle, dt, { delay = 1.5, tau = 0.3 } = {}) {
   if (idle < delay) return v;
   return Math.abs(v) < 1e-3 ? 0 : v * Math.exp(-dt / tau);
