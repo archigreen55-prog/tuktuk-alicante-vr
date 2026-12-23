@@ -12,9 +12,12 @@ const PLAZA = { block: 'plaza', pitch: 3.95, wall: ['stone', '#ffe7bf', 1.55], b
   floors: [{ y0: 6.75, y1: 9.15, w: 1.15, bal: 'long', leaves: 'out', closed: 0.6 }, { y0: 10.1, y1: 12.4, w: 1.1, bal: 'each', leaves: 'out', closed: 0.45 }, { y0: 13.75, y1: 15.15, w: 1.05, leaves: null, closed: 0.25 }, { y0: 16.3, y1: 18.6, w: 1.15, bal: 'long', leaves: 'out', closed: 0.4 }],
   top: { y: 19.3, type: 'cornice', attic: 'awnings' } };
 
+// the arcades face the square only: on Gravina and Sant Elm there are plain shop windows between rusticated piers (drive of 25.03.2024)
+const PLAZA_SHOPS = { h: 6.5, type: 'shops', w: 0.68, top: 3.1 };
+
 export const HOUSES = {
-  'way/269124409': { ...PLAZA, from: 'pa1' },
-  'way/269124407': { ...PLAZA, from: 'pa1', top: { y: 19.3, type: 'cornice', attic: 'plain' } },
+  'way/269124409': { ...PLAZA, from: 'pa1', edges: { 7: { gf: PLAZA_SHOPS } } },
+  'way/269124407': { ...PLAZA, from: 'pa1', edges: { 5: { gf: PLAZA_SHOPS }, 6: { gf: PLAZA_SHOPS } }, top: { y: 19.3, type: 'cornice', attic: 'plain' } },
   'relation/21099255': { ...PLAZA, from: 't3', guess: true },
   'way/269009537': { ...PLAZA, from: 't3', guess: true, top: { y: 19.3, type: 'cornice', attic: 'plain' } },
   // Audiencia Provincial: pale stone, tall arches, few wide windows, an open top storey under tiled eaves, the carved arms

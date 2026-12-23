@@ -16,6 +16,7 @@ import { GATES_IDS, GATES_FRONTS, GATES_BUILD, gatesBays } from './gates.js';
 import { batchHouses } from './houseBatch.js';
 import { SAVI_IDS, SAVI_FRONTS, SAVI_BUILD, saviBays } from './savi.js';
 import { UPPER_IDS, UPPER_FRONTS, UPPER_BUILD, upperBays } from './upper.js';
+import { ALTAMIRA_IDS, ALTAMIRA_FRONTS, ALTAMIRA_BUILD, altamiraBays } from './altamira.js';
 import { SANTACRUZ_IDS, SANTACRUZ_FRONTS, SANTACRUZ_BUILD } from './santaCruz.js';
 import { CAJAL_IDS, CAJAL_FRONTS, CAJAL_BUILD, cajalBays } from './cajal.js';
 import { WATERFRONT_IDS, WATERFRONT_FRONTS, WATERFRONT_BUILD } from './waterfront.js';
@@ -32,7 +33,7 @@ import { FERNANDO_IDS, FERNANDO_FRONTS, FERNANDO_BUILD, fernandoBays } from './f
 import { CENTRE_IDS, CENTRE_FRONTS, CENTRE_BUILD, centreBays } from './centre.js';
 
 const CARBONELL = 'relation/21053576', TOWN_HALL = 'way/265207919', TOWN_TOWER = 'way/265207929';   // the last one is the clock tower, drawn with the town hall
-const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS, THEATRE, CATHEDRAL, CLOISTER, ...RAMBLA_IDS, ...CENTRE_IDS, ...CIVIC_IDS, ...CHURCHES_IDS, ...FERNANDO_IDS, ...CORNERS_IDS, ...AVENUE_IDS, ...CHAPELS_IDS, ...OLDTOWN_IDS, ...GATES_IDS, ...SQUARES_IDS, ...BRUJAS_IDS, ...ESTELS_IDS, ...SAVI_IDS, ...UPPER_IDS, ...FIRSTLINE_IDS, ...POSTIGUET_IDS, ...CAJAL_IDS, ...WATERFRONT_IDS, ...SANTACRUZ_IDS, ARENA]);
+const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS, THEATRE, CATHEDRAL, CLOISTER, ...RAMBLA_IDS, ...CENTRE_IDS, ...CIVIC_IDS, ...CHURCHES_IDS, ...FERNANDO_IDS, ...CORNERS_IDS, ...AVENUE_IDS, ...CHAPELS_IDS, ...OLDTOWN_IDS, ...GATES_IDS, ...SQUARES_IDS, ...BRUJAS_IDS, ...ESTELS_IDS, ...SAVI_IDS, ...UPPER_IDS, ...ALTAMIRA_IDS, ...FIRSTLINE_IDS, ...POSTIGUET_IDS, ...CAJAL_IDS, ...WATERFRONT_IDS, ...SANTACRUZ_IDS, ARENA]);
 export const landmarkIds = () => IDS;
 
 const IRON = col('#17181a'), BRONZE = col('#4a3a24'), BLACK = col('#0c0d0e');
@@ -221,14 +222,16 @@ function townHall(k, b, base) {
   const W = (i, j) => new Wall(k, { a: p[i], b: p[j], seed: i * 0.4 }, base);
   for (const [i, j] of [[9, 8], [10, 9], [11, 10], [12, 11], [13, 12], [0, 13], [1, 0]]) plain(k, W(i, j), FL.cor, i === 13 ? { leaves: 'out' } : {});
   const H2 = 15.6, rows = [[1.4, 2.9], [4.6, 6.0], [7.6, 9.0], [10.4, 12.0], [13.0, 14.6]], E = W(5, 4), S1 = new Wall(k, { a: p[5], b: [p[5][0] + E.dir[0] * 11, p[5][1] + E.dir[1] * 11] }, base); plain(k, S1, H2, { rows }); for (const [i, j] of [[2, 1], [3, 2], [4, 3]]) plain(k, W(i, j), H2, { rows });
-  E.rect('stone', 11, E.L, -4, 0.3, 0.02, HONEY); const nu = Math.round((E.L - 11) / 1.6), nv = 5, du = (E.L - 11) / nu, dv = (H2 - 0.7) / nv;
-  E.rect('vertex', 11, E.L, 0.3, H2, k.lite ? 0 : -0.06, col('#33424a')); if (!k.lite) { for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const q = (i * 7 + j * 3) % 5; E.image('room', 11 + i * du, 11 + (i + 1) * du, 0.3 + j * dv, 0.3 + (j + 1) * dv, 0, [q === 4 ? 0.004 : q / 4 + 0.004, 0.504 - (q === 4 ? 0.5 : 0), (q === 4 ? 0 : q / 4) + 0.246, 0.996 - (q === 4 ? 0.5 : 0)], col('#8fa3ad')); } for (let i = 0; i <= nu; i++) E.box('vertex', 11 + i * du - 0.04, 11 + i * du + 0.04, 0.3, H2, 0, 0.09, col('#5d666a')); for (let j = 0; j <= nv; j++) E.box('vertex', 11, E.L, 0.3 + j * dv - 0.05, 0.3 + j * dv + 0.05, 0, 0.07, col('#5d666a')); }
+  const B2 = 5.0, nu = 7, nv = 4, u0 = 11, du = (E.L - u0) / nu, dv = (H2 - 0.2 - B2) / nv, TRV = col('#e6dcc4', 1.14), MUL = col('#7c8384');   // a blind base of travertine with two wide openings, glass above it that mirrors the sky (drive of 25.03.2024)
+  E.rect('stone', u0, E.L, -4, 0, 0, TRV); const doors = [hole(u0 + 6.2, 7.0, 0.05, 2.9, 0, 0.8), hole(u0 + 13.6, 7.0, 0.05, 2.9, 0, 0.8)]; E.holes('stone', u0, E.L, 0, B2, doors, TRV); for (const h of doors) { E.rect('vertex', h.u0, h.u1, h.y0, h.y1, -0.75, col('#2a2f31'), col('#454c4e')); if (!k.lite) for (let u = h.u0 + 0.8; u < h.u1; u += 0.9) E.rect('vertex', u - 0.02, u + 0.02, h.y0, h.y1, -0.72, MUL); }
+  for (let j = 0; j < nv; j++) { const t = (v) => col('#5f6d72').lerp(col('#dfe8ec', 1.05), Math.min(1, v / nv)); for (let i = 0; i < nu; i++) { const a = u0 + i * du, y = B2 + j * dv, dark = (i * 5 + j * 3) % 7 < 2 ? 0.72 : 1; E.rect('vertex', a, a + du, y, y + dv, k.lite ? 0 : -0.06, t(j).multiplyScalar(dark), t(j + 1).multiplyScalar(dark)); if (!k.lite && j === 0 && i % 3 !== 1) E.rect('vertex', a + 0.1, a + du - 0.1, y + 0.9, y + dv, -0.05, col('#dfe2dc')); } if (!k.lite) { E.box('vertex', u0, E.L, B2 + j * dv - 0.06, B2 + j * dv + 0.2, 0, 0.05, col('#c9cdca')); E.box('vertex', u0, E.L, B2 + j * dv + 0.95, B2 + j * dv + 1.0, 0, 0.03, MUL); } }
+  if (!k.lite) for (let i = 0; i <= nu; i++) { const u = u0 + i * du; E.box('vertex', Math.max(u0, u - 0.09), Math.min(E.L, u + 0.09), B2, H2, 0, 0.22, MUL); } E.box('vertex', u0, E.L, H2 - 0.2, H2 + 0.1, -0.1, 0.12, MUL);
   k.polygon('stone', [p[0], p[1], p[2], p[3], p[4], p[5]], base + H2, col('#d9c8ae'));
 }
 
-const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church, [THEATRE]: theatre, [CATHEDRAL]: cathedral, [CLOISTER]: cloister, ...RAMBLA_BUILD, ...CENTRE_BUILD, ...CIVIC_BUILD, ...CHURCHES_BUILD, ...FERNANDO_BUILD, ...CORNERS_BUILD, ...AVENUE_BUILD, ...CHAPELS_BUILD, ...OLDTOWN_BUILD, ...GATES_BUILD, ...SQUARES_BUILD, ...BRUJAS_BUILD, ...ESTELS_BUILD, ...SAVI_BUILD, ...UPPER_BUILD, ...FIRSTLINE_BUILD, ...POSTIGUET_BUILD, ...CAJAL_BUILD, ...WATERFRONT_BUILD, ...SANTACRUZ_BUILD, [ARENA]: arena };
+const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church, [THEATRE]: theatre, [CATHEDRAL]: cathedral, [CLOISTER]: cloister, ...RAMBLA_BUILD, ...CENTRE_BUILD, ...CIVIC_BUILD, ...CHURCHES_BUILD, ...FERNANDO_BUILD, ...CORNERS_BUILD, ...AVENUE_BUILD, ...CHAPELS_BUILD, ...OLDTOWN_BUILD, ...GATES_BUILD, ...SQUARES_BUILD, ...BRUJAS_BUILD, ...ESTELS_BUILD, ...SAVI_BUILD, ...UPPER_BUILD, ...ALTAMIRA_BUILD, ...FIRSTLINE_BUILD, ...POSTIGUET_BUILD, ...CAJAL_BUILD, ...WATERFRONT_BUILD, ...SANTACRUZ_BUILD, [ARENA]: arena };
 // the street in front of a landmark decides where its ground floor is
-const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]], [THEATRE]: [[4, 3]], [CATHEDRAL]: [[0, 29]], [CLOISTER]: [[12, 9]], ...RAMBLA_FRONTS, ...CENTRE_FRONTS, ...CIVIC_FRONTS, ...CHURCHES_FRONTS, ...FERNANDO_FRONTS, ...CORNERS_FRONTS, ...AVENUE_FRONTS, ...CHAPELS_FRONTS, ...OLDTOWN_FRONTS, ...GATES_FRONTS, ...SQUARES_FRONTS, ...BRUJAS_FRONTS, ...ESTELS_FRONTS, ...SAVI_FRONTS, ...UPPER_FRONTS, ...FIRSTLINE_FRONTS, ...POSTIGUET_FRONTS, ...CAJAL_FRONTS, ...WATERFRONT_FRONTS, ...SANTACRUZ_FRONTS, [ARENA]: ARENA_FRONT };
+const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]], [THEATRE]: [[4, 3]], [CATHEDRAL]: [[0, 29]], [CLOISTER]: [[12, 9]], ...RAMBLA_FRONTS, ...CENTRE_FRONTS, ...CIVIC_FRONTS, ...CHURCHES_FRONTS, ...FERNANDO_FRONTS, ...CORNERS_FRONTS, ...AVENUE_FRONTS, ...CHAPELS_FRONTS, ...OLDTOWN_FRONTS, ...GATES_FRONTS, ...SQUARES_FRONTS, ...BRUJAS_FRONTS, ...ESTELS_FRONTS, ...SAVI_FRONTS, ...UPPER_FRONTS, ...ALTAMIRA_FRONTS, ...FIRSTLINE_FRONTS, ...POSTIGUET_FRONTS, ...CAJAL_FRONTS, ...WATERFRONT_FRONTS, ...SANTACRUZ_FRONTS, [ARENA]: ARENA_FRONT };
 function baseOf(b, H) { const p = pairs(b.p), [[i, j]] = FRONTS[b.id], n = [-(p[j][1] - p[i][1]), p[j][0] - p[i][0]], l = Math.hypot(...n), ys = (b.id === CHURCH ? [0.45, 0.49, 0.53] : [0.1, 0.3, 0.5, 0.7, 0.9]).map((t) => H(p[i][0] + (p[j][0] - p[i][0]) * t + (n[0] / l) * 1.6, p[i][1] + (p[j][1] - p[i][1]) * t + (n[1] / l) * 1.6)).sort((a, c) => a - c); return ys[ys.length >> 1] + 0.08; }
 
 // real shops stand inside the arches of Casa Carbonell: bays for shops.js, set back into the opening
@@ -238,6 +241,7 @@ export function landmarkBays(b, H) {
   if (CAJAL_BUILD[b.id]) return cajalBays(b, baseOf(b, H), new Kit(true));
   if (POSTIGUET_BUILD[b.id]) return postiguetBays(b, baseOf(b, H), new Kit(true));
   if (FIRSTLINE_BUILD[b.id]) return firstlineBays(b, baseOf(b, H), new Kit(true));
+  if (ALTAMIRA_BUILD[b.id]) return altamiraBays(b, baseOf(b, H), new Kit(true));
   if (UPPER_BUILD[b.id]) return upperBays(b, baseOf(b, H), new Kit(true));
   if (SAVI_BUILD[b.id]) return saviBays(b, baseOf(b, H), new Kit(true));
   if (ESTELS_BUILD[b.id]) return estelsBays(b, baseOf(b, H), new Kit(true));

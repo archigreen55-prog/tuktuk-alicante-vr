@@ -78,7 +78,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
   const onLine = (x, z, ux, uz) => { for (let a = -4; a <= 4; a++) for (let b = -2.5; b <= 2.5; b++) if (line.has(Math.round((x + ux * a - uz * b) / 2) + ',' + Math.round((z + uz * a + ux * b) / 2))) return true; return false; };
   city.roads.forEach((r, id) => {
-    if (!/^(primary|secondary|tertiary|residential)$/.test(r.k)) return; const p = pairs(r.p), big = r.k !== 'residential', treed = big || rand(id * 3 + 1) < 0.4, hw = r.w / 2, side0 = rand(id * 3 + 2) < 0.5 ? 1 : -1; let s = 5 + rand(id) * 4, at = 0, n = 0;
+    if (!/^(primary|secondary|tertiary|residential)$/.test(r.k)) return; const p = pairs(r.p), big = r.k !== 'residential', treed = !/Rafael Altamira|Sant Elm|Jorge Juan/.test(r.n || '') /* no trees there in the photos */ && (big || rand(id * 3 + 1) < 0.4), hw = r.w / 2, side0 = rand(id * 3 + 2) < 0.5 ? 1 : -1; let s = 5 + rand(id) * 4, at = 0, n = 0;
     for (let i = 1; i < p.length; i++) {
       const [ax, az] = p[i - 1], [bx, bz] = p[i], l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l;
       for (; s < at + l; s += 5.5, n++) {
