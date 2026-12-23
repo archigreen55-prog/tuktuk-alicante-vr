@@ -5,7 +5,7 @@ import { rand } from '../geo.js';
 import { col } from './kit.js';
 import { cruzWays } from './cruzWays.js';
 
-const TREAD = col('#ffeed6', 1.42), RISER = col('#dcc19a', 1.02), NOSE = col('#fff2dd', 1.5), SLAB = col('#f6e6cc', 1.28), ROUGH = col('#d9bf98', 1), COPE = col('#e2d3b4', 1.35), DRAIN = col('#4b4f52'), IRON = col('#1d2023'), GLOW = col('#fff0cf', 1.25), UP = Array(4).fill([0, 1, 0]), PLANTS = ['bush', 'agave', 'red', 'basil', 'pink', 'bush', 'mixed', 'agave'];
+const TREAD = col('#ffe3bb', 1.45), RISER = col('#f0d9b6', 1.7), NOSE = col('#ffe9c8', 1.55), SLAB = col('#ffe2b8', 1.4), ROUGH = col('#d9bf98', 1), COPE = col('#e2d3b4', 1.35), DRAIN = col('#4b4f52'), IRON = col('#1d2023'), GLOW = col('#fff0cf', 1.25), UP = Array(4).fill([0, 1, 0]), PLANTS = ['bush', 'agave', 'red', 'basil', 'pink', 'bush', 'mixed', 'agave'];
 const NIB = 0.03, PIECE = 1.2, IN = 0.3;   // m: the edge of a step stands out over its face; the longest piece of a landing; how far the paving goes into the wall of a house
 
 // g: { bin(x, z) -> { k: drawn near, far: drawn far }, H, pot(kit, x, z, y, size, r, blue, cell), lamps: [[x, z]], low }
@@ -19,13 +19,13 @@ export function drawStairs({ bin, H, pot, lamps, low }) {
       const A = cuts[i - 1], B = cuts[i], l = B.s - A.s; if (l < 1e-3) continue; const n = Math.ceil(l / PIECE), wide = l > 0.75, up = B.y1 > B.y0;
       for (let j = 0; j < n; j++) {
         const s0 = A.s + l * j / n, s1 = A.s + l * (j + 1) / n, y0 = A.y1 + (B.y0 - A.y1) * j / n + lift, y1 = A.y1 + (B.y0 - A.y1) * (j + 1) / n + lift, p = f.at(s0), q = f.at(s1), K = bin(p.x, p.z), m = (s0 + s1) / 2, L0 = Math.max(edge(s0, 0), f.width(m, 0).wall ? edge(m, 0) : 0), L1 = Math.max(edge(s1, 0), f.width(m, 0).wall ? edge(m, 0) : 0), R0 = Math.max(edge(s0, 1), f.width(m, 1).wall ? edge(m, 1) : 0), R1 = Math.max(edge(s1, 1), f.width(m, 1).wall ? edge(m, 1) : 0);
-        const a = pt(p, -L0), b = pt(p, R0), c = pt(q, R1), d = pt(q, -L1), P = [[a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y1, c[1]], [d[0], y1, d[1]]]; K.far.quad(wide ? 'paving' : 'stone', P, UP, uv(P, wide ? 2.4 : 2.6), wide ? SLAB : TREAD);
+        const a = pt(p, -L0), b = pt(p, R0), c = pt(q, R1), d = pt(q, -L1), P = [[a[0], y0, a[1]], [b[0], y0, b[1]], [c[0], y1, c[1]], [d[0], y1, d[1]]]; K.far.quad('stone', P, UP, uv(P, 2.6), wide ? SLAB : TREAD);
         // where no house ends them: the side of the stairs, and paving from there to the next wall
         for (const [k, u, v, sg] of [[0, a, d, -1], [1, b, c, 1]]) {
-          const w = f.width(m, k); if (w.wall) continue; const N = Array(4).fill([p.nx * sg, 0, p.nz * sg]), to = w.far < 8 ? w.far + IN : w.d + 1.3, e = Math.max(1, Math.round((to - w.d) / 1.1));
+          const w = f.width(m, k); if (w.wall) continue; const N = Array(4).fill([p.nx * sg, 0, p.nz * sg]), to = w.far < 8 ? w.far + IN : w.d + 3.4, e = Math.max(1, Math.round((to - w.d) / 1.1));
           K.far.quad('stone', [[u[0], y0 - 1.1, u[1]], [v[0], y1 - 1.1, v[1]], [v[0], y1, v[1]], [u[0], y0, u[1]]], N, [0, 0, (s1 - s0) / 2.6, 0, (s1 - s0) / 2.6, 0.42, 0, 0.42], ROUGH);
           const at = (Q, o, y) => { const [x, z] = pt(Q, o * sg); return [x, o - w.d < 0.05 || W.square(x, z) ? y - 0.004 : H(x, z) + 0.05, z]; };
-          for (let g = 0; g < e; g++) { const o0 = w.d + (to - w.d) * g / e, o1 = w.d + (to - w.d) * (g + 1) / e, S = [at(p, o0, y0), at(p, o1, y0), at(q, o1, y1), at(q, o0, y1)]; K.far.quad('paving', S, UP, uv(S, 2.4), SLAB); }
+          for (let g = 0; g < e; g++) { const o0 = w.d + (to - w.d) * g / e, o1 = w.d + (to - w.d) * (g + 1) / e, S = [at(p, o0, y0), at(p, o1, y0), at(q, o1, y1), at(q, o0, y1)]; if (W.other(f, (S[0][0] + S[2][0]) / 2, (S[0][2] + S[2][2]) / 2)) continue; K.far.quad('stone', S, UP, uv(S, 2.6), SLAB); }
           if (w.far >= 8) { const S = [at(p, to, y0), at(q, to, y1)]; K.far.quad('stone', [[S[0][0], S[0][1] - 1, S[0][2]], [S[1][0], S[1][1] - 1, S[1][2]], S[1], S[0]], N, [0, 0, 0.5, 0, 0.5, 0.4, 0, 0.4], ROUGH); }
         }
       }
@@ -52,7 +52,7 @@ export function drawStairs({ bin, H, pot, lamps, low }) {
     for (let s = 0.9 + rand(id) * 0.8, i = 0; s < f.L - 0.6; i++) {
       const q = f.at(s), a = f.width(s, 0), b = f.width(s, 1), all = a.d + b.d, both = all > 2.9;
       for (const k of both ? [0, 1] : [i % 2]) {
-        const w = k ? b : a, r = rand(id * 31 + i * 7 + k * 3), near = f.level0.some(([v, d], j) => Math.abs(v - s) < d + 0.4 && (j === 0 || j === f.level0.length - 1 || !w.wall)); if (!w.wall || r > 0.74 || near) continue;
+        const w = k ? b : a, r = rand(id * 31 + i * 7 + k * 3), near = f.level0.some(([v, d], j) => Math.abs(v - s) < d + 0.4 && (j === 0 || j === f.level0.length - 1 || !w.wall)); if (!w.wall || r > 0.74 || near || (f.own && s > f.own[0] && s < f.own[1])) continue;
         const size = (all > 3.2 ? 0.95 : 0.7) + r * 0.85, o = (w.d - 0.1 - 0.2 * size) * (k ? 1 : -1), [x, z] = pt(q, o), cell = PLANTS[Math.floor(rand(id * 5 + i * 3 + k) * 8)];
         pot(bin(x, z).k, x, z, f.level(s) + lift - 0.04, size, rand(i * 11 + id + k), rand(i + k * 9 + id * 17) < 0.3, cell);
       }

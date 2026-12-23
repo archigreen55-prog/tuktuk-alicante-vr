@@ -6,22 +6,24 @@ import { FootWorld, Walker } from '../src/game/walker.js';
 import { Terrain } from '../src/city/terrain.js';
 import { clearLanes, inRing, levelCruz, SQUARE } from '../src/city/real/cruzWays.js';
 import { Way } from '../src/game/way.js';
+import { WalkCam } from '../src/game/walkCam.js';
 
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
 const json = async (f) => JSON.parse(await readFile(f, 'utf8')), city = await json('data/city.json'), raw = await readFile(city.meta.terrain.file), { walks } = await json('data/walks.json'), map = (await json('data/stories-map.json')).stories;
 const load = () => Terrain.fromBin(city.meta.terrain, raw.buffer.slice(raw.byteOffset, raw.byteOffset + raw.byteLength)), before = load(), terrain = load();
 clearLanes(city); const C = levelCruz(terrain, city), H = (x, z) => terrain.height(x, z), R = city.meta.rect, W = new FootWorld({ city, groundY: H, bounds: { minX: R.minX + 5, maxX: R.maxX - 5, minZ: R.minZ + 5, maxZ: R.maxZ - 5 } });
 
-// from point to point like somebody who follows the marks; leap: the most he rises or falls in one frame
+// from point to point like somebody who follows the marks; leap: the most he rises or falls in one frame; the eye behind him: inside a house, under the ground or behind a parapet (bad), above the lane (high), close to his back (tight)
 function walk(pts, dt = 1 / 60, boost = true) {
-  const w = new Walker(W); w.place(...pts[0], 0); let t = 0, leap = 0, last = w.y, flew = false;
+  const w = new Walker(W), cam = new WalkCam(); w.place(...pts[0], Math.atan2(pts[0][0] - pts[1][0], pts[0][1] - pts[1][1])); cam.reset(w.heading); let t = 0, leap = 0, last = w.y, flew = false; const eye = { n: 0, bad: 0, high: 0, tight: 0, where: null };
   for (let i = 1; i < pts.length; i++) for (let n = 0; Math.hypot(pts[i][0] - w.x, pts[i][1] - w.z) > 0.8; n += dt) {
     if (n > 25) return { stuck: [i, w.x.toFixed(1), w.z.toFixed(1), w.y.toFixed(1)] }; const dx = pts[i][0] - w.x, dz = pts[i][1] - w.z, l = Math.hypot(dx, dz);
     w.update(dt, { x: dx / l, y: -dz / l, yaw: 0, up: false, down: false, boost }); t += dt; leap = Math.max(leap, Math.abs(w.y - last)); last = w.y; if (w.mode !== 'walk') flew = true;
+    const c = cam.update(dt, w, W); eye.n++; if (cam.d < 1.2) eye.tight++; else { const hy = cam.y + 1.45; if (W.solid(c.px, c.pz, c.py) || W.sight(w.x, w.z, hy, c.px, c.pz, c.py) < 1) { eye.bad++; eye.where ||= [w.x.toFixed(1), w.z.toFixed(1)]; } eye.high = Math.max(eye.high, c.py - H(c.px, c.pz)); }
   }
-  return { t, leap, y: w.y, flew };
+  return { t, leap, y: w.y, flew, eye };
 }
-const go = (name, pts) => { for (const [dt, boost] of [[1 / 60, false], [1 / 60, true], [1 / 25, true]]) for (const [way, p] of [['', pts], [', back', [...pts].reverse()]]) { const r = walk(p, dt, boost); check(!r.stuck && r.leap < 0.75 && !r.flew, `${name}${way}, ${Math.round(1 / dt)} frames a second${boost ? ', running' : ''}`, r.stuck ? 'stuck at ' + r.stuck : `${Math.round(r.t)} s, to ${r.y.toFixed(1)} m, leap ${r.leap.toFixed(2)}`); } };
+const go = (name, pts) => { for (const [dt, boost] of [[1 / 60, false], [1 / 60, true], [1 / 25, true]]) for (const [way, p] of [['', pts], [', back', [...pts].reverse()]]) { const r = walk(p, dt, boost); check(!r.stuck && r.leap < 0.75 && !r.flew, `${name}${way}, ${Math.round(1 / dt)} frames a second${boost ? ', running' : ''}`, r.stuck ? 'stuck at ' + r.stuck : `${Math.round(r.t)} s, to ${r.y.toFixed(1)} m, leap ${r.leap.toFixed(2)}`); if (!r.stuck && dt < 0.02 && !boost) { const e = r.eye; check(!e.bad && e.high < 3.4 && e.tight < e.n * 0.2, '     the eye stays in the lane', `${e.bad} bad${e.where ? ' at ' + e.where : ''}, up to ${e.high.toFixed(1)} m above the paving, close to his back ${Math.round(e.tight / e.n * 100)} %`); } } };
 
 for (const f of C.list) { const p = []; for (let s = 0.2; s < f.L; s += 1.5) { const q = f.at(s), a = f.width(s, 0), b = f.width(s, 1), o = ((b.wall ? b.d : 2.4) - (a.wall ? a.d : 2.4)) / 2; p.push([q.x + q.nx * o, q.z + q.nz * o]); } go(`stairs ${f.n}, ${f.steps.length} steps`, p); }
 for (const k of walks) {

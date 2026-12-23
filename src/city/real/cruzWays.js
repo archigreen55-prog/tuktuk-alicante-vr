@@ -2,10 +2,11 @@
 // they are between the houses and how high every step lies. The ground takes these heights, so the man, the tuk-tuk, the houses and the pots all stand
 // on them. No three.js here: tools/test-cruz-walk.mjs climbs them in Node. cruzStairs.js draws them.
 
-// p: the way from end to end; x: the points where another lane crosses, e: the ends: level for so many metres on each side
+// p: the way from end to end; x: the points where another lane crosses, e: the ends: level for so many metres on each side; near: the steps go on to a wall that stands so many
+// metres farther than half of the stairs; own: from metre to metre cruzPostcard.js puts the plants
 export const STAIRS = [
-  { n: 'Carrer de Sant Rafael', x: { 2: 2, 5: 1.4 }, e: [1.1, 0.5], p: [[305.7, -163.4], [311, -181.9], [314.9, -197.7], [318.7, -210], [321.8, -215.9], [324.7, -221.7], [336.2, -235.5]] },
-  { n: 'Carrer de Sant Isidor', x: { 1: 1.6, 2: 0.9 }, e: [0.8, 0.5], p: [[315.3, -226.6], [324.7, -221.7], [339.6, -216.8], [342.2, -216.3]] },
+  { n: 'Carrer de Sant Rafael', x: { 2: 2, 5: 2.2 }, e: [1.1, 0.5], near: 2.4, own: [43, 63], p: [[305.7, -163.4], [311, -181.9], [314.9, -197.7], [318.7, -210], [321.8, -215.9], [324.7, -221.7], [336.2, -235.5]] },
+  { n: 'Carrer de Sant Isidor', x: { 1: 2.6, 2: 0.9 }, e: [0.8, 0.5], p: [[315.3, -226.6], [324.7, -221.7], [339.6, -216.8], [342.2, -216.3]] },
   { n: 'Carrer del Degà Martí', x: {}, e: [1.7, 1.7], p: [[276, -222.1], [281.5, -211.1]] },
   { n: 'Carrer de Sant Bartomeu', x: {}, e: [1.8, 1.8], p: [[286.8, -213.2], [289.7, -203.2]] },
   { n: 'Carrer de Santa Llúcia', x: {}, e: [1.1, 2], p: [[292.3, -164.6], [284.1, -194.2], [282, -201]] },
@@ -20,10 +21,10 @@ const pairs = (f) => Array.from({ length: f.length / 2 }, (_, i) => [f[i * 2], f
 export const inRing = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 
 class Flight {
-  constructor({ n, x, e, p }, old, segs) {
-    this.n = n; this.p = p; this.s = [0]; for (let i = 1; i < p.length; i++) this.s.push(this.s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); this.L = this.s[p.length - 1];
+  constructor({ n, x, e, p, near = NEAR, own = null }, old, segs) {
+    this.n = n; this.own = own; this.p = p; this.s = [0]; for (let i = 1; i < p.length; i++) this.s.push(this.s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); this.L = this.s[p.length - 1];
     this.N = Math.ceil(this.L / STEP); this.side = [[], []];   // the width to the left and to the right, sample by sample: { d, wall }
-    for (let i = 0; i <= this.N; i++) { const q = this.at(this.L * i / this.N); for (const k of [0, 1]) { const sg = k ? 1 : -1, d = cast(segs, q.x, q.z, q.nx * sg, q.nz * sg, FAR); this.side[k].push(d < CORE + NEAR ? { d, wall: true, far: d } : { d: CORE, wall: false, far: d }); } }
+    for (let i = 0; i <= this.N; i++) { const q = this.at(this.L * i / this.N); for (const k of [0, 1]) { const sg = k ? 1 : -1, d = cast(segs, q.x, q.z, q.nx * sg, q.nz * sg, FAR); this.side[k].push(d < CORE + near ? { d, wall: true, far: d } : { d: CORE, wall: false, far: d }); } }
     // from crossing to crossing: whole steps between the two heights, laid where the hill climbs
     this.steps = []; const stops = [[0, e[0]], ...Object.entries(x).map(([i, d]) => [this.s[i], d]), [this.L, e[1]]]; this.knots = [[0, old(...p[0])]]; this.level0 = stops;
     for (let j = 1; j < stops.length; j++) this.lay(...stops[j - 1], ...stops[j], old);
@@ -63,7 +64,7 @@ function cast(segs, x, z, dx, dz, far) { let t = far; for (const [ax, az, bx, bz
 
 export class CruzWays {
   constructor(old, city, terrace = SQUARE) {
-    const segs = []; for (const b of city.buildings) { const p = pairs(b.p); if (p.some(([x, z]) => x > 230 && x < 360 && z > -270 && z < -140)) p.forEach((a, i) => segs.push([...a, ...p[(i + 1) % p.length]])); }
+    const segs = []; this.walls = []; for (const b of city.buildings) { const p = pairs(b.p); if (!p.some(([x, z]) => x > 226 && x < 455 && z > -310 && z < -108)) continue; const near = p.some(([x, z]) => x > 230 && x < 360 && z > -270 && z < -140); p.forEach((a, i) => { const q = [...a, ...p[(i + 1) % p.length]]; this.walls.push(q); if (near) segs.push(q); }); }
     this.old = old; this.terrace = terrace; const r = terrace.ring; for (let i = 1; i < r.length; i++) segs.push([...r[i], ...r[(i + 1) % r.length]]); this.list = STAIRS.map((f) => new Flight(f, old, segs));
     const [a, c] = r, l = Math.hypot(c[0] - a[0], c[1] - a[1]); this.front = { a, u: [(c[0] - a[0]) / l, (c[1] - a[1]) / l], n: [(c[1] - a[1]) / l, -(c[0] - a[0]) / l], l };
     this.box = [1e9, 1e9, -1e9, -1e9]; for (const [x, z] of [...this.list.flatMap((f) => f.p), ...r]) { this.box[0] = Math.min(this.box[0], x - FAR - 2); this.box[1] = Math.min(this.box[1], z - FAR - 2); this.box[2] = Math.max(this.box[2], x + FAR + 2); this.box[3] = Math.max(this.box[3], z + FAR + 2); }
@@ -78,8 +79,12 @@ export class CruzWays {
     for (const f of this.cells[k]) { const q = f.find(x, z); if (!q) continue; const w = f.width(q.s, q.o > 0 ? 1 : 0), a = Math.abs(q.o); if (a > (w.wall ? w.d + BOX : Math.min(FAR, w.far + BOX)) + pad) continue; const out = w.wall ? 0 : Math.max(0, a - w.d); if (!best || out < best.out - 1e-6 || (out === best.out && a < Math.abs(best.o))) best = { f, s: q.s, o: q.o, out }; }
     return best;
   }
-  // the steps themselves, without the level ends: no other paving there
-  steep(x, z) { const q = this.on(x, z); return !!q && !q.out && !q.f.level0.some(([v, d]) => Math.abs(q.s - v) < d - 0.2); }
+  // how far the next house stands from a point in front of a wall: nothing hangs out over the narrowest passages
+  ahead(x, z, dx, dz, far = 6) { return cast(this.walls, x, z, dx, dz, far); }
+  // the stairs with their crossings, without the level ends: no other paving there
+  steep(x, z) { const q = this.on(x, z); return !!q && !q.out && ![q.f.level0[0], q.f.level0.at(-1)].some(([v, d]) => Math.abs(q.s - v) < d - 0.2); }
+  // are the steps of another flight here
+  other(f, x, z) { const q = this.on(x, z); return !!q && q.f !== f && !q.out; }
   // the square and the steps in front of it: 0 outside, 1 on it
   square(x, z) { const { ring } = this.terrace; if (x < 277 || x > 301 || z < -235 || z > -215) return 0; if (inRing(ring, x, z)) return 1; const { a, u, n, l } = this.front, s = (x - a[0]) * u[0] + (z - a[1]) * u[1], d = (x - a[0]) * n[0] + (z - a[1]) * n[1], w = SQUARE_STEPS.n * SQUARE_STEPS.d; return s > -0.2 && s < l + 0.2 && d >= 0 && d < w ? 1 - d / w : 0; }
   height(x, z) {
@@ -103,6 +108,7 @@ export const cruzWays = () => ways;
 export function levelCruz(terrain, city, terrace = SQUARE) {
   for (const p of city.plazas) { const q = pairs(p.p), c = [0, 1].map((i) => q.reduce((a, v) => a + v[i], 0) / q.length); if (inRing(terrace.ring, ...c)) p.own = true; }   // santaCruz.js draws the square
   const old = terrain.height.bind(terrain); ways = new CruzWays(old, city, terrace); terrain.height = (x, z) => ways.height(x, z) ?? old(x, z);
+  city.footways = [...(city.footways || []), ...ways.list.map((f) => ({ p: f.p.flat(), w: 3.4 }))];   // for the maps
   const r = terrace.ring; for (let i = 1; i < r.length; i++) city.walls.push({ p: [...r[i], ...r[(i + 1) % r.length]], h: 1.3, closed: 0, own: true, solid: true, top: terrace.y + 1.3 });
   return ways;
 }

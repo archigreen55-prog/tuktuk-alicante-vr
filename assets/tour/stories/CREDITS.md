@@ -139,3 +139,4 @@
 | plazaDeToros.webp | Арена кориди | PiotrMig | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Plaza_de_toros_de_Alicante_(3).jpg) |
 | despertar.webp | «Пробудження» | Halina Frederiksen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(68).jpg) |
 | sanfernando43.webp | Дім на Сан-Фернандо | chisloup | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(12).jpg) |
+| sanrafael.webp | Сходи Сан-Рафаель | Varondán | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Calle_San_Rafael,_Alicante.jpg) |

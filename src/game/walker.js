@@ -69,6 +69,15 @@ export class FootWorld {
   }
   // is the point inside something solid (the camera, a tower rising from a roof)
   solid(x, z, y) { if (y < this.groundY(x, z)) return true; for (const s of this.near(x, z)) if (this.inside(s, x, z) && this.topOf(s, x, z) > y) return true; return false; }
+  // how much of the straight line from him to the eye behind him is free of walls that stand by themselves (a parapet, a garden wall), 0..1
+  sight(x0, z0, y0, x1, z1, y1) {
+    let t = 1; const ex = x1 - x0, ez = z1 - z0;
+    for (const c of new Set([this.near(x0, z0), this.near((x0 + x1) / 2, (z0 + z1) / 2), this.near(x1, z1)])) for (const s of c) {
+      if (!s.open) continue; const [[ax, az], [bx, bz]] = s.ring, dx = bx - ax, dz = bz - az, D = ex * dz - ez * dx; if (Math.abs(D) < 1e-9) continue;
+      const u = ((ax - x0) * dz - (az - z0) * dx) / D, v = ((ax - x0) * ez - (az - z0) * ex) / D; if (u > 0 && u < t && v >= 0 && v <= 1 && s.top > y0 + (y1 - y0) * u) t = u;
+    }
+    return t;
+  }
   // pushes the circle out of the walls that reach above his knees; [x, z]
   push(x, z, y, r = WALK.r, shore = true) {
     const lim = y + WALK.step;

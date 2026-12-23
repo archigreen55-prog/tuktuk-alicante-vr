@@ -7,18 +7,20 @@ import { Kit, Wall, col } from './kit.js';
 import { Front, spread } from './rambla.js';
 import { flat } from './corners.js';
 import { CRUZ, part } from './santaCruzArt.js';
+import { WHITE, BLUE, SKY, RED, IRON, CLAY, RUBBLE, COPE, TILE, LEAF, DARK, pot, wallPot, trough, belly, awning, blind, rubble, lantern, azulejo, ring } from './cruzParts.js';
+import { POSTCARD } from './cruzPostcard.js';
 import { cruzWays, clearLanes, lanesOf, inside, SQUARE, SQUARE_STEPS } from './cruzWays.js';
 import { drawStairs } from './cruzStairs.js';
 
 // outline.front wall.other walls on a lane
-const PLAN = `269340213.1.2.0 269341660.1.0 269341662.2.3 269341664.1.2.3 269341665.2.1.0 269341667.3.1 269341669.4.0 269341671.3.1.0 269351331.0 269351336.1 269351340.2 269351347.0 269351349.0 269351352.0.4 269351355.4.6 269351357.4 269365815.1.3 269365819.2 269365824.1 269365827.2 269365833.2.1 269365835.0.2 269365837.0.3 269365839.3 269365841.3.2 269365843.3.4 269365844.3 269365846.4 269476140.6 269492596.1 269492598.3.0.1 269492599.1.0 269492600.3.5 269492601.2.0 269492603.6 269492856.0.1 269492858.1 269492859.5.4 269492860.0 269493375.1 269493381.2 269493383.2 269497181.10 269497184.1.3 269497185.0.2 269497187.0.2 269497189.2 269497191.0.3 269497193.1.4.3 269497195.3.2 269497196.1.4 269497198.0.3 269497202.0.4.3 269497204.1.4.3 269497208.5 269497210.5 269499731.1 269499732.0 269499733.1.0 269499734.0 269534836.0 269534837.0.1 269534838.0 269534839.3.2.1 269534840.0.3 269534841.0 269534842.0.3 269534843.0.3 269534844.0 269534845.4 269534846.0 269534847.2.3 269534848.1.5 269535001.6.7.5.4 269535003.2 269535004.0 269535005.2 269535006.2 269541556.6 269541558.2 269570615.0 269570617.0 269570620.0 269570624.0 269570629.0 269570632.0 269570637.0 269570639.0 269570641.6.7.8 269571497.2 269571499.2 269571500.2 269571505.1 269571507.3.2 269571508.2 269571513.6 269571514.7 269574558.6 269574562.2 269574563.2 269574565.2 269574566.3 269574570.2 269574572.4 269574576.4 269574579.2 269574581.3 269574582.2 269574584.1.2 269574586.4 269340200.7 269340230.4 269492597.0.1 269492602.0.4 269492861.6 269493372.0 269497200.3 269497206.3.2`
+const PLAN = `269492857.3 269493373.2.0.4 269493370.0.1 269493377.0.3 269493376.0 269340213.1.2.0 269341660.1.0 269341662.2.3 269341664.1.2.3 269341665.2.1.0 269341667.3.1 269341669.4.0 269341671.3.1.0 269351331.0 269351336.1 269351340.2 269351347.0 269351349.0 269351352.0.4 269351355.4.6 269351357.4 269365815.1.3 269365819.2 269365824.1 269365827.2 269365833.2.1 269365835.0.2 269365837.0.3 269365839.3 269365841.3.2 269365843.3.4 269365844.3 269365846.4 269476140.6 269492596.6.1 269492598.3.0.1 269492599.1.0 269492600.3.5 269492601.2.0 269492603.4.5.6 269492856.0.1 269492858.3.2.1 269492859.5.4 269492860.0 269493375.1 269493381.2 269493383.2 269497181.10 269497184.1.3 269497185.0.2 269497187.0.2 269497189.2 269497191.0.3 269497193.1.4.3 269497195.3.2 269497196.1.4 269497198.0.3 269497202.0.4.3 269497204.1.4.3 269497208.5 269497210.5 269499731.1 269499732.0 269499733.1.0 269499734.0 269534836.0 269534837.0.1 269534838.0 269534839.3.2.1 269534840.0.3 269534841.0 269534842.0.3 269534843.0.3 269534844.0 269534845.4 269534846.0 269534847.6.5.4.2 269534848.1.5 269535001.6.7.5.4 269535003.2 269535004.0 269535005.2 269535006.2 269541556.6 269541558.2 269570615.0 269570617.0 269570620.0 269570624.0 269570629.0 269570632.0 269570637.0 269570639.0 269570641.6.7.8 269571497.2 269571499.2 269571500.2 269571505.1 269571507.3.2 269571508.2 269571513.6 269571514.7 269574558.6 269574562.2 269574563.2 269574565.2 269574566.3 269574570.2 269574572.4 269574576.4 269574579.2 269574581.3 269574582.2 269574584.1.2 269574586.4 269340200.7 269340230.4 269492597.0.1 269492602.0.4 269492861.6 269493372.0 269497200.3 269497206.3.2`
   .split(' ').map((s) => s.split('.')).reduce((o, [id, ...e]) => { o['way/' + id] = e.map(Number); return o; }, {});
 export const SANTACRUZ_IDS = Object.keys(PLAN);
 export const SANTACRUZ_FRONTS = Object.fromEntries(SANTACRUZ_IDS.map((id) => [id, [[PLAN[id][0] + 1, PLAN[id][0]]]]));   // the end of the ring is closed in frontsOf()
 export const QUARTER = { x0: 232, x1: 448, z0: -304, z1: -116, k: 0.2 };   // the ground mesh follows the lanes closely here
 export const closeFronts = (city) => { clearLanes(city); for (const b of city.buildings) if (PLAN[b.id]) SANTACRUZ_FRONTS[b.id][0][0] = (PLAN[b.id][0] + 1) % (b.p.length / 2); };
 
-const WHITE = '#f8f6f0', BLUE = '#1f5fae', SKY = '#4c9fd6', RED = '#87443a', IRON = col('#1d2023'), CLAY = col('#b5583a'), RUBBLE = col('#eed3a8', 1.6), COPE = col('#e2d3b4', 1.35), TILE = col('#ffffff', 0.95), LEAF = col('#ffffff', 1.15), BLOOM = [new THREE.Color(7, 0.35, 4.5), new THREE.Color(8, 0.2, 0.7), new THREE.Color(4.5, 0.5, 7)], DARK = col('#2a211c'), TILES = ['#3f78b4', '#e9e6da', '#7fa9cf', '#d9a648', '#e9e6da', '#2d5a92', '#8fb7a2'].map((h) => col(h)), PAVE = col('#fff1da', 1.45);
+const BLOOM = [new THREE.Color(7, 0.35, 4.5), new THREE.Color(8, 0.2, 0.7), new THREE.Color(4.5, 0.5, 7)], TILES = ['#3f78b4', '#e9e6da', '#7fa9cf', '#d9a648', '#e9e6da', '#2d5a92', '#8fb7a2'].map((h) => col(h)), PAVE = col('#fff1da', 1.45);
 const WALLS = [[WHITE, 1.55, 66], ['#f6ecd8', 1.4, 12], ['#cfe2ee', 1.12, 7], ['#e6b04e', 1.12, 7], ['#d98a62', 1.12, 6], ['#a83c32', 1.05, 3], ['#efe0a6', 1.12, 3]], TRIMS = [[BLUE, 45], [SKY, 12], ['#6b4a30', 25], ['#35604a', 8], ['#8b8f90', 10]];
 const pick = (list, r) => { let s = r * list.reduce((a, q) => a + q[q.length - 1], 0); for (const q of list) if ((s -= q[q.length - 1]) <= 0) return q; return list[0]; };
 // read off the photos: [wall, k], trim, roof, what stands out
@@ -32,8 +34,12 @@ const KNOWN = {
   'way/269492600': K(WHITE, '#6b4a30', 'terrace', { blank: [4], dado: 'stone' }), 'way/269365815': K('#f3ded0', '#a8503f', 'red', { belly: true }),
   // the way in from Carrer d'Àlvarez: the blue front with the cat, the white house with the stone foot opposite
   'way/269351336': K(WHITE, WHITE, 'terrace', { dado: 'band', band: '#1c56c4', high: 2.75, talavera: true, awning: 'stripes', belly: true }), 'way/269365843': K(WHITE, '#efe3c4', 'red', { dado: 'stone', talavera: true }),
-  // Carrer de Sant Rafael: blue shutters, a striped awning, a wall of painted pots; the white house with the mint door
-  'way/269534842': K(WHITE, '#2577c8', 'tiles', { dado: 'band', band: '#1f72cf', high: 1.5, talavera: true, awning: 'stripes' }), 'way/269534847': K('#f6efdf', '#2577c8', 'terrace', { talavera: true }), 'way/269492602': K(WHITE, '#7fd1bd', 'terrace', {}),
+  // Carrer de Sant Rafael, up the stairs, after two photos of Varondán: on the left a low wall with tiles on it, the white house with the mint door, a cream one with flowers on its
+  // balconies, a white one with blue frames, one with balconies like boxes; on the right the blue number 22, the one with a red edge, and farther up a pink one and one with ochre hoods
+  'way/269492857': K('#e4d9c6', null, 'tiles', { lv: 1, blank: [3], hut: false, low: true }), 'way/269492858': K(WHITE, null, 'terrace', { lv: 2, rough: [4], hut: true }), 'way/269492603': K('#f6ecd8', null, 'terrace', { lv: 2, boxes: true, dado: null, talavera: true }),
+  'way/269492596': K(WHITE, SKY, 'terrace', { lv: 2, low: true, boxes: true, dado: null, pergola: true }), 'way/269492602': K(WHITE, null, 'terrace', { lv: 2, low: true, solid: true, dado: null }), 'way/269492599': K(WHITE, '#6b4a30', 'terrace', { lv: 2, low: true, dado: 'stone' }), 'way/269493376': K(WHITE, '#2577c8', 'terrace', { hut: false }), 'way/269493370': K(WHITE, null, 'red', { hut: false }),
+  'way/269493377': K(WHITE, BLUE, 'terrace', { belly: true, edge: '#5aa5e6', dado: null, talavera: true }), 'way/269493373': K('#f6ecd8', '#6b4a30', 'terrace', { boxes: true }), 'way/269534847': K(WHITE, SKY, 'terrace', { lv: 2, boxes: true, talavera: true, dado: 'band', band: '#5aa5e6' }),
+  'way/269534842': K('#efc4b0', null, 'terrace', { lv: 2, dado: null, climb: true }), 'way/269534843': K(WHITE, '#d9a545', 'tiles', { lv: 2, belly: true, dado: null, edge: '#d9a545', climb: true }), 'way/269534840': K(WHITE, '#1f7a3d', 'terrace', { lv: 2, dado: 'stone', high: 1.5 }),
   // Carrer de Sant Roc below the chapel: peach, white with old tiles, dark red, and the low yellow house with a tiled roof opposite
   'way/269574584': K('#f0b48c', '#4a4f55', 'terrace', { dado: 'stone' }), 'way/269574558': K(WHITE, '#4a4f55', 'terrace', { dado: 'tiles', high: 2.4, pergola: true, climb: true }), 'way/269574579': K('#a5382f', '#e2ddd0', 'terrace', { climb: true, boxes: true, belly: true }), 'way/269571507': K('#eec25a', '#7a4a34', 'tiles', { belly: true, dado: 'stone' }),
 };
@@ -44,46 +50,29 @@ const styleOf = (b) => {
 };
 const inRing = (p, x, z) => { let r = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) r = !r; return r; };
 
-// ---------- flowers ----------
-// a clay pot with a plant: crossed cards of leaves, small bright cards for the flowers. y is a height of the world
-const CELLS = ['red', 'bush', 'pink', 'mixed', 'agave', 'basil', 'red', 'bush'];
-const cards = (k, cell, x, z, y, w, h, turn) => { const up = [0, 0.85, 0.5], [u0, v0, u1, v1] = CRUZ[cell]; for (const a of [turn, turn + 1.57]) { const c = Math.cos(a) * w, d = Math.sin(a) * w; k.quad('cruz', [[x - c, y, z - d], [x + c, y, z + d], [x + c, y + h, z + d], [x - c, y + h, z - d]], [up, up, up, up], [u0, v0, u1, v0, u1, v1, u0, v1], LEAF); } };
-export function pot(k, x, z, y, s, r, blue = false, cell = null) {
-  if (k.lite) return; k.revolve('vertex', x, z, y, [[0.12 * s, 0], [0.19 * s, 0.32 * s], [0.215 * s, 0.33 * s], [0.215 * s, 0.38 * s]], 7, blue ? col('#2f6fb8') : CLAY);
-  cell ||= CELLS[Math.floor(r * 97) % CELLS.length]; const h = (cell === 'agave' ? 0.85 : 0.45 + r * 0.55) * s; cards(k, cell, x, z, y + 0.3 * s, h * (cell === 'agave' ? 0.62 : 0.5), h, r * 6);
-}
-// a pot on the wall: painted Talavera ware or plain clay, geraniums over it
-const wallPot = (W, u, y, r, talavera = false) => { if (W.k.lite) return; if (talavera) W.image('cruz', u - 0.13, u + 0.13, y - 0.04, y + 0.2, 0.17, CRUZ.talavera, LEAF); else W.box('vertex', u - 0.09, u + 0.09, y, y + 0.17, 0.02, 0.17, CLAY); W.image('cruz', u - 0.2, u + 0.2, y + 0.12, y + 0.48, 0.13, CRUZ[CELLS[Math.floor(r * 31) % 4]], LEAF); };
-const trough = (W, u0, u1, y, z, r) => { if (W.k.lite) return; W.box('vertex', u0, u1, y, y + 0.17, z - 0.18, z, CLAY); const n = Math.max(1, Math.round((u1 - u0) / 0.42)); for (let i = 0; i < n; i++) { const a = u0 + ((u1 - u0) * i) / n, c = u0 + ((u1 - u0) * (i + 1)) / n; W.image('cruz', a - 0.04, c + 0.04, y + 0.1, y + 0.5, z - 0.06 + (i % 2) * 0.05, CRUZ[CELLS[(Math.floor(r * 50) + i) % 4]], LEAF); } };
-// a window grille with a belly, a striped awning, a straw blind hung out over the rail
-const belly = (W, u0, u1, y0, y1) => { const h = y1 - y0, P = [[0, 0.05], [0.12, 0.3], [0.34, 0.33], [0.62, 0.14], [1, 0.06]]; for (let i = 1; i < P.length; i++) { const [a, z0] = P[i - 1], [b, z1] = P[i]; W.strip('cruz', u0, u1, y0 + h * a, z0, y0 + h * b, z1, 0.1, 1, LEAF, part('belly', 0, a, 1, b)); } };
-const awning = (W, u0, u1, y, kind) => { W.strip('cruz', u0, u1, y - 0.42, 0.95, y, 0.03, 0.8, 0.5, LEAF, part(kind, 0, 0.3, 1, 1)); W.strip('cruz', u0, u1, y - 0.62, 0.95, y - 0.42, 0.95, 0, 1, LEAF, part(kind, 0, 0, 1, 0.3)); };
-const blind = (W, u0, u1, y1, out) => { W.strip('cruz', u0, u1, y1 - 0.75, 0.16, y1, 0.04, 0.1, 1, LEAF, part('blind', 0, 0.5, 1, 1)); W.strip('cruz', u0, u1, y1 - 1.35, out, y1 - 0.75, 0.16, 0.4, 0.9, LEAF, part('blind', 0, 0, 1, 0.5)); };
-// rubble: the stone photo at half its size
-const rubble = (W, u0, u1, y0, y1, z, c) => { if (y1 > y0) W.strip('stone', u0, u1, y0, z, y1, z, 0, 1, c, [u0 / 1.3 + W.seed, y0 / 1.3, u1 / 1.3 + W.seed, y1 / 1.3]); };
-const lantern = (k, W, u, y) => { W.box('vertex', u - 0.02, u + 0.02, y + 0.36, y + 0.4, 0, 0.3, IRON); const q = W.P(u, 0, 0.28); k.revolve('vertex', q[0], q[2], W.base, [[0.05, y], [0.11, y + 0.26]], 4, col('#fff0cf', 1.2)); k.revolve('vertex', q[0], q[2], W.base, [[0.14, y + 0.26], [0.03, y + 0.38]], 4, IRON); };
-// a dado of painted tiles
-const azulejo = (W, u0, u1, y0, y1, kind = 'tilesA') => { for (let y = y0; y < y1 - 0.02; y += 0.8) for (let u = u0; u < u1 - 0.02; u += 0.8) { const a = Math.min(0.8, u1 - u), b = Math.min(0.8, y1 - y); W.image('cruz', u, u + a, y, y + b, 0.03, part(kind, 0, 0, a / 0.8, b / 0.8), LEAF); } };
-const ring = (W, h, w, c) => { if (W.k.lite) return; for (const [a, b, y0, y1] of [[h.u0 - w, h.u0, h.y0, h.y1 + w], [h.u1, h.u1 + w, h.y0, h.y1 + w], [h.u0, h.u1, h.y1, h.y1 + w]]) W.rect('vertex', a, b, y0, y1, 0.02, c); };
-
 // ---------- a house ----------
+// the free space in front of a wall: over a passage of a metre and a half there is neither a balcony nor an awning
+const ahead = (S, u) => { const W = cruzWays(), v = S.P(u, 0, 0.05); return W ? W.ahead(v[0], v[2], S.n[0], S.n[1]) : 9; };
 function house(k, b, base, H) {
-  const p = pairs(b.p), n = p.length, st = styleOf(b), { r } = styleOf({ id: b.id }), [front, ...others] = PLAN[b.id], lv = b.lv || 2, f = 2.85, T = 0.2 + lv * f, wall = col(...st.wall), trim = st.trim ? col(st.trim) : null, shut = { frame: st.trim === '#6b4a30' || !st.trim ? col('#5a4030') : col('#f0eee8'), shutter: r(8) < 0.4 && trim ? trim : col('#d8cdb8') }, R = rand;
+  const p = pairs(b.p), n = p.length, st = styleOf(b), { r } = styleOf({ id: b.id }), [front, ...others] = PLAN[b.id], lv = st.lv || b.lv || 2, f = 2.85, T = 0.2 + lv * f, wall = col(...st.wall), trim = st.trim ? col(st.trim) : null, shut = { frame: st.trim === '#6b4a30' || !st.trim ? col('#5a4030') : col('#f0eee8'), shutter: r(8) < 0.4 && trim ? trim : col('#d8cdb8') }, R = rand;
   const F0 = flat(k, b, base, (front + 1) % n, front), depth = ([x, z]) => Math.max(0, (F0.o.a[0] - x) * F0.n[0] + (F0.o.a[1] - z) * F0.n[1]), rise = (q) => Math.min(2.4, depth(q) * 0.2), tiled = st.roof === 'tiles', pa = tiled ? 0 : 0.4;
-  base += Math.max(0, H(p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n) + 1.4 - base - T); F0.base = base;   // the map's slope is smoother than the terraces cut into it
+  const upper = others.map((q) => { const W = flat(k, b, base, (q + 1) % n, q), v = W.P(W.L / 2, 0, 1); return H(v[0], v[2]) + 2.2; });   // over a lane higher up the slope there is a floor at least
+  if (!st.low) base += Math.max(0, H(p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n) + 1.4 - base - T, ...upper.map((y) => y - base - T)); F0.base = base;   // the map's slope is smoother than the terraces cut into it
   for (let q = 0; q < n; q++) {
     const S = flat(k, b, base, (q + 1) % n, q), L = S.L, main = q === front, lane = main || others.includes(q); if (L < 0.05) continue;
     if (tiled) { const a = p[(q + 1) % n], c = p[q], ya = T + rise(a), yc = T + rise(c), N = S.N(0); if (ya + yc > 2 * T + 0.02) k.quad('plaster', [S.P(0, T), S.P(L, T), S.P(L, yc), S.P(0, ya)], [N, N, N, N], [0, T / 2.4, L / 2.4, T / 2.4, L / 2.4, yc / 2.4, 0, ya / 2.4], wall); }
-    if ((b.e.charCodeAt(q) - 48) & 1 || L < 1.7) { S.rect('plaster', 0, L, -12, T + pa, 0, wall); continue; }
-    const at = (u) => { const v = S.P(u, 0, 1.0); return H(v[0], v[2]) - base; }, gs = [0.1, 0.5, 0.9].map((t) => at(L * t)), g1 = Math.max(...gs), F = new Front(S), cols = spread(0.25, L - 0.25, 2.25), dc = lane && L > 2.3 ? Math.floor(r(20 + q) * cols.length) : -1, doors = [];
-    const plain = !lane && r(30 + q) < 0.35; if (st.blank?.includes(q)) cols.length = 0;
+    if ((b.e.charCodeAt(q) - 48) & 1 || L < 1.7) { if (st.rough?.includes(q)) rubble(S, 0, L, -12, T + pa, 0, RUBBLE); else S.rect('plaster', 0, L, -12, T + pa, 0, wall); continue; }
+    const at = (u) => { const v = S.P(u, 0, 1.0); return H(v[0], v[2]) - base; }, gs = [0.1, 0.5, 0.9].map((t) => at(L * t)), g0 = Math.min(...gs), g1 = Math.max(...gs), F = new Front(S), cols = spread(0.25, L - 0.25, 2.25), dc = lane && L > 2.3 ? Math.floor(r(20 + q) * cols.length) : -1, doors = [];
+    if (main && POSTCARD[b.id]) { POSTCARD[b.id]({ k, S, F, at, T, pa, wall, r, L }); if (tiled || k.lite) continue; if (st.roof === 'terrace') S.rail(0.1, L - 0.1, T + pa, -0.08, 0.65, IRON, false); continue; }
+    const plain = !lane && r(30 + q) < 0.35, least = lane ? Math.min(0, Math.floor((g0 - 0.2) / f)) : 0;   // where the stairs fall away below the ground floor, there are floors under it if (st.blank?.includes(q)) cols.length = 0;
     cols.forEach((u, i) => {
-      const w = Math.min(1.05, L / cols.length - 0.5), gu = at(u); if (w < 0.5) return;
-      if (i === dc && gu + 2.4 < T) { const h = F.open({ u0: u - w / 2, u1: u + w / 2, y0: gu - 0.05, y1: gu + 2.12, rise: 0, d: 0.22 }); doors.push(h); S.rect(k.lite ? 'vertex' : 'wood', h.u0, h.u1, h.y0, h.y1, k.lite ? 0.03 : -0.2, st.trim === '#8b8f90' || !trim || st.trim === WHITE ? DARK : trim); if (trim) ring(S, h, 0.11, trim); if (st.awning && !k.lite && i === dc) awning(S, h.u0 - 0.45, h.u1 + 0.75, h.y1 + 0.42, st.awning); if (r(40 + q) < 0.7 && !k.lite) lantern(k, S, h.u1 + 0.4, gu + 1.75); }
-      for (let e = 0; e < lv; e++) {
+      const w = Math.min(1.05, L / cols.length - 0.5), gu = at(u); if (w < 0.5) return; const free = lane ? ahead(S, u) : 0;   // metres to the house across the lane
+      if (i === dc && gu + 2.4 < T) { const h = F.open({ u0: u - w / 2, u1: u + w / 2, y0: gu - 0.05, y1: gu + 2.12, rise: 0, d: 0.22 }); doors.push(h); S.rect(k.lite ? 'vertex' : 'wood', h.u0, h.u1, h.y0, h.y1, k.lite ? 0.03 : -0.2, st.trim === '#8b8f90' || !trim || st.trim === WHITE ? DARK : trim); if (trim) ring(S, h, 0.11, trim); if (st.awning && !k.lite && i === dc && free > 2.8) awning(S, h.u0 - 0.45, h.u1 + 0.75, h.y1 + 0.42, st.awning); if (r(40 + q) < 0.7 && !k.lite) lantern(k, S, h.u1 + 0.4, gu + 1.75); }
+      for (let e = least; e < lv; e++) {
         const y = 0.2 + e * f, low = y - gu < 1.2, s = R(Math.round(r(50) * 1e5) + q * 97 + i * 13 + e * 7); if (y + 0.85 < gu + 0.6 || (i === dc && y + 0.8 < gu + 2.4)) continue; if (plain && s < 0.6) continue; if (!lane && s < 0.25) continue;
-        const bal = lane && !low && y - gu > 2 && s > 0.3, h = F.window(u, bal ? w : w * 0.92, bal ? y + 0.06 : y + 0.85, y + (bal ? 2.2 : 2.05), { ...shut, d: 0.2, seed: q * 31 + i * 7 + e, leaves: s < 0.45 ? 'closed' : null }); if (trim) ring(S, h, 0.1, trim);
-        if (bal) { S.box('trim', h.u0 - 0.35, h.u1 + 0.35, y - 0.06, y + 0.04, 0, 0.5, wall); S.rail(h.u0 - 0.33, h.u1 + 0.33, y + 0.04, 0.47, 0.9, IRON); if (st.boxes || s > 0.72) trough(S, h.u0 - 0.2, h.u1 + 0.2, y + 0.08, 0.42, s); if (st.blind && !k.lite) blind(S, h.u0 - 0.04, h.u1 + 0.04, h.y1, 0.6); if (st.green && !k.lite) S.strip('vertex', h.u0 - 0.05, h.u1 + 0.05, y + 1.5, 0.3, y + 2.25, 0.04, 0.3, 0.95, col('#3f7a4c')); }
+        const bal = lane && !low && y - gu > 2 && s > 0.3 && free > 1.9, h = F.window(u, bal ? w : w * 0.92, bal ? y + 0.06 : y + 0.85, y + (bal ? 2.2 : 2.05), { ...shut, d: 0.2, seed: q * 31 + i * 7 + e, leaves: s < 0.45 ? 'closed' : null }); if (trim) ring(S, h, 0.1, trim);
+        if (bal && st.solid) S.box('trim', h.u0 - 0.4, h.u1 + 0.4, y - 0.16, y + 0.9, 0, 0.62, wall);
+        else if (bal) { S.box('trim', h.u0 - 0.35, h.u1 + 0.35, y - 0.06, y + 0.04, 0, 0.5, wall); S.rail(h.u0 - 0.33, h.u1 + 0.33, y + 0.04, 0.47, 0.9, IRON); if (st.boxes || s > 0.72) trough(S, h.u0 - 0.2, h.u1 + 0.2, y + 0.08, 0.42, s); if (st.blind && !k.lite) blind(S, h.u0 - 0.04, h.u1 + 0.04, h.y1, 0.6); if (st.green && !k.lite) S.strip('vertex', h.u0 - 0.05, h.u1 + 0.05, y + 1.5, 0.3, y + 2.25, 0.04, 0.3, 0.95, col('#3f7a4c')); }
         else if (low && !k.lite) { if (st.belly) belly(S, h.u0 - 0.06, h.u1 + 0.06, h.y0 - 0.12, h.y1 + 0.05); else S.image('rail', h.u0, h.u1, h.y0, h.y1, 0.03, [0, 0, 1, 1]); if (st.boxes || s > 0.86) trough(S, h.u0, h.u1, h.y0 - 0.32, 0.24, s); }
         else if (!k.lite && lane && s < 0.12) S.box('vertex', u + w / 2 + 0.12, u + w / 2 + 0.72, y + 0.9, y + 1.35, 0.03, 0.3, col('#d5d3cc'));
       }
@@ -91,10 +80,13 @@ function house(k, b, base, H) {
     });
     if (st.climb && main && !k.lite) { const u = r(64) < 0.5 ? 0.1 : L - 1.5, c = r(65) < 0.6 ? 'bougain' : 'bush', a = at(u + 0.7); S.image('cruz', u + 0.35, u + 1.05, a, a + 1.5, 0.16, CRUZ.bush, LEAF); S.image('cruz', u, u + 1.5, a + 1.1, a + 2.7, 0.2, CRUZ[c], LEAF); S.image('cruz', u + 0.5, u + 1.9 > L ? L : u + 1.9, a + 2.0, a + 3.3, 0.24, CRUZ[c], LEAF); }
     if (st.edge) S.rect('vertex', 0, L, T + pa - 0.24, T + pa - 0.02, 0.06, col(st.edge));
-    const foot = g1 - Math.min(...gs) > 1 && doors.every((h) => h.y0 >= -0.05); F.lay(0, L, [[foot ? -0.05 : -12, T + pa, 'plaster', wall]]); if (foot) rubble(S, 0, L, -12, -0.05, 0, RUBBLE);   // a stone foot on the slope
-    if (st.dado && lane && g1 - Math.min(...gs) < 1.3) { let u = 0; const c = st.dado === 'blue' && trim ? trim : RUBBLE, y1 = Math.min(T - 0.1, g1 + (st.high || (st.dado === 'band' ? 1.0 : 0.75))); for (const d of [...doors, { u0: L, u1: L }]) { const e = d.u0 - (d.u0 < L ? 0.11 : 0); if (e > u + 0.05) { if (st.dado === 'tiles' && !k.lite) { azulejo(S, u, e, Math.min(...gs) - 0.05, y1); } else if (st.dado === 'stone') rubble(S, u, e, -3, y1, 0.03, c); else S.rect('plaster', u, e, -3, y1, 0.012, st.dado === 'tiles' ? col('#8fa6b8') : st.dado === 'band' ? col(st.band, 1.35) : c); } u = d.u1 + 0.11; } }
+    const foot = g1 - g0 > 1 && !F.hs.some((h) => h.y0 < -0.05); F.lay(0, L, [[foot ? -0.05 : -12, T + pa, 'plaster', wall]]); if (foot) rubble(S, 0, L, -12, -0.05, 0, RUBBLE);   // a stone foot on the slope
+    if (st.dado && lane && g1 - g0 >= 1.3) for (let u = 0; u < L - 0.05; u += 0.9) {   // beside stairs the foot goes up in steps
+      const e = Math.min(L, u + 0.9), y1 = Math.min(T, at((u + e) / 2) + 0.75), c = st.dado === 'blue' && trim ? trim : st.dado === 'band' ? col(st.band, 1.35) : st.dado === 'tiles' ? col('#8fa6b8') : null; let a = u; for (const d of [...doors.filter((h) => h.u1 > u && h.u0 < e), { u0: e, u1: e }]) { const z = Math.min(e, d.u0 - (d.u0 < e ? 0.11 : 0)); if (z > a + 0.03) { if (c) S.rect('plaster', a, z, -12, y1, 0.012, c); else rubble(S, a, z, -12, y1, 0.03, RUBBLE); } a = Math.max(a, d.u1 + 0.11); }
+    }
+    else if (st.dado && lane) { let u = 0; const c = st.dado === 'blue' && trim ? trim : RUBBLE, y1 = Math.min(T - 0.1, g1 + (st.high || (st.dado === 'band' ? 1.0 : 0.75))); for (const d of [...doors, { u0: L, u1: L }]) { const e = d.u0 - (d.u0 < L ? 0.11 : 0); if (e > u + 0.05) { if (st.dado === 'tiles' && !k.lite) { azulejo(S, u, e, g0 - 0.05, y1); } else if (st.dado === 'stone') rubble(S, u, e, -3, y1, 0.03, c); else S.rect('plaster', u, e, -3, y1, 0.012, st.dado === 'tiles' ? col('#8fa6b8') : st.dado === 'band' ? col(st.band, 1.35) : c); } u = d.u1 + 0.11; } }
     if (!tiled) { S.rect('vertex', 0, L, T + pa - 0.1, T + pa + 0.02, 0.05, st.roof === 'red' ? col(RED) : col(...st.wall).multiplyScalar(0.9)); if (lane && !k.lite && st.roof === 'terrace') { S.rail(0.1, L - 0.1, T + pa, -0.08, 0.65, IRON, false); for (let u = 0.5; u < L - 0.3; u += 0.9 + r(80 + Math.round(u)) * 1.6) wallPot(S, u, T + pa + 0.05, r(90 + Math.round(u * 3))); } }
-    else if (main || lane) { S.box('vertex', -0.05, L + 0.05, T - 0.12, T + 0.02, 0, 0.22, col('#a5613f')); }
+    else if (main || lane) { S.box('vertex', -0.05, L + 0.05, T - 0.12, T + 0.02, 0, 0.22, col('#a5613f')); if (st.low) { S.strip('tile', -0.05, L + 0.05, T - 0.02, 0.36, T + 0.16, -0.05, 0.85, 0.5, TILE); S.rect('tile', -0.05, L + 0.05, T - 0.14, T + 0.02, 0.24, TILE); } }
     // the framed picture of the quarter on the gable over the terrace
     if (st.picture && q === (others[0] ?? front) && !k.lite) { const u = L / 2, y = T - 2.3; S.box('vertex', u - 0.85, u + 0.85, y, y + 2.1, 0, 0.06, col('#5b3a2a')); for (const [x0, x1, a, c, t] of [[0, 1.4, 0, 1.8, '#9cc3d8'], [0.15, 1.1, 0.7, 1.35, '#b98f5c'], [0.4, 0.85, 1.3, 1.55, '#8a6a44'], [0, 1.4, 0, 0.75, '#e9e4d8'], [0.2, 0.55, 0.1, 0.95, '#f6f3ec'], [0.75, 1.15, 0.05, 0.85, '#d9a24c'], [0.95, 1.05, 0.05, 0.4, '#2c4f86'], [0.32, 0.42, 0.1, 0.4, '#2c4f86']]) S.rect('vertex', u - 0.7 + x0, u - 0.7 + x1, y + 0.15 + a, y + 0.15 + c, 0.075 + a * 0.001 + x0 * 0.004, col(t)); }
   }
@@ -112,7 +104,7 @@ function house(k, b, base, H) {
   }
   b.h = base + T + 0.05 - (b.y || 0);
   // pots in front of the door
-  if (!k.lite) { const S = F0, m = Math.round(S.L / 1.5); for (let i = 0; i < m; i++) if (r(100 + i) < 0.62) { const v = S.P(0.35 + ((S.L - 0.7) * (i + 0.5)) / m, 0, 0.32); pot(k, v[0], v[2], H(v[0], v[2]) + 0.06, 0.8 + r(120 + i) * 0.45, r(140 + i), /^#(1|2|5a)/.test(st.trim || st.band || '') && r(160 + i) < 0.4, st.agave && i % 2 === 0 ? 'agave' : null); } }
+  if (!k.lite && !POSTCARD[b.id]) { const S = F0, m = Math.round(S.L / 1.5); for (let i = 0; i < m; i++) if (r(100 + i) < 0.62) { const u = 0.35 + ((S.L - 0.7) * (i + 0.5)) / m, v = S.P(u, 0, 0.32); if (ahead(S, u) < 1.7) continue; pot(k, v[0], v[2], H(v[0], v[2]) + 0.06, 0.8 + r(120 + i) * 0.45, r(140 + i), /^#(1|2|5a)/.test(st.trim || st.band || '') && r(160 + i) < 0.4, st.agave && i % 2 === 0 ? 'agave' : null); } }
 }
 export const SANTACRUZ_BUILD = Object.fromEntries(SANTACRUZ_IDS.map((id) => [id, house]));
 
@@ -125,11 +117,14 @@ export function laneSteps(city, H, data) {
 }
 // the drawn slope is coarser than the height used for walking and stands up to 0.6 m above it here: next to the lanes it is pressed down under the paving
 export function sinkGround(scene, city, H) {
-  const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2 + 4])), W = cruzWays(), under = (x, z) => W && (W.on(x, z, 1.4) || W.square(x, z) > 0);
+  const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2 + 4])), W = cruzWays(), pits = city.buildings.filter((b) => KNOWN[b.id]?.low).map((b) => pairs(b.p)), pit = (x, z) => pits.some((p) => inRing(p, x, z));   // pits: the houses that stand lower than the hill behind them
+  const houses = city.buildings.map((b) => pairs(b.p)).filter((p) => inside(...p[0])), roofed = (x, z) => houses.some((p) => inRing(p, x, z));
   scene.traverse((o) => {
     if (!o.isMesh || !/^ground /.test(o.name)) return; const p = o.geometry.attributes.position; let hit = false;
-    for (let i = 0; i < p.count; i++) { const x = p.getX(i) + o.position.x, z = p.getZ(i) + o.position.z; if (!inside(x, z)) continue;
-      if (under(x, z) || strips.some(([x0, z0, x1, z1, w]) => { const ex = x1 - x0, ez = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * ex + (z - z0) * ez) / (ex * ex + ez * ez))); return Math.hypot(x - x0 - ex * t, z - z0 - ez * t) < w; })) { p.setY(i, Math.min(p.getY(i), H(x, z) - o.position.y) - (W && W.square(x, z) === 1 ? 9 : 0.75)); hit = true; } }
+    for (let i = 0; i < p.count; i++) { const x = p.getX(i) + o.position.x, z = p.getZ(i) + o.position.z; if (!inside(x, z)) continue; const sq = W ? W.square(x, z) : 0;
+      // under a house beside the stairs the hill goes down to the steps, or it would come out of the wall: the points of the mesh stand 4 m apart
+      const f = W && roofed(x, z) ? W.on(x, z, 5.5) : null, near = f || sq > 0 || (W && W.on(x, z, 1.4)) || pit(x, z) || strips.some(([x0, z0, x1, z1, w]) => { const ex = x1 - x0, ez = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * ex + (z - z0) * ez) / (ex * ex + ez * ez))); return Math.hypot(x - x0 - ex * t, z - z0 - ez * t) < w; });
+      if (near) { p.setY(i, Math.min(p.getY(i), H(x, z) - o.position.y - (sq === 1 ? 9 : pit(x, z) ? 6 : 0.75), f ? f.f.level(f.s) - 0.75 - o.position.y : Infinity)); hit = true; } }
     if (hit) p.needsUpdate = true;
   });
 }
