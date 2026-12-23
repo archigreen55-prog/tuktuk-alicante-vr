@@ -45,3 +45,16 @@ export function cruzSheet() {
   NAMES.forEach((n, i) => { g.save(); g.translate((i % N) * S, Math.floor(i / N) * S); g.beginPath(); g.rect(0, 0, S, S); g.clip(); DRAW[n](g); g.restore(); });
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }
+// Rough stones in mortar for the walls and the feet of the houses, as in the photos of the stairs: a tile of 2 m that repeats without a seam. Every point
+// belongs to the nearest of 8 x 8 scattered centres; the mortar runs where two of them are equally near
+const ROCKS = [[226, 192, 138], [214, 172, 114], [236, 208, 160], [204, 162, 108], [222, 190, 146], [196, 164, 122], [232, 196, 140]], MORTAR = [168, 132, 88], M = 9;
+export function rubbleSheet(size = 512) {
+  const c = document.createElement('canvas'); c.width = c.height = size; const g = c.getContext('2d'), im = g.createImageData(size, size), D = im.data, k = M / size, X = [], Y = []; for (let i = 0; i < M * M; i++) { X.push(0.12 + rand(i * 3 + 1) * 0.76); Y.push(0.12 + rand(i * 5 + 2) * 0.76); }
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x * k, v = y * k, cx = Math.floor(u), cy = Math.floor(v); let a = 9, b = 9, id = 0, low = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const n = ((cy + j + M) % M) * M + ((cx + i + M) % M), dx = cx + i + X[n] - u, dy = (cy + j + Y[n] - v) * 1.2, d = Math.sqrt(dx * dx + dy * dy); if (d < a) { b = a; a = d; id = n; low = dy; } else if (d < b) b = d; }
+    const e = b - a, t = Math.min(1, Math.max(0, (e - 0.045) / 0.04)), R = ROCKS[id % 7], grain = 0.93 + rand(x * 7 + y * 131) * 0.14, spot = Math.sin(u * 9 + id) * Math.sin(v * 7 + id * 3) * 0.05, light = (grain + spot) * (0.9 + 0.1 * Math.min(1, e / 0.2) + Math.max(-0.08, Math.min(0.08, low * 0.25))) * (0.86 + rand(id + 40) * 0.26), o = (y * size + x) * 4;
+    for (let q = 0; q < 3; q++) D[o + q] = MORTAR[q] * grain * (1 - t) + R[q] * light * t; D[o + 3] = 255;
+  }
+  g.putImageData(im, 0, 0); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}

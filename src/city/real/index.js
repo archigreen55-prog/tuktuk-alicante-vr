@@ -46,7 +46,7 @@ import { usePaths, buildPaths } from './paths.js';
 import { CASTLE_HOUSES } from './castleData.js';
 import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
-import { cruzSheet } from './santaCruzArt.js';
+import { cruzSheet, rubbleSheet } from './santaCruzArt.js';
 import { QUARTER, closeFronts, laneSteps, sinkGround, buildLanes } from './santaCruz.js';
 import { levelCruz } from './cruzWays.js';
 import { cutMushrooms, buildMushrooms } from './mushrooms.js';
@@ -112,7 +112,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     bark: std(bark), palmbark: std({ ...palmbark, color: new THREE.Color(palmbark.color ?? 0xffffff).multiply(new THREE.Color(0.55, 0.5, 0.47)) }), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
     carPaint: new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.35, envMapIntensity: 1.5, vertexColors: true }), carDark: std({ roughness: 0.16, envMapIntensity: 1.4 }),
     trimBox: std({ ...plaster, vertexColors: false, normalMap: null, roughnessMap: null, map: null, color: 0xffffff, roughness: 0.85 }), awning: std({ vertexColors: false, side: THREE.DoubleSide, roughness: 0.95 }), railWide: std({ vertexColors: false, map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
-    tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), cruz: std({ ...leaf, alphaTest: 0.45, map: cruzSheet() }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
+    tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), cruz: std({ ...leaf, alphaTest: 0.45, map: cruzSheet() }), rubble: std({ map: rubbleSheet(), roughness: 0.95 }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
   };
   // phones: light materials without relief and reflections (the paint of cars and the glass on the Rambla keep them); the missing sky light is a flat share
   if (low) for (const k of Object.keys(mats)) { const m = mats[k]; if (!m.isMeshStandardMaterial || ['carPaint', 'room'].includes(k)) continue; const l = new THREE.MeshLambertMaterial(); for (const q of ['color', 'map', 'vertexColors', 'side', 'alphaTest', 'transparent', 'depthWrite', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'emissive', 'emissiveMap', 'emissiveIntensity']) l[q] = m[q]; l.defines = { REAL_AMB: T.amb.toFixed(2) }; mats[k] = l; m.dispose(); }

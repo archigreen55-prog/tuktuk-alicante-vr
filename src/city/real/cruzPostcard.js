@@ -3,7 +3,7 @@
 // draws the rest of each house. The lettering on the white house is a private name and is left out.
 import { col } from './kit.js';
 import { CRUZ, part } from './santaCruzArt.js';
-import { COPE, DARK, IRON, LEAF, RUBBLE, TILE, pot, ring, rubble, trough, wallPot } from './cruzParts.js';
+import { COPE, DARK, IRON, LEAF, TILE, pot, ring, rubble, trough, wallPot } from './cruzParts.js';
 
 const BLUE = col('#2577c8'), BAND = col('#1f72cf', 1.35), MINT = col('#79d0bd', 1.1), POTS = col('#2f6fb8'), CEMENT = col('#b3b0a8', 1.1), CURTAIN = col('#8fa9c4');
 
@@ -30,7 +30,7 @@ function blue({ k, S, F, at, T, pa, wall, r, L }) {
 function mint({ k, S, F, at, T, pa, wall, r, L }) {
   const d = L * 0.76, g = at(d), y = g + 3.4, o = { frame: col('#eceae4'), shutter: col('#e6e2d8'), lit: 0 }, v = F.open({ u0: d - 0.52, u1: d + 0.52, y0: g + 0.12, y1: g + 2.6, rise: 0, d: 0.08 }), w = L * 0.36, e = F.open({ u0: w - 0.46, u1: w + 0.46, y0: at(w) + 1.05, y1: at(w) + 2.85, rise: 0, d: 0.2 });
   leaf(S, v, 0.07, MINT); F.window(w, 0.92, y + 0.15, Math.min(T - 0.95, y + 2.3), { ...o, d: 0.5, seed: 2 }); F.window(d - 0.05, 0.98, y + 0.05, Math.min(T - 0.9, y + 2.3), { ...o, d: 0.42, seed: 5 }); F.lay(0, L, [[-12, T + pa, 'plaster', wall]]);
-  rubble(S, 0, v.u0 - 0.06, -12, g + 0.95, 0.03, RUBBLE); rubble(S, v.u1 + 0.06, L, -12, g + 1.25, 0.03, RUBBLE);
+  rubble(S, 0, v.u0 - 0.06, -12, g + 0.95, 0.03); rubble(S, v.u1 + 0.06, L, -12, g + 1.25, 0.03);
   S.profile('trim', d - 1.05, Math.min(L, d + 1.05), [[0, y - 0.46], [0.34, y - 0.36], [0.48, y - 0.2], [0.62, y - 0.16], [0.62, y], [0, y]], wall); S.rail(d - 1, Math.min(L, d + 1.05) - 0.05, y, 0.57, 1.02, IRON);
   S.profile('trim', 0, L, [[0, T - 0.62], [0.1, T - 0.56], [0.14, T - 0.34], [0.3, T - 0.2], [0.36, T], [0.52, T + 0.08], [0.52, T + 0.2], [0, T + 0.2]], wall); if (k.lite) { S.rect('vertex', e.u0, e.u1, e.y0, e.y1, 0.03, DARK); return; }
   S.rect('vertex', e.u0, e.u1, e.y0, e.y1, -0.2, DARK); S.image('cruz', e.u0, e.u1, e.y0, e.y1, 0.05, CRUZ.belly, LEAF); for (const t of [0.12, 0.5, 0.88]) S.box('vertex', e.u0 - 0.05, e.u1 + 0.05, e.y0 + (e.y1 - e.y0) * t - 0.02, e.y0 + (e.y1 - e.y0) * t + 0.03, 0.02, 0.08, IRON);
