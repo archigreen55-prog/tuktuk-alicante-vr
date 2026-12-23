@@ -97,7 +97,7 @@
      "Це найвпізнаваніший кадр міста."
     ],
     "long": [
-     "Колись тут був просто берег біля міських мурів. Із XIX століття на цьому місці поступово з'являвся променад, а свій нинішній вигляд він отримав у 1959 році. Тоді його й назвали Explanada de España. Проєкт підтримав мер Агатанхело Солер Льорка, авторами називають архітекторів Мігеля Лопеса й Альфонсо Фахардо.",
+     "Колись тут був просто берег біля міських мурів. Із XIX століття на цьому місці поступово з'являвся променад, а свій нинішній вигляд він отримав у 1959 році. Раніше він звався бульваром Мучеників за свободу, на згадку про Панталеона Боне й двадцять трьох його офіцерів, яких розстріляли тут 8 березня 1844 року. Назва Explanada de España з’явилася після Громадянської війни, за Франко. Проєкт підтримав мер Агатанхело Солер Льорка, авторами називають архітекторів Мігеля Лопеса й Альфонсо Фахардо.",
      "Головне диво — під ногами. Бруківка складена з дрібних мармурових плиток трьох кольорів: червоного «аліканського», кремового marfil і чорного Marquina. Разом вони малюють хвилі, що «біжать» уздовж моря. Скільки там плиток — 6,5 мільйона чи 7,5 мільйона — джерела розходяться. Надихнув цей візерунок бруківка площі Россіу в Лісабоні.",
      "Променад має близько пів кілометра й чотири ряди пальм. Удень тут повно кафе з терасами та ятками з сувенірами. Увечері місцеві гуляють, як на старовинному «пасео». Влітку в ротонді бувають концерти.",
      "Роздивіться хвилі бруківки (найкраще їх видно, коли рухаєтеся вздовж), пальми й яхти в порту. Для фото добре зупинитися біля ротонди. У західному кінці променаду стоїть пам'ятник Каналехасу."
@@ -125,7 +125,7 @@
      "It is the most recognisable view of the city."
     ],
     "long": [
-     "This used to be just the shore by the city walls. From the 19th century a promenade gradually appeared here, and it got its present look in 1959. That is when it was named the Explanada de España. The project was backed by Mayor Agatángelo Soler Llorca, and the architects are said to be Miguel López and Alfonso Fajardo.",
+     "This used to be just the shore by the city walls. From the 19th century a promenade gradually appeared here, and it got its present look in 1959. Before that it was called the Promenade of the Martyrs of Liberty, in memory of Pantaleón Boné and twenty-three of his officers, who were shot here on 8 March 1844. The name Explanada de España came after the Civil War, under Franco. The project was backed by Mayor Agatángelo Soler Llorca, and the architects are said to be Miguel López and Alfonso Fajardo.",
      "The main marvel is underfoot. The paving is made of tiny marble tiles in three colours: red “Alicante” marble, cream marfil and black Marquina. Together they draw waves that “run” along the sea. How many tiles there are, 6.5 million or 7.5 million, depends on the source. The pattern was inspired by the paving of Rossio Square in Lisbon.",
      "The promenade is about half a kilometre long with four rows of palm trees. By day it is full of cafés with terraces and souvenir stalls. In the evening the locals stroll as in the old-fashioned “paseo”. In summer there are concerts in the rotunda.",
      "Look at the waves of the paving (best seen when you move along them), the palms and the yachts in the harbour. For a photo it is good to stop by the rotunda. At the western end of the promenade stands the monument to Canalejas."
@@ -161,6 +161,14 @@
     {
      "title": "Hogueras.com — Paseo de la Explanada",
      "url": "https://hogueras.com/alicante/que-ver/paseo-de-la-explanada/"
+    },
+    {
+     "title": "El Español: los mártires de la libertad de Alicante",
+     "url": "https://www.elespanol.com/alicante/20220212/martires-libertad-heroes-liberales-alicante-franquismo-no/649435501_0.html"
+    },
+    {
+     "title": "kult-ur: Paseo de los Mártires de la Libertad",
+     "url": "https://www.e-revistes.uji.es/index.php/kult-ur/article/download/1781/1602/7207"
     }
    ],
    "reviewed": false
@@ -1060,7 +1068,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/equipamientos/plaza-toros/historia-plaza-toros.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/plazaDeToros.webp",
+    "credit": {
+     "author": "PiotrMig",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Plaza_de_toros_de_Alicante_(3).jpg"
+    }
+   }
   },
   {
    "id": "colegioSanAntonio",
@@ -2144,6 +2161,54 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_Castillo_de_Santa_B%C3%A1rbara_02.jpg"
     }
    }
+  },
+  {
+   "id": "lift",
+   "group": "sights",
+   "icon": "🛗",
+   "kind": "statue",
+   "year": "1963",
+   "uk": {
+    "name": "Ліфт до замку",
+    "title": "Ліфт усередині гори",
+    "short": [
+     "До замку можна потрапити крізь гору: від цих дверей у скелю веде тунель завдовжки двісті п’ять метрів.",
+     "У кінці чекають два ліфти, і вони піднімають майже на сто сорок три метри вгору, до самої фортеці."
+    ],
+    "long": [
+     "Ліфти запустили 1963 року. До того замок стояв занедбаний, і саме тоді його відкрили для відвідувачів.",
+     "На кам’яній стіні біля входу висять п’ять аркушів нержавкої сталі, кожен два метри на півтора. Це «Luminarias» Едуардо Ластреса, 2015 рік. Він зігнув сталь пресом у рівні лінії й хрести, щоб вона ловила сонце й хмари щоразу інакше. Так Ластрес ушанував Еусебіо Семпере, від смерті якого минуло тоді тридцять років."
+    ],
+    "look": "Пройдіться вздовж сталевих аркушів: від кожного кроку й кожної хмари відблиски на них міняються."
+   },
+   "en": {
+    "name": "The castle lift",
+    "title": "The lift inside the mountain",
+    "short": [
+     "You can get to the castle through the mountain: from these doors a tunnel two hundred and five metres long leads into the rock.",
+     "Two lifts wait at the end, and they go up almost one hundred and forty-three metres, right to the fortress."
+    ],
+    "long": [
+     "The lifts started running in 1963. Until then the castle stood neglected, and that was the year it opened to visitors.",
+     "Five sheets of stainless steel hang on the stone wall by the entrance, each two metres by one and a half. This is “Luminarias” by Eduardo Lastres, 2015. He folded the steel in a press into straight lines and crosses, so that it catches the sun and the clouds differently every time. It was his tribute to Eusebio Sempere, thirty years after that artist’s death."
+    ],
+    "look": "Walk along the steel sheets: the glints on them change with every step and every cloud."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Castillo de Santa Bárbara",
+     "url": "https://www.alicante.es/es/patrimonio-cultural/castillo-santa-barbara"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Luminarias, de Eduardo Lastres",
+     "url": "https://www.alicante.es/es/node/1699"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
   },
   {
    "id": "graffiti",
@@ -3900,6 +3965,68 @@
      "license": "CC BY-SA 4.0",
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:El_Regreso_de_%C3%8Dcaro_con_su_ala_de_surf.jpg"
+    }
+   }
+  },
+  {
+   "id": "despertar",
+   "group": "statues",
+   "icon": "🌅",
+   "kind": "statue",
+   "year": "2002",
+   "by": "Margot González",
+   "uk": {
+    "name": "«Пробудження»",
+    "title": "«Пробудження» Марґот Ґонсалес",
+    "short": [
+     "Ця бронзова жінка понад два метри заввишки стоїть обличчям до моря й ніби щойно прокинулася.",
+     "Її справжнє ім’я «Despertar», «Пробудження», а в місті її жартома звуть «La Culona», за пишні форми."
+    ],
+    "long": [
+     "Марґот Ґонсалес не збиралася ставати скульпторкою. Вона народилася 1926 року в Картахені, у родині військового, дівчинкою переїхала до Аліканте й пішла до місцевої школи мистецтв. Грошей бракувало, і саме через це вона записалася на скульптуру.",
+     "Свої роботи вона вперше показала аж наприкінці сімдесятих, коли їй було близько п’ятдесяти. Потім відбулося понад сорок її власних виставок. А «Пробудження» з’явилося 2002 року, коли їй виповнилося сімдесят шість. Її улюблені теми прості: жінки, любов, очікування дитини, самотність."
+    ],
+    "look": "Станьте поруч і подивіться туди ж, куди дивиться вона: на море."
+   },
+   "en": {
+    "name": "“Awakening”",
+    "title": "“Awakening” by Margot González",
+    "short": [
+     "This bronze woman, over two metres tall, stands facing the sea as if she has only just woken up.",
+     "Her real name is “Despertar”, “Awakening”, but the town jokingly calls her “La Culona” for her generous curves."
+    ],
+    "long": [
+     "Margot González never meant to become a sculptor. She was born in Cartagena in 1926, an officer’s daughter, came to Alicante as a girl and went to the local art school. Money was short, and that is the very reason why she signed up for sculpture.",
+     "She first showed her work only at the end of the seventies, when she was about fifty. More than forty exhibitions of her own followed. And “Awakening” appeared in 2002, the year she turned seventy-six. Her favourite subjects are simple: women, love, expecting a child, solitude."
+    ],
+    "look": "Stand beside her and look where she is looking: at the sea."
+   },
+   "sources": [
+    {
+     "title": "Escultura Urbana: Despertar",
+     "url": "https://www.esculturaurbanaaragon.com.es/obra/3606/despertar"
+    },
+    {
+     "title": "elperiodic: Margot González en el Mubag",
+     "url": "https://www.elperiodic.com/alicante/periodista-martin-sanz-analiza-mubag-escultura-mujer-nino-margot-gonzalez_178183"
+    },
+    {
+     "title": "Nuevo Impulso: mirar una obra de arte en el Mubag",
+     "url": "https://nuevoimpulso.net/2012/05/mirar-una-obra-de-arte-en-el-mubag.html"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/despertar.webp",
+    "credit": {
+     "author": "Halina Frederiksen",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(68).jpg"
     }
    }
   },
@@ -6450,6 +6577,117 @@
    }
   },
   {
+   "id": "martires",
+   "group": "war",
+   "icon": "🗽",
+   "kind": "statue",
+   "year": "1907",
+   "by": "Vicente Bañuls",
+   "uk": {
+    "name": "Мученики свободи",
+    "title": "Зниклий пам’ятник Мученикам свободи",
+    "short": [
+     "Тут стояла мармурова жінка, образ Свободи, і щороку восьмого березня до неї приходило місто.",
+     "Вона нагадувала про офіцера Панталеона Боне і двадцять трьох його товаришів, яких 1844 року розстріляли на цій набережній."
+    ],
+    "long": [
+     "Боне було тридцять два. Наприкінці січня 1844 року він привів до Аліканте загін, повстав проти уряду в Мадриді й наступного дня вже тримав замок Санта-Барбара. Кравцям він наказав шити мундири, а пекарям пекти більше хліба. Та урядове військо взяло місто в облогу, Боне спробував утекти, і в гірському селі Селья його схопили. Восьмого березня його й офіцерів розстріляли без суду.",
+     "Статую зробив Вісенте Баньюльс, і відкрили її 8 березня 1907 року, рівно через шістдесят три роки. Спершу Свобода стояла посередині променаду. А 1914 року її перенесли сюди, бо звільняли місце для пам’ятника Каналехасу, який зробив той самий Баньюльс.",
+     "У громадянську війну статуя втратила голову: від бомби чи від чиєїсь руки, невідомо. Після війни нова влада наказала її розібрати, і куди поділося каміння, не знає ніхто. Ім’я мучеників теж стерли з променаду, але тепер воно повернулося: так зветься дорога між Еспланадою й портом."
+    ],
+    "look": "Статуї немає, зате лишився слід: пошукайте табличку Paseo Mártires de la Libertad на дорозі вздовж порту."
+   },
+   "en": {
+    "name": "Martyrs of Freedom",
+    "title": "The lost monument to the Martyrs of Freedom",
+    "short": [
+     "A marble woman stood here, the image of Liberty, and every year on the eighth of March the city came to her.",
+     "She stood for the officer Pantaleón Boné and twenty-three of his comrades, who were shot on this seafront in 1844."
+    ],
+    "long": [
+     "Boné was thirty-two. At the end of January 1844 he brought his men to Alicante, rose against the government in Madrid and by the next day held Santa Bárbara castle. He told the tailors to sew uniforms and the bakers to bake more bread. But the government’s army laid siege to the city, Boné tried to escape and was caught in the mountain village of Sella. On the eighth of March he and his officers were shot without a trial.",
+     "The statue was the work of Vicente Bañuls and was unveiled on 8 March 1907, exactly sixty-three years later. At first Liberty stood in the middle of the promenade. In 1914 she was moved here to make room for the monument to Canalejas, made by the same Bañuls.",
+     "In the Civil War the statue lost its head: whether to a bomb or to somebody’s hand, nobody knows. After the war the new authorities had it taken apart, and no one can say where the stones went. The name of the martyrs was wiped off the promenade too, but now it is back: it belongs to the road between the Explanada and the port."
+    ],
+    "look": "The statue is gone, but it left a trace: look for the sign Paseo Mártires de la Libertad on the road along the port."
+   },
+   "sources": [
+    {
+     "title": "Alicantepedia: Monumento a los Mártires de la Libertad",
+     "url": "https://alicantepedia.com/fotografias/monumento-los-m%C3%A1rtires-de-la-libertad"
+    },
+    {
+     "title": "Alicantepedia: Pantaleón Boné",
+     "url": "http://alicantepedia.com/biografias/bon%C3%A9-pantale%C3%B3n"
+    },
+    {
+     "title": "Kult-ur: memoria democrática en Alicante (UJI)",
+     "url": "https://www.e-revistes.uji.es/index.php/kult-ur/article/download/1781/1602/7207"
+    },
+    {
+     "title": "El Español: quiénes eran los mártires de la libertad",
+     "url": "https://www.elespanol.com/alicante/20220212/martires-libertad-heroes-liberales-alicante-franquismo-no/649435501_0.html"
+    },
+    {
+     "title": "Alicante Plaza: quién es quién en las nuevas calles",
+     "url": "https://alicanteplaza.es/quien-es-quien-en-las-nuevas-calles-de-alicante-y-2"
+    }
+   ],
+   "reviewed": false
+  },
+  {
+   "id": "grau",
+   "group": "war",
+   "icon": "🕯️",
+   "kind": "statue",
+   "year": "1977",
+   "uk": {
+    "name": "Мікель Ґрау",
+    "title": "Мікель Ґрау, двадцять два роки",
+    "short": [
+     "Пізно ввечері шостого жовтня 1977 року четверо молодих людей клеїли на цій площі плакати до свята валенсійської землі.",
+     "З балкона кинули цеглину, і вона влучила в Мікеля Ґрау, якому було двадцять два."
+    ],
+    "long": [
+     "Він десять днів пролежав у комі й помер шістнадцятого жовтня. Цеглину кинув прихильник ультраправої партії. Суд дав йому дванадцять років, а згодом покарання зменшили вдвічі.",
+     "Диктатор Франко помер за два роки до того, і країна лише вчилася жити інакше. Провести Мікеля в Аліканте вийшло близько вісімнадцяти тисяч людей. У 2015 році місто нагородило його Золотою медаллю, а там, де він упав, з’явилася пам’ятна дошка."
+    ],
+    "look": "Знайдіть на площі дошку з його іменем і постійте біля неї хвилину."
+   },
+   "en": {
+    "name": "Miquel Grau",
+    "title": "Miquel Grau, twenty-two years old",
+    "short": [
+     "Late in the evening of 6 October 1977 four young people were putting up posters in this square for the feast of the Valencian land.",
+     "Somebody threw a brick from a balcony, and it hit Miquel Grau, who was twenty-two."
+    ],
+    "long": [
+     "He lay in a coma for ten days and died on the sixteenth of October. The brick was thrown by a supporter of a far-right party. The court gave him twelve years, and later the sentence was cut by half.",
+     "The dictator Franco had died two years earlier, and the country was only learning to live differently. About eighteen thousand people came out in Alicante to see Miquel off. In 2015 the city awarded him its Gold Medal, and a plaque appeared where he fell."
+    ],
+    "look": "Find the plaque with his name in the square and stand by it for a minute."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: homenaje a Miquel Grau",
+     "url": "https://www.alicante.es/es/node/7926"
+    },
+    {
+     "title": "Wikipedia: Murder of Miquel Grau",
+     "url": "https://en.wikipedia.org/wiki/Murder_of_Miquel_Grau"
+    },
+    {
+     "title": "VilaWeb: Alacant homenatja Miquel Grau",
+     "url": "https://www.vilaweb.cat/noticies/alacant-homenatja-miquel-grau-38-anys-despres-del-seu-assassinat/"
+    },
+    {
+     "title": "OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright"
+    }
+   ],
+   "reviewed": false
+  },
+  {
    "id": "seneca",
    "group": "war",
    "icon": "🚨",
@@ -6495,7 +6733,16 @@
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/seneca.webp",
+    "credit": {
+     "author": "Fco. V. Villahermosa (Jmnb56)",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Refugio_Plaza_S%C3%A9neca.JPG"
+    }
+   }
   },
   {
    "id": "refbalmis",
@@ -6697,7 +6944,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/04-brl-pgi-fichas-c6-c1341-abril-2020subsanado.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cineideal.webp",
+    "credit": {
+     "author": "Gonzalogramàtica",
+     "license": "CC0",
+     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cine_Ideal_12.09.2025.jpg"
+    }
+   }
   },
   {
    "id": "bancoespana",
@@ -6998,7 +7254,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/institutojj.webp",
+    "credit": {
+     "author": "vilfacio",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puerta_principal_del_Instituto_Jorge_Juan_-_panoramio.jpg"
+    }
+   }
   },
   {
    "id": "portalet",
@@ -7554,6 +7819,49 @@
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Edifici_a_la_pla%C3%A7a_de_la_Sant%C3%ADsima_Fa%C3%A7,_1,_Alacant.JPG"
     }
    }
+  },
+  {
+   "id": "oscarespla",
+   "group": "sights",
+   "icon": "🟦",
+   "kind": "street",
+   "year": "1978",
+   "by": "Eusebio Sempere",
+   "uk": {
+    "name": "Синя бруківка Семпере",
+    "title": "Avenida Óscar Esplá: бруківка Еусебіо Семпере",
+    "short": [
+     "Бульвар посеред цього проспекту задумали як картину, по якій ходять: узор із двох відтінків синього намалював художник Еусебіо Семпере.",
+     "Він креслив на папері в клітинку, і кожна клітинка стала плиткою сорок на сорок сантиметрів."
+    ],
+    "long": [
+     "У грудні 1977 року Семпере написав мерові: плитку зробіть двох синіх кольорів, світлу й темну, а якщо це складно, то кладіть звичайну. Мер Амбросіо Лусіаньєс на звичайну не погодився. А вже за місяць художник розповідав газеті, що зробити щось мистецьке вийшло не дорожче, ніж купити готове.",
+     "Так під ноги лягли чотири тисячі квадратних метрів квадратів, прямокутників і рівних ліній, які мали мінитися, наче світло. Відтоді бульвар добряче переробили, тож нині він уже не зовсім такий, яким його задумав автор.",
+     "Сам проспект носить ім’я композитора Оскара Еспла. За життя композитор і художник, наскільки відомо, не дружили. А поховані поруч, у монастирі Санта-Фас: із людей нашої доби там більше немає нікого, і між ними лише кілька метрів."
+    ],
+    "look": "Пошукайте під ногами квадрати, поставлені на кут: із них починався малюнок Семпере."
+   },
+   "en": {
+    "name": "Sempere’s blue paving",
+    "title": "Avenida Óscar Esplá: the paving by Eusebio Sempere",
+    "short": [
+     "The walk in the middle of this avenue was meant as a painting to step on: the artist Eusebio Sempere drew its pattern in two shades of blue.",
+     "He worked on squared paper, and every little square became a tile of forty by forty centimetres."
+    ],
+    "long": [
+     "In December 1977 Sempere wrote to the mayor: make the tiles in two blues, a light one and a dark one, and if that is too hard, lay ordinary ones. The mayor, Ambrosio Luciáñez, would not hear of ordinary ones. Only a month later the artist told a newspaper that making something artistic had turned out no dearer than buying it ready-made.",
+     "So four thousand square metres of squares, rectangles and straight lines were laid underfoot, meant to shimmer like light. The walk has been altered a good deal since, and it is no longer quite what its author had in mind.",
+     "The avenue itself bears the name of the composer Óscar Esplá. As far as anyone knows, the composer and the artist were not friends. Yet they are buried close together, in the monastery of Santa Faz: no one else of our age lies there, and only a few metres part them."
+    ],
+    "look": "Look underfoot for squares standing on one corner: Sempere’s drawing began with them."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Ruta Sempere",
+     "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/ruta-sempere-llocs-publics-trobar-lartista-eusebio-sempere/rutasempere-cas.pdf"
+    }
+   ],
+   "reviewed": false
   },
   {
    "id": "plazaayuntamiento",
@@ -8470,7 +8778,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/noticias/catalogo-proteccion-alicante-version-modificada/fichas-c151-c200-patrimonio-cultural-24012017r.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sanfernando43.webp",
+    "credit": {
+     "author": "chisloup",
+     "license": "CC BY 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(12).jpg"
+    }
+   }
   },
   {
    "id": "miro89",
