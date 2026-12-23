@@ -117,5 +117,23 @@
   },
   "way/46166208": {
     "style": "tower"
-  }
+  },
+  "way/515871894": { "h": 1.4, "note": "La Concha: the stage, the shell is src/city/real/concha.js" },
+  "way/1507905921": { "h": 3, "note": "ticket booth of the Tabarca boats" },
+  "way/825140859": { "h": 4, "note": "kiosk bar in Parque de Canalejas" },
+  "way/1454234271": { "h": 3, "note": "kiosk of 8 m2, Portal d'Elx" },
+  "way/397316797": { "h": 4.5, "note": "cafe pavilion Noray, marina" },
+  "way/119312919": { "h": 4.5, "note": "cafe pavilion by the port" },
+  "way/1107971349": { "h": 3.5, "note": "beach bar, Postiguet" },
+  "way/1107971351": { "h": 4.5, "note": "beach pavilion, Postiguet" },
+  "way/1107971350": { "h": 4.5, "note": "beach pavilion, Postiguet" },
+  "way/1072239843": { "h": 4, "note": "kiosk bar, Plaza Seneca" },
+  "way/1025678113": { "style": "office", "h": 7.5, "note": "Tourist Info at the port: an aluminium cube of two floors (alicanteplaza.es)" },
+  "way/1267756160": { "h": 3, "note": "18 m2, a booth" },
+  "way/153699889": { "h": 3.5, "note": "46 m2 on the mole: guess, one floor" },
+  "way/156841478": { "h": 4, "note": "55 m2 in the marina: guess, one floor" },
+  "way/153699909": { "style": "office", "h": 8, "note": "leisure pavilion on the Levante mole: guess, two floors" },
+  "way/153699936": { "style": "office", "h": 8, "note": "leisure pavilion on the Levante mole: guess, two floors" },
+  "way/153699857": { "style": "office", "h": 8, "note": "leisure pavilion on the Levante mole: guess, two floors" },
+  "way/153699921": { "style": "office", "h": 8, "note": "leisure pavilion on the Levante mole: guess, two floors" }
 }

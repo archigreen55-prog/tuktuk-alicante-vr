@@ -801,12 +801,13 @@ function endMission() {
 }
 // ---------- people on the street who want a tour (0.39.0): src/game/fares.js; in the free ride and in the common town ----------
 let fares = null, fareHud = false, fareCard = null;
+const indoorsAt = (x, z) => city.buildings.some(({ p }) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; });   // inside the outline of a building
 function endFares() { if (!fares) return; fares.end(); fares = null; if (fareHud) { fareHud = false; if (!mission) { arcadeHud.show(false); if (arcadeFx) arcadeFx.enable(false); } } }
 function fareFrame(dt) {
   const on = gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen && (!mission || (mission.free && !mission.over)); if (!on) { endFares(); return; }
   if (!fares) {
     if (!arcadeFx) { arcadeFx = new ArcadeFx(scene); arcadeFx.precompile(renderer, scene, camera); }
-    fares = new Fares({ places: city.tour.places, phys, tourists, group: () => new Tourists(scene, tuk.group, SEATS, groundY), sign: fareSign, fits: (x, z) => world.penetration(x, z, 0.7) === 0, on: fareEvent },
+    fares = new Fares({ places: city.tour.places, phys, tourists, group: () => new Tourists(scene, tuk.group, SEATS, groundY), sign: fareSign, fits: (x, z) => world.penetration(x, z, 0.7) === 0 && !indoorsAt(x, z), on: fareEvent },
       mission ? { list: () => (live && live.view && live.view.fares) || [], hail: (i) => live && live.say({ t: 'hail', i }) } : null);
     if (!mission) { flash(t('fare.hint'), 5); if (camMode === 'cockpit') setCamMode('chase'); }   // from behind the people at the kerb are seen
   }

@@ -1,5 +1,6 @@
 // What stands on the streets and sticks out of the walls in the whole city (photoreal look): balconies, cornices, awnings, trees,
 // lamps, parked cars and palms. Everything is instanced in square cells; only the cells near the camera are drawn.
+import { CONCHA } from './concha.js';
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
@@ -68,7 +69,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // ---------- along the streets ----------
   const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), S.setScalar(s)), c); };
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
-  const okay = (x, z) => x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
+  const stage = city.buildings.find((b) => b.id === CONCHA), [sx, sz] = stage ? pairs(stage.p).reduce((a, q, i, l) => [a[0] + q[0] / l.length, a[1] + q[1] / l.length], [0, 0]) : [1e6, 1e6];   // no street trees and benches under the shell of La Concha
+  const okay = (x, z) => Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
   const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
   const onLine = (x, z, ux, uz) => { for (let a = -4; a <= 4; a++) for (let b = -2.5; b <= 2.5; b++) if (line.has(Math.round((x + ux * a - uz * b) / 2) + ',' + Math.round((z + uz * a + ux * b) / 2))) return true; return false; };
   city.roads.forEach((r, id) => {
