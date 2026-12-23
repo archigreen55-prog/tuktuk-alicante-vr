@@ -41,7 +41,10 @@
     document.documentElement.classList.add('ui-' + ui);   // CSS hooks: html.ui-phone
     const stamp = () => ((performance.now() - D.t0) / 1000).toFixed(1) + 's';
     const text = (v) => (v && (v.stack || v.message)) || String(v);
+    // a player of the public game never sees the red strip (the report keeps the errors): it is for ?diag, the owner's device (the key of the level editor), a local or private copy
+    const strip = q.has('diag') || !/\.(github\.io|workers\.dev)$/.test(location.hostname) || (() => { try { return localStorage.getItem('tuktuk.editor') === 'true'; } catch { return false; } })();
     function showBanner() {
+      if (!strip) return;
       if (!D.banner) {
         const b = D.banner = document.createElement('div');
         b.style.cssText = 'position:fixed;left:50%;top:6px;transform:translateX(-50%);max-width:min(92vw,720px);z-index:200;padding:6px 12px;border-radius:8px;background:#b3261e;color:#fff;font:13px/1.35 system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);cursor:pointer;touch-action:manipulation;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';
@@ -357,7 +360,7 @@
       const q = new URLSearchParams(location.search), phone = window.__diag.ui === 'phone', real = (q.get('look') || (/OculusBrowser/.test(navigator.userAgent) ? 'old' : 'real')) === 'real';
       const { imports } = JSON.parse(document.querySelector('script[type=importmap]').textContent);
       const DATA = ['city.json', 'terrain.bin', 'places-os.json', 'places-os.en.json', 'tuktuk-os-arcade.json', 'smashables.json', 'levels/index.json', 'levels/centre.json', 'levels/centre-mini.json', 'levels/short.json', 'levels/castle.json', 'levels/full.json', 'races/index.json', 'races/bots.json', 'races/race-explanada.json', 'races/race-luceros.json', 'races/race-barrio.json', 'races/race-puerto.json', 'races/race-estacion.json', 'races/race-castle.json', 'house-looks.json', 'signs.json', 'shops.json', 'paths.json'];
-      const WALLS = ['asphalt', 'bark', 'brick', 'earth', 'grass', 'paving', 'plaster', 'rock', 'roof', 'stone'].map((n) => n + '/color.webp').concat(phone ? ['plaster/wave.webp'] : ['asphalt', 'bark', 'brick', 'paving', 'plaster', 'stone'].flatMap((n) => [n + '/normal.jpg', n + '/rough.jpg']));
+      const WALLS = ['asphalt', 'bark', 'brick', 'earth', 'grass', 'palmbark', 'paving', 'plaster', 'rock', 'roof', 'stone'].map((n) => n + '/color.webp').concat(phone ? ['plaster/wave.webp'] : ['asphalt', 'bark', 'brick', 'palmbark', 'paving', 'plaster', 'stone'].flatMap((n) => [n + '/normal.jpg', n + '/rough.jpg']));
       const B = window.__boot = { n: 0, of: 0, share: 0, early: {} }, step = () => { B.n++; B.share = 0.3 * B.n / B.of; if (B.draw) B.draw(); };
       const add = (rel, href, as) => { const l = document.createElement('link'); l.rel = rel; if (as) { l.as = as; l.crossOrigin = 'anonymous'; } if (as === 'image') l.fetchPriority = 'low'; l.onload = l.onerror = step; l.href = href; B.of++; document.head.append(l); };
       if (performance.setResourceTimingBufferSize) performance.setResourceTimingBufferSize(900);   // sw.js is told what was loaded

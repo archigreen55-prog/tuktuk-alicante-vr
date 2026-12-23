@@ -82,7 +82,7 @@ function drawn(name, aniso) {
 // Photo sets: the mean colour of the photo (linear) and the one wanted on the street; the ratio becomes the material colour
 export const PHOTO = {
   asphalt: [[0.241, 0.225, 0.213], [0.085, 0.083, 0.082]], plaster: [[0.414, 0.373, 0.358], [0.74, 0.73, 0.7]], brick: [[0.248, 0.154, 0.093], [0.44, 0.27, 0.17]],
-  paving: [[0.218, 0.178, 0.134], [0.45, 0.4, 0.34]], stone: [[0.409, 0.384, 0.36], [0.58, 0.51, 0.41]], bark: [[0.051, 0.033, 0.02], [0.8, 0.8, 0.8]],
+  paving: [[0.218, 0.178, 0.134], [0.45, 0.4, 0.34]], stone: [[0.409, 0.384, 0.36], [0.58, 0.51, 0.41]], bark: [[0.051, 0.033, 0.02], [0.8, 0.8, 0.8]], palmbark: [[0.344, 0.288, 0.228], [0.95, 0.95, 0.95]],
 };
 // photo set (color.webp, normal.jpg, rough.jpg) or the drawn stand-in. flat (phones): the materials there have no relief, so only the colour is
 // downloaded; the sea of a phone takes its waves from a small copy of the plaster relief (wave.webp)

@@ -1,6 +1,6 @@
 # Photo textures of the photoreal street (`?look=real`)
 
-All from [Poly Haven](https://polyhaven.com), licence CC0 1.0 (no attribution required, given anyway). Changes: 1K version; the colour as WebP (`color.webp`), relief and roughness as JPEG, roughness at 512 px. `plaster/wave.webp` is the relief of the plaster at 512 px, the waves of the sea on a phone.
+All from [Poly Haven](https://polyhaven.com), licence CC0 1.0 (no attribution required, given anyway). Changes: 1K version; the colour as WebP (`color.webp`), relief and roughness as JPEG, roughness at 512 px. The palm bark is at half size. `plaster/wave.webp` is the relief of the plaster at 512 px, the waves of the sea on a phone.
 
 | Folder | Poly Haven asset | Authors |
 |---|---|---|
@@ -10,6 +10,7 @@ All from [Poly Haven](https://polyhaven.com), licence CC0 1.0 (no attribution re
 | paving | concrete_pavement | Charlotte Baglioni |
 | stone | stone_tile_wall | Charlotte Baglioni |
 | bark | bark_willow | Dario Barresi, Dimitrios Savva |
+| palmbark | palm_tree_bark | Dimitrios Savva, Rico Cilliers |
 | grass | sparse_grass | see polyhaven.com/a/sparse_grass |
 | earth | dry_ground_rocks | see polyhaven.com/a/dry_ground_rocks |
 | rock | rocky_terrain | see polyhaven.com/a/rocky_terrain |
