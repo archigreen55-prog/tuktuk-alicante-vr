@@ -130,6 +130,14 @@
 - Новий матеріал `tile`: фото черепиці для дахів і куполів у `Kit`.
 - Зразки (Wikimedia Commons): Zarateman «Alicante - Iglesia de Nuestra Señora de Gracia 01–08» (суспільне надбання); Varondán «Iglesia de Nuestra Señora de Gracia, Alicante 01–05» (CC BY-SA 4.0); Joanbanjo «Església de la Mare de Déu de Gràcia d'Alacant, exterior», «Campanar de l'ermita de sant Roc, Alacant», «Vista de l'ermita de sant Roc des del parc de l'Ereta», «Convent de les Caputxines d'Alacant», «Alacant, MACA» (CC BY-SA 3.0); Diego Delso «Ermita de San Roque, Alicante, España, 2014-07-04, DD 91» (CC BY-SA); Lumadel17 «Fachada ermita san roque» (суспільне надбання); Tijs Huisman «Ermita de San Roque (Alicante)» (CC BY-SA 4.0).
 
+## Calle San Fernando, Real Casino, Gabriel Miró 8 (23.12.2026)
+- `fernando.js`: Casa Bardín (way/268678964), Edificio Bardín (way/268997028), Caja de Ahorros (way/313649850), Real Casino (way/266302588), його білий сусід (way/266302585), plaza Gabriel Miró 8 (way/268678857). Висоти за фото на око.
+- Адреси взято з міського каталогу охорони (Catálogo de Protecciones, memoria), контури звірено за сусідами на фото.
+- Припущення: нижній поверх Casa Bardín (на фото видно лише його верх і ріг), задні й бічні боки, корпус консерваторії за Caja de Ahorros, фасади Casino й сусіда на San Fernando.
+- Морозиво Gioelia за фото стоїть у білому будинку, а не в сусідньому: виправлено в `tools/build-shops.mjs` (`SEEN`).
+- На телефоні детальні моделі тепер видно до 95 м (було 130), далі полегшені.
+- Зразки (Wikimedia Commons): Joanbanjo «Façana de la casa Bardín, Alacant», «Edifici Bardin d'Alacant», «Edifici Bardin, Alacant» (CC BY-SA 3.0); Varondán «Edificio Caja de Ahorros de Alicante -1», «-2», «Real Casino de Alicante 01», «02», «Edificio Plaza Gabriel Miró, 8. Alicante 01» (CC BY-SA 4.0).
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).

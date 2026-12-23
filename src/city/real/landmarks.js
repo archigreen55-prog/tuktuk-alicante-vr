@@ -12,10 +12,11 @@ import { CIVIC_IDS, CIVIC_BUILD, CIVIC_FRONTS } from './civic.js';
 import { CHURCHES_IDS, CHURCHES_BUILD, CHURCHES_FRONTS } from './churches.js';
 import { CATHEDRAL, CLOISTER, cathedral, cloister } from './cathedral.js';
 import { RAMBLA_IDS, RAMBLA_FRONTS, RAMBLA_BUILD, ramblaBays } from './rambla.js';
+import { FERNANDO_IDS, FERNANDO_FRONTS, FERNANDO_BUILD, fernandoBays } from './fernando.js';
 import { CENTRE_IDS, CENTRE_FRONTS, CENTRE_BUILD, centreBays } from './centre.js';
 
 const CARBONELL = 'relation/21053576', TOWN_HALL = 'way/265207919', TOWN_TOWER = 'way/265207929';   // the last one is the clock tower, drawn with the town hall
-const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS, THEATRE, CATHEDRAL, CLOISTER, ...RAMBLA_IDS, ...CENTRE_IDS, ...CIVIC_IDS, ...CHURCHES_IDS, ARENA]);
+const IDS = new Set([CARBONELL, TOWN_HALL, TOWN_TOWER, MARKET, CHURCH, ...CHURCH_TOWERS, THEATRE, CATHEDRAL, CLOISTER, ...RAMBLA_IDS, ...CENTRE_IDS, ...CIVIC_IDS, ...CHURCHES_IDS, ...FERNANDO_IDS, ARENA]);
 export const landmarkIds = () => IDS;
 
 const IRON = col('#17181a'), BRONZE = col('#4a3a24'), BLACK = col('#0c0d0e');
@@ -209,14 +210,15 @@ function townHall(k, b, base) {
   k.polygon('stone', [p[0], p[1], p[2], p[3], p[4], p[5]], base + H2, col('#d9c8ae'));
 }
 
-const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church, [THEATRE]: theatre, [CATHEDRAL]: cathedral, [CLOISTER]: cloister, ...RAMBLA_BUILD, ...CENTRE_BUILD, ...CIVIC_BUILD, ...CHURCHES_BUILD, [ARENA]: arena };
+const BUILD = { [CARBONELL]: carbonell, [TOWN_HALL]: townHall, [MARKET]: market, [CHURCH]: church, [THEATRE]: theatre, [CATHEDRAL]: cathedral, [CLOISTER]: cloister, ...RAMBLA_BUILD, ...CENTRE_BUILD, ...CIVIC_BUILD, ...CHURCHES_BUILD, ...FERNANDO_BUILD, [ARENA]: arena };
 // the street in front of a landmark decides where its ground floor is
-const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]], [THEATRE]: [[4, 3]], [CATHEDRAL]: [[0, 29]], [CLOISTER]: [[12, 9]], ...RAMBLA_FRONTS, ...CENTRE_FRONTS, ...CIVIC_FRONTS, ...CHURCHES_FRONTS, [ARENA]: ARENA_FRONT };
+const FRONTS = { [CARBONELL]: [[26, 17]], [TOWN_HALL]: [[8, 5]], [MARKET]: [[16, 6]], [CHURCH]: [[0, 9]], [THEATRE]: [[4, 3]], [CATHEDRAL]: [[0, 29]], [CLOISTER]: [[12, 9]], ...RAMBLA_FRONTS, ...CENTRE_FRONTS, ...CIVIC_FRONTS, ...CHURCHES_FRONTS, ...FERNANDO_FRONTS, [ARENA]: ARENA_FRONT };
 function baseOf(b, H) { const p = pairs(b.p), [[i, j]] = FRONTS[b.id], n = [-(p[j][1] - p[i][1]), p[j][0] - p[i][0]], l = Math.hypot(...n), ys = (b.id === CHURCH ? [0.45, 0.49, 0.53] : [0.1, 0.3, 0.5, 0.7, 0.9]).map((t) => H(p[i][0] + (p[j][0] - p[i][0]) * t + (n[0] / l) * 1.6, p[i][1] + (p[j][1] - p[i][1]) * t + (n[1] / l) * 1.6)).sort((a, c) => a - c); return ys[ys.length >> 1] + 0.08; }
 
 // real shops stand inside the arches of Casa Carbonell: bays for shops.js, set back into the opening
 export function landmarkBays(b, H) {
   if (RAMBLA_BUILD[b.id]) return ramblaBays(b, baseOf(b, H), new Kit(true)); if (CENTRE_BUILD[b.id]) return centreBays(b, baseOf(b, H), new Kit(true));
+  if (FERNANDO_BUILD[b.id]) return fernandoBays(b, baseOf(b, H), new Kit(true));
   if (b.id !== CARBONELL) return []; const p = pairs(b.p), base = baseOf(b, H), k = new Kit(true), out = [];
   for (const [i, j, kind, entrance] of [...FRONT, ...SIDES]) { const W = new Wall(k, { a: p[i], b: p[j] }, base); archesOf(kind, W.L, entrance).forEach(([u, w], n) => { if (w < 2 || (entrance && n === 1)) return; const q = W.P(u, 0, -0.36); out.push({ x: q[0], z: q[2], y: base, nx: W.n[0], nz: W.n[1], dx: W.dir[0], dz: W.dir[1], w: w + 0.05, h: 3.55, key: `lm|${b.id}|${i}|${n}` }); }); }
   return out;
@@ -228,6 +230,6 @@ export function buildLandmarks({ city, H, mats, low }) {
     if (!BUILD[b.id]) continue; const base = baseOf(b, H), full = new Kit(false), lite = new Kit(true); BUILD[b.id](full, b, base, H); BUILD[b.id](lite, b, base, H);
     const near = full.build(mats, `real landmark ${b.id}`), far = lite.build(mats, `real landmark far ${b.id}`, true), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
   }
-  const D = low ? 130 : 230, update = (cam) => { for (const l of list) { const d = Math.hypot(cam.x - l.cx, cam.z - l.cz), on = d < D + (l.near.visible ? 12 : 0); l.near.visible = on; l.far.visible = !on; } };
+  const D = low ? 95 : 230, update = (cam) => { for (const l of list) { const d = Math.hypot(cam.x - l.cx, cam.z - l.cz), on = d < D + (l.near.visible ? 12 : 0); l.near.visible = on; l.far.visible = !on; } };
   return { group, update, stats };
 }
