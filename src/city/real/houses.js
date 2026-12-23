@@ -1,5 +1,6 @@
 // Ordinary houses drawn one by one: houseSpecs.js says what each one looks like, the kit (kit.js) makes the geometry.
 // Houses of one block share their meshes; a light version stands in from a distance.
+import { batchHouses } from './houseBatch.js';
 import * as THREE from 'three';
 import { pairs, orient, rand } from '../geo.js';
 import { Kit, Wall, col } from './kit.js';
@@ -124,5 +125,5 @@ export function buildHouses({ city, H, mats, low }) {
   for (const b of city.buildings) { const S = HOUSES[b.id]; if (!S) continue; let q = blocks.get(S.block); if (!q) blocks.set(S.block, (q = { full: new Kit(false), lite: new Kit(true), pts: [] })); for (const { S: s, b: v } of split(b)) { const base = baseOf(v, H, s); drawHouse(q.full, v, base, s); drawHouse(q.lite, v, base, s); } q.pts.push(...pairs(b.p)); }
   for (const A of ARCHES) { const q = blocks.get(A.block); streetArch(q.full, A, H); streetArch(q.lite, A, H); }
   const list = [...blocks].map(([name, q]) => { const near = q.full.build(mats, `real house ${name}`), far = q.lite.build(mats, `real house far ${name}`, true); group.add(near, far); stats[name] = [near.userData.tris, far.userData.tris]; return { near, far, pts: q.pts }; });
-  const D = low ? 65 : 150; return { group, stats, update(cam) { for (const l of list) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, Math.hypot(cam.x - x, cam.z - z)); const on = d < D + (l.near.visible ? 8 : 0); l.near.visible = on; l.far.visible = !on; } } };
+  const D = low ? 65 : 150; return { group, stats, batch: (renderer) => group.add(...batchHouses(list, 'real houses batch', renderer)), update(cam) { for (const l of list) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, Math.hypot(cam.x - x, cam.z - z)); const on = d < D + (l.near.visible ? 8 : 0); l.show(on); } } };
 }

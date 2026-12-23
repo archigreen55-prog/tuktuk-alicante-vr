@@ -187,6 +187,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = T.exposure;
 
   const look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
+  landmarks.batch(renderer); houses.batch(renderer);   // after the last word on the materials: a batch draws with copies of them
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
   for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
@@ -209,7 +210,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   // once at the end of loading: everything is drawn into a few pixels, so no shader is compiled and no instance list uploaded in the middle of a ride
   function warm(camera) {
     const V = new THREE.Vector4(), saved = []; renderer.getViewport(V); update(camera);
-    scene.traverse((o) => { if (o.isMesh && o.material && (o.name !== 'balconies')) { saved.push([o, o.visible, o.frustumCulled]); if (/^(wide |real |far-buildings|buildings |ground |roads |parks|plazas)/.test(o.name)) o.visible = true; o.frustumCulled = false; } });
+    scene.traverse((o) => { if (o.isMesh && o.material && o.name !== 'balconies' && !o.userData.shadowOnly) { saved.push([o, o.visible, o.frustumCulled]); if (/^(wide |real |far-buildings|buildings |ground |roads |parks|plazas)/.test(o.name)) o.visible = true; o.frustumCulled = false; } });
     const shown = [people.group, crowd.group, guests.group].map((g) => { const v = g.visible; g.visible = true; return [g, v]; });
     renderer.setViewport(0, 0, 16, 16); renderer.render(scene, camera); renderer.setViewport(V);
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;

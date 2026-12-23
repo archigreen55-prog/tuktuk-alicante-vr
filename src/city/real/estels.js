@@ -43,7 +43,8 @@ const { fronts, start, bays } = bentHouses(PLAN);
 export const ESTELS_IDS = Object.keys(PLAN), ESTELS_FRONTS = fronts, estelsBays = bays;
 
 const IRON = col('#25282b'), WHITE = col('#f6f2e8', 1.18), BARK = col('#3b2c26');
-export const roofline = (k, b, base, y, c = col('#bfae94')) => k.polygon('stone', pairs(b.p), base + y, c);
+// the roof is also what the man with the jetpack lands on: the map's height of some of these houses is wrong by several floors
+export const roofline = (k, b, base, y, c = col('#bfae94')) => { b.h = base + y - (b.y || 0); k.polygon('stone', pairs(b.p), base + y, c); };
 export const awning = (W, a, c, y, col_, d = 0.9) => W.strip('vertex', a, c, y - 0.75, d, y, 0.05, 0.7, 0.7, col_);
 
 // ---------- the curved block of white bands ----------

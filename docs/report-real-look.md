@@ -186,6 +186,13 @@
 - Навантаження в легкому режимі: −10…+3 % трикутників, викликів +1…+24.
 - Зразки (Wikimedia Commons, CC BY-SA або суспільне надбання): Joanbanjo «Alacant, casa de les Bruixes», «Casa de les Bruixes - Alacant», «Casa Lamaignere, Alacant», «Edifici al carrer sant Ferran, 15, Alacant», «Edifici al carrer Miguel Soler, 12, Alacant»; Etnacila «Alicante042010CasaGadea»; Varondán «Antiguo Hotel Carlton, Alicante 01, 02»; Zarateman «Alicante - Hostal Les Monges Palace 2».
 
+## Plaza de los Luceros, Alfonso el Sabio, верх Рамбли, три готелі: 29 будинків (23.12.2026)
+- `estels.js`: 18 будинків навколо Plaza de los Luceros. `savi.js`: way/267065956 (круглий ріг), way/267065955 (синє скло), way/267065957, relation/3644736, El Corte Inglés way/46192045, way/266301926, верх Рамбли way/269331782 і way/269331778, DormirDCine way/269121310, B&B Hotel way/270281066, Reina Victoria way/265183549.
+- Місця визначено за сусідами, висотами й закладами на фото. Найменш певні: way/266301926, way/269331782, way/269331778. Висоти B&B і Reina Victoria в OSM занижені (14 м), у грі за поверхами на фото; `roofline` передає справжній дах і ходьбі з ранцем.
+- Умовне: перші поверхи, закриті деревами, бічні й тильні стіни.
+- `houseBatch.js`: усі намальовані будинки (`landmarks.js`, `houses.js`) малюються гуртом, один виклик на матеріал (`BatchedMesh`). Легкий режим, ті самі 21 точка: трикутників +1…+8 %, викликів проти 0.51.0 від −83 до +24, у більшості точок менше. Без `WEBGL_multi_draw` працює старий спосіб.
+- Зразки (Wikimedia Commons): Zarateman «Alicante - Plaza de los Luceros …», «Alicante - Avenida de Alfonfo X El Sabio 1–4» (суспільне надбання); Varondán «B&B Hotel Alicante Centro», «Apartotel Reina Victoria El Mercado», «Hotel DormirdCine Alicante» (CC BY-SA 4.0); PiotrMig «Alicante, C. Díaz Moreu, 4» (CC BY-SA 4.0).
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
