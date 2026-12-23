@@ -16,6 +16,7 @@ export const FIGS = [
   [-564.1, 19.2, 'round', 8.5, 9, 3.2],
   [-541.4, 8.7, 'round', 8.5, 9, 3.2],
   [-531.9, 4.3, 'round', 9.5, 11, 3.2],
+  [848.5, -853.5, 'round', 11, 17, 2.6], [806.5, -889.5, 'round', 11, 17, 2.6], [813, -859, 'round', 10, 15, 2.4],   // the square of the MARQ (by photos, placed by eye)
 ];
 export const nearFig = (x, z, d) => FIGS.some((t) => Math.hypot(x - t[0], z - t[1]) < d);
 

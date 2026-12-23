@@ -30,6 +30,8 @@ import { prepareCastle, WALL_HOUSES } from './castlePath.js';
 import { buildCastleWalk } from './castleWalk.js';
 import { GRAN_SOL, buildGranSol } from './granSol.js';
 import { CONCHA, buildConcha } from './concha.js';
+import { STATION_PALMS } from './station.js';
+import { marqStone, marqArt } from './marq.js';
 import { civicSheet, PALACE_FENCE, PALACE_PALMS } from './civic.js';
 import { buildSigns } from './signs.js';
 import { buildTrafficView } from './trafficView.js';
@@ -64,7 +66,7 @@ const TIMES = {
 const axis = new Axis(LINE);
 let castle = null;
 export function prepareTerrain(terrain, city) {
-  city.palms.push(...PALACE_PALMS); closeFronts(city); terrain.fine = QUARTER;
+  city.palms.push(...PALACE_PALMS, ...STATION_PALMS); closeFronts(city); terrain.fine = QUARTER;
   levelTerrain(terrain, axis);
   levelLuceros(terrain);
   levelShore(terrain, city);
@@ -102,6 +104,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     slats: std({ roughness: 0.6 }), carve: std({ map: carvingAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.9 }), lm: std({ map: TX.landmarkAtlas(), alphaTest: 0.5, side: THREE.DoubleSide, roughness: 0.85 }), rail: std({ map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
     room: std({ ...room, emissive: 0xffffff, emissiveIntensity: T.windows, roughness: 0.06, metalness: 0.35, envMapIntensity: 1.7 }),
 
+    marq: std({ map: marqStone(), roughness: 0.9 }), marqart: std({ map: marqArt(), roughness: 0.5 }),
     civic: std({ map: civicSheet(false), emissive: 0xffffff, emissiveMap: civicSheet(true), emissiveIntensity: T.lamps > 1 ? 1.5 : 0.05, roughness: 0.35, envMapIntensity: 0.9 }),
     paint: std({ map: TX.paintTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.6 }), bus: std({ map: TX.busTexture(), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
     bark: std(bark), palmbark: std({ ...palmbark, color: new THREE.Color(palmbark.color ?? 0xffffff).multiply(new THREE.Color(0.55, 0.5, 0.47)) }), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
