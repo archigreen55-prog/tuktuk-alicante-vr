@@ -71,6 +71,7 @@
         // a picture or a sound that did not come puts no red strip over the game: something else stands in its place, and the report names it
         if (/^(IMG|AUDIO|VIDEO|SOURCE|LINK)$/.test(el.tagName)) { if (D.missing.length < 50) D.missing.push({ t: stamp(), msg }); } else { D.addError(msg); if (el.type === 'module' && D.stuck) D.stuck(); }
       }
+      else if (/^ResizeObserver loop/.test(e.message)) return;   // not a fault: the browser only says that a size changed twice in a frame
       else D.addError(`${e.message || 'помилка'}${e.filename ? ` (${e.filename.split('/').slice(-2).join('/')}:${e.lineno})` : ''}`);
     }, true);
     window.addEventListener('unhandledrejection', (e) => { D.addError(`необроблений промис: ${text(e.reason)}`); if (D.stuck) D.stuck(); });

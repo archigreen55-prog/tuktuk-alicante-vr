@@ -5,12 +5,14 @@
 import { euroWhole as euro, clock as fmtClock } from './dashboard.js';
 import { t } from '../i18n.js';
 import { bookButton, bookLine } from './bookButton.js';
+import { inColumn } from './topColumn.js';
 
 const CSS = `
 .ah { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; }
 .ah.on { display: block; }
 /* everything in the middle is one column: the clock, the money, the way to the gate and ONE line of news under them (the slot), so nothing lies on anything */
 .ah-top { position: absolute; left: 50%; top: 8px; transform: translateX(-50%); width: 43vw; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; }
+html.ui-phone .ah-top { width: min(43vw, 100vw - 460px); }   /* a small phone: "get out" stands beside it */
 .ah-top > * { max-width: 100%; box-sizing: border-box; }
 .ah-clock { font: 700 34px/1 system-ui, sans-serif; font-variant-numeric: tabular-nums; text-shadow: 0 1px 4px #000, 0 0 2px #000; padding: 4px 14px; border-radius: 12px; background: rgba(10, 14, 20, .55); }
 .ah-clock.low { color: #ff7a5c; animation: ah-blink .5s steps(2) infinite; }
@@ -25,7 +27,7 @@ const CSS = `
 .ah-gate:empty, .ah-tips:empty { display: none; }
 .ah-gate .n { overflow: hidden; text-overflow: ellipsis; } .ah-gate .d { flex: none; margin-left: 7px; color: #ffd166; font-variant-numeric: tabular-nums; }
 /* the slot: the result of a gate comes before a skill bonus, a bonus before the card of a landmark; a message of the phone interface hides them all */
-.ah-slot { display: grid; justify-items: center; } .ah-slot > * { grid-area: 1 / 1; max-width: 43vw; box-sizing: border-box; }
+.ah-slot { display: grid; justify-items: center; margin-top: var(--lines, 0px); } .ah-slot > * { grid-area: 1 / 1; max-width: 43vw; box-sizing: border-box; }
 .ah-slot.f .ah-pop, .ah-slot.f .ah-card, .ah-slot.p .ah-card, html.ph-msg .ah-slot { visibility: hidden; }
 .ah-card { padding: 5px 12px 6px; border-radius: 10px; background: rgba(10, 14, 20, .66); opacity: 0; transition: opacity .7s ease-out; }
 .ah-card.show { opacity: 1; transition: opacity .25s ease-in; }
@@ -74,6 +76,7 @@ export function createArcadeHud({ onAgain, onTour, showSpeed }) {
   const tips = el('div', 'ah-tips', null, top); const pocket = el('span', 'pk', '0 €', tips); const stake = el('span', 'st', '', tips); const combo = el('span', 'cb', '', tips), fx = el('span', 'fx', '', tips);
   const bonus = el('div', 'ah-bonus', '', root);
   const gate = el('div', 'ah-gate', '', top), slot = el('div', 'ah-slot', null, top);
+  for (const e of [clockEl, tips, gate]) inColumn(e, 0, () => root.classList.contains('on') && e.offsetHeight > 0, { own: true });
   const speed = showSpeed ? el('div', 'ah-speed', null, root) : null; const speedNum = speed ? el('b', null, '0', speed) : null; const kmh = speed ? el('span', null, t('hud.kmh'), speed) : null;
   const card = el('div', 'ah-card', null, slot), pop = el('div', 'ah-pop', '', slot); const cardT = el('div', 't', '', card), cardF = el('div', 'f', '', card);
   const off = el('div', 'ah-off', null, root), offTxt = el('div', 'ah-offtxt', t('hud.offRoad'), root);

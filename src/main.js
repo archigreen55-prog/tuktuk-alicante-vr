@@ -1175,12 +1175,12 @@ const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY
   earn: (v) => garage.earn(v), sound: (n) => arcadeSound.play(n), whisper: (on) => arcadeSound.whisper(on), page: (q) => placeDetail.show(q) });
 stories.card.onVoice = () => placeDetail.voice(); stories.card.slot = () => placeDetail.slot;
 // when: not in a race, not on the title; a guided tour and a mission have the top of the screen for themselves, there only a tap opens a story
-const storyTime = () => (title.isOpen || inVR || benchOn || run ? null : { quiet: !!(tour || mission), low: !!(tour || mission || (fares && fares.tour)), held: offerUi.open, kmh: Math.abs(phys.forwardSpeed) * 3.6 });
+const storyTime = () => (title.isOpen || inVR || benchOn || run ? null : { quiet: !!(tour || mission), low: !!(tour || mission || (fares && fares.tour)), held: offerUi.open, shut: !!(tour && tour.card && /hoto$/.test(tour.state)), kmh: Math.abs(phys.forwardSpeed) * 3.6 });
 // walks on foot (0.68.0, src/game/walks.js): the stairs of the Barrio de Santa Cruz; in the plain look they are not there
 let walks = null; const walkUi = createWalkUi({ onMain: () => walks.main(), onClose: () => walks.close() });
 if (real) fetch(`data/walks.json?v=${VERSION}`).then((r) => r.json()).then((data) => { walks = createWalks({ data, ui: walkUi, marks: new WalkMarks(scene, groundY), onFoot: () => foot.on, out: () => foot.act(), story: (id) => stories.offer(id), flash, buzz, sound: (n) => arcadeSound.play(n), earn: (v) => garage.earn(v),
   me: () => (foot.on ? { x: foot.x, z: foot.z, low: !foot.inside && foot.walker.above < 2.6 } : { x: phys.x, z: phys.z, low: false }) }); }).catch((e) => console.warn('walks:', e.message));
-const walkTime = () => (title.isOpen || inVR || benchOn || run || tour || gameMode !== 'free' || (mission && !mission.free) || (fares && fares.tour) ? null : { kmh: Math.abs(phys.forwardSpeed) * 3.6, held: offerUi.open || !!foot.inside });
+const walkTime = () => (title.isOpen || inVR || benchOn || run || tour || gameMode !== 'free' || (mission && !mission.free) || (fares && fares.tour) ? null : { kmh: Math.abs(phys.forwardSpeed) * 3.6, held: offerUi.open || !!foot.inside || (!!mission && stories.ui.up), told: stories.ui.telling });   // inside a building, beside the card of the passengers and under the clock of the town there is no place for it
 hud.onMore = (recent) => { const pl = recent ? tour && tour.recent && tour.recent.place : tour && tour.card && tour.card.place; if (pl) placeDetail.open((pl.id && stories.text(pl.id)) || pl); };
 const fullMap = createFullMap({
   city, graph, getTour: () => tour || arcadeAsTour(), getTrail: () => (tour || run ? trail : null), getWalk: () => (walks ? walks.line : null),
@@ -1756,7 +1756,7 @@ function play(mode, e) {
 function goHome(keep = false) {
   if (keep !== true && live) live.leave();
   if (title.isOpen || inVR) return;
-  raceUi.close();
+  raceUi.close(); stories.stop();
   if (fullMap.isOpen) fullMap.close();
   if (phone) phone.onHome();
   if (tourSpec && graph) setGameMode('tour'); else setGameMode('free');
@@ -1853,7 +1853,7 @@ if (IS_PHONE || benchOn || params.has('diag')) {
     api: {
       timeOfDay: realLook ? timeOfDay : null,
       moreSettings: () => [helpDef, ...storyDefs],
-      setPaused: (p) => { paused = p; if (p) { foot.hush(); stories.hold(); } if (!p) last = performance.now(); },
+      setPaused: (p) => { paused = p; if (p) { foot.hush(); stories.hold(); } else { last = performance.now(); stories.goOn(); } },
       resetToRoad: () => { foot.end(); resetToRoad(); flash(t('msg.backOnRoad'), 2); },
       restartTour: () => { if (mission) flash(t('live.noRestart'), 2.5, '#ffd166'); else if (run) startArcade(); else if (gameMode !== 'tour') setGameMode('tour'); else startTour(); },
       startArcade: () => setGameMode('arcade'), applyAutoGas, applySound, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), editorEnabled: () => !!levelEditor, soundLabEnabled: () => !!soundLab, openSoundLab: () => { if (soundLab) soundLab.open(); }, openEditor: () => { if (levelEditor) levelEditor.open(); }, level: () => levelId, setLevel,
