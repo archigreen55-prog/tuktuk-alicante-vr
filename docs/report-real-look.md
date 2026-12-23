@@ -174,6 +174,12 @@
 - Припущення: висоти на око (у OSM для Torre Alicante 47 м, на фото близько 24 поверхів); обрис самої вежі всередині контуру будинку, її низ, нижче крило не відтворено; тильні стіни прості.
 - Зразки (Wikimedia Commons, CC BY-SA 4.0 або 3.0): Varondán «Edificio del Banco de Vizcaya, Alicante», «… 02», «Edificio calle López Torregrosa 10, Alicante 01», «02», «Edificio Reyes de Anta-Barrio 01», «02», «Glorieta de la Estrella y edificio Reyes de Anta-Barrio, Alicante 01»; Zarateman «Alicante - Edificio Torre Alicante 1», «3», «4»; Joanbanjo «Edifici Alacant, Alacant».
 
+## Ще сім будинків: Casa de Socorro, Gomis-Iborra, Arquitectos, Farmacéuticos, Sede Universitaria, Militares, Casa Rojas (23.12.2026)
+- `squares.js`: Casa de Socorro, Constitución 1 (way/265486433), Casa Gomis-Iborra, Alfonso el Sabio 9 (way/265997337 і way/265997350, на карті два контури), Colegio de Arquitectos, Gabriel Miró 2 (way/46431597), Colegio de Farmacéuticos, ріг Jorge Juan і Bendicho (way/269121313, за табличкою вулиці на фото), Sede Universitaria (way/20929388), квартал Militares, Teatro 40 (relation/3585062), Conde de Casa Rojas, ріг Girona і Bailén (way/265182119, за магазином Natural India).
+- Умовне: задні й бічні стіни; у Militares з фото лише ріг Álvarez Sereix і Pascual Pérez та вулиця Álvarez Sereix, решта сторін повторює той самий малюнок. Висоту Casa Rojas узято з поверхів на фото (у карті 4 поверхи).
+- Навантаження в легкому режимі: +1…+4 % трикутників, біля Militares +6 %, викликів +8…+27.
+- Зразки (Wikimedia Commons, CC BY-SA 4.0), Varondán: «Casa de Socorro, Alicante 03–05», «Casa Gomis-Iborra 01–04», «Colegio Territorial de Arquitectos de Alicante 01–03», «Colegio Oficial Farmacéuticos Alicante -1», «Sede Universitaria Ciudad de Alicante 01, 02», «Manzana de los Militares, Alicante 01, 02», «Edificio Conde de Casa Rojas, Alicante».
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
