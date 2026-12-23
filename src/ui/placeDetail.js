@@ -121,7 +121,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
     show(pl) { if (!pl) return; if (!open) { api.open(pl); return; } api.place = pl; fill(pl); const B = book(); if (B) B.seen(pl.id); },
     open(pl) {
       if (open || !pl) return;
-      api.place = pl; fill(pl); open = true; since = performance.now(); layer.classList.add('open'); setPaused(true);
+      api.place = pl; fill(pl); open = true; since = performance.now(); layer.classList.add('open'); text.scrollTop = 0; setPaused(true);   // a hidden box does not forget where the last text was left
       try { history.pushState({ placeDetail: true }, ''); pushed = true; } catch (_) { pushed = false; }
     },
     close: () => doClose(false),

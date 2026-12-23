@@ -14,6 +14,7 @@ export function sentences(text) {
     if (!/[.!?…]/.test(s[i])) continue; while (/[.!?…»"”)]/.test(s[i + 1] || '')) i++;
     const next = s.slice(i + 1, i + 3), before = s.slice(from, i); if (s[i + 1] !== undefined && !(/\s/.test(next[0]) && /[\p{Lu}\d«"“(—]/u.test(next[1] || ''))) continue;
     if (/(^|[\s(«])(ст|св|р|рр|м|км|ім|вул|пл|D|St|Mr|Dr|c|ca|no|№|[A-ZА-ЯІЇЄҐ])$/u.test(before)) continue;
+    if (/(^|[\s(])\d{1,2}$/.test(before) && /^\s(Jahr|Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)/.test(s.slice(i + 1))) continue;   // German: am 18. Juni, im 14. Jahrhundert
     out.push(s.slice(from, i + 1).trim()); from = i + 1;
   }
   const rest = s.slice(from).trim(); if (rest) out.push(rest); return out.filter(Boolean);
