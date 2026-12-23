@@ -2,7 +2,7 @@
 // BBOX: what is downloaded and built. ORIGIN: the centre of local coordinates (x = east, z = south, metres).
 // The origin stays at the centre of the first (0.1.0–0.9.0) bbox even though the area grew (plan-terrain.md
 // 3.1): every hand-tuned local coordinate in the code and the data keeps its meaning.
-export const BBOX = { south: 38.3400, west: -0.4950, north: 38.3550, east: -0.4735 };
+export const BBOX = { south: 38.3400, west: -0.4950, north: 38.3570, east: -0.4692 };   // until 0.76 the area ended at 38.3550 and -0.4735; it grew to the pyramid of Edificio Montreal and Plaza Mar 2
 export const ORIGIN = { lat: 38.34575, lon: -0.486 };
 
 const phi = ORIGIN.lat * Math.PI / 180;

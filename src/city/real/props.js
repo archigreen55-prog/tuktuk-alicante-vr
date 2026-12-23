@@ -52,7 +52,7 @@ function table() { const p = [cyl(0.33, 0.33, 0.03, 0, 0.72, 0, '#d8d4ca', 18), 
 function umbrella() { return merge([cyl(0.025, 0.025, 2.5, 0, 0, 0, '#d8d0c0', 6), paint(new THREE.ConeGeometry(1.55, 0.55, 8, 1, true).rotateY(Math.PI / 8).translate(0, 2.55, 0), '#efe6d2'), paint(new THREE.CylinderGeometry(1.55, 1.55, 0.16, 8, 1, true).rotateY(Math.PI / 8).translate(0, 2.2, 0), '#efe6d2')]); }
 
 // a small hatchback: body cross-sections lofted along its length
-function car() {
+export function car() {
   const loft = (st, hw) => {   // st: [z, y0, y1, half width, tuck at the top]
     const rows = st.map(([z, y0, y1, w, k]) => { const m = (y0 + y1) / 2, q = [[-w * 0.94, y0], [-w, y0 + (m - y0) * 0.5], [-w, m], [-w * (1 - k * 0.45), y1 - (y1 - y0) * 0.14], [-w * (1 - k), y1], [0, y1 + 0.025]]; return [...q, ...q.slice(0, 5).reverse().map(([x, y]) => [-x, y])].map(([x, y]) => [x, y, z]); });
     const pos = [], idx = [], n = rows[0].length; rows.forEach((r) => r.forEach((p) => pos.push(...p)));
