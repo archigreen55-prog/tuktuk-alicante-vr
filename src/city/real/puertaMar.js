@@ -54,5 +54,7 @@ export function buildPuertaMar({ H, mats, low, grass }) {
 export function plantPuertaMar({ put }) {
   PALMS.forEach(([x, z], i) => { for (const l of ['palm', 'palmFar']) put(l, x, z, i * 1.7, 0.92 + (i * 0.37 % 1) * 0.3); if (i % 2) put('bush', x + 1.2, z - 0.8, i, 1.1); });
   for (const [x, z, s] of [[523.6, 164.6, 1.5], [525.5, 162.6, 1.1], [530.6, 163.6, 1.9], [531, 158.6, 1.6], [536, 161.2, 1.4], [543, 157, 1.2], [553, 149, 1.3], [570, 118, 1.6]]) put('cycas', x, z, x, s);
+  // sago palms in the bed behind the guardian angel (street photos of 2026)
+  for (const [x, z, s] of [[556.6, 176, 0.62], [558.7, 174.8, 0.8], [560.7, 173.4, 0.72], [563.3, 172.4, 0.66], [565.4, 172.3, 0.84], [567.6, 171.1, 0.72]]) put('cycas', x, z, x * 2, s);
   for (const [x, z] of [[517.2, 168.9], [518.6, 169.0], [520, 168.8], [521.4, 168.4], [522.8, 168.0]]) put('hedge', x, z, 0.15, 1.05);
 }

@@ -6868,7 +6868,7 @@
      "Сукня в дівчинки не проста: так вбирається bellea, королева свята Хогерас, яке буває в червні.",
      "Фігуру зробив скульптор Хуан Хосе Кірос Ільян із Картахени, а відкрили її 2 червня 2022 року. Сама поліція набагато старша: її заснував король Фердинанд Сьомий у 1824 році, а перший відділок в Аліканте з’явився 14 липня 1844 року. День своїх ангелів поліцейські святкують 2 жовтня."
     ],
-    "look": "Стань так, щоб за пам’ятником було видно замок: виходить одне з найкращих фото набережної."
+    "look": "Поглянь на руки: ангел підняв одну вгору, другу поклав дівчинці на плече, а вона теж махає. Стань перед пам’ятником: за ним видно замок."
    },
    "en": {
     "name": "The guardian angel",
@@ -6881,7 +6881,7 @@
      "The girl’s dress is a special one: it is what a bellea wears, a queen of the Hogueras, the great festival in June.",
      "The figure was made by the sculptor Juan José Quirós Illán from Cartagena and unveiled on 2 June 2022. The police force itself is much older: King Ferdinand the Seventh founded it in 1824, and its first station in Alicante opened on 14 July 1844. The police celebrate the day of their angels on 2 October."
     ],
-    "look": "Stand so that the castle is behind the monument: it makes one of the best photos of the seafront."
+    "look": "Look at the hands: the angel raises one and lays the other on the girl’s shoulder, and she is waving too. Stand in front of the monument: the castle is behind it."
    },
    "es": {
     "name": "El ángel custodio",
@@ -6894,7 +6894,7 @@
      "El vestido de la niña es especial: es el de una bellea, la reina de las Hogueras, la gran fiesta de junio.",
      "La figura es obra del escultor cartagenero Juan José Quirós Illán y se inauguró el 2 de junio de 2022. La Policía es mucho más antigua: la creó el rey Fernando VII en 1824, y su primera comisaría en Alicante abrió el 14 de julio de 1844. Los policías celebran el día de sus ángeles el 2 de octubre."
     ],
-    "look": "Ponte de modo que detrás del monumento se vea el castillo: sale una de las mejores fotos del paseo marítimo."
+    "look": "Fíjate en las manos: el ángel levanta una y pone la otra en el hombro de la niña, y ella también saluda. Ponte delante del monumento: detrás se ve el castillo."
    },
    "de": {
     "name": "Der Schutzengel",
@@ -6907,7 +6907,7 @@
      "Das Kleid des Mädchens ist etwas Besonderes: Es ist das Kleid einer Bellea, einer Königin der Hogueras, des großen Festes im Juni.",
      "Geschaffen hat die Figur der Bildhauer Juan José Quirós Illán aus Cartagena, enthüllt wurde sie am 2. Juni 2022. Die Polizei selbst ist viel älter: König Ferdinand VII. gründete sie 1824, und ihre erste Wache in Alicante öffnete am 14. Juli 1844. Den Tag ihrer Engel feiern die Polizisten am 2. Oktober."
     ],
-    "look": "Stell dich so hin, dass hinter dem Denkmal die Burg zu sehen ist: Das ergibt eines der besten Fotos der Uferpromenade."
+    "look": "Achte auf die Hände: Der Engel hebt die eine und legt die andere auf die Schulter des Mädchens, und auch das Mädchen winkt. Stell dich vor das Denkmal: Dahinter sieht man die Burg."
    },
    "sources": [
     {
@@ -6924,6 +6924,102 @@
     }
    ],
    "reviewed": false
+  },
+  {
+   "id": "reemplazo",
+   "group": "statues",
+   "icon": "🎖️",
+   "kind": "statue",
+   "year": "2001",
+   "by": "Martín de Vidales",
+   "uk": {
+    "name": "Солдат-строковик",
+    "title": "Пам’ятник солдатам строкової служби",
+    "short": [
+     "Троє бронзових хлопців за живоплотом служать у трьох військах: на суходолі, на морі й у повітрі.",
+     "Пам’ятник відкрили в червні 2001 року, а вже в грудні обов’язкової служби в Іспанії не стало."
+    ],
+    "long": [
+     "Іспанською він зветься Monumento al Soldado de Reemplazo, тобто солдатові заміни: щороку нові хлопці ставали на місце тих, хто вже відслужив. Усі називали цю службу коротко, la mili, і в останні роки вона тривала дев’ять місяців.",
+     "Обов’язковою для всіх її зробив у 1912 році уряд Хосе Каналехаса. Його власний пам’ятник стоїть у парку в кінці Еспланади. За солдатами скульптор Мартін де Відалес поставив їхні знаки: орла з мечем для суходолу, вітрило для моря й крила з короною для неба."
+    ],
+    "look": "Знайди серед трьох моряка: на ньому кругла шапочка без козирка. А тоді глянь за них: орел із мечем це знак сухопутного війська, а крила з короною знак військово-повітряних сил."
+   },
+   "en": {
+    "name": "The conscript",
+    "title": "Monument to the conscript soldier",
+    "short": [
+     "Three bronze lads behind the hedge serve in three forces: on land, at sea and in the air.",
+     "The monument was unveiled in June 2001, and that very December compulsory military service in Spain came to an end."
+    ],
+    "long": [
+     "In Spanish it is the Monumento al Soldado de Reemplazo, the soldier of the replacement: every year new lads took the places of those who had served. Everyone called the service simply la mili, and in its last years it took nine months.",
+     "It was the government of José Canalejas that made it compulsory for all, in 1912. His own monument stands in the park at the end of the Explanada. Behind the soldiers the sculptor Martín de Vidales set their signs: an eagle with a sword for the land, a sail for the sea and wings with a crown for the air."
+    ],
+    "look": "Find the sailor among the three: he wears a round cap without a peak. Then look behind them: the eagle with the sword is the emblem of the army, and the wings with a crown are that of the air force."
+   },
+   "es": {
+    "name": "El soldado de reemplazo",
+    "title": "Monumento al Soldado de Reemplazo",
+    "short": [
+     "Tres muchachos de bronce asoman tras el seto y sirven en tres ejércitos: en tierra, en el mar y en el aire.",
+     "El monumento se inauguró en junio de 2001 y ese mismo diciembre quedó suspendido en España el servicio militar obligatorio."
+    ],
+    "long": [
+     "Reemplazo quiere decir sustitución: cada año, nuevos muchachos ocupaban el lugar de los que ya habían cumplido. Todo el mundo llamaba a aquel servicio la mili, y en sus últimos años duraba nueve meses.",
+     "Fue el Gobierno de José Canalejas el que lo hizo obligatorio para todos, en 1912. Su propio monumento está en el parque, al final de la Explanada. Detrás de los soldados, el escultor Martín de Vidales puso sus símbolos: un águila con espada por la tierra, una vela por el mar y unas alas con corona por el aire."
+    ],
+    "look": "Busca al marinero entre los tres: lleva una gorra redonda sin visera. Mira después detrás de ellos: el águila con la espada es el emblema del Ejército de Tierra, y las alas con corona, el del Ejército del Aire."
+   },
+   "de": {
+    "name": "Der Wehrpflichtige",
+    "title": "Denkmal für die Wehrpflichtigen",
+    "short": [
+     "Drei junge Männer aus Bronze stehen hinter der Hecke und dienen zu Lande, zu Wasser und in der Luft.",
+     "Enthüllt wurde das Denkmal im Juni 2001, und noch im Dezember desselben Jahres endete in Spanien die Wehrpflicht."
+    ],
+    "long": [
+     "Auf Spanisch heißt es Monumento al Soldado de Reemplazo, Denkmal für den Soldaten der Ablösung: Jedes Jahr rückten junge Männer für jene nach, die ihren Dienst geleistet hatten. Alle nannten ihn kurz la mili, und in den letzten Jahren dauerte er neun Monate.",
+     "Zur Pflicht für alle machte ihn 1912 die Regierung von José Canalejas. Sein eigenes Denkmal steht im Park am Ende der Explanada. Hinter die Soldaten stellte der Bildhauer Martín de Vidales ihre Zeichen: einen Adler mit Schwert für das Land, ein Segel für das Meer und Flügel mit einer Krone für die Luft."
+    ],
+    "look": "Such unter den dreien den Matrosen: Er trägt eine runde Mütze ohne Schirm. Schau dann hinter sie: Der Adler mit dem Schwert ist das Zeichen des Heeres, die Flügel mit der Krone sind das der Luftwaffe."
+   },
+   "sources": [
+    {
+     "title": "Escultura y Arte: Al Soldado de Reemplazo, Alicante",
+     "url": "https://esculturayarte.com/026638/Al-Soldado-de-Reemplazo-en-Alicante.html"
+    },
+    {
+     "title": "Wikipedia: Monumento al Soldado de Reemplazo",
+     "url": "https://es.wikipedia.org/wiki/Monumento_al_Soldado_de_Reemplazo"
+    },
+    {
+     "title": "BOE: Real Decreto 247/2001, fin del servicio militar",
+     "url": "https://www.boe.es/eli/es/rd/2001/03/09/247"
+    },
+    {
+     "title": "El Debate: 25 años del fin de la mili",
+     "url": "https://www.eldebate.com/espana/defensa/20260322/adios-mili-25-anos-suspension-servicio-militar-espana_398410.html"
+    },
+    {
+     "title": "Wikipedia: Conscription in Spain",
+     "url": "https://en.wikipedia.org/wiki/Conscription_in_Spain"
+    },
+    {
+     "title": "Ejército de Tierra: su emblema",
+     "url": "https://ejercito.defensa.gob.es/en/personal/Escudos/ejercito_de_tierra.html"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/reemplazo.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puerta_del_Mar,_Alicante_04.jpg"
+    }
+   }
   },
   {
    "id": "varela",
