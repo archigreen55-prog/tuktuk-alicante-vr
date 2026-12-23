@@ -15,7 +15,7 @@
   "arnichestheatre": {"p": [-764, 300], "kind": "square", "r": 16, "h": 3, "picture": "teatroArniches"},
   "meliahotel": {"osm": ["way/156841485"], "at": [617.9, 318.2], "picture": "melia"},
   "crownvirgin": {"p": [571.5, -40.0], "h": 9, "r": 2.2, "sign": 6},
-  "belltower": {"p": [575.6, -32.6], "h": 16, "r": 3, "sign": 4.6},
+  "belltower": {"p": [575.6, -32.6], "h": 16, "r": 3, "sign": 4.6, "halt": [550, -47]},
   "font": {"room": "santa-maria", "e": -3.7, "v": 4.6, "y": 0, "h": 1.95, "w": 1.9},
   "cristoanimas": {"room": "santa-maria", "e": -3.72, "v": 0.9, "y": 1.05, "h": 2.9, "w": 1.7},
   "castello": {"room": "santa-maria", "e": -1.98, "v": 0.7, "y": 1.4, "h": 0.56, "w": 0.6},
@@ -71,7 +71,7 @@
   "gravina": {"osm": ["way/22561001"], "at": [576.7, 21.7]},
   "capuchinas": {"osm": ["way/33197893"], "at": [104, 2.6]},
   "gracia": {"osm": ["way/22736202"], "at": [-160.6, 114]},
-  "santacruz": {"osm": ["way/86300369"], "at": [242, -224.8]},
+  "santacruz": {"osm": ["way/86300369"], "halt": [233, -199], "at": [242, -224.8]},
   "sangre": {"osm": ["relation/3607914"], "at": [390.6, -75.6]},
   "carlton": {"osm": ["way/53270808"], "at": [253.9, 252.4]},
   "gransol": {"osm": ["way/53271502"], "at": [254.5, 207.6]},
@@ -95,7 +95,8 @@
   "cross": {"monuments": ["cross"], "h": 9.5},
   "seneca": {"p": [-408.8, 493.7], "kind": "square", "r": 14, "h": 3},
   "refbalmis": {"p": [-129.1, 297.4], "kind": "square", "r": 8, "h": 3},
-  "refcentre": {"osm": ["way/270631433"], "at": [-324, 542.4]}
+  "refcentre": {"osm": ["way/270631433"], "at": [-324, 542.4]},
+  "santacruzbarrio": {"kind": "street", "at": [262, -200], "r": 12, "halt": [233, -199], "line": [[239, -197], [262, -200], [287, -213], [306, -205], [302, -220], [336, -236], [341, -253], [311, -239], [276, -222], [244, -201]]}
  },
  "places": {
   "casaCarbonell": {"name": {"uk": "Каса Карбонель", "en": "Casa Carbonell"}, "osm": ["relation/21053576"], "icon": "🏛️", "at": [448.6, 150.8]},

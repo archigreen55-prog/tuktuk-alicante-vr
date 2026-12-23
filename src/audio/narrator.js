@@ -1,4 +1,4 @@
-// Reads a story aloud (0.59.0), sentence by sentence, with the sentence on the screen. The first voice that works is used: a ready recording (assets/stories),
+// Reads a story aloud (0.60.0), sentence by sentence, with the sentence on the screen. The first voice that works is used: a ready recording (assets/stories),
 // the voice of the page (only inside the Claude app, whose web view has no voice of its own), the voice of the phone or the computer. Without any of them the
 // sentences are only shown, each as long as it takes to read it. The same order as in the audio guide of TukTuk OS (client/src/guide/speakers.ts).
 const READ = (s) => 1300 + s.length * 58;   // ms to read a sentence

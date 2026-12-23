@@ -1,4 +1,4 @@
-// The stories of the town (0.59.0): what can be read about or listened to, where it stands, what he is beside and what he has tapped. No DOM and no three.js
+// The stories of the town (0.60.0): what can be read about or listened to, where it stands, what he is beside and what he has tapped. No DOM and no three.js
 // here: tools/test-stories.mjs runs this file in Node.
 //   data/stories.json      the texts (statues, houses, streets, what is inside the basilica), the copy of TukTuk OS (tools/sync-stories.mjs)
 //   data/stories-map.json  where each of them is in the game: a monument (its name in src/city/real/monuments.js), houses (ids of OpenStreetMap), a point, a
@@ -67,23 +67,25 @@ export class Stories {
       const p = places[id], o = spec && spec.places && spec.places[id]; if (!p || !p.p || !o || !(o.fact || (o.long && o.long.length))) continue;
       add(id, { ...m, ...(m.osm || m.monument || m.monuments || m.p || m.line ? {} : { p: p.p }) }, { group: m.group || 'sights', kind: m.kind || 'house', icon: m.icon || '📍', place: id, name: m.name || null, album: m.album || null, halt: m.halt || p.p });
     }
-    for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (!m && map && map.places && map.places[t.id]) continue; if (m) add(t.id, m, { group: t.group, kind: t.kind || m.kind, icon: t.icon, picture: m.picture || null }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
+    for (const t of (data && data.stories) || []) { this.texts.set(t.id, t); const m = map && map.stories && map.stories[t.id]; if (!m && map && map.places && map.places[t.id]) continue; if (m) add(t.id, m, { group: t.group, kind: t.kind || m.kind, icon: t.icon, picture: m.picture || null, halt: m.halt || null }); else this.missing.push(`${t.id}: немає в stories-map.json`); }
     for (const s of this.list) if (s.picture) this.byPicture.set(s.picture, s.id);
   }
-  // a place on the road from which the thing is seen well: for a place of TukTuk OS beside the stop of its tour, for the others about 18 m before it, with no house in
-  // between: [x, z, heading] or null. fits(x, z, heading): the tuk-tuk can stand there
-  stop(id, roads, fits = () => true, far = 110) {
-    let s = this.byId.get(this.of(id)); if (s && s.room) s = this.outside(s); if (!s) return null; const [x, z] = s.at, from = s.halt, all = [];
+  // a place on the road from which the thing is seen well: for a place of TukTuk OS beside the stop of its tour, for the others some way before it, farther for a high house;
+  // no house in between, and room for the camera behind: [x, z, heading] or null. fits(x, z, heading): the tuk-tuk can stand there; open(x, z, ux, uz): the camera can, when it
+  // looks along (ux, uz)
+  stop(id, roads, fits = () => true, open = () => true, far = 110) {
+    let s = this.byId.get(this.of(id)); if (s && s.room) s = this.outside(s); if (!s) return null; const [x, z] = s.at, from = s.halt, all = [], want = Math.max(16, Math.min(30, s.h * 1.1));
     for (const r of roads) {
       if (/foot|steps|cycle|path|pedestrian|busway/.test(r.k)) continue; const p = r.p;
       for (let i = 2; i < p.length; i += 2) {
         const ax = p[i - 2], az = p[i - 1], dx = p[i] - ax, dz = p[i + 1] - az, l = Math.hypot(dx, dz); if (l < 2 || Math.min(Math.hypot(ax - x, az - z), Math.hypot(p[i] - x, p[i + 1] - z)) > far + l) continue;
-        for (let a = 1; a < l; a += 3) { const px = ax + dx * a / l, pz = az + dz * a / l, d = Math.hypot(px - x, pz - z); if (d > far) continue; for (const k of [1, -1]) { const ux = dx / l * k, uz = dz / l * k, c = ((x - px) * ux + (z - pz) * uz) / (d || 1); all.push([(from ? Math.hypot(px - from[0], pz - from[1]) + Math.max(0, 9 - d) * 2 : Math.abs(d - 18)) + (1 - c) * 26, px, pz, Math.atan2(-ux, -uz)]); } }
+        for (let a = 1; a < l; a += 3) { const px = ax + dx * a / l, pz = az + dz * a / l, d = Math.hypot(px - x, pz - z); if (d > far) continue; for (const k of [1, -1]) { const ux = dx / l * k, uz = dz / l * k, c = ((x - px) * ux + (z - pz) * uz) / (d || 1); all.push([(from ? Math.hypot(px - from[0], pz - from[1]) + Math.max(0, want * 0.7 - d) * 1.5 : Math.abs(d - want)) + (1 - c) * 26, px, pz, Math.atan2(-ux, -uz)]); } }
       }
     }
-    all.sort((a, b) => a[0] - b[0]); let n = 0, hidden = null; for (const q of all) {
-      if (++n > 400) break; if (this.sight.over(q[1], q[2]) || !fits(q[1], q[2], q[3])) continue; const dx = x - q[1], dz = z - q[2], d = Math.hypot(dx, dz); if (d < 3 || s.line || !this.sight.first([q[1], s.ground + 3, q[2]], [dx / d, 0, dz / d], d - 1.5)) return q.slice(1); hidden = hidden || q.slice(1);
-    } if (hidden) return hidden; return far < 300 ? this.stop(id, roads, fits, 400) : null;
+    all.sort((a, b) => a[0] - b[0]); let n = 0, tight = null, hidden = null; for (const q of all) {
+      if (++n > 400) break; if (this.sight.over(q[1], q[2]) || !fits(q[1], q[2], q[3])) continue; const dx = x - q[1], dz = z - q[2], d = Math.hypot(dx, dz) || 1;
+      if (d > 3 && !s.line && this.sight.first([q[1], s.ground + 3, q[2]], [dx / d, 0, dz / d], d - 1.5)) hidden = hidden || q; else if (!open(q[1], q[2], dx / d, dz / d)) tight = tight || q; else { if (tight && q[0] > tight[0] + 40) break; return q.slice(1); }   // not a street farther only for the camera
+    } const q = tight || hidden; return q ? q.slice(1) : far < 300 ? this.stop(id, roads, fits, open, 400) : null;
   }
   // where the drawing of a place stands on the map: on its house (the point of the tour is the stop on the road)
   middle(id) { const s = this.byId.get(this.of(id)); if (!s) return null; const b = s.houses[0]; if (!b) return s.at; let x = 0, z = 0; for (let i = 0; i < b.p.length; i += 2) { x += b.p[i]; z += b.p[i + 1]; } return [x * 2 / b.p.length, z * 2 / b.p.length]; }

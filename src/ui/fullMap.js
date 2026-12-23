@@ -6,7 +6,7 @@
 // drawing hooks; the tour, the trail and the route are not drawn then.
 // Layers: sea, parks, plazas, buildings (from 0.25 px/m), roads, the walked trail (grey), the planned rest of the tour
 // (arrows show the direction), the way to the next target (orange), names of streets, the drawn places and the pins of the stories, the tuk-tuk.
-// Since 0.59.0 it looks like the drawn map of the TukTuk OS site (mapLook.js), and a tap on a picture or a pin opens its story: onPick(id).
+// Since 0.60.0 it looks like the drawn map of the TukTuk OS site (mapLook.js), and a tap on a picture or a pin opens its story: onPick(id).
 import { t } from '../i18n.js';
 import { COL, drawNames, drawPictures, drawPins, drawStreets, hitAt, picture, streets, tiles } from './mapLook.js';
 

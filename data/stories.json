@@ -1891,6 +1891,57 @@
    "reviewed": false
   },
   {
+   "id": "santacruzbarrio",
+   "group": "sights",
+   "icon": "🪴",
+   "kind": "street",
+   "uk": {
+    "name": "Квартал Санта-Крус",
+    "title": "Білий квартал під замком",
+    "short": [
+     "Санта-Крус це старий квартал на схилі гори, під самим замком: білі стіни, сині рами й горщики з квітами просто на вулиці.",
+     "Машина сюди не заїде: вулички такі вузькі й круті, що тут лише ходять пішки."
+    ],
+    "long": [
+     "Щотравня квартал святкує Cruces de Mayo. Сусіди власними руками роблять хрести з квітів і ставлять їх просто на вуличках: 2026 року їх було понад двадцять. За записами, це свято відоме з 1837 року, а одна з його забав така: розбити глиняний глечик, ботіхо.",
+     "Нагорі стоїть каплиця Санта-Крус. Вона спирається на вежу Ла-Ампольйя, один із небагатьох уцілілих шматків старого міського муру."
+    ],
+    "look": "Роздивись вікна й балкони: які двері тут сині, а які ні."
+   },
+   "en": {
+    "name": "Santa Cruz quarter",
+    "title": "The white quarter under the castle",
+    "short": [
+     "Santa Cruz is an old quarter on the slope right under the castle: white walls, blue frames and pots of flowers out in the street.",
+     "No car gets in here: the lanes are so narrow and steep that people only walk."
+    ],
+    "long": [
+     "Every May the quarter celebrates the Cruces de Mayo. The neighbours make crosses of flowers with their own hands and put them up in the lanes: in 2026 there were more than twenty. By the written records the feast has been known since 1837, and one of its games is to break a clay jug, a botijo.",
+     "The chapel of Santa Cruz stands at the top. It leans on the tower of La Ampolla, one of the few pieces of the old city wall that are left."
+    ],
+    "look": "Look at the windows and balconies: which doors here are blue, and which are not."
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: Santa Cruz neighborhood",
+     "url": "https://alicanteturismo.com/en/monumentos/santa-cruz-neighborhood/"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Cruces de Mayo, 2026",
+     "url": "https://www.alicante.es/es/noticias/concejala-lidia-lopez-abre-fiestas-cruces-mayo-pregon-alicantino"
+    },
+    {
+     "title": "Comunitat Valenciana: Fiestas del barrio de Santa Cruz",
+     "url": "https://www.comunitatvalenciana.com/es/alacant-alicante/alacant-alicante/fiestas/fiestas-del-barrio-de-santa-cruz"
+    },
+    {
+     "title": "Comunitat Valenciana: Ermita de la Santa Cruz",
+     "url": "https://www.comunitatvalenciana.com/es/alacant-alicante/alacant-alicante/monumentos/ermita-de-la-santa-cruz"
+    }
+   ],
+   "reviewed": false
+  },
+  {
    "id": "belenes",
    "group": "sights",
    "icon": "🐑",

@@ -1,7 +1,7 @@
 // The inside of the Basilica of Santa María, modelled after open photos (Wikimedia Commons, CC BY-SA): one nave with ribbed vaults, pointed side chapels, the
 // organ on its balcony and the gilded altar. It is a room of its own (src/game/foot.js, `rooms`): the city is not drawn while he is in it. The light is
 // worked out in one small shader and needs no lamps of the scene. The high altar and what stands in the chapels are photos of 2024, straightened, cut out and
-// given relief (0.59.0, basilicaPanels.js), each in its own chapel after the numbered plan of the church; they load when he comes to the door. The church has
+// given relief (0.60.0, basilicaPanels.js), each in its own chapel after the numbered plan of the church; they load when he comes to the door. The church has
 // more chapels than the five bays drawn here, so the Christ of the Souls and the font stand by the entrance. What stories tell about each of them:
 // data/stories.json. Local frame: x to the right, y up from the floor, v into the church from the front wall.
 import * as THREE from 'three';

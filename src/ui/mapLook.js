@@ -1,4 +1,4 @@
-// The look of the full map (0.59.0), the same as the drawn map of the TukTuk OS site (client/public/map/tourist-style.json there): its colours, its pictures of
+// The look of the full map (0.60.0), the same as the drawn map of the TukTuk OS site (client/public/map/tourist-style.json there): its colours, its pictures of
 // the places standing on the ground, and our own pins of the stories. fullMap.js owns the view and the finger; this file only knows how things are drawn.
 import { iconOf } from './placeIcons.js';
 

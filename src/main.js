@@ -472,6 +472,7 @@ const touch = IS_PHONE && !benchOn ? new TouchControls({
 const buzz = (ms) => { if (touch) touch.buzz(ms); };
 let camMode = params.get('cam') === 'chase' ? 'chase' : 'cockpit';
 let lookYaw = 0, lookPitch = 0, dragging = false, lookIdle = 0, clickAt = null;
+let gaze = null;   // after "Take me there": what the camera looks up at, see gazeUp()
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
 renderer.domElement.addEventListener('mousedown', (e) => { if (e.button === 2 || (e.button === 0 && camMode === 'chase')) dragging = true; clickAt = e.button === 0 ? [e.clientX, e.clientY] : null; });
 addEventListener('mouseup', (e) => { dragging = false; lookIdle = 0; if (clickAt && e.button === 0 && !touch && Math.hypot(e.clientX - clickAt[0], e.clientY - clickAt[1]) < 6) tapCity(e.clientX, e.clientY); clickAt = null; });
@@ -1166,7 +1167,7 @@ function mapIcons() {
 const pauseFor = (p) => { paused = p; if (p) { foot.hush(); arcadeSound.silence(); } arcadeSound.duck(p); if (p && touch) touch.releaseAll(); if (!p) last = performance.now(); };
 const pauseOver = (p) => { if (p || !fullMap.isOpen) pauseFor(p); else fullMap.heading(); };   // a story that was opened from the map: the game stays paused when it closes
 const placeDetail = createPlaceDetail({ setPaused: pauseOver, book: () => (stories.data ? stories : null), onMap: (x, z, id) => fullMap.show({ x, z, id }), canGo: (s) => canGo() && (s.room ? !foot.inside : Math.hypot(s.at[0] - (foot.on ? foot : phys).x, s.at[1] - (foot.on ? foot : phys).z) > 45), onGo: (id) => goThere(id) });
-// the stories of the town (0.59.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
+// the stories of the town (0.60.0, src/game/storyBook.js): beside a thing, or by a tap on it, its story can be read or heard
 const stories = createStoryBook({ scene, camera, version: VERSION, city, groundY, spec: localizedSpec, foot, phys, isPhone: IS_PHONE, setPaused: pauseOver, flash, buzz, monuments: MONUMENTS.map(([name, x, z, , , r]) => ({ name, x, z, r })),
   earn: (v) => garage.earn(v), sound: (n) => arcadeSound.play(n), whisper: (on) => arcadeSound.whisper(on), page: (q) => placeDetail.show(q) });
 stories.card.onVoice = () => placeDetail.voice();
@@ -1532,6 +1533,7 @@ function frame(now, xrFrame) {
       camera.position.set(c.px, c.py, c.pz);
       chaseLook.set(c.lx, c.ly, c.lz);
       camera.lookAt(chaseLook);
+      if (gaze) gazeUp(frameDt, x, gy, z);
       if (c.roll) camera.rotateZ(c.roll);
       const fovV = verticalFov((IS_PHONE ? 100 : 95) + c.fovAdd, camera.aspect);
       if (Math.abs(camera.fov - fovV) > 0.05) { camera.fov = fovV; camera.updateProjectionMatrix(); }
@@ -1711,10 +1713,16 @@ function resumeRide(e) {
 // "Take me there" on the card of a story, in the free ride only: the tuk-tuk stands on the road in front of the thing, and its story is offered
 const canGo = () => gameMode === 'free' && !mission && !race && !tour && !run && !title.isOpen && !inVR && !benchOn && !(fares && (fares.busy || fares.tour));
 function goThere(id) {
-  const p = canGo() && stories.stop(id, (x, z, h) => phys.fits(x, z, h)); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
-  // the camera looks at the thing; it goes back behind the tuk-tuk by itself on the way
-  const s = stories.data.byId.get(stories.current); if (s && s.at) { const turn = Math.atan2(-(s.at[0] - p[0]), -(s.at[1] - p[1])) - p[2]; lookYaw = Math.atan2(Math.sin(turn), Math.cos(turn)); lookPitch = 0; lookIdle = 0; if (touch) Object.assign(touch, { yaw: lookYaw, pitch: 0, idle: 0, centring: false }); }
+  const p = canGo() && stories.stop(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
+  // the camera turns to the thing and looks up at it; it goes back behind the tuk-tuk by itself on the way
+  const s = stories.data.byId.get(stories.current); if (s && s.at) { const turn = Math.atan2(-(s.at[0] - p[0]), -(s.at[1] - p[1])) - p[2], tall = s.ground + s.h - groundY(p[0], p[1]) > 5; lookYaw = Math.atan2(Math.sin(turn), Math.cos(turn)); lookPitch = tall ? 0.2 : 0; lookIdle = 0; if (touch) Object.assign(touch, { yaw: lookYaw, pitch: lookPitch, idle: 0, centring: false });
+    gaze = tall ? { x: s.at[0], z: s.at[1], y: s.ground + Math.min(s.h, 24) * 0.6, yaw: lookYaw, pitch: lookPitch, k: 0, go: false } : null; }
   return true;
+}
+// the look goes up to the thing, no farther than the roof of the tuk-tuk stays in the picture, until he drives off or turns the camera himself
+function gazeUp(dt, x, gy, z) {
+  if (Math.abs(phys.forwardSpeed) > 1.5 || Math.abs(lookYaw - gaze.yaw) > 0.03 || Math.abs(lookPitch - gaze.pitch) > 0.03) gaze.go = true; gaze.k = gaze.go ? gaze.k * Math.exp(-dt * 3) : Math.min(1, gaze.k + dt * 0.9); if (gaze.go && gaze.k < 0.02) { gaze = null; return; }
+  const c = camera.position, now = Math.asin(camera.getWorldDirection(tmpV).y), up = Math.min(Math.atan2(gaze.y - c.y, Math.hypot(gaze.x - c.x, gaze.z - c.z)), Math.atan2(gy + 2 - c.y, Math.hypot(x - c.x, z - c.z)) + camera.fov * Math.PI / 360 * 0.8); if (up > now) camera.rotateX((up - now) * gaze.k * gaze.k * (3 - 2 * gaze.k));
 }
 // index.html?place=townHall (the ids of data/stories-map.json): a link to one place, for TukTuk OS and for friends; the title offers to ride there
 let link = params.get('place') || null;

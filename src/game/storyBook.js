@@ -1,4 +1,4 @@
-// The stories of the town in the ride (0.59.0): offers the story of what he is beside, finds what his finger is on, opens the card or reads aloud, and keeps
+// The stories of the town in the ride (0.60.0): offers the story of what he is beside, finds what his finger is on, opens the card or reads aloud, and keeps
 // what he has found. The things and their places: stories.js; the line on the screen and the album: ui/storyUi.js; the signs in the city: storyMarks.js; the
 // voice: audio/narrator.js; the card: ui/placeDetail.js. Nothing here stops the ride except the card and the album.
 import * as THREE from 'three';
@@ -87,7 +87,7 @@ export function createStoryBook(g) {
     key(code) { const id = talker.id || cur; if (code === 'KeyV' && talker.on) { talker.stop(); return true; } if (!id) return false; if (code === 'KeyB') read(id); else if (code === 'KeyV') listen(id); else return false; return true; },
     hold() { talker.pause(); }, stop() { talker.stop(); }, seen: find,
     offer(id) { if (!S || !S.of(id)) return false; let s = S.byId.get(S.of(id)); if (s.room && !room) s = S.outside(s); if (!s) return false; cur = s.id; how = 'tap'; until = time + KEEP * 2; left = null; draw(); return true; },
-    stop: (id, fits) => (S ? S.stop(id, g.city.roads, fits) : null), middle: (id) => (S ? S.middle(id) : null),
+    stop: (id, fits, open) => (S ? S.stop(id, g.city.roads, fits, open) : null), middle: (id) => (S ? S.middle(id) : null),
     // the pins of the full map: { id, x, z, sign, icon, found, title }
     pins: () => (S ? S.list.filter((s) => !s.room && !s.place && !(s.picture && ((g.spec() || {}).places[s.picture] || {}).icon)).map((s) => ({ id: s.id, x: s.at[0], z: s.at[1], sign: s.icon, found: found.has(s.id), title: text(s.id).name })) : []),
   };

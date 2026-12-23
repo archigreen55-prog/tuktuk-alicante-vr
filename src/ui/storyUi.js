@@ -1,4 +1,4 @@
-// The line of a story (0.59.0): the name of what he is beside or has tapped, "read" and "listen"; while a story is read aloud the same line shows the
+// The line of a story (0.60.0): the name of what he is beside or has tapped, "read" and "listen"; while a story is read aloud the same line shows the
 // sentence, a pause and a close button. And the album: all the stories of the town by groups, the found ones with a tick. In the top middle: the tuk-tuk, the
 // pedals and the card of the passengers stay free on a low phone screen (880 x 307 in the Claude app).
 import { t } from '../i18n.js';
