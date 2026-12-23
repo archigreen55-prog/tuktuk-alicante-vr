@@ -2013,6 +2013,64 @@
    }
   },
   {
+   "id": "sanrafael",
+   "group": "sights",
+   "icon": "🪜",
+   "kind": "street",
+   "uk": {
+    "name": "Сходи Сан-Рафаель",
+    "title": "Сходи, якими процесія біжить угору",
+    "short": [
+     "Calle San Rafael веде від Plaza del Carmen просто до білих будиночків Санта-Крус: самі сходи, без жодної машини.",
+     "Щороку на Страсну середу сюди спускають чотири важкі скульптурні групи, а пізно ввечері їх несуть назад угору бігом."
+    ],
+    "long": [
+     "О сьомій вечора процесія рушає від каплиці Санта-Крус, іде по Calle San Antonio і спускається цими сходами на Plaza del Carmen. Близько півночі вона повертається тією самою дорогою, і тоді носії біжать.",
+     "Братство Санта-Крус заснували 1945 року. Найстарша з чотирьох груп, «Зняття з хреста» скульптора Антоніо Кастільйо Ластруччі, вперше вийшла на вулиці 1946 року.",
+     "Програма Страсного тижня радить дивитися саме з рогу Calle San Antonio і Calle San Rafael, де процесія робить крутий поворот."
+    ],
+    "look": "Піднімися цими сходами й полічи сходинки. А тепер уяви те саме бігом і з вагою на плечах."
+   },
+   "en": {
+    "name": "San Rafael steps",
+    "title": "The steps a procession runs up",
+    "short": [
+     "Calle San Rafael climbs from Plaza del Carmen straight to the white houses of Santa Cruz: nothing but steps, and not a single car.",
+     "Every year on Holy Wednesday four heavy groups of sculptures are carried down here, and late in the evening they are taken back up at a run."
+    ],
+    "long": [
+     "At seven in the evening the procession leaves the chapel of Santa Cruz, goes along Calle San Antonio and comes down these steps to Plaza del Carmen. Around midnight it returns the same way, and then the bearers run.",
+     "The brotherhood of Santa Cruz was founded in 1945. The oldest of its four groups, the Descent from the Cross by the sculptor Antonio Castillo Lastrucci, first went out into the streets in 1946.",
+     "The programme of Holy Week recommends watching from the corner of Calle San Antonio and Calle San Rafael, where the procession takes a sharp bend."
+    ],
+    "look": "Climb these steps and count them. Now imagine doing it at a run, with a weight on your shoulders."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Alicante llega al ecuador de la Semana Santa, 2026",
+     "url": "https://www.alicante.es/es/noticias/alicante-llega-al-ecuador-semana-santa-pasion-como-emblema-santa-cruz"
+    },
+    {
+     "title": "Alicante Turismo: programa de la Semana Santa 2026",
+     "url": "https://alicanteturismo.com/wp-content/uploads/2026/02/programa-semana-santa-alicante-2026.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: 75 años del trono de «El Descendimiento»",
+     "url": "https://www.alicante.es/es/noticias/santa-cruz-plasma-19-murales-fotograficos-75-anos-del-trono-descendimiento"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sanrafael.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Calle_San_Rafael,_Alicante.jpg"
+    }
+   }
+  },
+  {
    "id": "belenes",
    "group": "sights",
    "icon": "🐑",

@@ -48,6 +48,7 @@ import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
 import { cruzSheet } from './santaCruzArt.js';
 import { QUARTER, closeFronts, laneSteps, sinkGround, buildLanes } from './santaCruz.js';
+import { levelCruz } from './cruzWays.js';
 import { cutMushrooms, buildMushrooms } from './mushrooms.js';
 import { SEA_Y, levelShore, cutShore, buildMarina } from './marina.js';
 import { viewPlanes } from './packed.js';
@@ -73,6 +74,7 @@ export function prepareTerrain(terrain, city) {
   claimCanalejas(city); levelFort(terrain, city); levelCliff(terrain, city); for (const b of city.buildings) if (HEIGHTS[b.id]) b.h = HEIGHTS[b.id];   // the map gives the Riscal 14 m
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
+  levelCruz(terrain, city);   // so does this one: the stairs and the square of Santa Cruz
 }
 const festive = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);   // December to Epiphany: the Christmas lights are up
 export const timeOfDay = () => loadSetting('look.time', festive() ? 'navidad' : 'evening');   // evening | navidad | day: the settings menu
@@ -228,13 +230,13 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;
     const canvases = freeCanvases(scene, renderer); console.log(`city memory: ${Math.round(packed / 1048576)} MB of vertices and ${Math.round(canvases / 1048576)} MB of canvases left to the GPU`);
   }
-  const packed = slim(scene, [...square.walkable, ...fort.walkable, ...lanes.walkable]);
+  const packed = slim(scene, [...square.walkable, ...fort.walkable]);
   // one line per field: several branches add to this list
   return {
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
     traffic: { count: low ? 12 : 20, draw: trafficView.draw, half: (x, z) => (axis.near(x, z).d < 6 ? ROAD_HALF : null) },   // moving cars: src/game/traffic.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, festive: !!xmas,   // the Christmas things stand in the streets
-    walkable: [...square.walkable, ...fort.walkable, ...lanes.walkable],
+    walkable: [...square.walkable, ...fort.walkable],
     fences: [...square.fences, ...luceros.fences, ...walk.fences, ...lanes.fences, ...PALACE_FENCE],
     footprints: [...props.footprints, ...luceros.footprints, ...mushrooms.footprints, ...cliff.footprints, ...park.footprints, ...monuments.footprints, ...figPrints(), ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
     tick: (dt, x, z, reach) => {

@@ -31,7 +31,7 @@ const CSS = `
 @media (max-height: 460px) { .fm .fm-title { padding: 5px 12px; font-size: 13px; } .fm .fm-title small { font-size: 12px; } }
 `;
 
-export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPaused, canOpen = () => true, placeTitle = () => '', placeSpec = () => null, shortName = () => '', standsAt = () => null, pins = () => [], signOf = () => '', onPick = () => {}, onBook = null, busy = () => false }) {
+export function createFullMap({ city, getTour, getTrail, getWalk = () => null, getTuk, graph, setPaused, canOpen = () => true, placeTitle = () => '', placeSpec = () => null, shortName = () => '', standsAt = () => null, pins = () => [], signOf = () => '', onPick = () => {}, onBook = null, busy = () => false }) {
   let root = null, cv = null, g = null, built = null;
   let open = false, pushed = false, ignorePop = false, dirty = false, raf = 0;
   const view = { cx: 0, cz: 0, s: 0.5, W: 0, H: 0, dpr: 1 };
@@ -211,7 +211,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     // the planned rest of the tour with direction chevrons, and the way to the next target on top
     const rest = remainingPlan(tour, tuk);
     if (rest && rest.length > 1) { pathLine(rest, 'rgba(46, 107, 214, .85)', 6); chevrons(rest, '#fff', 'rgba(46, 107, 214, .95)'); }
-    if (tour && tour.route && tour.route.length > 1) { pathLine(tour.route, 'rgba(255, 150, 0, .95)', 8); chevrons(tour.route, '#fff', '#e07b00'); }
+    const way = editor ? null : tour ? tour.route : getWalk(); if (way && way.length > 1) { pathLine(way, 'rgba(255, 150, 0, .95)', 8); chevrons(way, '#fff', '#e07b00'); }   // the route of a tour or a walk on foot
 
     if (editor) editor.drawWorld(g, view);
     // screen-space layer: places, tuk-tuk, scale

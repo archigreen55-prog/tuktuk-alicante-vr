@@ -139,4 +139,6 @@ export default {
   'sto.count': '{n} von {m} gefunden. Fahr oder geh zu einem Ort: Die erste Geschichte bringt +5 €, eine ganze Reihe weitere +50 €', 'sto.seen': 'gefunden', 'sto.new': 'in der Basilika', 'sto.away': '{n} m entfernt', 'sto.awayKm': '{n} km entfernt', 'sto.found': '📖 +{v} € · {g}: {n} von {m}', 'sto.whole': '🏆 {g}: alle gefunden! +{v} €',
   'sto.none': 'Zu diesem Haus gibt es noch keine Geschichte. Die nächste: {v}, {n} m', 'sto.mute': '🔇 nur Text', 'sto.noVoice': '🔇 Hier gibt es noch keine Stimme, lies einfach mit', 'sto.soundOn': '🔈 Schalte den Ton mit dem runden Knopf oben ein', 'sto.marks': 'Zeichen der Geschichten über den Orten', 'sto.auto': 'Der Audioguide startet in der Nähe von selbst', 'ph.stories': '📖 Geschichten der Stadt',
   'sto.g.sights': 'Sehenswürdigkeiten', 'sto.g.basilica': 'In der Basilika', 'sto.g.statues': 'Statuen', 'sto.g.houses': 'Häuser', 'sto.g.war': 'Krieg und Erinnerung', 'sto.g.old': 'Haus für Haus',
+  'wk.near': 'zu Fuß hinauf, {n} Min.', 'wk.far': 'zu Fuß hinauf, {n} m', 'wk.go': 'Los', 'wk.lead': 'Führ mich', 'wk.left': 'noch {n} m', 'wk.stairs': 'ab hier nur Treppen', 'wk.out': 'Aussteigen', 'wk.hide': 'Ausblenden',
+  'wk.top': '{v}: Du bist oben!', 'wk.down': 'Wieder hinunter', 'wk.other': 'auf anderem Weg, {n} m', 'wk.foot': 'Wieder unten, am Fuß der Treppe',
 };

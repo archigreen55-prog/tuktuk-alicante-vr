@@ -52,7 +52,7 @@ export class FootWorld {
     };
     for (const b of city.buildings) solid(pairs(b.p), (b.y || 0) + b.h, { holes: (b.holes || []).map(pairs), roof: roofs.get(b.id) || null });
     for (const f of cars) { const ring = pairs(f), n = ring.length; solid(ring, groundY(ring.reduce((a, p) => a + p[0], 0) / n, ring.reduce((a, p) => a + p[1], 0) / n) + 1.45); }
-    for (const w of city.walls || []) { const p = pairs(w.p), n = w.closed ? p.length : p.length - 1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % p.length]; solid([a, b], Math.max(groundY(...a), groundY(...b)) + w.h, { open: true }); } }
+    for (const w of city.walls || []) { const p = pairs(w.p), n = w.closed ? p.length : p.length - 1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % p.length]; solid([a, b], w.top ?? Math.max(groundY(...a), groundY(...b)) + w.h, { open: true }); } }
   }
   put(s) { for (let i = Math.floor((s.x0 - 1) / CELL); i <= Math.floor((s.x1 + 1) / CELL); i++) for (let j = Math.floor((s.z0 - 1) / CELL); j <= Math.floor((s.z1 + 1) / CELL); j++) { const k = i * 4096 + j; let c = this.cells.get(k); if (!c) this.cells.set(k, (c = [])); c.push(s); } }
   near(x, z) { return this.cells.get(Math.floor(x / CELL) * 4096 + Math.floor(z / CELL)) || []; }
@@ -69,6 +69,15 @@ export class FootWorld {
   }
   // is the point inside something solid (the camera, a tower rising from a roof)
   solid(x, z, y) { if (y < this.groundY(x, z)) return true; for (const s of this.near(x, z)) if (this.inside(s, x, z) && this.topOf(s, x, z) > y) return true; return false; }
+  // how much of the straight line from him to the eye behind him is free of walls that stand by themselves (a parapet, a garden wall), 0..1
+  sight(x0, z0, y0, x1, z1, y1) {
+    let t = 1; const ex = x1 - x0, ez = z1 - z0;
+    for (const c of new Set([this.near(x0, z0), this.near((x0 + x1) / 2, (z0 + z1) / 2), this.near(x1, z1)])) for (const s of c) {
+      if (!s.open) continue; const [[ax, az], [bx, bz]] = s.ring, dx = bx - ax, dz = bz - az, D = ex * dz - ez * dx; if (Math.abs(D) < 1e-9) continue;
+      const u = ((ax - x0) * dz - (az - z0) * dx) / D, v = ((ax - x0) * ez - (az - z0) * ex) / D; if (u > 0 && u < t && v >= 0 && v <= 1 && s.top > y0 + (y1 - y0) * u) t = u;
+    }
+    return t;
+  }
   // pushes the circle out of the walls that reach above his knees; [x, z]
   push(x, z, y, r = WALK.r, shore = true) {
     const lim = y + WALK.step;

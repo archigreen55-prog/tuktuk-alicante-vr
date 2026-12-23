@@ -25,6 +25,7 @@ const CSS = /* css */ `
 .ft-info { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); color: #fff; font: 700 16px system-ui, sans-serif; text-shadow: 0 1px 4px #000, 0 0 2px #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ft-keys { position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); color: #fff; background: rgba(16, 22, 28, .7); border-radius: 10px; padding: 6px 12px; font: 13px system-ui, sans-serif; white-space: nowrap; }
 .ft-shop { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 16px; border-radius: 18px; background: rgba(16, 22, 28, .8); color: #fff; font: 700 16px system-ui, sans-serif; }
+html.ph-msg .ft-say { visibility: hidden; }
 .ft-say { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); max-width: 70vw; padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 18px/1.25 system-ui, sans-serif; text-align: center; }
 .tc-root.onfoot > .tc-zone, .tc-root.onfoot > .tc-pedal, .tc-root.onfoot > .tc-hand, .tc-root.onfoot > .tc-nitro, .tc-root.onfoot > .tc-horn, .tc-root.onfoot > .tc-back, .tc-root.onfoot > .tc-ctr, .tc-root.onfoot > .tc-speed, .tc-root.onfoot > .tc-cam, .tc-root.onfoot > .tc-tip { display: none !important; }
 @media (max-width: 760px) { .ft-info { bottom: 70px; font-size: 14px; } .ft-act { font-size: 14px; padding: 6px 12px; } }
