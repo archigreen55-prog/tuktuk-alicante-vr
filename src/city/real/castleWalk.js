@@ -89,7 +89,7 @@ export function buildCastleWalk({ C, walls, arches, terrace, city, mats, low, H 
   add(kw, 'real castle walls');
   const kh = new Kit(false); buildHouses(kh, city, H, face); add(kh, 'real castle houses');
 
-  group.add(...finerGround(C)); group.updateMatrixWorld(true); let tris = 0; group.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
+  const kf = new Kit(false), roads = city.roads.map((r) => ({ p: pairs(r.p), w: r.w / 2 })).filter((r) => r.p.some(([x, z]) => x > 340 && x < 780 && z > -490 && z < -90)); group.add(...finerGround(C, roads, (a, b, a0, a1, b0, b1, n) => face(kf, 'stone', a, b, a0, b0, a1, b1, n, RUBBLE))); kerbs(kf, C, city, H); add(kf, 'real castle cuts'); group.updateMatrixWorld(true); let tris = 0; group.traverse((o) => { if (o.isMesh) { o.matrixAutoUpdate = false; const g = o.geometry; tris += (g.index ? g.index.count : g.attributes.position.count) / 3; } });
   return { group, fences, stats: { tris: Math.round(tris) } };
 }
 
@@ -112,18 +112,46 @@ function summit(k, { ring, y, edge }, C, face) {
   k.revolve('iron', 556, -302, y, [[0.5, 0], [0.5, 0.35], [0.14, 0.4], [0.1, 8], [0.05, 17], [0.001, 17.1]], 8, PALE);
 }
 
+// the street where the climb begins lies on the slope like a board: a kerb closes the gap along its edges
+function kerbs(k, C, city, H) {
+  const all = city.roads.map((r) => [pairs(r.p), r.w / 2]), on = (x, z, me) => all.some(([p, w], n) => n !== me && p.some((b, i) => { if (!i) return false; const a = p[i - 1], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(x - a[0] - u * t, z - a[1] - v * t) < w; }));
+  city.roads.forEach((r, me) => { const p = pairs(r.p); if (r.k !== 'pedestrian' || !p.some(([x, z]) => Math.hypot(x - 526, z + 132) < 6)) return;
+    for (let i = 1; i < p.length; i++) { const a = p[i - 1], b = p[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = Math.max(1, Math.round(l / 1.5)); if (!(l > 0.1)) continue;
+      for (const s of [1, -1]) for (let j = 0; j < n; j++) { const at = (t, o) => [a[0] + d[0] * t * l / n - d[1] * o * s, a[1] + d[1] * t * l / n + d[0] * o * s], w = r.w / 2, m = at(j + 0.5, w + 0.1); if (on(...m, me) || C.clear(...m) < 0.1) continue;
+        const e = at(j - 0.05, w - 0.12), f = at(j + 1.05, w - 0.12), g = at(j + 1.05, w + 0.14), h = at(j - 0.05, w + 0.14), y0 = H(...at(j, 0)) + 0.13, y1 = H(...at(j + 1, 0)) + 0.13, q = (v, y) => [v[0], y, v[1]], o = [-d[1] * s, 0, d[0] * s];
+        k.quad('stone', [q(e, y0), q(f, y1), q(g, y1), q(h, y0)], Array(4).fill([0, 1, 0]), [0, 0, 0.6, 0, 0.6, 0.1, 0, 0.1], COPE); k.quad('stone', [q(h, y0 - 1), q(g, y1 - 1), q(g, y1), q(h, y0)], Array(4).fill(o), [0, 0, 0.6, 0, 0.6, 0.4, 0, 0.4], RUBBLE); } }
+  });
+}
+
 // The ground beside the paths on a 1.6 m grid, cut exactly along their edges: the 5 m grid of the city cannot follow a path
-function finerGround(C) {
+function finerGround(C, roads, wall) {
+  // under a road of the city the ground stays a little lower, or its coarse triangles come through the asphalt
+  const segs = roads.flatMap(({ p, w }) => p.slice(1).map((b, i) => [p[i], b, w + 2.4])), under = (x, z) => segs.some(([a, b, w]) => { const u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v || 1))); return Math.hypot(x - a[0] - u * t, z - a[1] - v * t) < w; });
   const S = 1.6, seen = new Set(), chunks = new Map(), V = new Map(), c = new THREE.Color(), mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const vertex = (i, j) => { const k = i * 32768 + j; let v = V.get(k); if (!v) { const x = i * S, z = j * S, l = C.near(x, z); let out = 99, side = 0, deep = false; for (const q of l) { const d = q.off ? Math.max(q.d - q.P.w - EDGE, 0.02) : q.d - q.P.w - EDGE; if (d < out) out = d; if (!q.off) { const f = C.lift(q.P, q.i, q.t, q.side); if (Math.abs(f) > 0.05) side = 1; if (f < -0.1) deep = true; } if (q.P.deep.slice(Math.max(0, q.i - 5), q.i + 6).some(Boolean)) deep = true; } const y = C.beside(x, z, l), end = deep ? 9 : side ? 6 : 3.2; V.set(k, (v = { x, z, out, end, y: out > end ? y - Math.min(1.2, (out - end) * 0.6) : y })); } return v; };
+  const vertex = (i, j) => { const k = i * 32768 + j; let v = V.get(k); if (!v) { const x = i * S, z = j * S, l = C.near(x, z); let out = 99, side = 0, deep = false; for (const q of l) { const d = q.off ? Math.max(q.d - q.P.w - EDGE, 0.02) : q.d - q.P.w - EDGE; if (d < out) out = d; if (!q.off) { const f = C.lift(q.P, q.i, q.t, q.side); if (Math.abs(f) > 0.05) side = 1; if (f < -0.1) deep = true; } if (q.P.deep.slice(Math.max(0, q.i - 5), q.i + 6).some(Boolean)) deep = true; } const road = l.length > 0 && under(x, z), y = C.beside(x, z, l) - (out > 0.5 && road ? 0.16 : 0), end = deep || road ? 9 : side ? 6 : 3.2; // low: just under the way, for the bed below the paving
+      let low = 1e9, any = 1e9; for (const q of l) { const h = (q.P.kind === 'steps' ? Math.min(q.y, C.level(q)) - 0.28 : q.y - 0.07); any = Math.min(any, q.d > q.P.w + 3 ? 1e9 : h); if (!q.off && q.d < q.P.w + EDGE + 0.1) low = Math.min(low, h); } if (low > 1e8) low = any > 1e8 ? y : any;
+      V.set(k, (v = { x, z, out, low, end, y: out > end ? y - Math.min(1.2, (out - end) * 0.6) : y })); } return v; };
   const put = (list) => { const [a, b, d] = list, key = Math.floor(a.x / 180) + ',' + Math.floor(a.z / 180); let g = chunks.get(key); if (!g) chunks.set(key, (g = { p: [], n: [], c: [] })); const s = (b.z - a.z) * (d.x - a.x) - (b.x - a.x) * (d.z - a.z) >= 0 ? [a, b, d] : [a, d, b];
     for (const v of s) { const e = 0.8, gx = (C.beside(v.x + e, v.z) - C.beside(v.x - e, v.z)) / (2 * e), gz = (C.beside(v.x, v.z + e) - C.beside(v.x, v.z - e)) / (2 * e), l = Math.hypot(gx, 1, gz); groundColor(c, v.y, Math.hypot(gx, gz)); g.p.push(v.x, v.y, v.z); g.n.push(-gx / l, 1 / l, -gz / l); g.c.push(c.r, c.g, c.b); } };
-  const cut = (tri) => { const o = []; for (let i = 0; i < 3; i++) { const a = tri[i], b = tri[(i + 1) % 3]; if (a.out >= 0) o.push(a); if ((a.out >= 0) !== (b.out >= 0)) { const t = a.out / (a.out - b.out); o.push({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t, z: a.z + (b.z - a.z) * t, out: 0 }); } } for (let i = 2; i < o.length; i++) put([o[0], o[i - 1], o[i]]); };
+  const raw = (a, b, d, n) => { const key = Math.floor(a.x / 180) + ',' + Math.floor(a.z / 180); let g = chunks.get(key); if (!g) chunks.set(key, (g = { p: [], n: [], c: [] })); for (const v of [a, b, d]) { groundColor(c, v.y, 0); g.p.push(v.x, v.y, v.z); g.n.push(...n); g.c.push(c.r, c.g, c.b); } };
+  // an upright face between two heights along a line, seen from both sides
+  const upright = (a, b, a0, a1, b0, b1) => { if (Math.abs(a1 - a0) < 0.004 && Math.abs(b1 - b0) < 0.004) return; const l = Math.hypot(b.x - a.x, b.z - a.z); if (!(l > 1e-3)) return; for (const s of [1, -1]) wall([a.x, a.z], [b.x, b.z], Math.min(a0, a1), Math.max(a0, a1), Math.min(b0, b1), Math.max(b0, b1), [(b.z - a.z) / l * s, (a.x - b.x) / l * s]); };
+  // a triangle: outside the paths the ground, inside them a bed under the paving, and a face between the two along the cut. So nothing is left open, whatever the paving and the walls do there
+  const cut = (tri) => {
+    const o = [], w = [], line = []; for (let i = 0; i < 3; i++) { const a = tri[i], b = tri[(i + 1) % 3]; (a.out >= 0 ? o : w).push(a); if ((a.out >= 0) !== (b.out >= 0)) { const t = a.out / (a.out - b.out), m = (k) => a[k] + (b[k] - a[k]) * t, v = { x: m('x'), y: m('y'), z: m('z'), low: m('low'), out: 0 }; o.push(v); w.push(v); line.push(v); } }
+    for (let i = 2; i < o.length; i++) put([o[0], o[i - 1], o[i]]);
+    const L = w.map((v) => ({ x: v.x, y: v.low, z: v.z })); for (let i = 2; i < L.length; i++) { const [a, b, d] = [L[0], L[i - 1], L[i]], s = (b.z - a.z) * (d.x - a.x) - (b.x - a.x) * (d.z - a.z) >= 0; raw(a, s ? b : d, s ? d : b, [0, 1, 0]); }
+    if (line.length === 2) upright(line[0], line[1], line[0].low - 0.02, line[0].y, line[1].low - 0.02, line[1].y);
+  };
+  const crowded = (i, j) => C.near((i + 0.5) * S, (j + 0.5) * S).filter((n) => n.d < n.P.w + 2.6).length > 1;
+  // the seam between a cell of 0.4 m and one of 1.6 m: the two surfaces do not meet exactly
+  const seam = (A, B, fine) => { const N = 16, top = (v) => (v.out >= 0 ? v.y : v.low), mix = (a, b, t) => { const m = (k) => a[k] + (b[k] - a[k]) * t; return { x: m('x'), z: m('z'), y: m('y'), low: m('low'), out: m('out') }; }; let a = null; for (let n = 0; n <= N; n++) { const u = Math.min(3, Math.floor(n / 4)), f = top(mix(fine[u], fine[u + 1], n / 4 - u)), v = mix(A, B, n / N), g = top(v), b = { x: v.x, z: v.z, lo: Math.min(f, g) - 0.03, hi: Math.max(f, g) }; if (a) upright(a, b, a.lo, a.hi, b.lo, b.hi); a = b; } };
   for (const P of C.paths) for (const q of P.list) { const R = Math.ceil(14 / S), ci = Math.round(q.x / S), cj = Math.round(q.z / S); for (let i = ci - R; i <= ci + R; i++) for (let j = cj - R; j <= cj + R; j++) {
-    const k = i * 4096 + j; if (seen.has(k)) continue; seen.add(k); const a = vertex(i, j), b = vertex(i + 1, j), d = vertex(i + 1, j + 1), e = vertex(i, j + 1); if (Math.min(a.out - a.end, b.out - b.end, d.out - d.end, e.out - e.end) > 1.2 || Math.max(a.out, b.out, d.out, e.out) < 0 || Math.max(a.out, b.out, d.out, e.out) > 50) continue; 
+    const k = i * 4096 + j; if (seen.has(k)) continue; seen.add(k); const a = vertex(i, j), b = vertex(i + 1, j), d = vertex(i + 1, j + 1), e = vertex(i, j + 1); if (Math.min(a.out - a.end, b.out - b.end, d.out - d.end, e.out - e.end) > 1.2 || Math.max(a.out, b.out, d.out, e.out) > 50) continue;
     // where two paths meet the edge has corners: a grid of 0.4 m there, or the cut leaves holes
-    if (C.near((i + 0.5) * S, (j + 0.5) * S).filter((n) => n.d < n.P.w + 2.6).length < 2) { cut([a, b, d]); cut([a, d, e]); continue; }
-    for (let u = 0; u < 4; u++) for (let v = 0; v < 4; v++) { const f = (m, n) => vertex(i + m / 4, j + n / 4), A = f(u, v), D = f(u + 1, v + 1); cut([A, f(u + 1, v), D]); cut([A, D, f(u, v + 1)]); } } }
+    if (!crowded(i, j)) { cut([a, b, d]); cut([a, d, e]); continue; }
+    for (let u = 0; u < 4; u++) for (let v = 0; v < 4; v++) { const f = (m, n) => vertex(i + m / 4, j + n / 4), A = f(u, v), D = f(u + 1, v + 1); cut([A, f(u + 1, v), D]); cut([A, D, f(u, v + 1)]); }
+    const Q = [0, 1, 2, 3, 4].map((n) => n / 4); if (!crowded(i, j - 1)) seam(a, b, Q.map((n) => vertex(i + n, j))); if (!crowded(i, j + 1)) seam(e, d, Q.map((n) => vertex(i + n, j + 1))); if (!crowded(i - 1, j)) seam(a, e, Q.map((n) => vertex(i, j + n))); if (!crowded(i + 1, j)) seam(b, d, Q.map((n) => vertex(i + 1, j + n))); } }
   return [...chunks].map(([k, g]) => { const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(g.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(g.n, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(g.c, 3)); b.computeBoundingSphere(); const m = new THREE.Mesh(b, mat); m.name = 'ground castle ' + k; m.receiveShadow = true; return m; });
 }
 
