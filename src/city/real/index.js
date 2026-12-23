@@ -21,7 +21,7 @@ import { carvingAtlas } from './carvings.js';
 import { buildLandmarks, landmarkIds, landmarkBays } from './landmarks.js';
 import { buildHouses, houseIds, houseBays } from './houses.js';
 // houses this folder draws whole: buildCity leaves them out at every distance
-export const drawnIds = () => new Set([...landmarkIds(), ...houseIds(), ...WALL_HOUSES, ...CASTLE_HOUSES, GRAN_SOL, ...TOWERS, KIOSK]);
+export const drawnIds = () => new Set([...landmarkIds(), ...houseIds(), ...WALL_HOUSES, ...CASTLE_HOUSES, GRAN_SOL, CONCHA, ...TOWERS, KIOSK]);
 import { buildWideProps } from './wideProps.js';
 import { placeShops, buildShops } from './shops.js';
 import { levelSquare, buildSquare } from './santaMaria.js';
@@ -29,6 +29,7 @@ import { levelLuceros, buildLuceros } from './luceros.js';
 import { prepareCastle, WALL_HOUSES } from './castlePath.js';
 import { buildCastleWalk } from './castleWalk.js';
 import { GRAN_SOL, buildGranSol } from './granSol.js';
+import { CONCHA, buildConcha } from './concha.js';
 import { civicSheet } from './civic.js';
 import { buildSigns } from './signs.js';
 import { buildTrafficView } from './trafficView.js';
@@ -132,11 +133,11 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   for (const [k, q] of bins) { const name = k.split('|')[1], m = new THREE.Mesh(q.build(), mats[name]); m.name = 'real ' + k; m.castShadow = !['asphalt', 'paving', 'paint', 'bus', 'room', 'shop', 'sign'].includes(name); m.receiveShadow = true; if (name === 'paint' || name === 'bus') m.renderOrder = 2; m.matrixAutoUpdate = false; tris += q.i.length / 3; group.add(m); const l = lods.get(k.split('|')[0]); if (l) { m.userData.far = true; l.near.push(m); } }
   const props = buildProps({ axis, H: groundY, street, city, mats, roadHalf: ROAD_HALF, kerb: KERB, low, keepClear }); group.add(props.group);
   const landmarks = buildLandmarks({ city, H: groundY, mats, low }), houses = buildHouses({ city, H: groundY, mats, low }), drawn = drawnIds(), plain = new Set([...ids, ...drawn]); scene.add(landmarks.group, houses.group); landmarks.group.updateMatrixWorld(true); houses.group.updateMatrixWorld(true);
-  const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: drawn, bays: (b, H) => (landmarkIds().has(b.id) ? landmarkBays(b, H) : b.id === GRAN_SOL || b.id === KIOSK || TOWERS.includes(b.id) || WALL_HOUSES.includes(b.id) || CASTLE_HOUSES.includes(b.id) ? [] : houseBays(b, H)) }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
+  const placed = placeShops({ shops, city, H: groundY, omit: ids, landmarks: { ids: drawn, bays: (b, H) => (landmarkIds().has(b.id) ? landmarkBays(b, H) : b.id === GRAN_SOL || b.id === CONCHA || b.id === KIOSK || TOWERS.includes(b.id) || WALL_HOUSES.includes(b.id) || CASTLE_HOUSES.includes(b.id) ? [] : houseBays(b, H)) }, photos, cuts }), shopFronts = buildShops({ list: placed, low, aniso: low ? 4 : aniso, T }); scene.add(shopFronts.group); shopFronts.group.updateMatrixWorld(true);
   const wideProps = buildWideProps({ castle, shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
   const square = buildSquare({ mats, low }); group.add(square.group);
   const walk = buildCastleWalk({ ...castle, city, mats, low, H: groundY }); scene.add(walk.group);
-  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }); scene.add(fort.group, granSol.group, towers.group);
+  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }), concha = buildConcha({ city, H: groundY, mats, low }); scene.add(fort.group, granSol.group, towers.group, concha.group);
   const roadSigns = buildSigns({ data: signs, H: groundY, low, move: ramblaKerb(axis) }); scene.add(roadSigns.group);
   const trafficView = buildTrafficView({ mats, H: groundY, low, night: T.lamps > 1 }); scene.add(trafficView.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
@@ -192,7 +193,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   landmarks.batch(renderer); houses.batch(renderer);   // after the last word on the materials: a batch draws with copies of them
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
-  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, cliff.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, cliff.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, concha.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
     camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); walks.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }

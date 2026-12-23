@@ -1,5 +1,6 @@
 // What stands on the streets and sticks out of the walls in the whole city (photoreal look): balconies, cornices, awnings, trees,
 // lamps, parked cars and palms. Everything is instanced in square cells; only the cells near the camera are drawn.
+import { CONCHA } from './concha.js';
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
 import { facadeRuns, buildingLayoutOf, wallKind, runRise, layoutAt } from '../buildCity.js';
@@ -72,7 +73,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // ---------- along the streets ----------
   const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), s.length ? S.set(...s) : S.setScalar(s)), c); };
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
-  const okay = (x, z) => x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
+  const stage = city.buildings.find((b) => b.id === CONCHA), [sx, sz] = stage ? pairs(stage.p).reduce((a, q, i, l) => [a[0] + q[0] / l.length, a[1] + q[1] / l.length], [0, 0]) : [1e6, 1e6];   // no street trees and benches under the shell of La Concha
+  const okay = (x, z) => Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
   const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
   const onLine = (x, z, ux, uz) => { for (let a = -4; a <= 4; a++) for (let b = -2.5; b <= 2.5; b++) if (line.has(Math.round((x + ux * a - uz * b) / 2) + ',' + Math.round((z + uz * a + ux * b) / 2))) return true; return false; };
   city.roads.forEach((r, id) => {
@@ -84,7 +86,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
         for (const sd of [1, -1]) {
           const px = (o) => [cx - uz * sd * o, cz + ux * sd * o];
           if (n % 6 === (sd > 0 ? 0 : 3) && (big || sd === side0)) { const [x, z] = px(hw + 0.55); if (okay(x, z) && site.roadFree(x, z, 0.4, id) && site.wallFree(x, z, 0.5)) { put('lamp', x, z, Math.atan2(uz * sd, -ux * sd), 1); lamps.push([x + uz * sd * 1.7, z - ux * sd * 1.7]); } continue; }
-          if (treed && n % 2 === 0) { const [x, z] = px(hw + 0.95); if (okay(x, z) && site.roadFree(x, z, 0.8, id) && site.wallFree(x, z, 1.35) && !palmNear(x, z) && !nearFig(x, z, 9)) put('tree', x, z, rand(n * 5 + id) * 6.28, (site.wallFree(x, z, 2.6) ? 0.85 : 0.62) + rand(n * 3 + id) * 0.2); }
+          if (treed && n % 2 === 0) { const [x, z] = px(hw + 0.95); if (okay(x, z) && site.roadFree(x, z, 0.8, id) && site.wallFree(x, z, 1.35) && !palmNear(x, z) && !nearFig(x, z, 9) && !(x > 485 && x < 545 && z > 150 && z < 215) /* open pavement by the tourist office */) put('tree', x, z, rand(n * 5 + id) * 6.28, (site.wallFree(x, z, 2.6) ? 0.85 : 0.62) + rand(n * 3 + id) * 0.2); }
           if (!big && r.w >= 6 && sd === side0 && rand(id * 5 + 9) < 0.75 && rand(n * 11 + id) < 0.7) {   // parked half on the pavement, on one side
             const [x, z] = px(hw - 0.3); if (okay(x, z) && !onLine(x, z, ux, uz) && [-6, 6].every((e) => site.roadFree(x + ux * e, z + uz * e, 1.5, id)) && site.roadFree(x, z, 1, id) && site.wallFree(x, z, 1.25) && t > 7 && t < l - 7) { const c = Math.floor(rand(n * 13 + id) * 8); put('car', x, z, Math.atan2(ux, uz) + (rand(n + id) < 0.5 ? Math.PI : 0), 1, H(x, z) + 0.06, new THREE.Color(CAR_COLORS[c])); footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [x - uz * a * 0.86 + ux * b, z + ux * a * 0.86 + uz * b])); }
           }
