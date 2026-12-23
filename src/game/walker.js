@@ -52,7 +52,7 @@ export class FootWorld {
     };
     for (const b of city.buildings) solid(pairs(b.p), (b.y || 0) + b.h, { holes: (b.holes || []).map(pairs), roof: roofs.get(b.id) || null });
     for (const f of cars) { const ring = pairs(f), n = ring.length; solid(ring, groundY(ring.reduce((a, p) => a + p[0], 0) / n, ring.reduce((a, p) => a + p[1], 0) / n) + 1.45); }
-    for (const w of city.walls || []) { const p = pairs(w.p), n = w.closed ? p.length : p.length - 1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % p.length]; solid([a, b], Math.max(groundY(...a), groundY(...b)) + w.h, { open: true }); } }
+    for (const w of city.walls || []) { const p = pairs(w.p), n = w.closed ? p.length : p.length - 1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % p.length]; solid([a, b], w.top ?? Math.max(groundY(...a), groundY(...b)) + w.h, { open: true }); } }
   }
   put(s) { for (let i = Math.floor((s.x0 - 1) / CELL); i <= Math.floor((s.x1 + 1) / CELL); i++) for (let j = Math.floor((s.z0 - 1) / CELL); j <= Math.floor((s.z1 + 1) / CELL); j++) { const k = i * 4096 + j; let c = this.cells.get(k); if (!c) this.cells.set(k, (c = [])); c.push(s); } }
   near(x, z) { return this.cells.get(Math.floor(x / CELL) * 4096 + Math.floor(z / CELL)) || []; }
