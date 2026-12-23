@@ -5,7 +5,7 @@ import path from 'node:path';
 import { typeOf } from '../src/city/real/types.js';
 const root = path.join(import.meta.dirname, '..'), read = (f) => fs.readFileSync(path.join(root, f), 'utf8'), out = process.argv[2]; if (!out) throw new Error('usage: make-progress.mjs <out dir>');
 const city = JSON.parse(read('data/city.json')), looks = JSON.parse(read('data/house-looks.json')).houses, need = JSON.parse(read('data/need-photos.json')).houses;
-const ids = (s) => s.match(/(?:way|relation)\/\d+/g) || [], specs = read('src/city/real/houseSpecs.js').split('\n').filter((l) => /^\s+'(way|relation)\//.test(l));
+const ids = (s) => (s.match(/(?:way|relation)\/\d+|\bw\(\d{6,}\)/g) || []).map((q) => q.replace(/^w\((\d+)\)$/, 'way/$1')), specs = read('src/city/real/houseSpecs.js').split('\n').filter((l) => /^\s+'(way|relation)\//.test(l));
 const guess = new Set(specs.filter((l) => l.includes('guess: true')).flatMap((l) => ids(l).slice(0, 1))), done = new Set([...['landmarks', 'market', 'church', 'theatre', 'cathedral', 'churches', 'fernando', 'corners', 'avenue', 'chapels', 'oldtown', 'gates', 'squares', 'brujas', 'estels', 'savi', 'rambla', 'centre', 'granSol', 'towers', 'civic', 'arena', 'castleData', 'canalejas'].flatMap((f) => ids(read(`src/city/real/${f}.js`))), ...specs.flatMap((l) => ids(l).slice(0, 1))].filter((i) => !guess.has(i)));
 const part = new Set([...guess, ...Object.keys(looks).filter((k) => !looks[k].guess)]), number = Object.fromEntries(Object.entries(need).map(([n, id]) => [id, +n])), names = JSON.parse(read('tools/progress/names.json'));
 const streets = city.roads.filter((r) => r.n);
