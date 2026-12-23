@@ -1,4 +1,4 @@
-// PROTOTYPE of the photoreal look (?look=real, evening; &time=day for the afternoon). Off by default.
+// The photoreal look (the default; ?look=old turns it off). ?time=evening|navidad|day, else the settings menu.
 // Rambla de Méndez Núñez between the Explanada and Carrer de Sant Tomàs is rebuilt from geometry. The rest of the city gets the same
 // look from a facade shader (wide.js) and instanced balconies, trees, lamps, cars and palms near the camera (wideProps.js).
 // &q=low: no bloom, a smaller shadow map (phones start with it).
@@ -61,7 +61,8 @@ export function prepareTerrain(terrain, city) {
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
 }
-export const timeOfDay = () => loadSetting('look.time', 'evening');   // evening | navidad | day: the settings menu
+const festive = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);   // December to Epiphany: the Christmas lights are up
+export const timeOfDay = () => loadSetting('look.time', festive() ? 'navidad' : 'evening');   // evening | navidad | day: the settings menu
 export const realShore = () => ({ y: SEA_Y, cut: (g, city) => { cutShore(g, city); cutMushrooms(g); } });   // the water lies below the quays, the ground ends at them
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {

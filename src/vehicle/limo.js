@@ -1,8 +1,7 @@
 // The long white electric tour tuk-tuk of Alicante (0.32.0), drawn after photos of a real one: a raked windscreen in a white cowl, teardrop lamps, a beak of a
 // mudguard, six white bucket seats, open sides, a turquoise tail, a white canvas roof with clear panes. The frame is the cab's (tuktuk.js): the seats, the
 // bar and the pedal stay where they are. The writing and the pictures are decals from ONE drawn texture (one draw call).
-// The name, the phone and the web address of a real company are NOT in this repository: a private copy of the game gives them in
-// globalThis.LIMO_BRAND = { top, bottom, phone, web, book, number } before the game starts; without it the tuk-tuk says only ALICANTE.
+// The name and the phone are those of a real company, with its consent: see LIMO_TOURS below.
 import * as THREE from 'three';
 import { finish, at, rbox, pipe, skin, cyl, PART } from './bodyShell.js';
 
@@ -207,7 +206,9 @@ function drawArt(B) {
   at2('valance', (w, h) => { g.fillStyle = '#f3f2ee'; g.fillRect(0, 0, w, h); fit(B.phone || 'ALICANTE', w / 2, h * 0.54, w * 0.94, 70, '#15181c'); });
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-export const brand = () => ({ top: 'TUK TUK', bottom: 'ALICANTE', phone: '', web: '', book: 'ALICANTE', number: '40', ...(globalThis.LIMO_BRAND || {}) });
+// the company agreed to its name and phone in the game (the owner, 22.12.2026). To take them off: globalThis.LIMO_BRAND = { bottom: 'ALICANTE', phone: '', web: '', book: 'ALICANTE' }
+const LIMO_TOURS = { top: 'TUK TUK', bottom: 'LIMO TOURS', phone: '+34 628 10 15 60', web: 'WWW.TUKTUKLIMOTOURS.COM', book: 'BOOK NOW', number: '40' };
+export const brand = () => ({ ...LIMO_TOURS, ...(globalThis.LIMO_BRAND || {}) });
 
 export function limoDecals() {
   if (!art) art = drawArt(brand());

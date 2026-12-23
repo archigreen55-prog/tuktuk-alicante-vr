@@ -96,10 +96,12 @@ const STRESS_LEVELS = [1, 2, 3, 4, 6, 8];  // ?stress=N: the scene is rendered N
 let stress = Math.max(1, Math.round(+params.get('stress') || 1));
 // ?tex=0 plain vertex colours (0.5.0 look), ?tex=low facades only, default: everything textured
 const texMode = ['0', 'off', 'no'].includes(params.get('tex')) ? 'off' : params.get('tex') === 'low' ? 'low' : 'full';
+// ?look=old: the city as it was up to 0.24. The photoreal look is the default since 0.39.1, except in the Quest browser, where it was never measured.
+const LOOK = params.get('look') || (/OculusBrowser/.test(navigator.userAgent) ? 'old' : 'real');
 // ?photo=0: landmarks without photo facades (procedural walls, as in 0.7.0), for A/B FPS checks
 const photoMode = !['0', 'off', 'no'].includes(params.get('photo'));
 // ?model=0: without the 3D models (scans) of landmarks, for A/B FPS checks
-const modelMode = !['0', 'off', 'no'].includes(params.get('model'));
+const modelMode = LOOK === 'real' ? params.get('model') === '1' : !['0', 'off', 'no'].includes(params.get('model'));
 // ?terrain=0: flat city (every height 0), for A/B comparison of FPS and driving
 const terrainMode = !['0', 'off', 'no'].includes(params.get('terrain'));
 // cab tilt with the road (plan-terrain.md 6): full / half / off, remembered
@@ -135,7 +137,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 // limit there: 0.82 Mp in full screen cost ~20 % of the FPS on the castle climb that 0.63 Mp did not), "стандартна" 0.65 Mp;
 // ?mp=N sets the budget in megapixels, ?dpr=N the ratio itself.
 const RES_BUDGET = { std: 0.65, high: 0.85, eco: 0.42 };   // Mp
-const autoRes = IS_PHONE && params.get('look') === 'real' && !benchOn && !params.has('mp') && !params.has('dpr') ? new AutoRes(() => applyRes(), params.has('cap') ? null : (fps) => frameCap.setFps(fps)) : null;   // 120 on fast screens, when the phone holds it
+const autoRes = IS_PHONE && LOOK === 'real' && !benchOn && !params.has('mp') && !params.has('dpr') ? new AutoRes(() => applyRes(), params.has('cap') ? null : (fps) => frameCap.setFps(fps)) : null;   // 120 on fast screens, when the phone holds it
 function wantedPixelRatio(w, h) {
   if (params.has('dpr')) return Math.min(3, Math.max(0.5, +params.get('dpr') || 1));
   let r = Math.min(window.devicePixelRatio, 1.5);
@@ -266,7 +268,7 @@ if (city.meta.terrain) {
     if (!terrainMode) terrain = Terrain.flat(terrain);
   } catch (e) { console.warn(`terrain: ${e.message}`); }
 }
-const realLook = params.get('look') === 'real' && !!terrain;   // the photoreal street (src/city/real), a prototype, off by default
+const realLook = LOOK === 'real' && !!terrain;   // the photoreal city (src/city/real)
 if (realLook) prepareTerrain(terrain, city);
 const groundY = (x, z) => (terrain ? terrain.height(x, z) : 0);
 // photo facades and 3D models of landmarks (data/facades.json is edited by hand: always fresh, never fatal)
@@ -313,7 +315,7 @@ const traffic = real && signs && city.tour ? new Traffic({ graph: city.tour.grap
 const inView = (x, z) => { camera.getWorldDirection(viewCone); const dx = x - camera.position.x, dz = z - camera.position.z; return dx * viewCone.x + dz * viewCone.z > 0.35 * Math.hypot(dx, dz); };   // so that no car appears or vanishes before his eyes
 console.log('border', JSON.stringify(border.counts));
 if (real) console.log('look: real', JSON.stringify(real.stats));
-else if (params.get('look')) console.log('look:', JSON.stringify(applyLook(params.get('look'), { renderer, scene, city, groundY, glow: params.get('glow') === '1' })));   // look prototypes (src/city/looks.js), off by default
+else if (!['real', 'old'].includes(LOOK)) console.log('look:', JSON.stringify(applyLook(LOOK, { renderer, scene, city, groundY, glow: params.get('glow') === '1' })));   // look prototypes (src/city/looks.js), off by default
 if (params.get('proto') === '1') { const pr = buildProto(city, groundY); scene.add(pr.group); if (pr.notes.length) console.warn('proto:', pr.notes.join('; ')); }   // look prototype (docs/plan-missions-and-look.md §4), off by default
 if (models) { scene.add(models.group); Object.assign(cityStats, { models: models.stats.models, modelTris: models.stats.tris }); }
 
