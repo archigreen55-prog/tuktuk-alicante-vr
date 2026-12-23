@@ -27,6 +27,7 @@ const STATEMENT = [
   /(^|[\s;{])[A-Za-z_$][\w$]*\([^()]*\)\s*;/,
   /(^|[;{]\s*)(const|let|var)\s+[\w$]+\s*=\s*\S/,
   /(^|[;{]\s*)return\s+[\w$.()]+\s*;/,
+  /\bif \([^;]*\)\s*[\w$.[\]]+\s*[+\-*]?=[^=][^;]*;/,   // the condition of a house lost its line like that (0.71.0)
 ];
 let found = 0;
 for (const f of await walk(root)) {

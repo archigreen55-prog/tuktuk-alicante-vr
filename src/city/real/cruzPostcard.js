@@ -1,11 +1,11 @@
-// The houses of the picture postcard: Calle San Rafael from its landing at number 22, redrawn by eye after a photo of Varondán (Wikimedia Commons, CC BY-SA 4.0).
-// Which outline is which house was found by fitting the photo to the map (docs/report-real-look.md). Only the fronts on the stairs are here; santaCruz.js
+// The houses of the picture postcard: Calle San Rafael from its landing at number 22, and two at its top, redrawn by eye after two photos of Varondán (Wikimedia
+// Commons, CC BY-SA 4.0). Which outline is which house was found by fitting the photos to the map (docs/report-real-look.md). Only the fronts on the stairs are here; santaCruz.js
 // draws the rest of each house. The lettering on the white house is a private name and is left out.
 import { col } from './kit.js';
 import { CRUZ, part } from './santaCruzArt.js';
-import { COPE, DARK, IRON, LEAF, RUBBLE, TILE, pot, ring, rubble, trough, wallPot } from './cruzParts.js';
+import { COPE, DARK, IRON, LEAF, TILE, belly, pot, ring, rubble, trough, wallPot } from './cruzParts.js';
 
-const BLUE = col('#2577c8'), BAND = col('#1f72cf', 1.35), MINT = col('#79d0bd', 1.1), POTS = col('#2f6fb8'), CEMENT = col('#b3b0a8', 1.1), CURTAIN = col('#8fa9c4');
+const BLUE = col('#2577c8'), BAND = col('#1f72cf', 1.35), MINT = col('#79d0bd', 1.1), POTS = col('#2f6fb8'), CEMENT = col('#b3b0a8', 1.1), CURTAIN = col('#8fa9c4'), GREEN = col('#1f7a3d', 1.05), SILL = col('#5b3a30'), OCHRE = col('#dba24a', 1.3);
 
 // a door leaf at the back of its opening
 const leaf = (S, h, d, c) => { if (S.k.lite) S.rect('vertex', h.u0, h.u1, h.y0, h.y1, 0.03, c); else S.rect('wood', h.u0, h.u1, h.y0, h.y1, -d, c); };
@@ -30,7 +30,7 @@ function blue({ k, S, F, at, T, pa, wall, r, L }) {
 function mint({ k, S, F, at, T, pa, wall, r, L }) {
   const d = L * 0.76, g = at(d), y = g + 3.4, o = { frame: col('#eceae4'), shutter: col('#e6e2d8'), lit: 0 }, v = F.open({ u0: d - 0.52, u1: d + 0.52, y0: g + 0.12, y1: g + 2.6, rise: 0, d: 0.08 }), w = L * 0.36, e = F.open({ u0: w - 0.46, u1: w + 0.46, y0: at(w) + 1.05, y1: at(w) + 2.85, rise: 0, d: 0.2 });
   leaf(S, v, 0.07, MINT); F.window(w, 0.92, y + 0.15, Math.min(T - 0.95, y + 2.3), { ...o, d: 0.5, seed: 2 }); F.window(d - 0.05, 0.98, y + 0.05, Math.min(T - 0.9, y + 2.3), { ...o, d: 0.42, seed: 5 }); F.lay(0, L, [[-12, T + pa, 'plaster', wall]]);
-  rubble(S, 0, v.u0 - 0.06, -12, g + 0.95, 0.03, RUBBLE); rubble(S, v.u1 + 0.06, L, -12, g + 1.25, 0.03, RUBBLE);
+  rubble(S, 0, v.u0 - 0.06, -12, g + 0.95, 0.03); rubble(S, v.u1 + 0.06, L, -12, g + 1.25, 0.03);
   S.profile('trim', d - 1.05, Math.min(L, d + 1.05), [[0, y - 0.46], [0.34, y - 0.36], [0.48, y - 0.2], [0.62, y - 0.16], [0.62, y], [0, y]], wall); S.rail(d - 1, Math.min(L, d + 1.05) - 0.05, y, 0.57, 1.02, IRON);
   S.profile('trim', 0, L, [[0, T - 0.62], [0.1, T - 0.56], [0.14, T - 0.34], [0.3, T - 0.2], [0.36, T], [0.52, T + 0.08], [0.52, T + 0.2], [0, T + 0.2]], wall); if (k.lite) { S.rect('vertex', e.u0, e.u1, e.y0, e.y1, 0.03, DARK); return; }
   S.rect('vertex', e.u0, e.u1, e.y0, e.y1, -0.2, DARK); S.image('cruz', e.u0, e.u1, e.y0, e.y1, 0.05, CRUZ.belly, LEAF); for (const t of [0.12, 0.5, 0.88]) S.box('vertex', e.u0 - 0.05, e.u1 + 0.05, e.y0 + (e.y1 - e.y0) * t - 0.02, e.y0 + (e.y1 - e.y0) * t + 0.03, 0.02, 0.08, IRON);
@@ -48,4 +48,23 @@ function red({ k, S, F, at, T, pa, wall, r, L }) {
   for (let i = 0; i < 5; i++) { const u = d - 1.02 + i * 0.5, h = y + 0.62 + (i % 2) * 0.12; S.box('vertex', u - 0.13, u + 0.13, h, h + 0.27, 0.74, 0.98, POTS); S.image('cruz', u - 0.32, u + 0.32, h + 0.18, h + 0.85, 0.88, CRUZ[['bush', 'basil', 'bush', 'red', 'bush'][i]], LEAF); }
   for (const [u, n, b, c] of [[L - 0.35, 1.35, true, 'bush'], [L - 0.95, 1.05, true, 'agave'], [L - 1.4, 0.9, false, 'red'], [0.4, 1.5, true, 'bush']]) { const q = S.P(u, 0, 0.4); pot(k, q[0], q[2], S.base + at(u) + 0.02, n, r(280 + u * 7), b, c); }
 }
-export const POSTCARD = { 'way/269493376': blue, 'way/269492858': mint, 'way/269493370': red };
+
+// at the top of the stairs: a foot of flat stones with a level edge, on it one tall green window with a sill of dark tiles and a rail across
+function green({ k, S, F, at, T, pa, wall, r, L }) {
+  const g = at(L * 0.4), foot = g + 1.12, o = { frame: GREEN, shutter: GREEN }, v = F.open({ u0: 0.12, u1: 0.9, y0: at(0.5) - 0.05, y1: at(0.5) + 2.15, rise: 0, d: 0.3 }), w = F.window(L * 0.55, 0.92, foot + 0.04, foot + 1.9, { ...o, d: 0.34, seed: 6 }); leaf(S, v, 0.28, GREEN);
+  F.window(L * 0.34, 0.85, g + 3.7, Math.min(T - 0.3, g + 5.2), { ...o, d: 0.3, seed: 8 }); F.window(L * 0.76, 0.85, g + 3.7, Math.min(T - 0.3, g + 5.2), { ...o, d: 0.3, seed: 9 }); F.lay(0, L, [[-12, T + pa, 'plaster', wall]]);
+  for (const [a, b] of [[0, v.u0], [v.u1, L]]) { rubble(S, a, b, -12, foot, 0.05); S.flat('trim', a, b, foot, 0, 0.06, 1, wall); } if (k.lite) return;
+  S.box('vertex', w.u0 - 0.1, w.u1 + 0.1, foot - 0.03, foot + 0.05, -0.3, 0.17, SILL); S.box('vertex', w.u0 - 0.02, w.u1 + 0.02, foot + 0.52, foot + 0.58, 0.0, 0.06, GREEN);
+}
+// the next one down: hoods and frames of ochre plaster round every opening, a grille with a belly, a balcony on a moulding, a heavy cornice under the tiles
+function ochre({ k, S, F, at, T, pa, wall, r, L }) {
+  const g = at(0.6), y = g + 2.75, top = Math.min(T - 0.75, y + 2.0), o = { frame: col('#4a3a30'), shutter: col('#3a322c'), lit: 0 }, w = F.window(0.78, 0.7, y + 0.72, top, { ...o, d: 0.26, seed: 1 }), d = F.window(L * 0.64, 0.88, y + 0.04, top, { ...o, leaves: 'closed', d: 0.26, seed: 2 });
+  const a = F.open({ u0: 0.2, u1: 1.04, y0: g - 0.05, y1: g + 2.12, rise: 0.24, d: 0.3 }), e = F.open({ u0: L * 0.64 - 0.45, u1: L * 0.64 + 0.45, y0: at(L * 0.64) - 0.05, y1: g + 2.02, rise: 0, d: 0.3 }); F.lay(0, L, [[-12, T + pa, 'plaster', wall]]); for (const h of [a, e]) leaf(S, h, 0.28, col('#4b3a2c'));
+  S.profile('trim', 0, L, [[0, T - 0.52], [0.1, T - 0.48], [0.14, T - 0.3], [0.34, T - 0.12], [0.4, T - 0.02], [0.52, T + 0.02], [0.52, T + 0.12], [0, T + 0.12]], OCHRE);
+  S.profile('trim', L * 0.64 - 0.95, Math.min(L, L * 0.64 + 1.0), [[0, y - 0.42], [0.26, y - 0.36], [0.36, y - 0.16], [0.5, y - 0.12], [0.5, y], [0, y]], OCHRE); S.rail(L * 0.64 - 0.92, Math.min(L, L * 0.64 + 1.0) - 0.04, y, 0.46, 0.98, IRON); if (k.lite) return;
+  for (const [h, low] of [[w, h0(w)], [d, d.y0]]) { for (const [u0, u1] of [[h.u0 - 0.17, h.u0], [h.u1, h.u1 + 0.17]]) S.box('trim', u0, u1, low, h.y1, 0, 0.035, OCHRE); S.profile('trim', h.u0 - 0.24, h.u1 + 0.24, [[0, h.y1], [0.05, h.y1], [0.06, h.y1 + 0.16], [0.17, h.y1 + 0.22], [0.17, h.y1 + 0.3], [0, h.y1 + 0.34]], OCHRE); }
+  belly(S, w.u0 - 0.06, w.u1 + 0.06, w.y0 - 0.1, w.y1 - 0.04); ring(S, e, 0.13, OCHRE); for (const [u0, u1] of [[a.u0 - 0.15, a.u0], [a.u1, a.u1 + 0.15]]) S.box('trim', u0, u1, a.y0, a.y1 + 0.02, 0, 0.03, OCHRE); S.profile('trim', a.u0 - 0.18, a.u1 + 0.18, [[0, a.y1], [0.05, a.y1], [0.12, a.y1 + 0.1], [0.12, a.y1 + 0.17], [0, a.y1 + 0.2]], OCHRE);
+  S.box('vertex', L - 0.66, L - 0.06, y + 1.28, y + 1.78, 0.06, 0.38, CEMENT); S.rect('vertex', L - 0.6, L - 0.24, y + 1.34, y + 1.72, 0.385, DARK);
+}
+const h0 = (h) => h.y0 + (h.y1 - h.y0) * 0.35;   // the frame of the window ends a third above its sill
+export const POSTCARD = { 'way/269493376': blue, 'way/269492858': mint, 'way/269493370': red, 'way/269534840': green, 'way/269534843': ochre };

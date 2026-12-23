@@ -47,7 +47,7 @@ import { usePaths, buildPaths } from './paths.js';
 import { CASTLE_HOUSES } from './castleData.js';
 import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
-import { cruzSheet } from './santaCruzArt.js';
+import { cruzSheet, rubbleSheet } from './santaCruzArt.js';
 import { QUARTER, closeFronts, laneSteps, sinkGround, buildLanes } from './santaCruz.js';
 import { levelCruz } from './cruzWays.js';
 import { cutMushrooms, buildMushrooms } from './mushrooms.js';
@@ -113,7 +113,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
     bark: std(bark), palmbark: std({ ...palmbark, color: new THREE.Color(palmbark.color ?? 0xffffff).multiply(new THREE.Color(0.55, 0.5, 0.47)) }), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
     carPaint: new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.35, envMapIntensity: 1.5, vertexColors: true }), carDark: std({ roughness: 0.16, envMapIntensity: 1.4 }),
     trimBox: std({ ...plaster, vertexColors: false, normalMap: null, roughnessMap: null, map: null, color: 0xffffff, roughness: 0.85 }), awning: std({ vertexColors: false, side: THREE.DoubleSide, roughness: 0.95 }), railWide: std({ vertexColors: false, map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
-    tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), cruz: std({ ...leaf, alphaTest: 0.45, map: cruzSheet() }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
+    tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), cruz: std({ ...leaf, alphaTest: 0.45, roughness: 0.95, envMapIntensity: 0.6, map: cruzSheet() }), rubble: std({ map: rubbleSheet(), roughness: 0.95 }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
   };
   // phones: light materials without relief and reflections (the paint of cars and the glass on the Rambla keep them); the missing sky light is a flat share
   if (low) for (const k of Object.keys(mats)) { const m = mats[k]; if (!m.isMeshStandardMaterial || ['carPaint', 'room'].includes(k)) continue; const l = new THREE.MeshLambertMaterial(); for (const q of ['color', 'map', 'vertexColors', 'side', 'alphaTest', 'transparent', 'depthWrite', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'emissive', 'emissiveMap', 'emissiveIntensity']) l[q] = m[q]; l.defines = { REAL_AMB: T.amb.toFixed(2) }; mats[k] = l; m.dispose(); }
@@ -122,6 +122,8 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   for (const k of ['asphalt', 'paving', 'plaster']) { const mean = TX.PHOTO[k][0][1].toFixed(3); mats[k].onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\ndiffuseColor.rgb *= clamp(mix(1.0, texture2D(map, vMapUv * 0.117 + 0.31).g / ${mean}, 0.75), 0.6, 1.4);`); }; mats[k].customProgramCacheKey = () => 'macro-' + k; }
   // leaves let light through: a part of the sun reaches the far side
   for (const m of [mats.leaf, mats.frond]) { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#if NUM_DIR_LIGHTS > 0\nreflectedLight.directDiffuse += diffuseColor.rgb * directionalLights[0].color * vec3(0.10, 0.11, 0.03) * (0.4 + max(0.0, dot(geometryViewDir, -directionalLights[0].direction)));\n#endif'); }; }
+  // the painted leaves are lit alike from both sides: turned away from the sun they stay green, not black
+  mats.cruz.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0', '1.0')); };
   // slats: fine horizontal lines from the world height
   mats.slats.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vSl;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvSl = position.y;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vSl;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat sl = fract(vSl / 0.075); float fa = clamp(1.2 - fwidth(vSl / 0.075) * 1.6, 0.0, 1.0); diffuseColor.rgb *= mix(0.85, 0.5 + 0.5 * smoothstep(0.0, 0.45, sl), fa);'); };
   // street-level shade: the sky is mostly hidden at the bottom of a street
@@ -147,7 +149,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   const wideProps = buildWideProps({ castle, shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
   const square = buildSquare({ mats, low }); group.add(square.group);
   const walk = buildCastleWalk({ ...castle, city, mats, low, H: groundY }); scene.add(walk.group);
-  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }), concha = buildConcha({ city, H: groundY, mats, low }), pyramid = buildPyramid({ H: groundY, T }), outskirts = terrain ? buildOutskirts({ H: groundY, terrain, city, T, low }) : null; if (outskirts) scene.add(outskirts.group); scene.add(fort.group, granSol.group, towers.group, concha.group, pyramid.group);
+  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }), concha = buildConcha({ city, H: groundY, mats, low }), pyramid = buildPyramid({ H: groundY, T }), outskirts = terrain ? buildOutskirts({ H: groundY, terrain, city, T, low, skirt: scene.getObjectByName('ground skirt'), sea: scene.getObjectByName('sea'), pyramid: pyramid.group }) : null; if (outskirts) scene.add(outskirts.group); scene.add(fort.group, granSol.group, towers.group, concha.group, pyramid.group);
   const roadSigns = buildSigns({ data: signs, H: groundY, low, move: ramblaKerb(axis) }); scene.add(roadSigns.group);
   const trafficView = buildTrafficView({ mats, H: groundY, low, night: T.lamps > 1 }); scene.add(trafficView.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
