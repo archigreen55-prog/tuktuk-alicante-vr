@@ -65,6 +65,7 @@
   "warriors": {"monuments": ["knights", "archer", "lancer"], "h": 2.6},
   "cannon": {"monuments": ["cannon"], "h": 1.6},
   "sempere": {"monuments": ["sempere"], "h": 9},
+  "natividad": {"monuments": ["natividad"], "h": 3.6},
   "belengigante": {"p": [431.5, 91.5], "r": 7, "h": 17, "at": [427.3, 84.7], "sign": 5, "when": "navidad"},
   "lamaignere": {"osm": ["relation/21057400"], "at": [410.9, 170.1]},
   "chapuli": {"osm": ["way/1534643762"], "at": [384.9, 183.3]},

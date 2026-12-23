@@ -8020,6 +8020,89 @@
    }
   },
   {
+   "id": "natividad",
+   "group": "statues",
+   "icon": "🌠",
+   "kind": "statue",
+   "year": "1984",
+   "uk": {
+    "name": "Пам’ятник Різдву",
+    "title": "Пам’ятник Різдву на бульварі Óscar Esplá",
+    "short": [
+     "Марія, Йосиф і немовля ніби намальовані однією хвилястою лінією, а над ними висить комета.",
+     "На стрічці написано Paz en la tierra, «Мир на землі»: так ангели вітали пастухів у різдвяну ніч."
+    ],
+    "long": [
+     "Це подарунок місту від майстрів вертепів. Їхня спілка з’явилася 1959 року, а на своє двадцятип’ятиріччя, навесні 1984 року, коли до Аліканте з’їхалися майстри з усієї Іспанії, вона поставила тут цю бронзу.",
+     "А почав усе святий Франциск Ассізький: у ніч перед Різдвом 1223 року він улаштував в італійській печері першу таку сцену, з живими людьми й тваринами. Тому майстри вертепів вважають його своїм покровителем. Їхній музей чекає в старому місті, на вулиці San Agustín, і вхід туди безплатний."
+    ],
+    "look": "Прочитай слова на стрічці, а тоді знайди зірку: вона висить просто над головою Йосифа."
+   },
+   "en": {
+    "name": "The Nativity",
+    "title": "Monument to the Nativity on Avenida Óscar Esplá",
+    "short": [
+     "Mary, Joseph and the baby seem to be drawn with a single flowing line, and a comet hangs above them.",
+     "The ribbon says Paz en la tierra, peace on earth: that is how the angels greeted the shepherds on Christmas night."
+    ],
+    "long": [
+     "It is a gift to the city from the makers of nativity scenes. Their association was founded in 1959, and for its twenty-fifth birthday, in the spring of 1984, when crib makers from all over Spain met in Alicante, it put up this bronze.",
+     "It all began with Saint Francis of Assisi: on Christmas Eve of 1223 he staged the first scene of this kind in a cave in Italy, with living people and animals. That is why crib makers hold him as their patron. Their museum is in the old town, in Calle San Agustín, and entrance is free."
+    ],
+    "look": "Read the words on the ribbon, then find the star: it hangs right above Joseph’s head."
+   },
+   "es": {
+    "name": "La Natividad",
+    "title": "Monumento a la Natividad, avenida Óscar Esplá",
+    "short": [
+     "María, José y el Niño parecen dibujados con una sola línea ondulante, y sobre ellos cuelga un cometa.",
+     "En la cinta se lee Paz en la tierra: así saludaron los ángeles a los pastores en la noche de Navidad."
+    ],
+    "long": [
+     "Es un regalo de los belenistas a la ciudad. Su asociación nació en 1959 y, por su veinticinco aniversario, en la primavera de 1984, cuando se reunieron en Alicante belenistas de toda España, colocó aquí este bronce.",
+     "Todo empezó con san Francisco de Asís: en la Nochebuena de 1223 montó en una gruta de Italia la primera escena de este tipo, con personas y animales vivos. Por eso los belenistas lo tienen por patrón. Su museo te espera en el casco antiguo, en la calle San Agustín, y la entrada es gratis."
+    ],
+    "look": "Lee las palabras de la cinta y busca después la estrella: cuelga justo sobre la cabeza de José."
+   },
+   "de": {
+    "name": "Die Geburt Christi",
+    "title": "Denkmal der Geburt Christi, Avenida Óscar Esplá",
+    "short": [
+     "Maria, Josef und das Kind wirken wie mit einer einzigen geschwungenen Linie gezeichnet, und über ihnen hängt ein Komet.",
+     "Auf dem Band steht Paz en la tierra, Friede auf Erden: So grüßten die Engel die Hirten in der Weihnachtsnacht."
+    ],
+    "long": [
+     "Es ist ein Geschenk der Krippenbauer an die Stadt. Ihr Verein entstand 1959, und zu seinem fünfundzwanzigsten Geburtstag, im Frühjahr 1984, als sich in Alicante Krippenbauer aus ganz Spanien trafen, stellte er hier diese Bronze auf.",
+     "Angefangen hat alles mit dem heiligen Franz von Assisi: Am Heiligen Abend 1223 stellte er in einer Grotte in Italien die erste Szene dieser Art nach, mit lebenden Menschen und Tieren. Deshalb ist er der Patron der Krippenbauer. Ihr Museum findest du in der Altstadt, in der Calle San Agustín, und der Eintritt ist frei."
+    ],
+    "look": "Lies die Worte auf dem Band und such dann den Stern: Er hängt genau über Josefs Kopf."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: El belenismo en Alicante",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202010/belenismo-alicante.pdf"
+    },
+    {
+     "title": "La placa del monumento, foto de Varondán",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Natividad_en_Alicante_02.jpg"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Museo de Belenes",
+     "url": "https://www.alicante.es/es/equipamientos/museo-belenes"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/natividad.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Natividad_en_Alicante_02.jpg"
+    }
+   }
+  },
+  {
    "id": "belengigante",
    "group": "statues",
    "icon": "🌟",
