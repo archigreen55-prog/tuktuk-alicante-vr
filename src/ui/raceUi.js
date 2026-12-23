@@ -1,7 +1,8 @@
 // The screens of the races and the garage (0.21.0), plain HTML over the canvas: the place / gap / time during a race, the result with "challenge a
 // friend", the race menu (track, rivals, a pasted challenge) and the garage panel (main.js turns the camera round the tuk-tuk behind it).
 import { t } from '../i18n.js';
-import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, NAME_MAX, cleanName } from '../vehicle/style.js';
+import { createRoomUi, ROOM_CSS } from './roomUi.js';
+import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, CLASSES, NAME_MAX, cleanName, CAR_PRICE } from '../vehicle/style.js';
 
 const CSS = `
 .rh { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; } .rh.on { display: block; }
@@ -24,18 +25,22 @@ const CSS = `
 .gr .body { flex: 1; overflow-y: auto; padding: 0 14px 14px; touch-action: pan-y; overscroll-behavior: contain; } .gr h3 { margin: 12px 0 6px; font-size: 14px; color: #cfe3f5; font-weight: 600; }
 .gr .sw { display: flex; flex-wrap: wrap; gap: 8px; } .gr .sw button { width: 44px; height: 44px; min-height: 0; padding: 0; border-radius: 50%; border: 3px solid rgba(255, 255, 255, .3); } .gr .sw button.on { border-color: #fff; box-shadow: 0 0 0 3px #ffd166; }
 .gr .up { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; align-items: center; padding: 8px 0; border-top: 1px solid rgba(255, 255, 255, .12); } .gr .up b { font-size: 16px; } .gr .up i { font-style: normal; color: #ffd166; letter-spacing: 3px; } .gr .up small { color: #9fb3c8; font-size: 13px; } .gr .up button { grid-column: 2; grid-row: 1 / 3; min-width: 96px; }
-.rs .code { font: 900 46px/1.1 ui-monospace, monospace; letter-spacing: 8px; color: #ffd166; user-select: text; } .rs .dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 8px; vertical-align: -1px; border: 1px solid rgba(255, 255, 255, .5); } .rs .join { display: flex; gap: 10px; align-items: stretch; } .rs .join input { width: 130px; text-transform: uppercase; letter-spacing: 4px; font-weight: 800; }
 .rs .champ { display: grid; grid-template-columns: 34px 1fr auto auto; gap: 4px 12px; align-items: center; } .rs .champ > * { min-width: 0; } .rs .champ i { font-style: normal; font-size: 24px; } .rs .champ small { display: block; color: #9fb3c8; font-size: 13px; } .rs .champ b { font-variant-numeric: tabular-nums; color: #ffd166; text-align: right; } .rs .champ button { min-height: 42px; padding: 6px 14px; font-size: 15px; } .rs li button { min-height: 36px; padding: 4px 12px; font-size: 14px; margin-left: 10px; }
 .rc-ban { display: none; pointer-events: auto; padding: 8px 14px; border-radius: 14px; background: rgba(10, 14, 20, .82); color: #fff; font: 700 15px/1.3 system-ui, sans-serif; align-items: center; gap: 12px; } .rc-ban.on { display: flex; } .rc-ban button { font: 800 15px system-ui, sans-serif; min-height: 42px; padding: 6px 16px; border: 0; border-radius: 10px; background: #ffd166; color: #222; cursor: pointer; }
-@media (orientation: portrait) { .gr { left: 0; top: 44%; width: auto; } }
+.rs .tabs { display: flex; gap: 6px; flex: 1; min-width: 0; } .rs .tabs button { flex: 1; min-height: 44px; padding: 6px 8px; border: 0; border-bottom: 3px solid transparent; border-radius: 12px 12px 4px 4px; background: rgba(255, 255, 255, .05); color: #cfe3f5; font-size: 16px; } .rs .tabs button.on { background: rgba(255, 209, 102, .16); border-bottom-color: #ffd166; color: #ffd166; }
+.rs h2 > button { flex: none; min-width: 46px; padding: 6px 12px; } .rs .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; } .rs details { margin-top: 10px; } .rs summary { cursor: pointer; color: #cfe3f5; font-weight: 600; font-size: 14px; padding: 8px 0; border-radius: 8px; }
+.rs .card:has(.foot) { padding-bottom: 0; }
+@media (orientation: portrait) { .rs .two { grid-template-columns: 1fr; } }
+${ROOM_CSS}@media (orientation: portrait) { .gr { left: 0; top: 44%; width: auto; } }
 `;
 const el = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
 export const fmtRace = (s) => { const d = Math.round(s * 10); return `${Math.floor(d / 600)}:${String(Math.floor(d / 10) % 60).padStart(2, '0')}.${d % 10}`; };
 const MEDAL = { gold: '🥇', silver: '🥈', bronze: '🥉' };
+const clsName = (i) => `${t('cls.' + CLASSES[i].id)} · ${CLASSES[i].nitro}`;
 const euro = (v) => `${Math.round(v)} €`;
 
 // api: { tracks() -> [[id, name]], track(), setTrack(id), difficulty(), setDifficulty(id), start(), challenge(text) -> ghost | null, startChallenge(ghost), pending() -> ghost | null,
-//        again(), rematch(), share() -> Promise<'shared' | 'copied' | text>, home(), garage, onStyle(), onGarage(open) }
+//        again(), rematch(), share() -> Promise<'shared' | 'copied' | text>, home(), garage, onStyle(), look(car | null): show a vehicle not bought yet, in grey, onGarage(open) }
 export function createRaceUi(api) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const hud = el('div', 'rh', null, document.body), pos = el('div', 'rh-pos', '', hud), gap = el('div', 'rh-gap', '', hud);
@@ -51,6 +56,32 @@ export function createRaceUi(api) {
     if (out !== 'copied') { const i = el('input', null, null, parent); i.readOnly = true; i.value = out; i.focus(); i.select(); }
   };
 
+  // the class of the tuk-tuk: the bought ones to choose from, a button for the next one
+  let wish = false;   // a locked class was tapped in the race menu: its price is shown
+  const classRow = (c, redraw, tag = 'label') => {
+    el(tag, 'row', t('cls.title'), c); seg(c, CLASSES.map((_, i) => [i, `${i > G.owned ? '🔒 ' : ''}${clsName(i)}`]), G.cls, (i) => { wish = i > G.owned; if (!wish) { G.cls = i; G.save(); api.onClass(); } redraw(); });
+    const C = CLASSES[G.owned + 1]; if (!C || (tag === 'label' && !wish)) return;
+    const b = btn(el('div', 'btns', null, c), t('cls.buy', { n: t('cls.' + C.id), v: C.nitro, p: euro(C.price) }), () => { if (G.buyClass()) { api.onClass(); redraw(); } }, true); b.disabled = C.price > G.wallet;
+    if (b.disabled) el('div', 'note', t('cls.short', { v: euro(C.price - G.wallet) }), c);
+  };
+
+  // the vehicle: tuk-tuk, monster, sleigh; a locked one gets a button with its price
+  let seen = null;   // a vehicle looked at before it is bought
+  const carRow = (c) => {
+    const name = (i) => t('garage.car.' + STYLE.car[i][0]); el('h3', null, t('garage.car'), c);
+    seg(c, STYLE.car.map((_, i) => [i, `${G.hasCar(i) ? '' : '🔒 '}${name(i)}`]), seen ?? G.style.car, (i) => { if (G.hasCar(i)) { seen = null; G.style = { ...G.style, car: i }; G.save(); api.onStyle(); } else { seen = i; api.look(i); } drawGarage(); });
+    const about = () => { el('div', 'note', t(`garage.car.${STYLE.car[seen ?? G.style.car][0]}.d`), c).style.margin = '6px 0 8px'; }; if (seen == null) { about(); return; }
+    const p = CAR_PRICE[seen], b = btn(el('div', 'btns', null, c), t('garage.carBuy', { n: name(seen), p: euro(p) }), () => { if (G.buyCar(seen)) { seen = null; api.onStyle(); drawGarage(); } }, true); b.disabled = p > G.wallet; b.parentNode.style.marginTop = '8px';
+    el('div', 'note', p > G.wallet ? t('garage.carShort', { v: euro(p - G.wallet) }) : t('garage.carLook'), c).style.margin = '6px 0 8px';
+    about();
+  };
+
+  const head = (c, cur) => {
+    const h = el('h2', null, null, c), tabs = el('div', 'tabs', null, h);
+    for (const [id, icon, fn] of [['solo', '🏁', () => ui.solo()], ['friends', '👥', () => room.friends()], ['champ', '🏆', () => ui.championship()]]) { const b = btn(tabs, `${icon} ${t('race.tab.' + id)}`, fn); b.classList.toggle('on', id === cur); b.setAttribute('aria-current', id === cur ? 'page' : 'false'); }
+    btn(h, '✕', close).setAttribute('aria-label', t('race.close'));
+  };
+  const room = createRoomUi(api, { el, card, btn, close, head, shareTo, nameField, euro, clsName, fmt: fmtRace, sheet, view: (v) => (v === undefined ? (sheet.classList.contains('on') ? view : '') : (view = v)) });
   const ui = {
     hud(on) { hud.classList.toggle('on', !!on); },
     update(race) {
@@ -82,32 +113,17 @@ export function createRaceUi(api) {
       r.rows.forEach((row, i) => { const li = el('li', row.me ? 'me' : null, null, ol); el('span', null, row.time == null ? '…' : String(i + 1), li); el('span', null, (row.me ? row.name || t('race.you') : row.name) + (row.missed ? ` · ${t('race.missed', { n: row.missed, s: row.missed * 10 })}` : ''), li); el('b', null, row.time != null ? fmtRace(row.time) : t(row.off ? 'live.gone' : r.final ? 'live.dnf' : 'live.driving'), li); });
       btn(el('div', 'btns', null, c), t('live.back'), () => { close(); api.live.back(); }, true);
     },
-    // the room before a race; again: only redraw it when it is open
-    lobby(again = false) {
-      if (again && view !== 'lobby') return;
-      const L = api.live, room = L.room, v = room && room.view, c = card(), h = el('h2', null, null, c); view = 'lobby'; el('span', null, t('live.room'), h); btn(h, '✕', () => { close(); L.leave(); });
-      if (!v) { el('div', 'note', t('live.connecting'), c); return; }
-      const me = v.players.find((p) => p.id === room.you) || {}, on = v.players.filter((p) => !p.off).length;
-      const top = el('div', 'btns', null, c); el('div', 'code', room.code, top); const note = el('div', 'note', t(room.open ? 'live.codeNote' : 'live.reconnect'), c); btn(top, t('live.invite'), shareTo(c, note, L.share, 'live.copied'), on < 2);
-      const ol = el('ol', null, null, c);
-      for (const p of v.players) { const li = el('li', p === me ? 'me' : null, null, ol), dot = el('span', 'dot', null, li); dot.style.background = `#${STYLE.body[p.style.body][1].toString(16).padStart(6, '0')}`; el('span', null, L.name(p) + (p === me ? ` (${t('live.you')})` : '') + (p.id === v.host ? ` · ${t('live.host')}` : ''), li); el('b', null, p.off ? t('live.away') : v.state === 'race' && p.in && p.time == null ? t('live.driving') : p.time != null ? fmtRace(p.time) : '', li); }
-      if (!G.name) { el('label', 'row', t('race.name'), c); const i = el('input', null, null, c); i.maxLength = NAME_MAX; i.placeholder = t('race.namePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('race.name')); i.addEventListener('change', () => { G.name = cleanName(i.value); G.save(); api.onStyle(); }); }   // told on leaving the field: the room's answer redraws the card
-      if (room.isHost) { el('label', 'row', t('race.track'), c); seg(c, api.tracks(), v.track, (id) => room.say({ t: 'track', id })); } else el('label', 'row', `${t('race.track')}: ${(api.tracks().find(([id]) => id === v.track) || [, ''])[1]}`, c);
-      const b = el('div', 'btns', null, c);
-      if (v.state === 'race') el('div', 'note', t('live.wait'), c);
-      else if (room.isHost) { const go = btn(b, t('race.start'), () => { go.disabled = true; room.say({ t: 'go' }); }, true); go.disabled = on < 2; if (on < 2) el('div', 'note', t('live.alone'), c); }
-      else el('div', 'note', t('live.hostStarts', { n: L.name(v.players.find((p) => p.id === v.host) || {}) }), c);
-    },
     get lobbyOpen() { return view === 'lobby' && ui.sheetOpen; }, get resultOpen() { return view === 'live' && ui.sheetOpen; },
     // the championship: the player's times and medals on every track, the common table of everybody
-    championship() {
-      const C = api.champ, S = C.standing(), c = card(), h = el('h2', null, null, c), title = Object.fromEntries(api.tracks()); view = 'champ'; el('span', null, t('champ.title'), h); btn(h, '✕', close);
+    championship(cls = api.garage.cls) {
+      const C = api.champ, S = C.standing(cls), c = card(), title = Object.fromEntries(api.tracks()); view = 'champ'; head(c, 'champ');
       el('div', 'place', t('champ.total', { n: S.total }), c); el('div', 'money', `🥇 ${S.medals.gold}  🥈 ${S.medals.silver}  🥉 ${S.medals.bronze}`, c);
+      seg(c, CLASSES.map((_, i) => [i, clsName(i)]), cls, (i) => ui.championship(i));
       const g = el('div', 'champ', null, c);
       for (const r of S.rows) {
         el('i', null, r.medal ? MEDAL[r.medal] : '▫️', g); const m = el('div', null, title[r.id], g);
         el('small', null, [r.time ? fmtRace(r.time) : t('champ.none'), r.next ? `${MEDAL[r.next.medal]} ${t('champ.under', { s: fmtRace(r.next.time) })}` : ''].filter(Boolean).join(' · '), m);
-        el('b', null, String(r.points), g); btn(g, t('champ.go'), () => { close(); C.race(r.id); });
+        el('b', null, String(r.points), g); const go = btn(g, cls > G.owned ? '🔒' : t('champ.go'), () => { G.cls = cls; G.save(); close(); C.race(r.id); }); go.disabled = cls > G.owned;
       }
       el('div', 'note', t('champ.how'), c);
       if (!C.server) return;
@@ -116,46 +132,46 @@ export function createRaceUi(api) {
         box.textContent = ''; if (!data) { el('div', 'note', t('live.connecting'), box); return; }
         seg(box, [['all', t('champ.all')], ...api.tracks()], which, (id) => { which = id; draw(); });
         const rows = which === 'all' ? data.all : data.tracks[which] || [], ol = el('ol', null, null, box); if (!rows.length) el('div', 'note', t('champ.empty'), box);
-        rows.forEach((r, i) => { const me = r.id === C.id, li = el('li', me ? 'me' : null, null, ol); el('span', null, String(i + 1), li); el('span', null, r.name, li); const b = el('b', null, which === 'all' ? String(r.total) : fmtRace(r.time), li); if (which !== 'all' && !me) btn(b, t('champ.chase'), async () => { const q = await C.ghost(which, r.id).catch(() => null); if (q) { close(); api.startChallenge(q); } }); });
+        rows.forEach((r, i) => { const me = r.id === C.id, li = el('li', me ? 'me' : null, null, ol); el('span', null, String(i + 1), li); el('span', null, r.name, li); const b = el('b', null, which === 'all' ? String(r.total) : fmtRace(r.time), li); if (which !== 'all' && !me) btn(b, t('champ.chase'), async () => { const q = await C.ghost(which, cls, r.id).catch(() => null); if (q) { close(); api.startChallenge(q); } }); });
       };
-      const load = () => C.table().then((d) => { data = d; draw(); }).catch(() => { box.textContent = ''; el('div', 'note', t('live.end.net'), box); });
-      if (C.on) btn(foot, t('champ.leave'), async () => { await C.forget().catch(() => null); ui.championship(); });
-      else { note.textContent = t('champ.joinNote'); if (!G.name) nameField(note); btn(foot, t('champ.join'), async () => { if (!G.name) { note.firstChild.textContent = t('champ.needName'); return; } const r = await C.join(); if (r.ok) ui.championship(); else note.textContent = t('champ.refused'); }, true); }
+      const load = () => C.table(cls).then((d) => { data = d; draw(); }).catch(() => { box.textContent = ''; el('div', 'note', t('live.end.net'), box); });
+      if (C.on) btn(foot, t('champ.leave'), async () => { await C.forget().catch(() => null); ui.championship(cls); });
+      else { note.textContent = t('champ.joinNote'); if (!G.name) nameField(note); btn(foot, t('champ.join'), async () => { if (!G.name) { note.firstChild.textContent = t('champ.needName'); return; } const r = await C.join(); if (r.ok) ui.championship(cls); else note.textContent = t('champ.refused'); }, true); }
       draw(); load();
     },
-    openMenu(why = null) {
-      const c = card(), h = el('h2', null, null, c); view = 'menu'; el('span', null, t('race.title'), h); btn(h, '✕', close);
-      const st = api.champ.standing(); btn(el('div', 'btns', null, c), `🏆 ${t('champ.title')} · ${st.total}`, () => ui.championship());
-      if (api.live.on) {
-        el('label', 'row', t('live.title'), c); const j = el('div', 'join', null, c); btn(j, t('live.create'), () => api.live.open(null), true);
-        const i = el('input', null, null, j); i.placeholder = t('live.codePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('live.codePh')); i.setAttribute('autocapitalize', 'characters'); const go = btn(j, t('live.join'), () => { const k = api.live.parse(i.value); if (k) api.live.open(k); }); go.disabled = true; i.addEventListener('input', () => { go.disabled = !api.live.parse(i.value); });
-        el('label', 'row', t('live.solo'), c);
-      }
+    // three pages under one head: alone against the game, with friends, the championship
+    openMenu(why = null) { if (why) { room.friends(why); return; } ui.solo(); },
+    solo() {
+      const c = card(); view = 'menu'; head(c, 'solo');
       el('label', 'row', t('race.track'), c); seg(c, api.tracks(), api.track(), api.setTrack);
-      el('label', 'row', t('race.rivals'), c); seg(c, ['easy', 'normal', 'hard'].map((k) => [k, t('race.' + k)]), api.difficulty(), api.setDifficulty);
-      el('label', 'row', t('race.name'), c); nameField(c);
-      const b = el('div', 'btns', null, c); btn(b, t('race.start'), () => { close(); api.start(); }, true);
-      el('label', 'row', t('race.paste'), c); const i = el('input', null, null, c); i.placeholder = t('race.pastePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('race.paste')); const out = el('div', 'btns', null, c);
+      classRow(c, ui.solo); el('label', 'row', t('race.rivals'), c); seg(c, ['easy', 'normal', 'hard'].map((k) => [k, t('race.' + k)]), api.difficulty(), api.setDifficulty);
+      const d = el('details', null, null, c); el('summary', null, t('race.more'), d); const two = el('div', 'two', null, d), a = el('div', null, null, two), b = el('div', null, null, two);
+      el('label', 'row', t('race.name'), a); nameField(a); el('label', 'row', t('cls.help'), b); seg(b, [[true, t('cls.on')], [false, t('cls.off')]], api.help(), api.setHelp);
+      el('label', 'row', t('race.paste'), d); const i = el('input', null, null, d); i.placeholder = t('race.pastePh'); i.autocomplete = 'off'; i.setAttribute('aria-label', t('race.paste')); const out = el('div', 'btns', null, d);
       i.addEventListener('input', () => { out.textContent = ''; if (!i.value.trim()) return; const g = api.challenge(i.value); if (g) btn(out, t('race.accept', { n: g.name || '?', s: fmtRace(g.time) }), () => { close(); api.startChallenge(g); }, true); else el('div', 'note', t('race.badLink'), out); });
-      el('div', 'note', t('race.how'), c); if (why) el('div', 'note', t('live.end.' + why), c.insertBefore(el('div'), h.nextSibling)).style.color = '#ff9f7a';
+      const f = el('div', 'foot', null, c); el('div', 'note', t('race.how'), f); btn(f, t('race.start'), () => { close(); api.start(); }, true);
     },
+    openFriends: (why) => room.friends(why), lobby: (again) => room.lobby(again), emote: (from, i) => room.emote(from, i), missionResult: (r, stats, best) => room.missionResult(r, stats, best),
     openGarage() { panel.classList.add('on'); drawGarage(); api.onGarage(true); },
-    closeGarage() { panel.classList.remove('on'); api.onGarage(false); },
+    closeGarage() { panel.classList.remove('on'); if (seen != null) { seen = null; api.look(null); } api.onGarage(false); },
     get garageOpen() { return panel.classList.contains('on'); }, get sheetOpen() { return sheet.classList.contains('on'); },
     close() { close(); if (ui.garageOpen) ui.closeGarage(); },
     // the line on the title screen when the page was opened from a challenge link
     banner(parent, before) {
-      const b = el('div', 'rc-ban'); parent.insertBefore(b, before); const txt = el('span', null, '', b), go = btn(b, '', () => { const k = api.live.code, g = api.pending(); if (k) { api.live.open(k); draw(); } else if (g) api.startChallenge(g); });
-      const draw = () => { const g = api.pending(), k = api.live.code; b.classList.toggle('on', !!(g || k)); if (k) { txt.textContent = t('live.invited', { c: k }); go.textContent = t('live.join'); } else if (g) { txt.textContent = t('race.invite', { n: g.name || '?', tr: (api.tracks().find(([id]) => id === g.track) || [, ''])[1], s: fmtRace(g.time) }); go.textContent = t('race.take'); } };
+      const b = el('div', 'rc-ban'); parent.insertBefore(b, before); const txt = el('span', null, '', b), go = btn(b, '', () => { const k = api.live.code, g = api.pending(); if (api.live.town) { api.live.openTown(api.live.town); draw(); } else if (k) { api.live.open(k); draw(); } else if (g) api.startChallenge(g); });
+      const draw = () => { const g = api.pending(), k = api.live.code, w = api.live.town; b.classList.toggle('on', !!(g || k || w)); if (w) { txt.textContent = t('town.invited'); go.textContent = t('live.join'); } else if (k) { txt.textContent = t('live.invited', { c: k }); go.textContent = t('live.join'); } else if (g) { txt.textContent = t('race.invite', { n: g.name || '?', tr: (api.tracks().find(([id]) => id === g.track) || [, ''])[1], s: fmtRace(g.time) }); go.textContent = t('race.take'); } };
       addEventListener('tuktuk-lang', draw); draw(); return draw;
     },
   };
   function drawGarage() {
     const keep = panel.querySelector('.body') ? panel.querySelector('.body').scrollTop : 0; panel.textContent = '';
-    const h = el('header', null, null, panel); el('span', null, t('garage.title'), h); el('span', null, `${G.wallet} €`, h); btn(h, '✕', () => ui.closeGarage());
+    const h = el('header', null, null, panel); el('span', null, t('garage.title'), h); el('span', null, `💰 ${G.wallet} €`, h); btn(h, '✕', () => ui.closeGarage());
     const b = el('div', 'body', null, panel);
-    el('h3', null, t('garage.name'), b); nameField(b);
+    el('div', 'note', t('garage.earn'), b).style.margin = '2px 0 4px'; carRow(b); if (seen != null) { b.scrollTop = keep; return; }   // paint and parts come after the purchase
+    classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
+    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
     for (const k of STYLE_KEYS) {
+      if (k === 'car' || fixed.includes(k)) continue;   // the sleigh has none of these, the tour tuk-tuk wears its own paint
       el('h3', null, t('garage.' + k), b); const colours = STYLE[k].every((o) => o.length > 1 || o[0] === 'none');
       const box = el('div', colours ? 'sw' : 'seg', null, b);
       STYLE[k].forEach((o, i) => {
@@ -170,7 +186,7 @@ export function createRaceUi(api) {
       const q = btn(u, p == null ? t('garage.max') : euro(p), () => { if (G.buy(k)) { api.onStyle(); drawGarage(); } }, true); q.disabled = p == null || p > G.wallet;
       el('small', null, t(`garage.up.${k}.d`), u);
     }
-    el('h3', null, t('garage.earn'), b); b.scrollTop = keep;
+    b.scrollTop = keep;
   }
   addEventListener('tuktuk-lang', () => { posKey = ''; if (ui.garageOpen) drawGarage(); });
   return ui;

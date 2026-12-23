@@ -14,8 +14,8 @@ export const COMFORT = {
   cooldown: 1.5,                         // s between two events of one kind
   softStop: 2.5, softStopWindow: 5,      // m/s², s: gentle braking before a stop earns a bonus
   calmEvery: 30,                         // s without events -> +1 mood
-  fastDownGrade: 0.04, fastDownSpeed: 35 / 3.6, // on a descent steeper than this, faster than this (terrain; the
-                                                // motor never goes above 30 downhill, so it takes nitro or a crest)
+  fastDownGrade: 0.04, fastDownSpeed: 65 / 3.6, // on a descent steeper than this, faster than this (terrain; the
+                                                // motor gives 60 on a tour, so it takes nitro)
 };
 export const MOOD_DELTA = {
   brake: -6, emergency: -12, turn: -5, danger: -10,

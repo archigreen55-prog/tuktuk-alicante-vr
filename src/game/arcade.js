@@ -10,7 +10,7 @@ export const RUSH = {
   minSpeed: 60 / 3.6,                 // m/s: below this nothing is earned (the auto-throttle keeps it unless braking)
   tipEvery: 20,                       // m: a "fare" every 20 m of road
   tipBase: 1.0,                       // € per fare at speed factor 1 and combo 1
-  speedFactor: [[60, 1], [90, 1.6], [120, 2.5]],   // [km/h from, factor]
+  speedFactor: [[60, 1], [90, 1.6], [120, 2.5], [180, 3.5]],   // [km/h from, factor]
   gateExact: 3, gateGood: 8, gateMiss: 20,   // m from the gate's point at the closest approach: exact / good / ok
   gateNear: 60, gateFar: 50,                 // m: came within gateNear and left beyond gateFar without crossing = missed
   viaReach: 16, viaSkip: 70,                 // m: a via point counts when this close; within viaSkip of its gate the rest are dropped
@@ -144,7 +144,7 @@ export class Arcade {
       if (this.timeLeft <= 0) { this.timeLeft = 0; this.finish('timeout'); return; }
     }
     // --- stay-on-road: the clock and the stake pay for every second outside the street's corridor ---
-    if (this.stay) {
+    if (this.stay && !this.offroad) {
       const S = this.stay, o = this.off;
       if ((o.probe -= dt) <= 0) {
         o.probe = 0.06;

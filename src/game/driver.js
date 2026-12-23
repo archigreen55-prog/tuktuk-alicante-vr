@@ -1,14 +1,16 @@
-// The driver (0.19.0): a low-poly figure on the driver's seat, built from the same blocks as the tourists (src/game/tourists.js) in one
+// The driver (0.19.0): a figure on the driver's seat, built from the same parts as the tourists (src/game/figureKit.js) in one
 // SkinnedMesh with 8 bones (root, hips, spine, head, two upper arms, two forearms), posed by code every frame:
 //   hands on the bar: the fists are the handlebar's own gloves (they turn with the bar); the forearms and upper arms reach them with a
 //   two-bone IK, so steering shows in the arms;  corners and drifts: the body leans out, the head looks into the slide;
 //   nitro: pressed back into the seat;  events: cheer (fist up), nod, hit (thrown forward), shake (head), point (the guide's hand to a landmark);
 //   at rest: breathing.  In VR and in the cockpit view the body is hidden (the player sits there); the legs and the pedal stay the tuk-tuk's.
-// Two looks: 'racer' (Crazy Tuk) and 'taxi' (the real tour); ~500 triangles, one draw call.
+// Two looks: 'racer' (Crazy Tuk) and 'taxi' (the real tour); one draw call.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { torso, pelvis, head, limb, hand } from './figureKit.js';
 
 export const LOOKS = {
+  santa: { skin: 0xf0b896, shirt: 0xc1121f, trousers: 0xb5121f, hair: 0xf7f5f0, hat: 'santa', hatColor: 0xc1121f, beard: true, longSleeves: true, belt: true },
   racer: { skin: 0xf1c27d, shirt: 0x1f6b45, vest: 0xf2c230, trousers: 0x3a4250, hair: 0x1a1a1a, hat: 'helmet', hatColor: 0xf8f8f2, longSleeves: true },
   taxi: { skin: 0xc68642, shirt: 0xf8f8f2, trousers: 0x3a4250, hair: 0x2b1d14, hat: 'cap', hatColor: 0x1d3557, glasses: true, moustache: true },
 };
@@ -41,24 +43,14 @@ function figure(look) {
     g.setAttribute('color', new THREE.BufferAttribute(c, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
     parts.push(g);
   };
-  const box = (w, h, d) => new THREE.BoxGeometry(w, h, d), cyl = (r0, r1, h, n = 7) => new THREE.CylinderGeometry(r1, r0, h, n);
-  add(box(0.34, 0.16, 0.22), look.trousers, B.hips, 0, 0, 0);                                 // pelvis
-  add(box(0.38, 0.5, 0.22), look.shirt, B.spine, 0, 0.25, -0.03);                             // torso
-  if (look.vest) add(box(0.4, 0.3, 0.24), look.vest, B.spine, 0, 0.23, -0.03);                // vest
-  add(cyl(0.05, 0.05, 0.08, 6), look.skin, B.head, 0, 0.02, 0);                               // neck
-  add(new THREE.IcosahedronGeometry(0.115, 1), look.skin, B.head, 0, 0.15, 0);               // head
-  add(new THREE.SphereGeometry(0.12, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2.2), look.hair, B.head, 0, 0.16, 0.012);
-  if (look.hat === 'cap') { add(cyl(0.12, 0.12, 0.07, 10), look.hatColor, B.head, 0, 0.26, 0); add(box(0.14, 0.015, 0.12), look.hatColor, B.head, 0, 0.235, -0.12); }
-  if (look.hat === 'helmet') { add(new THREE.SphereGeometry(0.135, 10, 6, 0, Math.PI * 2, 0, Math.PI / 1.9), look.hatColor, B.head, 0, 0.16, 0); add(box(0.24, 0.07, 0.03), 0x111111, B.head, 0, 0.13, -0.125); }
-  if (look.hat === 'sun') { add(cyl(0.2, 0.2, 0.015, 12), look.hatColor, B.head, 0, 0.25, 0); add(cyl(0.1, 0.12, 0.09, 10), look.hatColor, B.head, 0, 0.29, 0); }
-  if (look.glasses) add(box(0.2, 0.035, 0.03), 0x111111, B.head, 0, 0.17, -0.105);
-  if (look.moustache) add(box(0.09, 0.025, 0.03), look.hair, B.head, 0, 0.1, -0.105);
-  // arms hang down in the bind pose: the upper arm from the shoulder, the forearm from the elbow, a small hand at the wrist (inside the glove)
-  for (const [bArm, bFore] of [[B.lArm, B.lFore], [B.rArm, B.rFore]]) {
-    add(cyl(0.055, 0.048, UPPER), look.shirt, bArm, 0, -UPPER / 2, 0);
-    add(new THREE.SphereGeometry(0.05, 7, 5), look.shirt, bArm, 0, -UPPER, 0);
-    add(cyl(0.045, 0.04, FORE), look.longSleeves ? look.shirt : look.skin, bFore, 0, -FORE / 2, 0);
-    add(box(0.07, 0.08, 0.05), look.skin, bFore, 0, -FORE - 0.03, 0);
+  const put = (list, bone, x = 0, y = 0, z = 0) => { for (const [g, color] of list) add(g, color, bone, x, y, z); };
+  put(pelvis(look.trousers), B.hips);
+  put(torso(look), B.spine, 0, 0, -0.03);
+  put(head(look), B.head, 0, 0.15, 0);
+  // arms hang down in the bind pose: the upper arm from the shoulder, the forearm from the elbow, a hand at the wrist (inside the glove)
+  for (const [bArm, bFore, side] of [[B.lArm, B.lFore, -1], [B.rArm, B.rFore, 1]]) {
+    put(look.longSleeves ? limb(0.056, 0.047, UPPER, look.shirt) : limb(0.056, 0.046, UPPER, look.shirt, look.skin, 0.6), bArm);
+    put(limb(0.046, 0.035, FORE, look.longSleeves ? look.shirt : look.skin), bFore); put(hand(look.skin, side), bFore, 0, -FORE, 0);
   }
   return mergeGeometries(parts);
 }
@@ -78,7 +70,7 @@ export class Driver {
   // vehicle: the tuk-tuk group; handlebar: createHandlebar()'s result (gloves ride on it)
   constructor(vehicle, handlebar) {
     this.vehicle = vehicle; this.bar = handlebar;
-    this.mat = new THREE.MeshLambertMaterial({ vertexColors: true });
+    this.mat = new THREE.MeshPhongMaterial({ vertexColors: true, specular: 0x2a2a2a, shininess: 30 });
     this.mesh = null; this.b = null; this.look = null;
     this.bodyVisible = true;       // false in VR / the cockpit view
     this.ride = { lat: 0, lon: 0, kmh: 0, slip: 0, nitro: false }; this.latS = 0; this.lonS = 0; this.slipS = 0; this.nitroS = 0;
@@ -88,7 +80,10 @@ export class Driver {
     this.sc = { S: new THREE.Vector3(), d: new THREE.Vector3(), h: new THREE.Vector3(), E: new THREE.Vector3(), T: new THREE.Vector3(), u: new THREE.Vector3(), q: new THREE.Quaternion(), qp: new THREE.Quaternion() };   // scratch of reach()
     this.setLook('taxi');   // the taxi driver until a Crazy Tuk run starts (main.js switches the looks)
   }
+  // costume: a look that replaces every other one (Santa in his sleigh)
+  setCostume(name) { this.costume = name; this.setLook(this.asked || 'taxi'); }
   setLook(name) {
+    this.asked = name; name = this.costume || name;
     if (this.look === name) return;
     this.look = name;
     if (this.mesh) { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); this.mesh.skeleton.dispose(); }

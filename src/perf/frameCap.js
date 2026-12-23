@@ -1,4 +1,4 @@
-// Frame limiter for the phone (a 120 Hz screen would double the work and the heat for nothing).
+// Frame limiter for the phone (60 unless autoRes.js finds that a fast screen can be served).
 // Called with the requestAnimationFrame timestamp before anything else in the frame: false = skip this
 // frame (nothing is updated, so the next frame simply sees a longer dt). Exact on 60 and 120 Hz screens;
 // not used in VR. fps <= 0: no limit.
@@ -6,6 +6,7 @@ export class FrameCap {
   constructor(fps) {
     this.setFps(fps);
     this.vsync = 16.7;   // ms between requestAnimationFrame calls (smoothed)
+    this.raw = []; this.hz = 60;   // the refresh rate: from the shortest intervals, a busy phone skips many
     this.prev = 0;
     this.next = 0;
   }
@@ -13,7 +14,7 @@ export class FrameCap {
   allow(now) {
     if (this.prev) {
       const d = now - this.prev;
-      if (d > 3 && d < 40) this.vsync += (d - this.vsync) * 0.05;
+      if (d > 3 && d < 40) { this.vsync += (d - this.vsync) * 0.05; this.raw.push(d); if (this.raw.length >= 120) { this.hz = 1000 / this.raw.sort((a, b) => a - b)[24]; this.raw = []; } }
     }
     this.prev = now;
     if (!this.interval) return true;

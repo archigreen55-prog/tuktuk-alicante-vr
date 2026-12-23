@@ -28,21 +28,22 @@ export function createDiagUI(opts) {
   // (kept short: on a phone the minimap of the desktop HUD starts ~200 px from the top)
   const right = opts.side === 'right';
   const SAFE_R = 'max(8px, env(safe-area-inset-right))';
-  const topRow = h('div', `position:fixed;${right ? `right:calc(${SAFE_R} + 164px)` : `left:calc(8px + ${SAFE_L})`};top:8px;display:flex;gap:6px;pointer-events:auto`, null, root);
+  const topRow = h('div', `position:fixed;${right ? `right:${SAFE_R};top:62px` : `left:calc(8px + ${SAFE_L});top:8px`};display:flex;gap:6px;pointer-events:auto`, null, root);
   const toggle = h('button', `${BTN_GHOST};padding:6px 10px;min-height:32px`, 'FPS', topRow);
   const diagBtn = h('button', `${BTN};padding:6px 10px;min-height:32px;display:none`, t('diag.title'), topRow);
   const benchBtn = opts.onBench ? h('button', `${BTN_GHOST};padding:6px 10px;min-height:32px;display:none`, t('diag.bench'), topRow) : null;
-  const widget = h('div', `position:fixed;${right ? `right:${SAFE_R};top:62px` : `left:calc(8px + ${SAFE_L});top:46px`};width:288px;padding:6px 8px;border-radius:10px;background:rgba(16,22,28,.82);color:#fff;pointer-events:none;display:none`, null, root);
+  const widget = h('div', `position:fixed;${right ? `right:calc(${SAFE_R} + 96px);top:98px` : `left:calc(8px + ${SAFE_L});top:46px`};width:${right ? 236 : 288}px;padding:${right ? '3px 8px' : '6px 8px'};border-radius:10px;background:rgba(16,22,28,.82);color:#fff;pointer-events:none;display:none`, null, root);
   const l1 = h('div', 'font:700 15px ui-monospace,monospace', '', widget);
   const l2 = h('div', 'font:11px ui-monospace,monospace;color:#cfe3f5;margin-top:1px', '', widget);
   const l3 = h('div', 'font:10px ui-monospace,monospace;color:#9fb3c8;margin-top:1px', '', widget);
   const canvas = h('canvas', 'display:block;margin-top:4px;width:272px;height:34px;border-radius:4px;background:rgba(255,255,255,.06)', null, widget);
   canvas.width = 544; canvas.height = 68;
-  h('div', 'font:9px system-ui,sans-serif;color:#9fb3c8;margin-top:1px', '5 с — стовпчик, до 10 хв · лінії 60 і 30 FPS', widget);
+  if (right) { canvas.style.display = 'none'; for (const l of [l1, l2, l3]) { l.style.whiteSpace = 'nowrap'; l.style.overflow = 'hidden'; } l1.style.fontSize = '13px'; l2.style.fontSize = l3.style.fontSize = '9px'; }   // a phone: three short lines that end above the handbrake and the speed; the graph is in the report
+  else h('div', 'font:9px system-ui,sans-serif;color:#9fb3c8;margin-top:1px', '5 с — стовпчик, до 10 хв · лінії 60 і 30 FPS', widget);
 
   let shown = loadSetting('diagWidget.v2', !!opts.visible);
   const apply = () => {
-    widget.style.display = shown ? 'block' : 'none';
+    widget.style.display = shown && !right ? 'block' : 'none'; if (right && !shown) toggle.textContent = 'FPS';   // a phone: the number stands on the button itself, so nothing lies over the controls and the messages
     diagBtn.style.display = shown ? 'block' : 'none';
     if (benchBtn) benchBtn.style.display = shown ? 'block' : 'none';
   };
@@ -55,10 +56,11 @@ export function createDiagUI(opts) {
     if (!shown) return;
     const s = stats.snapshot();
     const hz = stats.refreshHz;
-    put(l1, 'l1', `${s.fps.toFixed(0)} FPS · ${s.avgMs.toFixed(1)} мс`);
+    put(l1, 'l1', `${s.fps.toFixed(0)} FPS · ${s.avgMs.toFixed(1)} мс${right && hz ? ` · ${hz.toFixed(0)} Гц` : ''}`);
+    if (right) { const k = `${s.fps.toFixed(0)} FPS`; if (toggle.textContent !== k) toggle.textContent = k; return; }
     l1.style.color = s.fps >= 55 ? '#8be28b' : s.fps >= 40 ? '#ffd166' : '#ff7a5c';
     put(l2, 'l2', `p95 ${s.p95.toFixed(0)} мс · 1 %: ${s.low1.toFixed(0)} FPS · макс ${s.worst.toFixed(0)} мс`);
-    put(l3, 'l3', `calls ${s.calls} · ${(s.tris / 1000).toFixed(0)}k · CPU ${s.cpuMs.toFixed(1)} мс${hz ? ` · екран ${hz.toFixed(0)} Гц` : ''}${opts.cap > 0 ? ` · ліміт ${opts.cap}` : ''}`);
+    put(l3, 'l3', `calls ${s.calls} · ${(s.tris / 1000).toFixed(0)}k · CPU ${s.cpuMs.toFixed(1)} мс${hz && !right ? ` · екран ${hz.toFixed(0)} Гц` : ''}${opts.cap > 0 ? ` · ліміт ${opts.cap}` : ''}`);
     const sig = stats.history.length + ':' + (stats.history.length ? stats.history[stats.history.length - 1].fps.toFixed(0) : '');
     if (sig === last.graph) return;   // the graph changes once per 5 s
     last.graph = sig;

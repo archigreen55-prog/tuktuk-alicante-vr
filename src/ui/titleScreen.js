@@ -8,11 +8,12 @@
 //        settingsDefs -> [{ label (key), options|check, get, set }], credit (html, the full credits), version, vrButton?, hasTour() }
 import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { t, getLang, setLang, LANGS } from '../i18n.js';
+import { fillSettingsPanel } from './settingsPanel.js';
 import { fillHelpTables } from './help.js';
 
 const CSS = /* css */ `
 #overlay.ts { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; background: #10161c; user-select: none; }
-#overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.jpg) center / cover no-repeat; transition: opacity .8s; }
+#overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.jpg) center 70% / cover no-repeat; transition: opacity .8s; }
 #overlay.ts.live { background: transparent; } #overlay.ts.live .ts-bg { opacity: 0; }
 #overlay.ts .ts-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 24, .45) 0%, rgba(10, 16, 24, .12) 40%, rgba(10, 16, 24, .55) 100%); }
 #overlay.ts .ts-top { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; align-items: center; padding: 10px 14px 0; font-size: 12px; z-index: 1; }
@@ -49,6 +50,8 @@ const CSS = /* css */ `
 #overlay.ts .ts-mid-btn small { display: block; font: 500 12px/1.2 system-ui, sans-serif; color: #d6e2ee; margin-top: 2px; }
 #overlay.ts .ts-mid-btn:disabled { opacity: .45; cursor: default; }
 #overlay.ts .ts-best { margin-top: 4px; padding: 6px 16px; border-radius: 20px; background: rgba(10, 14, 20, .72); font: 700 14px/1.3 system-ui, sans-serif; color: #ffd166; text-align: center; }
+#overlay.ts .ts-under { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 4px; } #overlay.ts .ts-under .ts-best { margin: 0; }
+#overlay.ts .ts-friends { min-height: 44px; padding: 8px 20px; border: 0; border-radius: 22px; background: #58d68d; color: #10261a; font: 800 16px system-ui, sans-serif; cursor: pointer; touch-action: manipulation; box-shadow: 0 3px 0 #2f9a5f; } #overlay.ts .ts-friends.second { background: rgba(16, 22, 28, .75); color: #fff; box-shadow: inset 0 0 0 2px #58d68d; } #overlay.ts .ts-friends:disabled { opacity: .45; }
 #overlay.ts .ts-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 4px 14px 9px; font-size: 12px; color: #e3edf7; text-shadow: 0 1px 3px #000; z-index: 1; }
 #overlay.ts .ts-credits { line-height: 1.3; } #overlay.ts .ts-credits button { color: #ffd166; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-shadow: inherit; }
 #overlay.ts .ts-small { display: flex; gap: 14px; align-items: center; white-space: nowrap; }
@@ -62,9 +65,6 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-drawer .card { margin: 8px; width: min(96vw, 820px); box-sizing: border-box; padding: 10px 16px 14px; border-radius: 14px; background: rgba(15, 30, 45, .97); }
 #overlay.ts .ts-drawer h2 { margin: 0 0 8px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
 #overlay.ts .ts-drawer h2 button { font: 700 14px system-ui, sans-serif; min-height: 40px; padding: 6px 16px; border-radius: 10px; border: 0; background: #ffd166; color: #222; cursor: pointer; touch-action: manipulation; }
-#overlay.ts .ts-rows { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; }
-#overlay.ts .ts-rows label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 14px; min-height: 36px; }
-#overlay.ts .ts-rows select { font-size: 14px; padding: 5px 4px; max-width: 56%; } #overlay.ts .ts-rows input[type=checkbox] { width: 20px; height: 20px; }
 #overlay.ts .ts-help { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
 #overlay.ts .ts-help h3 { margin: 8px 0 2px; font-size: 15px; color: #cfe3f5; }
 #overlay.ts .ts-help table { border-collapse: collapse; font-size: 12.5px; width: 100%; }
@@ -72,6 +72,16 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-creditsFull { font-size: 13px; line-height: 1.5; color: #cfe3f5; } #overlay.ts .ts-creditsFull a { color: #ffd166; }
 #overlay.ts.garage .ts-mid, #overlay.ts.garage .ts-top, #overlay.ts.garage .ts-bottom, #overlay.ts.garage .ts-shade { display: none; }
 @media (orientation: landscape) and (max-width: 700px) { #overlay.ts .ts-side { width: 138px; } #overlay.ts .ts-big { width: 200px; } }
+/* a phone on its side: the logo on one line, everything above the bottom bar */
+@media (orientation: landscape) and (max-height: 480px) {
+  #overlay.ts .ts-mid { padding: 30px 14px 38px; gap: 6px; } #overlay.ts .ts-name { font-size: 38px; } #overlay.ts .ts-sub { margin-top: 2px; font-size: 16px; } #overlay.ts .ts-tag { margin-top: 3px; font-size: 13px; }
+  #overlay.ts .ts-menu { gap: 5px; } #overlay.ts .ts-side { gap: 8px; } #overlay.ts .ts-big { min-height: 88px; padding: 6px 14px; } #overlay.ts .ts-under { flex-wrap: nowrap; margin-top: 2px; } #overlay.ts .ts-under > * { white-space: nowrap; }
+  #overlay.ts .ts-bottom { align-items: center; padding: 0 14px 2px; } #overlay.ts .ts-credits { white-space: nowrap; }
+}
+@media (orientation: landscape) and (max-height: 350px) {
+  #overlay.ts .ts-top { padding-top: 6px; } #overlay.ts .ts-mid { padding: 6px 14px 34px; gap: 4px; } #overlay.ts .ts-tag { display: none; } #overlay.ts .ts-name { font-size: 34px; } #overlay.ts .ts-mid-btn { min-height: 46px; padding: 4px 12px; } #overlay.ts .ts-side { gap: 6px; } #overlay.ts .ts-big { min-height: 76px; font-size: 24px; }
+  #overlay.ts .ts-best { padding: 5px 12px; font-size: 13px; }
+}
 @media (orientation: portrait) { #overlay.ts .ts-main { order: -1; } }
 /* PC and tablets: everything a notch larger */
 @media (min-width: 1000px) and (min-height: 600px) {
@@ -94,7 +104,7 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
   #overlay.ts .ts-best { width: 100%; box-sizing: border-box; padding: 10px 16px; font-size: 15px; }
   #overlay.ts .ts-rotate { display: block; margin-top: auto; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 2px dashed rgba(255, 255, 255, .7); border-radius: 16px; background: rgba(16, 22, 28, .45); font: 700 15px/1.3 system-ui, sans-serif; color: #fff; text-align: center; text-shadow: 0 1px 4px #000; }
   #overlay.ts .ts-bottom { align-items: flex-start; } #overlay.ts .ts-credits { max-width: 62%; } #overlay.ts .ts-small { flex-direction: column; align-items: flex-end; gap: 2px; white-space: normal; }
-  #overlay.ts .ts-rows, #overlay.ts .ts-help { grid-template-columns: 1fr; }
+  #overlay.ts .ts-help { grid-template-columns: 1fr; }
 }
 `;
 
@@ -141,7 +151,9 @@ export function createTitleScreen({ root, api, isPhone }) {
   tourBtn.addEventListener('click', (e) => api.play('tour', e));
   const freeBtn = el('button', 'ts-mid-btn', null, side); freeBtn.id = 'freeBtn'; const freeTxt = el('span', null, '', freeBtn); const freeSub = el('small', null, '', freeBtn);
   freeBtn.addEventListener('click', (e) => api.play('free', e));
-  const best = el('div', 'ts-best', '', menu); best.id = 'best';
+  const under = el('div', 'ts-under', null, menu), friends = el('button', 'ts-friends', '', under); friends.id = 'friendsBtn'; friends.addEventListener('click', () => api.openFriends());
+  const town = el('button', 'ts-friends', ''); town.id = 'townBtn'; under.insertBefore(town, friends); friends.classList.add('second'); town.addEventListener('click', () => api.openTown());
+  const best = el('div', 'ts-best', '', under); best.id = 'best';
   const rotate = el('div', 'ts-rotate', '', menu);
   // bottom bar: the short credits (the full list in a drawer), Settings, Help, the VR button
   const bottom = el('div', 'ts-bottom', null, root);
@@ -151,37 +163,29 @@ export function createTitleScreen({ root, api, isPhone }) {
   const helpBtn = el('button', null, '', small); helpBtn.id = 'helpBtn'; helpBtn.addEventListener('click', () => openDrawer(help));
   // drawers
   const drawer = () => { const d = el('div', 'ts-drawer', null, root); const card = el('div', 'card', null, d); const h = el('h2', null, null, card); const title = el('span', null, '', h); const close = el('button', null, '✕', h); close.addEventListener('click', () => closeDrawers()); d.addEventListener('click', (e) => { if (e.target === d) closeDrawers(); }); return { d, card, title }; };
-  const S = drawer(); const settings = S.d; const setTitle = S.title; const rows = el('div', 'ts-rows', null, S.card);
+  const S = drawer(); const settings = S.d; const setTitle = S.title; const rows = el('div', null, null, S.card);
   const H = drawer(); const help = H.d; const helpTitle = H.title; const helpBody = el('div', 'ts-help', null, H.card);
   const C = drawer(); const creditsDrawer = C.d; const creditsTitle = C.title; const creditsFull = el('div', 'ts-creditsFull', null, C.card);
   function openDrawer(d) { closeDrawers(); d.classList.add('open'); if (d === settings) fillSettings(); if (d === creditsDrawer) creditsFull.innerHTML = api.credit || ''; }
   function closeDrawers() { for (const d of [settings, help, creditsDrawer]) d.classList.remove('open'); }
-  // the settings rows: the same shape as the phone menu's (label = a dictionary key; options may be a function of the language)
-  const fillOptions = (input, d) => { input.textContent = ''; for (const [v, text, dis] of typeof d.options === 'function' ? d.options() : d.options) { const o = new Option(text, v); o.disabled = !!dis; input.add(o); } };
-  const tourDef = { label: 'set.tour', options: () => (api.tours ? api.tours() : []), get: () => (api.tour ? api.tour() : ''), set: (v) => { api.setTour(v); refreshBest(); } };
-  function fillSettings() {
-    rows.textContent = '';
-    const defs = [...(api.hasTour && api.hasTour() && api.tours && api.tours().length > 1 ? [tourDef] : []), ...(api.settingsDefs || [])];
-    for (const d of defs) {
-      const label = el('label', null, null, rows); label.append(t(d.label));
-      if (d.check) { const input = el('input', null, null, label); input.type = 'checkbox'; input.checked = !!d.get(); input.addEventListener('change', () => d.set(input.checked)); }
-      else { const input = el('select', null, null, label); fillOptions(input, d); input.value = String(d.get()); input.addEventListener('change', () => { if (d.set(isNaN(+input.value) ? input.value : +input.value) === 'refill') { fillOptions(input, d); input.value = String(d.get()); } }); }
-    }
-  }
+  const tourDef = { label: 'set.tour', group: 'game', options: () => (api.tours ? api.tours() : []), get: () => (api.tour ? api.tour() : ''), set: (v) => { api.setTour(v); refreshBest(); } };
+  function fillSettings() { fillSettingsPanel(rows, [...(api.hasTour && api.hasTour() && api.tours && api.tours().length > 1 ? [tourDef] : []), ...(api.settingsDefs || [])]); }
   function fillHelp() { fillHelpTables(helpBody, isPhone); }
   function fillPickers() {
     if (api.vrButton && api.vrButton.parentNode !== small) small.prepend(api.vrButton);   // the three.js VR button (it exists after the renderer)
     const lv = api.levels(); levelSel.textContent = ''; for (const [id, nm, dis] of levelOptions(lv, api.level())) { const o = new Option(nm, id); o.disabled = !!dis; levelSel.add(o); } levelSel.value = api.level() || '';
     levelTxt.textContent = (lv.find(([id]) => id === levelSel.value) || [, ''])[1];
-    const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = !has; level.style.display = has ? '' : 'none';
+    const has = api.hasTour ? api.hasTour() : true; tourBtn.disabled = !has; big.disabled = !has; raceBtn.disabled = town.disabled = friends.disabled = !has; level.style.display = has ? '' : 'none';
   }
-  function refreshBest() { best.textContent = api.best ? api.best() : ''; }
+  const garageLine = () => { garSub.textContent = t('title.garageSub', { v: `${api.wallet ? api.wallet() : 0} €` }); };
+  function refreshBest() { best.textContent = api.best ? api.best() : ''; garageLine(); }
   function relabel() {
     name.textContent = t('title.crazy'); sub.textContent = t('title.sub'); tag.textContent = t('title.tag');
     bigTxt.textContent = '🛺 ' + t('title.crazy'); bigSub.textContent = t('title.crazySub');
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
-    raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garSub.textContent = t('title.garageSub');
+    raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garageLine();
     freeTxt.textContent = '🌴 ' + t('title.free'); freeSub.textContent = t('title.freeSub');
+    town.textContent = '🌍 ' + t('town.title'); friends.textContent = '👥 ' + t('title.friends');
     rotate.textContent = t('title.rotate');
     setBtn.textContent = t('title.settings'); helpBtn.textContent = t('title.help');
     setTitle.textContent = t('title.settings').replace(' ⚙', ''); helpTitle.textContent = t('ph.help'); creditsTitle.textContent = t('title.creditsTitle');
@@ -223,7 +227,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   return {
     setProgress, ready, show, refresh: () => { fillPickers(); refreshBest(); }, relabel,
     openHelp: () => { show(true); openDrawer(help); },
-    menuEl: menu, setGarage: (on) => root.classList.toggle('garage', !!on),
+    menuEl: menu, setGarage: (on) => { root.classList.toggle('garage', !!on); garageLine(); },
     setLive: (live) => root.classList.toggle('live', !!live),
     get isOpen() { return ui.open; }, get state() { return ui.state; },
     set onOpen(f) { ui.onOpen = f; }, set onClose(f) { ui.onClose = f; }, set onLang(f) { ui.onLang = f; },

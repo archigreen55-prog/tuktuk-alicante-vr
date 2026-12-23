@@ -389,7 +389,7 @@ const inRect = (p, m = 0) => p[0] >= RECT.minX - m && p[0] <= RECT.maxX + m && p
 // one within 0.8 m of the centre line (a median row the game has no median for) is dropped.
 const DRIVE_K = new Set(['primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary', 'tertiary_link', 'residential', 'unclassified', 'living_street', 'service', 'busway']);
 const treeStats = { moved: 0, dropped: 0 };
-function offCarriageway(p) {
+function overRoad(p) {   // the road it stands on deepest, or null
   let best = null;
   for (const r of roads) {
     if (!DRIVE_K.has(r.k)) continue;
@@ -402,14 +402,18 @@ function offCarriageway(p) {
         if (((p[0] - cx) * best.nx + (p[1] - cz) * best.nz) < 0) { best.nx = -best.nx; best.nz = -best.nz; } }   // the normal points to the tree's side
     }
   }
+  return best;
+}
+function offCarriageway(p) {
+  const best = overRoad(p);
   if (!best) return p;
   if (best.dist < 0.8) { treeStats.dropped++; return null; }
   const d = best.r.w / 2 + 1.5, moved = [best.cx + best.nx * d, best.cz + best.nz * d];
-  if (inAnyBuilding(moved)) { treeStats.dropped++; return null; }
+  if (inAnyBuilding(moved) || overRoad(moved)) { treeStats.dropped++; return null; }
   treeStats.moved++; return moved;
 }
 const palms = treePts.filter((p) => inRect(p) && !inMount(p) && !inAnyBuilding(p)).map(offCarriageway).filter(Boolean);
-console.log(`trees: ${palms.length} kept; moved off a road ${treeStats.moved}, dropped (median or into a building) ${treeStats.dropped}`);
+console.log(`trees: ${palms.length} kept; moved off a road ${treeStats.moved}, dropped (median, into a building or onto a parallel road) ${treeStats.dropped}`);
 
 // ---------- sea from natural=coastline ----------
 let sea = null, seaSource = 'manual', seaNote = '';

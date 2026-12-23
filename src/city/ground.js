@@ -17,9 +17,11 @@ const COL = {
   high: new THREE.Color(0xc4b48c),
 };
 
+export const groundColor = (c, y, slope) => c.copy(COL.low).lerp(COL.scrub, THREE.MathUtils.smoothstep(y, 6, 30)).lerp(COL.high, THREE.MathUtils.smoothstep(y, 60, 150)).lerp(COL.rock, THREE.MathUtils.smoothstep(slope, 0.35, 0.8));
+
 // terrain: Terrain (src/city/terrain.js). Returns { group, heightAt(x, z) (height of the ground MESH, NaN outside), stats }
 // options.mask (from buildFootprintMask): the ground is not drawn where the flat layers lie
-export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1.4, far = 900, mask = null } = {}) {
+export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1.4, far = 900, mask = null, bed = null } = {}) {
   const t0 = performance.now();
   const x0 = terrain.x0, z0 = terrain.z0, x1 = terrain.x1, z1 = terrain.z1;
   const N = GRID, sx = (x1 - x0) / (N - 1), sz = (z1 - z0) / (N - 1);
@@ -72,9 +74,7 @@ export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1
       const [gx, gz] = terrain.gradient(x, z);
       const nx = -gx, ny = 1, nz = -gz, l = Math.hypot(nx, ny, nz);
       nor[v * 3] = nx / l; nor[v * 3 + 1] = ny / l; nor[v * 3 + 2] = nz / l;
-      const slope = Math.hypot(gx, gz);
-      tmp.copy(COL.low).lerp(COL.scrub, THREE.MathUtils.smoothstep(y, 6, 30)).lerp(COL.high, THREE.MathUtils.smoothstep(y, 60, 150));
-      tmp.lerp(COL.rock, THREE.MathUtils.smoothstep(slope, 0.35, 0.8));
+      groundColor(tmp, y, Math.hypot(gx, gz));
       const j = 0.97 + 0.06 * rand(Math.round(x * 3 + z * 7));
       col[v * 3] = tmp.r * j; col[v * 3 + 1] = tmp.g * j; col[v * 3 + 2] = tmp.b * j;
     }
@@ -86,34 +86,35 @@ export function buildGround(terrain, { chunks = 4, maxError = 0.55, farError = 1
     mesh.matrixAutoUpdate = false;
     group.add(mesh);
   }
-  group.add(buildSkirt(terrain, mat));
+  group.add(buildSkirt(terrain, mat, bed));
   const heightAt = triangleLookup(buckets);
   return { group, heightAt, stats: { groundTris: tris, groundChunks: buckets.size, fineTris: fine.triangles.length / 3, coarseTris: coarse.triangles.length / 3, groundMs: Math.round(performance.now() - t0) } };
 }
 
 // Flat quads from the grid edge outwards, at the edge heights (the sea side is 0 anyway)
-function buildSkirt(terrain, mat) {
+function buildSkirt(terrain, mat, bed) {
   const x0 = terrain.x0, z0 = terrain.z0, x1 = terrain.x1, z1 = terrain.z1;
   const pos = [], col = [];
   const c = COL.low;
   const STEP = 40;
+  const height = (x, z) => { const y = terrain.height(x, z); return bed != null && y < -0.2 ? bed : y; };   // bed: the ground under the sea, where the water lies below 0
   const quad = (ax, az, bx, bz, cx, cz, dx, dz, ya, yb) => { // a-b along the edge, c-d outside (same heights)
     pos.push(ax, ya, az, bx, yb, bz, cx, yb, cz, ax, ya, az, cx, yb, cz, dx, ya, dz);
     for (let k = 0; k < 6; k++) col.push(c.r, c.g, c.b);
   };
   for (let x = x0; x < x1 - 0.01; x += STEP) {
     const xb = Math.min(x1, x + STEP);
-    quad(x, z0, xb, z0, xb, z0 - SKIRT, x, z0 - SKIRT, terrain.height(x, z0), terrain.height(xb, z0)); // north
-    quad(xb, z1, x, z1, x, z1 + SKIRT, xb, z1 + SKIRT, terrain.height(xb, z1), terrain.height(x, z1)); // south
+    quad(x, z0, xb, z0, xb, z0 - SKIRT, x, z0 - SKIRT, height(x, z0), height(xb, z0)); // north
+    quad(xb, z1, x, z1, x, z1 + SKIRT, xb, z1 + SKIRT, height(xb, z1), height(x, z1)); // south
   }
   for (let z = z0; z < z1 - 0.01; z += STEP) {
     const zb = Math.min(z1, z + STEP);
-    quad(x0, zb, x0, z, x0 - SKIRT, z, x0 - SKIRT, zb, terrain.height(x0, zb), terrain.height(x0, z)); // west
-    quad(x1, z, x1, zb, x1 + SKIRT, zb, x1 + SKIRT, z, terrain.height(x1, z), terrain.height(x1, zb)); // east
+    quad(x0, zb, x0, z, x0 - SKIRT, z, x0 - SKIRT, zb, height(x0, zb), height(x0, z)); // west
+    quad(x1, z, x1, zb, x1 + SKIRT, zb, x1 + SKIRT, z, height(x1, z), height(x1, zb)); // east
   }
   // corners
   for (const [cx, cz, ox, oz] of [[x0, z0, -1, -1], [x1, z0, 1, -1], [x1, z1, 1, 1], [x0, z1, -1, 1]]) {
-    const y = terrain.height(cx, cz);
+    const y = height(cx, cz);
     const p = [[cx, cz], [cx + ox * SKIRT, cz], [cx + ox * SKIRT, cz + oz * SKIRT], [cx, cz + oz * SKIRT]];
     const order = ox * oz > 0 ? [0, 1, 2, 0, 2, 3] : [0, 2, 1, 0, 3, 2];
     for (const k of order) { pos.push(p[k][0], y, p[k][1]); col.push(c.r, c.g, c.b); }

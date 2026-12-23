@@ -11,3 +11,10 @@
 - «Ретро-звуки Crazy Tuk»: згенеровано кодом (tools/make-retro-sounds.mjs), CC0, tools/make-retro-sounds.mjs
 - «Sole de Julio»: музика автора проєкту, зроблена в Suno (безкоштовний тариф); ТЕСТОВА, до релізу буде замінена
 - «Rumba de la Carrera»: музика автора проєкту, зроблена в Suno (безкоштовний тариф); ТЕСТОВА, до релізу буде замінена
+- «Freesound #177754»: kyles, CC0, https://freesound.org/s/177754/
+- «Freesound #614627»: johnnydekk, CC0, https://freesound.org/s/614627/
+- «Freesound #381275 (фрагмент 1: 1.74–2.34 с)»: spets880, CC0, https://freesound.org/s/381275/
+- «Freesound #859265 (фрагмент 1: 3.24–4.24 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/
+- «Freesound #859265 (фрагмент 2: 0.24–1.24 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/
+- «Freesound #859265 (фрагмент 3: 3.59–4.59 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/
+- «Cheer 1 short (фрагмент 1: 0–1.5 с)»: jayfrosting, CC0, https://freesound.org/s/333405/

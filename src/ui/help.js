@@ -19,6 +19,8 @@ export const HELP = {
       ['N', 'minimap on / off'],
       ['Esc', 'main menu'],
       ['Right mouse button', 'look around'],
+      ['X', 'free ride: out of the tuk-tuk, back in, or call it to you'],
+      ['On foot', 'W A S D walk, Shift run, Space jump; hold Space: the jetpack, Q down, Shift turbo; drag the mouse to look'],
     ]],
     quest: ['Quest 3 (play seated)', [
       ['Both grips', '"hands on the bar": hold the grips, steer by turning your hands'],
@@ -45,6 +47,7 @@ export const HELP = {
       ['📯 · ⟲', 'horn · back onto the road'],
       ['≡ · 🗺 · 📷 · ⛶', 'pause menu · map · camera · full screen'],
       ['Drag the view', 'look around (it returns forward by itself)'],
+      ['🚶 Get out', 'free ride: walk with the left stick; hold ▲ to fly with the jetpack, ▼ to land'],
     ]],
   },
   uk: {
@@ -65,6 +68,8 @@ export const HELP = {
       ['N', 'мінікарта вкл / викл'],
       ['Esc', 'головне меню'],
       ['Права кнопка миші', 'озирнутися'],
+      ['X', 'вільна їзда: вийти з тук-тука, сісти назад або покликати його'],
+      ['Пішки', 'W A S D — іти, Shift — бігти, Пробіл — стрибок; тримай Пробіл — летючий ранець, Q — вниз, Shift — турбо; тягни мишею — озирнутися'],
     ]],
     quest: ['Quest 3 (грати сидячи)', [
       ['Обидва grip', '«руки на кермі»: тримати ручки, кермо — поворотом рук'],
@@ -91,6 +96,7 @@ export const HELP = {
       ['📯 · ⟲', 'гудок · назад на дорогу'],
       ['≡ · 🗺 · 📷 · ⛶', 'меню паузи · карта · камера · повний екран'],
       ['Тягни погляд', 'озирнутися (сам повертається вперед)'],
+      ['🚶 Вийти', 'вільна їзда: ходи лівим стіком; тримай ▲ — летиш на ранці, ▼ — сідаєш'],
     ]],
   },
 };

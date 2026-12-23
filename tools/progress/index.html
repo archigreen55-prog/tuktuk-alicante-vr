@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Карта перенесених будинків</title>
+<meta name="claude:search" content="A zoomable city map in Ukrainian that shows which houses are already redrawn for a driving game, which are partly done and which still wait. Drag, zoom and tap a house to see its name and state. White page, turquoise sea, coral houses. Also known as a progress map or tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14191b);--ink:light-dark(#182024,#f1f4f3);--soft:light-dark(#5a666b,#a9b5b8);--land:light-dark(#f3f1ec,#1d2427);--road:light-dark(#fff,#2f393d);--sea:light-dark(#3fb6c6,#125965);--park:light-dark(#cfe3bd,#26392a);--todo:light-dark(#c3c8c9,#4d595e);--part:light-dark(#ffb08f,#a85a3c);--typ:light-dark(#e6d3a3,#6b6040);--done:light-dark(#ea3f1c,#ff6a43);--line:light-dark(#dfe3e3,#334044)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+header,main{max-width:1240px;margin:auto;padding:22px 16px 14px}
+h1{font-weight:800;font-size:clamp(30px,6vw,50px);line-height:1.05;margin:0 0 14px;text-wrap:balance}h2{font-size:22px;line-height:1.2;margin:28px 0 8px}
+p{margin:0 0 10px;max-width:68ch}
+#bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--todo);margin:0 0 10px}#bar i{display:block}#b2{background:var(--done);min-width:4px}#b1{background:var(--part);min-width:4px}#b3{background:var(--typ)}
+#key{display:flex;flex-wrap:wrap;gap:4px 22px;padding:0;margin:0;list-style:none}#key li::before{content:"";display:inline-block;width:13px;height:13px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-1px}
+#map{position:relative;height:min(62vh,680px);background:var(--land);overflow:hidden}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#zoom{position:absolute;right:12px;top:12px;display:grid;gap:8px}
+button{font:600 16px Rubik,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer}button:focus-visible{outline:3px solid var(--done);outline-offset:2px}
+#info{position:absolute;left:12px;right:12px;bottom:12px;max-width:420px;background:var(--bg);border-radius:12px;padding:10px 14px;box-shadow:0 2px 12px #0004}#info b{display:block}#info span{color:var(--soft)}
+#list{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}small{font-size:14px;color:var(--soft)}
+</style></head><body>
+<header><h1 id="h">Рахую будинки…</h1><div id="bar"><i id="b2"></i><i id="b1"></i><i id="b3"></i></div>
+<ul id="key"><li style="--c:var(--done)" id="k2">перенесено</li><li style="--c:var(--part)" id="k1">частково</li><li style="--c:var(--typ)" id="k3">типовий</li><li style="--c:var(--todo)" id="k0">ще ні</li></ul></header>
+<div id="map"><canvas id="c" aria-label="Карта міста"></canvas><div id="zoom"><button id="in" aria-label="Ближче">+</button><button id="out" aria-label="Далі">−</button><button id="all">Усе</button></div><div id="info" role="status"><b>Торкнись будинку</b><span>Побачиш його назву, вулицю і чи він уже готовий.</span></div></div>
+<main><h2>Уже перенесено</h2><ul id="list"></ul>
+<h2>Що означають кольори</h2><p><b>Перенесено:</b> будинок змодельовано за справжніми фото. Боки, яких на фото не видно, спрощені. Вежі ратуші й базиліки та клуатр собору на карті окремі, тому рахуються окремо.</p><p><b>Частково:</b> за фото взято колір стін, балкони й маркізи, а вікна типові. Два такі будинки біля ратуші чекають на фото.</p><p><b>Типовий:</b> це не портрет справжнього будинку. Місце й висота справжні, а вигляд узято від типу, звичного для Аліканте: старе місто, 1920-ті, багатоповерхівки 60–70-х або новобудова. Тип підібрано за районом і висотою, бо року побудови карта не знає.</p><p><b>Ще ні:</b> місце й висота справжні, з карти OpenStreetMap, а фасад придумала гра.</p>
+<p id="ph"></p><small id="d"></small><br><small>Контури будинків: © OpenStreetMap contributors, ODbL.</small></main>
+<script>
+{
+const $=(i)=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),col={};let D=null,S=.2,X=0,Y=0,pick=-1,W=0,H=0,q=0;
+const probe=document.createElement('i');probe.hidden=true;document.body.append(probe);
+const theme=()=>{for(const n of ['land','road','sea','park','todo','typ','part','done','ink','bg']){probe.style.color=`var(--${n})`;col[n]=getComputedStyle(probe).color}ask()};
+const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw()})};
+const poly=(p,o=0)=>{g.beginPath();for(let i=o;i<p.length;i+=2)g.lineTo(p[i]*S+X,p[i+1]*S+Y)};
+const seen=(h)=>h.x1*S+X>0&&h.x0*S+X<W&&h.y1*S+Y>0&&h.y0*S+Y<H;
+function draw(){const r=Math.min(2,devicePixelRatio||1);g.setTransform(r,0,0,r,0,0);g.fillStyle=col.land;g.fillRect(0,0,W,H);if(!D)return;
+ g.fillStyle=col.park;for(const p of D.parks){poly(p);g.fill()}g.fillStyle=col.sea;poly(D.sea);g.fill();
+ g.strokeStyle=col.road;g.lineCap=g.lineJoin='round';for(const p of D.roads){g.lineWidth=Math.max(.6,p[0]*2*S);poly(p,1);g.stroke()}
+ for(const s of [0,3,1,2]){g.fillStyle=col[['todo','part','done','typ'][s]];for(const h of D.houses)if(h.s===s&&seen(h)){poly(h.p);g.closePath();g.fill();if(s&&s<3&&S<.5){g.strokeStyle=g.fillStyle;g.lineWidth=2;g.stroke()}else if(S>.7){g.strokeStyle=col.land;g.lineWidth=1;g.stroke()}}}
+ if(pick>=0){poly(D.houses[pick].p);g.closePath();g.strokeStyle=col.ink;g.lineWidth=3;g.stroke()}
+ g.textAlign='center';g.textBaseline='middle';if(S>.55)for(const h of D.houses)if(h.k&&seen(h)){const x=(h.x0+h.x1)/2*S+X,y=(h.y0+h.y1)/2*S+Y;g.fillStyle=col.ink;g.beginPath();g.arc(x,y,11,0,7);g.fill();g.fillStyle=col.bg;g.font='600 13px Rubik,sans-serif';g.fillText(h.k,x,y+1)}}
+const size=()=>{const b=c.getBoundingClientRect(),r=Math.min(2,devicePixelRatio||1);if(W)X+=(b.width-W)/2,Y+=(b.height-H)/2;W=b.width;H=b.height;c.width=W*r;c.height=H*r;ask()};
+const look=(x,y,s)=>{S=s;X=W/2-x*s;Y=H/2-y*s;ask()},zoom=(k,x=W/2,y=H/2)=>{const n=Math.max(.06,Math.min(8,S*k));k=n/S;X=x-(x-X)*k;Y=y-(y-Y)*k;S=n;ask()};
+const state=['Ще не перенесено','Перенесено частково','Перенесено','Типовий вигляд, не справжній'];
+const show=(i)=>{pick=i;const h=D.houses[i];$('info').firstElementChild.textContent=h.n||h.a||'Будинок';$('info').lastElementChild.textContent=[state[h.s]+(h.t?`: ${h.t}`:''),h.n?h.a:'',h.k?`потрібне фото, номер ${h.k}`:''].filter(Boolean).join(' · ');ask()};
+const inside=(p,x,y)=>{let r=false;for(let i=0,j=p.length-2;i<p.length;j=i,i+=2)if(p[i+1]>y!==p[j+1]>y&&x<(p[j]-p[i])*(y-p[i+1])/(p[j+1]-p[i+1])+p[i])r=!r;return r};
+const P=new Map();let moved=0;
+c.onpointerdown=(e)=>{c.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.offsetX,e.offsetY]);if(P.size===1)moved=0};
+c.onpointermove=(e)=>{const a=P.get(e.pointerId);if(!a)return;const b=[e.offsetX,e.offsetY],o=[...P].find(([k])=>k!==e.pointerId);moved+=Math.hypot(b[0]-a[0],b[1]-a[1]);if(o){const m=o[1];zoom(Math.hypot(b[0]-m[0],b[1]-m[1])/Math.max(1,Math.hypot(a[0]-m[0],a[1]-m[1])),m[0],m[1])}else{X+=b[0]-a[0];Y+=b[1]-a[1];ask()}P.set(e.pointerId,b)};
+c.onpointerup=(e)=>{P.delete(e.pointerId);if(moved<8&&D){const x=(e.offsetX-X)/S,y=(e.offsetY-Y)/S,i=D.houses.findIndex((h)=>inside(h.p,x,y));if(i>=0)show(i)}};c.onpointercancel=(e)=>P.delete(e.pointerId);
+c.addEventListener('wheel',(e)=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.offsetX,e.offsetY)},{passive:false});
+const whole=()=>look(-100,-300,Math.min(W/4300,H/4300)*1.25);$('in').onclick=()=>zoom(1.6);$('out').onclick=()=>zoom(1/1.6);$('all').onclick=whole;
+new ResizeObserver(size).observe($('map'));new MutationObserver(theme).observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);size();theme();
+fetch('progress.json').then((r)=>r.json()).then((d)=>{for(const h of d.houses){h.x0=h.y0=1e9;h.x1=h.y1=-1e9;for(let i=0;i<h.p.length;i+=2){h.x0=Math.min(h.x0,h.p[i]);h.x1=Math.max(h.x1,h.p[i]);h.y0=Math.min(h.y0,h.p[i+1]);h.y1=Math.max(h.y1,h.p[i+1])}}D=d;
+ const n=[0,0,0,0];let ph=0;for(const h of d.houses){n[h.s]++;if(h.k)ph++}const all=d.houses.length,f=(v)=>v.toLocaleString('uk');$('h').textContent=`Перенесено ${f(n[2])} з ${f(all)} будинків`;$('b2').style.width=n[2]/all*100+'%';$('b1').style.width=n[1]/all*100+'%';$('b3').style.width=n[3]/all*100+'%';$('k3').textContent=`типовий ${f(n[3])}`;$('k2').textContent=`перенесено ${f(n[2])}`;$('k1').textContent=`частково ${f(n[1])}`;$('k0').textContent=`ще ні ${f(n[0])}`;
+ $('ph').textContent=ph?`Номери на карті, коли наблизити: ${ph} будинків навколо ратуші, для яких потрібне твоє фото.`:'';$('d').textContent='Оновлено '+d.date.split('-').reverse().join('.');
+ d.houses.forEach((h,i)=>{if(h.s!==2)return;const l=document.createElement('li'),b=document.createElement('button');b.textContent=h.n||h.a;b.onclick=()=>{look((h.x0+h.x1)/2,(h.y0+h.y1)/2,1.6);show(i);$('map').scrollIntoView({block:'center'})};l.append(b);$('list').append(l)});
+ look(500,60,Math.max(.32,W/2600));}).catch(()=>{$('h').textContent='Карта не завантажилась, онови сторінку'});
+}
+</script></body></html>

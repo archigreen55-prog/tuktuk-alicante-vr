@@ -7,6 +7,7 @@ export const CONTACT = {
   bounce: 0.35,            // share of the closing speed given back
   inertia: 1.15,           // m² (per unit of mass): less = the knocks spin more
   maxSpin: 5,              // rad/s from one knock
+  maxClosing: 16,          // m/s: a harder knock than this counts as this (a turbo at 250 km/h must not throw anybody over the houses)
   nitroRam: 1.4,           // × what the other one gets from a tuk-tuk on nitro (which itself takes 1 / this)
   // tipping: a knock of dv m/s sideways starts it at gain × dv rad/s; up to `crit` the weight pulls the tuk-tuk back, further it falls
   crit: 0.75, weight: 19, damp: 1.6, fall: 7, flat: 1.45,
@@ -32,7 +33,7 @@ export function knock(a, b, c, { aNitro = false, bNitro = false } = {}) {
   const K = CONTACT, rax = c.px - a.x, raz = c.pz - a.z, rbx = c.px - b.x, rbz = c.pz - b.z;
   const vn = (a.vx + a.w * raz - b.vx - b.w * rbz) * c.nx + (a.vz - a.w * rax - b.vz + b.w * rbx) * c.nz;
   if (vn >= 0) return null;
-  const ca = raz * c.nx - rax * c.nz, cb = rbz * c.nx - rbx * c.nz, j = -(1 + K.bounce) * vn / (2 + (ca * ca + cb * cb) / K.inertia);
+  const ca = raz * c.nx - rax * c.nz, cb = rbz * c.nx - rbx * c.nz, j = -(1 + K.bounce) * Math.max(-K.maxClosing, vn) / (2 + (ca * ca + cb * cb) / K.inertia);
   const ram = aNitro === bNitro ? 1 : aNitro ? 1 / K.nitroRam : K.nitroRam, spin = (v) => Math.max(-K.maxSpin, Math.min(K.maxSpin, v));
   return { closing: -vn, a: { vx: c.nx * j * ram, vz: c.nz * j * ram, w: spin(j * ram * ca / K.inertia) }, b: { vx: -c.nx * j / ram, vz: -c.nz * j / ram, w: spin(-j / ram * cb / K.inertia) } };
 }
