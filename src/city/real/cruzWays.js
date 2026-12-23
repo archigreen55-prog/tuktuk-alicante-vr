@@ -4,9 +4,10 @@
 import { levelLanes } from './cruzLevel.js';
 
 // p: the way from end to end; x: the points where another lane crosses, e: the ends: level for so many metres on each side; near: the steps go on to a wall that stands so many
-// metres farther than half of the stairs; own: from metre to metre cruzPostcard.js puts the plants; bare: no low wall on that side (0 left, 1 right)
+// metres farther than half of the stairs; own: from metre to metre cruzPostcard.js puts the plants; bare: no low wall on that side (0 left, 1 right);
+// hill: [metre, height]: the lane by the photo where the height map, too coarse for it, has the steep part a few metres lower down
 export const STAIRS = [
-  { n: 'Carrer de Sant Rafael', x: { 2: 2, 5: 2.2 }, e: [1.1, 3], near: 2.4, own: [43, 63], p: [[305.7, -163.4], [311, -181.9], [314.9, -197.7], [318.7, -210], [321.8, -215.9], [324.7, -221.7], [336.2, -235.5], [352.6, -255.6]] },   // the map has the last stretch as a lane; the photo shows steps there too
+  { n: 'Carrer de Sant Rafael', x: { 2: 2, 5: 2.2 }, e: [1.1, 3], near: 2.4, own: [43, 63], hill: [[66, 33.7], [75.5, 35.3], [87, 41.2], [96, 43.7]], p: [[305.7, -163.4], [311, -181.9], [314.9, -197.7], [318.7, -210], [321.8, -215.9], [324.7, -221.7], [336.2, -235.5], [352.6, -255.6]] },   // the map has the last stretch as a lane; the photo shows steps there too
   { n: 'Carrer de Sant Antoni', x: {}, e: [2.4, 3.2], bare: 1, p: [[339.7, -252.6], [341.1, -253.4], [349.1, -258.6], [352.6, -255.6]] },
   { n: 'Carrer de Sant Isidor', x: { 1: 2.6, 2: 0.9 }, e: [0.8, 0.5], p: [[315.3, -226.6], [324.7, -221.7], [339.6, -216.8], [342.2, -216.3]] },
   { n: 'Carrer del Degà Martí', x: {}, e: [1.7, 1.7], p: [[276, -222.1], [281.5, -211.1]] },
@@ -19,15 +20,15 @@ export const STAIRS = [
 export const SQUARE = { y: 44.7, ring: [[278.9, -222.7], [299.2, -232.3], [298, -226], [295.6, -222.4], [281.3, -215.9]] };
 // the garden beside the top of Carrer de Sant Rafael: a wall of rubble holds it over the stairs. wall: its foot from the white house uphill, with the height of its
 // top (by eye after the photo); ring: the garden as far as the wall of the upper lane
-export const GARDEN = { wall: [[335.4, -235.4, 42.1], [336.5, -237.9, 42.1], [338.1, -240.4, 42.4], [340.7, -244.1, 43.1], [343.4, -247.7, 44.1], [345.2, -250.1, 44.8], [348.2, -254.2, 46.1], [342.6, -250.9, 46.4]], ring: [[335.4, -235.4], [336.5, -237.9], [338.1, -240.4], [340.7, -244.1], [343.4, -247.7], [345.2, -250.1], [348.2, -254.2], [342.6, -250.9], [335.3, -247], [330.4, -242.4], [332, -240.2]] };
+export const GARDEN = { wall: [[335.4, -235.4, 41.2], [336.5, -237.9, 41.3], [338.1, -240.4, 41.7], [340.7, -244.1, 42.7], [343.4, -247.7, 43.9], [345.2, -250.1, 44.7], [348.2, -254.2, 46.1], [342.6, -250.9, 46.4]], ring: [[335.4, -235.4], [336.5, -237.9], [338.1, -240.4], [340.7, -244.1], [343.4, -247.7], [345.2, -250.1], [348.2, -254.2], [342.6, -250.9], [335.3, -247], [330.4, -242.4], [332, -240.2]] };
 export const SQUARE_STEPS = { n: 4, d: 0.36 };   // between the square and its lane
 const CORE = 2.4, NEAR = 1.3, FAR = 8, RISE = 0.165, TREADS = [0.34, 0.31, 0.28], GROUP = 5, STEP = 0.25, BOX = 0.4;   // m: half of the stairs; a wall that near ends them; paving goes on to a wall this far; the rise of a step and its depth, the best first; steps in a row before a landing; sampling
 const pairs = (f) => Array.from({ length: f.length / 2 }, (_, i) => [f[i * 2], f[i * 2 + 1]]), lerp = (a, b, t) => a + (b - a) * t, smooth = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
 export const inRing = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > z) !== (p[j][1] > z) && x < ((p[j][0] - p[i][0]) * (z - p[i][1])) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
 
 class Flight {
-  constructor({ n, x, e, p, near = NEAR, own = null, bare = -1 }, old, segs) {
-    this.n = n; this.own = own; this.bare = bare; this.p = p; this.s = [0]; for (let i = 1; i < p.length; i++) this.s.push(this.s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); this.L = this.s[p.length - 1];
+  constructor({ n, x, e, p, near = NEAR, own = null, bare = -1, hill = null }, old, segs) {
+    this.n = n; this.own = own; this.bare = bare; this.hill = hill; this.p = p; this.s = [0]; for (let i = 1; i < p.length; i++) this.s.push(this.s[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); this.L = this.s[p.length - 1];
     this.N = Math.ceil(this.L / STEP); this.side = [[], []];   // the width to the left and to the right, sample by sample: { d, wall }
     for (let i = 0; i <= this.N; i++) { const q = this.at(this.L * i / this.N); for (const k of [0, 1]) { const sg = k ? 1 : -1, d = cast(segs, q.x, q.z, q.nx * sg, q.nz * sg, FAR); this.side[k].push(d < CORE + near ? { d, wall: true, far: d } : { d: CORE, wall: false, far: d }); } }
     // from crossing to crossing: whole steps between the two heights, laid where the hill climbs
@@ -42,7 +43,7 @@ class Flight {
     return { x: lerp(a[0], b[0], t), z: lerp(a[1], b[1], t), dx: dx / m, dz: dz / m, nx: -dz / m, nz: dx / m };
   }
   lay(s0, e0, s1, e1, old) {
-    const H = (s) => { const q = this.at(s); return old(q.x, q.z); }, y0 = H(s0), y1 = H(s1), n = Math.round(Math.abs(y1 - y0) / RISE), l = s1 - s0, up = Math.sign(y1 - y0); if (!n) { this.knots.push([s1, y1]); return; }
+    const K = this.hill, H = (s) => { if (K) for (let i = 1; i < K.length; i++) if (s >= K[i - 1][0] && s <= K[i][0]) return lerp(K[i - 1][1], K[i][1], (s - K[i - 1][0]) / (K[i][0] - K[i - 1][0])); const q = this.at(s); return old(q.x, q.z); }, y0 = H(s0), y1 = H(s1), n = Math.round(Math.abs(y1 - y0) / RISE), l = s1 - s0, up = Math.sign(y1 - y0); if (!n) { this.knots.push([s1, y1]); return; }
     const m = Math.ceil(l / STEP), h = Array.from({ length: m + 1 }, (_, i) => (H(s0 + l * i / m) - y0) * up), lo = h.slice(), hi = h.slice(); for (let i = 1; i <= m; i++) lo[i] = Math.max(lo[i], lo[i - 1]); for (let i = m - 1; i >= 0; i--) hi[i] = Math.min(hi[i], hi[i + 1]);   // the hill without its dips
     const rise = Math.abs(y1 - y0) / n, find = (y) => { let i = 0; while (i < m && (lo[i] + hi[i]) / 2 < y) i++; return s0 + l * i / m; }, a = s0 + e0, b = s1 - e1;
     // a few steps, a landing, a few steps: the longest landings with which the stairs still keep to the hill

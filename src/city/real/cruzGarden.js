@@ -26,7 +26,7 @@ export function drawGarden({ bin }) {
     B.far.quad('rubble', [[a.x, y0, a.z], [b.x, y1, b.z], [b.x, b.top, b.z], [a.x, a.top, a.z]], N, [s0, y0 / 2, s1, y1 / 2, s1, b.top / 2, s0, a.top / 2], STONE);
     B.far.quad('rubble', [[a.x, a.top, a.z], [b.x, b.top, b.z], [b.x - b.nx * 0.35, b.top, b.z - b.nz * 0.35], [a.x - a.nx * 0.35, a.top, a.z - a.nz * 0.35]], Array(4).fill(UP), [s0, 0, s1, 0, s1, 0.18, s0, 0.18], CAP);
     const F = new Wall(B.k, { a: [a.x, a.z], b: [b.x, b.z] }, 0), r = rand(i * 7 + 2), h = 0.35 + r * r * 0.9, t = (a.top + b.top) / 2;   // what hangs down over the edge
-    if (r > 0.25) F.image('cruz', -0.3, STEP + 0.3, t - h, t + 0.3, 0.07 + (i % 3) * 0.05, CRUZ.vine, LEAF);
+    if (r > 0.25) { const z = 0.07 + (i % 3) * 0.05; F.strip('cruz', -0.3, STEP + 0.3, t - h, z, t + 0.3, z, 0.8, 0.6, LEAF, CRUZ.vine); }
     if (Math.floor(i / 3) % 2 === 0) { const y = (q) => level(q) + 0.92, R = (q, o, d) => [q.x + q.nx * o, y(q) + d, q.z + q.nz * o]; B.k.quad('vertex', [R(a, 0.11, 0), R(b, 0.11, 0), R(b, 0.11, 0.05), R(a, 0.11, 0.05)], N, [0, 0, 1, 0, 1, 1, 0, 1], IRON); B.k.quad('vertex', [R(a, 0.11, 0.05), R(b, 0.11, 0.05), R(b, 0.02, 0.05), R(a, 0.02, 0.05)], Array(4).fill(UP), [0, 0, 1, 0, 1, 1, 0, 1], IRON); }
   }
   // shrubs of small leaves along the edge, an aloe here and there
@@ -36,7 +36,7 @@ export function drawGarden({ bin }) {
   const R = GARDEN.ring, far = bin(340, -245).far, tri = (a, b, c, n) => { if (n) { const m = (p, q) => [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2], [d, e, f] = [m(a, b), m(b, c), m(c, a)]; tri(a, d, f, n - 1); tri(d, b, e, n - 1); tri(f, e, c, n - 1); tri(d, e, f, n - 1); return; } const Q = [a, b, c].map(([x, z]) => [x, W.earth(x, z).y + 0.03, z]); far.quad('vertex', [...Q, Q[2]], Array(4).fill(UP), [0, 0, 1, 0, 1, 1, 1, 1], EARTHS[Math.floor(rand(a[0] * 7 + b[1]) * 4)]); };
   for (const t of THREE.ShapeUtils.triangulateShape(R.map(([x, z]) => new THREE.Vector2(x, z)), [])) tri(...t.map((i) => R[i]), 3);
 }
-const shrub = (k, x, z, y, r) => { const aloe = r < 0.07, h = aloe ? 0.7 : 0.75 + r * 0.55; cards(k, aloe ? 'agave' : r < 0.6 ? 'bush' : 'basil', x, z, y - h * 0.22, h * 0.72, h, r * 9); };
+const shrub = (k, x, z, y, r) => { const aloe = r < 0.07, h = aloe ? 0.7 : 0.75 + r * 0.55; cards(k, aloe ? 'agave' : r < 0.25 ? 'bush' : 'basil', x, z, y - h * 0.22, h * 0.72, h, r * 9); };
 // the bushes farther in, the palm and the tree. put(layer, x, z, turn, size, y): wideProps.js
 export function plantGarden({ put }) {
   const W = cruzWays(); if (!W) return; scatter(W, 1.05, (x, z, d, y, r) => { if (d > 2.2 && r < 0.9) put('bush', x, z, r * 6, 0.75 + r * 0.5, y - 0.15); });
