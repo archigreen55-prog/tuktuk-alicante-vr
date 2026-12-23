@@ -7,7 +7,7 @@ import { flat, out, rest, frame } from './corners.js';
 
 const BRU = 'way/22780079', CAR = 'way/53270808', MON = 'way/269125014', LAM = 'relation/21057400', SF15 = 'relation/21063191', MIG = 'way/265435393';
 export const BRUJAS_IDS = [BRU, CAR, MON, LAM, SF15, MIG];
-export const BRUJAS_FRONTS = { [BRU]: [[5, 4], [6, 5], [14, 13], [15, 14]], [CAR]: [[7, 6], [10, 9], [2, 1]], [MON]: [[0, 6], [1, 0]], [LAM]: [[16, 10], [0, 18], [18, 17]], [SF15]: [[5, 4]], [MIG]: [[4, 3], [5, 4]] };
+export const BRUJAS_FRONTS = { [BRU]: [[5, 4], [6, 5], [14, 13], [15, 14]], [CAR]: [[7, 6], [10, 9], [2, 1]], [MON]: [[0, 6], [1, 0]], [LAM]: [[16, 10], [0, 18], [18, 17]], [SF15]: [[5, 4], [2, 1]], [MIG]: [[4, 3], [5, 4]] };
 const IRON = col('#25282b'), DARK = col('#1b1c1e'), WHITE = col('#f6f2e8', 1.18), WOOD = col('#4a3222'), TILE = col('#a8694a', 1.1);
 const roofline = (k, b, base, y, c = col('#bfae94')) => k.polygon('stone', pairs(b.p), base + y, c);
 const door = (k, F, u, w, y1, c, rise = 0) => { const h = F.open(hole(u, w, 0, y1, rise, 0.35)); F.W.rect('wood', h.u0, h.u1, 0, y1 - (k.lite ? rise * 0.4 : 0), k.lite ? 0.03 : -0.33, c); return h; };
@@ -95,10 +95,13 @@ function lamaignere(k, b, base) {
 
 // ---------- San Fernando 15: orange, four bays with carved white surrounds, a glazed wooden eave ----------
 function fernando15(k, b, base) {
-  const OR = col('#e9ae5c', 1.12), CR = col('#f0e8d6', 1.16), ST = col('#d9c6a6', 1.1), o = { frame: col('#f3f1ea'), shutter: col('#e6dfcf'), leaves: null }, S = flat(k, b, base, 5, 4), L = S.L, F = new Front(S), us = spread(0.35, L - 0.35, 2.8), G = 4.6, ys = [[4.6, 2.9], [8.7, 2.7], [12.3, 2.2]], T = 15.4;
+  const OR = col('#e9ae5c', 1.12), CR = col('#f0e8d6', 1.16), ST = col('#d9c6a6', 1.1), o = { frame: col('#f3f1ea'), shutter: col('#e6dfcf'), leaves: null }, G = 4.6, ys = [[4.6, 2.9], [8.7, 2.7], [12.3, 2.2]], T = 15.4;
+  // the same face on the street and on the Explanada
+  for (const [i, j] of [[5, 4], [2, 1]]) { const S = flat(k, b, base, i, j), L = S.L, F = new Front(S), us = spread(0.35, L - 0.35, 2.8);
   us.forEach((u, q) => { if (q === 1) door(k, F, u, 1.7, 3.8, col('#5b3520'), 0.4); else shop(k, F, u, 1.9, 3.8, q); ys.forEach(([y, h], r) => { const g = F.window(u, 1.2, y + 0.05, y + h, { ...o, seed: q * 3 + r }); frame(S, g, 0.24, 0.08, CR, false); if (!k.lite) { S.art('crest', u, y + h + 0.42, 1.9, 0.6, 0.12, CR); if (r) for (const s of [-0.75, 0.75]) S.console(u + s, 0.24, y - 0.8, y - 0.2, 0.5, CR); } S.balcony(u - (r ? 1.0 : 1.25), u + (r ? 1.0 : 1.25), y, 0.7 - r * 0.05, CR, col('#4c4f52')); }); });
   F.lay(0, L, [[0, G, 'stone', ST], [G, T, 'vertex', OR]]); S.rect('stone', 0, L, -5, 0, 0, ST); for (const y of [G - 0.2, ys[1][0] - 0.12, ys[2][0] - 0.12]) S.box('trim', 0, L, y - 0.12, y + 0.08, 0, 0.12, CR); for (const u of [0.15, L - 0.15]) S.box('trim', u - 0.15, u + 0.15, G, T, 0, 0.08, CR); S.box('trim', 0, L, T - 0.35, T, 0, 0.18, CR); if (!k.lite) for (const u of spread(0, L, 0.8)) S.box('trim', u - 0.12, u + 0.12, T - 0.3, T, 0, 0.45, CR);
-  slab(S, -0.1, L + 0.1, T + 0.22, 1.2, 0.2, col('#5d4a3c'), 'wood'); S.strip('tile', 0, L, T + 0.24, 1.2, T + 1.2, -3.5, 0.97, 0.22, TILE); rest(k, b, base, [4], T, OR); roofline(k, b, base, T + 0.2);
+  slab(S, -0.1, L + 0.1, T + 0.22, 1.2, 0.2, col('#5d4a3c'), 'wood'); S.strip('tile', 0, L, T + 0.24, 1.2, T + 1.2, -3.5, 0.97, 0.22, TILE); }
+  rest(k, b, base, [4, 1], T, OR); roofline(k, b, base, T + 0.2);
 }
 
 // ---------- Miguel Soler 12: ochre with cream arched surrounds, fluted corner, a plain attic with orange awnings ----------
