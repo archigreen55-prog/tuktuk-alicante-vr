@@ -4,6 +4,8 @@
 
 **Перший запуск (робить власник, у своєму акаунті Cloudflare):** dash.cloudflare.com → Workers & Pages → Create application → GitHub → `tuktuk-alicante-vr`. Назва `crazy-tuk`, команда за замовчуванням `npx wrangler deploy`, далі Save and Deploy. Потім кожне злиття в `main` мало б оновлювати сервер саме, але так не сталося жодного разу: після злиття власник відкриває в Cloudflare `crazy-tuk` → Deployments і натискає **Retry build**.
 
+**Щоб сервер оновлювався сам (раз і назавжди, робить власник):** на комітах `main` немає жодної перевірки від застосунку Cloudflare (`gh api repos/<репозиторій>/commits/main/check-runs` показує лише `github-actions`), а під'єднаний репозиторій її має завжди. Отже, найімовірніше, Cloudflare не бачить репозиторію, лише його адресу. Лагодиться так: `crazy-tuk` → Settings → Builds → Connect, вибрати GitHub, `tuktuk-alicante-vr`, гілку `main`, команду `npx wrangler deploy`. Після цього кожне злиття в `main` саме оновить сервер, і **Retry build** більше не потрібен. Поки цього не зроблено, просити його після кожного випуску. Кроки з [документації Cloudflare](https://developers.cloudflare.com/workers/ci-cd/builds/) (23.12.2026).
+
 **Увімкнути в публічній грі:** адресу `wss://crazy-tuk.<акаунт>.workers.dev` записати в `data/races/index.json`, поле `live`. Поки воно порожнє, кнопок «Наживо» на github.io немає. Зараз (22.12.2026) це `wss://crazy-tuk.archigreen55.workers.dev`.
 
 **Ціна (22.12.2026, developers.cloudflare.com/durable-objects/platform/pricing):** безкоштовно 100 000 запитів і 13 000 ГБ·с на день; 20 вхідних повідомлень = 1 запит. Гонка 4 гравців на 3 хв ≈ 430 запитів, тобто близько 230 таких гонок на день. Понад ліміт кімнати перестають працювати до 00:00 UTC, грошей не знімають. Платний тариф від 5 $/міс.
