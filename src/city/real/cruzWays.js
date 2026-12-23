@@ -1,6 +1,7 @@
 // The stairs between the lanes of the Barrio de Santa Cruz (OpenStreetMap, highway=steps; data/city.json has only the level lanes): where they run, how wide
 // they are between the houses and how high every step lies. The ground takes these heights, so the man, the tuk-tuk, the houses and the pots all stand
 // on them. No three.js here: tools/test-cruz-walk.mjs climbs them in Node. cruzStairs.js draws them.
+import { levelLanes } from './cruzLevel.js';
 
 // p: the way from end to end; x: the points where another lane crosses, e: the ends: level for so many metres on each side; near: the steps go on to a wall that stands so many
 // metres farther than half of the stairs; own: from metre to metre cruzPostcard.js puts the plants; bare: no low wall on that side (0 left, 1 right)
@@ -93,10 +94,10 @@ export class CruzWays {
   square(x, z) { const { ring } = this.terrace; if (x < 277 || x > 301 || z < -235 || z > -215) return 0; if (inRing(ring, x, z)) return 1; const { a, u, n, l } = this.front, s = (x - a[0]) * u[0] + (z - a[1]) * u[1], d = (x - a[0]) * n[0] + (z - a[1]) * n[1], w = SQUARE_STEPS.n * SQUARE_STEPS.d; return s > -0.2 && s < l + 0.2 && d >= 0 && d < w ? 1 - d / w : 0; }
   // the earth of the garden: level with the top of its wall, then up with the hill; null outside
   garden(x, z) { return x < 330 || x > 349 || z < -255 || z > -235 || !inRing(GARDEN.ring, x, z) ? null : this.earth(x, z).y; }
-  earth(x, z) {   // d: metres to the wall
-    let d = 1e9, top = 0; const w = GARDEN.wall;
-    for (let i = 1; i < w.length; i++) { const [ax, az, ay] = w[i - 1], ex = w[i][0] - ax, ez = w[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez))), m = Math.hypot(x - ax - ex * t, z - az - ez * t); if (m < d) { d = m; top = lerp(ay, w[i][2], t); } }
-    return { d, y: Math.max(top - 0.12 + Math.min(0.5, 0.1 * d), Math.min(this.old(x, z), top - 0.12 + 0.12 * d + Math.max(0, d - 4) * 0.6)) };
+  earth(x, z) {   // d: metres to the wall. Every piece of the wall counts for the height, the near ones most: between two walls the earth slopes from one top to the other
+    let d = 1e9, sum = 0, k = 0; const w = GARDEN.wall;
+    for (let i = 1; i < w.length; i++) { const [ax, az, ay] = w[i - 1], ex = w[i][0] - ax, ez = w[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / (ex * ex + ez * ez))), m = Math.hypot(x - ax - ex * t, z - az - ez * t), g = 1 / (m * m * m + 0.02); d = Math.min(d, m); sum += g * lerp(ay, w[i][2], t); k += g; }
+    const top = sum / k; return { d, y: Math.max(top - 0.12 + Math.min(0.5, 0.1 * d), Math.min(this.old(x, z), top - 0.12 + 0.12 * d + Math.max(0, d - 4) * 0.6)) };
   }
   height(x, z) {
     const b = this.box; if (x < b[0] || x > b[2] || z < b[1] || z > b[3]) return null;
@@ -119,7 +120,7 @@ export const cruzWays = () => ways;
 // Before the city is built, after the other modules that change the ground. The parapet of the square is solid for the man too: the lane below it lies 4 m lower
 export function levelCruz(terrain, city, terrace = SQUARE) {
   for (const p of city.plazas) { const q = pairs(p.p), c = [0, 1].map((i) => q.reduce((a, v) => a + v[i], 0) / q.length); if (inRing(terrace.ring, ...c)) p.own = true; }   // santaCruz.js draws the square
-  const old = terrain.height.bind(terrain); ways = new CruzWays(old, city, terrace); terrain.height = (x, z) => ways.height(x, z) ?? old(x, z);
+  const old = levelLanes(terrain.height.bind(terrain), city, lanesOf(city), cast); ways = new CruzWays(old, city, terrace); terrain.height = (x, z) => ways.height(x, z) ?? old(x, z);
   city.footways = [...(city.footways || []), ...ways.list.map((f) => ({ p: f.p.flat(), w: 3.4 }))];   // for the maps
   const r = terrace.ring; for (let i = 1; i < r.length; i++) city.walls.push({ p: [...r[i], ...r[(i + 1) % r.length]], h: 1.3, closed: 0, own: true, solid: true, top: terrace.y + 1.3 });
   const g = GARDEN.wall; for (let i = 1; i < g.length; i++) city.walls.push({ p: [g[i - 1][0], g[i - 1][1], g[i][0], g[i][1]], h: 1, closed: 0, own: true, solid: true, top: Math.max(g[i - 1][2], g[i][2]) + 0.1 });

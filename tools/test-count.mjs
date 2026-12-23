@@ -1,5 +1,6 @@
 // The addresses of the printed cards and the counter against a running server: npx wrangler dev, then node tools/test-count.mjs [http://localhost:8787].
 // The sums are read only with the owner's key: COUNT_KEY=... node tools/test-count.mjs, without it that part is left out.
+// Against the server that guests use (an https address) nothing is added to the real sums: only the addresses of the cards, the version and the closed doors are looked at.
 import { readFileSync } from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
@@ -19,6 +20,14 @@ const send = async (o, h = {}) => (await fetch(`${base}/count`, { method: 'POST'
 const scan = (id, h = {}) => new Promise((yes, no) => { (base.startsWith('https') ? https : http).get(`${base}/q/${id}`, { headers: { 'sec-fetch-mode': 'navigate', ...h } }, (r) => { r.resume(); yes({ status: r.statusCode, to: r.headers.location, keep: r.headers['cache-control'] }); }).on('error', no); });
 const before = await sums(), wait = () => new Promise((r) => { setTimeout(r, 400); });
 
+if (base.startsWith('https')) {
+  const v = JSON.parse(readFileSync('version.json', 'utf8')).version, on = await fetch(`${base}/version.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => ({}));
+  check(on.version === v, 'the server has the version of this branch', `${on.version} there, ${v} here`);
+  for (const [id, to] of Object.entries(CARDS)) { const r = await scan(id, { 'sec-fetch-mode': 'no-cors' }); check(r.status === 302 && r.to === to && r.keep === 'no-store', `the card ${id} leads to the game`, r.to || r.status); }   // asked as a script, so it is no scan
+  check(await send({ e: 'open' }, { origin: 'https://evil.example' }) === 403, 'another site is refused');
+  check((await fetch(`${base}/count`)).status === 403, 'the sums are not shown without the key');
+  console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);
+}
 { const r = await scan('port-de'); check(r.status === 302 && r.to === CARDS['port-de'] && r.keep === 'no-store', 'a card leads to the game in its language', r.to); }
 { const r = await scan('no-such-card'); check(r.status === 302 && r.to === '/', 'an unknown card still opens the game'); }
 await scan('port-de', { 'user-agent': 'WhatsApp/2.23' }); await scan('port-de', { 'sec-fetch-mode': 'no-cors' });   // a preview in a messenger, a script

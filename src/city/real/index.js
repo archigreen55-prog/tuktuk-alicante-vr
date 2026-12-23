@@ -37,6 +37,7 @@ import { buildSigns } from './signs.js';
 import { buildTrafficView } from './trafficView.js';
 import { TOWERS, HEIGHTS, buildTowers } from './towers.js';
 import { buildPyramid } from './pyramid.js';
+import { buildOutskirts } from './outskirts.js';
 import { levelFort, buildFort } from './fort.js';
 import { levelCliff, buildCliff } from './cliff.js';
 import { claimCanalejas, buildCanalejas, KIOSK } from './canalejas.js';
@@ -92,7 +93,7 @@ const ramblaKerb = (axis) => (s) => {
   const n = axis.n[Math.min(axis.length - 1, q.s)], c = axis.at(q.s, 0), u = Math.sign((x - c[0]) * n[0] + (z - c[1]) * n[1]) || 1, p = axis.at(q.s, u * (ROAD_HALF + 0.95));
   return [type, p[0], p[1], dx, dz, ROAD_HALF, side];
 };
-export async function buildReal({ renderer, scene, city, groundY, params, isPhone, tiles, photos, cuts, bounds, keepClear = [], shops = [], signs = null, paths = null }) {
+export async function buildReal({ terrain = null, renderer, scene, city, groundY, params, isPhone, tiles, photos, cuts, bounds, keepClear = [], shops = [], signs = null, paths = null }) {
   const t0 = performance.now(), T = TIMES[params.get('time') || timeOfDay()] || TIMES.evening, low = params.has('q') ? params.get('q') === 'low' : isPhone, aniso = Math.min(low ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
   usePaths(paths);
   if (T.night) installNight(city.meta.rect);
@@ -146,7 +147,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const wideProps = buildWideProps({ castle, shops: placed, scene, city, H: groundY, mats, axis, omit: plain, photos, cuts, low, bounds, keepClear }); scene.add(wideProps.group);
   const square = buildSquare({ mats, low }); group.add(square.group);
   const walk = buildCastleWalk({ ...castle, city, mats, low, H: groundY }); scene.add(walk.group);
-  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }), concha = buildConcha({ city, H: groundY, mats, low }), pyramid = buildPyramid({ H: groundY, T }); scene.add(fort.group, granSol.group, towers.group, concha.group, pyramid.group);
+  mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }), concha = buildConcha({ city, H: groundY, mats, low }), pyramid = buildPyramid({ H: groundY, T }), outskirts = terrain ? buildOutskirts({ H: groundY, terrain, city, T, low }) : null; if (outskirts) scene.add(outskirts.group); scene.add(fort.group, granSol.group, towers.group, concha.group, pyramid.group);
   const roadSigns = buildSigns({ data: signs, H: groundY, low, move: ramblaKerb(axis) }); scene.add(roadSigns.group);
   const trafficView = buildTrafficView({ mats, H: groundY, low, night: T.lamps > 1 }); scene.add(trafficView.group);
   const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
@@ -233,6 +234,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const packed = slim(scene, [...square.walkable, ...fort.walkable]);
   // one line per field: several branches add to this list
   return {
+    later: async () => (outskirts && (await outskirts.start()) ? outskirts.group.children : []),   // what may come after the first picture: the city beyond the edge
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
     traffic: { count: low ? 12 : 20, draw: trafficView.draw, half: (x, z) => (axis.near(x, z).d < 6 ? ROAD_HALF : null) },   // moving cars: src/game/traffic.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, festive: !!xmas,   // the Christmas things stand in the streets
