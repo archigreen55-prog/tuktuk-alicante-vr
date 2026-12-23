@@ -22,4 +22,4 @@
 
 **Цифри для власника:** `stats.html#<ключ>` на адресі сервера. У репозиторії лежить лише SHA-256 ключа (`KEY` у `server/count.js`), сам ключ є тільки у власника. Загубився: згенерувати новий, вписати його SHA-256, оновити сервер.
 
-**Перевірка:** `npx wrangler dev`, далі `node tools/test-live.mjs`, `node tools/test-town.mjs`, `node tools/test-champ.mjs` і `node tools/test-count.mjs` (суми перевіряє, якщо дати `COUNT_KEY=<ключ>`); у браузері `http://localhost:8787/?live=ws://localhost:8787`.
+**Перевірка:** `npx wrangler dev`, далі `node tools/test-live.mjs`, `node tools/test-town.mjs`, `node tools/test-champ.mjs` і `node tools/test-count.mjs` (суми перевіряє, якщо дати `COUNT_KEY=<ключ>`); у браузері `http://localhost:8787/?live=ws://localhost:8787`. Після випуску й оновлення сервера: `node tools/test-count.mjs https://crazy-tuk.archigreen55.workers.dev` звіряє версію й адреси карток і нічого не додає до справжніх цифр.
