@@ -86,7 +86,7 @@ export function buildCity(city, options = {}) {
   const skirtEdges = [];   // outer edges of the flat layers: pairs of points, hung as curb skirts (see below)
   if (terrain) {
     mask = footprint ? buildFootprintMask(city, terrain, { cut: shore && shore.cut }) : null;
-    const g = buildGround(land, { mask, bed: shore ? -3 : null });
+    const g = buildGround(land, { fine: terrain.fine, mask, bed: shore ? -3 : null });
     if (mask) Object.assign(stats, mask.stats);
     groundHeightAt = g.heightAt;
     g.group.renderOrder = -21;
@@ -193,6 +193,7 @@ export function buildCity(city, options = {}) {
     };
     for (let k = 0; k < skirtEdges.length; k += 2) {
       const a = skirtEdges[k], b = skirtEdges[k + 1];
+      const Q = terrain.fine; if (Q && a[0] > Q.x0 && a[0] < Q.x1 && a[2] > Q.z0 && a[2] < Q.z1) continue;   // the ground follows the edges there, walls and pavements close the rest
       const c = classify(a, b);
       if (c.kind !== 'mixed') { emit(a, b, c.kind, c.out, c.nx, c.nz); continue; }
       // an edge that runs partly inside another layer (a junction): cut it into short pieces and decide for each
