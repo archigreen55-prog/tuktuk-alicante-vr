@@ -311,6 +311,8 @@ Measured at 75 places of the streets (one every ~450 m of road, both ways), phon
 | public 0.39.1 | 318 | 362 | 596 | 674 | 168 | 328 |
 | 0.70.0 before the change | 351 | 453 | 808 | 923 | 194 | 313 |
 | 0.70.0 | 334 | 399 | 658 | 731 | 194 | 313 |
+| 0.73.1, with the city beyond the edge | 380 | 430 | 676 | 759 | 211 | 317 |
+| 0.76.1, with its real hills | 378 | 430 | 677 | 759 | 225 | 320 |
 
 The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
