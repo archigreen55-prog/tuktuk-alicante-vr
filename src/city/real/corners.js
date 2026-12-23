@@ -8,23 +8,23 @@ const MONTAHUD = 'way/265486438', BORJA = 'way/264343000', ROIG = 'way/266881082
 export const CORNERS_IDS = [MONTAHUD, BORJA, ROIG, SEVILLA, TORRENT, RA11, RA13];
 export const CORNERS_FRONTS = { [MONTAHUD]: [[1, 0], [3, 2]], [BORJA]: [[20, 19], [23, 22], [17, 16]], [ROIG]: [[4, 3], [2, 1]], [SEVILLA]: [[9, 8], [7, 6]], [TORRENT]: [[1, 0], [2, 1]], [RA11]: [[1, 0]], [RA13]: [[4, 3], [3, 2]] };
 const IRON = col('#23272a'), DARK = col('#191a1b'), BROWN = col('#5d463c'), GLASS = col('#46525a');
-const flat = (k, b, base, i, j) => { const p = pairs(b.p); return new Wall(k, { a: p[i], b: p[j], seed: i * 0.31 }, base); };
+export const flat = (k, b, base, i, j) => { const p = pairs(b.p); return new Wall(k, { a: p[i], b: p[j], seed: i * 0.31 }, base); };
 // the same flat wall moved out by `off`
-const out = (S, off) => { const q = (u) => { const v = S.P(u, 0, off); return [v[0], v[2]]; }; return new Wall(S.k, { a: q(0), b: q(S.L), seed: 0.2 }, S.base); };
+export const out = (S, off) => { const q = (u) => { const v = S.P(u, 0, off); return [v[0], v[2]]; }; return new Wall(S.k, { a: q(0), b: q(S.L), seed: 0.2 }, S.base); };
 const turn = { [MONTAHUD]: [3, 2, 1, 0, 3.7], [ROIG]: [4, 3, 2, 1, 4.2], [RA13]: [4, 3, 3, 2, 1.9] };
 const bent = (k, b, base) => { const p = pairs(b.p), [i, j, m, n, R] = turn[b.id]; return new CornerWall(k, p[i], j === m ? p[j] : crossing(p[i], p[j], p[m], p[n]), p[n], R, base); };
 // walls no photo shows: plain, with a few windows where the side is free
-const rest = (k, b, base, skip, top, c) => { const n = b.e.length, on = new Set(skip); for (let q = 0; q < n; q++) { if (on.has(q)) continue; const S = flat(k, b, base, (q + 1) % n, q); if ((b.e.charCodeAt(q) - 48) & 1 || S.L < 6) { S.rect('plaster', 0, S.L, -5, top, 0, c); continue; } const F = new Front(S); for (const u of spread(0.6, S.L - 0.6, 3.4)) for (let y = 4.4; y + 2.4 < top; y += 3.1) F.window(u, 1.2, y + 0.9, y + 2.3, { frame: col('#e4e2dc'), shutter: BROWN, seed: u, leaves: Math.round(y + u) % 3 ? null : 'closed' }); F.lay(0, S.L, [[0, top, 'plaster', c]]); S.rect('stone', 0, S.L, -5, 0, 0, c); } };
-const frame = (W, h, w, z, c, sill = true) => { if (W.k.lite) return; const top = h.rise ? h.y1 - h.rise : h.y1; for (const [a, d] of [[h.u0 - w, h.u0], [h.u1, h.u1 + w]]) W.box('trim', a, d, h.y0, top, 0, z, c); if (sill) W.box('trim', h.u0 - w - 0.06, h.u1 + w + 0.06, h.y0 - 0.14, h.y0, 0, z + 0.08, c); if (h.rise) W.arch('trim', h, w, z, c); else W.box('trim', h.u0 - w, h.u1 + w, h.y1, h.y1 + w, 0, z, c); };
+export const rest = (k, b, base, skip, top, c) => { const n = b.e.length, on = new Set(skip); for (let q = 0; q < n; q++) { if (on.has(q)) continue; const S = flat(k, b, base, (q + 1) % n, q); if ((b.e.charCodeAt(q) - 48) & 1 || S.L < 6) { S.rect('plaster', 0, S.L, -5, top, 0, c); continue; } const F = new Front(S); for (const u of spread(0.6, S.L - 0.6, 3.4)) for (let y = 4.4; y + 2.4 < top; y += 3.1) F.window(u, 1.2, y + 0.9, y + 2.3, { frame: col('#e4e2dc'), shutter: BROWN, seed: u, leaves: Math.round(y + u) % 3 ? null : 'closed' }); F.lay(0, S.L, [[0, top, 'plaster', c]]); S.rect('stone', 0, S.L, -5, 0, 0, c); } };
+export const frame = (W, h, w, z, c, sill = true) => { if (W.k.lite) return; const top = h.rise ? h.y1 - h.rise : h.y1; for (const [a, d] of [[h.u0 - w, h.u0], [h.u1, h.u1 + w]]) W.box('trim', a, d, h.y0, top, 0, z, c); if (sill) W.box('trim', h.u0 - w - 0.06, h.u1 + w + 0.06, h.y0 - 0.14, h.y0, 0, z + 0.08, c); if (h.rise) W.arch('trim', h, w, z, c); else W.box('trim', h.u0 - w, h.u1 + w, h.y1, h.y1 + w, 0, z, c); };
 // a run of panes: roller blinds, some half open, some glazed
-const ribbon = (S, u0, u1, y0, y1, pitch, blind, bar, seed = 0, z = -0.07) => {
+export const ribbon = (S, u0, u1, y0, y1, pitch, blind, bar, seed = 0, z = -0.07) => {
   if (S.k.lite) { S.rect('vertex', u0, u1, y0, y1, z, blind.clone().multiplyScalar(0.8)); return; } const n = Math.max(1, Math.round((u1 - u0) / pitch)), w = (u1 - u0) / n;
   for (let i = 0; i < n; i++) { const a = u0 + i * w, q = (i * 7 + seed * 5 + 3) % 9, m = q < 6 ? y0 : q < 8 ? y0 + (y1 - y0) * 0.4 : y1; if (m < y1) S.rect('slats', a, a + w, m, y1, z, blind); if (m > y0) { const c = (i + seed) % 4; S.image('room', a, a + w, y0, m, z - 0.02, [c / 4 + 0.004, 0.504, (c + 1) / 4 - 0.004, 0.996]); S.rect('vertex', a, a + w, m - 0.06, m, z + 0.01, bar); } }
   for (let i = 0; i <= n; i++) S.rect('vertex', Math.max(u0, u0 + i * w - 0.05), Math.min(u1, u0 + i * w + 0.05), y0, y1, z + 0.02, bar);
 };
 // a floor of a projecting body: parapet, panes, lintel
 const storey = (S, u0, u1, y, f, sill, head, c, blind, bar, seed, pitch = 1.1) => { S.rect('plaster', u0, u1, y, y + sill, 0, c); S.rect('plaster', u0, u1, y + head, y + f, 0, c); S.flat('plaster', u0, u1, y + sill, -0.1, 0, 1, c); ribbon(S, u0, u1, y + sill, y + head, pitch, blind, bar, seed); };
-const bars = (S, u0, u1, y, z, c, n = 4) => { if (S.k.lite) return; for (let i = 0; i < n; i++) S.box('vertex', u0, u1, y + 0.2 + i * 0.22, y + 0.27 + i * 0.22, z - 0.05, z, c); for (const u of [u0, (u0 + u1) / 2, u1]) S.box('vertex', u - 0.025, u + 0.025, y, y + 0.93, z - 0.05, z - 0.01, c); };
+export const bars = (S, u0, u1, y, z, c, n = 4) => { if (S.k.lite) return; for (let i = 0; i < n; i++) S.box('vertex', u0, u1, y + 0.2 + i * 0.22, y + 0.27 + i * 0.22, z - 0.05, z, c); for (const u of [u0, (u0 + u1) / 2, u1]) S.box('vertex', u - 0.025, u + 0.025, y, y + 0.93, z - 0.05, z - 0.01, c); };
 
 // ---------- Edificio Montahud: a salmon bow with brown blinds between two cream bodies, a concrete frame above the roof ----------
 function montahud(k, b, base) {

@@ -145,6 +145,12 @@
 - Навантаження на телефонному режимі в шести точках: трикутників +0…+2 %, викликів малювання +7…+26.
 - Зразки (Wikimedia Commons): Varondán «Edificio Montahud, Alicante 01», «02», «Edificio Borja, Alicante», «Edificio Roig, Alicante 01»–«04», «Edificio Sevilla, Alicante 01», «02», «Edificio Torrent, Alicante 01»–«03», «Edificio Rafael Altamira 11, Alicante» (CC BY-SA 4.0); Gonzalogramàtica «Alacant, Casa Torrent» (суспільне надбання).
 
+## Calvo Sotelo, другий El Corte Inglés, Alfonso el Sabio 1, Representantes (23.12.2026)
+- `avenue.js`: plaza Calvo Sotelo 11 (way/268628138), 12 (way/268628134), 13 (way/268628136) і сусід на розі (way/268628133); El Corte Inglés de Soto, колишні Galerías Preciados (way/20929398); Alfonso el Sabio 1 (way/264931106); Edificio de los Representantes (way/265832868, у даних OSM лише 18 м, насправді 23 житлові поверхи над двома нижніми).
+- Припущення: way/268628133 видно на фото лише краєм; тил усіх будинків, нижній поверх Calvo Sotelo 12 і 13, глибина вежі Representantes, висоти на око. Напис на універмазі простим шрифтом, не логотип.
+- Навантаження на телефонному режимі в шести точках: трикутників +1…+4 %, викликів малювання +7…+44.
+- Зразки: Varondán, Wikimedia Commons, CC BY-SA 4.0: «Edificio Plaza de Calvo Sotelo 11, Alicante 01», «Edificio plaza Calvo Sotelo 12, Alicante», «El Corte Inglés de Soto (antiguo Galerías Preciados), Alicante 01»–«03», «Edificio Alfonso el Sabio 1, Alicante 01», «02», «Edificio de los Representantes, Alicante 01», «02».
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).

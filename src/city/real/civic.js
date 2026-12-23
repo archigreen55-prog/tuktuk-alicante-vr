@@ -24,9 +24,9 @@ export function civicSheet(lit) {
   for (const [x, w, t] of [[512, 210, 'PLAZA'], [722, 210, 'TOROS'], [932, 92, 'DE']]) { R(lit ? '#000' : '#20252e', x, 896, w, 128); if (lit) continue; R('#f4f1e8', x + 7, 903, w - 14, 114); g.fillStyle = '#1b2438'; g.font = '700 78px Georgia, serif'; g.fillText(t, x + w / 2, 964, w - 34); }
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-const e = 0.002, PANEL = [e, 0.5 + e, 0.5 - e, 1 - e], GLASS = [0.5 + e, 0.5 + e, 1 - e, 1 - e], RIBS = [e, 0.25 + e, 0.5 - e, 0.5 - e], NAME = [0.5 + e, 0.375 + e, 1 - e, 0.5 - e], NAME2 = [0.5 + e, 0.25 + e, 1 - e, 0.375 - e], HOTEL = [0.5 + e, 0.125 + e, 1 - e, 0.25 - e];
+export const e = 0.002, PANEL = [e, 0.5 + e, 0.5 - e, 1 - e], GLASS = [0.5 + e, 0.5 + e, 1 - e, 1 - e], RIBS = [e, 0.25 + e, 0.5 - e, 0.5 - e], NAME = [0.5 + e, 0.375 + e, 1 - e, 0.5 - e], NAME2 = [0.5 + e, 0.25 + e, 1 - e, 0.375 - e], HOTEL = [0.5 + e, 0.125 + e, 1 - e, 0.25 - e];
 // a picture of the sheet repeated every sx × sy metres, cut at the ends
-function tiled(W, r, u0, u1, y0, y1, z, sx, sy) { for (let u = u0; u < u1 - 0.01; u += sx) for (let y = y0; y < y1 - 0.01; y += sy) { const b = Math.min(u1, u + sx), t = Math.min(y1, y + sy); W.image('civic', u, b, y, t, z, [r[0], r[1], r[0] + (r[2] - r[0]) * (b - u) / sx, r[1] + (r[3] - r[1]) * (t - y) / sy]); } }
+export function tiled(W, r, u0, u1, y0, y1, z, sx, sy, c) { for (let u = u0; u < u1 - 0.01; u += sx) for (let y = y0; y < y1 - 0.01; y += sy) { const b = Math.min(u1, u + sx), t = Math.min(y1, y + sy); W.image('civic', u, b, y, t, z, [r[0], r[1], r[0] + (r[2] - r[0]) * (b - u) / sx, r[1] + (r[3] - r[1]) * (t - y) / sy], c); } }
 
 function store(k, b, base) {
   const p = pairs(b.p), N = facing(k, p, p[3], p[2], base), S = facing(k, p, p[2], p[1], base), others = [facing(k, p, p[1], p[0], base), facing(k, p, p[0], p[3], base)], TOP = 23, TALL = 33.5, ATTIC = 26.8, CAN = 5.4;
