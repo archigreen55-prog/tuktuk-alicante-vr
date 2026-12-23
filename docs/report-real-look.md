@@ -316,3 +316,9 @@ The extra came from one place: from the outskirts the far copies of all 416 redr
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
 twice as far on a computer). At street level the pictures before and after differ in 0 to 2 pixels, from the castle and from the air in at most 0.06 % of them.
 Memory of the page after the start: 365 MB against 371. Not measured on a phone: the counter (`src/count.js`, pace) will tell after the release.
+
+## 0.72.0–0.73.0: Barrio de Santa Cruz again, and the city beyond the edge
+
+- Santa Cruz: the lanes are level from wall to wall (`src/city/real/cruzLevel.js`), the way in with the blue house, the white corner, the wall with the hedge and the raised pavement is drawn after photos 08 and 09 of the series "Calle San Antonio, Alicante" by Varondán (Wikimedia Commons, CC BY-SA 4.0), `src/city/real/cruzGate.js`. The photos were references only; the private name on the tiles is left out.
+- Beyond the edge of the play area: 4027 real outlines, streets and parks up to 950 m farther (OpenStreetMap, ODbL; `tools/build-outskirts.mjs`, `data/outskirts.json`, `src/city/real/outskirts.js`). Outlines, streets and, where the map has them, storeys are real; walls, windows, roofs and trees are not. The ground there is a level continuation of the edge: the real heights wait for the IGN data. The file loads after the first picture.
+- Phone mode: about 20 to 35 more draw calls and 20 to 60 thousand more triangles per view, measured in a headless browser, not on a phone.
