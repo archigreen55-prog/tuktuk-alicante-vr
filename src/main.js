@@ -75,6 +75,7 @@ import { Rivals, label } from './game/rivals.js';
 import { createFoot } from './game/foot.js';
 import { createRaceUi, fmtRace } from './ui/raceUi.js';
 import { createTitleScreen } from './ui/titleScreen.js';
+import { createResume, reloadOnLostContext } from './game/resume.js';
 import { createFirstRun } from './ui/firstRun.js';
 import { createHelpLayer } from './ui/help.js';
 import { FrameCap } from './perf/frameCap.js';
@@ -126,7 +127,7 @@ if (+params.get('nitro') > 0) TUNING.nitroMaxKmh = Math.min(160, +params.get('ni
 const $ = (id) => document.getElementById(id);
 // the loading screen (src/ui/titleScreen.js): the stage text and the share done (weights measured on the phone, docs/plan-title-screen.md 2)
 const G = {};   // filled when the game is up (play, levels, best...); the title screen calls through it
-const titleApi = { version: VERSION, openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
+const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
   tours: () => (G.tours ? G.tours() : []), tour: () => (G.tour ? G.tour() : ''), setTour: (id) => G.setTour && G.setTour(id), best: () => (G.best ? G.best() : ''), wallet: () => garage.wallet, hasTour: () => (G.hasTour ? G.hasTour() : true),
   get settingsDefs() { return G.settingsDefs ? G.settingsDefs() : []; }, get credit() { return G.credit ? G.credit() : ''; } };
 const title = createTitleScreen({ root: $('overlay'), isPhone: IS_PHONE, api: titleApi });
@@ -1623,7 +1624,7 @@ function frame(now, xrFrame) {
         `speed ${(phys.forwardSpeed * 3.6).toFixed(1)} km/h  pos ${phys.x.toFixed(0)}, ${phys.z.toFixed(0)}  h ${phys.y.toFixed(1)} m  grade ${(phys.grade * 100).toFixed(0)}%  roll ${(phys.roll * 57.3).toFixed(1)}°`;
     }
   }
-  keys.endFrame();
+  keys.endFrame(); resume.tick(frameDt);
   const frameMs = performance.now() - cpuStart;
   cpu.sum += frameMs; cpu.n++;
   frameStats.frame(now, { calls: perf.calls, tris: perf.tris, cpuMs: frameMs, gpuMs: gpuLatest, renderMs, dashMs, tag: frameTag });
@@ -1677,6 +1678,13 @@ if (tourSpec && graph) { gameMode = 'tour'; if (!startTour()) gameMode = 'free';
 let titleAngle = 0;
 const TITLE_SPOT = realLook ? { x: 235.6, z: 143.5, heading: 0.41 } : { x: 467.7, z: 190.6, heading: 2.04 };   // where the tuk-tuk stands behind the title: the Explanada (the first gate), facing along the avenue
 function titleSpot() { phys.teleport(TITLE_SPOT.x, TITLE_SPOT.z, TITLE_SPOT.heading); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; }
+// an interrupted free ride (src/game/resume.js): the title offers to go on from the same place
+const resume = createResume({ riding: () => gameMode === 'free' && !mission && !run && !tour && !title.isOpen && !benchOn && !inVR, state: () => ({ x: phys.x, z: phys.z, h: phys.heading, euro: freeEuro }) });
+reloadOnLostContext(renderer.domElement, resume.keep);
+function resumeRide(e) {
+  const r = resume.take(); if (!r) return; play('free', e); phys.teleport(r.x, r.z, r.h); if (!phys.fits(r.x, r.z, r.h)) resetToRoad();
+  freeEuro = Number.isFinite(r.euro) ? Math.max(0, Math.min(10, r.euro)) : 0; cab.snap = true; chaseInit = false;
+}
 // the player pressed a mode: close the title, start the mode; on a phone the full screen and the landscape lock go with the tap
 function play(mode, e) {
   if (!['arcade', 'tour', 'free', 'race', 'mission', 'town'].includes(mode)) mode = titleBgMode;
@@ -1698,11 +1706,12 @@ function goHome(keep = false) {
   if (fullMap.isOpen) fullMap.close();
   if (phone) phone.onHome();
   if (tourSpec && graph) setGameMode('tour'); else setGameMode('free');
-  title.show(true);
+  resume.forget(); title.show(true);
 }
 Object.assign(G, {
   play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel,
   tours: () => (tourSpec ? tourSpec.tours.map((tr) => [tr.id, pick(tourTitleOf(tr))]) : []), tour: () => tourId, setTour,
+  canResume: () => !!resume.offer, resume: resumeRide,
   best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef],
   credit: () => t('credit.base') + (soundAttribution() ? '<br>' + soundAttribution() : ''),
 });
