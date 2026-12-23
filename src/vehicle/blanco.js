@@ -43,9 +43,12 @@ const on = (A, y, Y = FY) => { let i = 0; while (i < Y.length - 2 && y > Y[i + 1
 const FW = 0.585;   // half the width of the front between its corners
 const face = (x, y) => on(CORNER, y) - on(BOW, y) * Math.max(0, 1 - Math.min(1, Math.abs(x) / FW) ** lerp(2.6, 4.2, smooth(y, 0.7, 1.1))) ** 0.6 - on(NOSE, y, NY) * Math.exp(-((Math.abs(x) / lerp(0.15, 0.23, smooth(y, 0.56, 0.98))) ** 2.6));
 const PANE = [0.503, 0.482, 1.162, 1.67];   // the windscreen: half the width below and above, from, to
-const loop = (w0, w1, y0, y1, e, dz, N = 56) => Array.from({ length: N + 1 }, (_, i) => {
-  const a = i / N * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = (Math.abs(c) ** e + Math.abs(s) ** e) ** (-1 / e), v = (s * k + 1) / 2, y = lerp(y0, y1, v), x = c * k * lerp(w0, w1, v); return [x, y, face(x, y) + dz];
+const XS = [FW, 0.565, 0.53, 0.47, 0.39, 0.31, 0.245, 0.195, 0.15, 0.1, 0.05, 0];   // the columns of the front, from the corner to the middle
+const RIM = (() => { const q = [...[0, 0.35, 0.65, 0.87].map((t) => Math.atan(t)), ...XS.slice(0, -1).map((x) => Math.atan2(FW, x))], b = [...q.slice(1)].reverse(), P = Math.PI; return [...q, HP, ...b.map((a) => P - a), P, ...q.slice(1).map((a) => P + a), 3 * HP, ...b.map((a) => 2 * P - a), 2 * P]; })();   // the directions of a frame round the windscreen: its lower edge has the same columns
+const loop = (w0, w1, y0, y1, e, dz) => RIM.map((a) => {
+  const c = Math.cos(a), s = Math.sin(a), k = (Math.abs(c) ** e + Math.abs(s) ** e) ** (-1 / e), v = (s * k + 1) / 2, y = lerp(y0, y1, v), x = c * k * lerp(w0, w1, v); return [x, y, face(x, y) + dz];
 });
+const between = (a, b, fs) => fs.map((f) => a.map((p, i) => { const x = lerp(p[0], b[i][0], f), y = lerp(p[1], b[i][1], f); return [x, y, face(x, y) + lerp(p[2] - face(p[0], p[1]), b[i][2] - face(b[i][0], b[i][1]), f)]; }));   // the front between two frames
 
 // a soft box, its outline w x h with round corners (R), the edges of its faces rounded by r: a seat, a mirror, a lamp box
 function pad(w, h, d, R, r, q = 3) {
@@ -135,8 +138,9 @@ export function blancoParts(P) {
     const out = ts.map((t) => us.map((u) => roofAt(u, t))), inn = [0, 0.1, 0.24, 0.4, 0.6, 0.8, 0.92, 0.985].map((t) => us.filter((_, j) => j % 2 === 0).map((u) => roofAt(u * 0.98, t, -0.014)));
     add(skin(out, false), CANVAS, { shine: 0.05 }); add(skin(inn, true), LINING, {});
     for (const f of [false, true]) add(skin(out[0].map(([x, y, z]) => [[x, y - 0.045, z + 0.004], [x, y - 0.02, z - 0.006], [x, y, z]]), f), CANVAS, cloth);
-    const rim = [...ts.slice(0, -1).map((t) => roofAt(-1, t)), ...us.map((u) => roofAt(u, 1)), ...ts.slice(0, -1).reverse().map((t) => roofAt(1, t))];
-    add(pipe(rim.map(([x, y, z]) => [x * 1.004, y - 0.002, z + 0.002]), 0.0075, 64, 4), BLACK, matt);
+    // along the sides few pieces, round the rear corners many
+    const edge = (u, a, b) => ts.slice(a, b).map((t) => roofAt(u, t)), hem = (list, n) => add(pipe(list.map(([x, y, z]) => [x * 1.004, y - 0.002, z + 0.002]), 0.0075, n, 4), BLACK, matt);
+    hem(edge(-1, 0, 13), 12); hem(edge(1, 0, 13), 12); hem([...edge(-1, 12, -1), ...us.map((u) => roofAt(u, 1)), ...edge(1, 12, -1).reverse()], 40);
     for (const s of [-1, 1]) {
       add(pipe([[s * 0.598, 1.693, -0.745], [s * 0.602, 1.69, -0.4], [s * 0.607, 1.684, 0.4], [s * 0.607, 1.68, 1.5]], 0.014, 8, 6), 0xb7b2aa, { shine: 0.5 });
       for (let i = 0; i < 10; i++) { const z = -0.6 + i * 0.222; add(slab(0.036, 0.062, 0.018), BLACK, { m: at(s * 0.609, 1.704, z, (i % 3 - 1) * 0.12) }); }
@@ -147,15 +151,20 @@ export function blancoParts(P) {
 
   // ---------- the front: the cowl, the frame of the windscreen, the pillars ----------
   {
-    const ys = [0.335, 0.375, 0.42, 0.46, 0.5, 0.53, 0.56, 0.61, 0.67, 0.73, 0.8, 0.87, 0.94, 1.02, 1.08, 1.13], xs = [FW, 0.565, 0.53, 0.47, 0.39, 0.31, 0.245, 0.195, 0.15, 0.1, 0.05, 0];
+    const ys = [0.335, 0.375, 0.42, 0.46, 0.5, 0.53, 0.56, 0.61, 0.67, 0.73, 0.8, 0.87, 0.94, 1.02, 1.08, 1.13], xs = XS;
     const strip = (y) => [[0.572, on(DOOR, y) + 0.002], [0.61, on(DOOR, y)], [0.612, lerp(on(DOOR, y), on(CORNER, y), 0.5)], [0.606, on(CORNER, y) + 0.028]];   // from the edge of the door forward
-    add(skin(ys.map((y) => { const h = [...strip(y), ...xs.map((x) => [x, face(x, y)])]; return [...h.map(([x, z]) => [x, y, z]), ...[...h].reverse().slice(1).map(([x, z]) => [-x, y, z])]; }), true), WHITE, paint);
-    const o = [FW, FW, 1.125, 1.76];
-    add(skin([loop(...PANE, 6, 0.028), loop(...o, 200, 0.034), loop(...o, 200, 0), loop(...PANE, 6, -0.004)], false), WHITE, paint); add(skin([loop(...PANE, 6, -0.006), loop(...PANE, 6, 0.03)], false), BLACK, matt);
+    // the light runs on over the seams between the cowl, the frame and the pillars: the normals there come from face() itself, on the sides from this list
+    const SIDE = { 0.61: [0.75, 0.66], 0.612: [1, 0], 0.606: [0.9, -0.44] }, sleek = (g, front = true) => {
+      const p = g.attributes.position, n = g.attributes.normal, d = (f, e) => (f(e) - f(-e)) / (2 * e);
+      for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), a = Math.abs(x), q = SIDE[+a.toFixed(3)]; if (y > 1 && q) n.setXYZ(i, Math.sign(x) * q[0], 0, q[1]); else if (y > 1 && front && a < FW + 1e-4) n.setXYZ(i, ...V(d((e) => face(x + e, y), 0.012), d((e) => face(x, y + e), 0.05), -1).normalize().toArray()); } return g;
+    };
+    add(sleek(skin(ys.map((y) => { const h = [...strip(y), ...xs.map((x) => [x, face(x, y)])]; return [...h.map(([x, z]) => [x, y, z]), ...[...h].reverse().slice(1).map(([x, z]) => [-x, y, z])]; }), true)), WHITE, paint);
+    const o = (dz) => loop(FW, FW, 1.1285, 1.76, 2000, dz);
+    add(sleek(skin(between(o(0), loop(...PANE, 6, -0.004), [0, 0.4, 1]), false)), WHITE, paint); add(skin([...between(loop(...PANE, 6, 0.028), o(0.034), [0, 0.5, 1]), o(0)], false), WHITE, paint); add(skin([loop(...PANE, 6, -0.006), loop(...PANE, 6, 0.03)], false), BLACK, matt);
     add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(loop(...PANE, 6, -0.006).slice(0, -1).map((p) => V(...p)), true), 48, 0.017, 4, true), BLACK, matt);
     add(skin([[-0.001, 0.029], [0.003, 0.04], [0.013, 0.041], [0.017, 0.026]].map(([e, d]) => loop(PANE[0] + e, PANE[1] + e, PANE[2] - e, PANE[3] + e, 6, d)), false), BLACK, matt);   // the rubber seen from the seat
     for (const s of [-1, 1]) {
-      add(skin([1.13, 1.25, 1.4, 1.55, 1.66, 1.745].map((y) => { const q = strip(y); return [[s * (FW - 0.03), y, face(FW - 0.03, y) + 0.034], [s * 0.572, y, q[0][1]], ...q.slice(1).map(([x, z]) => [s * x, y, z]), [s * FW, y, face(FW, y)]]; }), s > 0), WHITE, paint);
+      add(sleek(skin([1.13, 1.25, 1.4, 1.55, 1.66, 1.745].map((y) => { const q = strip(y); return [[s * (FW - 0.03), y, face(FW - 0.03, y) + 0.034], [s * 0.572, y, q[0][1]], ...q.slice(1).map(([x, z]) => [s * x, y, z]), [s * FW, y, face(FW, y)]]; }), s > 0), false), WHITE, paint);
       add(pipe([0.36, 0.55, 0.75, 0.95, 1.13, 1.3, 1.5, 1.72].map((y) => [s * (FW + 0.004), y, face(FW, y) + 0.003]), 0.008, 14, 4), BLACK, matt);   // the rubber between the side and the front
       for (const y of [1.18, 1.32, 1.46, 1.6, 1.68, 0.5, 0.62, 0.74]) add(slab(0.004, 0.009, 0.009), 0x9da3aa, { shine: 0.6, m: at(s * 0.613, y, lerp(on(DOOR, y), on(CORNER, y), 0.62)) });
       add(rbox(0.014, 0.125, 0.062, 0.006), 0x3b2c28, { shine: 0.6, m: at(s * 0.612, 0.885, -0.79) });                                               // the smoked marker lamp
@@ -164,7 +173,7 @@ export function blancoParts(P) {
     }
     // the black bumper, the seam of the front lid, the wiper
     add(skin([0.33, 0.35, 0.44, 0.455].map((y, i) => [...xs, ...[...xs].reverse().slice(1).map((x) => -x)].map((x) => [x * 1.012, y, face(x, y) - (i % 3 ? 0.016 : 0.002)])), true), BLACK, { shine: 0.2 });
-    add(pipe([-0.57, -0.5, -0.4, -0.28, -0.14, 0, 0.14, 0.28, 0.4, 0.5, 0.57].map((x) => [x, 1.015, face(x, 1.015) - 0.0005]), 0.0045, 22, 3), 0x6a7078, matt);
+    add(pipe([...xs, ...[...xs].reverse().slice(1).map((x) => -x)].map((x) => [x, 1.02, face(x, 1.02) - 0.001]), 0.0045, 40, 3), 0x6a7078, matt);
     const wipe = (pts, r) => add(pipe(pts.map(([x, y]) => [x, y, face(x, y) - 0.014]), r, 8, 4), BLACK, matt); wipe([[0.05, 1.12], [0.14, 1.26], [0.23, 1.4]], 0.007); wipe([[0.185, 1.23], [0.235, 1.4], [0.275, 1.58]], 0.0065);
     { const m = at(0, 0.735, face(0, 0.735) - 0.001, -HP + 0.5); add(cyl(0.044, 0.041, 0.012, 20), SILVER, { ...chrome, m }); add(cyl(0.034, 0.034, 0.014, 18), 0x15171a, { shine: 0.3, m }); }   // a plain badge, no name on it
     // the lamps: black boxes like the ones at the back, two lights one over the other, a small indicator
@@ -262,7 +271,7 @@ export function blancoParts(P) {
 export function blancoGlass() {
   const pos = [], idx = [], patch = (nu, nv, f) => { const o = pos.length / 3; for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) pos.push(...f(i / nu, j / nv)); for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) { const a = o + i * (nv + 1) + j, b = a + 1, c = a + nv + 1; idx.push(a, c, b, b, c, c + 1); } };
   const film = (u, v, k) => 0.006 + 0.0032 * Math.sin(u * k + v * 5) + 0.0022 * Math.sin(u * k * 1.7 - v * 9 + 1);
-  patch(10, 5, (u, v) => { const y = lerp(PANE[2], PANE[3], v), x = lerp(1, -1, u) * lerp(PANE[0], PANE[1], v); return [x, y, face(x, y) + 0.004]; });
+  { const e = loop(...PANE, 6, 0), n = e.length - 1, m = (PANE[2] + PANE[3]) / 2; patch(n, 3, (u, v) => { const [x, y] = e[Math.round(u * n)], q = v * x, w = lerp(m, y, v); return [q, w, face(q, w) + 0.004]; }); }
   patch(9, 8, (u, v) => wall(-1, lerp(1.6, 1.86, u), lerp(1.205, 1.665, v), film(u, v, 11)));
   patch(16, 7, (u, v) => { const x = lerp(-0.45, 0.45, u), y = lerp(1.205, 1.665, v), p = wall(-1, rearS(0), y, film(u, v, 17)); return [x, y, p[2]]; });
   patch(9, 8, (u, v) => wall(1, lerp(1.86, 1.6, u), lerp(1.205, 1.665, v), film(u, v, 11)));

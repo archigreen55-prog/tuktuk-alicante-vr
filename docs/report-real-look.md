@@ -113,6 +113,14 @@
 - Зразки (Wikimedia Commons, CC BY-SA 4.0, якщо не вказано інше): Varondán «Edificio calle Jorge Juan, 13 / 15 / 19 / 21 / 23», «Plaza de toros de Alicante 2026 (01), (03)», «Andanada de la plaza de toros de Alicante 01»; PiotrMig «Plaza de toros de Alicante», «Plaza de toros de Alicante (2)»; Zarateman «Alicante - Plaza de Toros 1, 2» (CC0).
 - Заставка завантаження (`assets/title-bg.jpg`): кадр із самої гри, Casa Carbonell увечері (`?look=real&time=navidad`).
 
+## Canalejas, пам'ятники, майданчики (23.12.2026)
+- `canalejas.js`: парк за контуром OSM (піщана земля, газони, живоплоти, цегляні клумби, лавки, ліхтарі, кіоск way/825140859, карусель way/1483722941). `ficus.js`: 26 охоронних фікусів із місцем, висотою й кроною з OSM.
+- `monuments.js` + `figures.js`: 22 пам'ятники й скульптури на місцях з OSM. Висоти й дрібні фігури на око, портретної схожості немає. Без фото, лише за назвою: Emilio Varela, Jorge Juan, Dickson, Rubén Darío. «San Juan Bautista» Далі не поставлено: за картою він усередині ратуші.
+- `play.js`: 21 майданчик на місцях з OSM; гірки, гойдалки й паркан типові.
+- Ялинка-атракціон (лише `time=navidad`): преса пише про ялинку 13 м з кабінками-кулями в Parque de Canalejas. Точне місце, кольори й кількість кабінок є здогадом.
+- Дані: `NODE_USE_ENV_PROXY=1 node tools/fetch-art.mjs` -> `data/raw/art.osm.json`.
+- Зразки (Wikimedia Commons): Zarateman (суспільне надбання), Joanbanjo, Varondán, Kolforn, Foundling, Benoît Prieur, Jumk18, Carlos Quesada, Manuel Ramallo (ліцензії на сторінках файлів).
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).
