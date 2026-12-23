@@ -43,7 +43,8 @@ import { usePaths, buildPaths } from './paths.js';
 import { CASTLE_HOUSES } from './castleData.js';
 import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
-import { QUARTER, closeFronts, laneSteps, buildLanes } from './santaCruz.js';
+import { cruzSheet } from './santaCruzArt.js';
+import { QUARTER, closeFronts, laneSteps, sinkGround, buildLanes } from './santaCruz.js';
 import { cutMushrooms, buildMushrooms } from './mushrooms.js';
 import { SEA_Y, levelShore, cutShore, buildMarina } from './marina.js';
 import { viewPlanes } from './packed.js';
@@ -105,7 +106,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     bark: std(bark), palmbark: std({ ...palmbark, color: new THREE.Color(palmbark.color ?? 0xffffff).multiply(new THREE.Color(0.55, 0.5, 0.47)) }), vertex: std({ roughness: 0.85 }), iron: std({ roughness: 0.5, metalness: 0.5 }), glow: new THREE.MeshBasicMaterial({ color: new THREE.Color(0xffd9a0).multiplyScalar(T.lamps) }), cloth2: std({ side: THREE.DoubleSide, roughness: 0.9 }),
     carPaint: new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.35, envMapIntensity: 1.5, vertexColors: true }), carDark: std({ roughness: 0.16, envMapIntensity: 1.4 }),
     trimBox: std({ ...plaster, vertexColors: false, normalMap: null, roughnessMap: null, map: null, color: 0xffffff, roughness: 0.85 }), awning: std({ vertexColors: false, side: THREE.DoubleSide, roughness: 0.95 }), railWide: std({ vertexColors: false, map: TX.railingTexture(), alphaTest: 0.4, side: THREE.DoubleSide, roughness: 0.5, metalness: 0.4 }),
-    tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
+    tile: std({ map: roof, color: new THREE.Color(1.15, 1.6, 2.0), roughness: 0.95 }), leaf: std({ ...leaf, envMapIntensity: 0.5, map: TX.leafTexture() }), cruz: std({ ...leaf, alphaTest: 0.45, map: cruzSheet() }), frond: std({ ...leaf, envMapIntensity: 0.6, map: TX.frondTexture() }),
   };
   // phones: light materials without relief and reflections (the paint of cars and the glass on the Rambla keep them); the missing sky light is a flat share
   if (low) for (const k of Object.keys(mats)) { const m = mats[k]; if (!m.isMeshStandardMaterial || ['carPaint', 'room'].includes(k)) continue; const l = new THREE.MeshLambertMaterial(); for (const q of ['color', 'map', 'vertexColors', 'side', 'alphaTest', 'transparent', 'depthWrite', 'polygonOffset', 'polygonOffsetFactor', 'polygonOffsetUnits', 'emissive', 'emissiveMap', 'emissiveIntensity']) l[q] = m[q]; l.defines = { REAL_AMB: T.amb.toFixed(2) }; mats[k] = l; m.dispose(); }
@@ -148,6 +149,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const cliff = buildCliff({ H: groundY, mats, low, city, zebras: signs ? signs.zebras : [], keepClear }); scene.add(cliff.group);
   const mushrooms = buildMushrooms({ H: groundY, mats, low }); scene.add(mushrooms.group);
   const park = buildCanalejas({ H: groundY, mats, low, grass, earth, festive: T === TIMES.navidad }), monuments = buildMonuments({ H: groundY, mats, low, sea: realShore().y }); laneSteps(city, groundY, paths); const walks = buildPaths({ H: groundY, mats, low, bounds, earth }); scene.add(park.group, monuments.group, walks.group);
+  sinkGround(scene, city, groundY);
   const lanes = buildLanes({ city, H: groundY, mats, low }); scene.add(lanes.group); wideProps.lamps.push(...lanes.lamps);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], shops: placed, keepClear }) : null; if (xmas) scene.add(xmas.group);
@@ -222,13 +224,13 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
     for (const [o, v, f] of saved) { o.visible = v; o.frustumCulled = f; } for (const [g, v] of shown) g.visible = v;
     const canvases = freeCanvases(scene, renderer); console.log(`city memory: ${Math.round(packed / 1048576)} MB of vertices and ${Math.round(canvases / 1048576)} MB of canvases left to the GPU`);
   }
-  const packed = slim(scene, [...square.walkable, ...fort.walkable]);
+  const packed = slim(scene, [...square.walkable, ...fort.walkable, ...lanes.walkable]);
   // one line per field: several branches add to this list
   return {
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
     traffic: { count: low ? 12 : 20, draw: trafficView.draw, half: (x, z) => (axis.near(x, z).d < 6 ? ROAD_HALF : null) },   // moving cars: src/game/traffic.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, festive: !!xmas,   // the Christmas things stand in the streets
-    walkable: [...square.walkable, ...fort.walkable],
+    walkable: [...square.walkable, ...fort.walkable, ...lanes.walkable],
     fences: [...square.fences, ...luceros.fences, ...walk.fences, ...lanes.fences],
     footprints: [...props.footprints, ...luceros.footprints, ...mushrooms.footprints, ...cliff.footprints, ...park.footprints, ...monuments.footprints, ...figPrints(), ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
     tick: (dt, x, z, reach) => {

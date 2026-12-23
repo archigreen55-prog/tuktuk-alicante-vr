@@ -14,6 +14,7 @@ import { awningOf } from './shops.js';
 import { plantFigs, figGeometry, nearFig } from './ficus.js';
 import { plantCanalejas, inCanalejas, acrossCanalejas } from './canalejas.js';
 import { plantPlay, playGeometry } from './play.js';
+import { plantCruz } from './santaCruz.js';
 import { plantPaths, benchGeometry } from './paths.js';
 import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
 
@@ -101,6 +102,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
   placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
   plantFigs(put, H, inCanalejas); plantCanalejas({ put, H, seats, lampAt: (x, z) => lamps.push([x, z]) }); plantPlay({ put, H, free: site.wallFree, foot: (f) => footprints.push(f) });
+  plantCruz({ put });
   plantPaths({ put, H, site, lampAt: (x, z) => lamps.push([x, z]) });
   plantLuceros({ put }); if (castle) plantCastle({ ...castle, city, put, H, site }); plantFort({ put, H, site, PINE, DARK, SCRUB });
   const expl = city.plazas.find((p) => p.k === 'explanada');

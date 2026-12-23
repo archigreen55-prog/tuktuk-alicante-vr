@@ -276,3 +276,13 @@ Google Street View не можна: правила забороняють зав
 - Контур знайдено за адресою й планом картки. Фото 2017 року або старші, тому колір міг змінитися.
 - Припущення: висота за кількістю поверхів на фото, дворові стіни прості, розкладка дверей і вітрин на першому поверсі, кутова башта C452 не намальована.
 - Навантаження (q=low, 8 місць, проти 0.64.0): трикутники від +6 до +22 % (найбільше Labradores), виклики +10…+26; на телефоні не міряно.
+
+## 0.66.0: Barrio de Santa Cruz, redrawn after photos
+
+- Photos by Varondán on Wikimedia Commons (CC BY-SA 4.0), used only to look at: Calle San Antonio 01 to 09, Calle San Rafael and 02, Calle San Juan and 02, Calle Toledo 1 and 2, Calle San Roque, Fuente de la calle Toledo.
+- About 18 of the 118 houses are matched with a photo (`KNOWN` in `src/city/real/santaCruz.js`). The colours, pots and awnings of the other houses follow the same set but are chosen by the game.
+- New drawn sheet `santaCruzArt.js`: flowers, Talavera pots, patterned tiles, straw blinds, striped awnings, bellied grilles. Nothing in it is copied from a photo.
+- The square on Carrer de Sant Antoni is a level terrace (walkable) with trees, benches, a lamp post and a parapet with pots. Its height and outline are estimates.
+- The lanes are paved from wall to wall. The drawn slope next to them is pressed down (`sinkGround`), because it stood up to 0.6 m above the height used for walking.
+- Not found on the map: the fountain of Calle Toledo. Names of bars and a guesthouse seen in the photos are left out.
+- Load (q=low, six places in the quarter): 0 to 4 % more triangles than 0.65.1.
