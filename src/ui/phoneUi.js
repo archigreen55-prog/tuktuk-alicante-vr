@@ -91,7 +91,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     { label: 'set.music', group: 'sound', check: true, get: () => loadSetting('music.on', true) !== false, set: (v) => { saveSetting('music.on', v); api.applySound(); } },
     { label: 'set.fov', group: 'picture', options: () => [[90, t('set.fovNear')], [100, t('set.fovMid')], [110, t('set.fovWide')]], get: () => settings.fov, set: (v) => { saveSetting('phone.fov', +v); api.applyFov(); } },
     { label: 'set.res', group: 'picture', options: () => [['std', t('set.resStd')], ['high', t('set.resHigh')], ['eco', t('set.resEco')]], get: () => loadSetting('phone.res', 'std'), set: (v) => { saveSetting('phone.res', v); api.applyRes(); } },
-    ...(api.timeOfDay ? [{ label: 'set.time', group: 'picture', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
+    ...(api.timeOfDay ? [{ label: 'set.time', group: 'picture', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['noche', t('set.timeNoche')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
     { label: 'set.vibration', group: 'sound', check: true, get: () => settings.vibrate, set: (v) => { saveSetting('phone.vibrate', v); touch.setConfig({ vibrate: v }); } },
     { label: 'set.lookReturn', group: 'drive', check: true, get: () => settings.lookReturn, set: (v) => { saveSetting('phone.lookReturn', v); touch.setConfig({ lookReturn: v }); } },
   ];

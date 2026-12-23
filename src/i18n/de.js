@@ -51,7 +51,7 @@ export default {
   // ---- settings
   'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Crazy-Tuk-Level',
   'set.autoGas': 'Das Tuk-Tuk gibt selbst Gas', 'set.sound': 'Ton', 'set.music': 'Musik', 'set.fov': 'Blickfeld', 'set.res': 'Bildqualität', 'set.resStd': 'normal', 'set.resHigh': 'hoch', 'set.resEco': 'sparsam',
-  'set.time': 'Tageszeit (das Spiel startet neu)', 'set.timeEvening': 'Sonnenuntergang', 'set.timeNavidad': 'Weihnachtsabend', 'set.timeDay': 'Tag',
+  'set.time': 'Tageszeit (das Spiel startet neu)', 'set.timeEvening': 'Sonnenuntergang', 'set.timeNavidad': 'Weihnachtsabend', 'set.timeNoche': 'Weihnachten bei Nacht', 'set.timeDay': 'Tag',
   'set.vibration': 'Vibration', 'set.lookReturn': 'Der Blick geht von selbst nach vorn zurück', 'set.language': 'Sprache',
   // ---- the pause menu
   'ph.newTour': 'Neue Tour', 'ph.freeRide': 'Freie Fahrt', 'ph.more': '↓ mehr Einstellungen', 'ph.install': 'Als App installieren', 'ph.fsNo': 'Hier geht kein Vollbild. Öffne das Spiel in Chrome.',

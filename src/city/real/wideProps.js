@@ -76,7 +76,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // awnings over the real cafés and shops (shops.js)
   shops.forEach((s, i) => { if (!awningOf(s, i)) return; Z.set(s.nx, 0, s.nz); X.crossVectors(Y, Z); B.makeBasis(X, Y, Z); const y = s.y + Math.min(3.05, s.h - 0.95) + 0.02; cells.add('awning', s.x, s.z, new THREE.Matrix4().compose(P.set(s.x + s.nx * 0.04, y, s.z + s.nz * 0.04), Q.setFromRotationMatrix(B), S.set(Math.min(s.w - 0.1, 4.8), 1, 1)), AWN[Math.floor(rand(i * 5 + 1) * 4)]); });
   // ---------- along the streets ----------
-  const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), s.length ? S.set(...s) : S.setScalar(s)), c); };
+  const lit = [], strung = (x, z) => Math.hypot(x + 409, z + 28.3) < 27 || toAvenue(x, z) < 9 || (x > -760 && x < -660 && z > 290 && z < 620);   // palms that carry strings of light at Christmas
+  const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'palmFar' && strung(x, z)) lit.push([x, z, r, s]); if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), s.length ? S.set(...s) : S.setScalar(s)), c); };
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
   const stage = city.buildings.find((b) => b.id === CONCHA), [sx, sz] = stage ? pairs(stage.p).reduce((a, q, i, l) => [a[0] + q[0] / l.length, a[1] + q[1] / l.length], [0, 0]) : [1e6, 1e6];   // no street trees and benches under the shell of La Concha
   const okay = (x, z) => !onStairs(x, z) && cartelFree(x, z) && Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
@@ -102,6 +103,8 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
       at += l;
     }
   });
+  // plane trees and clipped hedges along the walk of Avinguda de la Constitució (photos); the spacing is a guess
+  for (const r of city.roads) if (r.n === 'Avinguda de la Constitució' && r.k === 'pedestrian') { const p = pairs(r.p); let s = 9; for (let i = 1; i < p.length; i++) { const [ax, az] = p[i - 1], l = Math.hypot(p[i][0] - ax, p[i][1] - az), ux = (p[i][0] - ax) / l, uz = (p[i][1] - az) / l; for (; s < l; s += 8.5) for (const e of [-1, 1]) { const x = ax + ux * s - uz * e * 5.4, z = az + uz * s + ux * e * 5.4; if (Math.hypot(x - 79, z + 62) < 11 || Math.hypot(x - 9.5, z + 184.5) < 9 || !okay(x, z) || !site.wallFree(x, z, 1.6)) continue; put('tree', x, z, s * 2.3 + e, 0.86 + rand(s + e) * 0.16); footprints.push([[0.2, 0.2], [0.2, -0.2], [-0.2, -0.2], [-0.2, 0.2]].flatMap(([a, b]) => [x + a, z + b])); for (const d of [-2.2, 2.2]) put('hedge', x + ux * d, z + uz * d, -Math.atan2(uz, ux), 0.75); } s -= l; } }
   // ---------- the Explanada ----------
   const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
   placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
@@ -131,7 +134,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const c = new THREE.Vector3(1e9, 0, 0);
   function update(p) { if (Math.hypot(p.x - c.x, p.z - c.z, p.y - c.y) < 4) return; c.copy(p); const up = Math.max(0, p.y - H(p.x, p.z) - 25); for (const o of items) { const d = Math.hypot(Math.max(0, Math.abs(p.x - o.x) - o.q), Math.max(0, Math.abs(p.z - o.z) - o.q), up); o.im.visible = d < o.far && d >= o.from; if (o.thin) o.im.count = Math.ceil(o.n * Math.min(1, Math.max(0.35, 1.1 - d / 170))); } }
   group.updateMatrixWorld(true);
-  return { group, update, footprints, lamps, counts, site, seats };
+  return { group, update, footprints, lamps, lit, counts, site, seats };
 }
 function bushGeometry() {   // a low clipped bush around a trunk: nine leaf cards on a dome
   const p = [], n = [], u = [], l = [];
