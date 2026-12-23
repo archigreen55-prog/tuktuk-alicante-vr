@@ -8,33 +8,27 @@ import { Indoors } from './indoors.js';
 import { FootSound } from '../audio/footSound.js';
 import { createFootUi } from '../ui/footUi.js';
 import { Valet, planWay } from './valet.js';
-import { PAVED, ROOFED } from '../city/real/slim.js';
+import { RoofMap } from './roofMap.js';
+import { PAVED } from '../city/real/slim.js';
 import { t } from '../i18n.js';
 
 const JUMP = 3, THROW = 21;    // m/s: from this speed he jumps out and rolls; nobody is thrown faster
 const NEAR = 7, SHOP = 3.2;   // m: to the tuk-tuk, to a shop door
 const ICON = { cafe: '☕', restaurant: '🍽', bar: '🍺', pharmacy: '⚕', bakery: '🥐', food: '🛒', fruit: '🍊', fashion: '👗', hair: '💇', optic: '👓', books: '📚', tech: '📱', bank: '🏦', hotel: '🏨', icecream: '🍦', goods: '🛍' };
 
-// The photoreal look draws some houses with domes, towers and stepped roofs, and raises the pavements of the Rambla: their real upper surface, from the meshes.
-function surfaces(scene, city, ids, walk = []) {   // walk: meshes to climb (real.walkable)
-  const near = [], pave = [], push = (out, m) => { const p = m.geometry.attributes.position, ix = m.geometry.index, e = m.matrixWorld.elements, from = m.geometry.drawRange.start, n = Math.min(from + m.geometry.drawRange.count, ix ? ix.count : p.count); for (let i = from; i < n; i++) { const k = ix ? ix.getX(i) : i, x = p.getX(k), y = p.getY(k), z = p.getZ(k); out.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); } };
-  scene.traverse((m) => { if (!m.isMesh || m.isInstancedMesh || !m.geometry.attributes.position) return; if (PAVED.test(m.name)) push(pave, m); else if (ROOFED.test(m.name)) push(near, m); });
-  const roofs = new Map(), boxes = city.buildings.filter((b) => ids.has(b.id)).map((b) => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < b.p.length; i += 2) { x0 = Math.min(x0, b.p[i]); x1 = Math.max(x1, b.p[i]); z0 = Math.min(z0, b.p[i + 1]); z1 = Math.max(z1, b.p[i + 1]); } return { b, x0, x1, z0, z1, list: [] }; });
-  for (let i = 0; i < near.length; i += 9) {
-    const lx = Math.min(near[i], near[i + 3], near[i + 6]), hx = Math.max(near[i], near[i + 3], near[i + 6]), lz = Math.min(near[i + 2], near[i + 5], near[i + 8]), hz = Math.max(near[i + 2], near[i + 5], near[i + 8]), hy = Math.max(near[i + 1], near[i + 4], near[i + 7]);
-    if ((hx - lx) * (hz - lz) < 0.01) continue;   // a wall
-    for (const q of boxes) if (hy > (q.b.y || 0) + q.b.h * 0.4 && lx < q.x1 && hx > q.x0 && lz < q.z1 && hz > q.z0) for (let k = 0; k < 9; k++) q.list.push(near[i + k]);
-  }
-  for (const q of boxes) if (q.list.length) roofs.set(q.b.id, new HeightGrid(q.list));
+// The photoreal look raises the pavements of the Rambla and has stairs and ramps to climb: their upper surface, from the meshes. The roofs come from roofMap.js.
+function surfaces(scene, walk = []) {   // walk: meshes to climb (real.walkable)
+  const pave = [], push = (out, m) => { const p = m.geometry.attributes.position, ix = m.geometry.index, e = m.matrixWorld.elements, from = m.geometry.drawRange.start, n = Math.min(from + m.geometry.drawRange.count, ix ? ix.count : p.count); for (let i = from; i < n; i++) { const k = ix ? ix.getX(i) : i, x = p.getX(k), y = p.getY(k), z = p.getZ(k); out.push(e[0] * x + e[4] * y + e[8] * z + e[12], e[1] * x + e[5] * y + e[9] * z + e[13], e[2] * x + e[6] * y + e[10] * z + e[14]); } };
+  scene.traverse((m) => { if (m.isMesh && !m.isInstancedMesh && m.geometry.attributes.position && PAVED.test(m.name)) push(pave, m); });
   const decks = walk.map((m) => { const l = []; m.updateWorldMatrix(true, false); push(l, m); return new HeightGrid(l, 0.25); });
-  return { roofs, decks, paving: pave.length ? new HeightGrid(pave) : null };
+  return { decks, paving: pave.length ? new HeightGrid(pave) : null };
 }
 
-export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys, horn, isPhone, touch, color, call, drive, warm, buzz, allowed, onChange, onTap }) {
-  let world = null, walker = null, view = null, ride = null, honk = 0, on = false, leaving = 0, rolling = false, shop = null, stepAt = 0; const cam = new WalkCam(), sound = new FootSound(horn);
+export function createFoot({ renderer, scene, city, groundY, bounds, real, drawn, phys, horn, isPhone, touch, color, call, drive, warm, buzz, allowed, onChange, onTap }) {
+  let world = null, skin = null, walker = null, view = null, ride = null, honk = 0, on = false, leaving = 0, rolling = false, shop = null, stepAt = 0; const cam = new WalkCam(), sound = new FootSound(horn);
   const ui = createFootUi({ isPhone, touch, buzz, onTap, onAct: () => api.act(), onDrag: (dx, dy) => cam.drag(dx, dy, isPhone ? 0.0062 : 0.0045) });
   function prepare() {   // on the first way out, not in the loading time of everybody
-    if (world) return; const s = real ? surfaces(scene, city, ownRoofs(), real.walkable) : {};
+    if (world) return; const s = real ? surfaces(scene, real.walkable) : {}; if (real) { s.skin = skin = new RoofMap({ renderer, scene }); s.drawn = drawn(); }
     world = new FootWorld({ city, groundY, bounds, cars: real ? real.footprints : [], ...s }); walker = new Walker(world); view = new WalkerView(scene, real ? 0.34 : 0); if (warm) warm(view.group);
   }
   const rooms = new Indoors({ scene, list: (real && real.rooms) || [], isPhone, say: (s, sec) => ui.say(s, sec), swap: (w, at) => { walker.world = w || world; walker.place(at[0], at[1], at[2], at[3]); cam.room = !!w; cam.reset(at[2]); view.last = at[2]; stepAt = 0; } });
@@ -64,7 +58,7 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
     walker.place(p[0], p[1], phys.heading); cam.reset(phys.heading); if (jump) {   // with the speed of the tuk-tuk, and away from it to his side
       const sx = p[0] - phys.x, sz = p[1] - phys.z, l = Math.hypot(sx, sz) || 1, q = Math.min(1, THROW / Math.hypot(...v)) * 0.8; walker.roll(v[0] * q + sx / l * 3.2, v[1] * q + sz / l * 3.2); rolling = true; cam.jump(); sound.step(1.8);
     }
-    view.last = walker.heading; view.setColor(color()); view.show(true); on = true; ui.setOn(true); if (!jump) ui.say(t(isPhone ? 'ft.hintPhone' : 'ft.hintPc'), 5); buzz(jump ? 70 : 20); onChange(true);
+    view.last = walker.heading; view.setColor(color()); view.show(true); view.fresh = true; on = true; ui.setOn(true); if (!jump) ui.say(t(isPhone ? 'ft.hintPhone' : 'ft.hintPc'), 5); buzz(jump ? 70 : 20); onChange(true);
   }
   function into() { if (!on) return; rooms.leave(); walker.world = world; on = false; rolling = false; shop = null; honk = 0; stopRide(); view.show(false); sound.stop(); ui.setOn(false); onChange(false); }
   const api = {
@@ -85,6 +79,7 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
       if (!on) { ui.update(dt, ok ? { ride: true } : null); return false; }
       honk = Math.max(0, honk - dt); if (rolling && Math.abs(phys.forwardSpeed) < 0.4) rolling = false;
       if (ride) { ride.update(dt, walker); phys.teleport(ride.x, ride.z, ride.heading); phys.forwardSpeed = ride.v; phys.sampleGround(-Math.sin(ride.heading), -Math.cos(ride.heading), Math.cos(ride.heading), -Math.sin(ride.heading)); if (ride.done) { phys.forwardSpeed = 0; if (!phys.fits(ride.x, ride.z, ride.heading)) stopRide(); arrived(); } }
+      if (skin && !rooms.inside && !view.fresh) skin.want(walker.x, walker.z, walker.vx, walker.vz); view.fresh = false;   // not in the first frame: the houses near him are not chosen yet
       const I = ui.input, kx = (keys.any('KeyD', 'ArrowRight') ? 1 : 0) - (keys.any('KeyA', 'ArrowLeft') ? 1 : 0), ky = (keys.any('KeyW', 'ArrowUp') ? 1 : 0) - (keys.any('KeyS', 'ArrowDown') ? 1 : 0);
       rooms.update(dt, walker, view); if (rooms.busy) { I.up = false; }
       const wasRun = walker.mode, x0 = walker.x, z0 = walker.z;

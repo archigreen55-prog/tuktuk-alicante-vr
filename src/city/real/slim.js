@@ -5,7 +5,7 @@ import * as THREE from 'three';
 
 const STILL = /^(real |wide )/, FEW = 300;   // meshes smaller than this many vertices are left alone
 // what the walker reads later (src/game/foot.js, surfaces): the vertices of these stay in the page
-export const PAVED = /^real street\|(paving|asphalt)$/, ROOFED = /^real (landmark|house) far .*(plaster|stone|stone2|trim|brick|lm|slats)$|^real b\d+\|plaster$/;
+export const PAVED = /^real street\|(paving|asphalt)$/;
 // an empty array of the same kind, not null: BatchedMesh asks its index for the size of an element at every draw
 const drop = (a) => a.onUpload(function () { this.array = new this.array.constructor(0); });
 
@@ -21,7 +21,7 @@ function packColors(a) {
 }
 
 export function slim(root, walkable = []) {
-  const kept = new Set(walkable); root.traverse((o) => { if (o.isMesh && (PAVED.test(o.name) || ROOFED.test(o.name))) kept.add(o); });
+  const kept = new Set(walkable); root.traverse((o) => { if (o.isMesh && PAVED.test(o.name)) kept.add(o); });
   const read = new Set([...kept].flatMap((o) => [o.geometry.attributes.position, o.geometry.index])), seen = new Set(), done = new Map(); let bytes = 0;
   root.traverse((o) => {
     const g = o.isMesh && STILL.test(o.name) && o.geometry; if (!g || seen.has(g)) return; seen.add(g);

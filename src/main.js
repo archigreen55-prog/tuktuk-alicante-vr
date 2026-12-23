@@ -1006,7 +1006,7 @@ function setGameMode(mode) {
 // ---------- out of the tuk-tuk (0.26.0): on foot and with the jetpack, src/game/foot.js ----------
 let camBefore = 'chase';
 const foot = createFoot({
-  scene, city, groundY, bounds, real, ownRoofs: () => new Set([...streetBuildings(city), ...drawnIds()]), phys, horn, isPhone: IS_PHONE, touch, buzz, onTap: (x, y) => stories.tap(x, y),
+  renderer, scene, city, groundY, bounds, real, drawn: drawnIds, phys, horn, isPhone: IS_PHONE, touch, buzz, onTap: (x, y) => stories.tap(x, y),
   color: () => STYLE.body[garage.style.body][1], allowed: () => gameMode === 'free' && (!mission || mission.free) && !run && !tour && !inVR && !benchOn && !title.isOpen,
   drive: () => getDrive(), warm: (g) => { const v = g.visible; g.visible = true; try { renderer.compile(g, camera, scene); } finally { g.visible = v; } },   // no shader is built at the first step out
   call: (x, z) => { phys.teleport(x, z, phys.heading); resetToRoad(); },   // the nearest road to him
