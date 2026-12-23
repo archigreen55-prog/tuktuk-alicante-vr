@@ -35,7 +35,9 @@ function drawWall(k, W, S, seed) {
   const us = columns(L, S.pitch), pw = bay(L, S.pitch), low = [], up = [], win = [];
   const free = (i) => !(E.blank || []).includes(i);
   // ground floor
+  const way = E.passage; if (way) { const h = hole(way.u, way.w, 0, way.top, way.w / 2, 5); low.push(h); if (k.lite) W.rect('vertex', h.u0, h.u1, 0, way.top - way.w * 0.18, 0.03, col('#3f382f')); else { W.rect('vertex', h.u0, h.u1, 0, way.top, -4.99, col('#4a4238')); W.flat('stone', h.u0, h.u1, 0.02, -5, 0, 1, col('#b9ad98')); W.arch('trim', h, 0.55, 0.05, tc); W.rect('vertex', h.u0, h.u1, -2, 0.7, 0.09, col('#4a4238')); } }
   us.forEach((u, i) => {
+    if (way && Math.abs(u - way.u) < way.w / 2 + pw * g.w / 2) return;
     const w = Math.min(pw * g.w, pw - 0.9), r = (q) => rand(seed * 31 + W.i * 97 + i * 13 + q);
     if (g.type === 'arcade') {
       if (!free(i)) { const h = hole(u, 1.5, 0, 4.2, 0, 1.2); low.push(h); W.rect('vertex', h.u0, h.u1, 0, 4.2, k.lite ? 0.03 : -1.15, DARK); return; }

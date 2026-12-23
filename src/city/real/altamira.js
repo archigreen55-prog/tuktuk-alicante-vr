@@ -23,8 +23,8 @@ const free = (k, b, base) => { const p = pairs(b.p); return new BentWall(k, FREE
 const axes = (W, pitch, pad = 0.35, min = 2.2) => W.at.slice(1).flatMap((x, i) => { const a = W.at[i] + pad, c = x - pad; if (c - a < min) return []; const m = spread(a, c, pitch); return m.map((u) => [u, (c - a) / m.length]); });
 
 // ---------- the plain town house: French windows with iron balconies, a cornice ----------
-function townHouse(k, b, base, s) {
-  const T = s.G + s.n * s.f + 0.35, C = s.wall, TR = s.trim, o = { frame: s.frame || WHITE, shutter: s.shutter || TR }, [W, F] = start(k, b, base, s.G, s.ground, T, s.side || C), L = W.L, g = ink(3, 5), m = axes(W, s.pitch, 0.3, 1.8);
+export function townHouse(k, b, base, s, begin = start) {
+  const T = s.G + s.n * s.f + 0.35, C = s.wall, TR = s.trim, o = { frame: s.frame || WHITE, shutter: s.shutter || TR }, [W, F] = begin(k, b, base, s.G, s.ground, T, s.side || C), L = W.L, g = ink(3, 5), m = axes(W, s.pitch, 0.3, 1.8);
   for (let r = 0; r < s.n; r++) { const y = s.G + r * s.f, last = r === s.n - 1 && s.small; for (const [u] of m) { const h = F.window(u, s.w || 1.1, y + (last ? 0.9 : 0.12), y + (last ? 2.1 : s.f - 0.6), { ...o, seed: r * 3 + u, leaves: g(r, u) ? s.leaves || null : 'closed' }); if (s.sur) frame(W, h, 0.15, 0.06, TR, false); if (!last && !(s.long && s.long.includes(r))) W.balcony(u - (s.bw || 0.85), u + (s.bw || 0.85), y + 0.06, s.bd || 0.6, s.slab || TR, s.iron || IRON); }
     if (s.long && s.long.includes(r)) W.at.slice(1).forEach((x, i) => { if (x - W.at[i] > 2.4) W.balcony(W.at[i] + 0.35, x - 0.35, y + 0.06, 0.65, s.slab || TR, s.iron || IRON); }); }
   F.lay(0, L, [[s.G, T, s.mat || 'plaster', C]]); W.box('trim', 0, L, s.G - 0.25, s.G - 0.05, 0, 0.14, TR); W.profile('trim', 0, L, [[0, T - 0.3], [0.12, T - 0.25], [0.42, T], [0.42, T + 0.14], [0, T + 0.2]], TR); if (s.quoins && !k.lite) for (const u of W.at) for (let y = s.G + 0.2; y < T - 0.6; y += 0.62) W.box('trim', Math.max(0, u - 0.42), Math.min(L, u + 0.42), y, y + 0.4, 0, 0.05, TR);

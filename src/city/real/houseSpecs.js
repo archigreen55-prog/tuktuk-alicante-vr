@@ -6,6 +6,7 @@
 //   top: { y (cornice), type: 'cornice' | 'eaves', attic: 'awnings' | 'plain' }
 //   front: edges whose pavement sets the height of the house; gf type 'windows': { y0, top, w, rise, bars, door: { edge: axis } }; foot: a stone plinth; floors.blind: roller blinds over the balcony
 //   edges[i].bows: glazed bays { i (axis), w, z, y0, y1, rows, rowH, n, col, frame, trim, panels, rail, balusters }; parts: several houses in one outline
+//   edges[i].passage: an arched way through the house { u (metres from the left), w, top }
 //   edges: { index: { blank: [columns without openings], art: [[cell, u, y, w, h]] } }, tower: a round corner { from, to, r }
 const PLAZA = { block: 'plaza', pitch: 3.95, wall: ['stone', '#ffe7bf', 1.55], base: ['stone', '#ffe9c8', 1.5], trim: ['#ffedd0', 1.2], shutter: '#1f4a3a', frame: '#dfe2d8', iron: '#15231d', quoins: true,
   gf: { h: 6.5, type: 'arcade', w: 0.74, top: 5.7, depth: 2.6 },
@@ -18,7 +19,7 @@ const PLAZA_SHOPS = { h: 6.5, type: 'shops', w: 0.68, top: 3.1 };
 export const HOUSES = {
   'way/269124409': { ...PLAZA, from: 'pa1', edges: { 7: { gf: PLAZA_SHOPS } } },
   'way/269124407': { ...PLAZA, from: 'pa1', edges: { 5: { gf: PLAZA_SHOPS }, 6: { gf: PLAZA_SHOPS } }, top: { y: 19.3, type: 'cornice', attic: 'plain' } },
-  'relation/21099255': { ...PLAZA, from: 't3', guess: true },
+  'relation/21099255': { ...PLAZA, from: 't3', guess: true, edges: { 0: { gf: PLAZA_SHOPS }, 5: { gf: PLAZA_SHOPS } } },
   'way/269009537': { ...PLAZA, from: 't3', guess: true, top: { y: 19.3, type: 'cornice', attic: 'plain' } },
   // Audiencia Provincial: pale stone, tall arches, few wide windows, an open top storey under tiled eaves, the carved arms
   'way/33197821': { block: 'plaza', from: 'pa1', pitch: 4.55, wall: ['stone', '#fff4ea', 1.72], base: ['stone', '#fff3e6', 1.66], trim: ['#fff6ea', 1.2], frame: '#33383a', shutter: '#6b6458', iron: '#1b1d1f',
@@ -29,7 +30,7 @@ export const HOUSES = {
   'way/268434611': { block: 'plaza', from: 't3', pitch: 3.6, wall: ['stone', '#fff0dc', 1.6], base: ['stone', '#fff0dc', 1.5], trim: ['#fff5e6', 1.2], frame: '#20443c', shutter: '#20443c', iron: '#191b1c',
     gf: { h: 5.0, type: 'shops', w: 0.6, top: 3.5 },
     floors: [{ y0: 5.7, y1: 8.2, w: 1.2, bal: 'each', sur: 'crest' }, { y0: 9.5, y1: 11.9, w: 1.2, bal: 'each', sur: 'crest' }, { y0: 13.4, y1: 15.1, w: 1.4, rise: 0.65, band: true }],
-    top: { y: 16.3, type: 'cornice', attic: 'plain' } },
+    edges: { 13: { passage: { u: 3.4, w: 4.6, top: 4.85 } } }, top: { y: 16.3, type: 'cornice', attic: 'plain' } },
   // Rafael Altamira 14: red walls with stone frames over a stone floor with ornate balconies
   'way/269008944': { block: 'altamira', from: 'ra14', pitch: 2.5, wall: ['plaster', '#a85c4a', 1.0], base: ['stone', '#ffeed8', 1.45], trim: ['#f6e6cc', 1.1], frame: '#d9e2e6', shutter: '#b9bec0', iron: '#3a3f42', baseTo: 6.55,
     gf: { h: 3.6, type: 'shops', w: 0.78, top: 2.95 },
