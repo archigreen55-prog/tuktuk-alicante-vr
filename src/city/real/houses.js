@@ -4,9 +4,11 @@ import { batchHouses } from './houseBatch.js';
 import * as THREE from 'three';
 import { pairs, orient, rand } from '../geo.js';
 import { Kit, Wall, col } from './kit.js';
-import { HOUSES, ARCHES } from './houseSpecs.js';
+import { HOUSES as DRAWN, ARCHES } from './houseSpecs.js';
+import { CARDS } from './cardSpecs.js';
 import { bay as glazedBay } from './centre.js';
 
+const HOUSES = { ...DRAWN, ...CARDS };
 export const houseIds = () => new Set(Object.keys(HOUSES));
 const hole = (u, w, y0, y1, rise = 0, d = 0.26) => ({ u0: u - w / 2, u1: u + w / 2, y0, y1, rise, d });
 const DARK = col('#231c18'), LAMP = col('#ffe2b0');
@@ -31,7 +33,7 @@ function baseOf(b, H, S = {}) {   // the pavement: the middle of the heights in 
 
 function drawWall(k, W, S, seed) {
   const L = W.L, [wm, wh, wk] = S.wall, wc = col(wh, wk), bc = col(S.base[1], S.base[2]), tc = col(...S.trim), iron = col(S.iron), sh = { frame: col(S.frame), shutter: col(S.shutter) }, E = (S.edges || {})[W.i] || {}, g = E.gf || S.gf, top = S.top.y;
-  if (W.shared) { W.rect(wm, 0, L, -4, top, 0, wc); return; }
+  if (W.shared || (S.only && !S.only.includes(W.i))) { W.rect(wm, 0, L, -4, top, 0, wc); return; }
   const us = columns(L, S.pitch), pw = bay(L, S.pitch), low = [], up = [], win = [];
   const free = (i) => !(E.blank || []).includes(i);
   // ground floor
@@ -112,7 +114,7 @@ function drawHouse(k, b, base, S) {
 export const houseBays = (b, H) => split(b).flatMap((q) => baysOf(q.b, q.S, H));
 function baysOf(b, S, H) {
   if (S.gf.type === 'windows') return []; const base = baseOf(b, H, S), k = new Kit(true), out = [];
-  for (const W of wallsOf(k, b, base, S)) { if (W.shared) continue; const E = (S.edges || {})[W.i] || {}, gf = E.gf || S.gf, us = columns(W.L, S.pitch), pw = bay(W.L, S.pitch), w = Math.min(pw * gf.w, pw - 0.9); us.forEach((u, i) => { if ((E.blank || []).includes(i) || w < 1.5 || (gf.type === 'shops' && i === Math.floor(us.length / 2) && us.length > 1)) return; const q = W.P(u, 0, gf.type === 'arcade' ? -gf.depth + 0.06 : -0.26); out.push({ x: q[0], z: q[2], y: base, nx: W.n[0], nz: W.n[1], dx: W.dir[0], dz: W.dir[1], w: w + 0.05, h: gf.type === 'arcade' ? 4.6 : gf.top + 0.3, key: `h|${b.id}|${W.i}|${i}` }); }); }
+  for (const W of wallsOf(k, b, base, S)) { if (W.shared || (S.only && !S.only.includes(W.i))) continue; const E = (S.edges || {})[W.i] || {}, gf = E.gf || S.gf, us = columns(W.L, S.pitch), pw = bay(W.L, S.pitch), w = Math.min(pw * gf.w, pw - 0.9); us.forEach((u, i) => { if ((E.blank || []).includes(i) || w < 1.5 || (gf.type === 'shops' && i === Math.floor(us.length / 2) && us.length > 1)) return; const q = W.P(u, 0, gf.type === 'arcade' ? -gf.depth + 0.06 : -0.26); out.push({ x: q[0], z: q[2], y: base, nx: W.n[0], nz: W.n[1], dx: W.dir[0], dz: W.dir[1], w: w + 0.05, h: gf.type === 'arcade' ? 4.6 : gf.top + 0.3, key: `h|${b.id}|${W.i}|${i}` }); }); }
   return out;
 }
 // an arch over a street between two houses: the same wall seen from both sides
