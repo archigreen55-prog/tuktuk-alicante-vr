@@ -27,7 +27,7 @@ export function checkStories(data, ids = null) {
       if (lang !== 'uk' && CYR.test(JSON.stringify({ ...q }))) errors.push(`${w}: у тексті є кирилиця`);
     }
     if (s.uk && s.en) { if ((s.uk.long || []).length !== (s.en.long || []).length) notes.push(`${at}: абзаців ${s.uk.long.length} українською й ${s.en.long.length} англійською`); for (const f of ['look', 'legend']) if (!!s.uk[f] !== !!s.en[f]) errors.push(`${at}.${f}: є лише однією мовою`); }
-    if (!(s.sources || []).length) errors.push(`${at}: немає джерел`); for (const q of s.sources || []) if (!q.title || !/^https?:\/\//.test(q.url || '')) errors.push(`${at}: джерело без назви чи адреси`);
+    if (!(s.sources || []).length) errors.push(`${at}: немає джерел`); for (const q of s.sources || []) if (!q.title || !/^https?:\/\//.test(q.url || '')) errors.push(`${at}: джерело без назви чи адреси`); else if (CYR.test(q.title)) errors.push(`${at}: назву джерела бачать усіма мовами, а вона кирилицею: «${q.title}»`);
   }
   if (ids) { for (const id of ids) if (!seen.has(id)) errors.push(`${id}: місце є на карті, а історії немає`); for (const id of seen) if (!ids.includes(id)) errors.push(`${id}: історія є, а місця на карті немає`); }
   return { errors, notes, n: list.length };
