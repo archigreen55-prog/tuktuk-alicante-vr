@@ -352,3 +352,12 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - Santa Cruz: the ground no longer climbs through the wall of the square, and the paving beside the stairs does not lean on it.
 - Load at q=low, 9 views: the old centre is as before or lighter (far carriageway cells are left out at street level), near the new district up to a quarter more triangles (up to about 320 thousand). Not measured on a phone.
 - `test-valet.mjs`: 7 % instead of 5 % of the calls may take longer than 20 s, because the land round Plaza Mar 2 is open.
+
+### 0.79.0: Puerta del Mar, Teatro Arniches
+
+- `puertaMar.js`: the round fountain (`way/592793240`), lawns, palms, the flag (`node/9456720881`). The mound of the height model under the fountain is levelled. By photos «Puerta del Mar, Alicante» 01–04 (Wikimedia Commons, Varondán, CC BY-SA 4.0). A guess: heights, where each palm stands. The coat of arms on the flag is left out.
+- `statues.js`: the monument to the fallen of the Air Force (`node/13610250128`), by the same photos; its back is not on them.
+- `arniches.js`: Teatro Arniches (`way/274134319`) with the offices above it, by «Teatro Arniches, Alicante» 01–03 (Varondán, CC BY-SA 4.0) and «Alicante - Teatro Arniches» (Zarateman, public domain). The offices also stand on `way/274134323`, which the city data has no block for; `ARNICHES_YARD` stops the tuk-tuk there. The posters are plain colours, no faces. A guess: the south and the west side.
+- `water.js`: the moving water of both fountains, taken out of `luceros.js`.
+- Load at q=low: at Puerta del Mar +4 % triangles (724 thousand), elsewhere as before. Not measured on a phone.
+- The advertising columns with events come from their own branch (0.78.0).

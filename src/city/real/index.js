@@ -38,6 +38,8 @@ import { buildTrafficView } from './trafficView.js';
 import { TOWERS, HEIGHTS, buildTowers } from './towers.js';
 import { PLAZA_MAR } from './plazaMarShape.js';
 import { buildPlazaMar } from './plazaMar.js';
+import { ARNICHES_YARD } from './arniches.js';
+import { levelPuertaMar, buildPuertaMar } from './puertaMar.js';
 import { PYRAMID, buildPyramid } from './pyramid.js';
 import { buildOutskirts } from './outskirts.js';
 import { levelFort, buildFort } from './fort.js';
@@ -75,7 +77,7 @@ export function prepareTerrain(terrain, city) {
   levelTerrain(terrain, axis);
   levelLuceros(terrain);
   levelShore(terrain, city);
-  claimCanalejas(city); levelFort(terrain, city); levelCliff(terrain, city); for (const b of city.buildings) if (HEIGHTS[b.id]) b.h = HEIGHTS[b.id];   // the map gives the Riscal 14 m
+  levelPuertaMar(terrain); claimCanalejas(city); levelFort(terrain, city); levelCliff(terrain, city); for (const b of city.buildings) if (HEIGHTS[b.id]) b.h = HEIGHTS[b.id];   // the map gives the Riscal 14 m
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
   levelCruz(terrain, city);   // so does this one: the stairs and the square of Santa Cruz
@@ -155,7 +157,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   mats.fortEarth = new THREE.MeshLambertMaterial({ map: earth, vertexColors: true }); const fort = buildFort({ H: groundY, mats, low }), granSol = buildGranSol({ city, H: groundY, mats, T }), towers = buildTowers({ city, H: groundY, mats, T, low }), concha = buildConcha({ city, H: groundY, mats, low }), pyramid = buildPyramid({ H: groundY, T }), mall = buildPlazaMar({ H: groundY, mats, low, T }), outskirts = terrain ? buildOutskirts({ H: groundY, terrain, city, T, low, skirt: scene.getObjectByName('ground skirt'), sea: scene.getObjectByName('sea') }) : null; if (outskirts) scene.add(outskirts.group); scene.add(fort.group, granSol.group, towers.group, concha.group, pyramid.group, mall.group);
   const roadSigns = buildSigns({ data: signs, H: groundY, low, move: ramblaKerb(axis) }); scene.add(roadSigns.group);
   const trafficView = buildTrafficView({ mats, H: groundY, low, night: T.lamps > 1 }); scene.add(trafficView.group);
-  const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group);
+  const luceros = buildLuceros({ H: groundY, mats, low }); scene.add(luceros.group); const puerta = buildPuertaMar({ H: groundY, mats, low, grass }); scene.add(puerta.group);
   const roofs = buildRoofs({ city, omit: drawn, street: ids, mats, roofTex: roof, low, H: groundY }); scene.add(roofs.group);
   const marina = buildMarina({ city, H: groundY, low, mats }); scene.add(marina.group);
   const cliff = buildCliff({ H: groundY, mats, low, city, zebras: signs ? signs.zebras : [], keepClear }); scene.add(cliff.group);
@@ -210,11 +212,11 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   landmarks.batch(renderer); houses.batch(renderer);   // after the last word on the materials: a batch draws with copies of them
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
-  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, cliff.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, concha.group, pyramid.group, mall.group, lanes.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, puerta.group, roofs.group, marina.group, mushrooms.group, cliff.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, concha.group, pyramid.group, mall.group, lanes.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   // from the street nobody sees the carriageway a kilometre away between the houses: those cells of it are left out, unless he stands high
   const farRoads = []; scene.traverse((o) => { if (o.isMesh && /^(roads|depth)/.test(o.name) && o.visible) { o.geometry.computeBoundingSphere(); const s = o.geometry.boundingSphere.clone().applyMatrix4(o.matrixWorld); farRoads.push([o, s.center.x, s.center.z, s.radius]); } }); const ROADS = low ? 650 : 1100;
   function update(camera) {
-    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); mall.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); walks.update(cp); { const high = cp.y - groundY(cp.x, cp.z) > 14 || cp.y > 45; for (const [o, x, z, r] of farRoads) o.visible = high || Math.hypot(cp.x - x, cp.z - z) - r < ROADS; } lanes.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); mall.update(cp); puerta.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); walks.update(cp); { const high = cp.y - groundY(cp.x, cp.z) > 14 || cp.y > 45; for (const [o, x, z, r] of farRoads) o.visible = high || Math.hypot(cp.x - x, cp.z - z) - r < ROADS; } lanes.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
     people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
     const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); marina.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
@@ -247,9 +249,9 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, festive: !!xmas,   // the Christmas things stand in the streets
     walkable: [...square.walkable, ...fort.walkable],
     fences: [...square.fences, ...luceros.fences, ...walk.fences, ...mall.fences, ...lanes.fences, ...PALACE_FENCE],
-    footprints: [...props.footprints, ...luceros.footprints, ...mushrooms.footprints, ...cliff.footprints, ...park.footprints, ...monuments.footprints, ...figPrints(), ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
+    footprints: [ARNICHES_YARD, ...props.footprints, ...luceros.footprints, ...puerta.footprints, ...mushrooms.footprints, ...cliff.footprints, ...park.footprints, ...monuments.footprints, ...figPrints(), ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
     tick: (dt, x, z, reach) => {
-      wide.tick(dt); luceros.tick(dt); park.tick(dt); if (xmas) xmas.tick(dt); crowd.tick(dt, x, z, reach);
+      wide.tick(dt); luceros.tick(dt); puerta.tick(dt); park.tick(dt); if (xmas) xmas.tick(dt); crowd.tick(dt, x, z, reach);
       if (guests.group.visible) guests.tick(dt, x, z, reach);
       if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
     },
