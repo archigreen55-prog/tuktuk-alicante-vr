@@ -180,6 +180,12 @@
 - Навантаження в легкому режимі: +1…+4 % трикутників, біля Militares +6 %, викликів +8…+27.
 - Зразки (Wikimedia Commons, CC BY-SA 4.0), Varondán: «Casa de Socorro, Alicante 03–05», «Casa Gomis-Iborra 01–04», «Colegio Territorial de Arquitectos de Alicante 01–03», «Colegio Oficial Farmacéuticos Alicante -1», «Sede Universitaria Ciudad de Alicante 01, 02», «Manzana de los Militares, Alicante 01, 02», «Edificio Conde de Casa Rojas, Alicante».
 
+## Ще шість будинків: Casa de las Brujas, Carlton, Les Monges, Lamaignere, San Fernando 15, Miguel Soler 12 (23.12.2026)
+- `brujas.js`: Casa de las Brujas (way/22780079), колишній Hotel Carlton на розі Рамбли й Explanada (way/53270808), Hostal Les Monges Palace (way/269125014), Casa Lamaignere (relation/21057400, раніше спрощена в `houseSpecs.js`), San Fernando 15 (relation/21063191), Miguel Soler 12 (way/265435393).
+- Умовне: перший поверх Lamaignere, San Fernando 15 і башт Casa de las Brujas (на фото закрито), тильні стіни.
+- Навантаження в легкому режимі: −10…+3 % трикутників, викликів +1…+24.
+- Зразки (Wikimedia Commons, CC BY-SA або суспільне надбання): Joanbanjo «Alacant, casa de les Bruixes», «Casa de les Bruixes - Alacant», «Casa Lamaignere, Alacant», «Edifici al carrer sant Ferran, 15, Alacant», «Edifici al carrer Miguel Soler, 12, Alacant»; Etnacila «Alicante042010CasaGadea»; Varondán «Antiguo Hotel Carlton, Alicante 01, 02»; Zarateman «Alicante - Hostal Les Monges Palace 2».
+
 ## Вуличні знімки в 3D
 Google Street View не можна: правила забороняють завантажувати знімки, склеювати їх і діставати з них дані.
 Можливі джерела: власна зйомка з тук-тука, Wikimedia, Mapillary (CC BY-SA, для програм потрібен ключ доступу).

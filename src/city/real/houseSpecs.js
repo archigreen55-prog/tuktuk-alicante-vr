@@ -22,11 +22,6 @@ export const HOUSES = {
     gf: { h: 7.2, type: 'arcade', w: 0.7, top: 6.4, depth: 2.6 },
     floors: [{ y0: 7.7, y1: 10.3, w: 1.9, bal: 'each', sur: 'flat' }, { y0: 11.9, y1: 13.5, w: 1.6, sur: 'flat' }, { y0: 14.9, y1: 16.5, w: 1.6, sur: 'flat' }, { y0: 17.9, y1: 20.4, w: 3.2, bal: 'rail', open: true }],
     top: { y: 21.0, type: 'eaves' }, edges: { 6: { blank: [0], art: [['coat', 2.4, 14.6, 2.6, 3.2]] } } },
-  // the white house beside Casa Carbonell: sandstone below, sand-coloured panels over wide windows, garlands, a round corner
-  'relation/21057400': { block: 'explanada', from: 'c4', pitch: 3.3, wall: ['plaster', '#fbfaf6', 1.18], base: ['stone', '#ffdfc6', 1.36], trim: ['#fff8ee', 1.14], frame: '#eceae4', shutter: '#b9a98a', iron: '#4a4d50', panel: '#e9d9ae',
-    gf: { h: 7.0, type: 'shops', w: 0.66, top: 3.4, mezz: [4.5, 6.3], rustic: true },
-    floors: [0, 1, 2, 3, 4].map((i) => ({ y0: 7.6 + i * 3.35, y1: 9.95 + i * 3.35, w: 1.5, bal: i === 0 ? 'long' : 'each', closed: 0.2, sur: 'panel', swag: i > 0 })).concat([{ y0: 24.4, y1: 26.6, w: 1.6, bal: 'rail', closed: 0.15, pillars: true }]),
-    top: { y: 27.4, type: 'cornice', attic: 'plain' }, tower: { from: 0, to: 9, r: 2.05, top: 30.6 } },
   // left of the town hall, after the repair of its front: cream stone, two floors of balconies, arched windows under the cornice
   'way/268434611': { block: 'plaza', from: 't3', pitch: 3.6, wall: ['stone', '#fff0dc', 1.6], base: ['stone', '#fff0dc', 1.5], trim: ['#fff5e6', 1.2], frame: '#20443c', shutter: '#20443c', iron: '#191b1c',
     gf: { h: 5.0, type: 'shops', w: 0.6, top: 3.5 },
