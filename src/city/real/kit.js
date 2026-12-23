@@ -43,8 +43,8 @@ export class Kit {
     const e = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], f = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]]; let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; const l = Math.hypot(...n) || 1, s = (up ? n[1] < 0 : n[1] > 0) ? -1 : 1; n = n.map((v) => (v / l) * s);
     this.quad(mat, p, [n, n, n, n], uv, c);
   }
-  polygon(mat, ring, y, c) {
-    const pts = ring.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) { const p = [i, j, k, k].map((q) => [ring[q][0], y, ring[q][1]]), n = [0, 1, 0]; this.quad(mat, p, [n, n, n, n], p.flatMap((q) => [q[0] / 3, q[2] / 3]), c); }
+  polygon(mat, ring, y, c, tile = 3) {
+    const pts = ring.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) { const p = [i, j, k, k].map((q) => [ring[q][0], y, ring[q][1]]), n = [0, 1, 0]; this.quad(mat, p, [n, n, n, n], p.flatMap((q) => [q[0] / tile, q[2] / tile]), c); }
   }
   // far: every plain surface goes into one mesh with the mean colours of the photos (one draw call instead of four or five)
   build(mats, name, far = false) {

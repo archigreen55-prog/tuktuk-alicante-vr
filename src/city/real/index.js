@@ -36,6 +36,7 @@ import { levelFort, buildFort } from './fort.js';
 import { claimCanalejas, buildCanalejas, KIOSK } from './canalejas.js';
 import { buildMonuments } from './monuments.js';
 import { figPrints } from './ficus.js';
+import { usePaths, buildPaths } from './paths.js';
 import { CASTLE_HOUSES } from './castleData.js';
 import { loadSetting } from '../../settings.js';
 import { buildRoofs } from './roofs.js';
@@ -80,8 +81,9 @@ const ramblaKerb = (axis) => (s) => {
   const n = axis.n[Math.min(axis.length - 1, q.s)], c = axis.at(q.s, 0), u = Math.sign((x - c[0]) * n[0] + (z - c[1]) * n[1]) || 1, p = axis.at(q.s, u * (ROAD_HALF + 0.95));
   return [type, p[0], p[1], dx, dz, ROAD_HALF, side];
 };
-export async function buildReal({ renderer, scene, city, groundY, params, isPhone, tiles, photos, cuts, bounds, keepClear = [], shops = [], signs = null }) {
+export async function buildReal({ renderer, scene, city, groundY, params, isPhone, tiles, photos, cuts, bounds, keepClear = [], shops = [], signs = null, paths = null }) {
   const t0 = performance.now(), T = TIMES[params.get('time') || timeOfDay()] || TIMES.evening, low = params.has('q') ? params.get('q') === 'low' : isPhone, aniso = Math.min(low ? 2 : 8, renderer.capabilities.getMaxAnisotropy());
+  usePaths(paths);
   if (T.night) installNight(city.meta.rect);
   const [plaster, asphalt, brick, paving, stone, bark, palmbark] = await Promise.all(['plaster', 'asphalt', 'brick', 'paving', 'stone', 'bark', 'palmbark'].map((n) => TX.surfaceSet(n, aniso)));
   const sets = { plaster, asphalt, brick, paving, stone }, [grass, earth, rock, roof] = await Promise.all(['grass', 'earth', 'rock', 'roof'].map((n) => TX.photo(n, aniso)));
@@ -139,7 +141,7 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const roofs = buildRoofs({ city, omit: drawn, street: ids, mats, roofTex: roof, low, H: groundY }); scene.add(roofs.group);
   const marina = buildMarina({ city, H: groundY, low, mats }); scene.add(marina.group);
   const mushrooms = buildMushrooms({ H: groundY, mats, low }); scene.add(mushrooms.group);
-  const park = buildCanalejas({ H: groundY, mats, low, grass, earth, festive: T === TIMES.navidad }), monuments = buildMonuments({ H: groundY, mats, low, sea: realShore().y }); scene.add(park.group, monuments.group);
+  const park = buildCanalejas({ H: groundY, mats, low, grass, earth, festive: T === TIMES.navidad }), monuments = buildMonuments({ H: groundY, mats, low, sea: realShore().y }); const walks = buildPaths({ H: groundY, mats, low, bounds, earth }); scene.add(park.group, monuments.group, walks.group);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], shops: placed, keepClear }) : null; if (xmas) scene.add(xmas.group);
   if (T.lamps > 1 && !T.night) {
@@ -186,9 +188,9 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
   const look = new THREE.Vector3(), at = new THREE.Vector3(), cp = new THREE.Vector3();
   scene.updateMatrixWorld(true); shadows.collect(scene); shadows.update(new THREE.Vector3(), true);   // a map exists before anything is drawn
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
-  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, park.group, monuments.group, fort.group, granSol.group, towers.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
+  for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, roofs.group, marina.group, mushrooms.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
-    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); walks.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
     people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
     const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); marina.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
@@ -224,6 +226,6 @@ export async function buildReal({ renderer, scene, city, groundY, params, isPhon
       if (guests.group.visible) guests.tick(dt, x, z, reach);
       if (axis.near(x, z).d < 260 || people.group.visible) people.tick(dt, x, z, reach);
     },
-    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, mushrooms: mushrooms.stats, park: park.tris, monuments: { count: monuments.count, tris: Math.round(monuments.tris) }, fort: fort.tris, granSol: granSol.tris, towers: towers.stats, signs: { posts: roadSigns.posts.length, tris: roadSigns.tris }, xmas: xmas && xmas.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
+    stats: { ...stats, tris: Math.round(tris), ...props.counts, landmarks: landmarks.stats, houses: houses.stats, luceros: luceros.tris, roofs: roofs.stats, marina: marina.stats, mushrooms: mushrooms.stats, park: park.tris, paths: walks.tris, monuments: { count: monuments.count, tris: Math.round(monuments.tris) }, fort: fort.tris, granSol: granSol.tris, towers: towers.stats, signs: { posts: roadSigns.posts.length, tris: roadSigns.tris }, xmas: xmas && xmas.stats, wide: wideProps.counts, crowd: crowd.count, shops: placed.length, people: people.count, peopleTris: people.tris, low, ms: Math.round(performance.now() - t0) },
   };
 }

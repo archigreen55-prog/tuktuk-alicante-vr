@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { pairs, rand } from '../geo.js';
 import { Kit, col } from './kit.js';
+import { pathFree } from './paths.js';
 
 const RING = [[-460.5, -684.8], [-458.1, -713.2], [-453, -720.7], [-448.8, -722.2], [-443.6, -721.8], [-390.7, -684.3], [-396.1, -636.9], [-408.7, -633.9], [-411.4, -563.8], [-432.5, -568.1], [-433.4, -563.6], [-437.2, -559.1], [-441.7, -557.3], [-447, -556], [-451.8, -557.3], [-456.2, -560.6], [-458.9, -565], [-459.7, -569.6], [-458.7, -575.7], [-455.9, -579.1], [-451.2, -582.8], [-445.5, -585], [-443, -632.1], [-458.2, -634], [-462.8, -662]];
 const TOP = 86, LEAN = 0.17, PAR = 1.25, BOX = [-660, -330, -800, -470];
@@ -11,6 +12,7 @@ const inRing = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 1; i
 // the nearest point of the outline: [distance, x, z]
 const edge = (x, z) => { let m = [1e9, 0, 0]; RING.forEach((a, i) => { const b = RING[(i + 1) % RING.length], u = b[0] - a[0], v = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * u + (z - a[1]) * v) / (u * u + v * v))), px = a[0] + u * t, pz = a[1] + v * t, d = Math.hypot(x - px, z - pz); if (d < m[0]) m = [d, px, pz]; }); return m; };
 export const fortFree = (x, z) => x < -480 || x > -370 || z < -740 || z > -540 || (!inRing(RING, x, z) && edge(x, z)[0] > 6);
+export const fortTop = (x, z) => (x > -480 && x < -370 && z > -740 && z < -540 && inRing(RING, x, z) ? TOP : null);
 let state = null;
 
 // before the city is built: the hill is cut back to the foot of the walls, the flat top is drawn here
@@ -23,7 +25,7 @@ export function levelFort(terrain, city) {
   for (const p of city.parks) { const q = pairs(p), x = q.reduce((a, r) => a + r[0], 0) / q.length, z = q.reduce((a, r) => a + r[1], 0) / q.length; if (x > -545 && x < -500 && z > -660 && z < -620) { p.own = true; (state ||= { parks: [] }).parks.push(q); } }
 }
 
-const STONE = col('#ddd0bb', 1.0), PALE = col('#efe2ca', 1.15), EARTH = new THREE.Color(2.3, 2.5, 2.9);
+const STONE = col('#ddd0bb', 1.0), PALE = col('#efe2ca', 1.15), EARTH = new THREE.Color(1.7, 2.0, 2.35);
 export function buildFort({ H, mats, low }) {
   const k = new Kit(false), deck = new Kit(false), n = RING.length, area = RING.reduce((s, a, i) => { const b = RING[(i + 1) % n]; return s + a[0] * b[1] - b[0] * a[1]; }, 0), sgn = area > 0 ? 1 : -1, out = RING.map((a, i) => { const b = RING[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); return [sgn * (b[1] - a[1]) / l, -sgn * (b[0] - a[0]) / l, l]; });
   // corners move outwards along the mitre, so the leaning faces meet in a sharp edge
@@ -35,7 +37,7 @@ export function buildFort({ H, mats, low }) {
     const ring = (y, o) => [0, 1].map((t) => { const q = P(t, y), e = miter[(i + t) % n]; return [q[0] + e[0] * o, y, q[2] + e[1] * o]; }), band = (y0, o0, y1, o1, c, nr) => { const [p, q] = ring(y0, o0), [r, s] = ring(y1, o1); k.quad('stone', [p, q, s, r], [nr, nr, nr, nr], [0, 0, N[2] / 2.6, 0, N[2] / 2.6, 0.12, 0, 0.12], c); }; band(TOP - 0.25, 0, TOP - 0.1, 0.2, PALE, [N[0] * 0.6, -0.8, N[1] * 0.6]); band(TOP - 0.1, 0.2, TOP + 0.12, 0.2, PALE, [N[0], 0, N[1]]); band(TOP + 0.12, 0.2, TOP + 0.24, 0, PALE, [N[0] * 0.6, 0.8, N[1] * 0.6]);
     band(TOP + PAR, 0, TOP + PAR + 0.02, -0.95, PALE, [0, 1, 0]); const [p, q] = ring(TOP + PAR, -0.95), nb = [-N[0], 0, -N[1]]; k.quad('stone', [[p[0], TOP - 0.1, p[2]], [q[0], TOP - 0.1, q[2]], q, p], [nb, nb, nb, nb], [0, 0, N[2] / 2.6, 0, N[2] / 2.6, 0.5, 0, 0.5], STONE);
   });
-  deck.polygon('earth', RING, TOP, EARTH);
+  deck.polygon('earth', RING, TOP, EARTH, 11);
   // the inner walls: long raised platforms along the west and the north
   for (const r of [[[-456.5, -712.7], [-458.6, -664], [-447, -662.5], [-441, -690], [-447.6, -693.7], [-446, -708.2], [-449, -717.5], [-453, -717.5]], [[-433, -712.4], [-395, -686.2], [-404.5, -678.6], [-421.7, -687.4], [-434.4, -693.7], [-432.9, -700.4], [-437.4, -703.5]]]) {
     const s = r.reduce((v, a, i) => { const b = r[(i + 1) % r.length]; return v + a[0] * b[1] - b[0] * a[1]; }, 0) > 0 ? 1 : -1; r.forEach((a, i) => { const b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), N = [s * (b[1] - a[1]) / l, 0, -s * (b[0] - a[0]) / l]; k.quad('stone', [[a[0], TOP - 0.2, a[1]], [b[0], TOP - 0.2, b[1]], [b[0], TOP + 3.4, b[1]], [a[0], TOP + 3.4, a[1]]], [N, N, N, N], [0, 0, l / 2.6, 0, l / 2.6, 1.4, 0, 1.4], PALE); for (let q = 3; q < l - 2 && l > 14; q += 4.2) { const x = a[0] + (b[0] - a[0]) * q / l + N[0] * 0.03, z = a[1] + (b[1] - a[1]) * q / l + N[2] * 0.03, ux = (b[0] - a[0]) / l * 0.75, uz = (b[1] - a[1]) / l * 0.75; k.quad('vertex', [[x - ux, TOP, z - uz], [x + ux, TOP, z + uz], [x + ux, TOP + 1.9, z + uz], [x - ux, TOP + 1.9, z - uz]], [N, N, N, N], [0, 0, 1, 0, 1, 1, 0, 1], col('#2b231c')); } });
@@ -51,7 +53,7 @@ export function buildFort({ H, mats, low }) {
 export function plantFort({ put, H, site, PINE, DARK, SCRUB }) {
   if (!state) return; const inPark = (x, z) => state.parks.some((p) => inRing(p, x, z)), pine = (x, z, r, y, s) => { const a = [x, z, r(4) * 6.28, s, y - 0.3, PINE[Math.floor(r(6) * 3)]]; put('pine', ...a.slice(0, 5), DARK); put('pineFar', ...a); };
   for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) {
-    const r = (n) => rand(i * 71 + j * 23 + n * 6.1), x = BOX[0] + (i + r(1)) * 8.3, z = BOX[2] + (j + r(2)) * 8.3; if (!inPark(x, z) || !fortFree(x, z) || !site.wallFree(x, z, 3) || !site.roadFree(x, z, 3)) continue; const y = H(x, z), slope = Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6; if (slope > 1.1) continue;
+    const r = (n) => rand(i * 71 + j * 23 + n * 6.1), x = BOX[0] + (i + r(1)) * 8.3, z = BOX[2] + (j + r(2)) * 8.3; if (!inPark(x, z) || !fortFree(x, z) || !site.wallFree(x, z, 3) || !site.roadFree(x, z, 3) || !pathFree(x, z, 1.2)) continue; const y = H(x, z), slope = Math.hypot(H(x + 3, z) - H(x - 3, z), H(x, z + 3) - H(x, z - 3)) / 6; if (slope > 1.1) continue;
     const grove = Math.sin(x * 0.05) + Math.sin(z * 0.043 + x * 0.02 + 1) + 0.6 * Math.sin((x + z) * 0.09); if (r(3) < 0.52 + grove * 0.2) pine(x, z, r, y, 0.75 + r(5) * 0.55); else if (r(3) < 0.62 + grove * 0.14) put('tree', x, z, r(4) * 6.28, 0.6 + r(5) * 0.4); else if (r(7) < 0.6) { const a = [x, z, r(4) * 6.28, 0.7 + r(5) * 1.3, y - 0.12, SCRUB[Math.floor(r(6) * 5)]]; put('scrub', ...a); put('scrubFar', ...a); }
   }
   for (const [x, z] of [[-447, -566], [-442, -574], [-451, -571], [-437, -601], [-417, -606], [-414, -650], [-402, -664], [-436, -655]]) pine(x, z, (n) => rand(x * 3 + z + n * 2.3), TOP, 0.6);
