@@ -19,13 +19,13 @@ export const FIRSTLINE_IDS = Object.keys(PLAN), FIRSTLINE_FRONTS = fronts, first
 const IRON = col('#25282b'), WHITE = col('#f4f1ea', 1.18), BARK = col('#3b2c26'), STONE = col('#ddd2bd', 1.12);
 
 // a body in front of the wall: w wide, z deep, its sides slanted over `cw`
-const body = (W, u, wd, z, cw = 0.04) => { const q = (x, d) => { const p = W.P(x, 0, d); return [p[0], p[2]]; }; return new BentWall(W.k, [q(u - wd / 2, 0), q(u - wd / 2 + cw, z), q(u + wd / 2 - cw, z), q(u + wd / 2, 0)], W.base); };
-const caps = (W, u, wd, z, y0, y1, c) => { W.flat('plaster', u - wd / 2, u + wd / 2, y0, 0, z, -1, c.clone().multiplyScalar(0.75)); W.flat('plaster', u - wd / 2, u + wd / 2, y1, 0, z, 1, c); };
+export const body = (W, u, wd, z, cw = 0.04) => { const q = (x, d) => { const p = W.P(x, 0, d); return [p[0], p[2]]; }; return new BentWall(W.k, [q(u - wd / 2, 0), q(u - wd / 2 + cw, z), q(u + wd / 2 - cw, z), q(u + wd / 2, 0)], W.base); };
+export const caps = (W, u, wd, z, y0, y1, c) => { W.flat('plaster', u - wd / 2, u + wd / 2, y0, 0, z, -1, c.clone().multiplyScalar(0.75)); W.flat('plaster', u - wd / 2, u + wd / 2, y1, 0, z, 1, c); };
 // a glazed storey of a body: parapet, panes, lintel
-const glazed = (B, y, f, sill, head, c, blind, bar, seed, pitch = 0.9, mat = 'plaster') => { const L = B.L; B.rect(mat, 0, L, y, y + sill, 0, c); B.rect(mat, 0, L, y + head, y + f, 0, c); ribbon(B, 0.05, L - 0.05, y + sill, y + head, pitch, blind, bar, seed); };
+export const glazed = (B, y, f, sill, head, c, blind, bar, seed, pitch = 0.9, mat = 'plaster') => { const L = B.L; B.rect(mat, 0, L, y, y + sill, 0, c); B.rect(mat, 0, L, y + head, y + f, 0, c); ribbon(B, 0.05, L - 0.05, y + sill, y + head, pitch, blind, bar, seed); };
 // a solid balcony between a and c
-const tray = (W, a, c, y, z, h, col_, mat = 'plaster') => { W.box(mat, a, c, y - 0.3, y + h, z - 0.14, z, col_); W.flat(mat, a, c, y - 0.3, 0, z, -1, col_.clone().multiplyScalar(0.72)); W.flat(mat, a, c, y + 0.02, 0, z, 1, col_); for (const [u, s] of [[a, -1], [c, 1]]) W.side(mat, u, y - 0.3, y + h, 0, z, s, col_); };
-const cornice = (W, y, z, c) => W.profile('trim', 0, W.L, [[0, y - 0.5], [z * 0.35, y - 0.42], [z * 0.5, y - 0.2], [z, y - 0.1], [z, y], [0, y + 0.03]], c);
+export const tray = (W, a, c, y, z, h, col_, mat = 'plaster') => { W.box(mat, a, c, y - 0.3, y + h, z - 0.14, z, col_); W.flat(mat, a, c, y - 0.3, 0, z, -1, col_.clone().multiplyScalar(0.72)); W.flat(mat, a, c, y + 0.02, 0, z, 1, col_); for (const [u, s] of [[a, -1], [c, 1]]) W.side(mat, u, y - 0.3, y + h, 0, z, s, col_); };
+export const cornice = (W, y, z, c) => W.profile('trim', 0, W.L, [[0, y - 0.5], [z * 0.35, y - 0.42], [z * 0.5, y - 0.2], [z, y - 0.1], [z, y], [0, y + 0.03]], c);
 const urns = (W, us, y, c) => { if (W.k.lite) return; for (const u of us) { const q = W.P(u, 0, -0.05); W.k.revolve('trim', q[0], q[2], W.base, [[0.16, y], [0.1, y + 0.15], [0.26, y + 0.45], [0.2, y + 0.7], [0.03, y + 0.95]], 8, c); } };
 
 // ---------- the pale cream house of 1900: tall windows with single balconies, two stacks of dark glazed miradors ----------
