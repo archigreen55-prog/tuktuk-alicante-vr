@@ -288,6 +288,13 @@ Google Street View не можна: правила забороняють зав
 - Not found on the map: the fountain of Calle Toledo. Names of bars and a guesthouse seen in the photos are left out.
 - Load (q=low, six places in the quarter): 0 to 4 % more triangles than 0.65.1.
 
+## 0.69.0: MARQ, railway station, bullring
+
+- **MARQ** (`marq.js`, way/22749867): towers, colonnade, round bays, terraces, tile picture (drawn anew), yellow street wall with fence (`streetWall`), three fig trees placed by eye. Photos by Concepcion AMAT ORTA (Wikimedia Commons, CC BY 3.0), used as reference only. By eye: all heights, the far end behind the wards, the north-western street wall is missing.
+- **Station** (`station.js`, way/20987191): granite wings, mirror boxes, clock, steps, six palms. Photos by Zarateman (CC0) and FDV (CC BY-SA 4.0). By eye: heights, sides, the roof of the long hall. The operator's logo is left out.
+- **Bullring** (`arena.js`): posters without a real event, cloth on the gallery rail, lower entrances in the stand, paler roof. Photos by Zarateman (CC0) and Varondán (CC BY-SA 4.0).
+- Load at q=low, navidad, against 0.65.1: MARQ square 207k to 319k triangles, station 201k to 217k, bullring 548k to 572k; draw calls +25, +15, +5. Not measured on a phone.
+
 ## 0.67.0–0.68.0: statues, the pyramid, ADDA, the garden of the Diputación (23.12.2026)
 - Statues (`figures.js`, `monuments.js`, `statues.js`): faces, coats, El Adivinador with his signs, the ceramic walls of the monument to the Constitution, the bed of the Pieds-noirs. Seen by eye on photos from Wikimedia Commons: Carlos Quesada (El adivinador), Varondán (Constitución, Pieds-noirs, Miró, Varela), Foundling (Maisonnave), CC BY-SA 4.0. The faces are simple, not portraits.
 - Edificio Montreal, "La Pirámide" (`pyramid.js`, way/266286896): it stands outside the play area and is seen from afar. Storeys, lift towers and shop wings come from the building parts of OpenStreetMap, windows and colours from photos by Zarateman (CC0) and Choinowski (CC BY-SA 4.0). The garden is a guess. Its long faces never meet the sun of the game, so they are lifted in colour.
