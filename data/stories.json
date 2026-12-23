@@ -509,7 +509,19 @@
      "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/santaMaria/photo.webp",
+    "credit": {
+     "title": "File:Basílica de Santa María, Alicante, España, 2014-07-04, DD 41.JPG",
+     "author": "Diego Delso",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Santa_Mar%C3%ADa,_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_41.JPG",
+     "modifications": "обрізано до 4:3 і квадрата, зменшено, стиснено у WebP, метадані видалено",
+     "status": "prototype"
+    }
+   }
   },
   {
    "id": "belltower",
@@ -598,7 +610,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/font.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pila_baptismal_renaixentista_de_l'esgl%C3%A9sia_de_santa_Maria,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "cristoanimas",
@@ -639,7 +660,16 @@
      "url": "https://es.wikipedia.org/wiki/Convento_de_la_Precios%C3%ADsima_Sangre_de_Cristo_(Alicante)"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/cristoanimas.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_07.jpg"
+    }
+   }
   },
   {
    "id": "castello",
@@ -655,8 +685,8 @@
      "Він став хіміком і мав наречену, Маріону."
     ],
     "long": [
-     "У вересні 1936 року його засудили в Лериді за те, що він назвався католиком. Перед розстрілом двадцятидворічний Франсеск написав три листи: рідним, учителеві й нареченій. Він просив Маріону не сумувати й бути щасливою.",
-     "2001 року папа Іван Павло Другий проголосив його блаженним."
+     "У вересні 1936 року його засудили в Лериді за те, що він назвався католиком. Перед розстрілом двадцятидворічний Франсеск написав три листи: сестрам із тіткою, нареченій і другові-священнику Роману Галану. Він просив Маріону не плакати й вийти заміж, якщо вона зможе.",
+     "Маріона згодом вийшла заміж і мала дітей. 2001 року папа Іван Павло Другий проголосив Франсеска блаженним."
     ]
    },
    "en": {
@@ -667,8 +697,8 @@
      "He became a chemist and had a fiancée, Mariona."
     ],
     "long": [
-     "In September 1936 he was sentenced in Lleida for saying that he was a Catholic. Before he was shot, twenty-two-year-old Francesc wrote three letters: to his family, to his teacher and to his fiancée. He asked Mariona not to grieve and to be happy.",
-     "In 2001 pope John Paul the Second declared him blessed."
+     "In September 1936 he was sentenced in Lleida for saying that he was a Catholic. Before he was shot, twenty-two-year-old Francesc wrote three letters: to his sisters and aunt, to his fiancée and to a friend, the priest Román Galán. He asked Mariona not to cry, and to marry if she could.",
+     "Mariona did marry later and had children. In 2001 pope John Paul the Second declared Francesc blessed."
     ]
    },
    "sources": [
@@ -718,7 +748,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/lapaz.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_11.jpg"
+    }
+   }
   },
   {
    "id": "sanjose",
@@ -761,7 +800,16 @@
      "url": "https://www.udep.edu.pe/castellanoactual/el-hipocoristico-pepe/"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sanjose.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_12.jpg"
+    }
+   }
   },
   {
    "id": "carmen",
@@ -798,7 +846,16 @@
      "url": "https://www.alicante.es/es/node/22116"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/carmen.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_13.jpg"
+    }
+   }
   },
   {
    "id": "medicos",
@@ -841,7 +898,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/medicos.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_14.jpg"
+    }
+   }
   },
   {
    "id": "organ",
@@ -883,7 +949,16 @@
      "url": "https://alicanteplaza.es/alicanteplaza/historia-de-la-basilica-de-santa-maria-de-alicante"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/organ.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_19.jpg"
+    }
+   }
   },
   {
    "id": "soledad",
@@ -927,7 +1002,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/soledad.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_15.jpg"
+    }
+   }
   },
   {
    "id": "altar",
@@ -977,11 +1061,20 @@
      "url": "https://www.museodelprado.es/en/the-collection/art-work/the-adoration-of-the-magi/cfc45fc4-f60d-4d99-83c2-b2934f99a491"
     },
     {
-     "title": "Generalitat Valenciana: Antonio Villanueva",
-     "url": "https://cultura.gva.es/"
+     "title": "Generalitat Valenciana: Antonio Villanueva (PDF)",
+     "url": "https://cultura.gva.es/documents/161634402/163458798/Delicatessen_Antonio_Villanueva-1.pdf/adefb008-9310-47d6-9a4c-8b9c7c64566a"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/altar.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_20.jpg"
+    }
+   }
   },
   {
    "id": "vault",
@@ -1025,7 +1118,16 @@
      "url": "https://alicanteturismo.com/en/?p=176876"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/vault.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Voltes_de_l'esgl%C3%A9sia_de_santa_Maria,_Alacant.JPG"
+    }
+   }
   },
   {
    "id": "socorro",
@@ -1070,7 +1172,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/socorro.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_25.jpg"
+    }
+   }
   },
   {
    "id": "pilar",
@@ -1109,7 +1220,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/pilar.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_24.jpg"
+    }
+   }
   },
   {
    "id": "firepaint",
@@ -1130,7 +1250,7 @@
      "Картину про ту ніч написав Антоніо Вільянуева. За неї заплатили сімдесят лібр і ще двадцять за раму."
     ],
     "look": "Знайди на картині полум’я над церквою і людей, які дивляться на нього.",
-    "legend": "Хроніст Вірáвенс писав, що на дні скриньки лишилися круглі сліди від трьох гостій."
+    "legend": "Хроніст Віравенс писав, що на дні скриньки лишилися круглі сліди від трьох гостій."
    },
    "en": {
     "name": "The painting of the fire",
@@ -1152,11 +1272,20 @@
      "url": "https://alicanteplaza.es/alicanteplaza/misterios-de-la-basilica-de-santa-maria-de-alicante"
     },
     {
-     "title": "Generalitat Valenciana: Antonio Villanueva",
-     "url": "https://cultura.gva.es/"
+     "title": "Generalitat Valenciana: Antonio Villanueva (PDF)",
+     "url": "https://cultura.gva.es/documents/161634402/163458798/Delicatessen_Antonio_Villanueva-1.pdf/adefb008-9310-47d6-9a4c-8b9c7c64566a"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/firepaint.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_24.jpg"
+    }
+   }
   },
   {
    "id": "inmaculada",
@@ -1200,7 +1329,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/inmaculada.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_27.jpg"
+    }
+   }
   },
   {
    "id": "scorcia",
@@ -1241,7 +1379,16 @@
      "url": "https://www.alicante.es/es/node/422"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/scorcia.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_28.jpg"
+    }
+   }
   },
   {
    "id": "animas",
@@ -1284,7 +1431,16 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/animas.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_31.jpg"
+    }
+   }
   },
   {
    "id": "cristomar",
@@ -1366,7 +1522,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/sanantonio.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Bas%C3%ADlica_de_Santa_Mar%C3%ADa_19.jpg"
+    }
+   }
   },
   {
    "id": "juanes",
@@ -1409,7 +1574,16 @@
      "url": "https://en.wikipedia.org/wiki/John_the_Apostle"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/juanes.webp",
+    "credit": {
+     "author": "Millars",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_16.jpg"
+    }
+   }
   },
   {
    "id": "gothicvirgin",
@@ -1451,7 +1625,16 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     }
    ],
-   "reviewed": false
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/gothicvirgin.webp",
+    "credit": {
+     "author": "Joanbanjo",
+     "license": "CC BY-SA 3.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Escultura_g%C3%B2tica_de_la_Mare_de_D%C3%A9u_a_l'esgl%C3%A9sia_de_santa_Maria_d'Alacant,_segle_XIV-XV.jpg"
+    }
+   }
   },
   {
    "id": "lions",

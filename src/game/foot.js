@@ -37,7 +37,7 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
     if (world) return; const s = real ? surfaces(scene, city, ownRoofs(), real.walkable) : {};
     world = new FootWorld({ city, groundY, bounds, cars: real ? real.footprints : [], ...s }); walker = new Walker(world); view = new WalkerView(scene, real ? 0.34 : 0); if (warm) warm(view.group);
   }
-  const rooms = new Indoors({ scene, list: (real && real.rooms) || [], isPhone, say: (s, sec) => ui.say(s, sec), swap: (w, at) => { walker.world = w || world; walker.place(at[0], at[1], at[2], at[3]); cam.reset(at[2]); view.last = at[2]; stepAt = 0; } });
+  const rooms = new Indoors({ scene, list: (real && real.rooms) || [], isPhone, say: (s, sec) => ui.say(s, sec), swap: (w, at) => { walker.world = w || world; walker.place(at[0], at[1], at[2], at[3]); cam.room = !!w; cam.reset(at[2]); view.last = at[2]; stepAt = 0; } });
   const toTuk = () => Math.hypot(phys.x - walker.x, phys.z - walker.z), near = () => !rooms.inside && !ride && toTuk() < NEAR && Math.abs(walker.y - groundY(phys.x, phys.z)) < 2.5;
   // a free place beside the tuk-tuk: the driver's left, the right, behind, in front
   function place() {
@@ -101,7 +101,7 @@ export function createFoot({ scene, city, groundY, bounds, real, ownRoofs, phys,
       return true;
     },
     // puts the camera behind him; returns how much wider the view gets, degrees
-    look(dt, camera) { const c = cam.update(dt, walker, walker.world); camera.position.set(c.px, c.py, c.pz); camera.lookAt(c.lx, c.ly, c.lz); view.group.visible = !c.close; rooms.look(camera); return c.fov; },
+    look(dt, camera) { cam.room = !!rooms.inside; const c = cam.update(dt, walker, walker.world); camera.position.set(c.px, c.py, c.pz); camera.lookAt(c.lx, c.ly, c.lz); view.group.visible = !c.close; rooms.look(camera); return c.fov; },
   };
   return api;
 }

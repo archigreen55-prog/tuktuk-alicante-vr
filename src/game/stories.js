@@ -54,7 +54,7 @@ export class Stories {
     const houses = new Map(buildings.map((b) => [b.id, b])), stones = new Map(monuments.map((m) => [m.name, m])); this.missing = [];
     const add = (id, m, rest) => {
       const s = { id, kind: m.kind || rest.kind || 'house', group: rest.group || m.group || 'sights', icon: rest.icon || m.icon || '', room: m.room || null, h: m.h || 0, r: m.r || 0, spots: [], houses: [], ...rest };
-      if (s.room) { s.e = m.e; s.v = m.v; s.y = m.y || 0; s.h = m.h || 2.4; s.w = m.w || 1.6; s.turn = m.turn || null; } else {
+      if (s.room) { s.e = m.e; s.v = m.v; s.y = m.y || 0; s.h = m.h || 2.4; s.w = m.w || 1.6; } else {
         for (const n of m.monuments || (m.monument ? [m.monument] : [])) { const q = stones.get(n); if (q) s.spots.push({ x: q.x, z: q.z, r: Math.max(0.6, q.r || 0) }); else this.missing.push(`${id}: пам'ятник ${n}`); }
         for (const o of m.osm || []) { const b = houses.get(o); if (b) { s.houses.push(b); if (!this.byHouse.has(o)) this.byHouse.set(o, id); } else this.missing.push(`${id}: дім ${o}`); }
         if (m.p) s.spots.push({ x: m.p[0], z: m.p[1], r: m.r || 0.6 }); s.line = m.line || null; if (!s.spots.length && !s.houses.length && !s.line) { this.missing.push(`${id}: немає місця`); return; }
@@ -90,11 +90,13 @@ export class Stories {
     return best;
   }
   // what the finger is on. v: { px, py, eye: [x, y, z], ray: [x, y, z], see(x, y, z) -> [px, py] or null when it is behind the camera }, signs: the stories whose signs hang there now,
-  // room: { id, at(e, v) -> [x, z], y } inside a building. Returns { story } or { house } (a house without a story) or null
+  // room: { id, at(e, v) -> [x, z], y, me: [x, z] of the man } inside a building. Returns { story } or { house } (a house without a story) or null
   pick(v, signs = [], room = null) {
     const far = TAP.far; let best = null, score = 1e9; const vec = (x, y, z) => { const d = [x - v.eye[0], y - v.eye[1], z - v.eye[2]], l = Math.hypot(...d) || 1; return { l, d: d.map((q) => q / l) }; };
     if (room) {
-      for (const s of this.list) { if (s.room !== room.id) continue; const [x, z] = room.at(s.e, s.v), a = v.see(x, room.y + s.y, z), b = v.see(x, room.y + s.y + s.h, z); if (!a || !b) continue; const h = Math.max(36, Math.abs(a[1] - b[1])), w = Math.max(24, h / s.h * s.w * 0.6), cy = (a[1] + b[1]) / 2, ox = Math.abs(v.px - (a[0] + b[0]) / 2) / w, oy = Math.abs(v.py - cy) / (h * 0.6); if (ox > 1 || oy > 1) continue; const q = vec(x, room.y + s.y, z).l * (0.6 + ox + oy); if (q < score) { score = q; best = s; } }
+      for (const s of signs) { const p = s.mark && v.see(...s.mark), q = p ? Math.hypot(p[0] - v.px, p[1] - v.py) : 1e9; if (q < TAP.finger && q < score) { score = q; best = s; } } if (best) return { story: best };
+      const me = Math.hypot(room.me[0] - v.eye[0], room.me[1] - v.eye[2]) * 0.9;   // what is between the camera and him is not what he looks at
+      for (const s of this.list) { if (s.room !== room.id) continue; const [x, z] = room.at(s.e, s.v); if (Math.hypot(x - v.eye[0], z - v.eye[2]) < me) continue; const a = v.see(x, room.y + s.y, z), b = v.see(x, room.y + s.y + s.h, z); if (!a || !b) continue; const h = Math.max(36, Math.abs(a[1] - b[1])), w = Math.max(24, h / s.h * s.w * 0.6), cy = (a[1] + b[1]) / 2, ox = Math.abs(v.px - (a[0] + b[0]) / 2) / w, oy = Math.abs(v.py - cy) / (h * 0.6); if (ox > 1 || oy > 1) continue; const q = vec(x, room.y + s.y, z).l * (0.6 + ox + oy); if (q < score) { score = q; best = s; } }
       return best ? { story: best } : null;
     }
     for (const s of signs) { const y = s.shown ?? s.signY, p = v.see(s.at[0], y, s.at[1]); if (!p) continue; const q = Math.hypot(p[0] - v.px, p[1] - 14 - v.py); if (q < TAP.finger && q < score) { const e = vec(s.at[0], y, s.at[1]), h = this.sight.first(v.eye, e.d, e.l - 1.2); if (!h) { score = q; best = s; } } } if (best) return { story: best };

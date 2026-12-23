@@ -50,11 +50,11 @@ export function createStoryBook(g) {
   }
   // a sign that would be above the screen (he is close, the phone lies on its side) slides down along the thing, under the line with the name
   const LOW = () => Math.min(122, innerHeight * 0.4), row = (x, y, z) => { if (v3.set(x, y, z).applyMatrix4(g.camera.matrixWorldInverse).z > -0.3) return null; return (1 - v3.applyMatrix4(g.camera.projectionMatrix).y) / 2 * innerHeight; };
-  function lift(q, dt) { const lo = q.ground + 1.3, a = row(q.at[0], q.signY, q.at[1]), b = a == null ? null : row(q.at[0], lo, q.at[1]), want = a == null || b == null || a >= LOW() || b - a < 1 ? q.signY : q.signY - Math.min(1, (LOW() - a) / (b - a)) * (q.signY - lo); q.shown = q.shown == null || Math.abs(q.shown - want) > 6 ? want : q.shown + (want - q.shown) * Math.min(1, dt * 7); return q.shown; }
-  const spot = () => (room ? { id: room.id, at: room.made.at, y: room.made.y } : null);
+  function lift(q, dt, at = q.at, hi = q.signY, lo = q.ground + 1.3) { const a = row(at[0], hi, at[1]), b = a == null ? null : row(at[0], lo, at[1]), want = a == null || b == null || a >= LOW() || b - a < 1 ? hi : hi - Math.min(1, (LOW() - a) / (b - a)) * (hi - lo); q.shown = q.shown == null || Math.abs(q.shown - want) > 6 ? want : q.shown + (want - q.shown) * Math.min(1, dt * 7); return q.shown; }
+  const spot = () => (room ? { id: room.id, at: room.made.at, y: room.made.y, me: [me().x, me().z] } : null);
   let signs = [];
   function tap(px, py) {
-    if (!S || !live) return false; const r = S.pick(view(px, py), room ? [] : signs, spot());
+    if (!S || !live) return false; const r = S.pick(view(px, py), signs, spot());
     if (r && r.story) { const id = r.story.id; if (talker.on && talker.id !== id) talker.stop(); after = null; left = null; cur = id; how = nowNear === id && !live.quiet ? 'near' : 'tap'; until = time + KEEP; g.buzz(12); g.sound('gate.ok'); draw(); return true; }
     if (r && r.house && r.t < TAP.house && live.kmh < SLOW) { let best = null, bd = 400; for (const s of S.list) { if (s.room || found.has(s.id)) continue; const d = Math.hypot(s.at[0] - me().x, s.at[1] - me().z); if (d < bd) { bd = d; best = s; } } if (best) { const q = text(best.id); g.flash(t('sto.none', { v: `${best.icon || '📍'} ${q.name}`, n: Math.max(5, Math.round(bd / 5) * 5) }), 3.2); } }
     return false;
@@ -73,7 +73,7 @@ export function createStoryBook(g) {
       const far = room ? SIGNS.room : foot ? SIGNS.foot : SIGNS.drive, list = []; if (loadSetting('stories.marks', true) !== false && !s.quiet) for (const q of S.list) { if ((q.room || null) !== (who.room || null)) continue; const dx = q.room ? q.e - who.e : q.at[0] - who.x, dz = q.room ? q.v - who.v : q.at[1] - who.z, d = Math.hypot(dx, dz); if (d > far) continue; const to = q.room ? Math.atan2(dx, dz) : Math.atan2(-dx, -dz); if (q.id === cur || d < 6 || Math.cos(to - who.dir) > 0.1) list.push([q.id === cur ? -1 : d, q]); }
       signs = list.sort((a, b) => a[0] - b[0]).slice(0, 6).map((x) => x[1]); draw();
     } else if (fresh) draw();
-    marks.update(dt, g.camera, signs.map((q) => { const place = q.place && (g.spec() || {}).places[q.place], o = { id: q.id, sign: q.icon, img: place ? iconOf(place) : null, found: found.has(q.id) }; if (q.room) { const [x, z] = room.made.at(q.e, q.v); return { ...o, x, y: room.made.y + q.y + q.h + 0.15, z, d: 6 }; } return { ...o, x: q.at[0], y: lift(q, dt), z: q.at[1], d: Math.hypot(q.at[0] - me().x, q.at[1] - me().z) }; }), cur, room ? 1 : 0);
+    marks.update(dt, g.camera, signs.map((q) => { const place = q.place && (g.spec() || {}).places[q.place], o = { id: q.id, sign: q.icon, img: place ? iconOf(place) : null, found: found.has(q.id) }; if (q.room) { const at = room.made.at(q.e, q.v), y = room.made.y, hi = y + q.y + q.h + 0.15; q.mark = [at[0], lift(q, dt, at, hi, Math.min(hi, y + 1.7)), at[1]]; return { ...o, x: at[0], y: q.mark[1], z: at[1], d: 6 }; } return { ...o, x: q.at[0], y: lift(q, dt), z: q.at[1], d: Math.hypot(q.at[0] - me().x, q.at[1] - me().z) }; }), cur, room ? 1 : 0);
   }
   let told = null;
   function album(group = null) {
