@@ -47,6 +47,9 @@ const KNOWN = {
   // Carrer de Sant Roc below the chapel: peach, white with old tiles, dark red, and the low yellow house with a tiled roof opposite
   'way/269574584': K('#f0b48c', '#4a4f55', 'terrace', { dado: 'stone' }), 'way/269574558': K(WHITE, '#4a4f55', 'terrace', { dado: 'tiles', high: 2.4, pergola: true, climb: true }), 'way/269574579': K('#a5382f', '#e2ddd0', 'terrace', { climb: true, boxes: true, belly: true }), 'way/269571507': K('#eec25a', '#7a4a34', 'tiles', { belly: true, dado: 'stone' }),
 };
+// the row on the square of Carrer de Sant Antoni climbs the hill in steps, as in the photos: one or two floors on the square, a terrace with a room behind it, and above that the garden wall of the lane at the top
+const STEPPED = new Set(['191', '187', '193', '202', '204', '196', '198', '185', '189'].map((e) => 'way/269497' + e));
+const sunk = (id) => !!KNOWN[id]?.low || STEPPED.has(id);
 export const SANTACRUZ_KNOWN = Object.keys(KNOWN);
 const styleOf = (b) => {
   const id = Math.round(+b.id.split('/')[1]) % 1e6, r = (i) => rand(id * 7 + i * 131), w = pick(WALLS, r(1)), t = pick(TRIMS, r(2))[0], d = r(3);
@@ -57,11 +60,48 @@ const inRing = (p, x, z) => { let r = false; for (let i = 0, j = p.length - 1; i
 // ---------- a house ----------
 // the free space in front of a wall: over a passage of a metre and a half there is neither a balcony nor an awning
 const ahead = (S, u) => { const W = cruzWays(), v = S.P(u, 0, 0.05); return W ? W.ahead(v[0], v[2], S.n[0], S.n[1]) : 9; };
-function house(k, b, base, H) {
-  const p = pairs(b.p), n = p.length, st = styleOf(b), { r } = styleOf({ id: b.id }), [front, ...others] = PLAN[b.id], lv = st.lv || b.lv || 2, f = 2.85, T = 0.2 + lv * f, wall = col(...st.wall), trim = st.trim ? col(st.trim) : null, shut = { frame: st.trim === '#6b4a30' || !st.trim ? col('#5a4030') : col('#f0eee8'), shutter: r(8) < 0.4 && trim ? trim : col('#d8cdb8') }, R = rand;
+// the part of a ring between two depths behind the front; party[i] is 1 for a wall shared with a neighbour, 2 for the cut on the side of the front, 3 for the cut at the back
+function slice(p, party, depth, from, to) {
+  let P = p.map((q, i) => ({ q, w: party[i] }));
+  for (const [t, sg, mark] of [[from, 1, 2], [to, -1, 3]]) {
+    const out = [], d = (a) => (depth(a.q) - t) * sg;
+    P.forEach((a, i) => { const c = P[(i + 1) % P.length], da = d(a), dc = d(c), x = () => { const f = da / (da - dc); return [a.q[0] + (c.q[0] - a.q[0]) * f, a.q[1] + (c.q[1] - a.q[1]) * f]; };
+      if (da >= 0) { out.push(a); if (dc < 0) out.push({ q: x(), w: mark }); } else if (dc >= 0) out.push({ q: x(), w: a.w }); });
+    P = out;
+  }
+  return P;
+}
+function stepped(k, b, base, H) {
+  const p = pairs(b.p), n = p.length, st = styleOf(b), { r } = styleOf({ id: b.id }), front = PLAN[b.id][0], F0 = flat(k, b, base, (front + 1) % n, front), lv = Math.min(2, st.lv || b.lv || 1), T = 0.2 + lv * 2.85, wall = col(...st.wall), trim = st.trim ? col(st.trim) : null;
+  const raw = ([x, z]) => (F0.o.a[0] - x) * F0.n[0] + (F0.o.a[1] - z) * F0.n[1], deep = Math.max(...p.map(raw)), hill = Math.max(...p.filter((q) => raw(q) > deep - 2.5).map(([x, z]) => H(x, z))) - base;
+  const party = p.map((_, i) => (i === front ? 0 : 1)), D = [deep * 0.46, deep * 0.76], top = Math.max(T + 1.2, hill + 1.05), mid = Math.min(top - 0.6, Math.max(T + 2.75, (T + top) / 2));
+  const A = slice(p, party, raw, -1, D[0]), a = A.findIndex((e) => e.w === 0), { hut, pergola, ...own } = st;
+  house(k, { ...b, p: A.flatMap((e) => e.q), e: A.map((e) => (e.w ? '1' : '0')).join(''), lv }, base, H, { front: a, st: { ...own, hut: false, pergola: pergola || false } });
+  [[D[0], D[1], T, mid], [D[1], deep + 1, mid, top]].forEach(([d0, d1, y0, y1], j) => {
+    const P = slice(p, party, raw, d0, d1), m = P.length; if (m < 3) return;
+    P.forEach((e, i) => {
+      const S = new Wall(k, { a: P[(i + 1) % m].q, b: e.q, seed: i * 0.31 }, base), L = S.L; if (L < 0.05 || (e.w === 3 && j === 0)) return;
+      const crown = y1 + (j ? 0 : e.w === 2 ? 0.05 : 0.4);
+      if (e.w !== 2) { S.rect('plaster', 0, L, -12, crown, 0, wall); if (!k.lite) S.rect('plaster', 0, L, y1 - 1.1, crown, -0.02, wall); return; }
+      const F = new Front(S), tall = y1 - y0 > 2.6; if (tall) spread(0.25, L - 0.25, 2.3).forEach((u, i) => { const w = 0.95, door = i === 0, s = r(300 + i + j * 9), h = F.window(u, w, y0 + (door ? 0.05 : 0.9), y0 + 2.05, { frame: col('#5a4030'), shutter: trim && s < 0.5 ? trim : col('#d8cdb8'), d: 0.18, seed: i + j * 5, leaves: s < 0.5 ? 'closed' : null }); if (trim) ring(S, h, 0.09, trim); });
+      F.lay(0, L, [[y0 - 0.4, crown, 'plaster', wall]]);
+      if (st.edge || trim) S.rect('vertex', 0, L, crown - 0.18, crown, 0.03, st.edge ? col(st.edge) : trim);
+      if (j === 0) { S.rail(0.1, L - 0.1, crown, -0.08, 0.8, IRON, false); if (!k.lite) for (let u = 0.5; u < L - 0.3; u += 1 + r(310 + Math.round(u)) * 1.2) wallPot(S, u, crown + 0.05, r(320 + Math.round(u * 3))); }
+      if (!k.lite && r(330 + j) < 0.75) for (let u = r(331) * 1.2; u < L - 1.4; u += 1.7 + r(332 + Math.round(u)) * 2) S.image('cruz', u, u + 1.5, crown - 1.5, crown + 0.15, 0.1, CRUZ[r(333 + Math.round(u * 2)) < 0.5 ? 'bougain' : 'vine'], LEAF);
+      if (!k.lite && j === 0 && r(340) < 0.6) {   // a pergola of dark beams on the terrace of the front part
+        const w = Math.min(L - 0.3, 3.4), q = [S.P(0.15, 0, 2.1), S.P(0.15 + w, 0, 2.1)]; for (const v of q) k.revolve('vertex', v[0], v[2], base, [[0.05, y0], [0.05, y0 + 2.2]], 4, col('#5b4030')); for (let i = 0; i < w / 0.5; i++) S.box('vertex', 0.15 + i * 0.5, 0.24 + i * 0.5, y0 + 2.2, y0 + 2.3, 0, 2.3, col('#5b4030'));
+      }
+    });
+    k.polygon('stone', P.map((e) => e.q), base + y1 - (j ? 1.1 : 0), [col('#b9654a', 1.1), col('#cfc6b6')][r(350 + j) < 0.5 ? 0 : 1]);
+  });
+  b.h = base + top - (b.y || 0);
+}
+function house(k, b, base, H, cut = null) {
+  if (!cut && STEPPED.has(b.id)) return stepped(k, b, base, H);
+  const p = pairs(b.p), n = p.length, st = cut?.st || styleOf(b), { r } = styleOf({ id: b.id }), [front, ...others] = cut ? [cut.front] : PLAN[b.id], lv = st.lv || b.lv || 2, f = 2.85, T = 0.2 + lv * f, wall = col(...st.wall), trim = st.trim ? col(st.trim) : null, shut = { frame: st.trim === '#6b4a30' || !st.trim ? col('#5a4030') : col('#f0eee8'), shutter: r(8) < 0.4 && trim ? trim : col('#d8cdb8') }, R = rand;
   const F0 = flat(k, b, base, (front + 1) % n, front), depth = ([x, z]) => Math.max(0, (F0.o.a[0] - x) * F0.n[0] + (F0.o.a[1] - z) * F0.n[1]), rise = (q) => Math.min(2.4, depth(q) * 0.2), tiled = st.roof === 'tiles', pa = tiled ? 0 : 0.4;
   const upper = others.map((q) => { const W = flat(k, b, base, (q + 1) % n, q), v = W.P(W.L / 2, 0, 1); return H(v[0], v[2]) + 2.2; });   // over a lane higher up the slope there is a floor at least
-  if (b.id === 'way/269351336') base = YARD.y - 0.25; else if (st.low) base -= st.drop || 0; else base += Math.max(0, H(p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n) + 1.4 - base - T, ...upper.map((y) => y - base - T)); F0.base = base;   // the map's slope is smoother than the terraces cut into it
+  if (b.id === 'way/269351336') base = YARD.y - 0.25; else if (sunk(b.id)) base -= st.drop || 0; else base += Math.max(0, H(p.reduce((s, q) => s + q[0], 0) / n, p.reduce((s, q) => s + q[1], 0) / n) + 1.4 - base - T, ...upper.map((y) => y - base - T)); F0.base = base;   // the map's slope is smoother than the terraces cut into it
   for (let q = 0; q < n; q++) {
     const S = flat(k, b, base, (q + 1) % n, q), L = S.L, main = q === front, lane = main || others.includes(q); if (L < 0.05) continue;
     if (tiled) { const a = p[(q + 1) % n], c = p[q], ya = T + rise(a), yc = T + rise(c), N = S.N(0); if (ya + yc > 2 * T + 0.02) k.quad('plaster', [S.P(0, T), S.P(L, T), S.P(L, yc), S.P(0, ya)], [N, N, N, N], [0, T / 2.4, L / 2.4, T / 2.4, L / 2.4, yc / 2.4, 0, ya / 2.4], wall); }
@@ -127,7 +167,7 @@ export function laneSteps(city, H, data) {
 }
 // the drawn slope is coarser than the height used for walking and stands up to 0.6 m above it here: next to the lanes it is pressed down under the paving
 export function sinkGround(scene, city, H) {
-  const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2 + 4])), W = cruzWays(), pits = city.buildings.filter((b) => KNOWN[b.id]?.low).map((b) => pairs(b.p)), pit = (x, z) => pits.some((p) => inRing(p, x, z)), yard = (x, z) => YARD.ring.some(([a, b]) => Math.hypot(x - a, z - b) < 2.6) || inRing(YARD.ring, x, z);   // pits: the houses that stand lower than the hill behind them
+  const strips = lanesOf(city).flatMap((r) => pairs(r.p).slice(1).map((c, i) => [r.p[2 * i], r.p[2 * i + 1], c[0], c[1], r.w / 2 + 4])), W = cruzWays(), pits = city.buildings.filter((b) => sunk(b.id)).map((b) => pairs(b.p)), pit = (x, z) => pits.some((p) => inRing(p, x, z)), yard = (x, z) => YARD.ring.some(([a, b]) => Math.hypot(x - a, z - b) < 2.6) || inRing(YARD.ring, x, z);   // pits: the houses that stand lower than the hill behind them
   const houses = city.buildings.map((b) => pairs(b.p)).filter((p) => inside(...p[0])), roofed = (x, z) => houses.some((p) => inRing(p, x, z));
   scene.traverse((o) => {
     if (!o.isMesh || !/^ground /.test(o.name)) return; const p = o.geometry.attributes.position; let hit = false;
