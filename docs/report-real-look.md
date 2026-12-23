@@ -207,7 +207,8 @@ Google Street View не можна: правила забороняють зав
 ## Перша лінія Explanada (`firstline.js`) і нові пам'ятники (`statues.js`) (23.12.2026)
 - 19 будинків від way/268713517 до way/1534643762 на око за фото вулиці: Đuro Jiří, 29.01.2026, Panoramax, CC BY-SA 4.0. Знято вздовж бульвару, тому бічні й задні стіни та частина низів умовні. San Fernando 15 тепер має такий самий фасад і з боку Explanada.
 - 14 пам'ятників за фото з Wikimedia Commons (Varondán, Joanbanjo, Zarateman; моделі зроблено на око, фото не використано). Місця з OSM: Quijano, Héroes de la Independencia, лучник, гармата, Como una estrella (Sempere). Місця за фото з точністю до кількох метрів: жаба, Chapí, Arniches, Balmis, Barrejón, Gracias Alicante, списник, плита 25 de Mayo. Лицарі пересунуті на рівну терасу замку.
-- Місце невідоме, тож не поставлено: Natividad, Bocas que vuelan, колесо Rotary, EO, ротор тунелепрохідника, Tuno. Без фото: Velero (The Ocean Race), Despertar, Caídos del Ejército del Aire.
+- Місце невідоме, тож не поставлено: Natividad, Bocas que vuelan, колесо Rotary, EO, ротор тунелепрохідника, Tuno. Без фото: Velero (The Ocean Race), Caídos del Ejército del Aire.
+- «Despertar» (Margot González) додано в 0.65.2 за фото Halina Frederiksen, 29.10.2013, Wikimedia Commons, CC BY 3.0 («Alicante - panoramio (68)», на табличці читається назва). Місце: OSM node/10795400524. Висота на око: статуя 2,4 м, постамент 0,75 м.
 - Навантаження в режимі телефона проти 0.53.0, 14 місць: трикутники 0…+6 %, виклики -1…+20.
 
 ## Набережна Postiguet: бібліотека, вежі, скеля (`postiguet.js`, `cliff.js`) (23.12.2026)
@@ -276,3 +277,13 @@ Google Street View не можна: правила забороняють зав
 - Контур знайдено за адресою й планом картки. Фото 2017 року або старші, тому колір міг змінитися.
 - Припущення: висота за кількістю поверхів на фото, дворові стіни прості, розкладка дверей і вітрин на першому поверсі, кутова башта C452 не намальована.
 - Навантаження (q=low, 8 місць, проти 0.64.0): трикутники від +6 до +22 % (найбільше Labradores), виклики +10…+26; на телефоні не міряно.
+
+## 0.66.0: Barrio de Santa Cruz, redrawn after photos
+
+- Photos by Varondán on Wikimedia Commons (CC BY-SA 4.0), used only to look at: Calle San Antonio 01 to 09, Calle San Rafael and 02, Calle San Juan and 02, Calle Toledo 1 and 2, Calle San Roque, Fuente de la calle Toledo.
+- About 18 of the 118 houses are matched with a photo (`KNOWN` in `src/city/real/santaCruz.js`). The colours, pots and awnings of the other houses follow the same set but are chosen by the game.
+- New drawn sheet `santaCruzArt.js`: flowers, Talavera pots, patterned tiles, straw blinds, striped awnings, bellied grilles. Nothing in it is copied from a photo.
+- The square on Carrer de Sant Antoni is a level terrace (walkable) with trees, benches, a lamp post and a parapet with pots. Its height and outline are estimates.
+- The lanes are paved from wall to wall. The drawn slope next to them is pressed down (`sinkGround`), because it stood up to 0.6 m above the height used for walking.
+- Not found on the map: the fountain of Calle Toledo. Names of bars and a guesthouse seen in the photos are left out.
+- Load (q=low, six places in the quarter): 0 to 4 % more triangles than 0.65.1.

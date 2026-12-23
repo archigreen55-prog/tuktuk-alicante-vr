@@ -133,3 +133,9 @@
 | estudiotel.webp | Вежа «Естудіотель» | Joanbanjo | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Edifici_Riscal_i_subdelegaci%C3%B3,_Alacant.JPG) |
 | montaneta.webp | Площа Монтаньєта | Varondán | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Servicio_Provincial_de_Costas,_Alicante_01.jpg) |
 | perpetuosocorro.webp | Перпетуо Сокорро | Varondán | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Cl%C3%ADnica_Perpetuo_Socorro,_Alicante_01.jpg) |
+| cineideal.webp | Кінотеатр «Ідеаль» | Gonzalogramàtica | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en) | [Commons](https://commons.wikimedia.org/wiki/File:Cine_Ideal_12.09.2025.jpg) |
+| institutojj.webp | Інститут Хорхе Хуана | vilfacio | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Puerta_principal_del_Instituto_Jorge_Juan_-_panoramio.jpg) |
+| seneca.webp | Сховище Сенека | Fco. V. Villahermosa (Jmnb56) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Refugio_Plaza_S%C3%A9neca.JPG) |
+| plazaDeToros.webp | Арена кориди | PiotrMig | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Plaza_de_toros_de_Alicante_(3).jpg) |
+| despertar.webp | «Пробудження» | Halina Frederiksen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(68).jpg) |
+| sanfernando43.webp | Дім на Сан-Фернандо | chisloup | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(12).jpg) |

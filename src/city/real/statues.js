@@ -66,9 +66,16 @@ function sempere(q) {
 }
 // 25 May 1938, the bombing of the market: a steel plate with three hundred holes in the pavement behind it
 function may25(q) { const W = 2.6, H = 2.1; q.box('metal', -H, H, -W, W, -0.1, 0.035, STEEL); if (q.k.lite) return; const y = 0.042, up = Array(4).fill([0, 1, 0]), mark = (x, s, a, b, t) => { const c = Math.cos(t), d = Math.sin(t); q.k.quad('vertex', [[-a, -b], [a, -b], [a, b], [-a, b]].map(([u, v]) => q.P(x + u * c - v * d, y, s + u * d + v * c)), up, [0, 0, 1, 0, 1, 1, 0, 1], DARK); }; for (let i = 0; i < 9; i++) for (let j = 0; j < 17; j++) mark(-H + 0.35 + i * 0.33, -W + 0.25 + j * 0.3, 0.07, 0.014, (i * 7 + j * 5) % 4 * 0.7); for (const [x, w] of [[1.35, 1.9], [1.6, 2.2], [1.85, 1.1]]) for (let j = 0; j < 18; j++) if (j % 6 !== 5) mark(x, -w + (j + 0.5) * (2 * w / 18), 0.06, w / 26, 0); }
+// "Despertar" (Margot González, 2002) below the castle lift, her face to the sea: bronze with green streaks of patina, on a low drum of concrete with its plate
+function despertar(q) {
+  q.turn3('stone', 0, 0, 0, [[0.92, -0.35], [0.9, 0.72], [0.86, 0.75], [0, 0.752]], q.k.lite ? 10 : 28, col('#a39c8d', 0.95)); q.box('vertex', 0.86, 0.915, -0.29, 0.29, 0.2, 0.58, DARK);
+  const from = (q.k.bufs.get('vertex') || { c: [] }).c.length; q.figure('despertar', 'vertex', 0, 0.74, 0, 0, 1.02, col('#ffffff'), 0, 0.6);
+  const { p, c } = q.k.bufs.get('vertex'), O = q.P(0, 0.74, 0), A = col('#8c8778', 0.95), B = col('#7fb8a4', 1.05);
+  for (let i = from; i < c.length; i += 3) { const y = p[i + 1] - O[1], a = Math.atan2(p[i + 2] - O[2], p[i] - O[0]), w = Math.sin(a * 9 + Math.sin(y * 2.3) * 1.4) * 0.5 + Math.sin(a * 23 + y * 1.7) * 0.3 + Math.sin(y * 7 + a * 3) * 0.2, m = Math.min(1, Math.max(0, 0.75 - y * 0.24 + w * 0.42)); c[i] *= A.r + (B.r - A.r) * m; c[i + 1] *= A.g + (B.g - A.g) * m; c[i + 2] *= A.b + (B.b - A.b) * m; }
+}
 
 export const STATUES = [
   ['quijano', 146, -632, 1.2, quijano, 4.2], ['frog', 158, -625, 2.4, frog, 0.7], ['chapi', 41.3, -38.6, 1.19, chapi, 1], ['arniches', -52, 497, 0.8, arniches, 1.1], ['balmis', -117, 293, 2.2, balmis, 0.6], ['barrejon', -205, 243, 1.3, barrejon, 1.1],
   ['pieds noirs', 6.4, 439, 2.4, pieds, 1.9], ['heroes', -449, -791, 0.6, heroes, 1.5], ['knights', 558, -316, 0.6, knights, 2.3], ['archer', 555, -353, 0.4, archer, 0.9], ['lancer', 545, -338, 0.3, lancer, 0.9], ['cannon', 535, -376, -0.9, cannon, 1.2],
-  ['sempere', -738, 277, 0, sempere, 5.8], ['25 de mayo', -26, -319, 1.5708, may25, 0],
+  ['sempere', -738, 277, 0, sempere, 5.8], ['25 de mayo', -26, -319, 1.5708, may25, 0], ['despertar', 840, -101, 0.65, despertar, 1],
 ];
