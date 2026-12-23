@@ -21,12 +21,12 @@ export function createStoryBook(g) {
     if (!data || !map) return null; S = new Stories({ data, map, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); return S;
   });
 
-  const talker = new Narrator({ onChange: () => { g.whisper(talker.on && !talker.state.paused); draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines } = follow; follow = null; talker.play({ id, lang: getLang(), lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null;
+  const talker = new Narrator({ onChange: () => { const mute = talker.on && talker.state.voice === 'text'; g.whisper(talker.on && !talker.state.paused && !mute); if (mute && !told0) { told0 = true; g.flash(t(talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'), 5); } draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines } = follow; follow = null; talker.play({ id, lang: getLang(), lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null, told0 = false;
   const ui = createStoryUi({ isPhone: g.isPhone, setPaused: g.setPaused, onRead: () => cur && read(cur), onListen: () => cur && listen(cur), onHold: () => (talker.state && talker.state.paused ? talker.resume() : talker.pause()), onStop: () => { talker.stop(); after = null; drop(); }, onMore: () => { if (after) listen(after.id, true); }, onClose: drop, onPick: (id) => read(id) });
   const card = {};
 
   function drop() { left = cur; cur = null; how = ''; after = null; draw(); }
-  function draw() { const id = talker.id || cur, q = S && id && live ? text(id) : null; ui.set(q, talker.on ? talker.state : null, !!(live && live.low), !!(after && after.id === id && !after.long && q && q.long.length)); }
+  function draw() { const id = talker.id || cur, q = S && id && live ? text(id) : null; const own = talker.sound !== null && talker.on, inCard = own && card.slot ? card.slot() : null; ui.room(own && !inCard); talker.slot(own ? inCard || ui.slot : null); ui.set(q, talker.on ? { ...talker.state, button: talker.sound === false } : null, !!(live && live.low), !!(after && after.id === id && !after.long && q && q.long.length)); }
   // the metres from him to a story; 0 in the same room
   const away = (s) => (s.room ? (room && room.id === s.room ? 0 : 1e9) : S.distance(s, me().x, me().z)), me = () => (g.foot.on ? g.foot : g.phys);
   // read or heard where it stands: the tick, the money, and more for a whole group

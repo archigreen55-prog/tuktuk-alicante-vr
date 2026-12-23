@@ -1,0 +1,25 @@
+// The reader of stories (src/audio/narrator.js) with made-up voices: the order of the voices, a pause, the voice of the page as one reading, its own sound button.
+//   node tools/test-narrator.mjs
+const wait = (ms) => new Promise((r) => setTimeout(r, ms)); let bad = 0; const ok = (c, m) => { console.log(`${c ? 'ok  ' : 'BAD '} ${m}`); if (!c) bad++; };
+
+// the voice of the page as the Claude app gives it: one reading of several lines; mode: what it answers
+const page = { mode: 'ok', button: false, on: false, calls: [], stops: 0, slot: null, line: null, sound: null, live: null,
+  onLine(f) { this.line = f; return () => { this.line = null; }; }, onSound(f) { this.sound = f; return () => {}; }, active() { return !!this.live; },
+  async soundButton(el) { this.slot = el; return this.button; }, press(on) { this.on = on; this.sound({ drawn: true, on }); },
+  stop() { this.stops++; if (this.live) this.live({ code: 'stopped', reason: 'stopped' }); return Promise.resolve(); },
+  speak(lines, o) { this.calls.push({ lines: lines.map((l) => l.text), lang: o.language }); if (this.mode !== 'ok' && this.mode !== 'half') return Promise.reject(this.mode); return new Promise((done, fail) => { this.live = (e) => { this.live = null; fail(e); }; (async () => { for (let i = 0; i < lines.length; i++) { if (!this.live) return; if (this.mode === 'half' && i === 1) { this.live({ code: 'upstream_error' }); return; } if (this.line) this.line({ line: i }); await wait(12); } if (this.live) { this.live = null; done({ playedMs: 1 }); } })(); }); } };
+globalThis.window = { claude: { use: async (n) => (n === 'tts' ? page : null) } };
+const { Narrator } = await import('../src/audio/narrator.js');
+
+const said = []; const voice = (name, answer = true) => ({ name, say: async (s) => { await wait(4); if (answer) said.push(`${name}:${s}`); return answer; }, stop() {} });
+{ let end = null; const n = new Narrator({ voices: [voice('a', false), voice('b')], onEnd: (id) => { end = id; } }); n.play({ id: 'x', lines: ['1', '2', '3'], lang: 'uk' }); await wait(60); ok(said.join() === 'b:1,b:2,b:3' && end === 'x' && !n.on, 'the second voice when the first is silent'); }
+{ said.length = 0; const n = new Narrator({ voices: [voice('b')] }); n.play({ id: 'x', lines: ['1', '2', '3'], lang: 'uk', spoken: ['one', 'two', 'three'] }); await wait(6); n.pause(); const at = n.state.line; await wait(20); ok(n.state.paused && n.state.line === at, 'a pause keeps the sentence'); n.resume(); await wait(40); ok(said.at(-1) === 'b:three' && !n.on, 'goes on after the pause, in the spoken words'); }
+
+const make = async (o = {}) => { const st = []; const n = new Narrator({ onChange: (s) => s && st.push(`${s.voice}${s.line}`), ...o }); n.voices = n.voices.map((v) => (v.name === 'text' ? voice('text') : v)); await wait(2); return [n, st]; };
+{ said.length = 0; let end = null; const [n, st] = await make({ onEnd: (id) => { end = id; } }); n.play({ id: 'x', lines: ['1', '2', '3'], lang: 'uk' }); await wait(70); ok(page.calls.length === 1 && page.calls[0].lines.join() === '1,2,3' && page.calls[0].lang === 'uk', 'the page reads the whole story in one call'); ok(st.includes('page2') && end === 'x' && !said.length, 'the sentence on the screen follows the voice of the page'); }
+{ page.mode = 'half'; said.length = 0; const [n] = await make(); n.play({ id: 'x', lines: ['1', '2', '3'], lang: 'uk' }); await wait(70); ok(said.join() === 'text:1,text:2,text:3' || said.join() === 'text:2,text:3', `the page broke off: the rest is shown (${said.join()})`); page.mode = 'ok'; }
+{ said.length = 0; let end = null; const [n] = await make({ onEnd: (id) => { end = id; } }); n.play({ id: 'x', lines: ['1', '2', '3'], lang: 'uk' }); await wait(6); page.live({ code: 'stopped', reason: 'viewer_stopped' }); await wait(20); ok(!n.on && end === null && !said.length, 'he stopped the voice of the page: nothing else speaks, and it does not count as heard'); }
+{ page.mode = { code: 'not_granted' }; said.length = 0; const [n] = await make(); n.voices.splice(1, 0, voice('phone')); n.play({ id: 'x', lines: ['1', '2'], lang: 'uk' }); await wait(40); ok(said.join() === 'text:1,text:2', 'he has turned the voice off: only the text, not another voice'); page.mode = 'ok'; }
+{ page.button = true; page.calls.length = 0; said.length = 0; const [n] = await make(), el = {}; await wait(5); ok(n.sound === false && page.slot === null, 'the app has a sound button of its own; nothing is read, so it is not shown'); n.voices.find((v) => v.name === 'text').say = async () => { await wait(30); return true; };
+  n.play({ id: 'x', lines: ['1', '2', '3'], lang: 'uk' }); n.slot(el); await wait(10); ok(page.slot === el && !page.calls.length && n.state.voice === 'text', 'it gets its place; until it is pressed the text goes on'); page.press(true); await wait(5); ok(n.sound === true && page.calls.length === 1 && n.state.voice === 'page', 'pressed: the voice goes on from the same sentence'); await wait(60); ok(!n.on, 'and reads to the end'); n.slot(null); ok(page.slot === null, 'the line is gone: so is the button'); }
+console.log(bad ? `${bad} BAD` : 'ALL OK'); process.exit(bad ? 1 : 0);
