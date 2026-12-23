@@ -20,7 +20,7 @@ const all = [1, 2, 1, 2]; check(missionResult(all, 100, 30).stars === 3 && missi
 { const s = new MissionState(3, 2), p = at(MISSION.port), i = pickJob(s, at, { x: p[0], z: p[1] }, []); check(s.jobs[i].from === MISSION.port, 'the nearest group first'); }
 
 // the partner and a "player" who drives as fast as the partner: the clock has to be enough, but not for idling
-const real = Date.now; let clock = 1e6; Date.now = () => clock;
+const real = Date.now, dice = crypto.getRandomValues; let clock = 1e6, seed = 1; Date.now = () => clock; crypto.getRandomValues = (a) => a.fill(seed = seed * 16807 % 2147483647);   // the same missions every time: the result moves only with the roads and the rules
 const run = (player) => {
   const room = new LocalRoom(() => ({ name: 'me', style: {} }), () => {}, { route: (a, b) => (graph.routeVia([a, b]) || { pts: null }).pts, where: at, bot: { name: 'bot', style: {} } }); room.say({ t: 'go' });
   const me = { x: at(MISSION.port)[0], z: at(MISSION.port)[1], wait: 0, job: -1 }, start = { x: me.x, z: me.z, heading: 0 };
@@ -32,7 +32,7 @@ const run = (player) => {
   }
   return room.view.last;
 };
-const good = Array.from({ length: 12 }, () => run(14)), alone = Array.from({ length: 12 }, () => run(0)), won = good.filter((r) => r.done.every(Boolean)); Date.now = real;
-check(won.length >= 10, 'a good player and the partner make it', `${won.length} of 12, left ${won.map((r) => Math.round(r.left)).join(' ')} s of ${good[0].secs}`);
+const N = 60, good = Array.from({ length: N }, () => run(14)), alone = Array.from({ length: 12 }, () => run(0)), won = good.filter((r) => r.done.every(Boolean)), left = won.map((r) => Math.round(r.left)).sort((a, b) => a - b); Date.now = real; crypto.getRandomValues = dice;
+check(won.length >= N * 0.9, 'a good player and the partner make it', `${won.length} of ${N}, left ${left[0]} to ${left.at(-1)} s, mostly ${left[left.length >> 1]}, of ${good[0].secs}`);
 check(alone.every((r) => !r.done.every(Boolean) && r.done.some(Boolean)), 'the partner alone does some of the work, not all of it', alone.map((r) => r.done.filter(Boolean).length).join(' '));
 console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);
