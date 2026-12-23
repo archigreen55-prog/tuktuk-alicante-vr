@@ -67,6 +67,8 @@ function sotelo14(k, b, base) {
 
 // ---------- the old Galerías Preciados, now El Corte Inglés: sand panels, white bands, long windows bending round the corner ----------
 const STORE_WALL = (k, b, base) => { const p = pairs(b.p); return new CornerWall(k, p[7], crossing(p[7], p[6], p[5], p[4]), p[4], 7.2, base); };
+// the same wall for the curtain of lights at Christmas (src/city/xmas)
+export const storeWall = (city, H) => { const b = city.buildings.find((q) => q.id === STORE); if (!b) return null; const W = STORE_WALL({ lite: true }, b, 0), y = [0, 0.25, 0.5, 0.75, 1].map((t) => { const p = W.P(W.L * t, 0, 1); return H(p[0], p[2]); }).sort((a, c) => a - c); W.base = y[1]; return W; };
 function galerias(k, b, base) {
   const W = STORE_WALL(k, b, base), L = W.L, SAND = col('#f1e2cc', 1.24), WH = col('#f1efe9', 1.16), RIB = col('#a8a69c', 1.15), STEEL = col('#ffffff', 2.7), GL = col('#33424b'), G = 3.6, CAN = 6.2, TOP = 22.4, D = 1.5, g0 = W.c0 - 17, g1 = W.c1 + 19, V = W.shift(D);
   // shop windows under a ribbed canopy
