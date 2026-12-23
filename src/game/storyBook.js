@@ -40,7 +40,7 @@ export function createStoryBook(g) {
     const q = text(id); if (!q) return; after = null; heardLong = !!part; cur = id; if (how !== 'near') { how = 'tap'; until = time + KEEP; } const rest = part ? [...q.long, q.look, q.legend].filter(Boolean).flatMap(sentences) : [], clip = part === true ? null : q.clip; follow = clip && part ? { id, lines: rest } : null;
     talker.play({ id, lang: getLang(), lines: part === true ? rest : clip || !part ? q.say : [...q.say, ...rest], clip, spoken: part === true ? null : q.spoken }); g.buzz(12);
   }
-  function read(place) { const id = S && S.of(place), q = id && text(id); if (!q) return; if (talker.on && talker.id !== id) talker.stop(); g.page(q); find(id); }
+  function read(place) { const id = S && S.of(place), q = id && text(id); if (!q) return; if (talker.on && talker.id !== id) talker.stop(); if (how === 'tap' && cur !== id) { cur = null; how = ''; } g.page(q); find(id); }   // the line of the game does not stay on a story he has left for another one
   // the neighbours of a story in its group, for the arrows of the card
   function step(id, d) { const s = S.byId.get(id), all = S.group(s.group), q = all[(all.indexOf(s) + d + all.length) % all.length]; return q && q !== s ? q.id : null; }
 

@@ -207,7 +207,8 @@ Google Street View не можна: правила забороняють зав
 ## Перша лінія Explanada (`firstline.js`) і нові пам'ятники (`statues.js`) (23.12.2026)
 - 19 будинків від way/268713517 до way/1534643762 на око за фото вулиці: Đuro Jiří, 29.01.2026, Panoramax, CC BY-SA 4.0. Знято вздовж бульвару, тому бічні й задні стіни та частина низів умовні. San Fernando 15 тепер має такий самий фасад і з боку Explanada.
 - 14 пам'ятників за фото з Wikimedia Commons (Varondán, Joanbanjo, Zarateman; моделі зроблено на око, фото не використано). Місця з OSM: Quijano, Héroes de la Independencia, лучник, гармата, Como una estrella (Sempere). Місця за фото з точністю до кількох метрів: жаба, Chapí, Arniches, Balmis, Barrejón, Gracias Alicante, списник, плита 25 de Mayo. Лицарі пересунуті на рівну терасу замку.
-- Місце невідоме, тож не поставлено: Natividad, Bocas que vuelan, колесо Rotary, EO, ротор тунелепрохідника, Tuno. Без фото: Velero (The Ocean Race), Despertar, Caídos del Ejército del Aire.
+- Місце невідоме, тож не поставлено: Natividad, Bocas que vuelan, колесо Rotary, EO, ротор тунелепрохідника, Tuno. Без фото: Velero (The Ocean Race), Caídos del Ejército del Aire.
+- «Despertar» (Margot González) додано в 0.65.2 за фото Halina Frederiksen, 29.10.2013, Wikimedia Commons, CC BY 3.0 («Alicante - panoramio (68)», на табличці читається назва). Місце: OSM node/10795400524. Висота на око: статуя 2,4 м, постамент 0,75 м.
 - Навантаження в режимі телефона проти 0.53.0, 14 місць: трикутники 0…+6 %, виклики -1…+20.
 
 ## Набережна Postiguet: бібліотека, вежі, скеля (`postiguet.js`, `cliff.js`) (23.12.2026)
