@@ -1,5 +1,7 @@
 // The form of data/events.json (the poster columns, src/game/agenda.js): used by tools/sync-stories.mjs before it takes the file and by tools/test-agenda.mjs.
 // checkEvents(data, { ids: the stories an event may lead to, posters: the drawings of src/ui/posters.js }) returns { errors: [text], notes: [text], n }
+// By hand, also beside the common file: node check-events.mjs events.json
+import { readFileSync } from 'node:fs';
 const LANGS = ['uk', 'en', 'es', 'de'], OFFICIAL = /(^|\.)(alicante\.es|alicanteturismo\.com|spain\.info|comunitatvalenciana\.com|puertoalicante\.com|theoceanrace\.com|alicantepuertodesalida\.com|semanasantaalicante\.com|hogueras\.es)$/, WHEN = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
 const real = (s) => { const d = new Date(s + ':00Z'); return WHEN.test(s || '') && !Number.isNaN(+d) && d.toISOString().slice(0, 16) === s; }, day = (s) => String(+s.slice(8, 10)), has = (text, n) => new RegExp(`(^|\\D)${n}(\\D|$)`).test(text);
 export function checkEvents(data, { ids = null, posters = null } = {}) {
@@ -14,4 +16,8 @@ export function checkEvents(data, { ids = null, posters = null } = {}) {
     if (!Array.isArray(e.sources) || !e.sources.length) bad('немає джерела'); for (const s of e.sources || []) { let h = ''; try { const u = new URL(s.url); h = u.protocol === 'https:' ? u.host : ''; } catch { /* not an address */ } if (!s.title || !OFFICIAL.test(h)) bad(`джерело не офіційне: ${s.url}`); }
   }
   return { errors, notes, n: list.length };
+}
+if (process.argv[1] && /check-events\.mjs$/.test(process.argv[1])) {
+  const file = process.argv[2] || new URL('../data/events.json', import.meta.url), r = checkEvents(JSON.parse(readFileSync(file, 'utf8')));
+  for (const x of r.notes) console.log('  · ' + x); for (const x of r.errors) console.log('  ✗ ' + x); console.log(`${r.n} подій: ${r.errors.length ? `помилок ${r.errors.length}` : 'усе гаразд'}`); process.exitCode = r.errors.length ? 1 : 0;
 }
