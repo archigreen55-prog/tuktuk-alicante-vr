@@ -320,7 +320,7 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 ## 0.72.0–0.73.0: Barrio de Santa Cruz again, and the city beyond the edge
 
 - Santa Cruz: the lanes are level from wall to wall (`src/city/real/cruzLevel.js`), the way in with the blue house, the white corner, the wall with the hedge and the raised pavement is drawn after photos 08 and 09 of the series "Calle San Antonio, Alicante" by Varondán (Wikimedia Commons, CC BY-SA 4.0), `src/city/real/cruzGate.js`. The photos were references only; the private name on the tiles is left out.
-- Beyond the edge of the play area: 4027 real outlines, streets and parks up to 950 m farther (OpenStreetMap, ODbL; `tools/build-outskirts.mjs`, `data/outskirts.json`, `src/city/real/outskirts.js`). Outlines, streets and, where the map has them, storeys are real; walls, windows, roofs and trees are not. The ground there is a level continuation of the edge: the real heights wait for the IGN data. The file loads after the first picture.
+- Beyond the edge of the play area: 4027 real outlines, streets and parks up to 950 m farther (OpenStreetMap, ODbL; `tools/build-outskirts.mjs`, `data/outskirts.json`, `src/city/real/outskirts.js`). Outlines, streets and, where the map has them, storeys are real; walls, windows, roofs and trees are not. The ground there was a level continuation of the edge until 0.74.0 (see below). The file loads after the first picture.
 - Phone mode: about 20 to 35 more draw calls and 20 to 60 thousand more triangles per view, measured in a headless browser, not on a phone.
 
 ## 0.71.0–0.73.3: Santa Cruz on foot, the stairs of the postcard
