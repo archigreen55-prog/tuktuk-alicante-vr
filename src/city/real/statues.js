@@ -38,7 +38,7 @@ function pieds(q) {
   const c = RUST; q.figure('thinMan', 'vertex', -0.75, 0, 0.2, 0.0, 1.25, c, { bags: 1 }); q.figure('thinMan', 'vertex', 0.95, 0, -0.2, 3.1416, 1.2, c, {});
   for (const s of [0.42, -0.42]) { q.box('vertex', -1.05, -0.35, 0.2 + s * 1.25 - 0.1, 0.2 + s * 1.25 + 0.1, 0.35, 0.88, c); }
   q.turn3('vertex', 0, 0, 0, [[2.35, -0.1], [2.3, 0.16], [0, 0.2]], 24, col('#5a7f3a', 0.85)); if (q.k.lite) return;
-  for (let i = 0; i < 70; i++) { const a = i * 0.0898, r = i % 2 ? 2.15 : 1.9; q.turn3('vertex', Math.cos(a) * r, Math.sin(a) * r, 0.16, [[0.1, 0], [0.15, 0.1], [0.08, 0.2], [0, 0.21]], 5, col(i % 3 ? '#b3202e' : '#4e7236', 0.95)); }
+  q.plants(2.2, 0.42, 60, ['mixed', 'red', 'bush', 'pink', 'mixed'], 0.3); q.plants(2.3, 0.8, 9, ['agave', 'basil', 'agave'], 2.0);
 }
 // To the heroes of the War of Independence: a fluted column with a stone cone in the middle of the roundabout below San Fernando
 function heroes(q) {
