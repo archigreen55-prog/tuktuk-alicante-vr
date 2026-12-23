@@ -115,6 +115,7 @@ export async function buildReport(ctx) {
   sec(`Помилки (${D.errors.length})`);
   if (!D.errors.length) L.push('немає');
   for (const e of D.errors) L.push(`[${e.t}] ${e.msg}`);
+  if (D.missing && D.missing.length) { sec(`Картинки й звуки, що не завантажилися (${D.missing.length})`); for (const e of D.missing) L.push(`[${e.t}] ${e.msg}`); }
 
   sec('Останні рядки консолі');
   const logs = (D.log || []).slice(-30);

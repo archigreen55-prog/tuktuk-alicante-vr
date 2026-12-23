@@ -21,7 +21,12 @@ const inRing = (r, x, z) => { let c = false; for (let i = 0, j = r.length - 1; i
 // the ground runs level to the edge of the quay (the grid falls to the sea bed there, which left a ragged shore)
 export function levelShore(terrain, city) {
   const ring = pairs(city.sea), { cols, rows } = terrain, wet = new Uint8Array(cols * rows), X = (i) => terrain.x0 + i * terrain.dx, Z = (j) => terrain.z0 + j * terrain.dz;
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) if (inRing(ring, X(i), Z(j))) { if (beach(X(i), Z(j))) terrain.set(i, j, -2.2); else wet[j * cols + i] = 1; }
+  // row by row: the shore is crossed only where it passes the row, so a point is in the water when an odd number of crossings lies east of it (inRing for every point took a second on a phone)
+  for (let j = 0; j < rows; j++) {
+    const z = Z(j), cross = []; for (let i = 0, k = ring.length - 1; i < ring.length; k = i++) { const [a, b] = ring[i], [d, e] = ring[k]; if ((b > z) !== (e > z)) cross.push((d - a) * (z - b) / (e - b) + a); }
+    if (!cross.length) continue; cross.sort((p, q) => p - q); let past = 0;
+    for (let i = 0; i < cols; i++) { const x = X(i); while (past < cross.length && cross[past] <= x) past++; if ((cross.length - past) % 2) { if (beach(x, z)) terrain.set(i, j, -2.2); else wet[j * cols + i] = 1; } }
+  }
   for (let pass = 0; pass < 3; pass++) {
     const now = []; for (let j = 1; j < rows - 1; j++) for (let i = 1; i < cols - 1; i++) { if (!wet[j * cols + i]) continue; let s = 0, n = 0; for (let b = -1; b < 2; b++) for (let a = -1; a < 2; a++) if (!wet[(j + b) * cols + i + a] && terrain.at(i + a, j + b) > -1) { s += terrain.at(i + a, j + b); n++; } if (n) now.push([i, j, s / n]); }
     for (const [i, j, y] of now) { terrain.set(i, j, Math.max(0.35, y)); wet[j * cols + i] = 0; }

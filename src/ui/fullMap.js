@@ -5,31 +5,33 @@
 // The level editor (0.17.0, src/ui/levelEditor.js) works on this same map: openEditor(editor) hands it the pointer (drag of a point, taps) and two
 // drawing hooks; the tour, the trail and the route are not drawn then.
 // Layers: sea, parks, plazas, buildings (from 0.25 px/m), roads, the walked trail (grey), the planned rest of the tour
-// (arrows show the direction), the way to the next target (orange), places with names, the tuk-tuk with its heading.
-import { iconOf, drawBadge, zoneColor } from './placeIcons.js';
+// (arrows show the direction), the way to the next target (orange), names of streets, the drawn places and the pins of the stories, the tuk-tuk.
+// Since 0.60.0 it looks like the drawn map of the TukTuk OS site (mapLook.js), and a tap on a picture or a pin opens its story: onPick(id).
 import { t } from '../i18n.js';
+import { COL, drawNames, drawPictures, drawPins, drawStreets, hitAt, picture, streets, tiles } from './mapLook.js';
 
-const COL = { land: '#e6dcc6', sea: '#6fa8cf', park: '#b3d397', plaza: '#efe7d6', building: '#c9bba2', buildingEdge: '#b5a68c', road: '#ffffff', roadEdge: '#b9ad97', ped: '#f3ecdf' };
 const ROAD_W = { primary: 12, primary_link: 7, secondary: 10, secondary_link: 7, tertiary: 8, tertiary_link: 6, residential: 6.5, unclassified: 6, living_street: 5, service: 4, pedestrian: 5, busway: 7 };
 const MAX_SCALE = 3.2;          // px per metre
 const BUILDINGS_FROM = 0.25;    // px per metre
-const ICONS_FROM = 0.28;         // px per metre: the pictures of the places appear (below that the plain dots)
-const LABELS_FROM = 0.4;        // px per metre: names appear, below that only icons
+const FIRST = ['castle', 'santaMaria', 'casaCarbonell', 'explanada', 'townHall', 'luceros', 'mercado', 'canalejas', 'plazaDeToros', 'marq', 'postiguet', 'sanFernando', 'teatroPrincipal', 'rambla'];   // where two pictures do not fit, the earlier one stays
 const FONT = '700 14px system-ui, sans-serif';
 
 const CSS = `
-.fm { position: fixed; inset: 0; z-index: 92; display: none; background: #e6dcc6; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; }
+.fm { position: fixed; inset: 0; z-index: 92; display: none; background: #f6f1e7; touch-action: none; user-select: none; -webkit-user-select: none; font-family: system-ui, sans-serif; }
 .fm canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
-.fm button { position: absolute; border: 2px solid #10161c; background: rgba(255, 255, 255, .94); color: #10161c; font: 700 16px system-ui, sans-serif; border-radius: 12px; min-width: 48px; min-height: 48px; padding: 0 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); touch-action: manipulation; }
+.fm button { position: absolute; border: 2px solid #2b2d42; background: rgba(255, 250, 240, .96); color: #2b2d42; font: 700 16px system-ui, sans-serif; border-radius: 12px; min-width: 48px; min-height: 48px; padding: 0 14px; box-shadow: 0 2px 8px rgba(0, 0, 0, .35); touch-action: manipulation; }
 .fm button:active { background: #ffd166; }
 .fm .fm-close { top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); font-size: 24px; width: 52px; height: 52px; padding: 0; }
 .fm .fm-me { bottom: max(10px, env(safe-area-inset-bottom)); right: max(10px, env(safe-area-inset-right)); }
 .fm .fm-zin, .fm .fm-zout { right: max(10px, env(safe-area-inset-right)); width: 48px; padding: 0; font-size: 26px; }
 .fm .fm-zin { top: calc(50% - 54px); } .fm .fm-zout { top: calc(50% + 2px); }
-.fm .fm-title { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); padding: 8px 14px; border-radius: 12px; background: rgba(16, 22, 28, .82); color: #fff; font: 700 15px system-ui, sans-serif; pointer-events: none; }
+.fm .fm-title { position: absolute; left: max(10px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); padding: 8px 14px; border-radius: 12px; background: rgba(43, 45, 66, .88); color: #fff; font: 700 15px system-ui, sans-serif; pointer-events: none; }
+.fm .fm-title small { display: block; font: 500 13px system-ui, sans-serif; opacity: .85; margin-top: 1px; } .fm .fm-title small:empty { display: none; }
+.fm .fm-book { bottom: max(10px, env(safe-area-inset-bottom)); right: calc(max(10px, env(safe-area-inset-right)) + 128px); }
+@media (max-height: 460px) { .fm .fm-title { padding: 5px 12px; font-size: 13px; } .fm .fm-title small { font-size: 12px; } }
 `;
 
-export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPaused, canOpen = () => true, placeTitle = () => '', placeSpec = () => null }) {
+export function createFullMap({ city, getTour, getTrail, getWalk = () => null, getTuk, graph, setPaused, canOpen = () => true, placeTitle = () => '', placeSpec = () => null, shortName = () => '', standsAt = () => null, pins = () => [], signOf = () => '', onPick = () => {}, onBook = null, busy = () => false }) {
   let root = null, cv = null, g = null, built = null;
   let open = false, pushed = false, ignorePop = false, dirty = false, raf = 0;
   const view = { cx: 0, cz: 0, s: 0.5, W: 0, H: 0, dpr: 1 };
@@ -38,15 +40,16 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
   let plan = null, planVersion = -9, planNext = -9;   // remaining planned route, recomputed when the route or target changes
   let anim = null, pulse = 0;
   let editor = null, drag = null, titleEl = null;   // the level editor (or null) and the pointer that drags one of its points
+  let hits = [], mark = null, waiting = false, bookBtn = null;   // what can be tapped now; the story the map was opened for; a picture is still loading
 
   // ------------------------------------------------------------------ static layers (Path2D in world metres)
   function build() {
     const poly = (path, flat) => { path.moveTo(flat[0], flat[1]); for (let i = 2; i < flat.length; i += 2) path.lineTo(flat[i], flat[i + 1]); path.closePath(); };
-    const sea = new Path2D(), parks = new Path2D(), plazas = new Path2D(), buildings = new Path2D();
+    const sea = new Path2D(), parks = new Path2D(), plazas = new Path2D(), palms = new Path2D();
     poly(sea, city.sea);
     for (const p of city.parks) poly(parks, p);
     for (const pl of city.plazas) poly(plazas, Array.isArray(pl) ? pl : pl.p);
-    for (const b of city.buildings) poly(buildings, b.p);
+    for (const p of city.palms || []) { const x = p[0], z = p[1]; palms.moveTo(x + 1.9, z); palms.arc(x, z, 1.9, 0, 7); }
     const roads = new Map();   // kind -> Path2D
     for (const r of city.roads) {
       let p = roads.get(r.k); if (!p) roads.set(r.k, (p = new Path2D()));
@@ -57,7 +60,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
       p.moveTo(r.p[0], r.p[1]); for (let i = 2; i < r.p.length; i += 2) p.lineTo(r.p[i], r.p[i + 1]);
     }
     const R = city.meta.rect;
-    built = { sea, parks, plazas, buildings, roads, rect: R };
+    built = { sea, parks, plazas, palms, houses: tiles(city.buildings), names: streets(city.roads), roads, rect: R };
   }
 
   function ensureDom() {
@@ -70,12 +73,18 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     const meBtn = btn('fm-me', t('map.me'), () => toMe());
     btn('fm-zin', '+', () => zoomAt(view.W / 2, view.H / 2, 1.6));
     btn('fm-zout', '−', () => zoomAt(view.W / 2, view.H / 2, 1 / 1.6));
-    titleEl = document.createElement('div'); titleEl.className = 'fm-title'; titleEl.textContent = t('map.title'); root.appendChild(titleEl);
-    addEventListener('tuktuk-lang', () => { meBtn.textContent = t('map.me'); if (!editor) titleEl.textContent = t('map.title'); });
+    if (onBook) bookBtn = btn('fm-book', '', () => onBook());
+    titleEl = document.createElement('div'); titleEl.className = 'fm-title'; root.appendChild(titleEl);
+    addEventListener('tuktuk-lang', () => { meBtn.textContent = t('map.me'); if (!editor) heading(); invalidate(); });
     document.body.appendChild(root);
     cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove); cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
     cv.addEventListener('wheel', (e) => { e.preventDefault(); zoomAt(e.clientX, e.clientY, Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
     addEventListener('resize', () => { if (open) { resize(); invalidate(); } });
+  }
+
+  // the words of the map: what it is, that the pictures can be tapped, and how many stories he has found
+  function heading() {
+    titleEl.textContent = t('map.title'); const all = pins(), n = all.filter((q) => q.found).length; const e = document.createElement('small'); e.textContent = all.length ? t('map.tap') : ''; titleEl.appendChild(e); if (bookBtn) { bookBtn.textContent = `📖 ${t('map.book')}`; bookBtn.style.display = all.length ? '' : 'none'; } return n;
   }
 
   // ------------------------------------------------------------------ view
@@ -114,7 +123,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; }
   }
   function onMove(e) {
-    const p = ptrs.get(e.pointerId); if (!p) return;
+    const p = ptrs.get(e.pointerId); if (!p) { if (e.pointerType === 'mouse' && !editor) cv.style.cursor = hitAt(hits, e.clientX, e.clientY) ? 'pointer' : ''; return; }
     const ox = p.x, oy = p.y; p.x = e.clientX; p.y = e.clientY;
     if (drag === e.pointerId) { const w = toWorld(e.clientX, e.clientY); moved += Math.abs(p.x - ox) + Math.abs(p.y - oy); editor.dragMove(w.x, w.z, e); invalidate(); return; }
     if (ptrs.size === 1) {
@@ -137,6 +146,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     if (ptrs.size < 2) pinch = null;
     if (editor) { if (had && ptrs.size === 0 && moved < 10 && e.type === 'pointerup') { const w = toWorld(e.clientX, e.clientY); editor.tap(w.x, w.z, e); invalidate(); } return; }
     if (had && ptrs.size === 0 && moved < 10 && e.type === 'pointerup') {   // a tap; two quick taps zoom in
+      const hit = hitAt(hits, e.clientX, e.clientY); if (hit) { lastTap = 0; onPick(hit.id); return; }
       const now = performance.now();
       if (now - lastTap < 320) { zoomAt(e.clientX, e.clientY, 2); lastTap = 0; } else lastTap = now;
     }
@@ -178,7 +188,13 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     g.fillStyle = COL.sea; g.fill(built.sea);
     g.fillStyle = COL.park; g.fill(built.parks);
     g.fillStyle = COL.plaza; g.fill(built.plazas);
-    if (s >= BUILDINGS_FROM) { g.fillStyle = COL.building; g.fill(built.buildings); if (s >= 0.8) { g.lineWidth = 0.6 / s; g.strokeStyle = COL.buildingEdge; g.stroke(built.buildings); } }
+    stroke(built.sea, 3, COL.shore, 2);
+    if (s >= 1) { g.fillStyle = COL.palm; g.fill(built.palms); }
+    if (s >= BUILDINGS_FROM) {   // only the squares on the screen; close by the houses throw a short shade, as drawn
+      const hw = W / 2 / s + 4, hh = H / 2 / s + 4, seen = built.houses.filter((q) => q.x1 > view.cx - hw && q.x0 < view.cx + hw && q.z1 > view.cz - hh && q.z0 < view.cz + hh);
+      if (s >= 0.7) { g.save(); g.translate(1.3, 1.8); g.fillStyle = COL.shade; for (const q of seen) g.fill(q.path); g.restore(); }
+      g.fillStyle = COL.building; for (const q of seen) g.fill(q.path); if (s >= 0.7) { g.lineWidth = 0.8 / s; g.strokeStyle = COL.buildingEdge; for (const q of seen) g.stroke(q.path); }
+    }
     // roads: casing first, then the surface, small kinds under big ones
     const kinds = ['pedestrian', 'service', 'living_street', 'unclassified', 'residential', 'tertiary_link', 'tertiary', 'secondary_link', 'secondary', 'primary_link', 'busway', 'primary'].filter((k) => built.roads.has(k));
     for (const k of kinds) stroke(built.roads.get(k), ROAD_W[k] || 5, COL.roadEdge, 2.6);
@@ -195,7 +211,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     // the planned rest of the tour with direction chevrons, and the way to the next target on top
     const rest = remainingPlan(tour, tuk);
     if (rest && rest.length > 1) { pathLine(rest, 'rgba(46, 107, 214, .85)', 6); chevrons(rest, '#fff', 'rgba(46, 107, 214, .95)'); }
-    if (tour && tour.route && tour.route.length > 1) { pathLine(tour.route, 'rgba(255, 150, 0, .95)', 8); chevrons(tour.route, '#fff', '#e07b00'); }
+    const way = editor ? null : tour ? tour.route : getWalk(); if (way && way.length > 1) { pathLine(way, 'rgba(255, 150, 0, .95)', 8); chevrons(way, '#fff', '#e07b00'); }   // the route of a tour or a walk on foot
 
     if (editor) editor.drawWorld(g, view);
     // screen-space layer: places, tuk-tuk, scale
@@ -242,59 +258,18 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
   const toWorld = (px, py) => { const r = cv.getBoundingClientRect(); return { x: view.cx + (px - r.left - view.W / 2) / view.s, z: view.cz + (py - r.top - view.H / 2) / view.s }; };
 
   function drawPlaces(tour) {
-    const spec = tour && tour.spec;
-    const items = tour ? tour.items : [];
-    const rows = [];
-    const inTour = new Map();
-    items.forEach((it, i) => { if (it.kind !== 'finish') inTour.set(it.place.id, { kind: it.kind, i, state: tour.done[i] }); });
-    const target = tour ? tour.target : null;
-    for (const [id, pl] of Object.entries(city.tour.places)) {
-      const title = (spec && spec.places[id] && spec.places[id].title) || placeTitle(id) || pl.name || id;
-      const tk = inTour.get(id);
-      const isStart = tour && tour.start.id === id;
-      const isTarget = target && Math.hypot(target.x - pl.p[0], target.z - pl.p[1]) < 1;
-      rows.push({ id, title, p: pl.p, t: tk, isStart, isTarget, pri: isTarget ? 0 : isStart ? 1 : tk && tk.kind === 'stop' ? 2 : tk ? 3 : 4 });
-    }
-    rows.sort((a, b) => a.pri - b.pri);
+    const spec = tour && tour.spec, items = tour ? tour.items : [], rows = [], inTour = new Map(), target = tour ? tour.target : null, low = view.H < 460, boxes = [], names = [], s = view.s, near = (x, y, m) => x > -m && y > -m && x < view.W + m && y < view.H + m * 1.6;
+    items.forEach((it, i) => { if (it.kind !== 'finish') inTour.set(it.place.id, { kind: it.kind, state: tour.done[i] }); });
     const stopNo = new Map(); let n = 0; for (const it of items) if (it.kind === 'stop') stopNo.set(it.place.id, ++n);
-    const boxes = [];
-    g.font = FONT; g.textBaseline = 'middle';
-    for (const r of rows) {
-      const [x, y] = toScreen(r.p[0], r.p[1]);
-      if (x < -40 || y < -40 || x > view.W + 40 || y > view.H + 40) continue;
-      const ico = view.s >= ICONS_FROM ? iconOf(spec && spec.places[r.id] || placeSpec(r.id)) : null;   // the picture of TukTuk OS (prototype) when zoomed in enough
-      const rad = ico ? (r.isTarget ? 19 : r.t && r.t.kind === 'stop' || r.isStart ? 18 : r.t ? 15 : 14) : r.isTarget ? 14 : r.t && r.t.kind === 'stop' || r.isStart ? 13 : r.t ? 9 : 7;
-      // icon
-      if (r.isTarget) { const pulse = 1 + 0.25 * Math.sin(performance.now() / 300); g.beginPath(); g.arc(x, y, rad + 7 * pulse, 0, Math.PI * 2); g.fillStyle = 'rgba(255, 64, 32, .28)'; g.fill(); }
-      if (ico) {   // a picture in a ring (the colour of the zone; red for the target); the number of a stop / the start arrow sits on its corner
-        const ps = spec && spec.places[r.id] || placeSpec(r.id), done = r.t && r.t.state === 'done';
-        g.globalAlpha = done ? 0.55 : 1;
-        drawBadge(g, ico, x, y, rad, r.isTarget ? '#ff4020' : zoneColor(ps && ps.zone), r.isTarget ? 4 : 3);
-        g.globalAlpha = 1;
-        const tag = r.isStart ? '▶' : r.t && r.t.kind === 'stop' ? String(stopNo.get(r.id)) : '';
-        if (tag) { const tx = x - rad * 0.75, ty = y - rad * 0.75; g.beginPath(); g.arc(tx, ty, 9, 0, Math.PI * 2); g.fillStyle = r.isStart ? '#2e9e57' : done ? '#7a8590' : '#ff8a00'; g.fill(); g.lineWidth = 2; g.strokeStyle = '#10161c'; g.stroke(); g.fillStyle = '#fff'; g.textAlign = 'center'; g.fillText(tag, tx, ty + 0.5); }
-        else if (r.t) { g.beginPath(); g.arc(x + rad * 0.75, y - rad * 0.75, 4, 0, Math.PI * 2); g.fillStyle = '#ff8a00'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#10161c'; g.stroke(); }
-      } else {
-      g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2);
-      g.fillStyle = r.isStart ? '#2e9e57' : r.t && r.t.kind === 'stop' ? (r.t.state === 'done' ? '#7a8590' : '#ff8a00') : r.t ? '#fff' : '#b8c0c8';
-      g.fill(); g.lineWidth = r.isTarget ? 3.5 : 2.5; g.strokeStyle = r.isTarget ? '#ff4020' : '#10161c'; g.stroke();
-      g.fillStyle = '#fff'; g.textAlign = 'center';
-      if (r.isStart) { g.beginPath(); g.moveTo(x - 4, y - 6); g.lineTo(x + 6, y); g.lineTo(x - 4, y + 6); g.closePath(); g.fill(); }
-      else if (r.t && r.t.kind === 'stop') g.fillText(String(stopNo.get(r.id)), x, y + 0.5);
-      else if (r.t) { g.fillStyle = '#ff8a00'; g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.fill(); }
-      }
-      boxes.push([x - rad, y - rad, x + rad, y + rad]);
-      // name (only when zoomed in enough, the next target always)
-      if (view.s < LABELS_FROM && !r.isTarget) continue;
-      const w = g.measureText(r.title).width + 6, h = 20;
-      let lx = x + rad + 4, align = 'left';
-      if (lx + w > view.W - 4) { lx = x - rad - 4; align = 'right'; }
-      const box = align === 'left' ? [lx - 2, y - h / 2, lx + w, y + h / 2] : [lx - w, y - h / 2, lx + 2, y + h / 2];
-      if (!r.isTarget && boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
-      boxes.push(box);
-      g.textAlign = align; g.lineWidth = 4; g.strokeStyle = 'rgba(255, 255, 255, .95)'; g.strokeText(r.title, lx, y);
-      g.fillStyle = r.isTarget ? '#c4210a' : '#10161c'; g.fillText(r.title, lx, y);
+    for (const [id, pl] of Object.entries(city.tour.places)) {
+      const tk = inTour.get(id), start = !!tour && tour.start.id === id, isTarget = !!target && Math.hypot(target.x - pl.p[0], target.z - pl.p[1]) < 1, at = (!editor && !start && !isTarget && !(tk && tk.kind === 'stop') && standsAt(id)) || pl.p, [x, y] = toScreen(at[0], at[1]), first = FIRST.indexOf(id); if (!near(x, y, 50)) continue;   // a stop of the tour is drawn at the stop, any other place on its house
+      const place = (spec && spec.places[id]) || placeSpec(id), sign = signOf(id); if (place && place.icon && !picture(place, sign)) waiting = true; if (place && !place.icon && !isTarget && !start && !tk) continue;   // a pin of a story stands there
+      rows.push({ id, x, y, place, sign, title: shortName(id) || (place && place.title) || placeTitle(id) || pl.name || id, target: isTarget, start, stop: tk && tk.kind === 'stop' ? stopNo.get(id) : 0, passed: !!tk, state: tk && tk.state, pri: isTarget || id === mark ? 0 : start ? 1 : tk && tk.kind === 'stop' ? 2 : tk ? 3 : 4 + (first < 0 ? 50 : first) / 100 });
     }
+    rows.sort((a, b) => a.pri - b.pri); hits = [];
+    const list = editor ? [] : pins().map((q) => { const [x, y] = toScreen(q.x, q.z); return { ...q, x, y, now: q.id === mark }; }).filter((q) => near(q.x, q.y, 30)).sort((a, b) => !!a.small - !!b.small);
+    drawPins(g, list.filter((q) => q.now), s, boxes, hits, names); drawPictures(g, rows, s, low, boxes, hits, names); drawPins(g, list.filter((q) => !q.now), s, boxes, hits, names); drawNames(g, names, boxes); drawStreets(g, built.names, view, toScreen, boxes);
+    { const [x, y] = toScreen(860, 196); if (near(x, y, 60) && s > 0.3 && s < 2) { g.font = 'italic 600 16px system-ui, sans-serif'; g.textAlign = 'center'; g.fillStyle = COL.water; g.fillText(t('map.sea'), x, y); } }
   }
 
   function drawTuk(tuk) {
@@ -311,7 +286,7 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     const nice = [10, 20, 50, 100, 200, 500, 1000]; let m = nice[0];
     for (const c of nice) if (c * view.s <= 150) m = c;
     const px = m * view.s, x0 = 14, y0 = view.H - 22;
-    g.fillStyle = 'rgba(255, 255, 255, .92)'; g.fillRect(x0 - 6, y0 - 26, px + 74, 40);
+    g.fillStyle = 'rgba(255, 250, 240, .92)'; g.beginPath(); if (g.roundRect) g.roundRect(x0 - 8, y0 - 26, px + 78, 40, 10); else g.rect(x0 - 8, y0 - 26, px + 78, 40); g.fill();
     g.strokeStyle = '#10161c'; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y0 - 6); g.lineTo(x0, y0); g.lineTo(x0 + px, y0); g.lineTo(x0 + px, y0 - 6); g.stroke();
     g.font = FONT; g.fillStyle = '#10161c'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
     g.fillText(m >= 1000 ? t('map.km') : t('map.m', { n: m }), x0 + 2, y0 - 10);
@@ -320,19 +295,20 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
   }
 
   // ------------------------------------------------------------------ open / close
-  function doOpen() {
+  // at: { x, z, id }: the map opens there instead of round the player; id: the story it shows
+  function doOpen(at = null) {
     if (open || !canOpen()) return;
     if (!built) build();
     ensureDom();
     open = true; root.style.display = 'block';
     resize();
-    const tk = (editor && editor.initialView && editor.initialView()) || getTuk();
+    const tk = (editor && editor.initialView && editor.initialView()) || (at && Number.isFinite(at.x) ? at : getTuk());
     view.cx = tk.x; view.cz = tk.z; view.s = Math.min(MAX_SCALE, Math.max(editor && tk.s ? tk.s : 0.9, fitScale()));
-    titleEl.textContent = editor ? editor.title || t('map.editor') : t('map.title');
-    clampView(); plan = null; anim = null; ptrs.clear(); pinch = null; drag = null;
+    if (editor) { titleEl.textContent = editor.title || t('map.editor'); if (bookBtn) bookBtn.style.display = 'none'; } else heading();
+    mark = (at && at.id) || null; hits = []; clampView(); plan = null; anim = null; ptrs.clear(); pinch = null; drag = null;
     setPaused(true);
     try { history.pushState({ fullMap: true }, ''); pushed = true; } catch (_) { pushed = false; }
-    pulse = setInterval(() => invalidate(), 140);   // the pulsing ring of the next target
+    pulse = setInterval(() => { const q = editor ? null : getTour(); if ((q && q.target) || waiting) { waiting = false; invalidate(); } }, 140);   // the ring of the next target breathes; the pictures come in as they load
     invalidate();
   }
   function doClose(fromPop) {
@@ -355,18 +331,19 @@ export function createFullMap({ city, getTour, getTrail, getTuk, graph, setPause
     if (open) { pushed = false; doClose(true); e.stopImmediatePropagation(); }
   });
   addEventListener('keydown', (e) => {
-    if (e.target && /^(input|select|textarea)$/i.test(e.target.tagName)) return;
+    if ((e.target && /^(input|select|textarea)$/i.test(e.target.tagName)) || e.defaultPrevented || busy()) return;   // busy: a story lies open on the map
     if (e.code === 'KeyM' && !e.repeat && !e.ctrlKey && !e.metaKey) { if (open) close(); else doOpen(); e.preventDefault(); }
-    else if (e.code === 'Escape' && open) { close(); e.preventDefault(); }
+    else if (e.code === 'Escape' && open) { close(); e.preventDefault(); e.stopImmediatePropagation(); }
   });
 
   // the level editor: the same map with the editor's points on it (see the header)
   const api = {
-    open: doOpen, close, toggle: () => (open ? close() : doOpen()),
+    open: doOpen, close, heading: () => { if (open && !editor) heading(); invalidate(); }, toggle: () => (open ? close() : doOpen()),
     get isOpen() { return open; },
     get view() { return view; },
     get root() { return root; },
     invalidate, toScreen, toWorld,
+    show(at) { if (!open) { doOpen(at); return; } mark = at.id || null; api.centerOn(at.x, at.z, Math.max(view.s, 1.3)); },
     centerOn(x, z, s) { anim = { t0: performance.now(), from: { cx: view.cx, cz: view.cz, s: view.s }, to: { cx: x, cz: z, s: s || view.s } }; invalidate(); },
     setTitle(text) { if (titleEl) titleEl.textContent = text; },
     openEditor(ed) {

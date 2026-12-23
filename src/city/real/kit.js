@@ -6,7 +6,7 @@ import { ROOM, PHOTO } from './textures.js';
 
 export const col = (h, k = 1) => new THREE.Color(h).multiplyScalar(k);
 const WHITE = col('#ffffff'), GLASS = col('#1c2226');
-const W1 = [1, 1, 1], MEAN = { plaster: PHOTO.plaster[1], trim: PHOTO.plaster[1], stone: PHOTO.stone[1], stone2: PHOTO.stone[1], brick: PHOTO.brick[1], slats: [0.75, 0.75, 0.75], wood: W1, metal: W1, iron: W1, cloth: W1, cloth2: W1, vertex: W1 };   // what a surface looks like from afar
+const W1 = [1, 1, 1], MEAN = { plaster: PHOTO.plaster[1], trim: PHOTO.plaster[1], stone: PHOTO.stone[1], stone2: PHOTO.stone[1], brick: PHOTO.brick[1], slats: [0.75, 0.75, 0.75], wood: W1, metal: W1, iron: W1, cloth: W1, cloth2: W1, tile: [0.36, 0.135, 0.05], vertex: W1, marq: [0.66, 0.47, 0.32] };   // what a surface looks like from afar
 const TILE = { plaster: 2.4, stone: 2.6, trim: 3, brick: 1.5 };   // metres per texture tile
 // cells of the landmark sheet (textures.js: landmarkAtlas), [s0, t0, s1, t1]
 export const CELL = { balusters: [0, 0.75, 0.25, 1], clock: [0.25, 0.75, 0.5, 1], coat: [0.5, 0.75, 0.75, 1], tiles: [0.75, 0.75, 1, 1], crest: [0, 0.625, 0.25, 0.75], swag: [0.25, 0.625, 0.5, 0.75], door: [0.5, 0.5, 0.625, 0.75], medal: [0.625, 0.625, 0.75, 0.75], scales: [0, 0, 0.5, 0.5], blue: [0.5, 0, 1, 0.5], sign1: [0.75, 0.625, 0.875, 0.75], sign2: [0.875, 0.625, 1, 0.75], sign3: [0.75, 0.5625, 1, 0.625] };
@@ -43,8 +43,8 @@ export class Kit {
     const e = [p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]], f = [p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]]; let n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]]; const l = Math.hypot(...n) || 1, s = (up ? n[1] < 0 : n[1] > 0) ? -1 : 1; n = n.map((v) => (v / l) * s);
     this.quad(mat, p, [n, n, n, n], uv, c);
   }
-  polygon(mat, ring, y, c) {
-    const pts = ring.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) { const p = [i, j, k, k].map((q) => [ring[q][0], y, ring[q][1]]), n = [0, 1, 0]; this.quad(mat, p, [n, n, n, n], p.flatMap((q) => [q[0] / 3, q[2] / 3]), c); }
+  polygon(mat, ring, y, c, tile = 3) {
+    const pts = ring.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(pts, [])) { const p = [i, j, k, k].map((q) => [ring[q][0], y, ring[q][1]]), n = [0, 1, 0]; this.quad(mat, p, [n, n, n, n], p.flatMap((q) => [q[0] / tile, q[2] / tile]), c); }
   }
   // far: every plain surface goes into one mesh with the mean colours of the photos (one draw call instead of four or five)
   build(mats, name, far = false) {
@@ -59,7 +59,7 @@ export class Kit {
     }
     for (const [k, q] of this.bufs) {
       const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(q.n, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(q.uv, 2)); b.setAttribute('color', new THREE.Float32BufferAttribute(q.c, 3)); b.setIndex(q.i); b.computeBoundingSphere();
-      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = far ? k === 'vertex' : ['plaster', 'stone', 'trim', 'brick'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = far ? k === 'vertex' : ['plaster', 'stone', 'trim', 'brick', 'marq'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
     }
     g.userData.tris = tris; return g;
   }

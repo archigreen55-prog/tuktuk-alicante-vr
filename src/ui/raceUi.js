@@ -2,6 +2,7 @@
 // friend", the race menu (track, rivals, a pasted challenge) and the garage panel (main.js turns the camera round the tuk-tuk behind it).
 import { t } from '../i18n.js';
 import { createRoomUi, ROOM_CSS } from './roomUi.js';
+import { bookPill } from './bookButton.js';
 import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, CLASSES, NAME_MAX, cleanName, CAR_PRICE } from '../vehicle/style.js';
 
 const CSS = `
@@ -92,7 +93,7 @@ export function createRaceUi(api) {
     // r: Race.finish(); info: { title, tips, best (s | null), record }
     result(r, info) {
       view = 'result';
-      const c = card(), h = el('h2', null, null, c); el('span', null, t('race.finish'), h); el('small', null, info.title, h);
+      const c = card(), h = el('h2', null, null, c); el('span', null, t('race.finish'), h); el('small', null, info.title, h); bookPill(h);
       el('div', 'place', t('race.place', { n: r.place, m: r.rows.length }) + (r.place === 1 ? ' 🏆' : ''), c);
       if (r.friend) el('div', 'duel', t(r.friend.won ? 'race.won' : 'race.lost', { n: r.friend.name, s: Math.abs(r.friend.time - r.time).toFixed(1) }), c);
       el('div', 'money', t('race.earned', { v: euro(r.prize + info.tips), p: euro(r.prize), t: euro(info.tips) }) + (info.record ? ' · ' + t('race.record') : ''), c);
@@ -106,7 +107,7 @@ export function createRaceUi(api) {
     },
     // the table of a live race: rows [{ me, name, time | null, missed, off }]; final: everybody is in
     liveResult(r) {
-      const c = card(), h = el('h2', null, null, c); view = 'live'; el('span', null, t('race.finish'), h); el('small', null, r.title, h);
+      const c = card(), h = el('h2', null, null, c); view = 'live'; el('span', null, t('race.finish'), h); el('small', null, r.title, h); bookPill(h);
       el('div', 'place', t(r.final ? 'race.place' : 'live.placeNow', { n: r.place, m: r.rows.length }) + (r.final && r.place === 1 ? ' 🏆' : ''), c);
       el('div', 'money', t('race.earned', { v: euro(r.prize + r.tips), p: euro(r.prize), t: euro(r.tips) }) + (r.record ? ' · ' + t('race.record') : ''), c);
       const ol = el('ol', null, null, c);
@@ -169,7 +170,7 @@ export function createRaceUi(api) {
     const b = el('div', 'body', null, panel);
     el('div', 'note', t('garage.earn'), b).style.margin = '2px 0 4px'; carRow(b); if (seen != null) { b.scrollTop = keep; return; }   // paint and parts come after the purchase
     classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
-    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
+    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'], blanco: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
     for (const k of STYLE_KEYS) {
       if (k === 'car' || fixed.includes(k)) continue;   // the sleigh has none of these, the tour tuk-tuk wears its own paint
       el('h3', null, t('garage.' + k), b); const colours = STYLE[k].every((o) => o.length > 1 || o[0] === 'none');

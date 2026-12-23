@@ -25,13 +25,14 @@ const CSS = /* css */ `
 .ft-info { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); color: #fff; font: 700 16px system-ui, sans-serif; text-shadow: 0 1px 4px #000, 0 0 2px #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ft-keys { position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); color: #fff; background: rgba(16, 22, 28, .7); border-radius: 10px; padding: 6px 12px; font: 13px system-ui, sans-serif; white-space: nowrap; }
 .ft-shop { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 16px; border-radius: 18px; background: rgba(16, 22, 28, .8); color: #fff; font: 700 16px system-ui, sans-serif; }
+html.ph-msg .ft-say { visibility: hidden; }
 .ft-say { position: absolute; left: 50%; top: 24%; transform: translateX(-50%); max-width: 70vw; padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 18px/1.25 system-ui, sans-serif; text-align: center; }
-.tc-root.onfoot > .tc-zone, .tc-root.onfoot > .tc-pedal, .tc-root.onfoot > .tc-hand, .tc-root.onfoot > .tc-nitro, .tc-root.onfoot > .tc-horn, .tc-root.onfoot > .tc-back, .tc-root.onfoot > .tc-speed, .tc-root.onfoot > .tc-cam, .tc-root.onfoot > .tc-tip { display: none !important; }
+.tc-root.onfoot > .tc-zone, .tc-root.onfoot > .tc-pedal, .tc-root.onfoot > .tc-hand, .tc-root.onfoot > .tc-nitro, .tc-root.onfoot > .tc-horn, .tc-root.onfoot > .tc-back, .tc-root.onfoot > .tc-ctr, .tc-root.onfoot > .tc-speed, .tc-root.onfoot > .tc-cam, .tc-root.onfoot > .tc-tip { display: none !important; }
 @media (max-width: 760px) { .ft-info { bottom: 70px; font-size: 14px; } .ft-act { font-size: 14px; padding: 6px 12px; } }
 `;
 const capture = (el, id) => { try { el.setPointerCapture(id); } catch { /* the pointer ended meanwhile */ } };
 
-export function createFootUi({ isPhone, touch, onAct, onDrag, buzz }) {
+export function createFootUi({ isPhone, touch, onAct, onDrag, onTap = () => {}, buzz }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const mk = (cls, parent, tag = 'div') => { const e = document.createElement(tag); e.className = cls; parent.appendChild(e); return e; };
   const look = mk('ft-look' + (isPhone ? '' : ' pc'), document.body), root = mk('ft-root' + (isPhone ? ' phone' : ''), document.body);
@@ -48,10 +49,10 @@ export function createFootUi({ isPhone, touch, onAct, onDrag, buzz }) {
   for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) zone.addEventListener(ev, (e) => { if (e.pointerId === sid) home(); });
 
   // the view
-  let lid = null, lx = 0, ly = 0;
-  look.addEventListener('pointerdown', (e) => { if (lid !== null) return; capture(look, e.pointerId); lid = e.pointerId; lx = e.clientX; ly = e.clientY; });
-  look.addEventListener('pointermove', (e) => { if (e.pointerId !== lid) return; onDrag(e.clientX - lx, e.clientY - ly); lx = e.clientX; ly = e.clientY; });
-  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) look.addEventListener(ev, (e) => { if (e.pointerId === lid) lid = null; });
+  let lid = null, lx = 0, ly = 0, lt = 0, lm = 0;
+  look.addEventListener('pointerdown', (e) => { if (lid !== null) return; capture(look, e.pointerId); lid = e.pointerId; lx = e.clientX; ly = e.clientY; lt = performance.now(); lm = 0; });
+  look.addEventListener('pointermove', (e) => { if (e.pointerId !== lid) return; const dx = e.clientX - lx, dy = e.clientY - ly; lm += Math.abs(dx) + Math.abs(dy); onDrag(dx, dy); lx = e.clientX; ly = e.clientY; });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) look.addEventListener(ev, (e) => { if (e.pointerId !== lid) return; lid = null; if (ev === 'pointerup' && lm < 12 && performance.now() - lt < 300) onTap(e.clientX, e.clientY); });   // a short touch: a monument, a house, an altar
 
   // the buttons
   const btn = (cls, sign, key) => {
@@ -74,7 +75,7 @@ export function createFootUi({ isPhone, touch, onAct, onDrag, buzz }) {
     say(s, sec = 2.2) { text(sayEl, s); show(sayEl, true); sayT = sec; },
     // s: { ride: the button "get out" is offered } or { fly, near, height, kmh, shop }
     update(dt, s) {
-      const key = isPhone ? '' : ' (X)'; show(act, !!s);
+      const key = isPhone ? '' : ' (X)'; show(act, !!s && !s.roll);
       if (sayT > 0 && (sayT -= dt) <= 0) show(sayEl, false);
       if (!s) return;
       if (s.ride) { act.className = 'ft-act ride'; text(act, `🚶 ${t('ft.out')}${key}`); return; }

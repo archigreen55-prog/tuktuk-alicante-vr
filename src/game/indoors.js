@@ -35,7 +35,7 @@ export class Indoors {
     else if (this.lights) { for (const [o, i, c, m] of this.lights) { o.intensity = i; o.color.setHex(c); o.layers.mask = m; } this.lights = null; }
   }
   // back to the city at once: also when the ride mode ends or the title opens
-  leave() { this.light(false); if (this.inside) this.inside.made.group.visible = false; this.inside = null; if (this.camera) this.camera.layers.set(0); this.at = 0; this.then = null; this.veil.style.opacity = 0; }
+  leave() { this.light(false); if (this.inside) { const m = this.inside.made; m.group.visible = false; if (m.rest) m.rest(); } this.inside = null; if (this.camera) this.camera.layers.set(0); this.at = 0; this.then = null; this.veil.style.opacity = 0; }
   update(dt, w, view) {
     if (!view.indoor) { view.group.traverse((o) => o.layers.enable(LAYER)); view.indoor = true; }
     if (this.at > 0) { this.at -= dt; if (this.at <= 0) { const f = this.then; this.then = null; f(); this.veil.style.opacity = 0; } return; }

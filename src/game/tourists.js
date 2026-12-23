@@ -130,6 +130,9 @@ export class Tourists {
   }
   set visible(v) { if (this.mesh) this.mesh.visible = v; }
 
+  // another vehicle: its own places (a row may sit closer to the next one)
+  setSeats(seats) { if (seats === this.seats) return; for (const f of this.figs) { f.seat = seats[Math.max(0, this.seats.indexOf(f.seat))]; if (f.state === 'seated') this.sit(f); } this.seats = seats; }
+
   standAt(f) {
     this.world.add(f.root);
     f.root.position.set(f.stand[0], this.groundY(f.stand[0], f.stand[1]), f.stand[1]);
@@ -255,6 +258,9 @@ export class Tourists {
       f.state = 'walkOut'; f.t = -Math.random() * 0.4;
     }
   }
+
+  // those who stand at the kerb go away on foot, by [dx, dz], and disappear
+  leave(by) { for (const f of this.figs) { f.path = { from: [...f.stand], to: [f.stand[0] + by[0], f.stand[1] + by[1]] }; f.state = 'walkOut'; f.t = -Math.random() * 0.4; } }
 
   // the tuk-tuk side (-1 left, +1 right) a world point [x, z] is on
   sideOf(p) { return this.vehicle.worldToLocal(this.tmpV.set(p[0], 0, p[1])).x < 0 ? -1 : 1; }

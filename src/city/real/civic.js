@@ -22,11 +22,15 @@ export function civicSheet(lit) {
   R(lit ? '#000' : '#d9b98a', 512, 768, 512, 128); g.font = '500 46px Georgia, serif'; g.fillStyle = lit ? '#000' : '#6f6a64'; g.fillText('HOSPES', 768, 804, 300); g.fillText('AMÉRIGO', 768, 856, 330);
   // the tiled letters over the gate of the bullring (arena.js)
   for (const [x, w, t] of [[512, 210, 'PLAZA'], [722, 210, 'TOROS'], [932, 92, 'DE']]) { R(lit ? '#000' : '#20252e', x, 896, w, 128); if (lit) continue; R('#f4f1e8', x + 7, 903, w - 14, 114); g.fillStyle = '#1b2438'; g.font = '700 78px Georgia, serif'; g.fillText(t, x + w / 2, 964, w - 34); }
+  // signs of the waterfront (waterfront.js)
+  R(lit ? '#000' : '#e9dab4', 0, 768, 512, 128); if (!lit) { g.fillStyle = '#2b2722'; g.font = '700 92px Georgia, serif'; g.fillText('A D U A N A', 256, 834, 440); }
+  R(lit ? '#000' : '#7c8084', 0, 896, 256, 128); g.fillStyle = lit ? '#c98a5a' : '#e9a27a'; g.font = '700 66px Arial, sans-serif'; g.fillText('SAMOA', 128, 962, 230);
+  R(lit ? '#000' : '#efeeea', 256, 896, 256, 128); g.fillStyle = lit ? '#8a5cff' : '#7a54d8'; g.font = '700 38px Arial, sans-serif'; g.fillText('TOURIST', 402, 940, 180); g.fillText('INFO', 402, 984, 180); g.font = '700 92px Georgia, serif'; g.fillText('i', 288, 962);
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-const e = 0.002, PANEL = [e, 0.5 + e, 0.5 - e, 1 - e], GLASS = [0.5 + e, 0.5 + e, 1 - e, 1 - e], RIBS = [e, 0.25 + e, 0.5 - e, 0.5 - e], NAME = [0.5 + e, 0.375 + e, 1 - e, 0.5 - e], NAME2 = [0.5 + e, 0.25 + e, 1 - e, 0.375 - e], HOTEL = [0.5 + e, 0.125 + e, 1 - e, 0.25 - e];
+export const e = 0.002, PANEL = [e, 0.5 + e, 0.5 - e, 1 - e], GLASS = [0.5 + e, 0.5 + e, 1 - e, 1 - e], RIBS = [e, 0.25 + e, 0.5 - e, 0.5 - e], NAME = [0.5 + e, 0.375 + e, 1 - e, 0.5 - e], NAME2 = [0.5 + e, 0.25 + e, 1 - e, 0.375 - e], HOTEL = [0.5 + e, 0.125 + e, 1 - e, 0.25 - e];
 // a picture of the sheet repeated every sx × sy metres, cut at the ends
-function tiled(W, r, u0, u1, y0, y1, z, sx, sy) { for (let u = u0; u < u1 - 0.01; u += sx) for (let y = y0; y < y1 - 0.01; y += sy) { const b = Math.min(u1, u + sx), t = Math.min(y1, y + sy); W.image('civic', u, b, y, t, z, [r[0], r[1], r[0] + (r[2] - r[0]) * (b - u) / sx, r[1] + (r[3] - r[1]) * (t - y) / sy]); } }
+export function tiled(W, r, u0, u1, y0, y1, z, sx, sy, c) { for (let u = u0; u < u1 - 0.01; u += sx) for (let y = y0; y < y1 - 0.01; y += sy) { const b = Math.min(u1, u + sx), t = Math.min(y1, y + sy); W.image('civic', u, b, y, t, z, [r[0], r[1], r[0] + (r[2] - r[0]) * (b - u) / sx, r[1] + (r[3] - r[1]) * (t - y) / sy], c); } }
 
 function store(k, b, base) {
   const p = pairs(b.p), N = facing(k, p, p[3], p[2], base), S = facing(k, p, p[2], p[1], base), others = [facing(k, p, p[1], p[0], base), facing(k, p, p[0], p[3], base)], TOP = 23, TALL = 33.5, ATTIC = 26.8, CAN = 5.4;
@@ -53,7 +57,19 @@ function store(k, b, base) {
 }
 
 const CREAM = col('#fff4e4', 1.2), OCHRE = col('#deb06c', 1.06), WOOD = col('#4a2018'), IRON = col('#1b1d1e'), CLOTH = col('#f6f6f4');
-function palace(k, b, base) {
+// the garden of the palace: a stone foot with an iron railing between pillars, a gate opposite the porch; four date palms stand on the pavement
+const YARD = [[-516.7, -1.8], [-518.3, 2.6], [-583.5, 32.9], [-588, 31.6], [-627.9, -37.3], [-563.9, -77.3], [-558.5, -75.7]], GATE = 36.0, GAP = 2.2;
+export const PALACE_PALMS = [-566.5, 27.1, -556.5, 22.5, -543.8, 16.6, -533.8, 11.9], PALACE_FENCE = [{ p: YARD.flat(), closed: true }];
+function yard(k, H) {
+  const step = k.lite ? 9 : 4.6;
+  YARD.forEach((a, i) => { const c = YARD[(i + 1) % YARD.length], len = Math.hypot(c[0] - a[0], c[1] - a[1]), front = i === 1, n = Math.max(1, Math.round(len / step)), at = (u) => [a[0] + (c[0] - a[0]) * u / len, a[1] + (c[1] - a[1]) * u / len], us = front ? [...Array.from({ length: 7 }, (_, j) => (GATE - GAP) * j / 6), ...Array.from({ length: 8 }, (_, j) => GATE + GAP + (len - GATE - GAP) * j / 7)] : Array.from({ length: n + 1 }, (_, j) => len * j / n);
+    us.forEach((u, j) => { const q = at(u), y = H(q[0], q[1]), gate = front && (j === 6 || j === 7), h = gate ? 3.3 : 2.15, w = gate ? 0.42 : 0.24; k.revolve('stone', q[0], q[1], y, [[w * 1.41, -0.6], [w * 1.41, h], [w * 1.75, h + 0.05], [w * 1.75, h + 0.2], [0.02, h + (gate ? 0.75 : 0.42)]], 4, CREAM, { smooth: false });
+      if (j === us.length - 1) return; const r = at(us[j + 1]), W = new Wall(k, { a: q, b: r }, Math.min(y, H(r[0], r[1]))), up = Math.max(y, H(r[0], r[1])) - W.base;
+      if (front && j === 6) return; for (const z of [0]) { W.box('stone', 0, W.L, -0.6, up + 0.62, z - 0.16, z + 0.16, CREAM); W.rect('stone', 0, W.L, -0.6, up + 0.62, -0.16, CREAM); W.rail(0, W.L, up + 0.62, 0, 1.3, IRON, false); }
+    }); });
+}
+function palace(k, b, base, H) {
+  if (H) yard(k, H);
   const p = pairs(b.p), n = p.length, G = 6.1, EAVE = 15.2, TOWER = 20.6;
   const urn = (x, z, y, s = 1) => k.revolve('trim', x, z, base + y, [[0.24 * s, 0], [0.24 * s, 0.12 * s], [0.1 * s, 0.2 * s], [0.3 * s, 0.6 * s], [0.33 * s, 0.85 * s], [0.14 * s, 1.0 * s], [0.2 * s, 1.08 * s], [0.03 * s, 1.55 * s]], 8, OCHRE, { smooth: true });
   const cornice = (W, y, s = 1) => { W.profile('trim', -0.3 * s, W.L + 0.3 * s, [[0, y - 0.9 * s], [0.12, y - 0.8 * s], [0.16, y - 0.5 * s], [0.55 * s, y - 0.34 * s], [0.68 * s, y - 0.08], [0.72 * s, y], [0, y + 0.05]], OCHRE); if (!k.lite) for (let u = 0.1; u < W.L; u += 0.62) W.box('trim', u, u + 0.26, y - 0.62 * s, y - 0.38 * s, 0.1, 0.48 * s, OCHRE); };
@@ -92,7 +108,7 @@ function palace(k, b, base) {
   tower(p[20], p[21], p[19]); tower(p[29], p[28], p[0]);
 }
 
-const SAND = col('#f0c690', 1.12), YEL = col('#ffce6e', 1.12), BLUE = col('#c3c8e6', 1.1), STUCCO = col('#f7f3ee', 1.15), PALE = col('#dfe3e4');
+const SAND = col('#f1e6c6', 1.3), YEL = col('#ffce6e', 1.12), BLUE = col('#c3c8e6', 1.1), STUCCO = col('#f7f3ee', 1.15), PALE = col('#dfe3e4');
 // an opening with a pointed top: y0 .. spring .. tip; the corners over the arc are filled in the plane of the wall
 function pointed(k, W, mat, h, spring, c, band) {
   if (k.lite) return; const um = (h.u0 + h.u1) / 2, w = (h.u1 - h.u0) / 2, H = h.y1 - spring, N = W.N(0), R = (w * w + H * H) / (2 * w), n = 7, at = (t, s, o = 0) => { const a = t * Math.asin(Math.min(1, H / R)); return [um + s * (w - R + (R + o) * Math.cos(a)), spring + (R + o) * Math.sin(a)]; };
@@ -107,7 +123,7 @@ function amerigo(k, b, base) {
     bay.forEach((u, i) => { const paint = gate && Math.abs(u - C) < 3.5 + s * 0.6 ? 0 : 1, h = hole(u, 1.75, 0.5, 4.3, 0, 0.35), q = hole(u, 1.15, 5.15, 7.35, 0.18), r = hole(u, 1.15, 8.35, 10.7, 0.18), t = hole(u, 1.1, 11.95, 14.0, 0.15); low.push(h, q); up.push(r, t); pts.push(h); win.push([q, i], [r, i + 20], [t, i + 40]); W.rect('vertex', h.u0, h.u1, 0.5, 2.6, k.lite ? 0.03 : -0.33, DARK); W.rect('vertex', h.u0, h.u1, 2.6, 3.15, k.lite ? 0.03 : -0.2, PALE); if (!k.lite) W.image('room', h.u0, h.u1, 3.15, 4.3, -0.33, [0.004, 0.504, 0.246, 0.996], WHITE);
       for (const y of [5.1, 8.3, 11.9]) W.balcony(u - 0.95, u + 0.95, y, 0.55, STUCCO, IRON, { brackets: 1.6, h: 0.95 }); if (!k.lite) { for (const z of [r, t]) { W.box('trim', z.u0 - 0.24, z.u0, z.y0, z.y1 + 0.1, 0, 0.1, STUCCO); W.box('trim', z.u1, z.u1 + 0.24, z.y0, z.y1 + 0.1, 0, 0.1, STUCCO); W.box('trim', z.u0 - 0.24, z.u1 + 0.24, z.y1, z.y1 + 0.24, 0, 0.12, STUCCO); W.art('swag', u, z.y1 + 0.5, 1.9, 0.5, 0.06, STUCCO); } W.box('trim', q.u0 - 0.2, q.u1 + 0.2, q.y1, q.y1 + 0.18, 0, 0.1, SAND); } });
     let G = null; if (gate) { G = hole(C, 4.4, 0, 7.6, 0, 1.2); low.push(G); W.rect('vertex', G.u0, G.u1, 0, 5.0, k.lite ? 0.03 : -1.15, DARK); W.rect('vertex', G.u0, G.u1, 5.0, 7.6, k.lite ? 0.03 : -0.9, col('#5b7a94')); const r = hole(C, 2.0, 8.35, 10.9, 0.3), t = hole(C, 1.8, 11.95, 14.1, 0.25); up.push(r, t); win.push([r, 61], [t, 62]); W.balcony(C - 3.0, C + 3.0, 8.3, 0.8, STUCCO, IRON, { brackets: 1.5 }); W.balcony(C - 1.6, C + 1.6, 11.9, 0.6, STUCCO, IRON, { brackets: 1.5 }); if (!k.lite) { W.box('trim', G.u0, G.u1, 4.8, 5.1, -0.95, -0.05, STUCCO); W.rail(G.u0, G.u1, 5.1, -0.15, 0.9, IRON, false); for (const q of [-0.7, 0.7]) W.box('vertex', C + q - 0.05, C + q + 0.05, 5.1, 7.4, -0.9, -0.8, WHITE); W.image('rail', G.u0, G.u1, 3.4, 4.8, -0.5, [0, 0, 4, 1]); } W.image('civic', C + 2.75, C + 5.35, 2.5, 3.45, 0.04, HOTEL); }
-    W.holes('stone', 0, L, 0.5, F2, low, SAND); for (const h of pts) pointed(k, W, 'stone', h, 2.9, SAND, SAND); if (G) pointed(k, W, 'stone', G, 4.9, SAND, STUCCO);
+    W.holes('plaster', 0, L, 0.5, F2, low, SAND); for (const h of pts) pointed(k, W, 'plaster', h, 2.9, SAND, SAND); if (G) pointed(k, W, 'plaster', G, 4.9, SAND, STUCCO);
     const mid = gate ? [C - 3.5, C + 3.5] : [0, 0]; for (const [a, c, paint] of [[0, mid[0], BLUE], [mid[0], mid[1], YEL], [mid[1], L, gate ? BLUE : YEL]]) if (c - a > 0.1) W.holes('plaster', a, c, F2, TOP, up.filter((h) => h.u0 >= a - 0.01 && h.u1 <= c + 0.01), paint);
     for (const [h, i] of win) W.window(h, { frame: WHITE, seed: i, lit: 0.3 });
     if (!k.lite) { for (let y = 1.0; y < F2 - 0.3; y += 0.48) { let u = 0; for (const h of [...low.filter((h) => y > h.y0 - 0.1 && y < h.y1 + 0.3).sort((a, c) => a.u0 - c.u0), { u0: L, u1: L }]) { if (h.u0 - 0.3 > u) W.rect('vertex', u, h.u0 - (h.u0 === L ? 0 : 0.3), y, y + 0.045, 0.012, col('#a8875c')); u = h.u1 + 0.3; } } const cuts = [0.4, ...bay.slice(1).map((u, i) => (u + bay[i]) / 2).filter((u) => !gate || Math.abs(u - C) > 3), ...(gate ? [C - 3.5, C + 3.5] : []), L - 0.4]; for (const u of cuts) W.pilaster(u, 0.6, F2 + 0.1, TOP - 0.7, 0.12, STUCCO); }

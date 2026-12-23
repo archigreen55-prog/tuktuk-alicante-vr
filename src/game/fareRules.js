@@ -10,6 +10,7 @@ export const FARE = {
   hop: [120, 520],                       // m between two sights, as the crow flies
   show: 160, hide: 200, wave: 60,        // m: built, taken away, waving
   reach: 13, stop: 2.5, board: 0.5,      // m, m/s, s: standing beside them
+  offer: 40, walk: 35,                   // m: they ask for the tour; from here they come to the tuk-tuk that stopped for them
   see: 20, slow: 9,                      // m, m/s: near and slow enough for a photo
 };
 export function random(seed) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let q = Math.imul(a ^ (a >>> 15), 1 | a); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; }; }
@@ -26,4 +27,5 @@ export function fareStops(f, where) {
 }
 // one more group at a place where nobody waits yet; null when there is none
 export function newFare(list, pool, seed) { const used = new Set(list.map((s) => fareOf(s, pool).from)); for (let i = 0; i < 60; i++) { const s = (seed + i * 7919) >>> 0; if (!used.has(fareOf(s, pool).from)) return s; } return null; }
-export function farePay(kind, seen, left) { const K = FARE.kinds[kind], full = seen >= K.stops; return { euro: Math.round(K.euro * Math.min(1, seen / K.stops)), tip: full ? Math.round(K.euro * FARE.tip * Math.max(0, left) / K.secs) : 0 }; }
+// euro: the price they agreed on (haggle.js)
+export function farePay(kind, seen, left, euro = FARE.kinds[kind].euro) { const K = FARE.kinds[kind], full = seen >= K.stops; return { euro: Math.round(euro * Math.min(1, seen / K.stops)), tip: full ? Math.round(euro * FARE.tip * Math.max(0, left) / K.secs) : 0 }; }

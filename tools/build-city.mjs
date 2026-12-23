@@ -413,6 +413,8 @@ function offCarriageway(p) {
   treeStats.moved++; return moved;
 }
 const palms = treePts.filter((p) => inRect(p) && !inMount(p) && !inAnyBuilding(p)).map(offCarriageway).filter(Boolean);
+// La Concha hangs wider than its footprint: the palms beside it stand far enough for their crowns to clear the shell
+{ const st = buildings.find((b) => b.id === 'way/515871894'), CLEAR = 9; if (st) { const q = st.p, n = q.length / 2, cx = q.reduce((a, v, i) => a + (i % 2 ? 0 : v), 0) / n, cz = q.reduce((a, v, i) => a + (i % 2 ? v : 0), 0) / n; for (const p of palms) { const d = Math.hypot(p[0] - cx, p[1] - cz); if (d > 0.1 && d < CLEAR) { p[0] = cx + (p[0] - cx) * CLEAR / d; p[1] = cz + (p[1] - cz) * CLEAR / d; } } } }
 console.log(`trees: ${palms.length} kept; moved off a road ${treeStats.moved}, dropped (median, into a building or onto a parallel road) ${treeStats.dropped}`);
 
 // ---------- sea from natural=coastline ----------

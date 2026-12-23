@@ -74,6 +74,7 @@ export function church(k, b, base, H) {
   relief(F, 'tymp', MID - 1.62, MID + 1.62, 4.18, 6.95, 0.12, 0.42, CARVED, { step: 0.09 }); if (!k.lite) { F.box('trim', MID - 1.62, MID + 1.62, 4.12, 4.3, 0, 0.34, TRIM); const a = hole(MID, 1.95, 5.5, 7.0, 0.95); F.arch('trim', a, 0.16, 0.72, TRIM); }
   // the niche: a shell, the Virgin on clouds, an arch and the great scroll above
   F.image('carve', niche.u0, niche.u1, niche.y0, niche.y1, k.lite ? 0.05 : -0.72, CARVE.niche, CARVED); figure(MID, k.lite ? 0.3 : -0.12, 7.55, 1.45, 1); if (!k.lite) { F.arch('trim', niche, 0.3, 0.34, TRIM); for (const s of [-1, 1]) F.box('trim', MID + s * 0.97 - 0.14, MID + s * 0.97 + 0.14, 7.0, 9.03, 0, 0.34, TRIM); for (const [d, y, r] of [[-0.35, 7.3, 0.3], [0.35, 7.3, 0.3], [0, 7.25, 0.36], [-0.12, 7.55, 0.26], [0.2, 7.55, 0.24]]) turned(MID + d, -0.05, [[0.01, y - r], [r * 0.7, y - r * 0.7], [r, y], [r * 0.7, y + r * 0.7], [0.01, y + r]], 9, PALE, { smooth: true }); }
+  if (!k.lite) turned(MID, -0.48, [[0.16, 9.4], [0.21, 9.43], [0.21, 9.5], [0.18, 9.52], [0.25, 9.68], [0.2, 9.7], [0.12, 9.62], [0.05, 9.7], [0.05, 9.76], [0.01, 9.8]], 10, PALE);   // the stone crown hangs deeper than the figure: for him who comes closer it sinks onto her head (Borja, 1728; story `crownvirgin`)
   relief(F, 'crest', MID - 1.15, MID + 1.15, 10.0, 11.75, 0.05, 0.5, CARVED, { step: 0.1 });
 
   // ---- the two lower side fronts, each with its own carved gate

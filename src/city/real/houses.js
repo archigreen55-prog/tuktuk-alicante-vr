@@ -1,11 +1,14 @@
 // Ordinary houses drawn one by one: houseSpecs.js says what each one looks like, the kit (kit.js) makes the geometry.
 // Houses of one block share their meshes; a light version stands in from a distance.
+import { batchHouses } from './houseBatch.js';
 import * as THREE from 'three';
 import { pairs, orient, rand } from '../geo.js';
 import { Kit, Wall, col } from './kit.js';
-import { HOUSES, ARCHES } from './houseSpecs.js';
+import { HOUSES as DRAWN, ARCHES } from './houseSpecs.js';
+import { CARDS } from './cardSpecs.js';
 import { bay as glazedBay } from './centre.js';
 
+const HOUSES = { ...DRAWN, ...CARDS };
 export const houseIds = () => new Set(Object.keys(HOUSES));
 const hole = (u, w, y0, y1, rise = 0, d = 0.26) => ({ u0: u - w / 2, u1: u + w / 2, y0, y1, rise, d });
 const DARK = col('#231c18'), LAMP = col('#ffe2b0');
@@ -29,12 +32,14 @@ function baseOf(b, H, S = {}) {   // the pavement: the middle of the heights in 
 }
 
 function drawWall(k, W, S, seed) {
-  const L = W.L, [wm, wh, wk] = S.wall, wc = col(wh, wk), bc = col(S.base[1], S.base[2]), tc = col(...S.trim), iron = col(S.iron), sh = { frame: col(S.frame), shutter: col(S.shutter) }, g = S.gf, top = S.top.y, E = (S.edges || {})[W.i] || {};
-  if (W.shared) { W.rect(wm, 0, L, -4, top, 0, wc); return; }
+  const L = W.L, [wm, wh, wk] = S.wall, wc = col(wh, wk), bc = col(S.base[1], S.base[2]), tc = col(...S.trim), iron = col(S.iron), sh = { frame: col(S.frame), shutter: col(S.shutter) }, E = (S.edges || {})[W.i] || {}, g = E.gf || S.gf, top = S.top.y;
+  if (W.shared || (S.only && !S.only.includes(W.i))) { W.rect(wm, 0, L, -4, top, 0, wc); return; }
   const us = columns(L, S.pitch), pw = bay(L, S.pitch), low = [], up = [], win = [];
   const free = (i) => !(E.blank || []).includes(i);
   // ground floor
+  const way = E.passage; if (way) { const h = hole(way.u, way.w, 0, way.top, way.w / 2, 5); low.push(h); if (k.lite) W.rect('vertex', h.u0, h.u1, 0, way.top - way.w * 0.18, 0.03, col('#3f382f')); else { W.rect('vertex', h.u0, h.u1, 0, way.top, -4.99, col('#4a4238')); W.flat('stone', h.u0, h.u1, 0.02, -5, 0, 1, col('#b9ad98')); W.arch('trim', h, 0.55, 0.05, tc); W.rect('vertex', h.u0, h.u1, -2, 0.7, 0.09, col('#4a4238')); } }
   us.forEach((u, i) => {
+    if (way && Math.abs(u - way.u) < way.w / 2 + pw * g.w / 2) return;
     const w = Math.min(pw * g.w, pw - 0.9), r = (q) => rand(seed * 31 + W.i * 97 + i * 13 + q);
     if (g.type === 'arcade') {
       if (!free(i)) { const h = hole(u, 1.5, 0, 4.2, 0, 1.2); low.push(h); W.rect('vertex', h.u0, h.u1, 0, 4.2, k.lite ? 0.03 : -1.15, DARK); return; }
@@ -109,7 +114,7 @@ function drawHouse(k, b, base, S) {
 export const houseBays = (b, H) => split(b).flatMap((q) => baysOf(q.b, q.S, H));
 function baysOf(b, S, H) {
   if (S.gf.type === 'windows') return []; const base = baseOf(b, H, S), k = new Kit(true), out = [];
-  for (const W of wallsOf(k, b, base, S)) { if (W.shared) continue; const us = columns(W.L, S.pitch), pw = bay(W.L, S.pitch), w = Math.min(pw * S.gf.w, pw - 0.9), E = (S.edges || {})[W.i] || {}; us.forEach((u, i) => { if ((E.blank || []).includes(i) || w < 1.5 || (S.gf.type === 'shops' && i === Math.floor(us.length / 2) && us.length > 1)) return; const q = W.P(u, 0, S.gf.type === 'arcade' ? -S.gf.depth + 0.06 : -0.26); out.push({ x: q[0], z: q[2], y: base, nx: W.n[0], nz: W.n[1], dx: W.dir[0], dz: W.dir[1], w: w + 0.05, h: S.gf.type === 'arcade' ? 4.6 : S.gf.top + 0.3, key: `h|${b.id}|${W.i}|${i}` }); }); }
+  for (const W of wallsOf(k, b, base, S)) { if (W.shared || (S.only && !S.only.includes(W.i))) continue; const E = (S.edges || {})[W.i] || {}, gf = E.gf || S.gf, us = columns(W.L, S.pitch), pw = bay(W.L, S.pitch), w = Math.min(pw * gf.w, pw - 0.9); us.forEach((u, i) => { if ((E.blank || []).includes(i) || w < 1.5 || (gf.type === 'shops' && i === Math.floor(us.length / 2) && us.length > 1)) return; const q = W.P(u, 0, gf.type === 'arcade' ? -gf.depth + 0.06 : -0.26); out.push({ x: q[0], z: q[2], y: base, nx: W.n[0], nz: W.n[1], dx: W.dir[0], dz: W.dir[1], w: w + 0.05, h: gf.type === 'arcade' ? 4.6 : gf.top + 0.3, key: `h|${b.id}|${W.i}|${i}` }); }); }
   return out;
 }
 // an arch over a street between two houses: the same wall seen from both sides
@@ -124,5 +129,5 @@ export function buildHouses({ city, H, mats, low }) {
   for (const b of city.buildings) { const S = HOUSES[b.id]; if (!S) continue; let q = blocks.get(S.block); if (!q) blocks.set(S.block, (q = { full: new Kit(false), lite: new Kit(true), pts: [] })); for (const { S: s, b: v } of split(b)) { const base = baseOf(v, H, s); drawHouse(q.full, v, base, s); drawHouse(q.lite, v, base, s); } q.pts.push(...pairs(b.p)); }
   for (const A of ARCHES) { const q = blocks.get(A.block); streetArch(q.full, A, H); streetArch(q.lite, A, H); }
   const list = [...blocks].map(([name, q]) => { const near = q.full.build(mats, `real house ${name}`), far = q.lite.build(mats, `real house far ${name}`, true); group.add(near, far); stats[name] = [near.userData.tris, far.userData.tris]; return { near, far, pts: q.pts }; });
-  const D = low ? 65 : 150; return { group, stats, update(cam) { for (const l of list) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, Math.hypot(cam.x - x, cam.z - z)); const on = d < D + (l.near.visible ? 8 : 0); l.near.visible = on; l.far.visible = !on; } } };
+  const D = low ? 65 : 150; return { group, stats, batch: (renderer) => group.add(...batchHouses(list, 'real houses batch', renderer, low ? 200 : 400)), update(cam) { for (const l of list) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, Math.hypot(cam.x - x, cam.z - z)); const on = d < D + (l.near.visible ? 8 : 0); l.show(on); } } };
 }

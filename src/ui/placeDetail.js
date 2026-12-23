@@ -1,10 +1,13 @@
 // The full description of a place (0.20.2, "Read more" on the card of a stop of the Real tour): the photo with its author and licence, the short and the
 // long text of TukTuk OS, the guests' questions and the sources. The game stands still while it is open (like the full map). Close: the button, a tap
 // beside the card, Esc, or the Back button of the phone. Texts come in the language of the interface (main.js localizedSpec).
+// 0.60.0: the same card for every story of the town (src/game/storyBook.js): it can be read aloud with the sentence marked, has what to look for and the
+// legend apart from the facts, and leads to the neighbours of its group and to the map.
 import { t } from '../i18n.js';
+import { sentences } from '../game/stories.js';
 
 const CSS = /* css */ `
-.pd-layer { position: fixed; inset: 0; z-index: 70; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
+.pd-layer { position: fixed; inset: 0; z-index: 97; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
 .pd-layer.open { display: flex; }
 .pd-card { position: relative; width: min(96vw, 940px); max-height: 94vh; box-sizing: border-box; display: flex; gap: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(15, 26, 40, .97); box-shadow: 0 10px 40px rgba(0, 0, 0, .55); overflow: hidden; }
 .pd-photo { flex: 0 0 38%; display: flex; flex-direction: column; gap: 6px; align-self: flex-start; }
@@ -14,13 +17,21 @@ const CSS = /* css */ `
 .pd-text { flex: 1; min-width: 0; overflow-y: auto; padding-right: 6px; max-height: calc(94vh - 28px); -webkit-overflow-scrolling: touch; }
 .pd-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; background: rgba(15, 26, 40, .97); padding-bottom: 6px; }
 .pd-text h2 { margin: 4px 0 0; font-size: 21px; color: #ffd166; }
+.pd-slot { display: none; flex: none; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, .1); } .pd-slot.on { display: block; }
+.pd-text p.mute { color: #ffd98a; font-size: 13px; margin: 0 0 6px; }
 .pd-text p { margin: 0 0 9px; font-size: 15px; line-height: 1.45; color: #e8eef5; } .pd-text p.short { font-weight: 600; color: #fff; }
 .pd-text h3 { margin: 14px 0 6px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #9fb3c8; }
 .pd-text details { margin: 0 0 6px; background: rgba(255, 255, 255, .07); border-radius: 8px; padding: 8px 10px; font-size: 14.5px; line-height: 1.4; }
 .pd-text summary { cursor: pointer; font-weight: 700; color: #ffd166; } .pd-text details p { margin: 6px 0 0; }
 .pd-text ul { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; } .pd-text li a { color: #9fd3ff; word-break: break-word; }
+.pd-text p.sub { margin: 1px 0 0; font-size: 13px; line-height: 1.3; color: #9fb3c8; } .pd-name { flex: 1; min-width: 0; } .pd-sign { flex: none; width: 46px; height: 46px; box-sizing: border-box; display: none; place-items: center; border-radius: 50%; background: #fffaf0; border: 3px solid #ffd166; font-size: 24px; line-height: 1; }
+.pd-card.plain { width: min(94vw, 720px); } .pd-card.plain .pd-photo { display: none; } .pd-card.plain .pd-sign { display: grid; } .pd-text span.now { background: rgba(255, 209, 102, .3); border-radius: 4px; box-shadow: 0 0 0 3px rgba(255, 209, 102, .3); }
+.pd-box { margin: 4px 0 10px; padding: 9px 12px; border-radius: 10px; background: rgba(255, 255, 255, .07); border-left: 4px solid #7cc4ff; } .pd-box.legend { border-left-color: #c99bff; } .pd-text .pd-box b { display: block; margin-bottom: 2px; font-size: 13px; color: #9fd3ff; } .pd-text .pd-box.legend b { color: #d9bdff; } .pd-text .pd-box p { margin: 0; }
+.pd-hear { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 2px solid #ffd166; border-radius: 12px; background: none; color: #ffd166; cursor: pointer; touch-action: manipulation; white-space: nowrap; }
+.pd-foot { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; } .pd-foot button { flex: 1 1 30%; min-width: 0; min-height: 44px; padding: 6px 12px; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .3); background: none; color: #fff; font: 700 14px/1.15 system-ui, sans-serif; cursor: pointer; touch-action: manipulation; overflow: hidden; text-overflow: ellipsis; }
+.pd-foot button.go { border-color: #ffd166; color: #ffd166; }
 .pd-close { flex: none; font: 800 15px system-ui, sans-serif; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: #ffd166; color: #222; cursor: pointer; touch-action: manipulation; }
-@media (max-height: 460px) and (orientation: landscape) { .pd-card { padding: 10px 12px; gap: 12px; } .pd-photo { flex-basis: 34%; } .pd-text h2 { font-size: 18px; } .pd-text p { font-size: 14px; margin-bottom: 7px; } .pd-close { min-height: 40px; padding: 6px 12px; } }
+@media (max-height: 460px) and (orientation: landscape) { .pd-card { padding: 10px 12px; gap: 12px; } .pd-photo { flex-basis: 34%; } .pd-text h2 { font-size: 18px; } .pd-text p { font-size: 14px; margin-bottom: 7px; } .pd-close, .pd-hear { min-height: 40px; padding: 6px 12px; } }
 @media (orientation: portrait) { .pd-card { flex-direction: column; overflow-y: auto; } .pd-photo { flex-basis: auto; align-self: stretch; } .pd-text { overflow: visible; max-height: none; } }
 .pd-flash { position: fixed; inset: 0; z-index: 69; background: #fff; opacity: 0; pointer-events: none; }
 .pd-flash.on { animation: pdflash .32s ease-out; } @keyframes pdflash { 0% { opacity: .75; } 100% { opacity: 0; } }
@@ -32,28 +43,40 @@ export function photoCreditHtml(photo) {
   const c = photo && photo.credit; if (!c || !c.author) return '';
   const lic = c.licenseUrl ? `<a href="${esc(c.licenseUrl)}" target="_blank" rel="noopener">${esc(c.license)}</a>` : esc(c.license);
   const who = c.sourceUrl ? `<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.author)}</a>` : esc(c.author);
-  return t('place.photoBy', { a: who, l: lic });
+  return t(byKey(photo), { a: who, l: lic });
 }
-export const photoCreditText = (photo) => (photo && photo.credit && photo.credit.author ? t('place.photoBy', { a: photo.credit.author, l: photo.credit.license }) : '');
+const byKey = (photo) => (photo.kind === 'portrait' ? 'place.portraitBy' : 'place.photoBy');   // a painted portrait of the person has a painter, not a photographer
+export const photoCreditText = (photo) => (photo && photo.credit && photo.credit.author ? t(byKey(photo), { a: photo.credit.author, l: photo.credit.license }) : '');
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function createPlaceDetail({ setPaused }) {
+// book(): the story book, or null while it loads; onMap(x, z, id): shows a story on the full map; canGo(story): he may be taken there now, onGo(id): takes him
+export function createPlaceDetail({ setPaused, book = () => null, onMap = null, canGo = () => false, onGo = null }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const layer = el('div', 'pd-layer', null, document.body), card = el('div', 'pd-card', null, layer);
   const flashEl = el('div', 'pd-flash', null, document.body);
   const closeBtn = document.createElement('button'); closeBtn.className = 'pd-close'; closeBtn.id = 'placeClose';
+  const hear = document.createElement('button'); hear.className = 'pd-hear'; hear.id = 'placeHear'; let spans = [], mute = null; const slot = document.createElement('div'); slot.className = 'pd-slot';
   const photoBox = el('div', 'pd-photo', null, card), text = el('div', 'pd-text', null, card);
-  let open = false, pushed = false, ignorePop = false;
+  let open = false, pushed = false, ignorePop = false, since = 0;
 
+  // a paragraph by sentences: the one that is being read is marked
+  const say = (cls, body, parent) => { const p = el('p', cls, null, parent); for (const q of sentences(body)) { spans.push(el('span', null, q, p)); p.append(' '); } return p; };
+  // the photo of a place; if it does not come, once more, then the drawing of the place, then the card without a picture
+  function picture(pl) {
+    const ph = pl.photo, img = el('img', '', null, photoBox), credit = el('div', 'pd-credit', null, photoBox), ways = [ph && [ph.src, ph], ph && [`${ph.src}?again`, ph], pl.icon && [pl.icon, null]].filter(Boolean); img.decoding = 'async';
+    const next = () => { if (img.parentNode !== photoBox) return; const w = ways.shift(), p = w && w[1]; card.classList.toggle('plain', !w); if (!w) return; img.className = p ? '' : 'icon'; img.alt = (p && p.alt) || pl.title; credit.innerHTML = p ? photoCreditHtml(p) : ''; img.src = w[0]; };
+    img.onerror = next; next();
+  }
   function fill(pl) {
+    const B = book(), story = B && pl.story ? pl.story : null; spans = [];
     closeBtn.textContent = t('place.close');
     photoBox.textContent = ''; text.textContent = '';
-    const ph = pl.photo, img = el('img', ph ? '' : 'icon', null, photoBox); img.alt = (ph && ph.alt) || pl.title; img.decoding = 'async';
-    if (ph) img.src = ph.src; else if (pl.icon) img.src = pl.icon; else img.style.display = 'none';
-    if (ph) { const cr = el('div', 'pd-credit', null, photoBox); cr.innerHTML = photoCreditHtml(ph); }
-    const head = el('div', 'pd-head', null, text); el('h2', null, pl.title, head); head.appendChild(closeBtn);
-    if (pl.fact) el('p', 'short', pl.fact, text);
-    for (const para of pl.long || []) el('p', null, para, text);
+    picture(pl);
+    const head = el('div', 'pd-head', null, text); if (story) head.appendChild(slot); if (story) el('div', 'pd-sign', pl.sign || '📍', head); const name = el('div', 'pd-name', null, head); el('h2', null, pl.title, name); const under = [pl.name && pl.name !== pl.title ? pl.name : '', pl.sub].filter(Boolean).join(' · '); if (under) el('p', 'sub', under, name); if (story) head.appendChild(hear); head.appendChild(closeBtn);
+    mute = el('p', 'mute', null, text); mute.style.display = 'none';
+    if (pl.fact) say('short', pl.fact, text);
+    for (const para of pl.long || []) say(null, para, text);
+    for (const [k, v] of [['look', pl.look], ['legend', pl.legend]]) if (v) { const d = el('div', `pd-box ${k}`, null, text); el('b', null, t('sto.' + k), d); say(null, v, d); }
     if (pl.questions && pl.questions.length) {
       el('h3', null, t('place.questions'), text);
       for (const q of pl.questions) { const d = el('details', null, null, text); el('summary', null, q.q, d); el('p', null, q.a, d); }
@@ -63,27 +86,42 @@ export function createPlaceDetail({ setPaused }) {
       const ul = el('ul', null, null, text);
       for (const s of pl.sources) { const li = el('li', null, null, ul), a = el('a', null, s.title || s.url, li); a.href = s.url; a.target = '_blank'; a.rel = 'noopener'; }
     }
-    text.scrollTop = 0;
+    if (story) {
+      const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.name || q.title}` : `${q.name || q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
+      to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t('sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1], pl.id); }); } if (story.album) { const b = el('button', null, `⛪ ${t('sto.inside')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); B.album(story.album); }); } to(B.step(pl.id, 1), 1);
+      if (onGo && canGo(story)) { const b = el('button', 'go', `🛺 ${t('sto.go2')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onGo(pl.id); }); }
+    }
+    voice(); text.scrollTop = 0;
   }
+  // the button and the marked sentence follow the narrator
+  function voice() {
+    const B = book(), s = B && B.talker.state, on = !!s && api.place && s.id === api.place.id; if (mute) { const say0 = on && s.voice === 'text'; mute.style.display = say0 ? '' : 'none'; if (say0) mute.textContent = t(B.talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'); } slot.classList.toggle('on', on && B.talker.sound !== null); hear.textContent = on && !s.paused ? `❚❚ ${t('sto.pause')}` : `🔊 ${t(on ? 'sto.go' : 'sto.listen')}`;
+    const line = on ? s.lines[s.line] : null; let hit = null; for (const e of spans) { const now = !!line && !hit && e.textContent === line; e.classList.toggle('now', now); if (now) hit = e; } if (hit && open) hit.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+  hear.addEventListener('click', () => { const B = book(); if (!B || !api.place) return; const s = B.talker.state; if (s && s.id === api.place.id) { if (s.paused) B.talker.resume(); else B.talker.pause(); } else B.listen(api.place.id, 'all'); });
   function doClose(fromPop) {
     if (!open) return;
     open = false; layer.classList.remove('open'); setPaused(false);
     if (pushed && !fromPop) { pushed = false; ignorePop = true; setTimeout(() => { ignorePop = false; }, 600); try { history.back(); } catch (_) { ignorePop = false; } } else pushed = false;
   }
   closeBtn.addEventListener('click', () => doClose(false));
+  // a tap on the map opens the card before the click of the same finger comes: that click must not press what has just appeared under it
+  layer.addEventListener('click', (e) => { if (performance.now() - since < 350) { e.stopPropagation(); e.preventDefault(); } }, true);
   layer.addEventListener('click', (e) => { if (e.target === layer) doClose(false); });
   // registered before the phone menu's popstate handler (created later), like the full map's: the Back button closes this first
   addEventListener('popstate', (e) => {
     if (ignorePop) { ignorePop = false; e.stopImmediatePropagation(); return; }
     if (open) { pushed = false; doClose(true); e.stopImmediatePropagation(); }
   });
-  addEventListener('keydown', (e) => { if (open && e.code === 'Escape') { doClose(false); e.preventDefault(); } });
+  addEventListener('keydown', (e) => { if (open && e.code === 'Escape') { doClose(false); e.preventDefault(); e.stopImmediatePropagation(); } });   // and no pause menu
   addEventListener('tuktuk-lang', () => { if (open && api.place) fill(api.place); });
   const api = {
-    place: null,
+    place: null, voice, get slot() { return open ? slot : null; },   // the place for the sound button of the Claude app
+    // another text in the open card
+    show(pl) { if (!pl) return; if (!open) { api.open(pl); return; } api.place = pl; fill(pl); const B = book(); if (B) B.seen(pl.id); },
     open(pl) {
       if (open || !pl) return;
-      api.place = pl; fill(pl); open = true; layer.classList.add('open'); setPaused(true);
+      api.place = pl; fill(pl); open = true; since = performance.now(); layer.classList.add('open'); text.scrollTop = 0; setPaused(true);   // a hidden box does not forget where the last text was left
       try { history.pushState({ placeDetail: true }, ''); pushed = true; } catch (_) { pushed = false; }
     },
     close: () => doClose(false),

@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- The numbers of the counter (server/count.js) for the owner, made for a phone: stats.html#<key>. There is neither data nor a key in this file: without the key the
+     server shows nothing. The sums live on the worker, so a copy of the page on another address leads there. -->
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Лічильник Crazy Tuk</title>
+<link rel="icon" href="assets/icons/icon-192.png">
+<style>
+  :root { color-scheme: light; --page: #f4f6f8; --card: #ffffff; --ink: #18222c; --soft: #5a6874; --line: #e3e8ed; --base: #bcc6cf; --bar: #1b6fb5; --track: #e6eef6; --ring: rgba(11,20,30,.1); --sun: #ffd166; }
+  @media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: #0f161d; --card: #18222c; --ink: #eef3f7; --soft: #9fb0be; --line: #2a3743; --base: #465664; --bar: #338ced; --track: #223242; --ring: rgba(255,255,255,.1); } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { position: relative; padding: 22px 16px 18px; color: #fff; background: linear-gradient(180deg, rgba(8,20,32,.62), rgba(8,20,32,.86)), url(assets/title-bg.webp) center 38% / cover #10324d; }
+  header > div, main { max-width: 720px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 24px; line-height: 1.2; letter-spacing: -.01em; }
+  header p { margin: 4px 0 0; color: #d4e2ee; font-size: 14px; }
+  main { padding: 14px 12px 40px; display: grid; gap: 12px; transition: opacity .2s; }
+  main.wait { opacity: .5; }
+  .chips { display: flex; gap: 6px; margin-top: 16px; flex-wrap: wrap; }
+  .chips button { font: inherit; font-size: 15px; padding: 9px 14px; min-height: 44px; border-radius: 22px; border: 1px solid rgba(255,255,255,.34); background: rgba(8,20,32,.4); color: #fff; }
+  .chips button[aria-pressed=true] { background: var(--sun); border-color: var(--sun); color: #18222c; font-weight: 650; }
+  section { background: var(--card); border-radius: 16px; box-shadow: 0 0 0 1px var(--ring); padding: 16px; min-width: 0; }
+  h2 { margin: 0 0 2px; font-size: 17px; line-height: 1.3; }
+  .sub { margin: 0 0 12px; color: var(--soft); font-size: 14px; }
+  .hero { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
+  .hero b { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
+  .hero span { font-size: 16px; line-height: 1.3; }
+  .hero small { display: block; color: var(--soft); font-size: 14px; }
+  /* the way of a guest: a line with four stops, the last one is the real tour */
+  .way { list-style: none; margin: 0; padding: 0; }
+  .way li { position: relative; display: grid; grid-template-columns: 18px 1fr auto; column-gap: 12px; padding-bottom: 16px; }
+  .way li:last-child { padding-bottom: 0; }
+  .way li::before { content: ''; position: absolute; left: 8px; top: 12px; bottom: -8px; width: 2px; background: var(--base); }
+  .way li:last-child::before { display: none; }
+  .way i { position: relative; width: 14px; height: 14px; margin: 5px 2px 0; border-radius: 50%; background: var(--card); border: 3px solid var(--bar); }
+  .way li:last-child i { width: 18px; height: 18px; margin: 3px 0 0; background: var(--sun); border-color: var(--ink); }
+  .way em { font-style: normal; } .way b { font-size: 18px; text-align: right; }
+  .way .m { grid-column: 2 / 4; }
+  .m { height: 12px; margin-top: 5px; background: var(--track); border-radius: 0 4px 4px 0; }
+  .m u { display: block; height: 100%; min-width: 0; background: var(--bar); border-radius: 0 4px 4px 0; animation: grow .7s cubic-bezier(.2,.8,.2,1) both; transform-origin: 0 0; }
+  @keyframes grow { from { transform: scaleX(0); } }
+  .way small { grid-column: 2 / 4; color: var(--soft); font-size: 13px; margin-top: 3px; }
+  .wide { overflow-x: auto; margin: 0 -16px; padding: 0 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th { font-weight: 500; font-size: 13px; color: var(--soft); text-align: right; vertical-align: bottom; padding: 0 0 6px 8px; }
+  td { text-align: right; padding: 9px 0 9px 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  td.o { color: var(--soft); } tr.sum td { font-weight: 650; border-top-color: var(--base); }
+  .plot { position: relative; margin: 0 0 18px; } .plot:last-child { margin-bottom: 0; }
+  .plot h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+  .cols { position: relative; height: 116px; display: flex; align-items: flex-end; justify-content: space-between; border-bottom: 1px solid var(--base); }
+  .cols::before { content: attr(data-top); position: absolute; left: 0; right: 0; bottom: 75%; border-bottom: 1px solid var(--line); color: var(--soft); font-size: 12px; line-height: 18px; pointer-events: none; }   /* 75 %: the highest column */
+  .cols button { position: relative; flex: 1; height: 100%; padding: 0 1px; border: 0; background: none; display: flex; align-items: flex-end; justify-content: center; }
+  .cols button span { width: 100%; max-width: 24px; background: var(--bar); border-radius: 4px 4px 0 0; }
+  .cols button:hover span, .cols button:focus-visible span, .cols button.on span { background: var(--ink); }
+  .cols button:focus-visible { outline: 2px solid var(--bar); outline-offset: 2px; }
+  .ax { display: flex; justify-content: space-between; color: var(--soft); font-size: 12px; margin-top: 4px; }
+  .tip { position: absolute; z-index: 2; top: 25px; padding: 5px 10px; border-radius: 8px; background: var(--ink); color: var(--card); font-size: 13px; line-height: 1.3; pointer-events: none; white-space: nowrap; transform: translateX(-50%); }
+  .tip b { font-size: 15px; }
+  .seg { display: inline-flex; margin: 0 0 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--ring); overflow: hidden; }
+  .seg button { font: inherit; font-size: 14px; min-height: 44px; padding: 8px 14px; border: 0; background: none; color: var(--soft); } .seg button[aria-pressed=true] { background: var(--track); color: var(--ink); font-weight: 600; }
+  .bars { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+  .bars li { display: grid; grid-template-columns: 1fr auto; } .bars .m { grid-column: 1 / 3; } .bars small { color: var(--soft); font-size: 13px; }
+  .note { color: var(--soft); font-size: 14px; } .note p { margin: 0 0 8px; } .note p:last-child { margin: 0; }
+  .go { font: inherit; min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 0; background: var(--sun); color: #18222c; font-weight: 650; }
+  @media (prefers-reduced-motion: reduce) { .m u { animation: none; } main { transition: none; } }
+</style>
+</head>
+<body>
+<header><div>
+  <h1>Лічильник Crazy Tuk</h1>
+  <p id="when">Хвилинку…</p>
+  <div class="chips" id="chips" role="group" aria-label="За який час"></div>
+</div></header>
+<main id="app" aria-live="polite"></main>
+<script type="module">
+const HOME = 'https://crazy-tuk.archigreen55.workers.dev', KEEP = 'crazy-tuk-stats', $ = (id) => document.getElementById(id);
+if (location.hostname.endsWith('.github.io')) location.replace(`${HOME}/stats.html${location.hash}`);
+// the key comes with the link once, stays on this device and leaves the address bar, so that a screenshot does not give it away
+let key = location.hash.slice(1); try { if (key) localStorage.setItem(KEEP, key); else key = localStorage.getItem(KEEP) || ''; } catch { /* private window: the link is needed every time */ }
+if (location.hash) history.replaceState(null, '', location.pathname);
+
+const PERIODS = [[1, 'Сьогодні'], [7, '7 днів'], [30, '30 днів'], [0, 'Увесь час']], MONTH = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
+const WAY = [['open', 'Відкрили гру'], ['play', 'Поїхали'], ['end', 'Доїхали до фінішу'], ['book', 'Натиснули «Забронювати»']], PLACE = { tuk: 'Тук-тук', port: 'Порт' }, LANG = { es: 'іспанська', en: 'англійська', de: 'німецька', uk: 'українська' };
+const RIDE = [[55, 'Плавно', '55 і більше'], [45, 'Майже плавно', '45 або 50'], [30, 'Терпимо', 'від 30 до 40'], [0, 'Смикається', 'менше 30']];
+let days = 7, device = 'phone', data = null;
+
+const el = (tag, text, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; n.append(...kids); return n; };
+const num = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, '\u202f'), pct = (a, b) => (b ? `${Math.round((a / b) * 100)} %` : '');
+const shift = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10), nice = (day) => `${+day.slice(8)} ${MONTH[+day.slice(5, 7) - 1]}`;
+const many = (n, one, few, lots) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : lots);
+const cardName = (id) => { if (!id) return 'Без картки'; if (id === 'other') return 'Інша адреса'; const m = /^(.+)-([a-z]{2})$/.exec(id); return m ? `${PLACE[m[1]] || m[1]}, ${LANG[m[2]] || m[2]}` : id; };
+const bar = (part) => { const m = el('div', null, 'm'), u = el('u'); u.style.width = `${Math.round(part * 1000) / 10}%`; m.append(u); return m; };
+const total = (rows) => rows.reduce((s, r) => s + r.n, 0), median = (rows, f) => { const L = [...rows].sort((a, b) => a[f] - b[f]); let left = total(L) / 2; for (const r of L) if ((left -= r.n) <= 0) return r[f]; return 0; };
+
+function columns(title, list) {   // list: [label, value]
+  const top = Math.max(1, ...list.map((d) => d[1])), box = el('div', null, 'plot', el('h3', title)), cols = el('div', null, 'cols'), tip = el('div', null, 'tip'); cols.dataset.top = num(top); tip.hidden = true;
+  const show = (b, d) => { cols.querySelectorAll('.on').forEach((x) => x.classList.remove('on')); b.classList.add('on'); tip.replaceChildren(el('b', num(d[1])), ` · ${d[0]}`); tip.hidden = false; const half = tip.offsetWidth / 2; tip.style.left = `${Math.max(half, Math.min(box.clientWidth - half, b.offsetLeft + b.offsetWidth / 2))}px`; };
+  const hide = () => { tip.hidden = true; cols.querySelectorAll('.on').forEach((x) => x.classList.remove('on')); };
+  for (const d of list) { const b = el('button'), s = el('span'); b.type = 'button'; b.setAttribute('aria-label', `${d[0]}: ${d[1]}`); s.style.height = `${(d[1] / top) * 75}%`; b.append(s); b.onpointerenter = b.onfocus = b.onclick = () => show(b, d); cols.append(b); }
+  cols.onpointerleave = hide; cols.addEventListener('focusout', hide); box.append(cols, el('div', null, 'ax', el('span', list[0][0]), el('span', list[list.length - 1][0])), tip); return box;
+}
+
+function draw() {
+  const app = $('app'), since = days ? shift(data.today, 1 - days) : '', V = data.visit.filter((r) => r.day >= since), sum = (e, src) => total(V.filter((r) => r.e === e && (src === undefined || r.src === src))), n = Object.fromEntries(WAY.map(([e]) => [e, sum(e)])); app.replaceChildren();
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', String(+b.dataset.d === days));
+
+  // the way of a guest
+  const way = el('ol', null, 'way'), most = Math.max(1, ...Object.values(n));
+  WAY.forEach(([e, name], i) => { const li = el('li', null, '', el('i'), el('em', name), el('b', num(n[e])), bar(n[e] / most)); if (i && n[WAY[i - 1][0]]) li.append(el('small', `${pct(n[e], n[WAY[i - 1][0]])} від попередньої зупинки`)); way.append(li); });
+  const hero = el('p', null, 'hero', el('b', num(n.book)), el('span', many(n.book, 'гість натиснув «Забронювати»', 'гості натиснули «Забронювати»', 'гостей натиснули «Забронювати»'), '', el('small', n.open ? `з ${num(n.open)}, хто відкрив гру` : 'гру за цей час ще ніхто не відкрив')));
+  app.append(el('section', null, '', hero, way));
+
+  // the cards
+  const ids = [...new Set(V.map((r) => r.src))].sort((a, b) => sum('book', b) - sum('book', a) || sum('open', b) - sum('open', a)), cards = el('section', null, '', el('h2', 'Звідки прийшли'), el('p', 'Кожна картка з QR має своє ім\'я', 'sub'));
+  if (!ids.length) cards.append(el('p', 'Тут з\'явиться рядок для кожної картки, щойно її відсканують.', 'note'));
+  else {
+    const T = el('table'), row = (name, f, cls) => { const tr = el('tr', null, cls, el('td', name)); for (const e of ['scan', ...WAY.map((w) => w[0])]) { const v = f(e); tr.append(el('td', v === null ? '' : num(v), v ? '' : 'o')); } return tr; }, head = el('tr'); for (const h of ['Картка', 'Скан', 'Гра', 'Їхали', 'Фініш', 'Бронь']) { const th = el('th', h); th.scope = 'col'; head.append(th); }
+    T.append(el('thead', null, '', head), el('tbody', null, '', ...ids.map((id) => row(cardName(id), (e) => (e === 'scan' && !id ? null : sum(e, id)))), ...(ids.length > 1 ? [row('Разом', (e) => sum(e), 'sum')] : []))); cards.append(el('div', null, 'wide', T));
+    const S = sum('scan'), O = total(V.filter((r) => r.e === 'open' && r.src)); if (S >= 10) { const p = el('p', `Зі сканів картки до гри дочекалися ${pct(Math.min(O, S), S)}. Решта закрила сторінку, поки гра завантажувалася.`, 'note'); p.style.margin = '12px 0 0'; cards.append(p); }
+  }
+  app.append(cards);
+
+  // by days, or by weeks when there are too many of them
+  const first = days ? shift(data.today, 1 - Math.max(7, days)) : [data.visit[0] ? data.visit[0].day : data.today, shift(data.today, -6)].sort()[0], list = []; for (let d = first; d <= data.today; d = shift(d, 1)) list.push(d);
+  const step = list.length > 45 ? 7 : 1, parts = []; for (let i = list.length; i > 0; i -= step) parts.unshift(list.slice(Math.max(0, i - step), i));
+  const by = (e) => parts.map((p) => [p.length > 1 ? `${nice(p[0])} – ${nice(p[p.length - 1])}` : nice(p[0]), total(data.visit.filter((r) => r.e === e && r.day >= p[0] && r.day <= p[p.length - 1]))]);
+  app.append(el('section', null, '', el('h2', step > 1 ? 'По тижнях' : 'По днях'), el('p', 'Торкнись стовпчика, щоб побачити число', 'sub'), columns('Відкрили гру', by('open')), columns('Натиснули «Забронювати»', by('book'))));
+
+  // how smoothly it runs
+  const P = data.pace.filter((r) => r.day >= since && r.d === device), N = total(P), pace = el('section', null, '', el('h2', 'Чи плавно їде гра'), el('p', 'Кадри за секунду, середнє за хвилину їзди', 'sub')), seg = el('div', null, 'seg');
+  for (const [d, name] of [['phone', 'Телефони'], ['pc', 'Комп\'ютери']]) { const b = el('button', name); b.type = 'button'; b.setAttribute('aria-pressed', String(d === device)); b.onclick = () => { device = d; draw(); }; seg.append(b); } pace.append(seg);
+  if (!N) pace.append(el('p', 'За цей час ще ніхто не проїхав хвилину.', 'note'));
+  else {
+    const ul = el('ul', null, 'bars'), at = RIDE.map(([from], i) => total(P.filter((r) => r.a >= from && (!i || r.a < RIDE[i - 1][0])))), big = Math.max(...at);
+    RIDE.forEach(([, name, about], i) => ul.append(el('li', null, '', el('span', `${name} `, '', el('small', about)), el('b', num(at[i])), bar(at[i] / big)))); pace.append(ul);
+    const T = el('table'), head = el('tr'); for (const h of ['Версія гри', 'Гостей', 'Половина має від', 'Найгірші 10 с']) { const th = el('th', h); th.scope = 'col'; head.append(th); }
+    T.append(el('thead', null, '', head), el('tbody', null, '', ...[...new Set(P.map((r) => r.v))].sort((a, b) => b.localeCompare(a, 'en', { numeric: true })).slice(0, 6).map((v) => { const R = P.filter((r) => r.v === v); return el('tr', null, '', ...[v, num(total(R)), median(R, 'a'), median(R, 'm')].map((x) => el('td', x))); }))); pace.append(el('div', null, 'wide', T));
+  }
+  app.append(pace);
+
+  app.append(el('section', null, 'note', el('p', 'Кожен крок рахується один раз за візит. Сервер зберігає лише суми за день: ні імен, ні номерів, ні адрес.'), el('p', 'Твої телефони, де ввімкнено редактор рівнів, у лічильник не потрапляють.'), again('Оновити')));
+}
+const again = (name) => { const b = el('button', name, 'go'); b.type = 'button'; b.onclick = load; return b; };
+const say = (title, text, button) => { $('when').textContent = ''; $('chips').hidden = true; $('app').replaceChildren(el('section', null, '', el('h2', title), el('p', text, 'sub'), ...(button ? [again(button)] : []))); };
+
+async function load() {
+  if (!key) return say('Потрібне твоє посилання', 'Відкрий цю сторінку за посиланням, яке тобі дав Claude: у ньому ключ. На цьому телефоні він запам\'ятається.');
+  $('app').classList.add('wait');
+  try {
+    const r = await fetch('/count', { headers: { 'x-key': key }, cache: 'no-store' }); if (r.status === 403) { try { localStorage.removeItem(KEEP); } catch { /* nothing was kept */ } return say('Ключ не підійшов', 'Відкрий сторінку ще раз за повним посиланням.'); }
+    if (!r.ok) throw new Error(r.status); data = await r.json(); $('chips').hidden = false; $('when').textContent = `Станом на ${new Date().toLocaleTimeString('uk', { hour: '2-digit', minute: '2-digit' })}, ${nice(data.today)}`; draw();
+  } catch { if (!data) say('Немає зв\'язку', 'Цифри лежать на сервері, без інтернету їх не видно.', 'Спробувати ще раз'); else $('when').textContent = 'Немає зв\'язку, це останні цифри'; } finally { $('app').classList.remove('wait'); }
+}
+for (const [d, name] of PERIODS) { const b = el('button', name); b.type = 'button'; b.dataset.d = d; b.onclick = () => { days = d; if (data) draw(); }; $('chips').append(b); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden && data) load(); });
+load();
+</script>
+</body>
+</html>

@@ -12,9 +12,6 @@
 // Tool-only (tools/prepare-model.mjs): "from", "rotate", "width", "wallZ", "triangles", "texture", "ktx",
 // "error", "credit" ({ author, license, url, site }).
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
-import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { ringOf, edgeOf } from './photoFacades.js';
 import { t as tr } from '../i18n.js';
 
@@ -32,6 +29,8 @@ export async function loadModels(city, spec, { renderer, version = '', groundY =
   }
   if (!jobs.length) return null;
   const t0 = performance.now();
+  // only when there is a model to show: the photoreal city has none, and a phone need not download the loaders
+  const [{ GLTFLoader }, { KTX2Loader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/loaders/KTX2Loader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
   const ktx2 = new KTX2Loader().setTranscoderPath(BASIS_PATH).detectSupport(renderer);
   const loader = new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
   const q = version ? `?v=${version}` : '';

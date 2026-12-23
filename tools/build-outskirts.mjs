@@ -1,0 +1,27 @@
+// The city beyond the edge of the play area: outlines, storeys, streets and parks from OpenStreetMap, only to be seen from inside (src/city/real/outskirts.js).
+// Usage: node tools/build-outskirts.mjs <folder with map.json tiles of api.openstreetmap.org>   -> writes data/outskirts.json
+// The tiles used on 2026-12-23: south 38.334, 38.341, 38.348, 38.355 (0.007 high), west -0.507 … -0.471 (0.009 wide). Data © OpenStreetMap contributors, ODbL.
+import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('..', import.meta.url)), dir = process.argv[2]; if (!dir) { console.error('usage: node tools/build-outskirts.mjs <folder>'); process.exit(1); }
+const city = JSON.parse(await readFile(root + 'data/city.json', 'utf8')), R = city.meta.rect, { origin: O, metresPerDeg: M } = city.meta, FAR = 950, STOREY = 3.05;
+const N = new Map(), W = new Map(), rel = new Map();
+for (const f of await readdir(dir)) if (f.endsWith('.json')) for (const e of JSON.parse(await readFile(`${dir}/${f}`, 'utf8')).elements) { if (e.type === 'node') N.set(e.id, [(e.lon - O.lon) * M.lon, (O.lat - e.lat) * M.lat]); else (e.type === 'way' ? W : rel).set(e.id, e); }
+const away = (x, z) => Math.hypot(Math.max(R.minX - x, 0, x - R.maxX), Math.max(R.minZ - z, 0, z - R.maxZ)), pts = (w) => w.nodes.map((n) => N.get(n)).filter(Boolean);
+const mid = (p) => p.reduce((s, q) => [s[0] + q[0] / p.length, s[1] + q[1] / p.length], [0, 0]), area = (p) => p.reduce((s, q, i) => { const n = p[(i + 1) % p.length]; return s + (q[0] * n[1] - n[0] * q[1]) / 2; }, 0);
+function thin(p, e) { if (p.length < 3) return p; const [a, b] = [p[0], p[p.length - 1]], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz); let m = 0, k = 0; for (let i = 1; i < p.length - 1; i++) { const d = l < 0.01 ? Math.hypot(p[i][0] - a[0], p[i][1] - a[1]) : Math.abs(dx * (p[i][1] - a[1]) - dz * (p[i][0] - a[0])) / l; if (d > m) { m = d; k = i; } } return m <= e ? [a, b] : [...thin(p.slice(0, k + 1), e).slice(0, -1), ...thin(p.slice(k), e)]; }
+const flat = (p) => { const o = []; let x = 0, z = 0; for (const q of p) { const a = Math.round(q[0] * 2), b = Math.round(q[1] * 2); o.push(a - x, b - z); x = a; z = b; } return o; };   // half metres, each point from the last one
+const own = new Set(city.buildings.map((b) => b.id)), out = { note: 'Built by tools/build-outskirts.mjs. © OpenStreetMap contributors, ODbL 1.0. Numbers are half metres, each point from the last one. b: [storeys, 1 = hall without rows of windows, outline], r: [width, line], g: [outline]', b: [], r: [], g: [] };
+const ring = (w) => { const p = pts(w); if (p.length < 4 || w.nodes[0] !== w.nodes.at(-1)) return null; let q = thin(p, 0.9).slice(0, -1); if (q.length < 3) return null; if (area(q) < 0) q = q.reverse(); return q; };
+const levels = (t, a) => { const l = parseFloat(t['building:levels']), h = parseFloat(t.height); return l > 0 ? l + (t['roof:levels'] ? parseFloat(t['roof:levels']) || 0 : 0) : h > 0 ? h / STOREY : /^(garage|garages|shed|roof|kiosk|service|hut)$/.test(t.building) ? 1 : t.building === 'house' || t.building === 'detached' ? 2 : a > 1500 ? 2 : a < 60 ? 1 : 4; };
+function house(id, t, p) { if (!p || own.has(id) || t.building === 'roof') return; const [x, z] = mid(p), d = away(x, z), a = area(p); if (d <= 0 || d > FAR || a < 24 || id === 'way/266286896') return; out.b.push([Math.max(1, Math.min(35, Math.round(levels(t, a)))), a > 4000 || (a > 1500 && !t['building:levels']) || /^(retail|industrial|warehouse|garage|garages|train_station)$/.test(t.building) ? 1 : 0, ...flat(p)]); }
+for (const w of W.values()) if (w.tags?.building) house('way/' + w.id, w.tags, ring(w));
+for (const r of rel.values()) if (r.tags?.building && r.tags.type === 'multipolygon') for (const m of r.members) if (m.type === 'way' && m.role !== 'inner' && W.get(m.ref)) house('relation/' + r.id, r.tags, ring(W.get(m.ref)));
+const WIDE = { motorway: 11, trunk: 11, primary: 11, secondary: 10, tertiary: 9, residential: 7.5, unclassified: 7, living_street: 6.5, pedestrian: 6, motorway_link: 6, primary_link: 6, secondary_link: 6, tertiary_link: 6 };
+const names = new Set(); for (const w of W.values()) {
+  const t = w.tags || {}, p = pts(w); if (WIDE[t.highway] && t.area !== 'yes' && !t.tunnel) { const width = t.lanes ? Math.max(6, parseFloat(t.lanes) * 3.2 + 1.5) : WIDE[t.highway]; let run = []; const end = () => { if (run.length > 1) out.r.push([Math.round(width * 2), ...flat(thin(run, 0.7))]); run = []; }; for (const q of p) { const d = away(...q); if (d > 0 && d < FAR) run.push(q); else { if (run.length) run.push(q); end(); } } end(); }
+  else if (/^(park|garden|pitch|playground)$/.test(t.leisure || '') || /^(scrub|wood|grass)$/.test(t.natural || '') || /^(grass|meadow|forest|village_green)$/.test(t.landuse || '')) { const q = ring(w); if (q) { const d = away(...mid(q)); if (d > 0 && d < FAR && area(q) > 60) out.g.push(flat(q)); } }
+}
+// the coast: what lies on the left of the line is land
+const coast = [...W.values()].filter((w) => w.tags?.natural === 'coastline').map((w) => pts(w)); console.log('coast', coast.map((p) => [p.length, ...p[0].map(Math.round), ...p.at(-1).map(Math.round)].join(' ')).join(' | '));
+await writeFile(root + 'data/outskirts.json', JSON.stringify(out)); console.log(`${out.b.length} buildings, ${out.r.length} streets, ${out.g.length} parks, ${Math.round(JSON.stringify(out).length / 1024)} KB, ${out.b.reduce((s, b) => s + (b.length - 2) / 2, 0)} corners`);

@@ -24,7 +24,7 @@ export const nitroGain = (c) => (c.gain ? c.gain[1] : 0.6);
 export class ArcadeSound {
   constructor(horn) {
     this.horn = horn; this.bank = new SoundBank(horn); this.musicPlayer = new MusicPlayer();
-    this.on = false; this.sound = true; this.music = true; this.loops = null; this.ready = false; this.gust = 1; this.gustT = 0; this.gustTo = 1;
+    this.on = false; this.sound = true; this.music = true; this.loops = null; this.ready = false; this.gust = 1; this.gustT = 0; this.gustTo = 1; this.low = 1;
     this.last = new Map();
   }
   async init(version = '') {
@@ -51,23 +51,23 @@ export class ArcadeSound {
   update(kmh, nitro, throttle = 0, slip = 0, dt = 0.016) {
     this.build();
     if (!this.ready) return;
-    const L = this.loops, run = this.on && this.sound;
+    const L = this.loops, run = this.on && this.sound ? this.low : 0;
     this.gustT -= dt;
     if (this.gustT <= 0) { this.gustT = 0.6 + Math.random() * 1.4; this.gustTo = 0.5 + Math.random() * 0.7; }
     this.gust += (this.gustTo - this.gust) * (1 - Math.exp(-dt / 0.5));
     if (L.engine) {
       const p = engineParams(L.engine.cfg, kmh, throttle);
-      L.engine.setRate(p.rate); L.engine.setGain(run ? p.gain : 0);
+      L.engine.setRate(p.rate); L.engine.setGain(p.gain * run);
     }
     if (L.wind) {
       const c = L.wind.cfg, k0 = c.kmh ? c.kmh[0] : 50, k1 = c.kmh ? c.kmh[1] : 150, t = clamp01((kmh - k0) / (k1 - k0));
-      L.wind.setGain(run ? (c.gain ? c.gain[1] : 0.5) * t * t * this.gust : 0, 0.25);
+      L.wind.setGain((c.gain ? c.gain[1] : 0.5) * t * t * this.gust * run, 0.25);
     }
     if (L.squeal) {
       const p = squealParams(L.squeal.cfg, slip);
-      L.squeal.setGain(run ? p.gain : 0, 0.06); L.squeal.setRate(p.rate);
+      L.squeal.setGain(p.gain * run, 0.06); L.squeal.setRate(p.rate);
     }
-    if (L.nitro) L.nitro.setGain(run && nitro ? nitroGain(L.nitro.cfg) : 0, 0.08);
+    if (L.nitro) L.nitro.setGain(nitro ? nitroGain(L.nitro.cfg) * run : 0, 0.08);
   }
 
   // a one-shot with a cooldown per name (s), so a flurry of events is not a wall of sound
@@ -90,5 +90,7 @@ export class ArcadeSound {
   // 'menu' | 'drive' | null; duck: the pause menu lowers the music
   setSection(kind) { this.musicPlayer.set(kind); }
   duck(on) { this.musicPlayer.setDuck(on ? 0.35 : 1); }
+  // a story is read aloud: the engine and the wind go down too, so that the voice is heard while he drives
+  whisper(on) { this.low = on ? 0.3 : 1; this.duck(on); }
   silence() { if (!this.loops) return; for (const l of Object.values(this.loops)) if (l) l.setGain(0, 0.1); }
 }

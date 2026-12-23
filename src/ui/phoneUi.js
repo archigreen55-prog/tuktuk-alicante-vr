@@ -7,7 +7,8 @@ import { fillSettingsPanel } from './settingsPanel.js';
 import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { loadSetting, saveSetting } from '../settings.js';
 import { enterFullscreen, lockLandscape, keepAwake, fullscreenBlocker, hintFor, isFullscreen, canInstall, install, onInstallChange, screenReport } from './screenMode.js';
-import { t, setLang, getLang, otherLang, LANGS } from '../i18n.js';
+import { bookButton, bookPill } from './bookButton.js';
+import { t, setLang, getLang, LANGS } from '../i18n.js';
 
 const CSS = /* css */ `
 html.ui-phone { touch-action: manipulation; overscroll-behavior: none; }
@@ -25,7 +26,7 @@ html.ui-phone #tourCard .t { font-size: 18px; } html.ui-phone #tourCard .c { fon
 html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; bottom: auto; width: 110px; height: 110px; z-index: 8; pointer-events: auto; transition: width .15s, height .15s; }
 /* toast, summary buttons, menu */
 .ph-toast { position: fixed; left: 50%; top: 31%; transform: translateX(-50%); z-index: 45; max-width: 60vw; padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 20px/1.25 system-ui, sans-serif; text-align: center; pointer-events: none; display: none; }
-.ph-sum { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 45; display: none; gap: 14px; }
+.ph-sum { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 45; display: none; gap: 14px; max-width: 96vw; } .ph-sum > * { white-space: nowrap; }
 .ph-btn { font: 700 16px system-ui, sans-serif; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 2px solid #ffd166; background: rgba(16, 22, 28, .9); color: #ffd166; touch-action: manipulation; }
 .ph-more { position: fixed; right: 12px; bottom: 10px; z-index: 95; display: none; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 2px solid #ffd166; background: rgba(16, 22, 28, .92); color: #ffd166; font: 700 20px system-ui, sans-serif; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
 .ph-menu .card { padding-bottom: 60px; }
@@ -45,7 +46,7 @@ html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; 
 .ph-menu .adv.open { display: grid; }
 .ph-menu .foot { grid-column: 1 / -1; font-size: 11.5px; color: #8ea2b5; line-height: 1.4; }
 .ph-menu .foot a { color: #a9c6e2; }
-.tc-root.summary .tc-horn, .tc-root.summary .tc-back, .tc-root.summary .tc-speed { display: none; }
+.tc-root.summary .tc-horn, .tc-root.summary .tc-back, .tc-root.summary .tc-ctr, .tc-root.summary .tc-speed { display: none; }
 `;
 
 const el = (tag, cls, text, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; if (parent) parent.appendChild(e); return e; };
@@ -71,7 +72,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const toast = el('div', 'ph-toast', '', document.body), say = (on) => { toast.style.display = on ? 'block' : 'none'; document.documentElement.classList.toggle('ph-msg', on); };
   const sum = el('div', 'ph-sum', null, document.body);
   const newTourBtn = tx(el('button', 'ph-btn main', '', sum), () => t('ph.newTour')), freeBtn = tx(el('button', 'ph-btn', '', sum), () => t('ph.freeRide'));
-  newTourBtn.addEventListener('click', () => api.newTour()); freeBtn.addEventListener('click', () => api.freeRide());
+  newTourBtn.addEventListener('click', () => api.newTour()); freeBtn.addEventListener('click', () => api.freeRide()); bookButton(sum, { late: true });
   // a message of the UI itself (e.g. why full screen failed); the game's own messages arrive through update()
   let holdUntil = 0, holdTimer = 0;
   const flashToast = (text, ms) => {
@@ -133,6 +134,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   // the header stays on screen while the menu scrolls: "Resume" is always reachable; the title is a button too (where the ≡ of the game sits)
   const h2 = el('h2', null, null, mcard);
   const titleBtn = tx(el('button', 'ph-title', '', h2), () => '≡  ' + t('ph.pause')); titleBtn.id = 'menuTitle';
+  bookPill(h2);
   const close = tx(el('button', 'ph-btn main', '', h2), () => t('ph.resume')); close.id = 'resumeBtn';
   const left = el('div', 'col', null, mcard), right = el('div', 'col', null, mcard);
   const advBtn = el('button', 'ph-btn advbtn', '', mcard); advBtn.id = 'advBtn';
@@ -151,11 +153,12 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     clearTimeout(armed); armed = 0; resetBtn.classList.remove('armed'); resetBtn.textContent = t('ph.resetRoad'); api.resetToRoad(); closeMenu();
   }, left, 'ph-btn danger');
   act('ph.map', () => { closeMenu(); api.openMap(); });
+  if (api.openStories) act('ph.stories', () => { closeMenu(); api.openStories(); });
   act('ph.help', () => { if (api.openHelp) api.openHelp(); });
   const homeBtn = act('ph.home', () => { closeMenu(); if (api.goHome) api.goHome(); });   // the title screen (0.19.0)
   const rowOf = (parent, d) => addRow(parent, d);
   const rowEls = activeDefs.map((d) => rowOf(right, d)), quick = el('div', null, null, right), fillQuick = () => { fillSettingsPanel(quick, defs.filter((d) => ['set.sound', 'set.music'].includes(d.label))); quick.style.gridTemplateColumns = '1fr'; quick.lastChild.remove(); quick.querySelector('h3').remove(); };
-  { const label = el('label', null, null, right); tx(label.appendChild(document.createTextNode('')), () => t('set.language')); const b = tx(el('button', 'ph-btn', '', label), () => LANGS.find(([id]) => id === getLang())[1]); b.addEventListener('click', () => setLang(otherLang())); }
+  { const label = el('label', null, null, right), s = el('select', null, null, label); label.prepend(tx(document.createTextNode(''), () => t('set.language'))); for (const [id, , name] of LANGS) s.add(new Option(name, id)); s.value = getLang(); s.addEventListener('change', () => setLang(s.value)); addEventListener('tuktuk-lang', () => { s.value = getLang(); }); }
   act('ph.fullscreen', async () => { const r = await toggleFullscreen(); closeMenu(); if (r && !r.ok) flashToast(hintFor(r), 3000); }, right);
   // Advanced: the camera, tilt and minimap, the auto-gas and phone settings (above), then the actions
   const labelled = (parent, key, valueFn, onClick) => { const label = el('label', null, null, parent); tx(label.appendChild(document.createTextNode('')), () => t(key)); const b = tx(el('button', 'ph-btn', '', label), valueFn); b.addEventListener('click', () => { onClick(); b.textContent = valueFn(); }); return b; };

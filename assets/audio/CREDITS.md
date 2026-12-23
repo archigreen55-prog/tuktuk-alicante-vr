@@ -2,15 +2,14 @@
 
 Згенеровано `tools/build-sounds.mjs` (`tools/prepare-audio.mjs`) з `assets/audio-src/sounds.json`. Роботи з ліцензією CC BY показані також у грі: рядок «Звуки: …» унизу сторінки й у меню ≡.
 
-Музика на етапі тестів створена автором проєкту в Suno. **Вона тестова й перед релізом буде замінена.**
-
 - «Car horn beep beep two beeps honk honk»: AmishRob, CC0, https://freesound.org/s/423990/
 - «Bike Horn 2»: Stickinthemud, CC BY 4.0, https://freesound.org/s/27881/ (потрібна подяка за ліцензією)
 - «Interface Sounds»: Kenney, CC0, https://kenney.nl/assets/interface-sounds
 - «Shocked gasp»: GentlemanWalrus, CC0, https://freesound.org/s/180005/
 - «Ретро-звуки Crazy Tuk»: згенеровано кодом (tools/make-retro-sounds.mjs), CC0, tools/make-retro-sounds.mjs
-- «Sole de Julio»: музика автора проєкту, зроблена в Suno (безкоштовний тариф); ТЕСТОВА, до релізу буде замінена
-- «Rumba de la Carrera»: музика автора проєкту, зроблена в Suno (безкоштовний тариф); ТЕСТОВА, до релізу буде замінена
+- «Tardes en la Explanada»: власна музика гри, складена й зіграна кодом (tools/make-music.mjs), CC0
+- «Rumba del Tuk»: власна музика гри, складена й зіграна кодом (tools/make-music.mjs), CC0
+- «Fiesta en la Rambla»: власна музика гри, складена й зіграна кодом (tools/make-music.mjs), CC0
 - «Freesound #177754»: kyles, CC0, https://freesound.org/s/177754/
 - «Freesound #614627»: johnnydekk, CC0, https://freesound.org/s/614627/
 - «Freesound #381275 (фрагмент 1: 1.74–2.34 с)»: spets880, CC0, https://freesound.org/s/381275/
