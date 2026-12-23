@@ -64,6 +64,64 @@
      }
     ]
    },
+   "es": {
+    "name": "Casa Carbonell",
+    "title": "Casa Carbonell",
+    "short": [
+     "Un magnífico palacio blanco de los años veinte frente al mar, donde empieza la Explanada de España.",
+     "Cuenta la leyenda que lo mandó construir un rico empresario textil al que no quisieron alojar en el hotel de al lado por llevar la ropa sucia."
+    ],
+    "long": [
+     "El edificio lo encargó Enrique Carbonell, un industrial textil de Alcoy que se enriqueció con los suministros durante la Primera Guerra Mundial. El proyecto es del arquitecto alicantino Juan Vidal Ramos. Conviene recordar ese nombre: también levantó la Caja de Ahorros de la calle San Fernando y terminó el Mercado Central. La casa se construyó en la primera mitad de los años veinte y se inauguró en 1925.",
+     "El estilo es modernista con acento «francés»: mármol, piedra arenisca, hierro forjado, cristal y una cúpula en lo alto. La casa ocupa una manzana entera y desde el mar parece un auténtico palacio.",
+     "Y ahora, la leyenda. Carbonell habría venido a Alicante por motivos de salud y habría llegado tras un largo viaje, cansado y cubierto de polvo. En un hotel de lujo cercano no le dieron habitación por su mal aspecto. El millonario, ofendido, decidió construir al lado una casa más grande y más lujosa que aquel hotel. Una bonita historia, pero ningún documento la confirma.",
+     "Dos datos más. Carbonell nunca vivió en el palacio: murió en 1924, antes de que terminaran las obras. Y poco después de la inauguración, un hidroavión procedente de Argel chocó contra uno de los mástiles del tejado. Murieron dos de sus ocupantes.",
+     "La fachada se ve mejor desde el lado del mar."
+    ],
+    "questions": [
+     {
+      "q": "¿Es verdad que se construyó para fastidiar al hotel?",
+      "a": "Es una leyenda de la ciudad; no hay documentos que lo confirmen."
+     },
+     {
+      "q": "¿Quién vive aquí?",
+      "a": "Es un edificio de viviendas y oficinas. No se puede visitar por dentro."
+     },
+     {
+      "q": "¿Quién fue el arquitecto?",
+      "a": "Juan Vidal Ramos, uno de los principales arquitectos de Alicante en los años veinte."
+     }
+    ]
+   },
+   "de": {
+    "name": "Casa Carbonell",
+    "title": "Casa Carbonell",
+    "short": [
+     "Ein prächtiger weißer Palast aus den 1920er-Jahren direkt am Meer, am Anfang der Explanada de España.",
+     "Der Legende nach ließ ihn ein reicher Textilfabrikant bauen, dem das Hotel nebenan wegen seiner schmutzigen Kleidung ein Zimmer verweigert hatte."
+    ],
+    "long": [
+     "Auftraggeber war Enrique Carbonell, ein Textilindustrieller aus Alcoy, der im Ersten Weltkrieg mit Lieferungen reich geworden war. Der Entwurf stammt vom Architekten Juan Vidal Ramos aus Alicante. Den Namen sollte man sich merken: Er baute auch die Sparkasse in der Calle San Fernando und vollendete den Zentralmarkt. Gebaut wurde in der ersten Hälfte der 1920er-Jahre, eröffnet wurde das Haus 1925.",
+     "Der Stil ist Jugendstil mit „französischem“ Akzent: Marmor, Sandstein, Schmiedeeisen, Glas und eine Kuppel auf dem Dach. Das Haus nimmt einen ganzen Block ein und wirkt vom Meer aus wie ein echter Palast.",
+     "Und nun die Legende. Carbonell soll wegen seiner Gesundheit nach Alicante gekommen sein, nach einer langen Reise, staubig und müde. In einem Luxushotel ganz in der Nähe verweigerte man ihm wegen seines ungepflegten Aussehens ein Zimmer. Der gekränkte Millionär beschloss, nebenan ein Haus zu bauen, größer und prächtiger als jenes Hotel. Eine schöne Geschichte, doch Belege dafür gibt es nicht.",
+     "Noch zwei Fakten. Carbonell selbst hat nie in dem Palast gewohnt: Er starb 1924, bevor das Haus fertig war. Und kurz nach der Eröffnung prallte ein Wasserflugzeug aus Algier gegen einen der Masten auf dem Dach. Zwei Menschen an Bord kamen ums Leben.",
+     "Am besten sieht man die Fassade von der Meerseite."
+    ],
+    "questions": [
+     {
+      "q": "Stimmt es, dass das Haus dem Hotel zum Trotz gebaut wurde?",
+      "a": "Das ist eine Stadtlegende, Dokumente dazu gibt es nicht."
+     },
+     {
+      "q": "Wer wohnt hier?",
+      "a": "Es ist ein Haus mit Wohnungen und Büros. Touristen dürfen nicht hinein."
+     },
+     {
+      "q": "Wer war der Architekt?",
+      "a": "Juan Vidal Ramos, einer der wichtigsten Architekten Alicantes in den 1920er-Jahren."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Casa Carbonell",
@@ -78,7 +136,7 @@
      "url": "https://www.alicante.es/es/noticias/archivo-municipal-acoge-exposicion-casa-carbonell-motivo-centenario"
     },
     {
-     "title": "Звірено: eldebate.com",
+     "title": "eldebate.com",
      "url": "https://www.eldebate.com/espana/comunidad-valenciana/20250225/imponente-edificio-alicante-alzo-orgullo-desplante_273077.html"
     }
    ],
@@ -99,8 +157,8 @@
     "long": [
      "Колись тут був просто берег біля міських мурів. Із XIX століття на цьому місці поступово з'являвся променад, а свій нинішній вигляд він отримав у 1959 році. Раніше він звався бульваром Мучеників за свободу, на згадку про Панталеона Боне й двадцять трьох його офіцерів, яких розстріляли тут 8 березня 1844 року. Назва Explanada de España з’явилася після Громадянської війни, за Франко. Проєкт підтримав мер Агатанхело Солер Льорка, авторами називають архітекторів Мігеля Лопеса й Альфонсо Фахардо.",
      "Головне диво — під ногами. Бруківка складена з дрібних мармурових плиток трьох кольорів: червоного «аліканського», кремового marfil і чорного Marquina. Разом вони малюють хвилі, що «біжать» уздовж моря. Скільки там плиток — 6,5 мільйона чи 7,5 мільйона — джерела розходяться. Надихнув цей візерунок бруківка площі Россіу в Лісабоні.",
-     "Променад має близько пів кілометра й чотири ряди пальм. Удень тут повно кафе з терасами та ятками з сувенірами. Увечері місцеві гуляють, як на старовинному «пасео». Влітку в ротонді бувають концерти.",
-     "Роздивіться хвилі бруківки (найкраще їх видно, коли рухаєтеся вздовж), пальми й яхти в порту. Для фото добре зупинитися біля ротонди. У західному кінці променаду стоїть пам'ятник Каналехасу."
+     "Променад має близько пів кілометра й чотири ряди пальм. Удень тут повно кафе з терасами та ятками з сувенірами. Увечері місцеві гуляють, як на старовинному «пасео». Влітку бувають концерти на Concha, сцені просто неба.",
+     "Роздивіться хвилі бруківки (найкраще їх видно, коли рухаєтеся вздовж), пальми й яхти в порту. Для фото добре зупинитися біля Concha. У західному кінці променаду стоїть пам'ятник Каналехасу."
     ],
     "questions": [
      {
@@ -127,8 +185,8 @@
     "long": [
      "This used to be just the shore by the city walls. From the 19th century a promenade gradually appeared here, and it got its present look in 1959. Before that it was called the Promenade of the Martyrs of Liberty, in memory of Pantaleón Boné and twenty-three of his officers, who were shot here on 8 March 1844. The name Explanada de España came after the Civil War, under Franco. The project was backed by Mayor Agatángelo Soler Llorca, and the architects are said to be Miguel López and Alfonso Fajardo.",
      "The main marvel is underfoot. The paving is made of tiny marble tiles in three colours: red “Alicante” marble, cream marfil and black Marquina. Together they draw waves that “run” along the sea. How many tiles there are, 6.5 million or 7.5 million, depends on the source. The pattern was inspired by the paving of Rossio Square in Lisbon.",
-     "The promenade is about half a kilometre long with four rows of palm trees. By day it is full of cafés with terraces and souvenir stalls. In the evening the locals stroll as in the old-fashioned “paseo”. In summer there are concerts in the rotunda.",
-     "Look at the waves of the paving (best seen when you move along them), the palms and the yachts in the harbour. For a photo it is good to stop by the rotunda. At the western end of the promenade stands the monument to Canalejas."
+     "The promenade is about half a kilometre long with four rows of palm trees. By day it is full of cafés with terraces and souvenir stalls. In the evening the locals stroll as in the old-fashioned “paseo”. In summer there are concerts at the Concha, the open-air stage on the promenade.",
+     "Look at the waves of the paving (best seen when you move along them), the palms and the yachts in the harbour. For a photo it is good to stop by the Concha. At the western end of the promenade stands the monument to Canalejas."
     ],
     "questions": [
      {
@@ -142,6 +200,62 @@
      {
       "q": "When is it best to walk here?",
       "a": "In the evening, when the heat fades: the locals come out for the paseo and the terraces are open."
+     }
+    ]
+   },
+   "es": {
+    "name": "La Explanada",
+    "title": "Explanada de España",
+    "short": [
+     "El gran paseo de Alicante: cuatro hileras de palmeras junto al puerto y, bajo los pies, un mosaico de olas hecho con millones de teselas de mármol.",
+     "Es la imagen más conocida de la ciudad."
+    ],
+    "long": [
+     "Antes esto era solo la orilla del mar junto a las murallas. Desde el siglo XIX fue naciendo aquí un paseo, que adquirió su aspecto actual en 1959. Antes se llamaba paseo de los Mártires de la Libertad, en memoria de Pantaleón Boné y veintitrés de sus oficiales, fusilados aquí el 8 de marzo de 1844. El nombre de Explanada de España llegó después de la Guerra Civil, con Franco. El proyecto lo impulsó el alcalde Agatángelo Soler Llorca, y como autores se cita a los arquitectos Miguel López y Alfonso Fajardo.",
+     "La gran maravilla está bajo los pies. El pavimento es de pequeñas teselas de mármol de tres colores: rojo Alicante, crema marfil y negro Marquina. Juntas dibujan olas que «corren» a lo largo del mar. Que sean 6,5 o 7,5 millones de teselas depende de la fuente. El dibujo se inspiró en el pavimento de la plaza del Rossio de Lisboa.",
+     "El paseo mide alrededor de medio kilómetro y tiene cuatro hileras de palmeras. De día está lleno de terrazas y puestos de recuerdos. Al caer la tarde los alicantinos salen a pasear, como se ha hecho siempre. En verano hay conciertos en la Concha, el auditorio al aire libre del paseo.",
+     "Merece la pena fijarse en las olas del pavimento (se ven mejor en marcha), en las palmeras y en los yates del puerto. Para una foto, un buen sitio es la Concha. En el extremo oeste del paseo está el monumento a Canalejas."
+    ],
+    "questions": [
+     {
+      "q": "¿Cuántas teselas hay?",
+      "a": "Millones: según la fuente, entre 6,5 y 7,5 millones."
+     },
+     {
+      "q": "¿Por qué el dibujo tiene forma de olas?",
+      "a": "Para recordar el mar, que está al lado. La inspiración fue el pavimento de la plaza del Rossio de Lisboa."
+     },
+     {
+      "q": "¿Cuál es la mejor hora para pasear?",
+      "a": "Al atardecer, cuando afloja el calor: los alicantinos salen de paseo y las terrazas están abiertas."
+     }
+    ]
+   },
+   "de": {
+    "name": "Die Explanada",
+    "title": "Explanada de España",
+    "short": [
+     "Alicantes große Promenade: vier Reihen Palmen am Hafen und unter den Füßen ein Wellenmosaik aus Millionen von Marmorsteinchen.",
+     "Es ist das bekannteste Bild der Stadt."
+    ],
+    "long": [
+     "Früher war hier nur das Ufer vor den Stadtmauern. Seit dem 19. Jahrhundert entstand nach und nach eine Promenade, ihr heutiges Aussehen bekam sie 1959. Vorher hieß sie Promenade der Märtyrer der Freiheit, zum Gedenken an Pantaleón Boné und dreiundzwanzig seiner Offiziere, die hier am 8. März 1844 erschossen wurden. Der Name Explanada de España kam nach dem Bürgerkrieg, unter Franco. Gefördert hat das Projekt Bürgermeister Agatángelo Soler Llorca, als Architekten werden Miguel López und Alfonso Fajardo genannt.",
+     "Das eigentliche Wunder liegt unter den Füßen. Das Pflaster besteht aus kleinen Marmorsteinen in drei Farben: rotem Alicante-Marmor, cremefarbenem Marfil und schwarzem Marquina. Zusammen zeichnen sie Wellen, die am Meer entlang „laufen“. Ob es 6,5 oder 7,5 Millionen Steinchen sind, hängt von der Quelle ab. Vorbild für das Muster war das Pflaster des Rossio-Platzes in Lissabon.",
+     "Die Promenade ist rund einen halben Kilometer lang und hat vier Reihen Palmen. Tagsüber ist sie voller Cafés mit Terrassen und Souvenirständen. Abends flanieren die Einheimischen wie eh und je beim „Paseo“. Im Sommer gibt es Konzerte in der Concha, der Konzertmuschel unter freiem Himmel.",
+     "Sehenswert sind die Wellen im Pflaster (am besten erkennt man sie in Bewegung), die Palmen und die Jachten im Hafen. Für ein Foto eignet sich die Stelle an der Concha. Am westlichen Ende der Promenade steht das Canalejas-Denkmal."
+    ],
+    "questions": [
+     {
+      "q": "Wie viele Steinchen sind es?",
+      "a": "Millionen: Die Quellen nennen zwischen 6,5 und 7,5 Millionen."
+     },
+     {
+      "q": "Warum ist das Muster gewellt?",
+      "a": "Es soll an das Meer gleich nebenan erinnern. Vorbild war das Pflaster des Rossio-Platzes in Lissabon."
+     },
+     {
+      "q": "Wann geht man hier am besten spazieren?",
+      "a": "Am Abend, wenn die Hitze nachlässt: Dann gehen die Einheimischen zum Paseo, und die Terrassen sind offen."
      }
     ]
    },
@@ -169,6 +283,10 @@
     {
      "title": "kult-ur: Paseo de los Mártires de la Libertad",
      "url": "https://www.e-revistes.uji.es/index.php/kult-ur/article/download/1781/1602/7207"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Auditorio municipal Concha de la Explanada",
+     "url": "https://www.alicante.es/es/equipamientos/auditorio-municipal-concha-explanada"
     }
    ],
    "reviewed": false
@@ -229,6 +347,60 @@
      {
       "q": "Who made the monument?",
       "a": "Vicente Bañuls Aracil, a sculptor from Alicante. The statue has stood here since 1914."
+     }
+    ]
+   },
+   "es": {
+    "name": "Parque de Canalejas",
+    "title": "Paseo y monumento a Canalejas",
+    "short": [
+     "Un paseo sombreado entre el puerto y el centro, en el extremo oeste de la Explanada.",
+     "Aquí está el monumento a José Canalejas, presidente del Gobierno de España, y por encima se extienden las copas de unos enormes ficus australianos."
+    ],
+    "long": [
+     "Todavía hacia 1880 aquí estaba la orilla del mar. Con las obras del puerto se ganó terreno al agua, y en el suelo nuevo nació un paseo que lleva el nombre de José Canalejas. Canalejas fue uno de los políticos más influyentes de España a comienzos del siglo XX. Un anarquista lo mató a tiros en 1912 en pleno centro de Madrid, en la Puerta del Sol, cuando se detuvo ante el escaparate de una librería. Con Alicante lo unía la política: se presentó a las Cortes por la provincia.",
+     "El monumento es obra del escultor local Vicente Bañuls. La estatua se colocó en 1914 y el conjunto quedó terminado en 1916. A los pies de Canalejas descansa un león tallado en piedra arenisca, símbolo de la fortaleza: parece que todavía protege al político.",
+     "Aquí hay tres cosas que ver. La primera es el propio monumento, en la bifurcación donde el paseo sale a la Explanada de España. La segunda, los ficus, con raíces aéreas que cuelgan de las ramas. La tercera, los yates del puerto detrás de los árboles: justo ahí rompía antes el mar."
+    ],
+    "questions": [
+     {
+      "q": "¿Quién fue Canalejas?",
+      "a": "Presidente del Gobierno de España de 1910 a 1912, un reformista. Lo asesinaron en Madrid, y muchas ciudades dieron su nombre a calles y plazas."
+     },
+     {
+      "q": "¿Este paseo ha estado siempre aquí?",
+      "a": "No. A finales del siglo XIX esto era la orilla del mar; el terreno se ganó al ampliar el puerto."
+     },
+     {
+      "q": "¿Quién hizo el monumento?",
+      "a": "Vicente Bañuls Aracil, un escultor de Alicante. La estatua está aquí desde 1914."
+     }
+    ]
+   },
+   "de": {
+    "name": "Canalejas-Park",
+    "title": "Canalejas-Promenade und Denkmal",
+    "short": [
+     "Eine schattige Promenade zwischen Hafen und Zentrum, am westlichen Ende der Explanada.",
+     "Hier steht das Denkmal für José Canalejas, den spanischen Ministerpräsidenten, und darüber breiten sich die Kronen riesiger australischer Feigenbäume aus."
+    ],
+    "long": [
+     "Noch um 1880 lag hier das Meeresufer. Bei den Arbeiten im Hafen wurde Land aufgeschüttet, und auf dem neuen Boden entstand eine Promenade, die nach José Canalejas benannt ist. Canalejas war Anfang des 20. Jahrhunderts einer der mächtigsten Politiker Spaniens. 1912 erschoss ihn ein Anarchist mitten in Madrid, an der Puerta del Sol, als er vor dem Schaufenster einer Buchhandlung stehen blieb. Mit Alicante verband ihn die Politik: Er kandidierte für die Provinz.",
+     "Das Denkmal schuf der einheimische Bildhauer Vicente Bañuls. Die Statue wurde 1914 aufgestellt, das ganze Ensemble war 1916 fertig. Zu Füßen von Canalejas ruht ein Löwe aus Sandstein, das Sinnbild der Stärke: Er scheint den Politiker noch immer zu bewachen.",
+     "Drei Dinge lohnen hier einen Blick. Das erste ist das Denkmal selbst, an der Gabelung, wo die Promenade zur Explanada de España führt. Das zweite sind die Feigenbäume mit den Luftwurzeln, die von den Ästen hängen. Das dritte sind die Jachten im Hafen hinter den Bäumen: Genau dort schlugen einst die Wellen ans Ufer."
+    ],
+    "questions": [
+     {
+      "q": "Wer war Canalejas?",
+      "a": "Von 1910 bis 1912 spanischer Ministerpräsident, ein Reformer. Er wurde in Madrid ermordet, und viele Städte benannten Straßen und Plätze nach ihm."
+     },
+     {
+      "q": "Gab es diese Promenade schon immer?",
+      "a": "Nein. Ende des 19. Jahrhunderts war hier das Meeresufer; das Land wurde beim Ausbau des Hafens aufgeschüttet."
+     },
+     {
+      "q": "Wer hat das Denkmal geschaffen?",
+      "a": "Vicente Bañuls Aracil, ein Bildhauer aus Alicante. Die Statue steht hier seit 1914."
      }
     ]
    },
@@ -315,6 +487,64 @@
      }
     ]
    },
+   "es": {
+    "name": "El ficus gigante",
+    "title": "Ficus australiano (Ficus macrophylla)",
+    "short": [
+     "Estos gigantes vinieron de Australia.",
+     "Tienen entre 50 y más de 100 años, sus copas alcanzan los 30 metros de diámetro y las raíces que asoman del suelo forman auténticos «bancos».",
+     "La ciudad los tiene en su catálogo de árboles monumentales."
+    ],
+    "long": [
+     "El Ficus macrophylla, o higuera de la bahía de Moreton, procede de la costa este de Australia. En Alicante empezó a plantarse a comienzos del siglo XX, cuando nació el paseo de Canalejas. El clima de aquí es casi como el de su tierra: cálido, soleado y sin heladas. Los árboles se adaptaron tan bien que se convirtieron en un símbolo de la ciudad.",
+     "En el parque de Canalejas hay más que en ningún otro lugar de la ciudad: varios ejemplares de entre 50 y 100 años. Una altura de 13 a 20 metros es «solo» la de un edificio de cinco plantas. Pero la copa se abre hasta 30 metros, y cuando aprieta el calor debajo hay unos grados menos. El tronco del más viejo, el que está más cerca del puerto, mide más de ocho metros de contorno. Hacen falta cinco adultos para abrazarlo.",
+     "Hay dos cosas en las que fijarse. La primera, las raíces aéreas: finas «cuerdas» que cuelgan de las ramas, tocan el suelo y con el tiempo se convierten en nuevos troncos. La segunda, los contrafuertes de la base, que se extienden por el suelo como muros. Los niños se sientan en ellos como en un banco. La ciudad ha puesto paneles informativos junto a los árboles.",
+     "No hay que trepar a los árboles ni arrancar las raíces: están protegidos."
+    ],
+    "questions": [
+     {
+      "q": "¿Cuántos años tienen estos árboles?",
+      "a": "De 50 a más de 100. Los primeros se plantaron a comienzos del siglo XX."
+     },
+     {
+      "q": "¿Dan fruto?",
+      "a": "Sí, unos «higos» diminutos, pero nadie los come: no saben bien."
+     },
+     {
+      "q": "¿Qué son las «cuerdas» que cuelgan de las ramas?",
+      "a": "Raíces aéreas. Cuando llegan al suelo se endurecen y sostienen la copa como columnas."
+     }
+    ]
+   },
+   "de": {
+    "name": "Der riesige Feigenbaum",
+    "title": "Großblättrige Feige aus Australien (Ficus macrophylla)",
+    "short": [
+     "Diese Riesen kommen aus Australien.",
+     "Sie sind zwischen 50 und über 100 Jahre alt, ihre Kronen sind bis zu 30 Meter breit, und ihre Wurzeln über der Erde bilden richtige „Bänke“.",
+     "Die Stadt führt sie in ihrem Verzeichnis der monumentalen Bäume."
+    ],
+    "long": [
+     "Ficus macrophylla, die Großblättrige Feige, stammt von der Ostküste Australiens. In Alicante pflanzte man sie ab Anfang des 20. Jahrhunderts, als die Canalejas-Promenade entstand. Das Klima ist hier fast wie in ihrer Heimat: warm, sonnig, ohne Frost. Die Bäume gediehen so gut, dass sie zu einem Wahrzeichen der Stadt wurden.",
+     "Im Canalejas-Park stehen mehr von ihnen als irgendwo sonst in der Stadt: mehrere Bäume zwischen 50 und 100 Jahren. 13 bis 20 Meter Höhe, das ist „nur“ ein fünfstöckiges Haus. Doch die Krone breitet sich bis zu 30 Meter aus, und bei Hitze ist es darunter ein paar Grad kühler. Der Stamm des ältesten Baums, näher am Hafen, misst mehr als acht Meter im Umfang. Um ihn zu umarmen, braucht es fünf Erwachsene.",
+     "Zwei Dinge lohnen einen genauen Blick. Das erste sind die Luftwurzeln: Dünne „Seile“ hängen von den Ästen, berühren den Boden und werden mit der Zeit zu neuen Stämmen. Das zweite sind die Brettwurzeln am Fuß, die sich wie Mauern über den Boden ziehen. Kinder sitzen darauf wie auf einer Bank. Die Stadt hat neben den Bäumen Infotafeln aufgestellt.",
+     "Bitte nicht auf die Bäume klettern und keine Wurzeln abreißen: Sie stehen unter Schutz."
+    ],
+    "questions": [
+     {
+      "q": "Wie alt sind diese Bäume?",
+      "a": "50 bis über 100 Jahre. Die ersten wurden Anfang des 20. Jahrhunderts gepflanzt."
+     },
+     {
+      "q": "Tragen sie Früchte?",
+      "a": "Ja, winzige „Feigen“, aber niemand isst sie. Sie schmecken nicht."
+     },
+     {
+      "q": "Was sind die „Seile“, die von den Ästen hängen?",
+      "a": "Luftwurzeln. Sobald sie den Boden erreichen, werden sie hart und stützen die Krone wie Säulen."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Alicante Vivo — Ficus en el Paseo de Canalejas",
@@ -394,6 +624,64 @@
      }
     ]
    },
+   "es": {
+    "name": "Casa de las Brujas",
+    "title": "Casa de las Brujas (Casa Martínez)",
+    "short": [
+     "Una casa señorial de 1898 con una torre neogótica (añadida en 1911) y cabezas de leones y elefantes en la fachada.",
+     "Aquí nunca hubo brujas: fueron los vecinos quienes bautizaron así esta casa «sombría», tan distinta de las demás."
+    ],
+    "long": [
+     "La casa está en la esquina de la avenida Doctor Gadea con la calle San Fernando. La proyectó el arquitecto Enrique Sánchez Sedeño en 1898, y en 1911 Francisco Fajardo Guardiola la amplió y reformó, y le añadió una torre con motivos góticos.",
+     "Alicante es una ciudad mediterránea: fachadas claras, proporciones clásicas, mucho sol. Y de pronto, en medio de todo eso, una torre neogótica puntiaguda, detalles oscuros y adornos caprichosos. La gente no encontró mejor explicación que «aquí viven brujas». El nombre cuajó y todavía hoy lo usa todo el mundo. Oficialmente es la Casa Martínez.",
+     "El estilo se acerca más al modernismo valenciano que a la tradición local. La decoración merece una mirada: motivos vegetales, cabezas de león en las fachadas laterales y cabezas de elefante en las esquinas. ¡Elefantes en Alicante! De dónde sacó la idea el arquitecto no se sabe con certeza.",
+     "Hoy no la ocupan brujas, sino el Gobierno: el edificio es la sede en Alicante del presidente de la Generalitat Valenciana. Hay un despacho, una biblioteca y un salón de recepciones. Por eso no se puede visitar por dentro y se mira desde la calle.",
+     "Desde el tuk-tuk lo que mejor se ve son la torre y las cabezas de elefante de la esquina: conviene ir despacio ahí."
+    ],
+    "questions": [
+     {
+      "q": "¿Por qué «Casa de las Brujas»?",
+      "a": "Por su aspecto neogótico y «sombrío», muy poco habitual en Alicante. Leyendas de brujas de verdad no hay."
+     },
+     {
+      "q": "¿Se puede entrar?",
+      "a": "Normalmente no, es una sede oficial de la Generalitat. A veces hay jornadas de puertas abiertas."
+     },
+     {
+      "q": "¿Qué animales hay en la fachada?",
+      "a": "Cabezas de león en los laterales y de elefante en las esquinas."
+     }
+    ]
+   },
+   "de": {
+    "name": "Das Hexenhaus",
+    "title": "Casa de las Brujas (Hexenhaus)",
+    "short": [
+     "Eine Villa von 1898 mit einem neugotischen Turm (1911 angebaut) und Löwen- und Elefantenköpfen an der Fassade.",
+     "Hexen gab es hier nie: Die Einheimischen gaben dem „düsteren“ Haus, das so anders ist als seine Nachbarn, einfach diesen Spitznamen."
+    ],
+    "long": [
+     "Die Villa steht an der Ecke der Avenida Doctor Gadea und der Calle San Fernando. Entworfen hat sie 1898 der Architekt Enrique Sánchez Sedeño. 1911 erweiterte Francisco Fajardo Guardiola das Haus, baute es um und fügte einen Turm mit gotischen Motiven hinzu.",
+     "Alicante ist eine Stadt am Mittelmeer: helle Fassaden, klassische Proportionen, viel Sonne. Und plötzlich steht mittendrin ein spitzer neugotischer Turm mit dunklen Details und fantasievollem Schmuck. Den Leuten fiel keine bessere Erklärung ein als „hier wohnen Hexen“. Der Name blieb, und bis heute benutzen ihn alle. Offiziell heißt das Haus Casa Martínez.",
+     "Der Stil steht dem valencianischen Jugendstil näher als der örtlichen Tradition. Einen Blick wert ist der Schmuck: Pflanzenornamente, Löwenköpfe an den Seitenfassaden und Elefantenköpfe an den Ecken des Hauses. Elefanten in Alicante! Woher der Architekt die Idee hatte, weiß man nicht genau.",
+     "Heute sitzen hier keine Hexen, sondern die Regierung: Das Gebäude ist der Amtssitz des Präsidenten der Region Valencia in Alicante. Es gibt ein Büro, eine Bibliothek und einen Empfangssaal. Touristen dürfen deshalb nicht hinein, man schaut von der Straße.",
+     "Vom Tuk-Tuk aus sieht man den Turm und die Elefantenköpfe am besten an der Ecke: Dort lohnt es sich, langsam zu fahren."
+    ],
+    "questions": [
+     {
+      "q": "Warum „Hexenhaus“?",
+      "a": "Wegen seines neugotischen, „düsteren“ Aussehens, das für Alicante sehr ungewöhnlich ist. Echte Hexenlegenden gibt es nicht."
+     },
+     {
+      "q": "Kann man hinein?",
+      "a": "Normalerweise nicht, es ist ein Amtssitz der Regionalregierung. Manchmal gibt es Tage der offenen Tür."
+     },
+     {
+      "q": "Welche Tiere sind an der Fassade?",
+      "a": "Löwenköpfe an den Seiten und Elefantenköpfe an den Ecken."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Casa de las Brujas",
@@ -412,11 +700,11 @@
      "url": "https://www.elespanol.com/alicante/alicante-ciudad/20241029/alicante-casa-brujas/896910550_0.html"
     },
     {
-     "title": "Звірено: es.hispanopedia.com",
+     "title": "es.hispanopedia.com",
      "url": "https://es.hispanopedia.com/wiki/Casa_de_las_Brujas"
     },
     {
-     "title": "Звірено: es.hispanopedia.com",
+     "title": "es.hispanopedia.com",
      "url": "https://es.hispanopedia.com/wiki/Mercado_Central_de_Alicante"
     }
    ],
@@ -435,7 +723,7 @@
      "Тут лекції, виставки й концерти в самому центрі міста."
     ],
     "long": [
-     "Сто років тому ця будівля була символом добробуту. Тут розмістилася Caja de Ahorros — ощадна каса, де аліканці тримали заощадження. Пізніше вона стала однією з найбільших регіональних кас Іспанії, CAM (Caja de Ahorros del Mediterráneo). Проєкт створив Хуан Відаль — автор Casa Carbonell. Пізніше він завершував і Центральний ринок. Будівлю відкрили в 1923 році, і вона одразу стала однією з найпомітніших на вулиці San Fernando.",
+     "Сто років тому ця будівля була символом добробуту. Тут розмістилася Caja de Ahorros — ощадна каса, де аліканці тримали заощадження. Пізніше вона стала однією з найбільших регіональних кас Іспанії, CAM (Caja de Ahorros del Mediterráneo). Проєкт створив Хуан Відаль — автор Casa Carbonell; він же завершував і Центральний ринок. Будівлю відкрили в 1923 році, і вона одразу стала однією з найпомітніших на вулиці San Fernando.",
      "Після фінансової кризи 2008–2012 років CAM зникла. Історична будівля перейшла до Університету Аліканте, який відкрив тут міську «сцену» — Sede Universitaria Ciudad de Alicante. Корпус має близько 6 000 м², зали для конференцій, виставок і концертів, а також зону для навчання.",
      "Головний кампус університету — не тут, а в Сан-Вісенте-дель-Распейч, за кілька кілометрів від центру. Це один із найбільших кампусів Іспанії з садами й сучасною архітектурою. А міська резиденція потрібна, щоб університет був ближче до людей.",
      "З тук-тука роздивіться парадний фасад 1920-х: так тоді будували банки, щоб клієнт бачив солідність і довіряв."
@@ -463,7 +751,7 @@
      "Lectures, exhibitions and concerts take place here in the very heart of the city."
     ],
     "long": [
-     "A hundred years ago this building was a symbol of prosperity. It housed the Caja de Ahorros, the savings bank where people of Alicante kept their savings. It later became one of the largest regional savings banks in Spain, CAM (Caja de Ahorros del Mediterráneo). The project was designed by Juan Vidal, the author of Casa Carbonell. Later he also completed the Central Market. The building opened in 1923 and at once became one of the most noticeable on Calle San Fernando.",
+     "A hundred years ago this building was a symbol of prosperity. It housed the Caja de Ahorros, the savings bank where people of Alicante kept their savings. It later became one of the largest regional savings banks in Spain, CAM (Caja de Ahorros del Mediterráneo). The project was designed by Juan Vidal, the author of Casa Carbonell, who also completed the Central Market. The building opened in 1923 and at once became one of the most noticeable on Calle San Fernando.",
      "After the financial crisis of 2008–2012 CAM disappeared. The historic building passed to the University of Alicante, which opened its city “stage” here: Sede Universitaria Ciudad de Alicante. The building has about 6,000 m², halls for conferences, exhibitions and concerts, and a study area.",
      "The main campus of the university is not here but in San Vicente del Raspeig, a few kilometres from the centre. It is one of the largest campuses in Spain, with gardens and modern architecture. The city premises exist so that the university is closer to people.",
      "From the tuk-tuk, look at the grand facade of the 1920s: that is how banks were built then, so that the client saw solidity and trusted them."
@@ -480,6 +768,62 @@
      {
       "q": "Can you go in?",
       "a": "During open events, yes: exhibitions, lectures, concerts. The schedule is on the Sede Universitaria website."
+     }
+    ]
+   },
+   "es": {
+    "name": "La Universidad",
+    "title": "Sede Universitaria, calle San Fernando, 40",
+    "short": [
+     "Un antiguo «templo del dinero» de 1923: la sede de la Caja de Ahorros de Alicante, convertida en la sede urbana de la Universidad de Alicante.",
+     "Aquí hay conferencias, exposiciones y conciertos en pleno centro de la ciudad."
+    ],
+    "long": [
+     "Hace cien años este edificio era un símbolo de prosperidad. Aquí estaba la Caja de Ahorros, donde los alicantinos guardaban su dinero. Con el tiempo se convirtió en una de las mayores cajas regionales de España, la CAM (Caja de Ahorros del Mediterráneo). El proyecto es de Juan Vidal, el autor de la Casa Carbonell, que también terminó el Mercado Central. El edificio se inauguró en 1923 y enseguida fue uno de los más llamativos de la calle San Fernando.",
+     "Tras la crisis financiera de 2008–2012 la CAM desapareció. El edificio histórico pasó a la Universidad de Alicante, que abrió aquí su «escenario» en la ciudad: la Sede Universitaria Ciudad de Alicante. Tiene unos 6.000 m², salas para congresos, exposiciones y conciertos, y una zona de estudio.",
+     "El campus principal no está aquí, sino en San Vicente del Raspeig, a pocos kilómetros del centro. Es uno de los más grandes de España, con jardines y arquitectura moderna. La sede de la ciudad existe para que la universidad esté más cerca de la gente.",
+     "Desde el tuk-tuk se aprecia bien la imponente fachada de los años veinte: así se construían entonces los bancos, para que el cliente viera solidez y se fiara."
+    ],
+    "questions": [
+     {
+      "q": "¿Esta es la universidad?",
+      "a": "Es su sede en la ciudad. El campus principal está en San Vicente del Raspeig."
+     },
+     {
+      "q": "¿Qué había antes aquí?",
+      "a": "La sede de la Caja de Ahorros de Alicante (después, la CAM), desde 1923."
+     },
+     {
+      "q": "¿Se puede entrar?",
+      "a": "En los actos abiertos, sí: exposiciones, conferencias, conciertos. El programa está en la web de la Sede Universitaria."
+     }
+    ]
+   },
+   "de": {
+    "name": "Die Universität",
+    "title": "Sede Universitaria, Calle San Fernando 40",
+    "short": [
+     "Ein ehemaliger „Tempel des Geldes“ von 1923: Aus dem Sitz der Sparkasse von Alicante wurde der Sitz der Universität in der Innenstadt.",
+     "Hier gibt es Vorträge, Ausstellungen und Konzerte, mitten im Herzen der Stadt."
+    ],
+    "long": [
+     "Vor hundert Jahren war dieses Gebäude ein Symbol des Wohlstands. Hier saß die Caja de Ahorros, die Sparkasse, der die Menschen in Alicante ihr Erspartes anvertrauten. Später wurde daraus eine der größten regionalen Sparkassen Spaniens, die CAM (Caja de Ahorros del Mediterráneo). Der Entwurf stammt von Juan Vidal, dem Architekten der Casa Carbonell, der auch den Zentralmarkt vollendete. 1923 wurde das Haus eröffnet und war sofort eines der auffälligsten in der Calle San Fernando.",
+     "Nach der Finanzkrise von 2008 bis 2012 verschwand die CAM. Das historische Gebäude ging an die Universität Alicante, die hier ihre „Bühne“ in der Stadt eröffnete: die Sede Universitaria Ciudad de Alicante. Das Haus hat rund 6.000 m², Säle für Tagungen, Ausstellungen und Konzerte und einen Lernbereich.",
+     "Der Hauptcampus der Universität liegt nicht hier, sondern in San Vicente del Raspeig, wenige Kilometer vom Zentrum entfernt. Er gehört zu den größten Spaniens, mit Gärten und moderner Architektur. Das Haus in der Stadt gibt es, damit die Universität näher bei den Menschen ist.",
+     "Vom Tuk-Tuk aus sieht man gut die imposante Fassade der 1920er-Jahre: So baute man damals Banken, damit der Kunde Solidität sah und Vertrauen fasste."
+    ],
+    "questions": [
+     {
+      "q": "Ist das die Universität?",
+      "a": "Es ist ihre Zweigstelle in der Stadt. Der Hauptcampus liegt in San Vicente del Raspeig."
+     },
+     {
+      "q": "Was war hier vorher?",
+      "a": "Seit 1923 der Sitz der Sparkasse von Alicante (später CAM)."
+     },
+     {
+      "q": "Kann man hinein?",
+      "a": "Bei öffentlichen Veranstaltungen ja: Ausstellungen, Vorträge, Konzerte. Das Programm steht auf der Website der Sede Universitaria."
      }
     ]
    },
@@ -572,6 +916,66 @@
      }
     ]
    },
+   "es": {
+    "name": "La Rambla",
+    "title": "Rambla de Méndez Núñez",
+    "short": [
+     "El gran «eje» del centro, que separa el casco antiguo de la ciudad nueva.",
+     "Aquí se alzaba la muralla, y detrás había un barranco por el que bajaba el agua de las tormentas.",
+     "Hoy es una calle de tiendas, desfiles y procesiones."
+    ],
+    "long": [
+     "Estamos en el siglo XVIII. Alicante está rodeada de murallas, y por la línea de la Rambla actual corre un muro del siglo XVI. Por dentro hay una calle que se llamaba sencillamente calle del Muro. Por fuera está el barranco de Canicia, por el que bajaba el agua de los montes en los escasos pero violentos aguaceros mediterráneos.",
+     "A comienzos del siglo XIX se derribaron las murallas y con los escombros se rellenó el barranco. Así nació la calle ancha: una rambla. En Cataluña y Valencia se llaman así los paseos trazados sobre antiguos cauces secos.",
+     "La calle lleva el nombre de Casto Méndez Núñez (1824–1869), un almirante de Vigo, héroe de la campaña del Pacífico de la década de 1860. Se le atribuye la frase «Más vale honra sin barcos que barcos sin honra».",
+     "A la izquierda de la Rambla (yendo hacia el mar) está el casco antiguo: calles estrechas, iglesias, fachadas con balcones. A la derecha, el centro «nuevo» de los siglos XIX y XX. En junio pasan por la Rambla los desfiles de las Hogueras de San Juan, y en primavera, las procesiones de Semana Santa.",
+     "Mirando calle abajo, al final de la Rambla se ven el mar y las palmeras de la Explanada."
+    ],
+    "questions": [
+     {
+      "q": "¿Por qué «Rambla»?",
+      "a": "Así se llama en esta tierra a una calle trazada sobre el cauce de un torrente seco. Aquí era el barranco de Canicia."
+     },
+     {
+      "q": "¿Quién fue Méndez Núñez?",
+      "a": "Un almirante español del siglo XIX, héroe de la Armada."
+     },
+     {
+      "q": "¿Dónde está el casco antiguo?",
+      "a": "A la izquierda mirando al mar: el barrio de Santa Cruz y El Barrio."
+     }
+    ]
+   },
+   "de": {
+    "name": "Die Rambla",
+    "title": "Rambla de Méndez Núñez",
+    "short": [
+     "Die große „Achse“ des Zentrums: Sie trennt die Altstadt von der Neustadt.",
+     "Früher stand hier die Stadtmauer, und dahinter lag eine Schlucht, durch die nach Gewittern das Regenwasser abfloss.",
+     "Heute ist sie eine Straße der Geschäfte und der Festumzüge."
+    ],
+    "long": [
+     "Stellen wir uns das 18. Jahrhundert vor. Alicante ist von Mauern umgeben, und dort, wo heute die Rambla verläuft, steht eine Mauer aus dem 16. Jahrhundert. Innen liegt eine Straße, die einfach Calle del Muro hieß, „Mauerstraße“. Außen liegt der Barranco de Canicia, eine Schlucht, in die bei den seltenen, aber heftigen Mittelmeergewittern das Wasser von den Hügeln schoss.",
+     "Anfang des 19. Jahrhunderts wurden die Mauern abgerissen, und der Schutt füllte die Schlucht. So entstand die breite Straße: eine Rambla. So nennt man in Katalonien und Valencia Boulevards, die auf ausgetrockneten Wasserläufen angelegt wurden.",
+     "Benannt ist die Straße nach Casto Méndez Núñez (1824–1869), einem Admiral aus Vigo und Helden des Pazifikfeldzugs der 1860er-Jahre. Ihm schreibt man den Satz zu: „Besser Ehre ohne Schiffe als Schiffe ohne Ehre“.",
+     "Links der Rambla (in Fahrtrichtung Meer) liegt die Altstadt: enge Gassen, Kirchen, Fassaden mit Balkonen. Rechts liegt das „neue“ Zentrum des 19. und 20. Jahrhunderts. Im Juni ziehen die Umzüge der Hogueras de San Juan über die Rambla, im Frühling die Prozessionen der Karwoche.",
+     "Blickt man die Straße hinunter, sieht man am Ende der Rambla das Meer und die Palmen der Explanada."
+    ],
+    "questions": [
+     {
+      "q": "Warum „Rambla“?",
+      "a": "So heißt in dieser Gegend eine Straße im Bett eines ausgetrockneten Bachs. Hier war es die Schlucht von Canicia."
+     },
+     {
+      "q": "Wer war Méndez Núñez?",
+      "a": "Ein spanischer Admiral des 19. Jahrhunderts, ein Seeheld des Landes."
+     },
+     {
+      "q": "Wo ist die Altstadt?",
+      "a": "Links, wenn man zum Meer schaut: die Viertel Santa Cruz und El Barrio."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Rambla de Méndez Núñez",
@@ -598,8 +1002,8 @@
     ],
     "long": [
      "Будували мерію майже 80 років — з 1701 по 1780-й. Перший проєкт накреслив Вісенте Солер ще в 1699 році, головним архітектором нової будівлі став Вісенте Мінгот, а після його смерті роботу завершив Лоренсо Чапулі. Фасад симетричний: у центрі три поверхи, по краях — дві високі вежі. Через проходи під будівлею можна пройти з площі Ayuntamiento на площу Santísima Faz з іншого боку.",
-     "Головна цікавинка — cota cero, «нульова позначка». На опорі парадних сходів усередині є мітка, від якої вимірювали висоту над рівнем моря для всіх точок Іспанії. Чому саме Аліканте? Середземне море тут спокійне, майже без припливів, тож рівень моря можна виміряти точно. Коли турист на горі в Мадриді бачить табличку «667 м над рівнем моря», це буквально «667 м над аліканськими сходами».",
-     "Над балюстрадою даху видно купол над сходовою залою. Кажуть, що всередині є зали з колекцією живопису, серед них робота Далі. Під час Хогерас на площі перед мерією ставлять головне вогнище міста.",
+     "Головна цікавинка — cota cero, «нульова позначка». На першій сходинці парадних сходів усередині є мітка, від якої вимірювали висоту над рівнем моря для всіх точок Іспанії. Чому саме Аліканте? Середземне море тут спокійне, майже без припливів, тож рівень моря можна виміряти точно. На багатьох старих вокзалах Іспанії досі висять таблички з «висотою над середнім рівнем Середземного моря в Аліканте»: рахували саме звідси.",
+     "Над балюстрадою даху видно купол над сходовою залою. Усередині, поруч із позначкою, стоїть скульптура Сальвадора Далі. Під час Хогерас на площі перед мерією ставлять головне вогнище міста.",
      "З тук-тука добре видно обидві вежі та балюстраду з куполом. Це гарний кадр, якщо пригальмувати на площі."
     ],
     "questions": [
@@ -626,8 +1030,8 @@
     ],
     "long": [
      "The town hall took almost 80 years to build, from 1701 to 1780. The first project was drawn by Vicente Soler as early as 1699, the main architect of the new building was Vicente Mingot, and after his death the work was finished by Lorenzo Chápuli. The facade is symmetrical: three storeys in the centre and two tall towers at the sides. Passages under the building lead from Plaza del Ayuntamiento to Plaza de la Santísima Faz on the other side.",
-     "The main curiosity is the cota cero, the “zero mark”. On the base of the grand staircase inside there is a mark from which the height above sea level was measured for every point in Spain. Why Alicante? The Mediterranean here is calm, almost without tides, so sea level can be measured exactly. When a tourist on a mountain near Madrid sees a sign saying “667 m above sea level”, it literally means “667 m above the Alicante staircase”.",
-     "Above the roof balustrade you can see the dome over the staircase hall. They say that inside there are rooms with a painting collection, including a work by Dalí. During the Hogueras, the city's main bonfire is set up in the square in front of the town hall.",
+     "The main curiosity is the cota cero, the “zero mark”. On the first step of the grand staircase inside there is a mark from which the height above sea level was measured for every point in Spain. Why Alicante? The Mediterranean here is calm, almost without tides, so sea level can be measured exactly. Many old railway stations across Spain still have plaques with their height “above the mean level of the Mediterranean in Alicante”: it was counted from here.",
+     "Above the roof balustrade you can see the dome over the staircase hall. Inside, next to the mark, stands a sculpture by Salvador Dalí. During the Hogueras, the city's main bonfire is set up in the square in front of the town hall.",
      "From the tuk-tuk you can see both towers and the balustrade with the dome well. It makes a nice shot if you slow down in the square."
     ],
     "questions": [
@@ -645,6 +1049,62 @@
      }
     ]
    },
+   "es": {
+    "name": "El Ayuntamiento",
+    "title": "Ayuntamiento de Alicante",
+    "short": [
+     "Un ayuntamiento barroco del siglo XVIII con dos torres.",
+     "Dentro, al pie de la escalera principal, está la «cota cero»: desde ella se midió la altura sobre el nivel del mar de toda España."
+    ],
+    "long": [
+     "El Ayuntamiento tardó casi 80 años en construirse, de 1701 a 1780. El primer proyecto lo trazó Vicente Soler ya en 1699, el arquitecto principal del nuevo edificio fue Vicente Mingot y, tras su muerte, terminó la obra Lorenzo Chápuli. La fachada es simétrica: tres plantas en el centro y dos torres altas a los lados. Unos pasajes bajo el edificio comunican la plaza del Ayuntamiento con la plaza de la Santísima Faz, al otro lado.",
+     "La gran curiosidad es la cota cero. En el primer peldaño de la escalera principal, dentro del edificio, hay una marca desde la que se midió la altura sobre el nivel del mar de todos los puntos de España. ¿Por qué Alicante? Aquí el Mediterráneo es tranquilo, casi sin mareas, y el nivel del mar se puede medir con exactitud. En muchas estaciones antiguas de tren todavía hay placas con la «altura sobre el nivel medio del Mediterráneo en Alicante»: se contaba desde aquí.",
+     "Por encima de la balaustrada del tejado asoma la cúpula que cubre la escalera. Dentro, junto a la marca, hay una escultura de Salvador Dalí. En las Hogueras, la hoguera principal de la ciudad se planta en la plaza, delante del Ayuntamiento.",
+     "Desde el tuk-tuk se ven bien las dos torres y la balaustrada con la cúpula. Pasando despacio por la plaza sale una foto bonita."
+    ],
+    "questions": [
+     {
+      "q": "¿Qué es la «cota cero»?",
+      "a": "El punto de referencia para medir la altura sobre el nivel del mar en toda España. Está en la escalera, dentro del Ayuntamiento."
+     },
+     {
+      "q": "¿Se puede ver la marca?",
+      "a": "El Ayuntamiento admite visitas a ciertas horas."
+     },
+     {
+      "q": "¿Cuántos años tiene el edificio?",
+      "a": "Se construyó de 1701 a 1780, así que tiene casi 250 años."
+     }
+    ]
+   },
+   "de": {
+    "name": "Das Rathaus",
+    "title": "Ayuntamiento (Rathaus)",
+    "short": [
+     "Ein barockes Rathaus aus dem 18. Jahrhundert mit zwei Türmen.",
+     "Drinnen, am Fuß der Prunktreppe, ist die „Nullmarke“: Von ihr aus wurde einst die Höhe über dem Meer für ganz Spanien gemessen."
+    ],
+    "long": [
+     "Fast 80 Jahre baute man an dem Rathaus, von 1701 bis 1780. Den ersten Entwurf zeichnete Vicente Soler schon 1699, Hauptarchitekt des Neubaus war Vicente Mingot, und nach dessen Tod vollendete Lorenzo Chápuli das Werk. Die Fassade ist symmetrisch: drei Stockwerke in der Mitte, zwei hohe Türme an den Seiten. Durchgänge unter dem Gebäude führen von der Plaza del Ayuntamiento zur Plaza de la Santísima Faz auf der anderen Seite.",
+     "Die größte Besonderheit ist die Cota cero, die „Nullmarke“. An der ersten Stufe der Prunktreppe im Inneren gibt es eine Markierung, von der aus die Höhe über dem Meer für jeden Punkt in Spanien gemessen wurde. Warum Alicante? Das Mittelmeer ist hier ruhig, fast ohne Gezeiten, deshalb lässt sich der Meeresspiegel genau messen. An vielen alten Bahnhöfen Spaniens hängen noch Tafeln mit der Höhe „über dem mittleren Spiegel des Mittelmeers in Alicante“: Gezählt wurde von hier aus.",
+     "Über der Dachbalustrade sieht man die Kuppel des Treppenhauses. Drinnen, neben der Marke, steht eine Skulptur von Salvador Dalí. Zu den Hogueras wird auf dem Platz vor dem Rathaus das wichtigste Feuer der Stadt aufgebaut.",
+     "Vom Tuk-Tuk aus sieht man beide Türme und die Balustrade mit der Kuppel gut. Wer auf dem Platz langsam fährt, bekommt ein schönes Foto."
+    ],
+    "questions": [
+     {
+      "q": "Was ist die „Nullmarke“?",
+      "a": "Der Bezugspunkt für die Höhe über dem Meer in ganz Spanien. Sie befindet sich an der Treppe im Rathaus."
+     },
+     {
+      "q": "Kann man die Marke sehen?",
+      "a": "Das Rathaus lässt zu bestimmten Zeiten Besucher hinein."
+     },
+     {
+      "q": "Wie alt ist das Gebäude?",
+      "a": "Es wurde von 1701 bis 1780 gebaut, ist also fast 250 Jahre alt."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Casa consistorial de Alicante",
@@ -659,8 +1119,16 @@
      "url": "https://alicanteturismo.com/en/monumentos/alicante-city-hall/"
     },
     {
-     "title": "Звірено: alicante.es",
+     "title": "alicante.es",
      "url": "https://www.alicante.es/es/patrimonio-cultural/ayuntamiento-alicante"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: 150 aniversario de la cota cero (señal NP1)",
+     "url": "https://www.alicante.es/es/noticias/alicante-conmemora-150-aniversario-del-origen-cota-0"
+    },
+    {
+     "title": "Placa de altitud de la Estación del Norte, Madrid",
+     "url": "https://waymarking.com/waymarks/wm16Y38_Geodetic_benchmark_Estacin_del_Norte_Madrid_Espaa"
     }
    ],
    "reviewed": false
@@ -728,6 +1196,64 @@
      }
     ]
    },
+   "es": {
+    "name": "Basílica de Santa María",
+    "title": "Basílica de Santa María",
+    "short": [
+     "La iglesia más antigua de Alicante.",
+     "Se levantó en el siglo XIV en el lugar de la mezquita mayor de la ciudad musulmana.",
+     "Sus dos torres son de épocas distintas: las separan unos cuatrocientos años."
+    ],
+    "long": [
+     "Cuando Alicante pasó a manos cristianas, en el siglo XIII, se empezó a construir una iglesia en el lugar de la mezquita mayor. Así se hizo en muchas ciudades españolas: un templo nuevo en un antiguo lugar sagrado. El edificio gótico se levantó en el siglo XIV. En el siglo XV sufrió un incendio y hubo que rehacerlo; más tarde la fachada recibió su aspecto barroco.",
+     "Las torres no son iguales. Una es del siglo XIV y la otra, del XVIII. Esa silueta «asimétrica» es el gran rasgo de la basílica. La portada es un ejemplo del barroco local: las esculturas son de Juan Bautista Borja. En el centro está la Virgen.",
+     "Dentro hay una sola nave ancha, capillas laterales entre los contrafuertes y un rico retablo dorado de estilo rococó. La plaza de la basílica es una de las más acogedoras del casco antiguo. A la izquierda, en la casa de al lado, está el museo de arte contemporáneo, el MACA.",
+     "La fachada y las dos torres se ven mejor desde la plaza: es curioso compararlas."
+    ],
+    "questions": [
+     {
+      "q": "¿Por qué las torres son distintas?",
+      "a": "Se construyeron con unos cuatro siglos de diferencia: en el XIV y en el XVIII."
+     },
+     {
+      "q": "¿De verdad hubo aquí una mezquita?",
+      "a": "Sí, la basílica se construyó en el lugar de la mezquita mayor del Alicante musulmán."
+     },
+     {
+      "q": "¿Se puede entrar?",
+      "a": "Sí, es una iglesia abierta al culto. Durante la misa hay que guardar silencio."
+     }
+    ]
+   },
+   "de": {
+    "name": "Basilika Santa María",
+    "title": "Basílica de Santa María",
+    "short": [
+     "Die älteste Kirche Alicantes.",
+     "Sie entstand im 14. Jahrhundert an der Stelle der Hauptmoschee der muslimischen Stadt.",
+     "Ihre beiden Glockentürme sind verschieden alt: Zwischen ihnen liegen rund vierhundert Jahre."
+    ],
+    "long": [
+     "Als Alicante im 13. Jahrhundert an die Christen fiel, begann man an der Stelle der Hauptmoschee eine Kirche zu bauen. So machte man es in vielen spanischen Städten: ein neues Gotteshaus an einem alten heiligen Ort. Der gotische Bau entstand im 14. Jahrhundert. Im 15. Jahrhundert litt er unter einem Brand und wurde erneuert, später bekam die Fassade ihre barocke Gestalt.",
+     "Die Türme sind nicht gleich. Der eine stammt aus dem 14. Jahrhundert, der andere aus dem 18. Diese „asymmetrische“ Silhouette ist das Kennzeichen der Basilika. Das Portal ist ein Beispiel des hiesigen Barock: Die Skulpturen schuf Juan Bautista Borja. In der Mitte des Portals steht die Jungfrau Maria.",
+     "Innen gibt es ein einziges breites Kirchenschiff, Seitenkapellen zwischen den Strebepfeilern und einen reich vergoldeten Altaraufsatz im Stil des Rokoko. Der Platz vor der Basilika gehört zu den gemütlichsten der Altstadt. Links, im Nachbarhaus, ist das Museum für zeitgenössische Kunst, das MACA.",
+     "Die Fassade und beide Türme sieht man am besten vom Platz aus: Ein Vergleich lohnt sich."
+    ],
+    "questions": [
+     {
+      "q": "Warum sind die Türme verschieden?",
+      "a": "Zwischen ihnen liegen rund vier Jahrhunderte: Einer ist aus dem 14., der andere aus dem 18. Jahrhundert."
+     },
+     {
+      "q": "Stand hier wirklich eine Moschee?",
+      "a": "Ja, die Basilika wurde an der Stelle der Hauptmoschee des muslimischen Alicante gebaut."
+     },
+     {
+      "q": "Kann man hinein?",
+      "a": "Ja, hier finden Gottesdienste statt. Währenddessen bitte leise sein."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Basílica de Santa María (Alicante)",
@@ -758,7 +1284,7 @@
     ],
     "long": [
      "Назва походить від «postigo» — малої хвіртки в старому міському мурі, через яку виходили до моря. Коли мурів уже не було, уздовж берега проклали променад. Перша його частина називалася Paseo de Gómiz на честь мера Мануеля Гоміса, що керував містом у 1890–1893 роках.",
-     "Пляж має довжину близько 667 метрів і ширину до 40 метрів, пісок світлий і дрібний. Кілька сезонів поспіль Постігет отримує «Блакитний прапор» за чистоту води. Влітку тут повно людей, адже до моря можна дійти пішки з будь-якої частини центру.",
+     "Пляж має довжину близько 800 метрів і ширину в середньому понад 50, пісок світлий і дрібний. Кілька сезонів поспіль Постігет отримує «Блакитний прапор» за чистоту води. Влітку тут повно людей, адже до моря можна дійти пішки з будь-якої частини центру.",
      "Головне, що варто показати, — гора Бенакантіль над пляжем. Якщо придивитися до скелі, видно профіль людини з носом і підборіддям. Це Cara del Moro, «Обличчя мавра». Біля пляжу — вхід до ліфта, що піднімає тунелем у горі до замку.",
      "Із пляжу видно «обличчя» на скелі й замок нагорі."
     ],
@@ -773,7 +1299,7 @@
      },
      {
       "q": "Звідки йде ліфт до замку?",
-      "a": "Вхід навпроти пляжу, з боку Avenida de Jovellanos."
+      "a": "Вхід навпроти пляжу, на Avenida Juan Bautista Lafora."
      }
     ]
    },
@@ -786,7 +1312,7 @@
     ],
     "long": [
      "The name comes from “postigo”, a small gate in the old city wall through which people went out to the sea. When the walls were gone, a promenade was laid along the shore. Its first part was called Paseo de Gómiz, after Mayor Manuel Gómiz, who ran the city in 1890–1893.",
-     "The beach is about 667 metres long and up to 40 metres wide, with light, fine sand. For several seasons in a row Postiguet has been awarded the “Blue Flag” for clean water. In summer it is full of people, because you can walk to the sea from any part of the centre.",
+     "The beach is about 800 metres long and on average more than 50 metres wide, with light, fine sand. For several seasons in a row Postiguet has been awarded the “Blue Flag” for clean water. In summer it is full of people, because you can walk to the sea from any part of the centre.",
      "The main thing to show is Mount Benacantil above the beach. If you look closely at the rock, you can see the profile of a man with a nose and a chin. This is the Cara del Moro, the “Moor's Face”. By the beach is the entrance to the lift that goes up through a tunnel inside the mountain to the castle.",
      "From the beach you can see the “face” on the rock and the castle above."
     ],
@@ -801,7 +1327,63 @@
      },
      {
       "q": "Where does the lift to the castle start?",
-      "a": "The entrance is opposite the beach, on the Avenida de Jovellanos side."
+      "a": "The entrance is opposite the beach, on Avenida Juan Bautista Lafora."
+     }
+    ]
+   },
+   "es": {
+    "name": "Playa del Postiguet",
+    "title": "Playa del Postiguet",
+    "short": [
+     "La playa urbana, en pleno centro, al pie del monte del castillo de Santa Bárbara.",
+     "Desde aquí es desde donde mejor se ve la roca llamada «Cara del Moro»."
+    ],
+    "long": [
+     "El nombre viene de «postigo», una pequeña puerta de la antigua muralla por la que se salía al mar. Cuando desaparecieron las murallas, se trazó un paseo a lo largo de la orilla. Su primer tramo se llamó paseo de Gómiz, por el alcalde Manuel Gómiz, que gobernó la ciudad entre 1890 y 1893.",
+     "La playa mide unos 800 metros de largo y, de media, más de 50 de ancho, con arena clara y fina. Varias temporadas seguidas el Postiguet ha recibido la «Bandera Azul» por la limpieza de sus aguas. En verano está llena de gente, porque se llega al mar a pie desde cualquier punto del centro.",
+     "Lo mejor está por encima de la playa: el monte Benacantil. Mirando bien la roca se distingue el perfil de un hombre, con nariz y barbilla. Es la Cara del Moro. Frente a la playa está la entrada del ascensor que sube al castillo por un túnel dentro del monte.",
+     "Desde la playa se ven la «cara» en la roca y, arriba, el castillo."
+    ],
+    "questions": [
+     {
+      "q": "¿Se puede nadar aquí?",
+      "a": "Sí, es la playa oficial de la ciudad, con socorristas en temporada."
+     },
+     {
+      "q": "¿Dónde está la «Cara del Moro»?",
+      "a": "En la roca del monte, encima de la playa. Se ve mejor desde el centro de la playa."
+     },
+     {
+      "q": "¿De dónde sale el ascensor del castillo?",
+      "a": "La entrada está frente a la playa, en la avenida Juan Bautista Lafora."
+     }
+    ]
+   },
+   "de": {
+    "name": "Strand Postiguet",
+    "title": "Playa del Postiguet",
+    "short": [
+     "Der Stadtstrand mitten im Zentrum, am Fuß des Berges mit der Burg Santa Bárbara.",
+     "Von hier aus sieht man den Felsen „Gesicht des Mauren“ am besten."
+    ],
+    "long": [
+     "Der Name kommt von „postigo“, einer kleinen Pforte in der alten Stadtmauer, durch die man ans Meer ging. Als die Mauern verschwunden waren, legte man am Ufer eine Promenade an. Ihr erster Abschnitt hieß Paseo de Gómiz, nach Bürgermeister Manuel Gómiz, der die Stadt von 1890 bis 1893 regierte.",
+     "Der Strand ist rund 800 Meter lang und im Durchschnitt mehr als 50 Meter breit, der Sand hell und fein. Mehrere Jahre in Folge bekam Postiguet die „Blaue Flagge“ für sauberes Wasser. Im Sommer ist er voller Menschen, denn von überall im Zentrum kommt man zu Fuß ans Meer.",
+     "Das Beste liegt über dem Strand: der Berg Benacantil. Schaut man genau hin, erkennt man im Fels das Profil eines Mannes mit Nase und Kinn. Das ist die Cara del Moro, das „Gesicht des Mauren“. Gegenüber dem Strand liegt der Eingang zum Aufzug, der durch einen Tunnel im Berg hinauf zur Burg fährt.",
+     "Vom Strand aus sieht man das „Gesicht“ im Fels und darüber die Burg."
+    ],
+    "questions": [
+     {
+      "q": "Kann man hier baden?",
+      "a": "Ja, es ist der offizielle Stadtstrand, in der Saison mit Rettungsschwimmern."
+     },
+     {
+      "q": "Wo ist das „Gesicht des Mauren“?",
+      "a": "Im Fels des Berges über dem Strand. Am besten sieht man es von der Mitte des Strandes."
+     },
+     {
+      "q": "Wo fährt der Aufzug zur Burg ab?",
+      "a": "Der Eingang liegt gegenüber dem Strand, an der Avenida Juan Bautista Lafora."
      }
     ]
    },
@@ -817,6 +1399,14 @@
     {
      "title": "AlicanteOut — Playa del Postiguet",
      "url": "https://alicanteout.com/playas-de-alicante/playa-del-postiguet-en-alicante/"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Plan de seguridad y salvamento de la playa del Postiguet (longitud y anchura)",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202110/plan-s-y-s-playa-postiguet.pdf"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Castillo de Santa Bárbara (ascensor)",
+     "url": "https://www.alicante.es/es/equipamientos/castillo-santa-barbara"
     }
    ],
    "reviewed": false
@@ -881,6 +1471,64 @@
      {
       "q": "What does “European Museum of the Year” mean?",
       "a": "It is an award of the European Museum Forum for innovative work by a museum. MARQ received it in 2004."
+     }
+    ]
+   },
+   "es": {
+    "name": "Museo MARQ",
+    "title": "MARQ, Museo Arqueológico de Alicante",
+    "short": [
+     "El museo arqueológico de la provincia de Alicante, en el edificio de un antiguo hospital.",
+     "En 2004 ganó el premio al «Museo Europeo del Año», que en España antes solo habían recibido los museos más conocidos."
+    ],
+    "long": [
+     "El MARQ ocupa los pabellones rehabilitados del antiguo hospital de San Juan de Dios, al pie del monte Benacantil. En el año 2000 el museo se trasladó aquí y se replanteó cómo mostrar la arqueología. En lugar de vitrinas interminables hay luz, sonido, vídeo e inmersión. Se puede «pasear» por una excavación, por una ciudad medieval y por la arqueología submarina.",
+     "En 2004 el Foro Europeo de Museos nombró al MARQ Museo Europeo del Año. Entre los ganadores españoles están el Guggenheim de Bilbao y CosmoCaixa de Barcelona. Para un museo provincial, es una compañía de mucho nivel.",
+     "Dentro hay cerámica ibérica, hallazgos romanos de la antigua Lucentum (la ciudad romana a las afueras de Alicante) y salas islámicas y medievales. A menudo acoge grandes exposiciones temporales: Egipto, Pompeya, tesoros de otros museos del mundo.",
+     "Un consejo: si hace mucho calor o está nublado, el MARQ es un plan perfecto para 2 o 3 horas. La carretera que sube al castillo de Santa Bárbara sale casi al lado del museo.",
+     "Desde el tuk-tuk se ven la entrada moderna y los viejos muros del hospital: arquitectura histórica y nueva, juntas."
+    ],
+    "questions": [
+     {
+      "q": "¿Qué es lo más interesante?",
+      "a": "Las salas de arqueología ibérica y romana y las exposiciones temporales de primer nivel."
+     },
+     {
+      "q": "¿Cuánto tiempo hace falta?",
+      "a": "Para la exposición permanente, de hora y media a dos horas; con una temporal, tres."
+     },
+     {
+      "q": "¿Qué significa «Museo Europeo del Año»?",
+      "a": "Es un premio del Foro Europeo de Museos al trabajo innovador de un museo. El MARQ lo recibió en 2004."
+     }
+    ]
+   },
+   "de": {
+    "name": "Museum MARQ",
+    "title": "MARQ, das Archäologische Museum",
+    "short": [
+     "Das archäologische Museum der Provinz Alicante, in einem ehemaligen Krankenhaus.",
+     "2004 wurde es „Europäisches Museum des Jahres“, eine Auszeichnung, die in Spanien vor ihm nur die bekanntesten Museen erhalten hatten."
+    ],
+    "long": [
+     "Das MARQ nutzt den umgebauten Trakt des alten Krankenhauses San Juan de Dios am Fuß des Benacantil. Im Jahr 2000 zog das Museum hierher und dachte neu darüber nach, wie man Archäologie zeigt. Statt endloser Vitrinen gibt es Licht, Klang, Video und Szenen, in die man eintaucht. Man „geht“ durch eine Ausgrabung, eine mittelalterliche Stadt und die Unterwasserarchäologie.",
+     "2004 ernannte das Europäische Museumsforum das MARQ zum Europäischen Museum des Jahres. Unter den spanischen Preisträgern sind das Guggenheim-Museum in Bilbao und CosmoCaixa in Barcelona. Für ein Provinzmuseum ist das sehr gute Gesellschaft.",
+     "Zu sehen sind iberische Keramik, römische Funde aus dem antiken Lucentum (der Römerstadt am Rand von Alicante) und Säle zur muslimischen Zeit und zum Mittelalter. Oft gibt es große Sonderausstellungen: Ägypten, Pompeji, Schätze aus anderen Museen der Welt.",
+     "Ein Tipp: Wenn es heiß oder bewölkt ist, ist das MARQ ein perfekter Plan für 2 bis 3 Stunden. Die Auffahrt zur Burg Santa Bárbara beginnt fast neben dem Museum.",
+     "Vom Tuk-Tuk aus sieht man den modernen Eingang und die alten Mauern des Krankenhauses: historische und neue Architektur zusammen."
+    ],
+    "questions": [
+     {
+      "q": "Was ist dort am interessantesten?",
+      "a": "Die Säle mit iberischer und römischer Archäologie und Sonderausstellungen von Weltrang."
+     },
+     {
+      "q": "Wie viel Zeit braucht man?",
+      "a": "Für die Dauerausstellung anderthalb bis zwei Stunden, mit einer Sonderausstellung drei."
+     },
+     {
+      "q": "Was bedeutet „Europäisches Museum des Jahres“?",
+      "a": "Das ist ein Preis des Europäischen Museumsforums für innovative Museumsarbeit. Das MARQ bekam ihn 2004."
      }
     ]
    },
@@ -965,6 +1613,66 @@
      }
     ]
    },
+   "es": {
+    "name": "Castillo Santa Bárbara",
+    "title": "Castillo de Santa Bárbara",
+    "short": [
+     "Una fortaleza en lo alto del monte Benacantil, a 166 metros sobre el mar.",
+     "Ofrece la mejor vista de Alicante.",
+     "El castillo debe su nombre al día en que lo tomaron los castellanos: el 4 de diciembre de 1248, fiesta de Santa Bárbara."
+    ],
+    "long": [
+     "En el monte Benacantil vivía gente ya antes de los romanos, pero la fortaleza que vemos la empezaron los musulmanes (siglo IX). El 4 de diciembre de 1248, fiesta de Santa Bárbara, la tomó el infante Alfonso de Castilla, el futuro rey Alfonso X el Sabio. Por eso el castillo lleva el nombre de la santa.",
+     "Con los siglos el castillo se reconstruyó, se reforzó y sufrió asedios. Hoy tiene varios niveles: el superior, con las partes más antiguas, y el medio y el inferior, con baluartes de los siglos XVI al XVIII. Arriba hay miradores desde los que se ve todo: el puerto, la Explanada, la playa del Postiguet y, con tiempo despejado, Tabarca.",
+     "Bajo el castillo, sobre la playa del Postiguet, hay una roca. Si se mira el monte desde la playa, parece el perfil de un hombre. Los alicantinos la llaman la Cara del Moro. Es uno de los símbolos de la ciudad. Hay una leyenda sobre una princesa mora y su amado.",
+     "Cómo subir: el tuk-tuk llega por la carretera hasta la puerta de entrada del castillo y allí da la vuelta. También se puede subir a pie o en el ascensor que sale junto a la playa del Postiguet, por un túnel dentro del monte.",
+     "Un consejo: 10 o 15 minutos bastan para cruzar la puerta, hacer una foto desde el mirador y contemplar la ciudad desde arriba."
+    ],
+    "questions": [
+     {
+      "q": "¿Por qué «Santa Bárbara»?",
+      "a": "Los castellanos tomaron el castillo el 4 de diciembre de 1248, fiesta de Santa Bárbara."
+     },
+     {
+      "q": "¿Dónde está la «Cara del Moro»?",
+      "a": "En la roca del monte, vista desde la playa del Postiguet. Parece el perfil de un hombre."
+     },
+     {
+      "q": "¿Se puede bajar y pasear?",
+      "a": "Sí. La entrada al castillo es gratuita, solo se paga el ascensor."
+     }
+    ]
+   },
+   "de": {
+    "name": "Burg Santa Bárbara",
+    "title": "Castillo de Santa Bárbara",
+    "short": [
+     "Eine Festung auf dem Gipfel des Benacantil, 166 Meter über dem Meer.",
+     "Von hier hat man den schönsten Blick auf Alicante.",
+     "Ihren Namen hat die Burg von dem Tag, an dem die Kastilier sie eroberten: dem 4. Dezember 1248, dem Fest der heiligen Barbara."
+    ],
+    "long": [
+     "Auf dem Benacantil lebten schon vor den Römern Menschen, doch die Festung, die wir sehen, begannen die Muslime (9. Jahrhundert). Am 4. Dezember 1248, dem Fest der heiligen Barbara, eroberte sie der Infant Alfons von Kastilien, der spätere König Alfons X. der Weise. Deshalb trägt die Burg den Namen der Heiligen.",
+     "Im Lauf der Jahrhunderte wurde die Burg umgebaut, verstärkt und belagert. Heute hat sie mehrere Ebenen: die obere mit den ältesten Teilen, die mittlere und die untere mit Bastionen aus dem 16. bis 18. Jahrhundert. Oben gibt es Aussichtsterrassen, von denen man alles sieht: den Hafen, die Explanada, den Strand Postiguet und bei klarem Wetter die Insel Tabarca.",
+     "Unterhalb der Burg, über dem Strand Postiguet, gibt es einen Felsen. Vom Strand aus sieht er aus wie das Profil eines Mannes. In Alicante nennt man ihn Cara del Moro, „Gesicht des Mauren“. Er ist eines der Wahrzeichen der Stadt. Eine Legende erzählt von einer maurischen Prinzessin und ihrem Geliebten.",
+     "So kommt man hinauf: Das Tuk-Tuk fährt auf der Straße bis zum Eingangstor der Burg und wendet dort. Man kann auch zu Fuß gehen oder den Aufzug nehmen, der beim Strand Postiguet durch einen Tunnel im Berg nach oben fährt.",
+     "Ein Tipp: 10 bis 15 Minuten reichen, um durch das Tor zu gehen, von der Aussichtsterrasse ein Foto zu machen und die Stadt von oben zu sehen."
+    ],
+    "questions": [
+     {
+      "q": "Warum „Santa Bárbara“?",
+      "a": "Die Kastilier eroberten die Burg am 4. Dezember 1248, dem Fest der heiligen Barbara."
+     },
+     {
+      "q": "Wo ist das „Gesicht des Mauren“?",
+      "a": "Im Fels des Berges, vom Strand Postiguet aus gesehen. Es sieht aus wie das Profil eines Mannes."
+     },
+     {
+      "q": "Kann man aussteigen und herumlaufen?",
+      "a": "Ja. Der Eintritt in die Burg ist frei, nur der Aufzug kostet etwas."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Castillo de Santa Bárbara — Castle information",
@@ -995,11 +1703,11 @@
     "title": "Plaza de Toros",
     "short": [
      "Арена для кориди середини XIX століття, розрахована на понад 15 тисяч глядачів.",
-     "Коли в 1888 році її розширили, місць стало майже стільки, скільки жило людей у всьому місті.",
+     "Коли в 1888 році її розширили, на трибунах могла сісти більш ніж третина всього міста.",
      "Усередині є музей кориди."
     ],
     "long": [
-     "Першу арену на цьому місці збудували в 1848 році за проєктом архітектора Еміліо Ховера. У 1888 році її перебудував Хосе Гуардіола Піко, і вийшло 15 235 місць. А в самому Аліканте тоді жило близько 19 000 людей! Відкриття нової арени святкували три дні в червні 1888 року. Виступали зірки того часу — «Лагартіхо», «Геррита» і «Лагартіха».",
+     "Першу арену на цьому місці збудували в 1848 році за проєктом архітектора Еміліо Ховера. У 1888 році її перебудував Хосе Гуардіола Піко, і вийшло 15 235 місць. А в усьому Аліканте тоді жило близько 40 000 людей: на трибунах могла сісти більш ніж третина міста. Відкриття нової арени святкували три дні в червні 1888 року. Виступали зірки того часу — «Лагартіхо», «Геррита» і «Лагартіха».",
      "Сьогодні арена вміщує 15 235 глядачів. Вона має три яруси: tendidos знизу, gradas посередині, ложі нагорі. Кориди тут найчастіше проходять у червні, під час свята Хогерас. Але на арені бувають і концерти, і навіть тенісні матчі.",
      "При арені працює Museo Taurino: костюми тореро, плакати, бібліотека приблизно на 700 томів. Для туриста, який хоче зрозуміти, чому корида для Іспанії важлива, але не хоче дивитися саму кориду, — хороший компроміс.",
      "Тема кориди суперечлива: в Іспанії є і прихильники, і дедалі більше противників.",
@@ -1025,11 +1733,11 @@
     "title": "Plaza de Toros (bullring)",
     "short": [
      "A bullfighting arena from the mid-19th century, built for over 15,000 spectators.",
-     "When it was enlarged in 1888, it had almost as many seats as the whole city had inhabitants.",
+     "When it was enlarged in 1888, more than a third of the whole city could take a seat in it.",
      "Inside there is a bullfighting museum."
     ],
     "long": [
-     "The first arena on this site was built in 1848 to a design by the architect Emilio Jover. In 1888 it was rebuilt by José Guardiola Picó, and it came out with 15,235 seats. And in Alicante itself at that time lived about 19,000 people! The opening of the new arena was celebrated for three days in June 1888. The stars of the time performed: “Lagartijo”, “Guerrita” and “Lagartija”.",
+     "The first arena on this site was built in 1848 to a design by the architect Emilio Jover. In 1888 it was rebuilt by José Guardiola Picó, and it came out with 15,235 seats. The whole of Alicante then had about 40,000 inhabitants, so more than a third of the city could take a seat. The opening of the new arena was celebrated for three days in June 1888. The stars of the time performed: “Lagartijo”, “Guerrita” and “Lagartija”.",
      "Today the arena holds 15,235 spectators. It has three tiers: tendidos below, gradas in the middle, boxes at the top. Bullfights are held here mostly in June, during the Hogueras festival. But the arena also hosts concerts and even tennis matches.",
      "The arena has the Museo Taurino: matador costumes, posters, a library of about 700 volumes. For a tourist who wants to understand why bullfighting matters to Spain but does not want to watch a bullfight, it is a good compromise.",
      "The topic of bullfighting is controversial: in Spain there are supporters and a growing number of opponents.",
@@ -1050,6 +1758,66 @@
      }
     ]
    },
+   "es": {
+    "name": "Plaza de Toros",
+    "title": "Plaza de Toros de Alicante",
+    "short": [
+     "Una plaza de toros de mediados del siglo XIX, con sitio para más de 15.000 espectadores.",
+     "Cuando se amplió, en 1888, cabía en ella más de un tercio de toda la ciudad.",
+     "Dentro hay un museo taurino."
+    ],
+    "long": [
+     "La primera plaza en este lugar se construyó en 1848, según el proyecto del arquitecto Emilio Jover. En 1888 la reformó José Guardiola Picó y quedó con 15.235 localidades. En todo Alicante vivían entonces unas 40.000 personas: en las gradas cabía más de un tercio de la ciudad. La nueva plaza se inauguró con tres días de fiesta, en junio de 1888. Torearon las estrellas de la época: «Lagartijo», «Guerrita» y «Lagartija».",
+     "Hoy caben 15.235 espectadores. Tiene tres niveles: tendidos abajo, gradas en medio y palcos arriba. Las corridas se celebran sobre todo en junio, durante las Hogueras. Pero la plaza acoge también conciertos y hasta partidos de tenis.",
+     "En la plaza está el Museo Taurino: trajes de luces, carteles y una biblioteca de unos 700 volúmenes. Para quien quiere entender por qué los toros importan en España, pero no quiere ver una corrida, es una buena solución.",
+     "Los toros son un tema polémico: en España hay partidarios y cada vez más detractores.",
+     "Desde el tuk-tuk se ve el cuerpo redondo de ladrillo, con sus ventanas en arco."
+    ],
+    "questions": [
+     {
+      "q": "¿Todavía hay corridas aquí?",
+      "a": "Sí, sobre todo en junio, por las Hogueras."
+     },
+     {
+      "q": "¿Cuántos espectadores caben?",
+      "a": "15.235."
+     },
+     {
+      "q": "¿Se puede ver por dentro?",
+      "a": "A través del Museo Taurino. El horario está en su web."
+     }
+    ]
+   },
+   "de": {
+    "name": "Die Stierkampfarena",
+    "title": "Plaza de Toros (Stierkampfarena)",
+    "short": [
+     "Eine Stierkampfarena aus der Mitte des 19. Jahrhunderts, gebaut für mehr als 15.000 Zuschauer.",
+     "Als man sie 1888 vergrößerte, hatte darin mehr als ein Drittel der ganzen Stadt Platz.",
+     "Drinnen gibt es ein Stierkampfmuseum."
+    ],
+    "long": [
+     "Die erste Arena an dieser Stelle wurde 1848 nach Plänen des Architekten Emilio Jover gebaut. 1888 baute José Guardiola Picó sie um, und heraus kamen 15.235 Plätze. In ganz Alicante lebten damals rund 40.000 Menschen: Mehr als ein Drittel der Stadt fand auf den Rängen Platz. Die Eröffnung der neuen Arena feierte man im Juni 1888 drei Tage lang. Es traten die Stars der Zeit auf: „Lagartijo“, „Guerrita“ und „Lagartija“.",
+     "Heute fasst die Arena 15.235 Zuschauer. Sie hat drei Ränge: unten die Tendidos, in der Mitte die Gradas, oben die Logen. Stierkämpfe finden vor allem im Juni statt, während der Hogueras. Es gibt hier aber auch Konzerte und sogar Tennisspiele.",
+     "In der Arena ist das Museo Taurino: Kostüme der Matadore, Plakate, eine Bibliothek mit rund 700 Bänden. Wer verstehen will, warum der Stierkampf für Spanien wichtig ist, aber keinen sehen möchte, findet hier einen guten Kompromiss.",
+     "Der Stierkampf ist umstritten: In Spanien gibt es Anhänger und immer mehr Gegner.",
+     "Vom Tuk-Tuk aus sieht man den runden Backsteinbau mit den Bogenfenstern."
+    ],
+    "questions": [
+     {
+      "q": "Gibt es hier noch Stierkämpfe?",
+      "a": "Ja, vor allem im Juni, zur Zeit der Hogueras."
+     },
+     {
+      "q": "Wie viele Zuschauer passen hinein?",
+      "a": "15.235."
+     },
+     {
+      "q": "Kann man sie von innen sehen?",
+      "a": "Über das Museo Taurino. Die Öffnungszeiten stehen auf seiner Website."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Plaza de toros de Alicante",
@@ -1064,8 +1832,12 @@
      "url": "https://portaltaurino.net/enciclopedia/doku.php/plaza_de_alicante"
     },
     {
-     "title": "Звірено: alicante.es",
+     "title": "alicante.es",
      "url": "https://www.alicante.es/sites/default/files/documentos/equipamientos/plaza-toros/historia-plaza-toros.pdf"
+    },
+    {
+     "title": "M. Á. Esteve González: Evolución de la población de Alicante en el siglo XIX (censo de 1887: 40.115)",
+     "url": "https://core.ac.uk/download/32327385.pdf"
     }
    ],
    "reviewed": false,
@@ -1088,14 +1860,14 @@
     "name": "Школа Сан-Антоніо",
     "title": "Colegio San Antonio de Padua (францисканська школа)",
     "short": [
-     "Католицька школа ордену францисканців, відкрита в 1926 році, — у 2026-му їй виповнюється 100 років.",
+     "Католицька школа ордену францисканців, відкрита в 1926 році, — у 2026-му їй виповнилося 100 років.",
      "Поруч стоїть її «сестра» — парафіяльна церква Sant Antoni de Pàdua з блакитним куполом."
     ],
     "long": [
      "Школа стоїть на Plaza de San Antonio, 1. Її історія починається в 1919 році, коли в Аліканте повернулися францисканці з провінції Картахени. Спершу вони жили в кварталі Лас-Каролінас: проповідували, доглядали хворих, навчали. 4 липня 1926 року брати відкрили новий монастир у кварталі, який тоді називали Les Oliveretes («оливкові гайочки»), і присвятили його святому Антонію Падуанському.",
      "Головним завданням монастиря була школа. Вона мала дати дітям християнську освіту як альтернативу світським «Escuelas Modelo» — зразковим школам міста, де релігію не викладали.",
      "Далі — важкі роки. У 1931 і 1936 роках будівлі францисканців згоріли під час антиклерикальних заворушень. Після громадянської війни брати повернулися. Поруч зі школою в 1941–1949 роках вони звели церкву San Antonio de Padua, яка в 1969 році стала парафією. На Страсний тиждень із неї виходять процесії братства Ecce Homo.",
-     "Сьогодні це «concertada» — приватна школа з державним фінансуванням, від садочка до середньої школи. Вона входить до мережі з 15 шкіл францисканської провінції Непорочного Зачаття. У 2026 році школа святкує 100 років.",
+     "Сьогодні це «concertada» — приватна школа з державним фінансуванням, від садочка до середньої школи. Вона входить до мережі з 15 шкіл францисканської провінції Непорочного Зачаття. У 2026 році школа відсвяткувала 100 років.",
      "Цікавий факт — гра слів. Святого Франциска Ассизького при хрещенні назвали Джованні. «Francesco», тобто «французик», — це прізвисько, яке дав йому батько-купець, закоханий у Францію. Тож «францисканці» за звучанням трохи «французи», хоча орден італійський, а ця школа — іспанська.",
      "З тук-тука видно шкільну будівлю й поруч блакитний кахельний купол церкви. Якщо їдете в годину, коли закінчуються уроки, пригальмуйте: навколо багато дітей."
     ],
@@ -1106,7 +1878,7 @@
      },
      {
       "q": "Скільки років школі?",
-      "a": "Її відкрили в 1926 році, тож у 2026-му їй 100 років."
+      "a": "Її відкрили в 1926 році, тож у 2026-му їй виповнилося 100 років."
      },
      {
       "q": "А що за церква поруч?",
@@ -1118,14 +1890,14 @@
     "name": "San Antonio School",
     "title": "Colegio San Antonio de Padua (Franciscan school)",
     "short": [
-     "A Catholic school of the Franciscan order, opened in 1926; in 2026 it turns 100.",
+     "A Catholic school of the Franciscan order, opened in 1926; in 2026 it turned 100.",
      "Next to it stands its “sister”, the parish church of Sant Antoni de Pàdua with its blue dome."
     ],
     "long": [
      "The school stands at Plaza de San Antonio, 1. Its history begins in 1919, when the Franciscans returned to Alicante from the province of Cartagena. At first they lived in the Las Carolinas district: they preached, cared for the sick and taught. On 4 July 1926 the friars opened a new monastery in the district then called Les Oliveretes (“the little olive groves”) and dedicated it to Saint Anthony of Padua.",
      "The monastery's main task was the school. It was meant to give children a Christian education as an alternative to the secular “Escuelas Modelo”, the city's model schools, where religion was not taught.",
      "Then came hard years. In 1931 and 1936 the Franciscans' buildings burned down during anticlerical riots. After the Civil War the friars returned. Next to the school, in 1941–1949, they built the church of San Antonio de Padua, which became a parish in 1969. During Holy Week the processions of the Ecce Homo brotherhood set out from it.",
-     "Today it is a “concertada”, a private school with state funding, from nursery to secondary school. It belongs to a network of 15 schools of the Franciscan province of the Immaculate Conception. In 2026 the school celebrates 100 years.",
+     "Today it is a “concertada”, a private school with state funding, from nursery to secondary school. It belongs to a network of 15 schools of the Franciscan province of the Immaculate Conception. In 2026 the school celebrated its first 100 years.",
      "An interesting fact is a play on words. Saint Francis of Assisi was christened Giovanni. “Francesco”, that is “the Frenchman”, was a nickname given to him by his merchant father, who was in love with France. So the “Franciscans” sound a little “French”, although the order is Italian and this school is Spanish.",
      "From the tuk-tuk you can see the school building and, next to it, the blue tiled dome of the church. If you drive by when lessons end, slow down: there are many children around."
     ],
@@ -1136,11 +1908,71 @@
      },
      {
       "q": "How old is the school?",
-      "a": "It opened in 1926, so in 2026 it is 100 years old."
+      "a": "It opened in 1926, so in 2026 it turned 100."
      },
      {
       "q": "And what is the church next door?",
       "a": "The parish of Sant Antoni de Pàdua, run by the same Franciscans, built in 1941–1949. You can recognise it by its blue dome."
+     }
+    ]
+   },
+   "es": {
+    "name": "Colegio San Antonio",
+    "title": "Colegio San Antonio de Padua (franciscanos)",
+    "short": [
+     "Un colegio católico de los franciscanos, abierto en 1926: en 2026 cumplió 100 años.",
+     "Al lado está su «hermana», la iglesia parroquial de Sant Antoni de Pàdua, con su cúpula azul."
+    ],
+    "long": [
+     "El colegio está en la plaza de San Antonio, 1. Su historia empieza en 1919, cuando los franciscanos de la provincia de Cartagena volvieron a Alicante. Al principio vivieron en el barrio de Las Carolinas: predicaban, atendían a los enfermos y enseñaban. El 4 de julio de 1926 los frailes inauguraron un convento nuevo en el barrio que entonces se llamaba Les Oliveretes («los olivares pequeños») y lo dedicaron a San Antonio de Padua.",
+     "La gran tarea del convento era el colegio. Debía dar a los niños una educación cristiana como alternativa a las «Escuelas Modelo» de la ciudad, laicas, donde no se enseñaba religión.",
+     "Después llegaron años duros. En 1931 y 1936 los edificios de los franciscanos ardieron en disturbios anticlericales. Tras la Guerra Civil los frailes volvieron. Junto al colegio levantaron, entre 1941 y 1949, la iglesia de San Antonio de Padua, que es parroquia desde 1969. En Semana Santa salen de ella las procesiones de la hermandad del Ecce Homo.",
+     "Hoy es un colegio concertado, privado pero con fondos públicos, desde infantil hasta secundaria. Pertenece a una red de 15 colegios de la provincia franciscana de la Inmaculada Concepción. En 2026 celebró sus 100 años.",
+     "Una curiosidad con juego de palabras. A San Francisco de Asís lo bautizaron como Giovanni. «Francesco», es decir, «el francés», fue el apodo que le puso su padre, un comerciante enamorado de Francia. Así que los «franciscanos» suenan un poco a «franceses», aunque la orden es italiana y este colegio, español.",
+     "Desde el tuk-tuk se ven el colegio y, al lado, la cúpula de azulejos azules de la iglesia. A la salida de clase hay que pasar despacio: hay muchos niños."
+    ],
+    "questions": [
+     {
+      "q": "¿Quién fundó el colegio?",
+      "a": "Los franciscanos de la provincia de Cartagena. El convento y el colegio abrieron en 1926."
+     },
+     {
+      "q": "¿Cuántos años tiene el colegio?",
+      "a": "Abrió en 1926, así que en 2026 cumplió 100."
+     },
+     {
+      "q": "¿Y la iglesia de al lado?",
+      "a": "Es la parroquia de Sant Antoni de Pàdua, de los mismos franciscanos, construida entre 1941 y 1949. Se la reconoce por su cúpula azul."
+     }
+    ]
+   },
+   "de": {
+    "name": "Schule San Antonio",
+    "title": "Colegio San Antonio de Padua (Franziskanerschule)",
+    "short": [
+     "Eine katholische Schule des Franziskanerordens, eröffnet 1926: 2026 wurde sie 100 Jahre alt.",
+     "Daneben steht ihre „Schwester“, die Pfarrkirche Sant Antoni de Pàdua mit der blauen Kuppel."
+    ],
+    "long": [
+     "Die Schule steht an der Plaza de San Antonio 1. Ihre Geschichte beginnt 1919, als die Franziskaner der Ordensprovinz Cartagena nach Alicante zurückkehrten. Zunächst lebten sie im Viertel Las Carolinas: Sie predigten, pflegten Kranke und unterrichteten. Am 4. Juli 1926 eröffneten die Brüder ein neues Kloster in dem Viertel, das damals Les Oliveretes hieß („die kleinen Olivenhaine“), und weihten es dem heiligen Antonius von Padua.",
+     "Die wichtigste Aufgabe des Klosters war die Schule. Sie sollte den Kindern eine christliche Erziehung geben, als Alternative zu den weltlichen „Escuelas Modelo“, den städtischen Musterschulen, in denen es keinen Religionsunterricht gab.",
+     "Dann kamen schwere Jahre. 1931 und 1936 brannten die Gebäude der Franziskaner bei antiklerikalen Unruhen. Nach dem Bürgerkrieg kehrten die Brüder zurück. Neben der Schule bauten sie von 1941 bis 1949 die Kirche San Antonio de Padua, seit 1969 Pfarrkirche. In der Karwoche beginnen hier die Prozessionen der Bruderschaft Ecce Homo.",
+     "Heute ist sie eine „concertada“, eine Privatschule mit staatlicher Förderung, vom Kindergarten bis zur Sekundarstufe. Sie gehört zu einem Netz von 15 Schulen der Franziskanerprovinz der Unbefleckten Empfängnis. 2026 feierte die Schule ihr hundertjähriges Bestehen.",
+     "Eine Kuriosität mit Wortspiel: Der heilige Franz von Assisi wurde auf den Namen Giovanni getauft. „Francesco“, also „der Franzose“, nannte ihn sein Vater, ein Kaufmann, der Frankreich liebte. So klingen die „Franziskaner“ ein wenig „französisch“, obwohl der Orden italienisch ist und diese Schule spanisch.",
+     "Vom Tuk-Tuk aus sieht man das Schulgebäude und daneben die blau gekachelte Kuppel der Kirche. Nach Schulschluss bitte langsam fahren: Dann sind viele Kinder unterwegs."
+    ],
+    "questions": [
+     {
+      "q": "Wer hat die Schule gegründet?",
+      "a": "Die Franziskaner der Ordensprovinz Cartagena. Kloster und Schule wurden 1926 eröffnet."
+     },
+     {
+      "q": "Wie alt ist die Schule?",
+      "a": "Sie wurde 1926 eröffnet, 2026 wurde sie also 100."
+     },
+     {
+      "q": "Und was ist die Kirche daneben?",
+      "a": "Die Pfarrkirche Sant Antoni de Pàdua derselben Franziskaner, gebaut von 1941 bis 1949. Man erkennt sie an der blauen Kuppel."
      }
     ]
    },
@@ -1233,6 +2065,66 @@
      }
     ]
    },
+   "es": {
+    "name": "Castillo de San Fernando",
+    "title": "Castillo de San Fernando",
+    "short": [
+     "Es «el castillo que nunca luchó».",
+     "Se construyó entre 1809 y 1812 contra el ejército de Napoleón.",
+     "Los franceses nunca llegaron a asaltarlo, así que la fortaleza no vivió ninguna batalla.",
+     "Hoy es un parque con vistas a la ciudad."
+    ],
+    "long": [
+     "Año 1808. Napoleón ocupa España y empieza la Guerra de la Independencia. Alicante teme un desembarco francés o un ataque por la parte de San Blas. En el monte Tossal se decide levantar una nueva fortaleza que cubra la ciudad por el oeste. El proyecto estuvo listo en 1809 y las obras terminaron en 1812. Las dirigió el ingeniero Pablo Ordovás y Sastre y, según se cuenta, trabajó en ellas casi toda la población.",
+     "Y este es el final: los franceses nunca tomaron Alicante. En enero de 1812 el general Montbrun bombardeó la ciudad desde el alto de los Capuchinos, pero no la asaltó. El castillo de San Fernando no participó en ninguna batalla. También estaba previsto que sirviera de prisión para los franceses capturados.",
+     "La fortaleza recibió su nombre en honor del rey Fernando VII. Hoy el Tossal es un parque con los muros de la fortaleza y miradores. Enfrente se ve el castillo de Santa Bárbara. Dos castillos que se miran por encima de toda la ciudad.",
+     "Los muros están en lo alto del monte. Desde allí se ve todo el panorama: Santa Bárbara, el puerto y el mar."
+    ],
+    "questions": [
+     {
+      "q": "¿Por qué «nunca luchó»?",
+      "a": "Los franceses nunca asaltaron Alicante, así que la fortaleza no participó en ninguna batalla."
+     },
+     {
+      "q": "¿Por qué hay dos castillos en la ciudad?",
+      "a": "Santa Bárbara es medieval y está sobre el mar. San Fernando se construyó entre 1809 y 1812 para cubrir la ciudad por el oeste."
+     },
+     {
+      "q": "¿Se puede subir?",
+      "a": "Sí, el Tossal es un parque con miradores."
+     }
+    ]
+   },
+   "de": {
+    "name": "Burg San Fernando",
+    "title": "Castillo de San Fernando",
+    "short": [
+     "Das ist „die Burg, die nie gekämpft hat“.",
+     "Sie wurde von 1809 bis 1812 gegen Napoleons Armee gebaut.",
+     "Die Franzosen haben sie nie gestürmt, und so hat die Festung keine einzige Schlacht erlebt.",
+     "Heute ist hier ein Park mit Blick über die Stadt."
+    ],
+    "long": [
+     "Das Jahr 1808. Napoleon besetzt Spanien, und der Unabhängigkeitskrieg beginnt. Alicante fürchtet eine Landung der Franzosen vom Meer her oder einen Angriff aus Richtung San Blas. Auf dem Hügel Tossal soll eine neue Festung die Stadt nach Westen sichern. 1809 war der Plan fertig, 1812 der Bau. Geleitet hat ihn der Ingenieur Pablo Ordovás y Sastre, und es heißt, fast die ganze Stadt habe mitgearbeitet.",
+     "Und so ging es aus: Die Franzosen haben Alicante nie eingenommen. Im Januar 1812 beschoss General Montbrun die Stadt vom Alto de los Capuchinos aus, stürmte sie aber nicht. Die Burg San Fernando nahm an keiner Schlacht teil. Sie sollte auch als Gefängnis für französische Kriegsgefangene dienen.",
+     "Benannt wurde die Festung nach König Ferdinand VII. Heute ist der Tossal ein Park mit den Festungsmauern und Aussichtsterrassen. Gegenüber sieht man die Burg Santa Bárbara. Zwei Burgen, die sich über die ganze Stadt hinweg anschauen.",
+     "Die Mauern stehen oben auf dem Hügel. Von dort hat man das ganze Panorama: Santa Bárbara, den Hafen und das Meer."
+    ],
+    "questions": [
+     {
+      "q": "Warum „nie gekämpft“?",
+      "a": "Die Franzosen haben Alicante nie gestürmt, also nahm die Festung an keiner Schlacht teil."
+     },
+     {
+      "q": "Warum hat die Stadt zwei Burgen?",
+      "a": "Santa Bárbara ist mittelalterlich und liegt über dem Meer. San Fernando wurde 1809 bis 1812 gebaut, um die Stadt nach Westen zu sichern."
+     },
+     {
+      "q": "Kann man hinauf?",
+      "a": "Ja, der Tossal ist ein Park mit Aussichtsterrassen."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Castillo de San Fernando (Alicante)",
@@ -1251,7 +2143,7 @@
      "url": "http://www.alicantevivo.org/2007/09/castillo-de-san-fernando-el-olvidado.html"
     },
     {
-     "title": "Звірено: alicanteplaza.es",
+     "title": "alicanteplaza.es",
      "url": "https://alicanteplaza.es/alicanteplaza/que-castillo-de-alicante-nacio-para-la-guerra-pero-sirvio-para-la-paz"
     }
    ],
@@ -1270,10 +2162,10 @@
      "Під час чемпіонату світу 1982 року тут грала Аргентина з юним Марадоною, а також відбувся матч за третє місце: Польща — Франція."
     ],
     "long": [
-     "Стадіон відкрили в 1974 році й назвали на честь тодішнього президента «Еркулеса» Хосе Ріко Переса. «Еркулес» — клуб із назвою античного героя. Місцеві вболівальники дуже віддані йому, хоча в останні роки команда здебільшого грає в нижчих лігах.",
-     "Найзоряніші дні стадіону — чемпіонат світу 1982 року в Іспанії. Тут зіграли два матчі групового етапу за участі Аргентини, Угорщини й Сальвадору. Тобто на цьому полі виходив молодий Дієго Марадона. А 10 липня 1982 року тут пройшов матч за третє місце: Польща перемогла Францію 3:2.",
-     "Стадіон вміщує близько 30 тисяч глядачів. Неподалік проходить нова «культурна» зона міста — Paseo de Campoamor і ADDA, наступна точка.",
-     "З тук-тука видно чашу стадіону. Для любителів футболу можна порадити: у день матчу атмосфера навколо дуже гучна, з біло-блакитними шарфами «Еркулеса»."
+     "Стадіон відкрили 3 серпня 1974 року товариським матчем із «Барселоною». Назвали його на честь тодішнього президента «Еркулеса», будівельника Хосе Ріко Переса, який і дав на нього гроші. «Еркулес» — клуб із назвою античного героя. Місцеві вболівальники дуже віддані йому, хоча в останні роки команда здебільшого грає в нижчих лігах.",
+     "Найзоряніші дні стадіону — чемпіонат світу 1982 року в Іспанії. 18 червня Аргентина перемогла тут Угорщину 4:1, і молодий Дієго Марадона забив свої перші два голи на чемпіонатах світу. За п’ять днів Аргентина здолала Сальвадор, а 10 липня в матчі за третє місце Польща перемогла Францію 3:2.",
+     "Тепер на трибунах близько 25 тисяч місць. Неподалік нова «культурна» частина міста: Paseo de Campoamor і концертний зал ADDA.",
+     "З тук-тука видно чашу стадіону. У день матчу довкола дуже гучно, і всюди біло-сині шарфи «Еркулеса»."
     ],
     "questions": [
      {
@@ -1297,7 +2189,82 @@
      "The home ground of Hércules CF since 1974.",
      "During the 1982 World Cup, Argentina with a young Maradona played here, and so did the third-place match: Poland v France."
     ],
-    "long": []
+    "long": [
+     "The stadium opened on 3 August 1974 with a friendly match against Barcelona. It is named after the president of Hércules at the time, the builder José Rico Pérez, who paid for it. The club carries the name of the hero of antiquity. Its fans are very loyal, although in recent years the team has mostly played in the lower divisions.",
+     "The stadium's greatest days were the 1982 World Cup in Spain. On 18 June Argentina beat Hungary 4–1 here, and the young Diego Maradona scored the first two World Cup goals of his life. Five days later Argentina beat El Salvador, and on 10 July Poland won the third-place match against France 3–2.",
+     "Today the stands have about 25,000 seats. Not far away is the new “cultural” part of the city: Paseo de Campoamor and the ADDA concert hall.",
+     "From the tuk-tuk you can see the bowl of the stadium. On match days it is very loud around here, with the blue-and-white scarves of Hércules everywhere."
+    ],
+    "questions": [
+     {
+      "q": "Which club plays here?",
+      "a": "Hércules CF, the club of Alicante."
+     },
+     {
+      "q": "Were World Cup matches played here?",
+      "a": "Yes, in 1982: Argentina's matches and the match for third place, Poland v France (3–2)."
+     },
+     {
+      "q": "Can you go to a match?",
+      "a": "Tickets are sold on the club's website and at the stadium box office."
+     }
+    ]
+   },
+   "es": {
+    "name": "Estadio Rico Pérez",
+    "title": "Estadio José Rico Pérez (fútbol)",
+    "short": [
+     "La casa del Hércules CF desde 1974.",
+     "En el Mundial de 1982 jugó aquí la Argentina de un joven Maradona, y también se disputó el partido por el tercer puesto: Polonia contra Francia."
+    ],
+    "long": [
+     "El estadio se inauguró el 3 de agosto de 1974 con un amistoso contra el Barcelona. Lleva el nombre del entonces presidente del Hércules, el constructor José Rico Pérez, que lo financió. El club toma el suyo del héroe de la Antigüedad. Su afición es muy fiel, aunque en los últimos años el equipo ha jugado sobre todo en categorías inferiores.",
+     "Sus días más grandes fueron los del Mundial de 1982. El 18 de junio Argentina ganó aquí a Hungría por 4-1, y el joven Diego Maradona marcó los dos primeros goles de su vida en un Mundial. Cinco días después Argentina venció a El Salvador, y el 10 de julio Polonia ganó a Francia por 3-2 en el partido por el tercer puesto.",
+     "Hoy las gradas tienen unas 25.000 localidades. Cerca está la nueva zona «cultural» de la ciudad: el paseo de Campoamor y el auditorio ADDA.",
+     "Desde el tuk-tuk se ve el graderío del estadio. Los días de partido hay mucho ruido por aquí y bufandas blanquiazules del Hércules por todas partes."
+    ],
+    "questions": [
+     {
+      "q": "¿Qué club juega aquí?",
+      "a": "El Hércules CF, el club de Alicante."
+     },
+     {
+      "q": "¿Se jugaron aquí partidos de un Mundial?",
+      "a": "Sí, en 1982: los de Argentina y el del tercer puesto, Polonia-Francia (3-2)."
+     },
+     {
+      "q": "¿Se puede ir a un partido?",
+      "a": "Las entradas se venden en la web del club y en las taquillas del estadio."
+     }
+    ]
+   },
+   "de": {
+    "name": "Stadion Rico Pérez",
+    "title": "Fußballstadion José Rico Pérez",
+    "short": [
+     "Die Heimat des Hércules CF seit 1974.",
+     "Bei der Weltmeisterschaft 1982 spielte hier Argentinien mit dem jungen Maradona, und hier fand auch das Spiel um Platz drei statt: Polen gegen Frankreich."
+    ],
+    "long": [
+     "Eröffnet wurde das Stadion am 3. August 1974 mit einem Freundschaftsspiel gegen Barcelona. Benannt ist es nach dem damaligen Präsidenten des Vereins Hércules, dem Bauunternehmer José Rico Pérez, der es bezahlte. Der Klub trägt den Namen des antiken Helden. Seine Fans sind sehr treu, obwohl die Mannschaft in den letzten Jahren meist in unteren Ligen spielte.",
+     "Seine größten Tage hatte das Stadion bei der Weltmeisterschaft 1982. Am 18. Juni schlug Argentinien hier Ungarn 4:1, und der junge Diego Maradona schoss die ersten beiden WM-Tore seines Lebens. Fünf Tage später gewann Argentinien gegen El Salvador, und am 10. Juli siegte Polen im Spiel um Platz drei 3:2 gegen Frankreich.",
+     "Heute haben die Tribünen rund 25.000 Plätze. In der Nähe liegt der neue „Kulturbezirk“ der Stadt: der Paseo de Campoamor und das Konzerthaus ADDA.",
+     "Vom Tuk-Tuk aus sieht man das Rund des Stadions. An Spieltagen ist es hier sehr laut, und überall leuchten die blau-weißen Schals des Hércules."
+    ],
+    "questions": [
+     {
+      "q": "Welcher Verein spielt hier?",
+      "a": "Hércules CF, der Klub aus Alicante."
+     },
+     {
+      "q": "Gab es hier WM-Spiele?",
+      "a": "Ja, 1982: die Spiele Argentiniens und das Spiel um Platz drei, Polen gegen Frankreich (3:2)."
+     },
+     {
+      "q": "Kann man ein Spiel besuchen?",
+      "a": "Karten gibt es auf der Website des Vereins und an den Stadionkassen."
+     }
+    ]
    },
    "sources": [
     {
@@ -1311,6 +2278,10 @@
     {
      "title": "España Estadios — España 82, Alicante",
      "url": "https://espanaestadios.com/2021/07/26/espana-82-alicante-estadio-jose-rico-perez/"
+    },
+    {
+     "title": "Alicante Plaza: El Mundial de Alicante-Elche (primer gol de Maradona en un Mundial)",
+     "url": "https://alicanteplaza.es/el-mundial-de-alicante-elche"
     }
    ],
    "reviewed": false
@@ -1331,7 +2302,7 @@
     "long": [
      "ADDA — «Auditorio de la Diputación de Alicante», концертний зал провінційної ради. Його спроєктував аліканський архітектор Хуан Антоніо Гарсія Солера. Відкрили зал у 2011 році. Це велика будівля: близько 28 000 м² площі й 29 метрів заввишки.",
      "На відміну від старого центру з бароко й модерном, ADDA — чиста сучасна архітектура: прості об'єми, біле світло, скло. Усередині — великий симфонічний зал, камерний зал і репетиційні приміщення. Тут базується оркестр ADDA Simfònica, а в програмі — класика, джаз, фламенко, дитячі концерти.",
-     "Цікаво, як місто «переїздить» на захід: поруч з'являються сучасні культурні й спортивні простори. Якщо вам цікавий зовсім інший Аліканте — не туристичний, а той, де живуть місцеві, — то вечір в ADDA дасть саме це.",
+     "Цікаво, як місто росте: поруч з'являються сучасні культурні й спортивні простори. Якщо вам цікавий зовсім інший Аліканте — не туристичний, а той, де живуть місцеві, — то вечір в ADDA дасть саме це.",
      "З тук-тука видно білий фасад і майдан перед входом. Найкрасивіше він виглядає ввечері, з підсвіткою."
     ],
     "questions": [
@@ -1360,7 +2331,7 @@
     "long": [
      "ADDA is the “Auditorio de la Diputación de Alicante”, the concert hall of the provincial council. It was designed by the Alicante architect Juan Antonio García Solera. The hall opened in 2011. It is a large building: about 28,000 m² of floor area and 29 metres high.",
      "Unlike the old centre with its Baroque and Art Nouveau, ADDA is pure modern architecture: simple volumes, white light, glass. Inside there is a large symphony hall, a chamber hall and rehearsal rooms. The ADDA Simfònica orchestra is based here, and the programme includes classical music, jazz, flamenco and children's concerts.",
-     "It is interesting how the city is “moving” west: modern cultural and sports spaces are appearing nearby. If you are interested in a completely different Alicante, not the tourist one but the one where the locals live, an evening at ADDA gives you exactly that.",
+     "It is interesting how the city is growing: modern cultural and sports spaces are appearing nearby. If you are interested in a completely different Alicante, not the tourist one but the one where the locals live, an evening at ADDA gives you exactly that.",
      "From the tuk-tuk you can see the white facade and the square in front of the entrance. It looks most beautiful in the evening, lit up."
     ],
     "questions": [
@@ -1375,6 +2346,64 @@
      {
       "q": "How do you buy tickets?",
       "a": "On the ADDA website or at the box office."
+     }
+    ]
+   },
+   "es": {
+    "name": "Auditorio ADDA",
+    "title": "ADDA, Auditorio de la Diputación de Alicante",
+    "short": [
+     "El moderno auditorio de la provincia de Alicante, inaugurado en 2011.",
+     "Un edificio blanco de líneas limpias y sobrias, nada que ver con el recargado centro antiguo.",
+     "Aquí toca la orquesta sinfónica y se celebran grandes conciertos."
+    ],
+    "long": [
+     "ADDA significa Auditorio de la Diputación de Alicante. Lo proyectó el arquitecto alicantino Juan Antonio García Solera y se inauguró en 2011. Es un edificio grande: unos 28.000 m² de superficie y 29 metros de altura.",
+     "A diferencia del centro antiguo, con su barroco y su modernismo, el ADDA es pura arquitectura moderna: volúmenes sencillos, luz blanca, cristal. Dentro hay una gran sala sinfónica, una sala de cámara y salas de ensayo. Aquí tiene su sede la orquesta ADDA Simfònica, y en el programa hay música clásica, jazz, flamenco y conciertos para niños.",
+     "Es interesante ver cómo crece la ciudad: cerca van apareciendo espacios modernos para la cultura y el deporte. A quien le interese otro Alicante, no el turístico, sino el de quienes viven aquí, una velada en el ADDA se lo enseña.",
+     "Desde el tuk-tuk se ven la fachada blanca y la plaza de la entrada. Está más bonito por la noche, iluminado."
+    ],
+    "questions": [
+     {
+      "q": "¿Qué hay aquí?",
+      "a": "Conciertos de música clásica, jazz, flamenco y grandes giras."
+     },
+     {
+      "q": "¿Cuándo se construyó?",
+      "a": "Se inauguró en 2011."
+     },
+     {
+      "q": "¿Cómo se compran las entradas?",
+      "a": "En la web del ADDA o en la taquilla."
+     }
+    ]
+   },
+   "de": {
+    "name": "Konzerthaus ADDA",
+    "title": "ADDA (Auditorio de la Diputación de Alicante)",
+    "short": [
+     "Das moderne Konzerthaus der Provinz Alicante, eröffnet 2011.",
+     "Ein weißer Bau mit klaren, strengen Linien, ganz anders als das prunkvolle alte Zentrum.",
+     "Hier spielt das Sinfonieorchester, und hier finden große Konzerte statt."
+    ],
+    "long": [
+     "ADDA steht für „Auditorio de la Diputación de Alicante“, das Konzerthaus der Provinzverwaltung. Entworfen hat es der Architekt Juan Antonio García Solera aus Alicante. Eröffnet wurde es 2011. Es ist ein großes Gebäude: rund 28.000 m² Fläche und 29 Meter hoch.",
+     "Anders als das alte Zentrum mit Barock und Jugendstil ist das ADDA reine moderne Architektur: einfache Formen, weißes Licht, Glas. Innen gibt es einen großen Sinfoniesaal, einen Kammermusiksaal und Proberäume. Hier ist das Orchester ADDA Simfònica zu Hause, und auf dem Programm stehen Klassik, Jazz, Flamenco und Kinderkonzerte.",
+     "Spannend ist, wie die Stadt wächst: In der Nähe entstehen moderne Orte für Kultur und Sport. Wer ein ganz anderes Alicante sucht, nicht das touristische, sondern das der Einheimischen, findet es an einem Abend im ADDA.",
+     "Vom Tuk-Tuk aus sieht man die weiße Fassade und den Platz vor dem Eingang. Am schönsten ist es abends, wenn alles beleuchtet ist."
+    ],
+    "questions": [
+     {
+      "q": "Was findet hier statt?",
+      "a": "Klassische Konzerte, Jazz, Flamenco und große Gastspiele."
+     },
+     {
+      "q": "Wann wurde das Gebäude gebaut?",
+      "a": "Eröffnet wurde es 2011."
+     },
+     {
+      "q": "Wie bekommt man Karten?",
+      "a": "Auf der Website des ADDA oder an der Kasse."
      }
     ]
    },
@@ -1410,7 +2439,7 @@
     "long": [
      "Ринок спроєктував архітектор Франсіско Фахардо Гуардіола (проєкт 1915 року), а завершив Хуан Відаль Рамос. Перший камінь заклали ще в 1911 році, а відкрили ринок у листопаді 1922-го. Той самий Відаль, що звів Casa Carbonell і будівлю ощадної каси на San Fernando. Ринок стоїть там, де колись проходили міські мури. Роздивіться купол, вітражі й декор фасаду: так виглядав модерн у 1920-х.",
      "Вранці 25 травня 1938 року, під час громадянської війни, над Аліканте з'явилися італійські бомбардувальники Savoia-Marchetti SM.79. Вони воювали на боці франкістів. Скинули близько 90 бомб; частина влучила в ринок, повний людей. Загинули сотні мешканців. Ринок відновили, зберігши більшість декору. На площі поруч — меморіал жертвам.",
-     "Сьогодні ринок — улюблене місце місцевих і рай для гурманів. Нижній поверх — риба й морепродукти, верхній — м'ясо, хамон, сири, фрукти. Порада туристам: приходьте до обіду, після 14:00 багато ятки зачиняються.",
+     "Сьогодні ринок — улюблене місце місцевих і рай для гурманів. Нижній поверх — риба й морепродукти, верхній — м'ясо, хамон, сири, фрукти. Порада туристам: приходьте до обіду, після 14:00 багато яток зачиняються.",
      "Роздивіться фасад і годинник над входом."
     ],
     "questions": [
@@ -1457,6 +2486,64 @@
      }
     ]
    },
+   "es": {
+    "name": "Mercado Central",
+    "title": "Mercado Central de Alicante",
+    "short": [
+     "El Mercado Central de Alicante, abierto en 1922, de estilo modernista.",
+     "Aquí se venden pescado fresco, jamón, fruta y especias.",
+     "Junto a la entrada, una placa recuerda a las víctimas del bombardeo de 1938, una de las páginas más terribles de la historia de la ciudad."
+    ],
+    "long": [
+     "El mercado lo proyectó el arquitecto Francisco Fajardo Guardiola (el proyecto es de 1915) y lo terminó Juan Vidal Ramos, el mismo que levantó la Casa Carbonell y la Caja de Ahorros de la calle San Fernando. La primera piedra se puso ya en 1911, y el mercado abrió en noviembre de 1922. Está donde antes pasaban las murallas. La cúpula, las vidrieras y los adornos de la fachada muestran cómo era el modernismo en los años veinte.",
+     "La mañana del 25 de mayo de 1938, en plena Guerra Civil, aparecieron sobre Alicante bombarderos italianos Savoia-Marchetti SM.79, que luchaban en el bando de Franco. Lanzaron unas 90 bombas; algunas cayeron en el mercado, lleno de gente. Murieron cientos de vecinos. El mercado se restauró y conservó la mayor parte de su decoración. En la plaza de al lado hay un monumento a las víctimas.",
+     "Hoy el mercado es uno de los lugares favoritos de los alicantinos y un paraíso para quien disfruta comiendo. En la planta baja hay pescado y marisco; en la de arriba, carne, jamón, queso y fruta. Un consejo: mejor venir por la mañana, porque a partir de las 14:00 muchos puestos cierran.",
+     "Merece una mirada la fachada, con el reloj sobre la entrada."
+    ],
+    "questions": [
+     {
+      "q": "¿Cuándo abre el mercado?",
+      "a": "Normalmente por la mañana, hasta la hora de comer; los domingos cierra."
+     },
+     {
+      "q": "¿Qué hay que probar?",
+      "a": "Jamón, aceitunas de la tierra, pescado fresco y turrón de Jijona."
+     },
+     {
+      "q": "¿Qué pasó en 1938?",
+      "a": "La aviación italiana, aliada de Franco, bombardeó el mercado por la mañana, cuando estaba lleno de gente. Murieron cientos de personas."
+     }
+    ]
+   },
+   "de": {
+    "name": "Zentralmarkt",
+    "title": "Mercado Central (Markthalle)",
+    "short": [
+     "Der Zentralmarkt von Alicante, 1922 im Jugendstil eröffnet.",
+     "Hier gibt es frischen Fisch, Jamón, Obst und Gewürze.",
+     "Am Eingang erinnert eine Gedenktafel an die Opfer der Bombardierung von 1938, eines der schlimmsten Kapitel der Stadtgeschichte."
+    ],
+    "long": [
+     "Entworfen hat den Markt der Architekt Francisco Fajardo Guardiola (der Plan ist von 1915), vollendet hat ihn Juan Vidal Ramos, derselbe, der die Casa Carbonell und die Sparkasse in der Calle San Fernando baute. Der Grundstein wurde schon 1911 gelegt, eröffnet wurde der Markt im November 1922. Er steht dort, wo einst die Stadtmauer verlief. Kuppel, Buntglasfenster und Fassadenschmuck zeigen, wie der Jugendstil in den 1920er-Jahren aussah.",
+     "Am Morgen des 25. Mai 1938, mitten im Bürgerkrieg, tauchten über Alicante italienische Bomber vom Typ Savoia-Marchetti SM.79 auf, die auf Francos Seite kämpften. Sie warfen rund 90 Bomben ab; einige trafen den Markt, der voller Menschen war. Hunderte Einwohner kamen ums Leben. Der Markt wurde wiederhergestellt und behielt den größten Teil seines Schmucks. Auf dem Platz daneben steht ein Denkmal für die Opfer.",
+     "Heute ist der Markt ein Lieblingsort der Einheimischen und ein Paradies für Feinschmecker. Im Erdgeschoss gibt es Fisch und Meeresfrüchte, oben Fleisch, Jamón, Käse und Obst. Ein Tipp: am besten vormittags kommen, nach 14 Uhr schließen viele Stände.",
+     "Einen Blick wert ist die Fassade mit der Uhr über dem Eingang."
+    ],
+    "questions": [
+     {
+      "q": "Wann ist der Markt offen?",
+      "a": "Meist vom Morgen bis zum Mittag, sonntags geschlossen."
+     },
+     {
+      "q": "Was sollte man probieren?",
+      "a": "Jamón, Oliven aus der Gegend, frischen Fisch und Turrón (Mandelnougat aus Jijona)."
+     },
+     {
+      "q": "Was geschah 1938?",
+      "a": "Italienische Flugzeuge, Verbündete Francos, bombardierten den Markt am Morgen, als er voller Menschen war. Hunderte starben."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia (es) — Mercado Central de Alicante",
@@ -1475,15 +2562,15 @@
      "url": "https://www.elespanol.com/alicante/cultura/20220217/mercado-central-alicante-siglo-vida-gastronomico-ciudad/650685431_0.html"
     },
     {
-     "title": "Звірено: alicante.es",
+     "title": "alicante.es",
      "url": "https://www.alicante.es/es/node/33149"
     },
     {
-     "title": "Звірено: alicanteplaza.es",
+     "title": "alicanteplaza.es",
      "url": "https://alicanteplaza.es/alicanteplaza/historia-y-curiosidades-del-mercado-central"
     },
     {
-     "title": "Звірено: es.hispanopedia.com",
+     "title": "es.hispanopedia.com",
      "url": "https://es.hispanopedia.com/wiki/Mercado_Central_de_Alicante"
     }
    ],
@@ -1550,6 +2637,62 @@
      }
     ]
    },
+   "es": {
+    "name": "Plaza de los Luceros",
+    "title": "Plaza de los Luceros",
+    "short": [
+     "Una plaza redonda con una fuente de 1931 y cuatro caballos con niños que juegan a su alrededor.",
+     "Es el corazón de las Hogueras: en junio, cada día a las dos de la tarde, aquí retumba la mascletà, una ensordecedora «sinfonía» de pólvora."
+    ],
+    "long": [
+     "La fuente es obra del escultor Daniel Bañuls Martínez. En 1929 ganó un concurso con un proyecto llamado «Levante» (la costa este de España); la fuente se construyó en 1930 y se inauguró el 11 de mayo de 1931. La columna central tiene bajorrelieves de estilo «oriental» y figuras femeninas. Alrededor hay cuatro esculturas de caballos, cada una con dos niños: uno cabalga y el otro está entre las patas. Dicen que los «luceros» son los cuatro astros errantes del cielo nocturno que inspiraron al autor. Por los caballos, durante un tiempo la plaza se llamó incluso «plaza de los Caballos».",
+     "El gran momento son las Hogueras de San Juan, del 20 al 24 de junio. Cada día a las 14:00 hay mascletà en Luceros. No son fuegos artificiales en el cielo, sino una serie rítmica de explosiones que hace temblar el suelo y se siente en el pecho. El estruendo es tan fuerte que durante las mascletàs las esculturas de la fuente se cubren con cajas que las protegen de la vibración.",
+     "Bajo la plaza está la estación Luceros del TRAM. Desde aquí el centro se abre en todas direcciones, y la avenida Alfonso el Sabio lleva a la Rambla y al casco antiguo.",
+     "La fuente es bonita por todos los lados: lo mejor es dar una vuelta entera a la plaza y ver los cuatro caballos."
+    ],
+    "questions": [
+     {
+      "q": "¿Qué es una mascletà?",
+      "a": "Un espectáculo de pólvora a pleno día: una serie de fuertes explosiones con ritmo que se sienten en todo el cuerpo. Durante las Hogueras hay una cada día a las 14:00."
+     },
+     {
+      "q": "¿Cuándo son las Hogueras?",
+      "a": "En junio, en torno a la fiesta de San Juan (del 20 al 24 de junio)."
+     },
+     {
+      "q": "¿Quién hizo la fuente?",
+      "a": "Daniel Bañuls; se inauguró en 1931."
+     }
+    ]
+   },
+   "de": {
+    "name": "Luceros-Platz",
+    "title": "Plaza de los Luceros",
+    "short": [
+     "Ein runder Platz mit einem Brunnen von 1931 und vier Pferden, um die herum Kinder spielen.",
+     "Er ist das Herz der Hogueras: Im Juni donnert hier jeden Tag um zwei Uhr nachmittags die Mascletà, eine ohrenbetäubende „Sinfonie“ aus Böllern."
+    ],
+    "long": [
+     "Den Brunnen schuf der Bildhauer Daniel Bañuls Martínez. 1929 gewann er einen Wettbewerb mit dem Entwurf „Levante“ (so heißt die spanische Ostküste); der Brunnen wurde 1930 gebaut und am 11. Mai 1931 eingeweiht. Die Säule in der Mitte trägt Flachreliefs im „orientalischen“ Stil und Frauenfiguren. Ringsum stehen vier Pferdeskulpturen, jede mit zwei Kindern: Eines reitet, das andere steht zwischen den Beinen des Pferdes. Die „Luceros“ sollen die vier Wandelsterne am Nachthimmel sein, die den Künstler inspirierten. Wegen der Pferde hieß der Platz eine Zeit lang sogar „Platz der Pferde“.",
+     "Der Höhepunkt sind die Hogueras de San Juan vom 20. bis 24. Juni. Jeden Tag um 14 Uhr gibt es auf dem Luceros-Platz eine Mascletà. Das ist kein Feuerwerk am Himmel, sondern eine rhythmische Folge von Explosionen, die den Boden beben lässt und in der Brust nachklingt. Der Schall ist so stark, dass man die Skulpturen des Brunnens während der Mascletàs mit Kästen vor der Erschütterung schützt.",
+     "Unter dem Platz liegt die Straßenbahnstation Luceros. Von hier breitet sich das Zentrum in alle Richtungen aus, und die Avenida Alfonso el Sabio führt zur Rambla und zur Altstadt.",
+     "Der Brunnen ist von allen Seiten schön: Am besten fährt man einmal um den Platz und schaut sich alle vier Pferde an."
+    ],
+    "questions": [
+     {
+      "q": "Was ist eine Mascletà?",
+      "a": "Eine Pyrotechnik-Show am helllichten Tag: eine Folge lauter Explosionen im Rhythmus, die man mit dem ganzen Körper spürt. Während der Hogueras gibt es sie jeden Tag um 14 Uhr."
+     },
+     {
+      "q": "Wann sind die Hogueras?",
+      "a": "Im Juni, in den Tagen um das Johannisfest (20. bis 24. Juni)."
+     },
+     {
+      "q": "Wer hat den Brunnen geschaffen?",
+      "a": "Daniel Bañuls; eingeweiht wurde er 1931."
+     }
+    ]
+   },
    "sources": [
     {
      "title": "Hogueras.com — Plaza de los Luceros: ¿qué hay tras las figuras de la fuente?",
@@ -1564,11 +2707,11 @@
      "url": "https://www.barcelo.com/guia-turismo/es/espana/alicante/que-ver/la-plaza-de-los-luceros/"
     },
     {
-     "title": "Звірено: alicanteplaza.es",
+     "title": "alicanteplaza.es",
      "url": "https://alicanteplaza.es/alicanteplaza/plaza-de-los-luceros-historia-y-curiosidades"
     },
     {
-     "title": "Звірено: alicante.es",
+     "title": "alicante.es",
      "url": "https://www.alicante.es/es/node/10404"
     }
    ],
@@ -1634,6 +2777,64 @@
      {
       "q": "How many mushrooms are there?",
       "a": "Several large figures along the street."
+     }
+    ]
+   },
+   "es": {
+    "name": "Calle de las Setas",
+    "title": "Calle San Francisco, la «calle de las Setas»",
+    "short": [
+     "Una calle peatonal con setas gigantes y con rayuelas y ranitas pintadas en el suelo.",
+     "Antes era uno de los rincones más abandonados del centro, y hoy es el sitio preferido de Alicante para hacerse fotos."
+    ],
+    "long": [
+     "Todavía a finales del siglo XX y comienzos del XXI la gente evitaba la calle San Francisco: mala iluminación, fachadas desconchadas, prostitución, bares de dudosa fama. La ciudad pensó mucho tiempo qué hacer con ella.",
+     "A finales de 2013 la entonces alcaldesa, Sonia Castedo, decidió convertir la calle en un cuento. Colocaron setas gigantes bajo las que se cabe como bajo un paraguas. El suelo se pintó de verde y amarillo, con rayuelas para los niños. Las figuras son de José María Escrivá, artista de las Hogueras. El proyecto costó unos 60.000 euros, y al principio mucha gente criticó el gasto.",
+     "Y entonces pasó algo con lo que pocos contaban: la calle revivió. Llegaron los turistas y, tras ellos, abrieron cafés y bares. Hoy es una de las calles más fotografiadas de la ciudad. Hay quien busca expresamente en el mapa la «calle de las Setas».",
+     "Las setas de Alicante no hablan del bosque. Hablan de cómo una idea rara y divertida puede salvar un barrio.",
+     "La calle es peatonal: el tuk-tuk solo pasa por el cruce. Lo mejor es bajarse, pasear y llevarse una foto de recuerdo."
+    ],
+    "questions": [
+     {
+      "q": "¿Por qué hay setas aquí?",
+      "a": "En 2013 la ciudad decidió «relanzar» una calle abandonada con un diseño llamativo. Funcionó."
+     },
+     {
+      "q": "¿Se puede comer aquí?",
+      "a": "Sí, en la calle hay muchos cafés y bares con terraza."
+     },
+     {
+      "q": "¿Cuántas setas hay?",
+      "a": "Varias figuras grandes a lo largo de la calle."
+     }
+    ]
+   },
+   "de": {
+    "name": "Die Pilzstraße",
+    "title": "Calle San Francisco, die „Pilzstraße“",
+    "short": [
+     "Eine Fußgängerstraße mit riesigen Pilzen und mit Hüpfkästchen und Fröschen auf dem Pflaster.",
+     "Früher war sie eine der verwahrlosesten Ecken des Zentrums, heute ist sie der beliebteste Fotoplatz Alicantes."
+    ],
+    "long": [
+     "Noch Ende des 20. und Anfang des 21. Jahrhunderts machten die Einheimischen einen Bogen um die Calle San Francisco: schlechte Beleuchtung, bröckelnde Fassaden, Straßenprostitution, zwielichtige Bars. Lange überlegte die Stadt, was sie mit der Straße machen sollte.",
+     "Ende 2013 beschloss die damalige Bürgermeisterin Sonia Castedo, aus der Straße ein Märchen zu machen. Man stellte riesige Pilze auf, unter denen man wie unter einem Regenschirm stehen kann. Das Pflaster wurde grün und gelb bemalt, für die Kinder kamen Hüpfkästchen dazu. Die Figuren schuf José María Escrivá, ein Künstler des Hogueras-Fests. Das Projekt kostete rund 60.000 Euro, und anfangs kritisierten viele die Ausgabe.",
+     "Und dann geschah, womit kaum jemand gerechnet hatte: Die Straße lebte auf. Touristen kamen, nach ihnen öffneten Cafés und Bars. Heute ist sie eine der meistfotografierten Straßen der Stadt. Manche suchen auf der Karte gezielt nach der „Calle de las Setas“.",
+     "Die Pilze in Alicante erzählen nicht vom Wald. Sie erzählen, wie eine seltsame, lustige Idee ein Viertel retten kann.",
+     "Die Straße ist Fußgängerzone: Vom Tuk-Tuk aus sieht man sie nur von der Kreuzung. Besser steigt man aus, spaziert hindurch und macht ein Erinnerungsfoto."
+    ],
+    "questions": [
+     {
+      "q": "Warum stehen hier Pilze?",
+      "a": "2013 wollte die Stadt eine verwahrloste Straße mit buntem Design neu beleben. Es hat funktioniert."
+     },
+     {
+      "q": "Kann man hier essen?",
+      "a": "Ja, hier gibt es viele Cafés und Bars mit Terrasse."
+     },
+     {
+      "q": "Wie viele Pilze gibt es?",
+      "a": "Mehrere große Figuren entlang der Straße."
      }
     ]
    },
@@ -1983,6 +3184,32 @@
     ],
     "look": "Look at the windows and balconies: which doors here are blue, and which are not."
    },
+   "es": {
+    "name": "Barrio de Santa Cruz",
+    "title": "El barrio blanco bajo el castillo",
+    "short": [
+     "Santa Cruz es un barrio antiguo en la ladera, justo debajo del castillo: paredes blancas, marcos azules y macetas de flores en plena calle.",
+     "Aquí no entra ningún coche: las calles son tan estrechas y empinadas que solo se va a pie."
+    ],
+    "long": [
+     "Cada mayo el barrio celebra las Cruces de Mayo. Los vecinos hacen con sus propias manos cruces de flores y las colocan en las calles: en 2026 hubo más de veinte. Por los documentos, la fiesta se conoce desde 1837, y uno de sus juegos consiste en romper un botijo.",
+     "Arriba está la ermita de Santa Cruz. Se apoya en el torreón de la Ampolla, uno de los pocos restos de la antigua muralla de la ciudad."
+    ],
+    "look": "Fíjate en las ventanas y los balcones: qué puertas son azules aquí y cuáles no."
+   },
+   "de": {
+    "name": "Viertel Santa Cruz",
+    "title": "Das weiße Viertel unter der Burg",
+    "short": [
+     "Santa Cruz ist ein altes Viertel am Hang, direkt unter der Burg: weiße Wände, blaue Rahmen und Blumentöpfe mitten auf der Gasse.",
+     "Hier kommt kein Auto hinein: Die Gassen sind so eng und steil, dass man nur zu Fuß geht."
+    ],
+    "long": [
+     "Jedes Jahr im Mai feiert das Viertel die Cruces de Mayo, das Fest der Maikreuze. Die Nachbarn machen mit eigenen Händen Kreuze aus Blumen und stellen sie in den Gassen auf: 2026 waren es mehr als zwanzig. Schriftlich ist das Fest seit 1837 belegt, und zu seinen Spielen gehört es, einen Tonkrug zu zerschlagen, einen Botijo.",
+     "Ganz oben steht die Kapelle Santa Cruz. Sie lehnt sich an den Turm La Ampolla, einen der wenigen Reste der alten Stadtmauer."
+    ],
+    "look": "Schau dir die Fenster und Balkone an: Welche Türen sind hier blau und welche nicht?"
+   },
    "sources": [
     {
      "title": "Alicante Turismo: Santa Cruz neighborhood",
@@ -2044,6 +3271,34 @@
      "The programme of Holy Week recommends watching from the corner of Calle San Antonio and Calle San Rafael, where the procession takes a sharp bend."
     ],
     "look": "Climb these steps and count them. Now imagine doing it at a run, with a weight on your shoulders."
+   },
+   "es": {
+    "name": "Calle San Rafael",
+    "title": "Las escaleras que una procesión sube a la carrera",
+    "short": [
+     "La calle San Rafael sube desde la plaza del Carmen hasta las casas blancas de Santa Cruz: todo son escaleras y no pasa ni un coche.",
+     "Cada Miércoles Santo bajan por aquí cuatro pesados pasos, y ya entrada la noche los suben de vuelta a la carrera."
+    ],
+    "long": [
+     "A las siete de la tarde la procesión sale de la ermita de Santa Cruz, pasa por la calle San Antonio y baja por estas escaleras hasta la plaza del Carmen. Hacia la medianoche vuelve por el mismo camino, y entonces quienes llevan los pasos suben corriendo.",
+     "La hermandad de Santa Cruz se fundó en 1945. El más antiguo de sus cuatro pasos, el Descendimiento, obra del escultor Antonio Castillo Lastrucci, salió por primera vez a la calle en 1946.",
+     "El programa de la Semana Santa recomienda verla desde la esquina de las calles San Antonio y San Rafael, donde la procesión hace un giro muy cerrado."
+    ],
+    "look": "Sube estas escaleras y cuenta los escalones. Ahora imagínate hacerlo a la carrera y con peso en los hombros."
+   },
+   "de": {
+    "name": "Treppe San Rafael",
+    "title": "Die Treppe, die eine Prozession hinaufrennt",
+    "short": [
+     "Die Calle San Rafael führt von der Plaza del Carmen geradewegs hinauf zu den weißen Häusern von Santa Cruz: nur Stufen und kein einziges Auto.",
+     "Jedes Jahr am Mittwoch der Karwoche trägt man hier vier schwere Figurengruppen hinunter, und spät am Abend geht es im Laufschritt wieder hinauf."
+    ],
+    "long": [
+     "Um sieben Uhr abends verlässt die Prozession die Kapelle Santa Cruz, zieht durch die Calle San Antonio und kommt über diese Stufen zur Plaza del Carmen hinunter. Gegen Mitternacht kehrt sie auf demselben Weg zurück, und dann rennen die Träger.",
+     "Die Bruderschaft von Santa Cruz wurde 1945 gegründet. Die älteste ihrer vier Figurengruppen, die Kreuzabnahme des Bildhauers Antonio Castillo Lastrucci, zog 1946 zum ersten Mal durch die Straßen.",
+     "Das Programm der Karwoche empfiehlt als Platz zum Zuschauen die Ecke der Calle San Antonio und der Calle San Rafael, wo die Prozession eine scharfe Kurve nimmt."
+    ],
+    "look": "Steig die Treppe hinauf und zähl die Stufen. Und jetzt stell dir das im Laufschritt vor, mit einer Last auf den Schultern."
    },
    "sources": [
     {
@@ -2350,7 +3605,7 @@
    },
    "sources": [
     {
-     "title": "OpenStreetMap: дошка на будинку",
+     "title": "OpenStreetMap: placa en el edificio",
      "url": "https://www.openstreetmap.org/copyright"
     },
     {
@@ -2552,7 +3807,7 @@
    },
    "sources": [
     {
-     "title": "Табличка в самій базиліці (фото, Wikimedia Commons)",
+     "title": "Cartel en la propia basílica (foto, Wikimedia Commons)",
      "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_41.jpg"
     },
     {
@@ -2758,7 +4013,7 @@
    },
    "sources": [
     {
-     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "title": "Semana Santa de Alicante 2017, programa del Ayuntamiento",
      "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
     }
    ],
@@ -3008,7 +4263,7 @@
    },
    "sources": [
     {
-     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "title": "Semana Santa de Alicante 2017, programa del Ayuntamiento",
      "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
     },
     {
@@ -3385,7 +4640,7 @@
    },
    "sources": [
     {
-     "title": "Wikimedia Commons: фото плити",
+     "title": "Wikimedia Commons: foto de la lápida",
      "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_28.jpg"
     },
     {
@@ -3441,7 +4696,7 @@
      "url": "https://commons.wikimedia.org/wiki/Category:Bas%C3%ADlica_de_Santa_Maria_d%27Alacant"
     },
     {
-     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "title": "Semana Santa de Alicante 2017, programa del Ayuntamiento",
      "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
     }
    ],
@@ -3489,7 +4744,7 @@
    },
    "sources": [
     {
-     "title": "Semana Santa de Alicante 2017, програма міської ради",
+     "title": "Semana Santa de Alicante 2017, programa del Ayuntamiento",
      "url": "https://www.alicante.es/sites/default/files/documentos/agenda/semana-santa-2017/capuchino-2017.pdf"
     },
     {
@@ -3580,7 +4835,7 @@
    },
    "sources": [
     {
-     "title": "Wikimedia Commons: фото картини",
+     "title": "Wikimedia Commons: foto del cuadro",
      "url": "https://commons.wikimedia.org/wiki/File:Esgl%C3%A9sia_parroquial_de_Santa_Maria_(Alacant)_16.jpg"
     },
     {
@@ -3841,7 +5096,7 @@
      "url": "https://alicanteplaza.es/alicanteplaza/maisonnave-a-la-sombra-de-la-cruz"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -3899,7 +5154,7 @@
      "url": "https://alicanteplaza.es/alicanteplaza/alicante-pasa-revista-a-sus-esculturas"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -4222,7 +5477,7 @@
      "url": "https://kids.kiddle.co/Monumento_al_foguerer"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -5041,7 +6296,7 @@
      "url": "https://www.alicante.es/sites/default/files/documentos/contenidos/ruta-sempere-llocs-publics-trobar-lartista-eusebio-sempere/rutasempere-cas.pdf"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -5242,7 +6497,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {
@@ -5298,7 +6553,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -5341,7 +6596,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -5394,7 +6649,7 @@
      "url": "https://en.wikipedia.org/wiki/Museum_of_Contemporary_Art_of_Alicante"
     },
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -5681,11 +6936,11 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -5739,11 +6994,11 @@
      "url": "https://en.wikipedia.org/wiki/Gran_Sol"
     },
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -5790,7 +7045,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {
@@ -5841,7 +7096,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {
@@ -5888,7 +7143,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -5935,7 +7190,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -5982,7 +7237,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {
@@ -6035,7 +7290,7 @@
      "url": "https://alicanteplaza.es/alicanteplaza/emblematicos"
     },
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -6084,7 +7339,7 @@
      "url": "https://alicanteplaza.es/alicanteplaza/la-gastronomia-hara-juego-en-el-real-casino-liceo-de-alicante"
     },
     {
-     "title": "Каталог охорони міста Аліканте, картки будинків",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de edificios",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     }
    ],
@@ -6135,7 +7390,7 @@
      "url": "https://www.alicante.es/es/noticias/edificio-seneca-se-convierte-espacio-celebracion-eventos-alicante"
     },
     {
-     "title": "Каталог охорони міста, картки пам’ятників",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, fichas de monumentos",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
     }
    ],
@@ -6615,7 +7870,7 @@
    },
    "sources": [
     {
-     "title": "Каталог охорони міста, картка C265",
+     "title": "Ayuntamiento de Alicante: catálogo de protecciones, ficha C265",
      "url": "https://www.alicante.es/sites/default/files/documentos/202005/06-bc-pgi-fichas-112-1292-abril-2020.pdf"
     },
     {

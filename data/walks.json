@@ -2,7 +2,7 @@
  "_help": "Walks on foot (src/game/walks.js), metres of the game. starts: near `at` (within r) the walk is offered; p: the streets from there to the foot of the stairs; far: offered only until he has been up once. up, down: the way to `end` and back to the foot. story: what is offered up there. tools/test-cruz-walk.mjs walks every way.",
  "walks": [
   {
-   "id": "santacruz", "story": "santacruzbarrio", "name": { "uk": "Квартал Санта-Крус", "en": "Santa Cruz quarter" }, "end": [291.5, -226], "r": 7, "prize": 20,
+   "id": "santacruz", "story": "santacruzbarrio", "name": { "uk": "Квартал Санта-Крус", "en": "Santa Cruz quarter", "es": "Barrio de Santa Cruz", "de": "Viertel Santa Cruz" }, "end": [291.5, -226], "r": 7, "prize": 20,
    "starts": [
     { "at": [305, -158.5], "r": 30 },
     { "at": [541, -46], "r": 36, "far": true, "p": [[541, -46.5], [524.9, -38.1], [509.1, -30.9], [467.5, -47.8], [409.8, -75.3], [405.9, -88.4], [378.1, -100.6], [357.4, -108.4], [336.9, -115.1], [320, -119.5], [318.6, -131], [313, -147], [305.4, -161]] }
