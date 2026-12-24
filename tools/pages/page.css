@@ -19,7 +19,8 @@
 /* the bar and the sky */
 .sky{background:var(--azul);color:#fff}
 .top{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;min-height:64px}
-.pg .brand{color:#fff;font-weight:900;font-size:1.6rem;letter-spacing:-.01em;text-decoration:none}
+.pg .brand{display:flex;align-items:center;min-height:44px;color:#fff;font-weight:900;font-size:1.6rem;letter-spacing:-.01em;text-decoration:none}
+.pg .brand img{width:auto;height:30px}
 .langs{display:flex;gap:.15rem}
 .pg .langs a{color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none;padding:.65rem .6rem;min-width:44px;text-align:center}
 .pg .langs a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--sol);text-underline-offset:.35em}

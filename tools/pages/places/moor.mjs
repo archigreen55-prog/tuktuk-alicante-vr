@@ -43,7 +43,7 @@ export default {
     ],
   },
   es: {
-    title: 'Cara del Moro de Alicante: dónde verla y qué es', desc: 'El perfil de un gigante en la roca del castillo de Santa Bárbara. Mira la cara dibujada sobre la foto, un mapa con los sitios desde donde se ve y sus dos leyendas.',
+    title: 'Cara del Moro de Alicante: dónde verla y qué es', desc: 'El perfil de un gigante en la roca bajo el castillo de Santa Bárbara. La cara dibujada sobre la foto, un mapa de los sitios desde donde se ve y dos leyendas.',
     h1: 'La Cara del Moro', lead: 'Un gigante de piedra con turbante mira por encima de Alicante. Hay quien lo ve enseguida y quien pasa una hora debajo sin verlo. Te lo enseñamos.', go: 'Encuentra la cara', alt: 'El castillo de Santa Bárbara sobre la roca desnuda, encima de la playa del Postiguet, visto desde el mar',
     facts: [['Precio', 'Gratis', 'A cualquier hora del día'], ['Mejor sitio', 'Playa del Postiguet', 'En el extremo del puerto'], ['Tamaño', 'Unos 50 metros', 'Del borde del turbante a la barbilla'], ['Mejor luz', 'Por la tarde', 'La roca mira al suroeste']],
     note: 'Comprobado el 24 de diciembre de 2026. El tamaño es un cálculo nuestro con el mapa de altitudes del Instituto Geográfico Nacional, el IGN.',

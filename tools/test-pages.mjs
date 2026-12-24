@@ -11,7 +11,7 @@ for (const file of files) {
   const title = one(s, /<title>([^<]*)<\/title>/g), desc = one(s, /<meta name="description" content="([^"]*)">/g);
   ok(`${path} title`, title && title.length >= 30 && title.length <= 65, `${title && title.length}: ${title}`); ok(`${path} description`, desc && desc.length >= 90 && desc.length <= 160, `${desc && desc.length}`);
   ok(`${path} one h1`, (s.match(/<h1[ >]/g) || []).length === 1); ok(`${path} lang`, s.includes(`<html lang="${lang}">`)); ok(`${path} canonical`, s.includes(`<link rel="canonical" href="${site}/${path}">`));
-  ok(`${path} no holes`, !/undefined|NaN|\[object|\bnull\b/.test(body.replace(/<script[\s\S]*?<\/script>/g, '')), (body.match(/.{30}(undefined|NaN|\[object|\bnull\b).{20}/) || [''])[0]);
+  ok(`${path} no holes`, !/undefined|NaN|\[object|\bnull\b/.test(body.replace(/<script[\s\S]*?<\/script>|auf null\b/g, '')), (body.match(/.{30}(undefined|NaN|\[object|\bnull\b).{20}/) || [''])[0]);
   ok(`${path} no Cyrillic`, !/[а-яіїєґ]/i.test(text), (text.match(/.{0,20}[а-яіїєґ]+.{0,20}/i) || [''])[0]); ok(`${path} no old name`, !/Crazy Tuk/.test(s)); ok(`${path} no long dash`, !/[—]/.test(text), (text.match(/.{20}—.{20}/) || [''])[0]);
   const ld = one(s, /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g); let g = null; try { g = JSON.parse(ld)['@graph']; } catch { /* below */ } ok(`${path} data for Google`, g && g.length === 2 && g[0].name && g[0].url === `${site}/${path}`);
   const share = one(s, /<meta property="og:image" content="([^"]+)">/g), jpg = share && join(dir, share.slice(site.length + 1)); ok(`${path} picture to share`, jpg && existsSync(jpg) && size(jpg) === '1200x630', `${share} ${jpg && existsSync(jpg) ? size(jpg) : 'is not there'}`);
@@ -19,7 +19,7 @@ for (const file of files) {
   for (const m of s.matchAll(/<link rel="alternate" hreflang="([a-z-]+)" href="([^"]+)">/g)) { const p = m[2].slice(site.length + 1); ok(`${path} → ${m[1]}`, existsSync(join(dir, p, 'index.html')), p); alts.set(path, [...(alts.get(path) || []), p]); }
   const ids = new Set([...body.matchAll(/ id="([^"]+)"/g)].map((m) => m[1]));
   for (const m of body.matchAll(/(?:href|src)="([^"]+)"|srcset="([^"]+)"/g)) for (const u of m[1] ? [m[1]] : m[2].split(',').map((x) => x.trim().split(' ')[0])) {
-    if (/^(https?:|tel:|data:)/.test(u)) continue; if (u[0] === '#') { ok(`${path} ${u}`, ids.has(u.slice(1))); continue; }
+    if (/^(https?:|tel:|mailto:|data:)/.test(u)) continue; if (u[0] === '#') { ok(`${path} ${u}`, ids.has(u.slice(1))); continue; }
     const p = join(dir, path, u.split('?')[0]), root = resolve(p) === resolve(dir); ok(`${path} ${u}`, root || existsSync(p));
   }
   for (const m of body.matchAll(/<img [^>]*>/g)) ok(`${path} picture has words and a size`, / alt="[^"]+"/.test(m[0]) && / width="\d+" height="\d+"/.test(m[0]), m[0].slice(0, 90));
