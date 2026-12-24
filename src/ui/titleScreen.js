@@ -48,7 +48,7 @@ const CSS = /* css */ `
 html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-rotate { display: none; }
 /* drawers: settings, help, credits */
-#overlay.ts .ts-drawer { position: absolute; inset: 0; z-index: 2; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; overscroll-behavior: contain; background: rgba(10, 14, 20, .85); touch-action: pan-y; }
+#overlay.ts .ts-drawer { position: absolute; inset: 0; z-index: 2; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; overscroll-behavior: contain; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: rgba(10, 14, 20, .85); touch-action: pan-y; }
 #overlay.ts .ts-drawer.open { display: flex; }
 #overlay.ts .ts-drawer .card { margin: 8px; width: min(96vw, 820px); box-sizing: border-box; padding: 10px 16px 14px; border-radius: 14px; background: rgba(15, 30, 45, .97); }
 #overlay.ts .ts-drawer h2 { margin: 0 0 8px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
@@ -63,13 +63,15 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 /* a phone on its side: the logo on one line, everything above the bottom bar */
 @media (orientation: landscape) and (max-height: 480px) {
   #overlay.ts .ts-menu { gap: 5px; } #overlay.ts .ts-side { gap: 8px; } #overlay.ts .ts-big { min-height: 88px; padding: 6px 14px; } #overlay.ts .ts-menu, #overlay.ts .ts-under { max-width: 100%; } #overlay.ts .ts-under { flex-wrap: nowrap; margin-top: 2px; } #overlay.ts .ts-under > * { flex: none; white-space: nowrap; } #overlay.ts .ts-under .ts-best { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  #overlay.ts .ts-bottom { align-items: center; padding: 0 14px 2px; } #overlay.ts .ts-credits { white-space: nowrap; }
+  #overlay.ts .ts-bottom { align-items: center; padding: 0 14px max(2px, env(safe-area-inset-bottom) - 6px); } #overlay.ts .ts-credits { white-space: nowrap; }
 }
 @media (orientation: landscape) and (max-height: 350px) {
   #overlay.ts .ts-top { padding-top: 6px; } #overlay.ts .ts-mid-btn { min-height: 46px; padding: 4px 12px; } #overlay.ts .ts-side { gap: 6px; } #overlay.ts .ts-big { min-height: 76px; font-size: 24px; }
   #overlay.ts .ts-best { padding: 5px 12px; font-size: 13px; }
 }
 @media (orientation: portrait) { #overlay.ts .ts-main { order: -1; } }
+/* a notch or the round corners of the screen: the two bars keep clear of them */
+#overlay.ts .ts-top, #overlay.ts .ts-bottom { padding-left: max(14px, env(safe-area-inset-left)); padding-right: max(14px, env(safe-area-inset-right)); }
 /* PC and tablets: everything a notch larger */
 @media (min-width: 1000px) and (min-height: 600px) {
   #overlay.ts .ts-big { width: 320px; min-height: 140px; font-size: 32px; } #overlay.ts .ts-big small { font-size: 15px; }

@@ -230,7 +230,7 @@ export function fillHelpTables(body, isPhone) {
   }
 }
 const CSS = /* css */ `
-.hp-layer { position: fixed; inset: 0; z-index: 120; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; overscroll-behavior: contain; background: rgba(10, 14, 20, .88); color: #fff; font-family: system-ui, sans-serif; touch-action: pan-y; }
+.hp-layer { position: fixed; inset: 0; z-index: 120; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; overscroll-behavior: contain; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: rgba(10, 14, 20, .88); color: #fff; font-family: system-ui, sans-serif; touch-action: pan-y; }
 .hp-layer.open { display: flex; }
 .hp-layer .card { margin: 8px; width: min(96vw, 820px); box-sizing: border-box; padding: 10px 16px 14px; border-radius: 14px; background: rgba(15, 30, 45, .97); }
 .hp-layer h2 { margin: 0 0 8px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }

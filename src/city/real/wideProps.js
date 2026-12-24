@@ -129,6 +129,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
     const layer = k.split('|')[0], [geoms, far, from = 0] = wide[layer], thin = low && THIN.includes(layer); if (thin) list.sort((a, b) => b[0].elements[5] - a[0].elements[5]);   // the largest first
     counts[layer] = (counts[layer] || 0) + list.length;
     for (const [g, m, shadow = true] of geoms) { const im = new THREE.InstancedMesh(g, m, list.length), tint = list[0][1] && m !== mats.carDark; list.forEach(([M, c], i) => { im.setMatrixAt(i, M); if (tint) im.setColorAt(i, c); }); im.castShadow = shadow; im.receiveShadow = true; im.name = 'wide ' + layer; im.matrixAutoUpdate = false; im.computeBoundingSphere(); im.visible = false; group.add(im); const [, ci, cj] = k.split('|'); const q = sizeOf(layer); items.push({ im, x: (+ci + 0.5) * q, z: (+cj + 0.5) * q, q: q / 2, far, from, thin, n: list.length }); }
+    cells.map.delete(k);   // tens of thousands of matrices: only their numbers in the mesh are kept
   }
   // distance to the nearest point of the cell; a near and a far version of a layer share the same border
   const c = new THREE.Vector3(1e9, 0, 0);

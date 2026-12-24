@@ -186,6 +186,72 @@
    ]
   },
   {
+   "id": "mediamaraton2027",
+   "icon": "🏃",
+   "poster": "carrera",
+   "from": "2027-02-21T09:30",
+   "to": "2027-02-21T12:00",
+   "story": "oceanrace",
+   "cartel": {
+    "title": "MEDIA MARATÓN",
+    "date": "21 FEBRERO",
+    "lines": [
+     "Salida a las 9:30 en el puerto",
+     "21 km y 10 km"
+    ]
+   },
+   "uk": {
+    "name": "Півмарафон Аліканте",
+    "when": "неділя, 21 лютого, старт о 9:30",
+    "place": "Muelle de Levante, біля музею Ocean Race",
+    "text": [
+     "Біжать 21 км або 10 км, старт у порту біля музею Ocean Race, вулиці на трасі закривають для машин.",
+     "Торік бігли 7250 людей із 55 країн, Еспланадою й через площу ратуші, а 10 км виграв українець."
+    ]
+   },
+   "en": {
+    "name": "Alicante Half Marathon",
+    "when": "Sunday 21 February, start at 9:30",
+    "place": "Muelle de Levante, by the Ocean Race museum",
+    "text": [
+     "Runners cover 21 km or 10 km from the port, by the Ocean Race museum, and the streets of the course are closed to cars.",
+     "Last year 7,250 people from 55 countries ran along the Explanada and across the town hall square."
+    ]
+   },
+   "es": {
+    "name": "Media Maratón de Alicante",
+    "when": "domingo 21 de febrero, salida a las 9:30",
+    "place": "Muelle de Levante, junto al museo Ocean Race",
+    "text": [
+     "Se corren 21 km o 10 km desde el puerto, junto al museo Ocean Race, por un circuito cerrado al tráfico.",
+     "El año pasado corrieron 7.250 personas de 55 países, por la Explanada y la plaza del Ayuntamiento."
+    ]
+   },
+   "de": {
+    "name": "Halbmarathon Alicante",
+    "when": "Sonntag, 21. Februar, Start um 9:30 Uhr",
+    "place": "Muelle de Levante, am Ocean-Race-Museum",
+    "text": [
+     "Gelaufen werden 21 oder 10 km, der Start ist im Hafen am Ocean-Race-Museum, die Strecke ist für Autos gesperrt.",
+     "Letztes Jahr liefen 7.250 Menschen aus 55 Ländern mit, über die Explanada und den Rathausplatz."
+    ]
+   },
+   "sources": [
+    {
+     "title": "31ª Media Maratón Internacional: 21 de febrero de 2027, 9:30, Muelle de Levante",
+     "url": "https://mediamaratondealicante.com/media-maraton/"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: la Media Maratón de Alicante, 21 de febrero",
+     "url": "https://www.alicante.es/es/noticias/alicante-celebra-gran-carrera-del-mediterraneo-y-abre-ciclo-sus-citas-atleticas"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: 7.250 participantes en 2026",
+     "url": "https://www.alicante.es/es/noticias/media-maraton-record-mas-7000-participantes-llena-deporte-alicante"
+    }
+   ]
+  },
+  {
    "id": "semanasanta2027",
    "icon": "🕯️",
    "poster": "velas",

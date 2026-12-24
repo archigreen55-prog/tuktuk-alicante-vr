@@ -218,6 +218,7 @@ export function buildCity(city, options = {}) {
     }
     stats.skirtTris = pos.length / 9;
   }
+  groundHeightAt = null;   // its table of triangles is needed for the skirts only
   // ---------- depth skin: the layers need a depth of their own where the ground is cut away ----------
   // The layers draw without depth write (painter's order, no z-fighting between them) and the ground used to supply
   // the depth under them. Where the ground is discarded (footprint mask) nothing does, so buildings below / behind a

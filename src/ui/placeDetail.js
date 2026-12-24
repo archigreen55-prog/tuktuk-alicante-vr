@@ -10,7 +10,7 @@ import { POSTER, drawPoster } from './posters.js';
 import { bookLine, bookButton, bookPill } from './bookButton.js';
 
 const CSS = /* css */ `
-.pd-layer { position: fixed; inset: 0; z-index: 97; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
+.pd-layer { position: fixed; inset: 0; z-index: 97; display: none; align-items: center; justify-content: center; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: rgba(6, 10, 16, .78); color: #fff; font-family: system-ui, sans-serif; }
 .pd-layer.open { display: flex; }
 .pd-card { position: relative; width: min(96vw, 940px); max-height: 94vh; box-sizing: border-box; display: flex; gap: 16px; padding: 14px 16px; border-radius: 16px; background: rgba(15, 26, 40, .97); box-shadow: 0 10px 40px rgba(0, 0, 0, .55); overflow: hidden; }
 .pd-photo { flex: 0 0 38%; display: flex; flex-direction: column; gap: 6px; align-self: flex-start; }

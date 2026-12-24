@@ -24,8 +24,11 @@ export class Horn {
         o.connect(lp); o.start();
       }
     }
-    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.wake();
   }
+  // out of sight the page is silent; a phone call or another app stops the sound of an iPhone ('interrupted'), which does not always begin again by itself
+  sleep() { if (this.ctx && this.ctx.state === 'running') this.ctx.suspend().catch(() => {}); }
+  wake() { const c = this.ctx; if (c && c.state !== 'running' && c.state !== 'closed') c.resume().catch(() => { /* not without a tap: the next one does it */ }); }
 
   set(on) {
     if (!this.ctx || on === this.on) return;

@@ -115,6 +115,23 @@ const PICTURES = {
     for (const [c, k, o] of [['#ee5a1f', 1, 6], ['#ffa62b', 0.66, 9], ['#ffe27a', 0.34, 12]]) for (const [x, s] of [[66, 0.8], [150, 0.86], [212, 0.62], [262, 0.5], [312, 0.62], [366, 0.86], [450, 0.8]]) flame(x, 562 + o, s * k, c);
     for (let i = 0; i < 70; i++) disc(g, noise(i * 3) * 512, 300 + noise(i * 7) * 240, 0.8 + noise(i) * 2.4, `rgba(255, ${150 + Math.floor(noise(i * 5) * 100)}, 70, ${0.4 + noise(i * 9) * 0.6})`);
   },
+  // the half marathon: a morning by the sea, the runners on the waves of the Explanada
+  carrera(g) {
+    sky(g, ['#1c7fb6', '#6fc4e2', '#ffe9bd', '#ffd08a'], 330); glow(g, 398, 214, 210, 'rgba(255, 226, 150, .55)'); disc(g, 398, 214, 46, '#fff6d2'); for (const [x, y, w] of [[36, 74, 130], [286, 58, 104], [180, 132, 84]]) for (const [a, b, c] of [[0, 0, 1], [0.18, -9, 0.55], [0.1, 9, 0.7]]) soft(g, x + w * a, y + b, w * c, 11, 5.5, 'rgba(255, 255, 255, .6)');
+    rock(g, 128, 322, 1.4, '#c98f5e'); rock(g, 134, 326, 1.28, '#dfa86f'); g.fillStyle = '#2f9cc4'; g.fillRect(240, 296, 272, 40); for (let i = 0; i < 16; i++) { g.fillStyle = 'rgba(255, 240, 200, .6)'; g.fillRect(330 + noise(i * 5) * 130, 299 + noise(i * 3) * 30, 12 + noise(i) * 26, 2); } g.fillStyle = '#f3ead8'; for (let i = 0; i < 9; i++) { const h = 12 + noise(i * 7) * 22; g.fillRect(i * 27 - 4, 330 - h, 26, h); }
+    for (const [x, k] of [[474, 1.5], [22, 1.36], [300, 0.72], [352, 0.62]]) palm(g, x, 338 + k * 6, k, '#7a5638', '#3b8a45');
+    // the mosaic: cream, red and black waves, wider and higher the nearer they come
+    let y = 330; for (let i = 0; y < 560; i++) { const h = 7 + i * 3.1; swell(g, y, 1.5 + i * 0.95, 3.4 - i * 0.13, i * 0.5, ['#f5ecd9', '#b9382d', '#f5ecd9', '#23252d'][i % 4]); y += h; }
+    // a runner to the right, 164 high: the far arm and leg are darker
+    const run = (x, y0, k, [skin, far], top, shorts, hair, shoe, n, tail = 0) => { g.fillStyle = 'rgba(20, 14, 20, .28)'; g.beginPath(); g.ellipse(x + 2 * k, y0 + 3 * k, 46 * k, 5 * k, 0, 0, TAU); g.fill(); at(g, x, y0, k, () => {
+      line(g, [16, -122, 37, -103, 51, -122], 9, far); line(g, [-2, -76, -18, -44, -49, -40], 13, far); shape(g, 'M-46-50C-54-52-62-48-66-40L-60-22C-56-20-52-22-52-26L-50-34-44-36Z', shoe);
+      line(g, [6, -76, 36, -64, 33, -24], 14, skin); shape(g, 'M25-28L41-28C46-20 56-18 60-12 61-8 58-6 54-6H27C23-12 23-20 25-28Z', shoe); g.fillStyle = '#fff'; g.fillRect(26, -9, 33, 3); shape(g, 'M-13-86L19-88 42-68C40-60 35-55 29-54L10-64-6-46C-14-46-22-50-25-55Z', shorts);
+      shape(g, 'M-13-82C-14-104-6-124 3-132 10-136 20-135 26-129 29-114 23-98 19-83Z', top); g.save(); g.translate(5, -104); g.rotate(0.14); soft(g, -11, -9, 23, 17, 2, '#fff'); g.font = `800 12px ${FONT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#20222a'; g.fillText(n, 0.5, 0.5); g.restore();
+      line(g, [15, -130, 20, -143], 9, skin); if (tail) shape(g, 'M12-160C-2-166-14-160-22-148-12-150-6-146 2-148 8-150 12-154 14-156Z', hair); disc(g, 23, -152, 12.5, skin); shape(g, 'M9-150C8-168 34-172 36-157 28-160 22-158 19-152 17-146 11-144 9-150Z', hair); line(g, [9, -124, -14, -104, 6, -88], 9.5, skin);
+    }); };
+    for (const [x, y0, k, c, t] of [[214, 352, 0.3, '#ffd166', 1], [246, 354, 0.32, '#2fb3a5', 0], [284, 356, 0.34, '#e4572e', 1], [180, 358, 0.37, '#fff', 0], [330, 360, 0.38, '#5b3fa3', 0]]) run(x, y0, k, ['#dca67c', '#b98560'], c, '#20222a', '#3a2418', '#e4572e', '', t);
+    run(112, 494, 1.62, ['#8a5637', '#6b4028'], '#ffc62e', '#1f3a55', '#1b1210', '#e4572e', '10', 0); run(408, 500, 1.68, ['#f0c29a', '#cf9b74'], '#2f78bf', '#1d2430', '#d8a24a', '#ffd166', '21', 1); run(250, 536, 1.98, ['#e0a87e', '#bd8259'], '#e4572e', '#23252d', '#4a2a1a', '#2fb3a5', '21', 0);
+  },
   // no event: a ride through the town
   tuk(g) {
     sky(g, ['#1f86c4', '#6cc3e6', '#fdf0c8'], 400); disc(g, 96, 104, 46, '#fff2b8'); rock(g, 288, 352, 1.75, '#c98f5e'); rock(g, 300, 358, 1.6, '#e0ab74');
@@ -150,7 +167,7 @@ function cityMap(g, { city, pins = [] }) {
 
 // ---------- the poster ----------
 // what: an event of data/events.json, 'map' or 'tuk'; g: a canvas whose units are those of POSTER; world: { city, pins } for the map
-const BLOCK = { reyes: ['#101b45', '#ffd166'], vela: ['#0a3553', '#ffb05c'], uvas: ['#1a0d3f', '#b6e05a'], velas: ['#2a1450', '#ffd98a'], romeria: ['#2f5a33', '#ffe08a'], fuego: ['#2a0b18', '#ff9a3c'], plain: ['#12324a', '#ffd166'], map: ['#1f4a63', '#ffd166'], tuk: ['#1f4a63', '#ffd166'] };
+const BLOCK = { reyes: ['#101b45', '#ffd166'], vela: ['#0a3553', '#ffb05c'], uvas: ['#1a0d3f', '#b6e05a'], velas: ['#2a1450', '#ffd98a'], romeria: ['#2f5a33', '#ffe08a'], fuego: ['#2a0b18', '#ff9a3c'], carrera: ['#123a5c', '#ffd166'], plain: ['#12324a', '#ffd166'], map: ['#1f4a63', '#ffd166'], tuk: ['#1f4a63', '#ffd166'] };
 export function drawPoster(g, what, world = {}) {
   const e = typeof what === 'string' ? null : what, kind = e ? (PICTURES[e.poster] ? e.poster : 'plain') : what, [ground, accent] = BLOCK[kind], C = e ? e.cartel : what === 'map' ? { title: 'ALICANTE', date: 'PLANO DEL CENTRO', lines: ['Toca el mapa y elige un lugar'] } : { title: 'ALICANTE', date: 'EN TUK-TUK', lines: ['El castillo, el barrio, el mar'] };
   g.save(); g.beginPath(); g.rect(0, 0, 512, PICT); g.clip(); if (kind === 'map' && world.city) cityMap(g, world); else (PICTURES[kind] || PICTURES.tuk)(g, e || {}); g.restore();

@@ -56,6 +56,7 @@ export default {
   // ---- phone interface: menu
   'ph.newTour': 'New tour', 'ph.freeRide': 'Free ride', 'ph.more': '↓ more settings', 'ph.install': 'Install as an app',
   'ph.fsNo': 'No full screen here. Open the game in Chrome.',
+  'ph.fsIphone': 'Full screen on an iPhone: tap “Share” in the browser, then “Add to Home Screen”, and open the game from its icon.',
   'ph.fsBlocked': 'Full screen is not available here: {why}. Open the game in Chrome itself (⋮ → “Open in Chrome”) or add it to the home screen (⋮ → “Add to Home screen” / “Install app”).',
   'ph.pause': 'Pause', 'ph.resume': 'Resume ▶', 'ph.map': 'Full-screen map', 'ph.resetRoad': 'Back onto the road', 'ph.resetSureTour': 'Sure? In the tour −10 mood', 'ph.resetSure': 'Sure? Tap again',
   'ph.recenter': 'Re-centre the view', 'ph.restartTour': 'Restart the tour', 'ph.restartRun': 'Restart the run', 'ph.crazy': 'Wild ride', 'ph.editor': 'Level editor', 'ph.sounds': 'Sounds',

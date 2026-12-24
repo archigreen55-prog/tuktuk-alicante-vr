@@ -55,6 +55,7 @@ export default {
   'set.vibration': 'Vibration', 'set.lookReturn': 'Der Blick geht von selbst nach vorn zurück', 'set.language': 'Sprache',
   // ---- the pause menu
   'ph.newTour': 'Neue Tour', 'ph.freeRide': 'Freie Fahrt', 'ph.more': '↓ mehr Einstellungen', 'ph.install': 'Als App installieren', 'ph.fsNo': 'Hier geht kein Vollbild. Öffne das Spiel in Chrome.',
+  'ph.fsIphone': 'Vollbild auf dem iPhone: tippe im Browser auf „Teilen“, dann auf „Zu Home-Bildschirm hinzufügen“, und öffne das Spiel über sein Symbol.',
   'ph.fsBlocked': 'Vollbild ist hier nicht möglich: {why}. Öffne das Spiel direkt in Chrome (⋮ → „In Chrome öffnen“) oder lege es auf den Startbildschirm (⋮ → „Zum Startbildschirm hinzufügen“ / „App installieren“).',
   'ph.pause': 'Pause', 'ph.resume': 'Weiter ▶', 'ph.map': 'Große Karte', 'ph.resetRoad': 'Zurück auf die Straße', 'ph.resetSureTour': 'Sicher? In der Tour −10 Stimmung', 'ph.resetSure': 'Sicher? Noch einmal tippen',
   'ph.recenter': 'Blick zentrieren', 'ph.restartTour': 'Tour neu starten', 'ph.restartRun': 'Fahrt neu starten', 'ph.crazy': 'Wilde Fahrt', 'ph.editor': 'Level-Editor', 'ph.sounds': 'Klänge', 'ph.diag': 'Diagnose und Bericht',
