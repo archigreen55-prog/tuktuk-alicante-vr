@@ -7,7 +7,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { paintNight } from './night.js';
 import { buildBelen, buildAngels } from './belen.js';
 import { Leds } from './led.js';
-import { giftArch, moonSeat, palaceShow, goldCurtain, palmLights } from './displays.js';
+import { giftArch, moonSeat, palaceShow, goldCurtain, palmLights, picketFence } from './displays.js';
 import { fair, marketLight } from './fair.js';
 import { MARKET } from '../real/market.js';
 import { RIDE } from '../real/canalejas.js';
@@ -15,7 +15,7 @@ import { storeWall } from '../real/avenue.js';
 import { pairs } from '../geo.js';
 
 const GOLD = [1.5, 0.98, 0.36], SOFT = [0.95, 0.66, 0.3], WHITE = [0.95, 1.0, 1.15], ART = [1.0, 1.0, 1.0], ROPE = [1.0, 0.86, 0.55], CHAMPAGNE = [205, 160, 98];
-const TREE = [55.5, -95.5], STAR = [9.5, -184.5], RING = [283, 249], GIFT = [-195, 122.5, 0.78, 0.63], MOON = [42.5, -123.5, -0.87, 0.494], SHOW = [-588, 18.2, 0.907, -0.421], ANGELS = [[180, -95, 2.2], [-535, -214, 1.0]];
+const TREE = [55.5, -95.5], STAR = [9.5, -184.5], RING = [283, 249], GIFT = [-195, 122.5, 0.78, 0.63], MOON = [42.5, -123.5, -0.87, 0.494], SHOW = [-588, 18.2, 0.907, -0.421], ANGELS = [[180, -95, 2.2, 1.45], [-535, -214, 1.0, 1.45], [104.2, -714.1, -0.623, 1.45]];
 
 // garlands: motif, width and height of the panel, the lowest edge above the street, metres between two
 const KINDS = { stars: { w: 15, h: 2.8, y: 7.4, gap: 34 }, flake: { w: 12.5, h: 2.8, y: 6.6, gap: 32 }, baubles: { w: 13, h: 2.9, y: 7.6, gap: 30 }, small: { art: 'flake', w: 7.6, h: 1.75, y: 5.4, gap: 24 }, spray: { w: 7.6, h: 4.5, y: 6.0, gap: 30 },
@@ -97,7 +97,8 @@ export function buildXmas({ city, H, low, lamps, shops, palms = [], keepClear = 
   for (const b of city.buildings) { const p = pairs(b.p); if (Math.hypot(p[0][0] - bx, p[0][1] - bz) > 90 || /Ajuntament/.test(b.n || '')) continue; const mx = p.reduce((a, q) => a + q[0], 0) / p.length, mz = p.reduce((a, q) => a + q[1], 0) / p.length; p.forEach((a, i) => { const c = p[(i + 1) % p.length], l = Math.hypot(c[0] - a[0], c[1] - a[1]), ux = (c[0] - a[0]) / l, uz = (c[1] - a[1]) / l; let nx = -uz, nz = ux; const x = (a[0] + c[0]) / 2, z = (a[1] + c[1]) / 2; if ((x - mx) * nx + (z - mz) * nz < 0) { nx = -nx; nz = -nz; } const d = Math.hypot(bx - x, bz - z); if (l < 9 || d > 36 || ((bx - x) * nx + (bz - z) * nz) / d < 0.72) return; const n = Math.max(1, Math.round(l / 8.4)); for (let k = 0; k < n; k++) { const t = (k + 0.5) * l / n, X = a[0] + ux * t + nx * 0.7, Z = a[1] + uz * t + nz * 0.7; led.art('swag', panel(X, Z, ux, uz, l / n - 0.3, H(X, Z) + 4.3, 1.75), SOFT); } pool(x + nx * 3, z + nz * 3, 12, [150, 115, 70]); }); }
 
   // ---------- angels ----------
-  const angels = buildAngels({ H, low, at: ANGELS }); group.add(...angels); for (const [x, z] of ANGELS) { round(x, z, 1.25, 8); clear('angel', x, z); pool(x, z, 9, [200, 170, 130]); put(new THREE.CylinderGeometry(1.25, 1.35, 0.3, 16), '#8d8a84', x, H(x, z) + 0.1, z); }
+  const angels = buildAngels({ H, low, at: ANGELS }); group.add(...angels); for (const [x, z] of ANGELS) { round(x, z, 1.5, 8); clear('angel', x, z); pool(x, z, 9, [200, 170, 130]); put(new THREE.CylinderGeometry(1.4, 1.5, 0.3, 16), '#8d8a84', x, H(x, z) + 0.1, z); }
+  picketFence({ put, H }, ...ANGELS[2], 1.95, 1.75);   // the one at the bullring stands on the pavement, to the right of the gate, behind a low wooden fence (the owner's photos of 24 December 2026)
 
   // ---------- the light map ----------
   const warm = [122, 86, 54], strips = city.roads.map((r) => ({ p: r.p, w: r.w + 8, c: warm })); if (ex) { const c = Math.cos(ex.axis), s = Math.sin(ex.axis); strips.push({ p: [-240, -120, 0, 120, 240].flatMap((q) => [ex.centre[0] + c * q, ex.centre[1] + s * q]), w: 30, c: [130, 96, 62] }); }

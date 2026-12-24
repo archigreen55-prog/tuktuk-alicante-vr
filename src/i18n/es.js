@@ -26,7 +26,7 @@ export default {
   'vr.hintHands': 'Sujeta los dos mandos para girar, gira el derecho para acelerar', 'vr.hintStick': 'Gas: gatillo derecho, freno: gatillo izquierdo',
   'vr.center': 'Vuelve al centro', 'vr.hands': 'Manos a los lados', 'vr.grab': 'Agarra el manillar (grip)',
   // ---- records
-  'best.text': 'Récord: {stars} · {v} · {t}', 'best.arcade': 'Récord del tour loco: {v} · {stars} · {t}', 'best.none': 'Tour loco: aún sin récord', 'best.noneShort': 'Aún no hay récord. ¡Pon tú el primero!',
+  'best.text': 'Récord: {stars} · {v} · {t}', 'best.arcade': 'Récord del tour loco: {v} · {stars} · {t}', 'best.none': 'Tour loco: aún sin récord',
   // ---- the real tour panel
   'tour.boardingLine': 'Recogida · {v}', 'tour.waiting': 'Pasajeros esperando: {v}', 'tour.seating': 'Los pasajeros suben…', 'tour.approach': 'Acércate despacio y para en la zona amarilla',
   'tour.leaving': 'Los pasajeros bajan…', 'tour.factAhead': 'Dato por el camino · siguiente parada {a}/{b}', 'tour.finishLine': 'Final: de vuelta al hotel', 'tour.stop': 'Parada {a}/{b}',
@@ -71,10 +71,10 @@ export default {
   'hint.hand': 'Freno de mano a velocidad = derrape. Los largos dan dinero', 'hint.nitro': 'Mantén: hasta 120 km/h y más. El anillo muestra el depósito; se llena con botellas azules, monedas y puertas perfectas', 'hint.gate': 'Puertas: cruza el haz de luz. Justo por el centro = «¡Perfecto!»',
   'ph.advancedOpen': 'Ajustes ▾', 'ph.advancedClose': 'Ajustes ▴', 'ph.basic': 'Juego', 'ph.tapHint': 'toca', 'vig.weak': 'débil', 'vig.standard': 'normal', 'vig.strong': 'fuerte',
   // ---- loading
-  'st.textures': 'Dibujando texturas…', 'st.city': 'Cargando la ciudad…', 'st.terrain': 'Terreno…', 'st.photos': 'Fotos de las fachadas…', 'st.models': 'Monumentos en 3D…', 'st.build': 'Construyendo {n} casas…', 'st.shaders': 'Luces y colores…', 'st.ready': 'Listo',
+  'st.textures': 'Extendiendo el mosaico de la Explanada…', 'st.city': 'Plantando las palmeras…', 'st.terrain': 'Levantando el monte del castillo…', 'st.photos': 'Limpiando las ventanas…', 'st.models': 'Colocando los monumentos…', 'st.build': 'Construyendo {n} edificios…', 'st.shaders': 'Encendiendo el faro…', 'st.ready': '¡En marcha!',
   // ---- the title screen
   'btn.play': 'Jugar', 'btn.playKb': 'Jugar (teclado)', 'title.sub': 'ALICANTE', 'title.tag': 'Carreras en tuk-tuk por las calles reales de Alicante', 'title.crazy': 'TOUR LOCO', 'title.crazySub': 'carrera · derrapes · nitro · propinas',
-  'title.tour': 'Tour tranquilo', 'title.tourSub': 'paseo con pasajeros', 'title.free': 'Paseo libre', 'title.freeSub': 'conduce y recoge gente', 'title.about': 'Sobre el juego', 'title.settings': 'Ajustes ⚙', 'title.help': 'Ayuda', 'title.rotate': '↻ Gira el móvil para jugar', 'title.level': 'Nivel', 'title.best': 'Récord',
+  'title.tour': 'Tour tranquilo', 'title.tourSub': 'paseo con pasajeros', 'title.free': 'Paseo libre', 'title.freeSub': 'conduce y recoge gente', 'title.about': 'Sobre el juego', 'title.settings': 'Ajustes', 'title.help': 'Ayuda', 'title.level': 'Nivel', 'title.best': 'Récord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · fotos: Wikimedia Commons · 3D: Sketchfab · sonidos: créditos',
   'tip.1': '<b>Consejo:</b> cruza la puerta justo por el centro: +25 € y combo.', 'tip.2': '<b>Consejo:</b> con el freno de mano el tuk-tuk derrapa. Los derrapes largos dan dinero.', 'tip.3': '<b>Consejo:</b> el nitro también funciona en parado y es la única forma de pasar de 70 km/h.',
   'tip.4': '<b>Consejo:</b> pasar rápido y muy cerca de una pared sin tocarla da dinero.', 'tip.5': '<b>Consejo:</b> derribar conos y mesas da propina. Las paredes la quitan.', 'tip.6': '<b>Consejo:</b> en el tour tranquilo a los pasajeros les gusta la suavidad.',
@@ -83,7 +83,7 @@ export default {
   'place.more': 'Leer más ▸', 'place.close': 'Cerrar ✕', 'place.questions': 'Los visitantes preguntan', 'place.sources': 'Fuentes', 'place.photoBy': 'Foto: {a}, {l}', 'place.portraitBy': 'Retrato: {a}, {l}', 'place.noText': 'Descripción en preparación',
   'credit.count': 'El juego cuenta cuántas veces se abre, se empieza, se termina y se pulsa el botón de reserva, y con qué fluidez va. Solo sumas por día: sin cookies y sin nada sobre ti.',
   'credit.sounds': 'Sonidos: ', 'credit.photo': 'Foto de la fachada:', 'credit.scan': 'Escaneo 3D:', 'credit.dash': '© OpenStreetMap contributors · terreno © IGN (CNIG)',
-  'title.friends': 'Jugar con amigos', 'title.resume': 'Seguir desde el mismo sitio', 'title.toPlace': 'Ir hasta: {v}',
+  'title.friends': 'Jugar con amigos', 'title.townSub': 'todos los jugadores juntos', 'title.friendsSub': 'invítalos con un enlace', 'title.resume': 'Seguir desde el mismo sitio', 'title.toPlace': 'Ir hasta: {v}',
   'race.tab.solo': 'Solo', 'race.tab.friends': 'Amigos', 'race.tab.champ': 'Campeonato', 'race.close': 'Cerrar', 'race.more': 'Nombre, curvas, el reto de un amigo',
   // ---- the common town
   'town.title': 'Ciudad compartida', 'town.d': 'Un toque y ya estás dentro: todos conducen por la misma Alicante y hacen misiones juntos.', 'town.dBots': 'Aquí no hay servidor, así que conduces con bots. La gente real está en el juego público.', 'town.invited': 'Te han invitado a la ciudad compartida',

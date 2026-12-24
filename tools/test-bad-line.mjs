@@ -5,13 +5,13 @@ const html = readFileSync('index.html', 'utf8'), scripts = [...html.matchAll(/<s
 const session = new Map();   // lives through the reloads of one visit
 
 function page({ line = async () => new Response('{}'), online = true, maps = true, lang = 'en' } = {}) {
-  let clock = 0, n = 0; const jobs = new Map(), on = {}, asked = [], got = []; const el = () => ({ style: {}, classList: { add() {} }, append() {}, addEventListener() {}, textContent: '', appendChild() {} });
-  const parts = Object.fromEntries(['.ts-fill', '.ts-stage', '.ts-tip', '.ts-tag', '.ts-load'].map((c) => [c, el()])); parts['.ts-load'].append = (b) => { parts['.' + b.className] = b; };
+  let clock = 0, n = 0; const jobs = new Map(), on = {}, asked = [], got = []; const el = () => ({ style: { setProperty() {} }, getBoundingClientRect: () => ({ left: 0, top: 0, width: 0 }), classList: { add() {}, contains: () => false }, append() {}, addEventListener() {}, textContent: '', appendChild() {} });
+  const parts = Object.fromEntries(['.ts-fill', '.ts-stage', '.ts-tip', '.ts-tag', '.ts-load', '.ts-logo .w'].map((c) => [c, el()])); parts['.ts-load'].append = (b) => { parts['.' + b.className] = b; };
   const w = { innerWidth: 844, innerHeight: 390, reloads: 0, asked, parts, got, console, URL, URLSearchParams, Response, Blob, JSON, Date: Object.assign(function () {}, { now: () => 1e12 + clock }), Promise, Error, Object, Array, String, Math, RegExp,
     location: { href: 'https://alicantuk.pages.dev/play?lang=' + lang, search: '?lang=' + lang, hostname: 'alicantuk.pages.dev', hash: '', reload: () => { w.reloads++; } }, navigator: { onLine: online, userAgent: 'test', languages: [lang] }, history: { replaceState() {} },
     performance: { now: () => clock, getEntriesByType: () => got }, localStorage: { getItem: () => null }, sessionStorage: { getItem: (k) => session.get(k) ?? null, setItem: (k, v) => session.set(k, v) },
     matchMedia: () => ({ matches: true }), HTMLScriptElement: maps ? { supports: (t) => t === 'importmap' } : {}, addEventListener: (k, f) => { (on[k] = on[k] || []).push(f); },
-    document: { baseURI: 'https://alicantuk.pages.dev/play', documentElement: el(), head: { append() {} }, body: el(), createElement: el, addEventListener() {}, getElementById: () => ({ querySelector: (c) => parts[c] || null }), querySelector: () => ({ textContent: map }) },
+    document: { baseURI: 'https://alicantuk.pages.dev/play', documentElement: el(), head: { append() {} }, body: el(), createElement: el, addEventListener() {}, getElementById: () => ({ ...el(), querySelector: (c) => parts[c] || null }), querySelector: () => ({ textContent: map }) },
     setTimeout: (f, ms) => { jobs.set(++n, { f, at: clock + ms }); return n; }, setInterval: (f, ms) => { jobs.set(++n, { f, at: clock + ms, every: ms }); return n; }, clearInterval: (k) => jobs.delete(k), clearTimeout: (k) => jobs.delete(k),
     fetch: async (u) => { asked.push(String(u)); return line(String(u), asked.filter((q) => q === String(u)).length); } };
   w.window = w; w.top = w; w.parent = w; vm.createContext(w); for (const s of scripts) vm.runInContext(s, w);

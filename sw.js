@@ -46,8 +46,8 @@ async function page(e) {
   try { return await live; } catch { return new Response(OFFLINE, { headers: { 'content-type': 'text/html; charset=utf-8' } }); }
 }
 const OFFLINE = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alicantuk</title><style>
-html,body{margin:0;height:100%}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;padding:24px;text-align:center;background:linear-gradient(#22425a,#10161c);color:#fff;font:600 17px/1.45 system-ui,sans-serif}
-h1{margin:0;font-size:44px;font-weight:900;color:#ffd166;text-shadow:0 3px 0 #9a6400}p{margin:0;max-width:30em}button{min-height:48px;padding:8px 26px;border:0;border-radius:14px;background:#ffd166;color:#222;font:800 17px system-ui,sans-serif}</style></head>
+html,body{margin:0;height:100%}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-sizing:border-box;padding:24px;text-align:center;background:linear-gradient(#1539d6,#2e5eff);color:#fff;font:600 17px/1.45 system-ui,sans-serif}
+h1{margin:0;font-size:44px;font-weight:900;color:#fff}p{margin:0;max-width:30em}button{min-height:48px;padding:8px 26px;border:0;border-radius:14px;background:#ffc229;color:#0b1f4b;font:800 17px system-ui,sans-serif}</style></head>
 <body><h1>ALICANTUK</h1><p></p><button></button><script>
 const T={en:['There is no internet. The game opens by itself as soon as it is back.','Try again'],uk:['Немає інтернету. Гра відкриється сама, щойно він з’явиться.','Спробувати ще раз'],es:['No hay internet. El juego se abrirá solo en cuanto vuelva.','Intentar de nuevo'],de:['Kein Internet. Das Spiel öffnet sich von selbst, sobald es wieder da ist.','Noch einmal versuchen']};
 const l=(navigator.languages||[navigator.language||'en']).map((x)=>x.slice(0,2).toLowerCase()).find((x)=>T[x])||'en',t=T[l];document.documentElement.lang=l;document.querySelector('p').textContent=t[0];const b=document.querySelector('button');b.textContent=t[1];b.onclick=()=>location.reload();addEventListener('online',()=>location.reload());

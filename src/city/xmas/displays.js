@@ -109,3 +109,10 @@ export function palmLights(led, H, list, low) {
     led.glow([x, y + top * 0.6, z], 2.6 * k, [0.2, 0.12, 0.035]);
   }
 }
+
+// ---------- a low fence of wooden pickets round a figure; face: the direction it looks, w and d: half its width and depth ----------
+export function picketFence(t, x, z, face, size, w, d) {
+  const n = [Math.sin(face), Math.cos(face)], u = [n[1], -n[0]], y = t.H(x, z), at = (a, b) => [x + u[0] * a + n[0] * b, z + u[1] * a + n[1] * b], bar = (a, b, sx, sy, sz, h, c) => { const [px, pz] = at(a, b); t.put(new THREE.BoxGeometry(sx, sy, sz).rotateY(face), c, px, y + h, pz); };
+  const row = (a0, b0, a1, b1) => { const l = Math.hypot(a1 - a0, b1 - b0), k = Math.round(l / 0.24), along = Math.abs(a1 - a0) > 0.01; for (let i = 0; i <= k; i++) bar(a0 + (a1 - a0) * i / k, b0 + (b1 - b0) * i / k, along ? 0.1 : 0.03, 0.8, along ? 0.03 : 0.1, 0.45, i % 2 ? '#a8895c' : '#97784e'); for (const h of [0.25, 0.65]) bar((a0 + a1) / 2, (b0 + b1) / 2, along ? l : 0.05, 0.07, along ? 0.05 : l, h, '#8a6c45'); };
+  row(-w, d, w, d); row(-w, -d * 0.6, -w, d); row(w, -d * 0.6, w, d);
+}

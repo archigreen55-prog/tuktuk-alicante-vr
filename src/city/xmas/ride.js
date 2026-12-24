@@ -1,29 +1,40 @@
 // The mechanical tree in the Parque de Canalejas: 13 m high, branches hung with lights that change their colour, balls among them, ball-shaped
-// cabins with an open window going round below. Drawn by eye after press pictures; its exact spot in the park is a guess.
+// cabins with an open window going round below, a red and white ticket booth beside it. Drawn by eye after press pictures and the owner's photo
+// of 24 December 2026: leaf-shaped boards with two rows of lamps, red and golden balls under them, a big star.
 import * as THREE from 'three';
 import { rand } from '../geo.js';
 import { Kit, col } from '../real/kit.js';
+import { Spot } from '../real/monuments.js';
 
-const TIERS = [[5.5, 4.3, 12], [4.7, 5.7, 11], [3.9, 7.1, 10], [3.1, 8.4, 9], [2.3, 9.6, 7], [1.5, 10.7, 6], [0.8, 11.6, 5]];   // reach, height of the tips, branches
-const HUES = [[0.02, 1.15, 0.42], [0.06, 0.2, 1.8], [1.6, 0.05, 0.14], [0.75, 0.07, 1.5]], CABS = ['#7c2f3c', '#c8461f', '#22307c', '#8b8f9c', '#4b2a78', '#1f7f78', '#a3273b', '#c7922c'].map((c) => col(c, 1.05));
+const TIERS = [[5.5, 3.75, 9, 0.9], [4.6, 4.9, 8, 1.2], [3.7, 6.3, 8, 1.4], [3.0, 7.7, 7, 1.5], [2.5, 9.0, 7, 1.5], [2.0, 10.2, 6, 1.5]], BOOTH = [-3.3, -7.5];   // reach, height of the tips, branches, how far they droop; the booth from the middle of the ride
+const HUES = [[1.7, 0.05, 0.08], [0.02, 1.15, 0.42], [0.06, 0.2, 1.8], [0.75, 0.07, 1.5]], CABS = ['#7c2f3c', '#c8461f', '#22307c', '#8b8f9c', '#4b2a78', '#1f7f78', '#a3273b', '#c7922c'].map((c) => col(c, 1.05));
 
 export function buildRide({ H, mats, low, at: [x, z], turn }) {
-  const y = H(x, z) + 0.06, group = new THREE.Group(), base = new Kit(false), seg = low ? 16 : 24, STEEL = col('#aeb4ba'), RED = col('#8e1b22'), FIR = col('#1d5a33', 1.2), FIR2 = col('#174a2b', 1.1), GOLD = col('#ffd58a', 1.9);
-  base.revolve('vertex', x, z, y, [[6.6, -0.2], [6.6, 0.4], [6.3, 0.45], [0, 0.45]], seg, col('#6f6c68')); base.revolve('vertex', x, z, y, [[6.62, 0.08], [6.66, 0.08], [6.66, 0.32], [6.62, 0.32]], seg, RED); base.revolve('vertex', x, z, y, [[1.25, 0.45], [0.85, 1.1], [0.55, 4.6]], 10, col('#26302a'));
-  for (let i = 0; i < 30; i++) { if (i % 15 < 2) continue; const a = i / 30 * 6.2832, b = (i + 1) / 30 * 6.2832, P = (q, h) => [x + Math.cos(q) * 6.5, y + h, z + Math.sin(q) * 6.5], n = Array(4).fill([Math.cos(a), 0, Math.sin(a)]); for (const [h0, h1] of [[1.38, 1.44], [0.92, 0.96]]) base.quad('vertex', [P(a, h0), P(b, h0), P(b, h1), P(a, h1)], n, [0, 0, 1, 0, 1, 1, 0, 1], STEEL); base.revolve('vertex', P(a, 0)[0], P(a, 0)[2], y, [[0.025, 0.4], [0.025, 1.44]], 4, STEEL); }
+  const y = H(x, z) + 0.06, group = new THREE.Group(), base = new Kit(false), seg = low ? 16 : 24, STEEL = col('#aeb4ba'), IRON = col('#24282b'), RED = col('#8e1b22'), FIR = col('#1d5a33', 1.2), FIR2 = col('#174a2b', 1.1), BALLS = [col('#b3121c', 1.3), col('#b98426', 1.0)], STAR = [col('#e8922e', 1.0), col('#f4b455', 1.15), col('#ff2a1c', 1.6)];
+  base.revolve('vertex', x, z, y, [[6.5, -0.3], [6.5, 0.2], [6.3, 0.25], [0, 0.25]], seg, col('#6f6c68')); base.revolve('vertex', x, z, y, [[6.52, 0.02], [6.56, 0.02], [6.56, 0.18], [6.52, 0.18]], seg, RED); base.revolve('vertex', x, z, y, [[1.25, 0.25], [0.85, 1.1], [0.55, 4.6]], 10, col('#26302a'));
+  for (let i = 0; i < 30; i++) { if (i % 15 < 2) continue; const a = i / 30 * 6.2832, b = (i + 1) / 30 * 6.2832, P = (q, h) => [x + Math.cos(q) * 6.4, y + h, z + Math.sin(q) * 6.5], n = Array(4).fill([Math.cos(a), 0, Math.sin(a)]); for (const [h0, h1] of [[1.22, 1.3], [0.42, 0.48]]) base.quad('vertex', [P(a, h0), P(b, h0), P(b, h1), P(a, h1)], n, [0, 0, 1, 0, 1, 1, 0, 1], IRON); base.revolve('vertex', P(a, 0)[0], P(a, 0)[2], y, [[0.03, 0.2], [0.03, 1.3]], 4, IRON); }
+  // the ticket booth: red boards in white frames, an open counter on its left
+  const bx = x + BOOTH[0], bz = z + BOOTH[1], Q = new Spot(base, bx, bz, Math.atan2(0.79, -0.61), H(bx, bz), 0.1), WHITE = col('#ece9e2'), CREAM = col('#d9c7a0', 1.15), wall = (...o) => Q.box('vertex', ...o);
+  wall(-1.9, 1.9, -1.1, -1.0, -0.3, 2.6, RED); wall(-1.9, -1.8, -1.1, 1.1, -0.3, 2.6, RED); wall(-0.1, 1.9, -1.0, 1.1, -0.3, 2.6, RED); wall(-1.8, -0.1, -1.0, -0.9, 0.9, 2.6, CREAM); wall(-1.9, -0.1, 0.95, 1.15, -0.3, 1.05, RED); wall(-1.95, -0.05, 0.85, 1.3, 1.05, 1.12, WHITE); wall(-2.0, 2.0, -1.2, 1.25, 2.55, 2.75, WHITE);
+  for (const u of [-1.9, -0.1, 0.9, 1.85]) wall(u - 0.06, u + 0.06, 1.1, 1.17, -0.2, 2.6, WHITE); wall(0.3, 0.6, 1.1, 1.13, 1.5, 2.1, CREAM);
+  const prints = [[-2, -1.2], [2, -1.2], [2, 1.3], [-2, 1.3]].flatMap(([u, v]) => [bx + Q.c * u - Q.s * v, bz + Q.s * u + Q.c * v]);
   const lamps = [0, 1].map(() => new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })), lit = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide });
   group.add(base.build(mats, 'real ride base'));
   // everything above the trunk turns together
   const spin = new THREE.Group(), k = new Kit(false), L = new Kit(false), UV = [0, 0, 1, 0, 1, 1, 0, 1], bulb = (mat, [a, b, c], w, tone) => { for (const [u, v] of [[1, 0], [0, 1]]) L.quad(mat, [[a - u * w, b, c - v * w], [a, b - w, c], [a + u * w, b, c + v * w], [a, b + w, c]], Array(4).fill([v, 0, u]), UV, tone); };
   spin.position.set(x, y, z); k.revolve('vertex', 0, 0, 0, [[0.5, 3.4], [0.34, 7], [0.1, 12.2]], 8, FIR2); const tones = [col('#ffffff', 1), col('#d8e6ff', 0.9), col('#ffe0ea', 0.95)];
   const ball = (cx, cy, cz, r, c, n) => k.revolve('vertex', cx, cz, cy, Array.from({ length: n + 1 }, (_, i) => [Math.max(0.001, Math.sin(i / n * Math.PI)) * r, -Math.cos(i / n * Math.PI) * r]), n + 3, c, { smooth: true });
-  TIERS.forEach(([R, h, n], t) => { for (let i = 0; i < n; i++) {
-    const a = (i + (t % 2) * 0.5) / n * 6.2832, c = Math.cos(a), s = Math.sin(a), at = (r, d, w = 0) => [c * r - s * w, h + d, s * r + c * w], line = [[0.2, 0.95], [R * 0.55, 0.12], [R, 0]], wide = [0.16, 0.34, 0.06];   // it droops from the trunk and lifts its tip
-    for (let j = 0; j < 2; j++) { const [r0, d0] = line[j], [r1, d1] = line[j + 1], w0 = wide[j], w1 = wide[j + 1]; for (const e of [-1, 1]) k.quad('vertex', [at(r0, d0 + 0.12), at(r1, d1 + 0.12), at(r1, d1 - 0.1, e * w1), at(r0, d0 - 0.1, e * w0)], Array(4).fill([-s * e * 0.6, 0.8, c * e * 0.6]), UV, i % 2 ? FIR : FIR2); k.quad('vertex', [at(r0, d0 - 0.1, w0), at(r1, d1 - 0.1, w1), at(r1, d1 - 0.1, -w1), at(r0, d0 - 0.1, -w0)], Array(4).fill([0, -1, 0]), UV, FIR); }
-    const N = Math.max(4, Math.round(R * (low ? 2.6 : 4.2))); for (let j = 0; j < N; j++) { const f = 0.14 + 0.86 * (j + 0.5) / N, r = R * f, d = f < 0.55 ? 0.95 + (0.12 - 0.95) * f / 0.55 : 0.12 * (1 - f) / 0.45, e = j % 2 ? 1 : -1; bulb('lamp' + (j + i) % 2, at(r, d - 0.12 - (j % 3) * 0.1, e * 0.24 * (1.2 - f)), 0.062, tones[(i + j) % 3]); }
-    if (i % 2 === t % 2 && t < 6) { const r = R * (0.62 + 0.2 * rand(i + t * 9)), q = 0.3 - t * 0.025, [bx, by, bz] = at(r, -0.28 - q); ball(bx, by, bz, q, CABS[(i + t * 3) % 8], low ? 5 : 7); } } });
-  // the star
-  for (const e of [0, 1.5708]) for (let i = 0; i < 5; i++) { const a = i / 5 * 6.2832 + 1.5708, P = (b, r) => [Math.cos(e) * Math.cos(b) * r, 12.55 + Math.sin(b) * r, Math.sin(e) * Math.cos(b) * r]; L.quad('lit', [[0, 12.55, 0], P(a - 0.63, 0.3), P(a, 0.85), P(a + 0.63, 0.3)], Array(4).fill([-Math.sin(e), 0, Math.cos(e)]), UV, GOLD); }
+  const wide = (f) => (f < 0.5 ? 0.2 + 0.9 * f : 0.65 - 1.18 * (f - 0.5)), drop = (f, D) => D * (1 - f) ** 1.5;   // half the width of a board and its height above the tip
+  TIERS.forEach(([R, h, n, D], t) => { for (let i = 0; i < n; i++) {
+    const a = (i + (t % 2) * 0.5) / n * 6.2832, c = Math.cos(a), s = Math.sin(a), at = (r, d, w = 0) => [c * r - s * w, h + d, s * r + c * w], K = [0.04, 0.35, 0.7, 1], tone = i % 2 ? FIR : FIR2;
+    for (let j = 0; j < 3; j++) { const [f0, f1] = [K[j], K[j + 1]], [r0, r1] = [R * f0, R * f1], [d0, d1] = [drop(f0, D), drop(f1, D)], [w0, w1] = [wide(f0), wide(f1)];
+      for (const e of [-1, 1]) { k.quad('vertex', [at(r0, d0 + 0.1), at(r1, d1 + 0.1), at(r1, d1 - 0.08, e * w1), at(r0, d0 - 0.08, e * w0)], Array(4).fill([-s * e * 0.5, 0.85, c * e * 0.5]), UV, tone); if (j) k.quad('vertex', [at(r0 - 0.1, d0 - 0.08, e * w0), at(r0 + 0.35, drop(f0 + 0.35 / R, D) - 0.08, e * w0 * 0.9), at(r0 + 0.34, d0 - 0.28, e * (w0 + 0.2)), at(r0 + 0.34, d0 - 0.28, e * (w0 + 0.2))], Array(4).fill([0, 1, 0]), UV, tone); }   // the thorns of the leaf
+      k.quad('vertex', [at(r0, d0 - 0.09, w0), at(r1, d1 - 0.09, w1), at(r1, d1 - 0.09, -w1), at(r0, d0 - 0.09, -w0)], Array(4).fill([0, -1, 0]), UV, FIR2); }
+    const N = Math.max(4, Math.round(R * (low ? 1.5 : 2.4))); for (let j = 0; j < N; j++) { const f = 0.16 + 0.8 * (j + 0.5) / N; for (const e of [-1, 1]) bulb('lamp' + (j + i) % 2, at(R * f, drop(f, D) - 0.02, e * wide(f) * 0.96), 0.07, tones[(i + j) % 3]); }
+    for (let j = 0; j < (R > 3.5 && !low ? 2 : 1); j++) { if ((i + t) % 2 && (low || j)) continue; const f = 0.86 - j * 0.34, q = 0.22 - t * 0.01, [bx, by, bz] = at(R * f, drop(f, D) - 0.12 - q, (i % 2 ? 1 : -1) * wide(f) * 0.4); ball(bx, by, bz, q, (i + j) % 2 ? BALLS[0] : BALLS[1], low ? 5 : 7); } } });
+  // the star: a golden body with five edges and red lamps
+  { const S = 13.35, P = (i, r, q = 0) => { const b = 1.5708 + i * 0.6283; return [Math.cos(b) * r, S + Math.sin(b) * r, q]; }; k.revolve('vertex', 0, 0, 0, [[0.08, 11.9], [0.08, 12.9]], 6, FIR2);
+    for (let i = 0; i < 10; i++) for (const e of [-1, 1]) { const r = (j) => (j % 2 ? 0.52 : 1.2); L.quad('lit', [[0, S, e * 0.24], P(i, r(i)), P(i + 1, r(i + 1)), P(i + 1, r(i + 1))], Array(4).fill([0, 0, e]), UV, i % 2 ? STAR[0] : STAR[1]); for (const f of [0.35, 0.68]) if (i % 2 === 0) bulb('lit', P(i, 1.2 * f, e * (0.26 - 0.2 * f)), 0.055, STAR[2]); } }
   // the cabins: a ball with a round window to the outside, a bright inside, two people, snow dots
   const M = 8, RC = 4.75, R = 1.02, CY = 1.75, nu = low ? 14 : 18, nv = low ? 8 : 10;
   for (let i = 0; i < M; i++) {
@@ -38,7 +49,7 @@ export function buildRide({ H, mats, low, at: [x, z], turn }) {
   // the haze of coloured light round it
   const cv = document.createElement('canvas'); cv.width = cv.height = 64; { const g = cv.getContext('2d'), q = g.createRadialGradient(32, 32, 0, 32, 32, 32); q.addColorStop(0, 'rgba(255,255,255,.55)'); q.addColorStop(0.3, 'rgba(255,255,255,.26)'); q.addColorStop(0.55, 'rgba(255,255,255,.08)'); q.addColorStop(0.8, 'rgba(255,255,255,.015)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); }
   const haze = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), blending: THREE.AdditiveBlending, depthWrite: false, fog: false })); haze.position.set(x, y + 6.8, z); haze.scale.set(20, 21, 1); haze.renderOrder = 121; group.add(haze);
-  // green, blue, red, violet: each holds for a while and flows into the next; the second half of the lamps runs ahead, so two colours mix
+  // red, green, blue, violet: each holds for a while and flows into the next; the second half of the lamps runs ahead, so two colours mix
   let t = 0; const hue = (m, q) => { const i = Math.floor(q) % 4, f = Math.min(1, Math.max(0, (q % 1 - 0.6) / 0.4)), a = HUES[i], b = HUES[(i + 1) % 4]; m.color.setRGB(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f); }, shine = () => { hue(lamps[0], t / 7); hue(lamps[1], t / 7 + 0.45); haze.material.color.copy(lamps[0].color).add(lamps[1].color).multiplyScalar(0.1); }; shine();
-  return { group, spin, x, z, tick(dt) { t += dt; const u = t % 60, up = Math.max(0, Math.min(1, (u - 6) / 10, (54 - u) / 10)), e = up * up * (3 - 2 * up); spin.rotation.y += dt * 0.42 * Math.max(0.12, Math.min(1, u / 5, (60 - u) / 5)); spin.position.y = y + e * (0.45 + 0.2 * Math.sin(t * 0.5)); shine(); } };
+  return { group, spin, x, z, prints, tick(dt) { t += dt; const u = t % 60, up = Math.max(0, Math.min(1, (u - 6) / 10, (54 - u) / 10)), e = up * up * (3 - 2 * up); spin.rotation.y += dt * 0.42 * Math.max(0.12, Math.min(1, u / 5, (60 - u) / 5)); spin.position.y = y + e * (0.45 + 0.2 * Math.sin(t * 0.5)); shine(); } };
 }
