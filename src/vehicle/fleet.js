@@ -4,11 +4,12 @@
 //   id      the key of the vehicle, for ever
 //   base    the model it is built on: a key of MODELS in tuktuk.js ('gt' = the electric tour tuk-tuk with three rows of seats)
 //   brand   the name written on it; the garage shows the same name
+//   plate   what stands on its number plate while the player has typed no name of their own; never a real number
 //   body, canvas, hide   the paint, the roof and the cover of the spare wheel, the seats
 //   art     what the emblem looks like: sky (its colours from the top down), ink (the letters), small (the line under the name)
 export const FLEET = [
   // consent of the driver, passed on by the owner of the game, 24.12.2026
-  { id: 'blanco', base: 'gt', brand: 'Alicante Tours NL', body: 0xf2f3f4, canvas: 0xe9e4c2, hide: 0x9c5a43, art: { sky: ['#0f9aa8', '#7cc7a4', '#f6b545', '#ee7a2f'], ink: '#12333d', small: 'TUK TUK · ALICANTE' } },
+  { id: 'blanco', base: 'gt', brand: 'Alicante Tours NL', plate: 'MARK', body: 0xf2f3f4, canvas: 0xe9e4c2, hide: 0x9c5a43, art: { sky: ['#0f9aa8', '#7cc7a4', '#f6b545', '#ee7a2f'], ink: '#12333d', small: 'TUK TUK · ALICANTE' } },
 ];
 // what the physics must know about a model: m ahead of the driver's hip to one more collision circle, because the front wheel stands farther ahead than in the game's own tuk-tuk
 const NOSE = { gt: 1.0 };
