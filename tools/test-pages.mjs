@@ -41,7 +41,7 @@ if (own) {
   for (const path of seen.keys()) {
     const s = readFileSync(join(at, path, 'index.html'), 'utf8'), lang = path.slice(0, 2), to = [...s.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
     ok(`${path} the logo leads to the landing page`, s.includes(`<a class="brand" href="${base}/${lang}">`)); ok(`${path} the game is at /play`, to.some((u) => u.startsWith(`${base}/play?`) && u.endsWith(`from=google&lang=${lang}`)));
-    ok(`${path} nothing leads to the old root`, !to.some((u) => /^(\.\.\/)+(\?|$)/.test(u)), to.find((u) => /^(\.\.\/)+(\?|$)/.test(u))); ok(`${path} a copy leads to the site`, s.includes("location.replace(document.querySelector('link[rel=canonical]').href"));
+    ok(`${path} nothing leads to the old root`, !to.some((u) => /^(\.\.\/)+(\?|$)/.test(u)), to.find((u) => /^(\.\.\/)+(\?|$)/.test(u))); ok(`${path} a copy leads to the site`, s.includes("location.replace(document.querySelector('link[rel=canonical]').href")); ok(`${path} its guests are counted`, s.includes(`/count', '{"e":"page","from":"google"}')`));
   }
   const all = readFileSync(join(at, 'sitemap.xml'), 'utf8'); for (const l of ['', 'es', 'en', 'de', 'uk']) ok(`the landing page /${l} in the sitemap`, all.includes(`<loc>${base}/${l}</loc>`));
   ok('robots.txt names the sitemap', readFileSync(join(at, 'robots.txt'), 'utf8').includes(`Sitemap: ${base}/sitemap.xml`)); rmSync(at, { recursive: true, force: true });

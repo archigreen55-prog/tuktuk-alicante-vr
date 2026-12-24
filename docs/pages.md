@@ -30,9 +30,9 @@ Where the buttons lead depends on what stands at the root of the site (`ways` in
 |---|---|---|
 | the logo | the game | the landing page in the language of the page, `/es` |
 | “Open in the game” | `?place=<id>&lang=es` | `/play?place=<id>&from=google&lang=es`; `google` is the source for the counter |
-| the tour | WhatsApp | the ticket of the landing page with the place, or the day of the ship, `/es?see=<id>#tour`, `/es?day=2027-04-05#tour` |
+| the tour | WhatsApp | the ticket of the landing page with the place, or the day of the ship, `/es?game=google&see=<id>#tour`, `/es?game=google&day=2027-04-05#tour` |
 
-The folders `es/`, `en/`, `de/` of the pages and the addresses `/es`, `/en`, `/de` of the landing page live side by side: the rules in `_redirects` are for the exact address, so never write `/es/*` there. With the landing page `sitemap.xml` names its five addresses as well, and `robots.txt` names the sitemap.
+The folders `es/`, `en/`, `de/` of the pages and the addresses `/es`, `/en`, `/de` of the landing page live side by side: the rules in `_redirects` are for the exact address, so never write `/es/*` there. With the landing page `sitemap.xml` names its five addresses as well, `robots.txt` names the sitemap, and a guest who comes to a page from outside is one more in the sums of the day (`{ e: 'page', from: 'google' }`, `stats.html`).
 
 A new page needs, before anything is written:
 

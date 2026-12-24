@@ -20,7 +20,7 @@ const landed = process.argv.includes('--landed') || (site !== TODAY && existsSyn
 const query = (o) => { const s = Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&'); return s && `?${s}`; };
 // home: the logo; game(place); tour(place, day of the ship): the ticket on the landing page, or WhatsApp itself while there is none, null without a number
 const ways = (lang, up) => (landed
-  ? { home: `${site}/${lang}`, game: (id) => `${site}/play${query({ place: id, from: 'google', lang })}`, tour: (id, day) => (config.hasTicket && config.hasTicket() ? `${site}/${lang}${query({ see: id, day })}#tour` : null) }
+  ? { home: `${site}/${lang}`, game: (id) => `${site}/play${query({ place: id, from: 'google', lang })}`, tour: (id, day) => (config.hasTicket && config.hasTicket() ? `${site}/${lang}${query({ game: 'google', see: id, day })}#tour` : null) }
   : { home: up, game: (id) => up + query({ place: id, lang }), tour: (id) => bookingLink(lang, id ? story(id).es.name : '') });
 const all = (dir) => Promise.all(readdirSync(join(HERE, 'pages', dir)).filter((f) => f.endsWith('.mjs')).map(async (f) => (await import(`./pages/${dir}/${f}`)).default));
 const CALLS = [divina, ...await all('calls')].sort((a, b) => (a.date < b.date ? -1 : 1)), PLACES = [basilica, ...await all('places')], PAGES = [...PLACES, ...CALLS], byId = Object.fromEntries(PAGES.map((p) => [p.id, p])), LANGS = ['es', 'en', 'de'];
@@ -38,6 +38,8 @@ const ships = (keys) => CALLS.filter((q) => q.stops.some((s) => s.n && keys.incl
 const context = (lang, o) => ({ lang, name: GAME.name, story, spot, air, ships, has: (id) => !!byId[id], hasStory: (id) => !!(PHOTOS[id] || (stories.get(id) || {}).photo), city: (p) => cityView(view, p, p.stops.filter((s) => s.n).map((s) => p[lang].labels[s.n])), root: site + '/', share: `${site}/assets/pages/share.jpg`, ...o });
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
+// one more guest of these pages: only a sum of the day, as on the landing page; not robots, not the owner's own devices, not once more on the next page
+const live = JSON.parse(readFileSync(join(ROOT, 'data/races/index.json'), 'utf8')).live, COUNT = landed && live ? `<script>try { if (location.origin === '${site}' && !navigator.webdriver && localStorage.getItem('tuktuk.editor') !== 'true' && !document.referrer.startsWith('${site}/')) navigator.sendBeacon('${live.replace(/^ws/, 'http').replace(/\/$/, '')}/count', '{"e":"page","from":"google"}'); } catch { /* no storage: not counted */ }</script>\n` : '';
 // GitHub Pages is not for business and the server's address is for the server: from both to the site
 const HOME = `<script>if (/\\.(github\\.io|workers\\.dev)$/.test(location.hostname)) location.replace(document.querySelector('link[rel=canonical]').href + location.hash);</script>\n`;
 function head(c, page, url, css) {
@@ -53,7 +55,7 @@ if (out) {
     const path = p.path[lang], up = '../'.repeat(path.split('/').length - 1), img = `${up}assets/pages/`, page = { ...p, t: p[lang], ships: p.kind === 'liner' ? others(p) : null };
     const c = context(lang, { ...ways(lang, up), slug: slug(p), img, font: img + 'font/', photo: (id) => { const q = PHOTOS[id] || story(id).photo; used.add(q.src); return { src: up + q.src, credit: q.credit }; }, page: (q, l) => { const g = typeof q === 'string' ? byId[q] : byId[q.id]; return up + g.path[l]; } }), url = `${site}/${path}`;
     c.share = `${site}/assets/pages/share-${slug(p)}.jpg`;
-    const html = `${head(c, page, url, css(c.font, [p]))}<body style="margin:0">\n${body(c, page)}\n<script>${js([p]).replace(/^\/\/.*\n/, '')}</script>\n</body>\n</html>\n`;
+    const html = `${head(c, page, url, css(c.font, [p]))}<body style="margin:0">\n${body(c, page)}\n<script>${js([p]).replace(/^\/\/.*\n/, '')}</script>\n${COUNT}</body>\n</html>\n`;
     mkdirSync(join(dir, path), { recursive: true }); writeFileSync(join(dir, path, 'index.html'), html); done.push([path, html.length]);
   }
   const urls = PAGES.flatMap((p) => LANGS.map((l) => `<url><loc>${site}/${p.path[l]}</loc><lastmod>${p.checked}</lastmod>${LANGS.map((k) => `<xhtml:link rel="alternate" hreflang="${k}" href="${site}/${p.path[k]}"/>`).join('')}</url>`));
