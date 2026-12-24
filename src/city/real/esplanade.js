@@ -37,7 +37,7 @@ export const ESPLANADE = /Esplanada|Explanada/;
 export function esplanadeGeometry() {
   return { hedge: leafy(1.6, 0.95, 0.75), hedgeCore: core(1.6, 0.95, 0.75), shrub: leafy(1.6, 0.36, 1.0), planter: planter(), planted: leafy(1.35, 0.5, 0.5, 0.5), table: table(), folded: folded(), canopy: canopy() };
 }
-// put(layer, x, z, turn, scale); free(x, z, d): no wall, no other street, no driver's line within d
+// put(layer, x, z, turn, scale), free(x, z, d): no wall, no other street, no driver's line within d
 export function placeEsplanade({ city, H, put, free, wallFree, foot, lampAt, seats }) {
   const sea = city.plazas.find((p) => p.k === 'explanada'); if (!sea) return;
   for (const r of city.roads) {

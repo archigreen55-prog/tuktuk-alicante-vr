@@ -1,6 +1,7 @@
-// The addresses on the printed cards: https://<this worker>/q/<card>. Paper cannot be changed, this table can: a card leads where the line below says, from the next
-// deploy of the worker on. The name of a card is <where it lies>-<its language> and is also what the counter remembers (?from=, src/count.js): tuk = in the
-// tuk-tuk, port = at the ship. A new card = a new line; never remove one that has been printed.
+// The addresses on the printed cards: <address of the game>/q/<card>, answered by functions/q/[card].js on the game's own address and by worker.js on the server's.
+// Paper cannot be changed, this table can: a card leads where the line below says, from the next release on. The name of a card is <where it lies>-<its language>
+// and is also what the counter remembers (?from=, src/count.js): tuk = in the tuk-tuk, port = at the ship. A new card = a new line; never remove one that has been printed.
+export const SERVER = 'https://crazy-tuk.archigreen55.workers.dev';   // the Worker: rooms, town, table, sums; the same as "live" in data/races/index.json
 const game = (from, lang) => `/?from=${from}&lang=${lang}`;
 export const CARDS = Object.fromEntries(['tuk', 'port'].flatMap((place) => ['es', 'en', 'de'].map((lang) => [`${place}-${lang}`, game(`${place}-${lang}`, lang)])));
 

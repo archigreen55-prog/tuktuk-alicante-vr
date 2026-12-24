@@ -59,6 +59,6 @@ export function figGeometry(kind, level, low) {
   return { wood, leaves: make(p, n, u, c) };
 }
 function make(p, n, u, c, i = null) { const g = new THREE.BufferGeometry(); for (const [k, l, s] of [['position', p, 3], ['normal', n, 3], ['uv', u, 2], ['color', c, 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(l, s)); if (i) g.setIndex(i); return g; }
-// put(layer, x, z, turn, scale, y, colour); the scale is a list here: crown, height, crown
+// put(layer, x, z, turn, scale, y, colour), where the scale is a list: crown, height, crown
 export function plantFigs(put, H, inBed) { FIGS.forEach(([x, z, kind, h, crown], i) => { const s = crown / (kind === 'big' ? 30 : 24), S = [s, h / 20, s]; const y = H(x, z) + (inBed(x, z) ? 0.4 : 0); put(kind + 'Fig', x, z, i * 1.7, S, y); put(kind + 'FigFar', x, z, i * 1.7, S, y); }); }
 export const figPrints = () => FIGS.map(([x, z, kind, , , girth]) => { const r = Math.max(0.6, girth / 6.28 * 1.25); return Array.from({ length: 8 }, (_, i) => [x + Math.cos(i * 0.785) * r, z + Math.sin(i * 0.785) * r]).flat(); });

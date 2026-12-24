@@ -90,7 +90,7 @@ export function createRaceUi(api) {
       pos.textContent = `${race.position}`; el('small', null, ` / ${race.total}`, pos);
       gap.className = `rh-gap ${g && g.ahead ? 'a' : 'b'}`; gap.textContent = g ? t(g.ahead ? 'race.ahead' : 'race.behind', { n: g.name, m: Math.round(g.m / 5) * 5 }) : '';
     },
-    // r: Race.finish(); info: { title, tips, best (s | null), record }
+    // r: Race.finish(), info: { title, tips, best (s | null), record }
     result(r, info) {
       view = 'result';
       const c = card(), h = el('h2', null, null, c); el('span', null, t('race.finish'), h); el('small', null, info.title, h); bookPill(h);

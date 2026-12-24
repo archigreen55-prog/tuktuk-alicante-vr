@@ -4,6 +4,7 @@
   "type": "module",
   "description": "The game itself needs no build and no packages; these are only for the tools: sharp for tools/prepare-facade.mjs (photo facades), gltf-transform + meshoptimizer for tools/prepare-model.mjs (3D scans).",
   "scripts": {
+    "check": "node tools/check-all.mjs",
     "facades": "node tools/prepare-facade.mjs",
     "city": "node tools/build-city.mjs",
     "models": "node tools/prepare-model.mjs"

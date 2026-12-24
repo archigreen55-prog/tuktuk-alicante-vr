@@ -6,6 +6,7 @@
 node_modules
 docs
 server
+functions
 tools
 landing
 package.json

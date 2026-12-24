@@ -104,6 +104,6 @@ export function buildMonuments({ H, mats, low, sea = 0 }) {
     const a = near.build(mats, 'real monument ' + name), b = far.build(mats, 'real monument far ' + name, true); for (const m of a.children) if (m.name.endsWith(' vertex')) m.castShadow = true; tris += a.userData.tris; group.add(a, b); list.push({ x, z, a, b, share, on: true });
     if (r) prints.push(Array.from({ length: r > 3 ? 14 : 8 }, (_, i, l = r > 3 ? 14 : 8) => name === 'bulls' ? [Math.cos(i / l * 6.2832) * 9.3, Math.sin(i / l * 6.2832) * 4.7] : [Math.cos(i / l * 6.2832) * r, Math.sin(i / l * 6.2832) * r]).flatMap(([u, v]) => [x + Math.cos(turn) * u - Math.sin(turn) * v, z + Math.sin(turn) * u + Math.cos(turn) * v]));
   }
-  const D = low ? 45 : 85, FAR = low ? 230 : 380; group.updateMatrixWorld(true);
+  const D = low ? 38 : 85, FAR = low ? 230 : 380; group.updateMatrixWorld(true);
   return { group, footprints: prints, tris, sizes, count: list.length, update(eye) { for (const o of list) { const d = Math.hypot(eye.x - o.x, eye.z - o.z); o.on = d < D * o.share + (o.on ? 5 : 0); o.a.visible = o.on; o.b.visible = !o.on && d < FAR; } } };
 }
