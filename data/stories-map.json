@@ -38,6 +38,7 @@
   "sanantonio": {"room": "santa-maria", "e": 9.6, "v": 3.6, "y": 0.9, "h": 5.2, "w": 3.2},
   "juanes": {"room": "santa-maria", "e": 8.45, "v": 13.15, "y": 1.15, "h": 1.72, "w": 1.4},
   "gothicvirgin": {"room": "santa-maria", "e": 3.75, "v": 0.9, "y": 0.8, "h": 5.8, "w": 3.4},
+  "canalejasmonument": {"monuments": ["canalejas"], "h": 12.5},
   "lions": {"monuments": ["lion a", "lion b"]},
   "dogs": {"monuments": ["dog a", "dog b", "dog c"]},
   "flautist": {"monuments": ["flautist"]},
@@ -178,7 +179,7 @@
  "places": {
   "casaCarbonell": {"name": {"uk": "Каса Карбонель", "en": "Casa Carbonell"}, "osm": ["relation/21053576"], "icon": "🏛️", "at": [448.6, 150.8]},
   "explanada": {"name": {"uk": "Еспланада", "en": "The Explanada"}, "kind": "street", "icon": "🌊", "at": [240, 267], "r": 15, "line": [[0, 396], [138.4, 318.6], [257, 258.2], [371.2, 193.4], [475.4, 140.8]]},
-  "canalejas": {"name": {"uk": "Парк Каналехас", "en": "Canalejas Park"}, "monument": "canalejas", "icon": "🌳", "h": 9, "r": 16, "line": [[-15, 418], [-60, 488], [-190, 660]]},
+  "canalejas": {"name": {"uk": "Парк Каналехас", "en": "Canalejas Park"}, "kind": "square", "icon": "🌳", "at": [-35, 451], "sign": 4.5, "r": 16, "line": [[-27, 440], [-60, 488], [-190, 660]]},
   "ficus": {"name": {"uk": "Велетенський фікус", "en": "The giant fig tree"}, "kind": "square", "icon": "🌳", "r": 8},
   "brujas": {"name": {"uk": "Будинок відьм", "en": "House of the Witches"}, "osm": ["way/22780079"], "icon": "🧙", "at": [-138.1, 402.9]},
   "university": {"name": {"uk": "Університет", "en": "The university"}, "kind": "square", "icon": "🎓"},
