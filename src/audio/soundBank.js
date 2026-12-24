@@ -57,15 +57,15 @@ export class SoundBank {
   }
   setMuted(m) { this.muted = !!m; if (this.master && this.ctx) this.master.gain.setTargetAtTime(this.muted ? 0 : 1, this.ctx.currentTime, 0.05); }
 
-  // a one-shot: opts { gain, rate }. Returns the source or null (no file / not ready / muted)
-  play(name, { gain = 1, rate = 1 } = {}) {
+  // a one-shot: opts { gain, rate, variant: the number of the file, else a random one }. Returns the source or null (no file / not ready / muted)
+  play(name, { gain = 1, rate = 1, variant = null } = {}) {
     const ctx = this.ctx, list = this.manifest.sfx[name];
     const why = !list || !list.length ? 'no-file' : !ctx ? 'no-context' : ctx.state !== 'running' ? 'context-' + ctx.state : !this.master ? 'not-prepared' : this.muted ? 'muted' : null;
     if (why) { this.stats.blocked[name + ':' + why] = (this.stats.blocked[name + ':' + why] || 0) + 1; return null; }
     const ok = list.filter((f) => this.buffers.has(f));   // a variant that failed to decode is skipped, not played as silence
     if (!ok.length) { this.stats.blocked[name + ':not-decoded'] = (this.stats.blocked[name + ':not-decoded'] || 0) + 1; return null; }
     this.stats.plays[name] = (this.stats.plays[name] || 0) + 1;
-    const buf = this.buffers.get(ok[Math.floor(Math.random() * ok.length)]);
+    const buf = this.buffers.get(variant == null ? ok[Math.floor(Math.random() * ok.length)] : this.buffers.has(list[variant % list.length]) ? list[variant % list.length] : ok[0]);
     const src = ctx.createBufferSource(); src.buffer = buf; src.playbackRate.value = rate;
     const g = ctx.createGain(); g.gain.value = gain * ((this.manifest.gain && this.manifest.gain[name]) ?? 1);   // manifest.gain: the level of the slot (the horn and the tourists loud, the chimes quieter)
     src.connect(g).connect(this.master); src.start();

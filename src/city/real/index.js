@@ -249,6 +249,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
     later: async () => (outskirts && (await outskirts.start()) ? outskirts.group.children : []),   // what may come after the first picture: the city beyond the edge
     rooms: [basilicaRoom(city, groundY, params.get('time') || timeOfDay())].filter(Boolean),   // what he can walk into: src/game/foot.js
     traffic: { count: low ? 12 : 20, draw: trafficView.draw, half: (x, z) => (axis.near(x, z).d < 6 ? ROAD_HALF : null) },   // moving cars: src/game/traffic.js
+    monumentSizes: monuments.sizes,   // { y, h, w } by name: src/game/stories.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, festive: !!xmas,   // the Christmas things stand in the streets
     walkable: [...square.walkable, ...fort.walkable],
     fences: [...square.fences, ...luceros.fences, ...walk.fences, ...mall.fences, ...lanes.fences, ...PALACE_FENCE],

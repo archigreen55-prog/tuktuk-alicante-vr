@@ -5838,6 +5838,94 @@
    }
   },
   {
+   "id": "canalejasmonument",
+   "group": "statues",
+   "icon": "🏵️",
+   "kind": "statue",
+   "year": "1916",
+   "by": "Vicente Bañuls",
+   "uk": {
+    "name": "Пам’ятник Каналехасу",
+    "title": "Каналехас, лев і переможена смерть",
+    "short": [
+     "Політик Хосе Каналехас назвав Аліканте землею своєї любові, і після його загибелі місто поставило йому цей пам’ятник.",
+     "Сам він тут лише один, а решта фігур розповідає про інженерів, чисте місто й переможену смерть."
+    ],
+    "long": [
+     "23 січня 1891 року міська рада назвала Каналехаса почесним сином Аліканте, і він відповів: «Відсьогодні Аліканте буде землею моєї любові». Він допомагав місту з портом, каналізацією, новим ринком і тютюновою фабрикою. 1910 року Каналехас очолив уряд Іспанії, а 12 листопада 1912-го в Мадриді його застрелив анархіст.",
+     "Пам’ятник замовила громадська комісія, а скульптор Вісенте Баньюльс працював над ним із 1914 до 1916 року. Каналехас у дипломатичному мундирі стоїть обличчям до моря, і лев із пісковика біля його ніг означає силу. На східному боці сидить оголений чоловік: це емблема інженерів, які будували дороги, канали й порти. На західному жінка з двома дітьми уособлює життя і здоров’я, а череп унизу означає смерть, яку місто саме тоді долало новими спорудами для чистоти.",
+     "З боку міста стоїть бронзова група «Невдячність»: жінка, може, натхненна Венерою Мілоською, показує кудись пальцем, і дитина біля її ніг дивиться туди ж. Вище чотири юні постаті тримають гірлянди, а над ними груба скеля, у якій ледь вгадується людське обличчя. На скелі сидить молодий силач."
+    ],
+    "look": "Підніми очі на самий вершечок: силач схилився над скелею, трохи схожий на «Мислителя» Родена. А нижче прочитай коротку присвяту: «Аліканте Каналехасові»."
+   },
+   "en": {
+    "name": "Canalejas monument",
+    "title": "Canalejas, a lion and death defeated",
+    "short": [
+     "The politician José Canalejas called Alicante the land of his love, and after he was killed the city put up this monument to him.",
+     "Only one of the figures is Canalejas himself: the others tell of engineers, a clean city and death defeated."
+    ],
+    "long": [
+     "On 23 January 1891 the city council made Canalejas an adopted son of Alicante, and he answered: “From today Alicante will be the land of my love.” He helped the city with its port, its sewers, the new market and the tobacco factory. In 1910 Canalejas became Prime Minister of Spain, and on 12 November 1912 an anarchist shot him dead in Madrid.",
+     "A citizens’ committee ordered the monument, and the sculptor Vicente Bañuls worked on it from 1914 to 1916. Canalejas, in a diplomat’s uniform, faces the sea, and the sandstone lion at his feet stands for strength. On the east side sits a naked man: the emblem of the engineers who built roads, canals and ports. On the west side a woman with two children stands for life and health, and the skull below is death, which the city was defeating at that very time with new works for hygiene.",
+     "On the side of the city there is a bronze group called Ingratitude: a woman, perhaps inspired by the Venus de Milo, points somewhere, and the child at her feet looks the same way. Higher up four young figures hold garlands, and above them is a rough rock in which you can just make out a human face. A strong young man sits on the rock."
+    ],
+    "look": "Raise your eyes to the very top: the strong man leans over the rock, a little like Rodin’s Thinker. Lower down read the short dedication: “Alicante to Canalejas”."
+   },
+   "es": {
+    "name": "Monumento a Canalejas",
+    "title": "Canalejas, un león y la muerte vencida",
+    "short": [
+     "El político José Canalejas llamó a Alicante la tierra de sus amores, y después de su asesinato la ciudad le levantó este monumento.",
+     "Solo una de las figuras es él: las demás hablan de ingenieros, de una ciudad limpia y de la muerte vencida."
+    ],
+    "long": [
+     "El 23 de enero de 1891 el Ayuntamiento nombró a Canalejas hijo adoptivo de Alicante, y él respondió: «Desde hoy Alicante será la tierra de mis amores». Ayudó a la ciudad con el puerto, el alcantarillado, el mercado nuevo y la fábrica de tabacos. En 1910 llegó a la presidencia del Gobierno, y el 12 de noviembre de 1912 un anarquista lo mató a tiros en Madrid.",
+     "El monumento lo impulsó una comisión cívica, y el escultor Vicente Bañuls trabajó en él de 1914 a 1916. Canalejas, con uniforme de diplomático, mira al mar, y el león de piedra arenisca que tiene a sus pies representa la fortaleza. En el lado este hay un hombre desnudo sentado: es el emblema de los ingenieros de caminos, canales y puertos. En el oeste, una mujer con dos niños representa la vida y la salud, y la calavera de abajo es la muerte, que la ciudad vencía justo entonces con nuevas obras de higiene.",
+     "En el lado que mira a la ciudad está el grupo de bronce «Ingratitud»: una mujer, quizá inspirada en la Venus de Milo, señala algo con el dedo, y el niño que está a sus pies mira hacia allí. Más arriba, cuatro jóvenes sostienen guirnaldas, y sobre ellas hay una roca áspera en la que apenas se adivina un rostro humano. En la roca se sienta un joven muy fuerte."
+    ],
+    "look": "Levanta la vista hasta lo más alto: el joven fuerte se inclina sobre la roca, un poco como «El Pensador» de Rodin. Más abajo se lee la breve dedicatoria: «Alicante a Canalejas»."
+   },
+   "de": {
+    "name": "Canalejas-Denkmal",
+    "title": "Canalejas, ein Löwe und der besiegte Tod",
+    "short": [
+     "Der Politiker José Canalejas nannte Alicante das Land seiner Liebe, und nach seiner Ermordung setzte ihm die Stadt dieses Denkmal.",
+     "Nur eine der Figuren ist er selbst: Die anderen erzählen von Ingenieuren, einer sauberen Stadt und dem besiegten Tod."
+    ],
+    "long": [
+     "Am 23. Januar 1891 ernannte der Stadtrat Canalejas zum Adoptivsohn von Alicante, und er antwortete: „Von heute an wird Alicante das Land meiner Liebe sein.“ Er half der Stadt beim Hafen, bei der Kanalisation, beim neuen Markt und bei der Tabakfabrik. 1910 wurde Canalejas spanischer Ministerpräsident, und am 12. November 1912 erschoss ihn in Madrid ein Anarchist.",
+     "Das Denkmal gab ein Bürgerkomitee in Auftrag, und der Bildhauer Vicente Bañuls arbeitete daran von 1914 bis 1916. Canalejas blickt in Diplomatenuniform aufs Meer, und der Löwe aus Sandstein zu seinen Füßen steht für die Stärke. An der Ostseite sitzt ein nackter Mann: das Sinnbild der Ingenieure, die Straßen, Kanäle und Häfen bauten. An der Westseite steht eine Frau mit zwei Kindern für Leben und Gesundheit, und der Schädel darunter ist der Tod, den die Stadt gerade damals mit neuen Bauten für die Hygiene besiegte.",
+     "Auf der Stadtseite steht die Bronzegruppe „Undankbarkeit“: Eine Frau, vielleicht nach dem Vorbild der Venus von Milo, zeigt mit dem Finger auf etwas, und das Kind zu ihren Füßen schaut dorthin. Weiter oben halten vier junge Gestalten Girlanden, und darüber liegt ein rauer Fels, in dem man gerade noch ein menschliches Gesicht erkennt. Auf dem Felsen sitzt ein kräftiger junger Mann."
+    ],
+    "look": "Schau ganz nach oben: Der kräftige junge Mann beugt sich über den Felsen, ein wenig wie Rodins „Denker“. Darunter steht die kurze Widmung: „Alicante a Canalejas“, Alicante für Canalejas."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Bienes de Relevancia Local, ficha C1269",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202005/05-brl-pgi-fichas-1155-1299-abril-2020.pdf"
+    },
+    {
+     "title": "Alicante Plaza: Alicante, la tierra de mis amores",
+     "url": "https://alicanteplaza.es/alicanteplaza/alicante-la-tierra-de-mis-amores"
+    },
+    {
+     "title": "Alicante Plaza: el caso Canalejas",
+     "url": "https://alicanteplaza.es/alicanteplaza/alicante-no-tiene-tres-cosas-el-caso-canalejas"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/canalejasmonument.webp",
+    "credit": {
+     "author": "Zarateman",
+     "license": "CC0",
+     "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Monumento_a_Canalejas_y_rotonda_ajardinada_5.jpg"
+    }
+   }
+  },
+  {
    "id": "lions",
    "group": "statues",
    "icon": "🦁",
@@ -5852,9 +5940,10 @@
     ],
     "long": [
      "Вирізали їх із каррарського мармуру, того самого каменю, з яким працював Мікеланджело. Після дарунка скульптури вісім років чекали свого місця: у парк їх поставили лише 1940-го.",
+     "Лапа на кулі й повернута вбік голова: так стоять леви Медічі у Флоренції. Перший із них римський, другого століття, а пару йому вирізав Фламініо Вакка наприкінці шістнадцятого. Тих левів копіюють по всьому світу, і аліканська пара одна з таких копій.",
      "Разом із левами місто отримало кам’яних псів і хлопчика з флейтою. Усі вони й досі живуть поруч, у парку Каналехас."
     ],
-    "look": "Леви стоять біля входу в парк. Пройди алеєю далі: там пси й маленький флейтист із того самого саду."
+    "look": "Подивись на кулю під лапою. А потім пройди алеєю далі: там пси й маленький флейтист із того самого саду."
    },
    "en": {
     "name": "Marble lions",
@@ -5865,9 +5954,10 @@
     ],
     "long": [
      "They are carved of Carrara marble, the same stone Michelangelo worked with. After the gift the sculptures waited eight years for their place: they were put in the park only in 1940.",
+     "A paw on a ball and a head turned to the side: this is the pose of the Medici lions from Florence. The first of them is Roman, from the second century, and its partner was carved by Flaminio Vacca at the end of the sixteenth. Those lions are copied all over the world, and the pair in Alicante is one of the copies.",
      "Together with the lions the city received stone dogs and a boy with a flute. They all still live next to each other in the Canalejas park."
     ],
-    "look": "The lions stand at the entrance to the park. Walk on along the avenue: the dogs and the little flute player from the same garden are there."
+    "look": "Look at the ball under the paw. Then walk on along the avenue: the dogs and the little flute player from the same garden are there."
    },
    "es": {
     "name": "Leones de mármol",
@@ -5878,9 +5968,10 @@
     ],
     "long": [
      "Están tallados en mármol de Carrara, la misma piedra con la que trabajaba Miguel Ángel. Después del regalo, las esculturas esperaron ocho años su sitio: no se colocaron en el parque hasta 1940.",
+     "Una garra sobre una bola y la cabeza vuelta hacia un lado: es la pose de los leones de los Médici de Florencia. El primero es romano, del siglo II, y la pareja se la talló Flaminio Vacca a finales del siglo XVI. Esos leones se han copiado en todo el mundo, y la pareja de Alicante es una de esas copias.",
      "Con los leones, la ciudad recibió también unos perros de piedra y un niño con una flauta. Todos siguen siendo vecinos en el parque de Canalejas."
     ],
-    "look": "Los leones están en la entrada del parque. Sigue por el paseo: allí te esperan los perros y el pequeño flautista del mismo jardín."
+    "look": "Fíjate en la bola bajo la garra. Luego sigue por el paseo: allí te esperan los perros y el pequeño flautista del mismo jardín."
    },
    "de": {
     "name": "Marmorlöwen",
@@ -5891,14 +5982,19 @@
     ],
     "long": [
      "Sie sind aus Carrara-Marmor gehauen, dem Stein, mit dem auch Michelangelo arbeitete. Nach der Schenkung warteten die Skulpturen acht Jahre auf ihren Platz: Erst 1940 stellte man sie im Park auf.",
+     "Eine Pranke auf der Kugel, der Kopf zur Seite gewandt: So stehen die Medici-Löwen aus Florenz. Der erste ist römisch und stammt aus dem 2. Jahrhundert, sein Gegenstück schuf Flaminio Vacca Ende des 16. Jahrhunderts. Diese Löwen wurden in aller Welt kopiert, und das Paar in Alicante ist eine dieser Kopien.",
      "Mit den Löwen bekam die Stadt auch Steinhunde und einen Jungen mit Flöte. Sie alle sind bis heute Nachbarn im Canalejas-Park."
     ],
-    "look": "Die Löwen stehen am Eingang des Parks. Geh die Allee weiter: Dort warten die Hunde und der kleine Flötenspieler aus demselben Garten."
+    "look": "Sieh dir die Kugel unter der Pranke an. Dann geh die Allee weiter: Dort warten die Hunde und der kleine Flötenspieler aus demselben Garten."
    },
    "sources": [
     {
      "title": "Alicante Plaza: Los leones de Canalejas",
      "url": "https://alicanteplaza.es/alicanteplaza/los-leones-de-canalejas"
+    },
+    {
+     "title": "Wikipedia (es): Leones de Médici",
+     "url": "https://es.wikipedia.org/wiki/Leones_de_M%C3%A9dici"
     }
    ],
    "reviewed": false,
@@ -5920,55 +6016,59 @@
    "year": "1940",
    "uk": {
     "name": "Кам’яні пси",
-    "title": "Кам’яні пси",
+    "title": "Кам’яні пси з лондонським двійником",
     "short": [
-     "Ці мармурові мастифи колись стерегли заміську садибу родини Прітц.",
-     "Тепер у них роботи більше: вони стережуть цілий міський парк."
+     "Знаменитий двійник цих мармурових псів сидить у Британському музеї в Лондоні.",
+     "Музей віддав за нього понад шістсот шістдесят тисяч фунтів, а наші колись просто стерегли заміську садибу."
     ],
     "long": [
-     "Пси приїхали з садиби «Буена Віста» разом із левами й хлопчиком-флейтистом. Родина подарувала їх місту 1932 року, а на теперішні місця їх поставили 1940-го.",
-     "Мастиф здавна охороняв іспанські отари й садиби, тож для воріт заміського будинку вибір був дуже звичний."
+     "У Лондоні сидить римська копія давно втраченої грецької бронзи. На ній молоський пес: від цієї сторожової породи стародавньої Греції виводять мастифів. Його прозвали «псом Алківіада». За Плутархом, афінянин Алківіад відрізав своєму красеню-псу хвіст, щоб місто пліткувало про собаку, а не про нього самого. У лондонської статуї хвіст відбитий, тому її власник і згадав цю історію.",
+     "Аліканські пси з каррарського мармуру прикрашали садибу «Буена Віста» біля Сан-Хуана. Родина Прітц подарувала їх місту 1932 року разом із левами й хлопчиком-флейтистом, а в парку вони стоять із 1940-го. Хто їх вирізав, достеменно невідомо.",
+     "Якось у карнавальну ніч одному з них відбили морду, і місто її відновило."
     ],
-    "look": "Знайди в парку всіх кам’яних псів. Підказка: вони стоять недалеко одне від одного, біля доріжок."
+    "look": "Придивись до піднятої морди й роззявленої пащі: пес ніби щойно почув чужого. А тоді знайди в парку решту."
    },
    "en": {
     "name": "Stone dogs",
-    "title": "Stone dogs",
+    "title": "Stone dogs with a double in London",
     "short": [
-     "These marble mastiffs used to guard the country house of the Prytz family.",
-     "Now they have more work: they guard a whole city park."
+     "The famous double of these marble dogs sits in the British Museum in London.",
+     "The museum paid more than six hundred and sixty thousand pounds for it, while ours simply used to guard a country house."
     ],
     "long": [
-     "The dogs came from the Buena Vista estate together with the lions and the boy with the flute. The family gave them to the city in 1932, and they were put in their present places in 1940.",
-     "For centuries mastiffs guarded Spanish flocks and estates, so they were a natural choice for the gate of a country house."
+     "The dog in London is a Roman copy of a Greek bronze lost long ago. It shows a Molossian hound: mastiffs are said to descend from this guard dog of ancient Greece. It was nicknamed the Dog of Alcibiades. Plutarch tells that the Athenian Alcibiades cut off the tail of his handsome dog so that the city would gossip about the dog and not about him. The tail of the London statue is broken off, and that is why its owner remembered this story.",
+     "The dogs of Alicante are of Carrara marble and used to decorate the Buena Vista estate near San Juan. The Prytz family gave them to the city in 1932 together with the lions and the boy with the flute, and they have stood in the park since 1940. Nobody knows for certain who carved them.",
+     "One carnival night somebody broke the muzzle off one of them, and the city restored it."
     ],
-    "look": "Find all the stone dogs in the park. A hint: they stand not far from each other, by the paths."
+    "look": "Look at the raised muzzle and the open mouth: the dog seems to have just heard a stranger. Then find the others in the park."
    },
    "es": {
     "name": "Perros de piedra",
-    "title": "Los perros de piedra",
+    "title": "Perros de piedra con un doble en Londres",
     "short": [
-     "Estos mastines de mármol guardaban la finca de la familia Prytz.",
-     "Ahora tienen más trabajo: guardan todo un parque."
+     "El famoso doble de estos perros de mármol está sentado en el Museo Británico de Londres.",
+     "El museo pagó por él más de seiscientas sesenta mil libras, y los nuestros solo guardaban una casa de campo."
     ],
     "long": [
-     "Los perros llegaron de la finca Buena Vista con los leones y el niño de la flauta. La familia los regaló a la ciudad en 1932, y ocupan su sitio actual desde 1940.",
-     "Durante siglos, los mastines cuidaron en España de rebaños y fincas, así que eran una elección natural para la puerta de una casa de campo."
+     "El perro de Londres es una copia romana de un bronce griego perdido hace mucho. Representa a un moloso: de esta raza guardiana de la antigua Grecia se hace descender a los mastines. Lo apodaron «el perro de Alcibíades». Cuenta Plutarco que el ateniense Alcibíades le cortó la cola a su hermoso perro para que la ciudad murmurara del perro y no de él. A la estatua de Londres le falta la cola, y por eso su dueño se acordó de esta historia.",
+     "Los perros de Alicante son de mármol de Carrara y adornaban la finca Buena Vista, cerca de San Juan. La familia Prytz los regaló a la ciudad en 1932, junto con los leones y el niño de la flauta, y están en el parque desde 1940. No se sabe con certeza quién los talló.",
+     "Una noche de carnaval, a uno de ellos le rompieron el hocico, y el Ayuntamiento lo restauró."
     ],
-    "look": "Busca todos los perros de piedra del parque. Una pista: están cerca unos de otros, junto a los caminos."
+    "look": "Fíjate en el hocico levantado y la boca abierta: parece que el perro acaba de oír a un extraño. Después busca los demás en el parque."
    },
    "de": {
     "name": "Steinerne Hunde",
-    "title": "Die steinernen Hunde",
+    "title": "Steinerne Hunde mit einem Doppelgänger in London",
     "short": [
-     "Diese Mastiffs aus Marmor bewachten früher das Landgut der Familie Prytz.",
-     "Heute haben sie mehr zu tun: Sie bewachen einen ganzen Stadtpark."
+     "Der berühmte Doppelgänger dieser Marmorhunde sitzt im Britischen Museum in London.",
+     "Das Museum zahlte für ihn mehr als sechshundertsechzigtausend Pfund, unsere bewachten früher einfach ein Landhaus."
     ],
     "long": [
-     "Die Hunde kamen zusammen mit den Löwen und dem Jungen mit der Flöte vom Landgut Buena Vista. Die Familie schenkte sie 1932 der Stadt, an ihrem heutigen Platz stehen sie seit 1940.",
-     "Jahrhundertelang bewachten Mastiffs in Spanien Herden und Höfe, sie passten also gut ans Tor eines Landhauses."
+     "Der Hund in London ist die römische Kopie einer längst verlorenen griechischen Bronze. Er zeigt einen Molosser: Von dieser Wachhundrasse des alten Griechenland sollen die Mastiffs abstammen. Man nannte ihn den „Hund des Alkibiades“. Plutarch erzählt, der Athener Alkibiades habe seinem schönen Hund den Schwanz abgeschnitten, damit die Stadt über den Hund tratschte und nicht über ihn. Der Londoner Statue ist der Schwanz abgebrochen, deshalb fiel ihrem Besitzer diese Geschichte ein.",
+     "Die Hunde von Alicante sind aus Carrara-Marmor und schmückten früher das Landgut Buena Vista bei San Juan. Die Familie Prytz schenkte sie 1932 der Stadt, zusammen mit den Löwen und dem Jungen mit der Flöte, und seit 1940 stehen sie im Park. Wer sie geschaffen hat, weiß man nicht sicher.",
+     "In einer Karnevalsnacht brach jemand einem von ihnen die Schnauze ab, und die Stadt ließ sie wiederherstellen."
     ],
-    "look": "Finde alle steinernen Hunde im Park. Ein Tipp: Sie stehen nicht weit voneinander, an den Wegen."
+    "look": "Achte auf die erhobene Schnauze und das offene Maul: Der Hund scheint gerade einen Fremden gehört zu haben. Dann such die anderen im Park."
    },
    "sources": [
     {
@@ -5978,6 +6078,14 @@
     {
      "title": "OpenStreetMap",
      "url": "https://www.openstreetmap.org/copyright"
+    },
+    {
+     "title": "Alicante Vivo: El Parque de Canalejas y el British Museum",
+     "url": "http://www.alicantevivo.org/2010/09/el-parque-de-canalejas-y-el-british.html"
+    },
+    {
+     "title": "Wikipedia: Jennings Dog",
+     "url": "https://en.wikipedia.org/wiki/Jennings_Dog"
     }
    ],
    "reviewed": false,
@@ -6004,9 +6112,9 @@
      "Він із того самого саду, що й мармурові леви та пси."
     ],
     "long": [
-     "Фігуру привезли з садиби «Буена Віста», яка належала родині Прітц. У парку для хлопчика зробили окремий фонтан, тож тепер його музика звучить разом із водою."
+     "Фігуру з каррарського мармуру привезли з садиби «Буена Віста», яка належала родині Прітц. У парку для хлопчика зробили окремий фонтан, тож тепер його музика звучить разом із водою."
     ],
-    "look": "Обійди фонтан довкола: хлопчика видно між деревами з усіх доріжок."
+    "look": "Придивись, на чому сидить хлопчик: його тримають на переплетених хвостах дві риби, і вода ллється просто з їхніх ротів."
    },
    "en": {
     "name": "The boy with a flute",
@@ -6016,9 +6124,9 @@
      "He comes from the same garden as the marble lions and dogs."
     ],
     "long": [
-     "The figure was brought from the Buena Vista estate of the Prytz family. In the park the boy got a fountain of his own, so now his music sounds together with the water."
+     "The figure of Carrara marble was brought from the Buena Vista estate of the Prytz family. In the park the boy got a fountain of his own, so now his music sounds together with the water."
     ],
-    "look": "Walk round the fountain: the boy can be seen between the trees from every path."
+    "look": "See what the boy is sitting on: two fish hold him up on their entwined tails, and the water pours straight from their mouths."
    },
    "es": {
     "name": "El niño de la flauta",
@@ -6028,9 +6136,9 @@
      "Viene del mismo jardín que los leones y los perros de mármol."
     ],
     "long": [
-     "La figura se trajo de la finca Buena Vista, de la familia Prytz. En el parque, el niño recibió su propia fuente, y desde entonces su música suena con el agua."
+     "La figura, de mármol de Carrara, se trajo de la finca Buena Vista, de la familia Prytz. En el parque, el niño recibió su propia fuente, y desde entonces su música suena con el agua."
     ],
-    "look": "Da una vuelta a la fuente: al niño se le ve entre los árboles desde todos los caminos."
+    "look": "Mira dónde está sentado el niño: dos peces lo sostienen con las colas entrelazadas, y el agua les sale de la boca."
    },
    "de": {
     "name": "Der Flötenspieler",
@@ -6040,9 +6148,9 @@
      "Er stammt aus demselben Garten wie die Marmorlöwen und die Hunde."
     ],
     "long": [
-     "Die Figur kam vom Landgut Buena Vista der Familie Prytz. Im Park bekam der Junge einen eigenen Brunnen, und seitdem erklingt seine Musik zusammen mit dem Wasser."
+     "Die Figur aus Carrara-Marmor kam vom Landgut Buena Vista der Familie Prytz. Im Park bekam der Junge einen eigenen Brunnen, und seitdem erklingt seine Musik zusammen mit dem Wasser."
     ],
-    "look": "Geh um den Brunnen herum: Der Junge ist von jedem Weg aus zwischen den Bäumen zu sehen."
+    "look": "Schau, worauf der Junge sitzt: Zwei Fische tragen ihn auf ihren verschlungenen Schwänzen, und das Wasser fließt ihnen direkt aus dem Maul."
    },
    "sources": [
     {
@@ -7814,7 +7922,7 @@
     "long": [
      "Колись їх було більше. 2016 року двох, мавра й християнина, перевезли на площу Сан-Блас: біля старих мурів туристи приймали їх за справжню історію."
     ],
-    "look": "Між лучником, вершниками й гарматою легко уявити облогу. Поглянь туди, куди вони цілять: звідти й приходив ворог."
+    "look": "Між лучником, списником, двома мечниками й гарматою легко уявити облогу. Поглянь туди, куди вони цілять: звідти й приходив ворог."
    },
    "en": {
     "name": "The iron warriors",
@@ -7826,7 +7934,7 @@
     "long": [
      "There used to be more of them. In 2016 two, a Moor and a Christian, were moved to San Blas square: next to the old walls visitors took them for real history."
     ],
-    "look": "Among the archer, the riders and the cannon it is easy to imagine a siege. Look where they aim: that is where the enemy came from."
+    "look": "Among the archer, the spearman, the two swordsmen and the cannon it is easy to imagine a siege. Look where they aim: that is where the enemy came from."
    },
    "es": {
     "name": "Guerreros de hierro",
@@ -7838,7 +7946,7 @@
     "long": [
      "Antes había más. En 2016, dos de ellos, un moro y un cristiano, se trasladaron a la plaza de San Blas: junto a las viejas murallas, los visitantes los tomaban por historia de verdad."
     ],
-    "look": "Entre el arquero, los jinetes y el cañón es fácil imaginar un asedio. Mira hacia dónde apuntan: de allí venía el enemigo."
+    "look": "Entre el arquero, el lancero, los dos espadachines y el cañón es fácil imaginar un asedio. Mira hacia dónde apuntan: de allí venía el enemigo."
    },
    "de": {
     "name": "Eiserne Krieger",
@@ -7850,7 +7958,7 @@
     "long": [
      "Früher waren es mehr. 2016 kamen zwei von ihnen, ein Maure und ein Christ, auf die Plaza San Blas: Neben den alten Mauern hielten Besucher sie für echte Geschichte."
     ],
-    "look": "Zwischen dem Bogenschützen, den Reitern und der Kanone kann man sich leicht eine Belagerung vorstellen. Schau, wohin sie zielen: Von dort kam der Feind."
+    "look": "Zwischen dem Bogenschützen, dem Speerträger, den beiden Schwertkämpfern und der Kanone kann man sich leicht eine Belagerung vorstellen. Schau, wohin sie zielen: Von dort kam der Feind."
    },
    "sources": [
     {

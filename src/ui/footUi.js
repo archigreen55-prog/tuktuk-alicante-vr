@@ -23,6 +23,7 @@ const CSS = /* css */ `
 .ft-root:not(.phone) .ft-act { bottom: 84px; } .ft-root:not(.phone) .ft-info { bottom: 140px; } .ft-root:not(.phone) .ft-keys { bottom: 170px; }   /* above the credits */
 .ft-root.phone .ft-act.ride { left: var(--edgeL); bottom: calc(28px + var(--k) * 96px); transform: none; }
 @media (max-height: 405px) { .ft-root.phone .ft-act.ride { left: calc(max(8px, env(safe-area-inset-left)) + 126px); right: auto; top: 64px; bottom: auto; transform: none; padding: 8px 12px; font-size: 14px; } }   /* a low screen: beside the map, not on it and not under the card of the passengers */
+@media (max-height: 405px) and (max-width: 840px) { :lang(de) .ft-root.phone .ft-act.ride { padding: 8px 4px; font-size: 11.5px; } }   /* "Aussteigen" reached under the line of a story */
 .ft-info { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); color: #fff; font: 700 16px system-ui, sans-serif; text-shadow: 0 1px 4px #000, 0 0 2px #000; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .ft-keys { position: absolute; left: 50%; bottom: 104px; transform: translateX(-50%); color: #fff; background: rgba(16, 22, 28, .7); border-radius: 10px; padding: 6px 12px; font: 13px system-ui, sans-serif; white-space: nowrap; }
 .ft-shop { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 7px 16px; border-radius: 18px; background: rgba(16, 22, 28, .8); color: #fff; font: 700 16px system-ui, sans-serif; }

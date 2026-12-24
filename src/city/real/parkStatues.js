@@ -1,5 +1,5 @@
 // The Parque de Canalejas and Eleuterio Maisonnave, modelled again by eye after open photos on Wikimedia Commons (docs/report-real-look.md, 0.85.0).
-// Sculptor of the monument to Canalejas, of the boy with the flute and of Maisonnave: Vicente Bañuls. Sizes are estimates.
+// Sculptor of the monument to Canalejas and of Maisonnave: Vicente Bañuls (who made the boy with the flute, and when, is not confirmed). Sizes are estimates.
 import { col } from './kit.js';
 import { L, ball, around, SIDES, both, put, portrait, gentleman, dress, inscribe } from './tourStatues.js';
 
@@ -50,7 +50,7 @@ export function canalejas(q) {
   if (!far) { put(q, 'metal', [L([0.17, 0.97, -0.09], 0.05, [0.17, 0.97, 0.09], 0.05, 0.02), ...around(12, (a) => ball([0.2 + Math.cos(a) * 0.03, 0.96 + Math.sin(a) * 0.05, Math.cos(a) * 0.11], 0.022, 0.02))], at, BRZ, 0.014, 0, S); }
   q.box('trim', 1.9, 4.05, 0.55, 2.0, 0.9, 1.95, SAND, 0.1); put(q, 'trim', lying(), [2.85, 1.93, 1.27], PALE, 0.025, -0.1, 1.08);
 }
-// ---- the boy with the flute (1911): he sits with crossed legs on the shell tails of two fish, over a tall marble tub in an eight-sided pool
+// ---- the boy with the flute: he sits with crossed legs on the shell tails of two fish, over a tall marble tub in an eight-sided pool
 const fish = (s) => [L([0.0, 0.52, s * 0.15], 0.155, [s * 0.05, 0.7, s * 0.1], 0.125, 0.05), L([s * 0.05, 0.7, s * 0.1], 0.125, [s * 0.05, 0.88, -s * 0.02], 0.095, 0.04), L([s * 0.05, 0.88, -s * 0.02], 0.094, [0.0, 1.06, s * 0.05], 0.062, 0.03), L([0.02, 0.47, s * 0.22], 0.1, [0.03, 0.42, s * 0.34], 0.07, 0.03), L([0.03, 0.44, s * 0.36], 0.035, [0.03, 0.43, s * 0.45], 0.05, 0.015), L([0.03, 0.385, s * 0.34], 0.03, [0.03, 0.365, s * 0.41], 0.035, 0.012), L([-0.04, 0.4, s * 0.44], 0.012, [0.1, 0.4, s * 0.44], 0.012, -0.01),
   ...SIDES.flatMap((e) => [ball([0.03 + e * 0.075, 0.51, s * 0.28], 0.026, 0.006), ...[0, 1, 2, 3].map((i) => L([0.0 + e * 0.13, 0.5, s * 0.12], 0.02, [e * (0.2 + 0.01 * i), 0.36 + i * 0.05, s * (0.06 - i * 0.03)], 0.016, 0.006))]), ...Array.from({ length: 30 }, (_, i) => { const t = (i % 10) / 10, a = Math.floor(i / 10) * 0.8 - 0.8 + (i % 2) * 0.4; return ball([s * 0.045 + Math.cos(a) * (0.135 - 0.05 * t), 0.62 + t * 0.34, s * (0.12 - 0.1 * t) + s * Math.sin(a) * (0.12 - 0.04 * t)], 0.026, 0.006); })];
 const shell = (s) => [-3, -2, -1, 0, 1, 2, 3].flatMap((j) => [L([j * 0.012, 1.06, s * 0.04], 0.032, [j * 0.052, 1.13 - 0.004 * j * j, s * 0.17], 0.036, 0.004), L([j * 0.052, 1.13 - 0.004 * j * j, s * 0.17], 0.036, [j * 0.07, 1.0 + 0.006 * j * j, s * (0.33 - 0.008 * j * j)], 0.027, 0.004)]);

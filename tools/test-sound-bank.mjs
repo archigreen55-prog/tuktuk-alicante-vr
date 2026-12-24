@@ -38,6 +38,7 @@ check(!!src && src.buffer && src.buffer.duration === 1, 'it plays a decoded buff
 check(ctx.started.length === 20, 'every press started a sound (the undecodable variant is skipped)', `${ctx.started.length} of 20`);
 const gs = bank.play('gate.ok', { gain: 0.8 }), g = gs && gs.out[0];
 check(!!g && Math.abs(g.gain.value - 0.8 * 0.45) < 1e-9, 'the slot level multiplies the gain', g ? g.gain.value.toFixed(3) : 'not connected');
+{ bank.manifest.sfx.coin = ['sfx/c1', 'sfx/c2', 'sfx/c3']; for (const [i, f] of bank.manifest.sfx.coin.entries()) bank.buffers.set(f, { duration: i + 1 }); const got = [0, 1, 2, 3, 4].map((n) => bank.play('coin', { variant: n }).buffer.duration); check(got.join() === '1,2,3,1,2', 'the files of a slot can play in their order', got.join(' ')); bank.buffers.delete('sfx/c2'); check(bank.play('coin', { variant: 1 }).buffer.duration === 1, 'a file that did not decode: another one'); }
 bank.setMuted(true); check(bank.play('horn') === null, 'muted: nothing plays'); bank.setMuted(false);
 ctx.state = 'suspended'; check(bank.play('horn') === null && ready('horn') === false, 'context suspended: nothing, not ready'); ctx.state = 'running';
 check(bank.play('nope') === null && ready('nope') === false, 'an unknown slot: nothing');

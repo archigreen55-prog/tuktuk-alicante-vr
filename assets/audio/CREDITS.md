@@ -17,3 +17,4 @@
 - «Freesound #859265 (фрагмент 2: 0.24–1.24 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/
 - «Freesound #859265 (фрагмент 3: 3.59–4.59 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/
 - «Cheer 1 short (фрагмент 1: 0–1.5 с)»: jayfrosting, CC0, https://freesound.org/s/333405/
+- «Гітара й кастаньєти»: згенеровано кодом (tools/make-guitar-sounds.mjs), CC0

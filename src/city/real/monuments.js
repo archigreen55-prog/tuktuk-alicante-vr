@@ -97,12 +97,13 @@ export const MONUMENTS = [
   ...STATUES, ...CARTELS,
 ];
 export function buildMonuments({ H, mats, low, sea = 0 }) {
-  const group = new THREE.Group(); group.name = 'real monuments'; const list = [], prints = []; let tris = 0;
+  const group = new THREE.Group(); group.name = 'real monuments'; const list = [], prints = [], sizes = {}; let tris = 0;
   for (const [name, x, z, turn, draw, r, share = 1] of MONUMENTS) {
     const y = name === 'icarus' ? sea : Math.min(H(x, z), H(x + 1, z), H(x, z + 1)) + 0.06, near = new Kit(false), far = new Kit(true); draw(new Spot(near, x, z, turn, y, low ? 0.075 : 0.05)); draw(new Spot(far, x, z, turn, y, 0.17));
+    { let h = 0, w = 0; for (const q of far.bufs.values()) for (let i = 0; i < q.p.length; i += 3) { h = Math.max(h, q.p[i + 1] - y); w = Math.max(w, Math.hypot(q.p[i] - x, q.p[i + 2] - z)); } sizes[name] = { y, h, w }; }   // for the aim of the stories (src/game/stories.js)
     const a = near.build(mats, 'real monument ' + name), b = far.build(mats, 'real monument far ' + name, true); for (const m of a.children) if (m.name.endsWith(' vertex')) m.castShadow = true; tris += a.userData.tris; group.add(a, b); list.push({ x, z, a, b, share, on: true });
     if (r) prints.push(Array.from({ length: r > 3 ? 14 : 8 }, (_, i, l = r > 3 ? 14 : 8) => name === 'bulls' ? [Math.cos(i / l * 6.2832) * 9.3, Math.sin(i / l * 6.2832) * 4.7] : [Math.cos(i / l * 6.2832) * r, Math.sin(i / l * 6.2832) * r]).flatMap(([u, v]) => [x + Math.cos(turn) * u - Math.sin(turn) * v, z + Math.sin(turn) * u + Math.cos(turn) * v]));
   }
   const D = low ? 38 : 85, FAR = low ? 230 : 380; group.updateMatrixWorld(true);
-  return { group, footprints: prints, tris, count: list.length, update(eye) { for (const o of list) { const d = Math.hypot(eye.x - o.x, eye.z - o.z); o.on = d < D * o.share + (o.on ? 5 : 0); o.a.visible = o.on; o.b.visible = !o.on && d < FAR; } } };
+  return { group, footprints: prints, tris, sizes, count: list.length, update(eye) { for (const o of list) { const d = Math.hypot(eye.x - o.x, eye.z - o.z); o.on = d < D * o.share + (o.on ? 5 : 0); o.a.visible = o.on; o.b.visible = !o.on && d < FAR; } } };
 }

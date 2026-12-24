@@ -17,16 +17,16 @@ export class Pickups {
   // lines: polylines [[x, z], ...]; free(x, z): no wall there; guard: 'shield' | 'time' | null; again: the things come back (free ride)
   constructor(lines, { free = () => true, guard = 'shield', again = false } = {}) {
     this.items = []; this.again = again; this.reset(); let turn = 0; const cells = new Map(), key = (x, z) => `${Math.round(x / 5)},${Math.round(z / 5)}`;
-    const add = (k, x, z, s) => {
+    const add = (k, x, z, s, row = -1) => {   // row: the coins of a group belong together (src/audio/coinTune.js)
       if (!free(x, z)) return false; for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const o of cells.get(key(x + i * 5, z + j * 5)) || []) if (Math.hypot(o.x - x, o.z - z) < 4) return false;   // a street driven twice
-      const it = { k, x, z, s, taken: false, fly: 0, wait: 0 }; this.items.push(it); const c = key(x, z); if (!cells.has(c)) cells.set(c, []); cells.get(c).push(it); return true;
+      const it = { k, x, z, s, row, taken: false, fly: 0, wait: 0 }; this.items.push(it); const c = key(x, z); if (!cells.has(c)) cells.set(c, []); cells.get(c).push(it); return true;
     };
     for (const pts of lines) {
       const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
       const total = cum[cum.length - 1], from = again ? 25 : PICK.from;
       for (let s = from; s < total - (again ? 15 : PICK.tail); s += PICK.every) {
         let k = PICK.order[turn % PICK.order.length]; const sign = turn * 7 % 3 ? 1 : -1; turn++; if (k === 'guard') { if (!guard) continue; k = guard; }
-        if (k === 'coin') for (let i = 0; i < PICK.coins; i++) { const q = s + i * PICK.gap; if (q > total - 8) break; const [x, z, dx, dz] = at(pts, cum, q), o = PICK.side * sign * Math.cos(i / (PICK.coins - 1) * Math.PI); add('coin', x - dz * o, z + dx * o, q) || add('coin', x - dz * o / 2, z + dx * o / 2, q); }   // the row crosses the road
+        if (k === 'coin') for (let i = 0; i < PICK.coins; i++) { const q = s + i * PICK.gap; if (q > total - 8) break; const [x, z, dx, dz] = at(pts, cum, q), o = PICK.side * sign * Math.cos(i / (PICK.coins - 1) * Math.PI); add('coin', x - dz * o, z + dx * o, q, turn) || add('coin', x - dz * o / 2, z + dx * o / 2, q, turn); }   // the row crosses the road
         else { const [x, z, dx, dz] = at(pts, cum, s), o = PICK.far * sign; [1, -1, 0.6, -0.6, 0].some((f) => add(k, x - dz * o * f, z + dx * o * f, s)); }
       }
     }
