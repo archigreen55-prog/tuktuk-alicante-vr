@@ -2,7 +2,7 @@
 // A style is an object { body, roof, livery, neon, topper, rims } of indexes into STYLE. The indexes travel in the challenge links
 // (src/game/ghost.js), so the lists only GROW at the end: never reorder or remove a row.
 import { loadSetting, saveSetting } from '../settings.js';
-import { FLEET, fleetCar, noseOf } from './fleet.js';
+import { FLEET, fleetCar, linkWord, noseOf } from './fleet.js';
 
 export const STYLE = {
   body: [['yellow', 0xf2c230], ['red', 0xd62828], ['turquoise', 0x17a2a2], ['pink', 0xf0569a], ['blue', 0x1f5fd0], ['orange', 0xf3722c], ['white', 0xf4f1ea], ['black', 0x20242b], ['lime', 0x8ac926], ['violet', 0x7b3fe4], ['gold', 0xe3b22e]],
@@ -25,7 +25,7 @@ export const cleanStyle = (s) => Object.fromEntries(STYLE_KEYS.map((k) => { cons
 export const CAR_PRICE = STYLE.car.map(([id]) => (id === 'monster' ? 800 : 0));
 export const carName = (s) => STYLE.car[cleanStyle(s).car][0];
 // a link that opens the game on one vehicle (0.90.1), for the drivers to send each other: #tuk=alicante-tours-nl, the name written on it; one of the game's own goes by its id
-const carWord = (id) => (fleetCar(id) ? fleetCar(id).brand.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : '') || id;
+const carWord = (id) => (fleetCar(id) ? linkWord(fleetCar(id).brand) : '') || id;
 export const carHash = (i) => `#tuk=${carWord(STYLE.car[i][0])}`;
 export const carOfHash = (hash) => STYLE.car.findIndex((_, i) => carHash(i) === String(hash).toLowerCase());   // -1: no such vehicle
 // the tour vehicles have the front wheel farther ahead: one more collision circle at the nose

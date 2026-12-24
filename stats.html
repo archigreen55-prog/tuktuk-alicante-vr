@@ -95,7 +95,7 @@ const el = (tag, text, cls, ...kids) => { const n = document.createElement(tag);
 const num = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, '\u202f'), pct = (a, b) => (b ? `${Math.round((a / b) * 100)} %` : '');
 const shift = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10), nice = (day) => `${+day.slice(8)} ${MONTH[+day.slice(5, 7) - 1]}`;
 const many = (n, one, few, lots) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : lots);
-const cardName = (id) => { if (!id) return 'Без картки'; if (id === 'page') return 'Лендінг'; if (id === 'google') return 'Сторінки з Google'; if (id === 'other') return 'Інша адреса'; const m = /^(.+)-([a-z]{2})$/.exec(id); return m ? `${PLACE[m[1]] || m[1]}, ${LANG[m[2]] || m[2]}` : id; };
+const cardName = (id) => { if (!id) return 'Без картки'; if (id === 'page') return 'Лендінг'; if (id === 'google') return 'Сторінки з Google'; if (id.startsWith('drv-')) return `Посилання водія ${id.slice(4)}`; if (id === 'other') return 'Інша адреса'; const m = /^(.+)-([a-z]{2})$/.exec(id); return m ? `${PLACE[m[1]] || m[1]}, ${LANG[m[2]] || m[2]}` : id; };
 const bar = (part) => { const m = el('div', null, 'm'), u = el('u'); u.style.width = `${Math.round(part * 1000) / 10}%`; m.append(u); return m; };
 const total = (rows) => rows.reduce((s, r) => s + r.n, 0), median = (rows, f) => { const L = [...rows].sort((a, b) => a[f] - b[f]); let left = total(L) / 2; for (const r of L) if ((left -= r.n) <= 0) return r[f]; return 0; };
 

@@ -8,7 +8,7 @@ import { loadSetting } from './settings.js';
 const S = { url: undefined, from: '', phone: false, version: '', wait: [], sent: new Set() };
 // url: the address of the counter, or null when nothing is to be counted; params: of the page
 export function startCount({ url, params, phone, version, test = false }) {
-  Object.assign(S, { url: url && (test || !(navigator.webdriver || loadSetting('editor', false) === true)) ? url : null, from: (/^[a-z0-9-]{2,20}$/.exec(params.get('from') || '') || [''])[0], phone, version });
+  Object.assign(S, { url: url && (test || !(navigator.webdriver || loadSetting('editor', false) === true)) ? url : null, from: (/^[a-z0-9-]{2,32}$/.exec(params.get('from') || '') || [''])[0], phone, version });
   for (const m of S.wait.splice(0)) send(m);
 }
 function send(m) {

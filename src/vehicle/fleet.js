@@ -6,6 +6,9 @@
 //   brand   the name written on it; the garage shows the same name
 //   body, canvas, hide   the paint, the roof and the cover of the spare wheel, the seats
 //   art     what the emblem looks like: sky (its colours from the top down), ink (the letters), small (the line under the name)
+// the word of a driver's link: the name written on his vehicle, in small latin letters with hyphens: 'Alicante Tours NL' -> 'alicante-tours-nl'
+export const linkWord = (brand) => brand.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
 export const FLEET = [
   // consent of the driver, passed on by the owner of the game, 24.12.2026
   { id: 'blanco', base: 'gt', brand: 'Alicante Tours NL', body: 0xf2f3f4, canvas: 0xe9e4c2, hide: 0x9c5a43, art: { sky: ['#0f9aa8', '#7cc7a4', '#f6b545', '#ee7a2f'], ink: '#12333d', small: 'TUK TUK · ALICANTE' } },
