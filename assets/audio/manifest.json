@@ -64,6 +64,18 @@
     ],
     "tourist.cheer": [
       "sfx/fs333405-b1.m4a"
+    ],
+    "coin": [
+      "sfx/coin-1.m4a",
+      "sfx/coin-2.m4a",
+      "sfx/coin-3.m4a",
+      "sfx/coin-4.m4a"
+    ],
+    "tap": [
+      "sfx/tap-1.m4a"
+    ],
+    "fare.no": [
+      "sfx/fare-no-1.m4a"
     ]
   },
   "loops": {
@@ -116,16 +128,17 @@
     "«Freesound #859265 (фрагмент 1: 3.24–4.24 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/",
     "«Freesound #859265 (фрагмент 2: 0.24–1.24 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/",
     "«Freesound #859265 (фрагмент 3: 3.59–4.59 с)»: SPAudiobooks, CC0, https://freesound.org/s/859265/",
-    "«Cheer 1 short (фрагмент 1: 0–1.5 с)»: jayfrosting, CC0, https://freesound.org/s/333405/"
+    "«Cheer 1 short (фрагмент 1: 0–1.5 с)»: jayfrosting, CC0, https://freesound.org/s/333405/",
+    "«Гітара й кастаньєти»: згенеровано кодом (tools/make-guitar-sounds.mjs), CC0"
   ],
   "gain": {
     "horn": 1,
     "drift.end": 0.5,
     "tourist.gasp": 1,
-    "gate.exact": 0.9,
+    "gate.exact": 1,
     "gate.good": 0.9,
-    "gate.ok": 0.9,
-    "combo": 1,
+    "gate.ok": 0.8,
+    "combo": 0.9,
     "nitro.start": 1,
     "hit.light": 1,
     "hit.medium": 1,
@@ -135,7 +148,10 @@
     "smash.t": 1,
     "smash.u": 1,
     "nearmiss": 1,
-    "photo.click": 0.8
+    "photo.click": 0.8,
+    "coin": 0.32,
+    "tap": 0.55,
+    "fare.no": 0.6
   },
   "attribution": [
     {

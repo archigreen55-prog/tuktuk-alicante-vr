@@ -27,6 +27,7 @@ import { ArcadeFx } from './game/arcadeFx.js';
 import { Smashables, SMASH_TYPES } from './game/smashables.js';
 import { WallsDebug, wallsReason } from './diag/wallsDebug.js';
 import { ArcadeSound } from './audio/arcadeSound.js';
+import { CoinTune } from './audio/coinTune.js';
 import { createArcadeHud } from './ui/arcadeHud.js';
 import { createTukTuk, SEATS } from './vehicle/tuktuk.js';
 import { Horn, shout } from './vehicle/horn.js';
@@ -605,11 +606,12 @@ function leaveArcade() {
   chaseInit = false; cab.snap = true;
 }
 // ---------- races and the garage (0.21.0): src/game/race.js, rivals.js, ghost.js, src/vehicle/style.js, src/ui/raceUi.js ----------
-let picks = null, freePicks = null, runCls = 0;   // the things on the road of this run / of the free ride; the class of the tuk-tuk in this run
+const coinTune = new CoinTune(); let picks = null, freePicks = null, runCls = 0;   // the things on the road of this run / of the free ride; the class of the tuk-tuk in this run
 const pickView = new PickupsView(scene, groundY); pickView.onArrive = (k, color) => { if (!foot.on) tuk.pulse(color, k === 'coin' ? 0.7 : 1.4); }; tourists.bits = pickView.bits;
 const roomy = (x, z) => world.penetration(x, z, 1) === 0;
 // along the race's line; in Crazy Tuk along the shortest way through the gates (the player may take another one)
 function setupPicks() {
+  coinTune.rows.clear();
   const way = race ? race.line.pts : (graph.routeVia([[phys.x, phys.z], ...run.gates.map((g) => g.p)]) || { pts: null }).pts;
   picks = way && way.length > 1 ? new Pickups([way], { free: roomy, guard: race ? 'shield' : 'time' }) : null;
 }
@@ -630,8 +632,8 @@ function takePicks(dt) {
   if (P && (!run || run.state === 'running')) {
     const got = P.update(dt, foot.on ? (foot.walker.above < 2.5 ? foot.walker : { x: 1e6, z: 1e6 }) : phys, race ? race.s : null); if (race) race.shield = P.shield;
     for (const it of got) {
-      pickView.take(it, foot.on ? foot.walker : tuk.group.position); feed(phys.nitro, it.k); buzz(it.k === 'coin' ? 12 : 45);
-      if (it.k === 'coin') { if (run) run.pocket += PICK.coin.eur; else { freeEuro += PICK.coin.eur; coinHint(); } arcadeSound.play('gate.ok', { gain: 0.35, rate: Math.min(2.3, 1.4 + pickView.chain * 0.06) }, 0.05); continue; }
+      pickView.take(it, foot.on ? foot.walker : tuk.group.position); feed(phys.nitro, it.k); if (it.k !== 'coin') buzz(45);
+      if (it.k === 'coin') { if (run) run.pocket += PICK.coin.eur; else { freeEuro += PICK.coin.eur; coinHint(); } const n = run || stories.hints ? coinTune.take(it.row, clock.t) : -1; if (n >= 0) { arcadeSound.play('coin', { variant: n }); buzz(8); } continue; }   // one strum for a whole row; with the bell off the free ride is silent
       if (it.k === 'time') run.timeLeft += PICK.time, arcadeHud.bonusTime(PICK.time);
       const text = t('pick.' + it.k), secs = it.k === 'magnet' ? 3.5 : 1.5, color = { nitro: '#7fd6ff', super: '#ff8a5c', magnet: '#c9a2ff' }[it.k] || '#8ff0b4';
       if (run) arcadeHud.pop(text, color); else flash(text, secs, color);
@@ -855,9 +857,9 @@ function fareDash() {
     gateTitle: R.boarding ? t('fare.boarding') : R.late ? t('fare.late') : foot.on ? t('town.needTuk') : t(a.carry ? 'fare.last' : 'fare.show', { v: placeName(a.id) }) + slow, gateDist: d });
 }
 function fareEvent(ev) {
-  if (ev.type === 'near') { arcadeSound.play('gate.ok'); buzz(25); }   // the card says the rest
+  if (ev.type === 'near') { arcadeSound.play('tourist.cheer', { gain: 0.5, rate: 0.92 + Math.random() * 0.16 }, 5); buzz(25); }   // they call him; the card says the rest
   else if (ev.type === 'price') { fareSaid = t(ev.how === 'last' ? 'fare.r.last' : 'fare.r.more'); arcadeSound.play('gate.ok'); buzz(25); }
-  else if (ev.type === 'walk') { const s = t('fare.r.gone'); arcadeSound.play('gate.ok'); buzz(60); if (mission) arcadeHud.pop(s, '#ff9f7c'); else flash(s, 3.5); }
+  else if (ev.type === 'walk') { const s = t('fare.r.gone'); arcadeSound.play('fare.no'); buzz(60); if (mission) arcadeHud.pop(s, '#ff9f7c'); else flash(s, 3.5); }
   else if (ev.type === 'yes') { arcadeSound.play('gate.good'); driver.cheer(); }
   else if (ev.type === 'gone') { const s = t(ev.taken ? 'fare.taken' : 'fare.far'); if (mission) arcadeHud.pop(s, '#ffd166'); else flash(s, 3); }
   else if (ev.type === 'take') { arcadeSound.play('gate.good'); buzz(40); driver.cheer(); }
@@ -1180,7 +1182,7 @@ const storyTime = () => (title.isOpen || inVR || benchOn || run ? null : { quiet
 let walks = null; const walkUi = createWalkUi({ onMain: () => walks.main(), onClose: () => walks.close() });
 if (real) fetch(`data/walks.json?v=${VERSION}`).then((r) => r.json()).then((data) => { walks = createWalks({ data, ui: walkUi, marks: new WalkMarks(scene, groundY), onFoot: () => foot.on, out: () => foot.act(), story: (id) => stories.offer(id), flash, buzz, sound: (n) => arcadeSound.play(n), earn: (v) => garage.earn(v),
   me: () => (foot.on ? { x: foot.x, z: foot.z, low: !foot.inside && foot.walker.above < 2.6 } : { x: phys.x, z: phys.z, low: false }) }); }).catch((e) => console.warn('walks:', e.message));
-const walkTime = () => (title.isOpen || inVR || benchOn || run || tour || gameMode !== 'free' || (mission && !mission.free) || (fares && fares.tour) ? null : { kmh: Math.abs(phys.forwardSpeed) * 3.6, held: offerUi.open || !!foot.inside || (!!mission && stories.ui.up), told: stories.ui.telling });   // inside a building, beside the card of the passengers and under the clock of the town there is no place for it
+const walkTime = () => (title.isOpen || inVR || benchOn || run || tour || gameMode !== 'free' || (mission && !mission.free) || (fares && fares.tour) ? null : { kmh: Math.abs(phys.forwardSpeed) * 3.6, held: offerUi.open || !!foot.inside || (!!mission && stories.ui.up), told: stories.ui.telling, quiet: !stories.hints });   // inside a building, beside the card of the passengers and under the clock of the town there is no place for it
 hud.onMore = (recent) => { const pl = recent ? tour && tour.recent && tour.recent.place : tour && tour.card && tour.card.place; if (pl) placeDetail.open((pl.id && stories.text(pl.id)) || pl); };
 const fullMap = createFullMap({
   city, graph, getTour: () => tour || arcadeAsTour(), getTrail: () => (tour || run ? trail : null), getWalk: () => (walks ? walks.line : null),
@@ -1288,7 +1290,7 @@ function frame(now, xrFrame) {
   if (keys.take('KeyT')) tourButton();
   if (keys.take('KeyN')) { mapOn = !mapOn; saveSetting('minimap', mapOn); }   // M opens the full map (src/ui/fullMap.js)
   if (keys.take('KeyK')) cycleTilt();
-  for (const k of ['KeyB', 'KeyV', 'KeyO']) if (keys.take(k) && !title.isOpen) stories.key(k); if (keys.take('KeyJ') && !title.isOpen && !inVR) stories.album();
+  for (const k of ['KeyB', 'KeyV', 'KeyO', 'KeyI']) if (keys.take(k) && !title.isOpen) stories.key(k); if (keys.take('KeyJ') && !title.isOpen && !inVR) stories.album();
   input.reverseDelay = undefined;
   keys.read(frameDt, input);
   if (touch) touch.read(frameDt, input);
@@ -1692,7 +1694,7 @@ function applySound() {
   horn.setMuted(!sound); arcadeSound.setSound(sound); arcadeSound.setMusic(music);
 }
 applySound();
-const storyDefs = [{ label: 'sto.marks', group: 'game', check: true, get: () => loadSetting('stories.marks', true) !== false, set: (v) => saveSetting('stories.marks', v) }, { label: 'sto.auto', group: 'sound', check: true, get: () => loadSetting('stories.auto', false) === true, set: (v) => saveSetting('stories.auto', v) }];
+const storyDefs = [{ label: 'sto.hints', group: 'game', check: true, get: () => stories.hints, set: (v) => stories.setHints(!!v, true) }, { label: 'sto.marks', group: 'game', check: true, get: () => loadSetting('stories.marks', true) !== false, set: (v) => saveSetting('stories.marks', v) }, { label: 'sto.auto', group: 'sound', check: true, get: () => loadSetting('stories.auto', false) === true, set: (v) => saveSetting('stories.auto', v) }];
 const helpDef = { label: 'cls.help', group: 'drive', check: true, get: cornerHelp, set: (v) => saveSetting('race.help', v) };
 // the PC rows of the title's Settings drawer (the phone's are the phone menu's, phone.settingsDefs)
 const pcDefs = [

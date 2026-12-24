@@ -9,7 +9,7 @@ export class Fares {
   // g: { places, phys, tourists (the passengers of the tuk-tuk), group() -> Tourists (people of their own), sign(fare, price) -> Object3D | null, fits(x, z), on(event) }
   // town: { list() -> seeds, hail(seed) } or null in the free ride
   // events: { type: 'near' | 'price' | 'walk' | 'yes' | 'gone' | 'take' | 'go' | 'see' | 'late' | 'done', ... }
-  constructor(g, town = null) { Object.assign(this, { g, town, pool: town ? FARE.town : FARE.places, groups: new Map(), own: [], wait: 0, hold: 0, asked: 0, out: 0, tour: null, told: 0, offer: null, yes: null, talk: null, no: new Set(), left: new Set(), goers: [], still: false }); if (!town) while (this.own.length < FARE.n && this.more()); }
+  constructor(g, town = null) { Object.assign(this, { g, town, pool: town ? FARE.town : FARE.places, groups: new Map(), own: [], wait: 0, hold: 0, asked: 0, out: 0, tour: null, known: new Set(), offer: null, yes: null, talk: null, no: new Set(), left: new Set(), goers: [], still: false }); if (!town) while (this.own.length < FARE.n && this.more()); }
   more() { const s = newFare(this.own, this.pool, Math.floor(Math.random() * 2 ** 32)); if (s != null) this.own.push(s); return s != null; }
   get list() { return this.town ? this.town.list().filter((s) => !this.left.has(s)) : this.own; }
   // the passengers' seats are taken by a tour, or are about to be
@@ -44,7 +44,7 @@ export class Fares {
     this.still = false; if (this.tour) { this.offer = this.yes = this.talk = null; this.ride(dt, driving); return; }
     for (const x of this.no) if (!list.includes(x)) this.no.delete(x);
     const can = free && driving && !this.busy; this.offer = can && this.yes == null && near && best < (this.offer && this.offer.seed === near.seed ? FARE.offer + 10 : FARE.offer) ? near : null;
-    if (this.offer && this.told !== near.seed) { this.told = near.seed; this.g.on({ type: 'near', kind: near.kind }); }
+    if (this.offer && !this.known.has(near.seed)) { this.known.add(near.seed); this.g.on({ type: 'near', kind: near.kind }); }   // they call him once, the card is there every time
     // they talk about the price: only with this group, until he drives off
     const w = this.talk != null && this.groups.get(this.talk); if (this.talk != null && (!can || !w || this.no.has(this.talk) || Math.hypot(w.pos[0] - me.x, w.pos[1] - me.z) > FARE.offer + 10)) this.talk = null; if (this.talk != null) this.offer = w;
     // he said yes: the tuk-tuk stops, they come to it

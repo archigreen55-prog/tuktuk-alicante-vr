@@ -1,11 +1,13 @@
 // The stories of the town in the ride (0.60.0): offers the story of what he looks at or is beside, finds what his finger is on, opens the card or reads aloud, and
 // keeps what he has found. The things and their places: stories.js; the line on the screen and the album: ui/storyUi.js; the signs in the city: storyMarks.js; the
-// frame round the chosen thing: ui/aim.js; the voice: audio/narrator.js; the card: ui/placeDetail.js. Nothing here stops the ride except the card and the album.
+// frame round the chosen thing: ui/aim.js; how often a place speaks to one who drives: calm.js; the voice: audio/narrator.js; the card: ui/placeDetail.js. The round bell on the
+// screen (0.87.0) switches all of it off that comes by itself: the line, the frame and the signs; a tap still opens a story. Nothing here stops the ride except the card and the album.
 import * as THREE from 'three';
 import { t, getLang } from '../i18n.js';
 import { loadSetting, saveSetting } from '../settings.js';
 import { Stories, NEAR, GAZE, TAP, sentences } from './stories.js';
 import { Agenda } from './agenda.js';
+import { Calm } from './calm.js';
 import { StoryMarks } from './storyMarks.js';
 import { Narrator } from '../audio/narrator.js';
 import { createStoryUi } from '../ui/storyUi.js';
@@ -19,24 +21,24 @@ const GONE = { out: 60, room: 7, held: 90 }, NEXT = 1.2;   // m: he has left the
 // The aim goes over to what he looks at (stories.js, aim). lead: s another thing must have been the best one before it is chosen; stay: s a chosen one stays at least; what he has chosen himself, by a tap
 // or with the arrow, stays until he turns away (turn, rad), looks at it and then at another thing, or goes on (move, m), at least `held` s, never farther than `lost`, m; again: s before a story he has put away is offered once more, and nothing else is until he has turned (rest, rad) or gone on (step, m);
 // slow: km/h, up to it a tap on the chosen thing opens the card
-const AIM = { lead: { foot: 0.3, drive: 0.6 }, stay: { foot: 0, drive: 2 }, turn: 0.49, move: { foot: 8, drive: 25 }, held: { foot: 1.5, drive: 8, offer: 10 }, lost: 60, again: 25, rest: 0.2, step: { foot: 3, drive: 12 }, slow: 12, hints: 4 };
+const AIM = { lead: { foot: 0.3, drive: 0.6 }, stay: { foot: 0, drive: 2 }, turn: 0.49, move: { foot: 8, drive: 25 }, held: { foot: 1.5, drive: 8, offer: 10 }, lost: 60, again: 25, rest: 0.2, step: { foot: 3, drive: 12 }, slow: 12, hints: 4 }, BELL = 4;   // BELL: the offer on the go with which the bell is explained, once on a device
 const REST = { stop: 3, go: 8, after: 1 };   // km/h, km/h, s: the small stories (stories.js, minor) are offered to one who walks, and in the tuk-tuk only after it has stood for a moment
 
 // g: { scene, camera, version, city, groundY, when ('navidad' or ''), day (a fixed date for the posters, or null), hang(faces, world): puts them on the columns, or null, spec(), monuments, foot, phys, isPhone, setPaused, flash, buzz, earn, sound(name), whisper(on), showOnMap(x, z), page(open) }
 export function createStoryBook(g) {
-  let S = null, agenda = null, world = null, cur = null, how = '', until = 0, left = null, wait = 0, beside = 0, time = 0, live = null, after = null, nowNear = null, room = null, still = 0, next = null, kept = false, held = null; let around = [], pick = null, lead = null, leadAt = 0, since = 0, taught = +loadSetting('stories.aimed', 0) || 0, arrow = +loadSetting('stories.arrow', 0) || 0, hintAt = 0, hinted = null; const found = new Set(loadSetting('stories.found', []) || []), v3 = new THREE.Vector3(), eye = new THREE.Vector3(), ray = new THREE.Vector3(), marks = new StoryMarks(g.scene);
+  let S = null, agenda = null, world = null, cur = null, how = '', until = 0, left = null, wait = 0, beside = 0, time = 0, live = null, after = null, nowNear = null, room = null, still = 0, next = null, kept = false, held = null; let around = [], pick = null, lead = null, leadAt = 0, since = 0, taught = +loadSetting('stories.aimed', 0) || 0, arrow = +loadSetting('stories.arrow', 0) || 0, hintAt = 0, hinted = null, calm = new Calm(), hints = loadSetting('stories.hints', true) !== false, offers = 0, going = false; const found = new Set(loadSetting('stories.found', []) || []), v3 = new THREE.Vector3(), eye = new THREE.Vector3(), ray = new THREE.Vector3(), marks = new StoryMarks(g.scene);
   const get = (f) => fetch(`data/${f}?v=${g.version}`).then((r) => (r.ok ? r.json() : null)).catch(() => null), text = (id) => { const q = S.text(id, getLang(), (g.spec() || {}).places); if (q) q.found = found.has(id); return q; };
   const ready = Promise.all([get('stories.json'), get('stories-map.json'), get('stories-voice.json'), g.hang && get('events.json')]).then(([data, map, voice, events]) => {
     if (!data || !map) return null; if (events) agenda = new Agenda(events, g.day); S = new Stories({ live: agenda && ((s, lang) => ({ ...agenda.text(lang, t), album: t('ag.k.' + s.id) })), data, map, when: g.when, spec: g.spec(), places: g.city.tour ? g.city.tour.places : {}, buildings: g.city.buildings, walls: g.city.walls, monuments: g.monuments, H: g.groundY }); S.clips = voice && voice.clips; if (S.missing.length) console.warn('stories:', S.missing.join('; ')); world = { city: g.city, pins: SIGHTS.map((id) => S.byId.get(id)).filter(Boolean).map((s) => [...s.at, s.icon]) }; if (agenda) g.hang(agenda.faces(), world); return S;
   });
 
   const talker = new Narrator({ onChange: () => { const mute = talker.on && talker.state.voice === 'text'; g.whisper(talker.on && !talker.state.paused && !mute); if (mute && !told0) { told0 = true; g.flash(t(talker.sound === false ? 'sto.soundOn' : 'sto.noVoice'), 5); } draw(); if (card.onVoice) card.onVoice(); }, onEnd: (id) => { find(id); if (follow && follow.id === id && follow.lines.length) { const { lines, lang } = follow; follow = null; talker.play({ id, lang, lines }); return; } after = { id, until: time + 9, long: heardLong }; draw(); } }); let heardLong = false, follow = null, told0 = false;
-  const ui = createStoryUi({ isPhone: g.isPhone, setPaused: g.setPaused, onRead: () => offered() && read(offered()), onListen: () => offered() && listen(offered()), onHold: () => (talker.state && talker.state.paused ? talker.resume() : talker.pause()), onStop: () => { talker.stop(); next = null; drop(); }, onMore: () => { if (after) listen(after.id, true); }, onClose: drop, onNext: () => turn(1), onPick: (id) => read(id) });
+  const ui = createStoryUi({ isPhone: g.isPhone, setPaused: g.setPaused, onRead: () => offered() && read(offered()), onListen: () => offered() && listen(offered()), onHold: () => (talker.state && talker.state.paused ? talker.resume() : talker.pause()), onStop: () => { talker.stop(); next = null; drop(); }, onMore: () => { if (after) listen(after.id, true); }, onClose: drop, onNext: () => turn(1), onPick: (id) => read(id), onBell: () => setHints(!hints) });
   const card = {}, aim = createAim();
 
   // the story on the line with "read" and "listen": while another one is told, only the one of the next place
   const offered = () => (live && live.shut ? null : talker.on ? next : cur);
-  function drop() { const away = (id) => { left = id && { id, at: time, rest: true, yaw: null, x: me().x, z: me().z }; }; if (next) { away(next); next = null; draw(); return; } away(cur); cur = null; how = ''; after = pick = null; draw(); }
+  function drop() { if (going) { calm.hush(time); nowNear = null; } const away = (id) => { left = id && { id, at: time, rest: true, yaw: null, x: me().x, z: me().z }; }; if (next) { away(next); next = null; draw(); return; } away(cur); cur = null; how = ''; after = pick = null; draw(); }
   function draw() {
     const on = !!(S && live), id = offered(), q = on && id ? text(id) : null, told = on && talker.on ? text(talker.id) : null, own = talker.sound !== null && talker.on, inCard = own && card.slot ? card.slot() : null; ui.room(own && !inCard); talker.slot(own ? inCard || ui.slot : null);
     ui.set({ offer: q, others: !!q && !talker.on && time - many < 1, more: !!(after && after.id === id && !after.long && q && q.long.length), talk: told && { ...talker.state, q: told, how: talker.told, button: talker.sound === false } });
@@ -70,7 +72,7 @@ export function createStoryBook(g) {
   // the things the arrow goes through: those on the screen from the left to the right, then the street or the square he is in
   function sights() { const mid = (q) => (q.f ? (q.f.x0 + q.f.x1) / 2 : 1e6); return around.filter((q) => q.f || (q.s.wide && q.d === 0) || q.s.id === cur).sort((a, b) => mid(a) - mid(b)); }
   // he has chosen a thing himself
-  function choose(id) { if (talker.on && talker.id !== id) talker.stop(); after = left = null; cur = id; how = 'tap'; until = time + KEEP; pick = { id, at: time, held: 0, yaw: null, x: me().x, z: me().z }; wait = 0; g.buzz(12); g.sound('gate.ok'); draw(); }
+  function choose(id) { if (talker.on && talker.id !== id) talker.stop(); after = left = null; cur = id; how = 'tap'; until = time + KEEP; pick = { id, at: time, held: 0, yaw: null, x: me().x, z: me().z }; wait = 0; g.buzz(12); g.sound('tap'); draw(); }
   function turn(d) { const all = talker.on ? [] : sights(), i = all.findIndex((q) => q.s.id === cur); if (all.length < 2) return false; choose(all[(i + d + all.length) % all.length].s.id); if (arrow < 9) saveSetting('stories.arrow', arrow = 9); return true; }
   function tap(px, py) {
     if (!S || !live) return false; const r = S.pick(view(px, py), signs, spot()), told = talker.on && talker.id, id = r && r.story ? r.story.id : aim.over(px, py) ? offered() || told : null;
@@ -79,8 +81,16 @@ export function createStoryBook(g) {
     if (r && r.house && r.t < TAP.house && live.kmh < SLOW) { let best = null, bd = 400; for (const s of S.list) { if (s.room || found.has(s.id)) continue; const d = Math.hypot(s.at[0] - me().x, s.at[1] - me().z); if (d < bd) { bd = d; best = s; } } if (best) { const q = text(best.id); g.flash(t('sto.none', { v: `${best.icon || '📍'} ${q.name}`, n: Math.max(5, Math.round(bd / 5) * 5) }), 3.2); } }
     return false;
   }
-  // which of the things around him is the chosen one now (nowNear); v: the view; way: 'foot' or 'drive'
-  function seek(v, way) {
+  // the bell: do the places speak by themselves? on: the one in front of him at once, so that he sees what it does
+  function setHints(on, silent = false) { if (hints === on) return; hints = on; saveSetting('stories.hints', on); saveSetting('stories.bell', 1); offers = BELL + 1; calm = new Calm(); wait = 0; if (silent) return; g.buzz(12); if (on) g.sound('tap'); g.flash(t(on ? 'sto.hintsOn' : 'sto.hintsOff'), on ? 2.5 : 4.5); }
+  // on the go: the offer that is up, or the first thing ahead that may be offered now (calm.js; the poster columns are one thing to it). free: nothing else has the line
+  const as = (id) => (id && S.byId.get(id).live ? 'live' : id);
+  function ride(free) {
+    if (calm.now !== as(nowNear)) calm.set(as(nowNear), time); if (!free) return null; if (nowNear) return calm.holds(time, away(S.byId.get(nowNear))) ? nowNear : null; const guide = loadSetting('stories.auto', false) === true;
+    const q = around.find((q) => !q.side && calm.allows(as(q.s.id), time, { sight: !!q.s.place, read: found.has(q.s.id), rest: !guide })); return q ? q.s.id : null;
+  }
+  // which of the things around him is the chosen one now (nowNear); v: the view; way: 'foot' or 'drive'; free: see ride(), null when the aim chooses freely
+  function seek(v, way, free) {
     const has = (id) => around.find((q) => q.s.id === id), yaw = Math.atan2(v.ray[0], v.ray[2]), turned = (a) => Math.abs(Math.atan2(Math.sin(yaw - a), Math.cos(yaw - a))), gone = (q) => Math.hypot(me().x - q.x, me().z - q.z);
     if (left) { left.yaw ??= yaw; if (turned(left.yaw) > AIM.rest || gone(left) > AIM.step[way]) left.rest = false; if (!left.rest && time - left.at > AIM.again) left = null; else if (!left.rest) around = around.filter((q) => q.s.id !== left.id); }
     if (pick) {
@@ -89,21 +99,22 @@ export function createStoryBook(g) {
       const off = (pick.yaw != null && turned(pick.yaw) > AIM.turn && !(q && q.looks < GAZE.cone)) || (pick.met && !at && !!o && !o.side && o.s.id !== pick.id && o.looks < GAZE.free), over = (time > until && (!q || gone(pick) > AIM.move[way])) || gone(pick) > AIM.lost;
       if (past > Math.max(pick.held, AIM.held[way]) && (off || over)) pick = null;
     }
-    const own = pick && has(pick.id), best = own ? pick.id : around.length && !around[0].side ? around[0].s.id : null; if (best === nowNear) { lead = null; return; }
+    const own = pick && has(pick.id), best = own ? pick.id : free !== null ? ride(free) : around.length && !around[0].side ? around[0].s.id : null; if (best === nowNear) { lead = null; return; }
     if (best && !own && nowNear && has(nowNear)) { if (lead !== best) { lead = best; leadAt = time; } if (time - leadAt < AIM.lead[way] || time - since < AIM.stay[way]) return; }   // not at once: the eye only passes over many things
-    nowNear = best; lead = null; since = time; beside = 0;
+    nowNear = best; lead = null; since = time; beside = 0; if (!live.quiet) { calm.set(as(best), time); if (best && free && ++offers === BELL && !loadSetting('stories.bell', 0)) { saveSetting('stories.bell', 1); g.flash(t(g.isPhone ? 'sto.bellHint' : 'sto.bellKey'), 5); } }
   }
   // s: null (the title, VR, a pause of the mode) or { quiet: only by a tap, low: the top of the screen is taken, kmh, held: another card is up, shut: the card of a stop is up, it opens the story itself }
   function frame(dt, s) {
-    time += dt; if (!S) return; if (!s) { if (live) { live = null; talker.stop(); cur = next = null; how = ''; after = pick = left = nowNear = mark = null; around = []; draw(); marks.hide(); signs = []; aim.set(null); } return; }
-    const fresh = !live; live = s; const inside = g.foot.on && g.foot.inside; room = inside && inside.made ? inside : null; const v = view(), at = spot();
+    time += dt; if (!S) return; if (!s) { if (live) { live = null; talker.stop(); cur = next = null; how = ''; after = pick = left = nowNear = mark = null; around = []; draw(); marks.hide(); signs = []; aim.set(null); ui.bell(false); } return; }
+    const fresh = !live; live = s; ui.bell(!s.quiet, hints); if (!hints) s.quiet = true; const inside = g.foot.on && g.foot.inside; room = inside && inside.made ? inside : null; const v = view(), at = spot();
     if ((wait -= dt) <= 0) {
       wait = 0.15; const foot = g.foot.on, way = foot ? 'foot' : 'drive', slow = s.kmh < (cur && how === 'near' ? FAST : SLOW), fly = foot && !room && g.foot.walker.mode === 'fly', range = room ? NEAR.room : NEAR[way]; let who = { x: me().x, z: me().z, y: foot ? g.foot.walker.y : undefined, dir: foot ? g.foot.cam.yaw : g.phys.heading };
-      still = foot ? REST.after : s.kmh < REST.stop ? still + 0.15 : s.kmh > REST.go ? 0 : still; const all = still >= REST.after;
+      still = foot ? REST.after : s.kmh < REST.stop ? still + 0.15 : s.kmh > REST.go ? 0 : still; const all = still >= REST.after; going = !all;
       if (room) { const [e, v] = room.made.local(who.x, who.z), d = room.door; who = { room: room.id, e, v, dir: Math.atan2(d.nx, d.nz) - who.dir }; }
-      around = s.held || (!foot && !slow) ? [] : S.aim(who, v, { range, far: GAZE.far[room ? 'room' : fly ? 'air' : way], was: (nowNear && S.byId.get(nowNear)) || null, all, room: at }); for (const q of around) q.s.on = q.q; seek(v, way); beside += 0.15; const near = around.find((q) => q.s.id === nowNear), shut = !!left && left.rest;
+      around = s.held || (!foot && !slow) ? [] : S.aim(who, v, { range, far: GAZE.far[room ? 'room' : fly ? 'air' : way], was: (nowNear && S.byId.get(nowNear)) || null, all, room: at }); for (const q of around) q.s.on = q.q;
       // the story he hears is about a thing he has left: beside another one its story is offered as well; and one he has stopped and walked away from does not stay on the screen
       const tale = talker.on ? S.byId.get(talker.id) : null, gone = !!tale && (tale.room ? !room || room.id !== tale.room || Math.hypot(tale.e - who.e, tale.v - who.v) > GONE.room : S.distance(tale, me().x, me().z) > GONE.out);
+      seek(v, way, going && !s.quiet ? !s.held && slow && (!tale || gone) : null); beside += 0.15; const near = around.find((q) => q.s.id === nowNear), shut = !!left && left.rest;
       next = gone && nowNear && nowNear !== talker.id && !shut && !s.quiet && !s.low && all && beside > NEXT && !S.byId.get(nowNear).minor ? nowNear : null;
       if (!tale || !talker.state.paused) held = null; else if (!held) held = [me().x, me().z]; else if (gone && Math.hypot(held[0] - me().x, held[1] - me().z) > GONE.held) { talker.stop(); cur = null; how = ''; }
       if (after && time > after.until) after = null; const more = !!after && after.id === cur;   // "more" stays for its seconds, wherever he looks
@@ -131,9 +142,10 @@ export function createStoryBook(g) {
   }
   addEventListener('tuktuk-lang', () => { talker.stop(); draw(); });
   return {
+    get hints() { return hints; }, setHints,
     ready, tap, frame, read, listen, album, step, ui, found, talker, card,
     get data() { return S; }, get agenda() { return agenda; }, get world() { return world; }, get texts() { return S && { stories: [...S.texts.values()] }; }, get near() { return nowNear; }, get around() { return around; }, get frameNow() { return aim.at; }, get current() { return talker.id || cur; }, text: (id) => (S && S.of(id) ? text(S.of(id)) : null),
-    key(code) { if (code === 'KeyO') return !!live && turn(1); const id = next || talker.id || cur; if (code === 'KeyV' && talker.on && !next) { talker.stop(); return true; } if (!id) return false; if (code === 'KeyB') read(id); else if (code === 'KeyV') listen(id); else return false; return true; },
+    key(code) { if (code === 'KeyO') return !!live && turn(1); if (code === 'KeyI') { if (!live || !ui.bellUp) return false; setHints(!hints); return true; } const id = next || talker.id || cur; if (code === 'KeyV' && talker.on && !next) { talker.stop(); return true; } if (!id) return false; if (code === 'KeyB') read(id); else if (code === 'KeyV') listen(id); else return false; return true; },
     // the pause menu: the voice stops with the game and goes on with it, unless he had stopped it himself
     hold() { kept = talker.on && !talker.state.paused; talker.pause(); }, goOn() { if (kept) talker.resume(); kept = false; }, stop() { talker.stop(); }, seen: find,
     offer(id) { if (!S || !S.of(id)) return false; let s = S.byId.get(S.of(id)); if (s.room && !room) s = S.outside(s); if (!s) return false; cur = s.id; how = 'tap'; until = time + KEEP * 2; left = null; pick = { id: cur, at: time, held: AIM.held.offer, yaw: null, x: me().x, z: me().z }; draw(); return true; },
