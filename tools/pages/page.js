@@ -34,7 +34,7 @@
       const md = P.month + '-' + P.day, now = +P.hour * 60 + +P.minute, i = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(P.weekday), summer = D.alt && md >= D.alt.from && md <= D.alt.to, hm = (m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'), li = [...wk.querySelectorAll('li')], out = wk.querySelector('[data-now]');
       if (summer) li.forEach((e, k) => { e.lastElementChild.innerHTML = D.alt.days[k].length ? D.alt.days[k].map(([a, b]) => hm(a) + '–' + hm(b)).join('<br>') : D.say.shut; });
       const L = (D.shut || []).includes(md) ? [] : D.short && (D.short.days.includes(md) || D.short.days.includes(P.year + '-' + md)) ? D.short.hours : (summer ? D.alt : D).days[i], in_ = L.find(([a, b]) => now >= a && now < b), next = L.find(([a]) => now < a); li[i].classList.add('now');
-      out.textContent = (!L.length ? D.say.none : in_ ? D.say.now : next ? D.say.soon : D.say.done).replace('{b}', in_ ? hm(in_[1]) : '').replace('{a}', next ? hm(next[0]) : ''); out.hidden = false;
+      out.textContent = (!L.length ? D.say.none : in_ ? D.say.now : next ? D.say.soon : D.say.done).replace('{b}', in_ ? hm(in_[1]) : '').replace('{a}', next ? hm(next[0]) : ''); out.hidden = (D.quiet || []).some((d) => d === md || d === P.year + '-' + md);
     }
     /* the drawings of the pages */
   };

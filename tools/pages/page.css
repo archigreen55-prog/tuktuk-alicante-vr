@@ -166,6 +166,7 @@
 .pg .today{display:inline-block;margin-top:1rem;padding:.5rem .9rem;background:var(--sol);font-weight:800}
 .pg .today[hidden]{display:none}
 .pg .stop[hidden]{display:none}
+.pg .fine{overflow-wrap:anywhere}
 .week ol{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:1rem;border-top:3px solid var(--tinta)}
 .week li{padding:.6rem .6rem .7rem 0;font-variant-numeric:lining-nums tabular-nums}
 .week li b{display:block;font-weight:800}
