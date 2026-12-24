@@ -1,7 +1,7 @@
 // The page about the Basilica of Santa María: what is not in data/stories.json (hours, prices, ways, questions). The texts of the things to see come from there by id.
 // Every fact here has its address in `sources`; `checked` is the day all of them were looked at again. uk is only for the owner's preview, it is not published.
 export default {
-  kind: 'place', id: 'santaMaria', checked: '2026-12-24',
+  kind: 'church', id: 'santaMaria', checked: '2026-12-24',
   path: { es: 'es/basilica-santa-maria/', en: 'en/basilica-santa-maria/', de: 'de/basilika-santa-maria/' },
   // the walk: up the left side to the altar and back down the right; at: metres of the plan, right of the axis and in from the front wall
   stops: [
@@ -14,7 +14,7 @@ export default {
   ],
   // metres by the streets of OpenStreetMap, 75 m a minute
   walks: [['maca', 0], ['townHall', 230], ['steps', 320], ['carbonell', 320], ['nicolas', 350], ['lift', 390], ['liner', 1270]],
-  geo: [38.34617, -0.47971], phone: '+34 965 216 026', address: 'Plaza de Santa María 1, 03001 Alicante',
+  geo: [38.34617, -0.47971], phone: '+34 965 216 026', type: ['Church', 'TouristAttraction'], street: 'Plaza de Santa María 1', post: '03001',
   hours: [{ days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '10:00', closes: '19:00' }, { days: ['Sunday'], opens: '14:00', closes: '19:00' }],
   prices: [6, 5, 4, 3, 0],
   sources: [

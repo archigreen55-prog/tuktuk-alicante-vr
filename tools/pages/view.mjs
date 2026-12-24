@@ -21,8 +21,12 @@ function sides(dots, names, route, ship) {
   const scenes = [1280, 1000].map((W, i) => ({ W, k: 3 - i * 2, D: dots.map(([x, y]) => [x * W, y * W / 2]), R: route.map(([x, y]) => [x * W, y * W / 2]), S: [ship[0] * W - 60, ship[1] * W / 2, 120, 26] })), wide = names.map((s) => s.length * 8.7 + 17), cost = (pick) => {
     let sum = 0; for (const { W, k: often, D, R, S } of scenes) { let c = 0; const B = D.map((d, i) => box(d, pick[i], wide[i]));
       for (let i = 0; i < B.length; i++) { const b = B[i]; if (b[0] < 6) c += 9000; if (b[0] + b[2] > W * 0.57) c += 2500; c += cross(b, S) * 4; for (let j = 0; j < B.length; j++) { if (j > i) c += cross(b, B[j]) * 12; if (j !== i) c += cross(b, [D[j][0] - 16, D[j][1] - 16, 32, 32]) * 12; } for (const [x, y] of R) if (x > b[0] && x < b[0] + b[2] && y > b[1] && y < b[1] + b[3]) c += 14; c += [0, 6, 16, 20, 30, 30, 34, 34][pick[i]]; } sum += c * often; } return sum; };
-  let best = null, low = Infinity;
-  for (let s = 0; s < 40; s++) { const pick = dots.map((_, i) => (s * 7 + i * (s % 5) + (s >> 2)) % 8); let c = cost(pick); for (let go = true; go;) { go = false; for (let i = 0; i < pick.length; i++) for (let k = 0; k < 8; k++) { const was = pick[i]; if (k === was) continue; pick[i] = k; const d = cost(pick); if (d < c - 1e-6) { c = d; go = true; } else pick[i] = was; } } if (c < low) { low = c; best = [...pick]; } }
+  return settle(dots.length, cost);
+}
+// tries many first guesses and improves each one label at a time
+function settle(n, cost) {
+  let best = [], low = Infinity;
+  for (let s = 0; s < 40; s++) { const pick = Array.from({ length: n }, (_, i) => (s * 7 + i * (s % 5) + (s >> 2)) % 8); let c = cost(pick); for (let go = true; go;) { go = false; for (let i = 0; i < n; i++) for (let k = 0; k < 8; k++) { const was = pick[i]; if (k === was) continue; pick[i] = k; const d = cost(pick); if (d < c - 1e-6) { c = d; go = true; } else pick[i] = was; } } if (c < low) { low = c; best = [...pick]; } }
   return { pick: best, low };
 }
 export function cityView(V, page, names) {
@@ -36,4 +40,14 @@ export function cityView(V, page, names) {
   }
   const S = sides(out.wide.dots, names, out.wide.route, V.wide.ship); out.wide.side = S.pick; out.low = S.low;
   return out;
+}
+
+// the picture of a place from the air: its numbers, moved apart for the narrowest phone, the sides of the labels for a wide screen, the lines as paths in a box of 1000
+export function airView(V, stops) {
+  const seen = stops.filter((s) => { const p = V.pts[s.id]; return p && p[0] > 0.03 && p[0] < 0.97 && p[1] > 0.05 && p[1] < 0.97; }), D = apart(seen.map((s) => V.pts[s.id]), 380, 380, 29), wide = seen.map((s) => s.label.length * 8.7 + 17), R = Object.values(V.lines || {}).flat();
+  const cost = (pick) => [840, 600].reduce((sum, W) => { const P = D.map(([x, y]) => [x * W, y * W]), B = P.map((p, i) => box(p, pick[i], wide[i])); let c = 0;
+    B.forEach((b, i) => { if (b[0] < W * 0.06) c += 6000; if (b[0] + b[2] > W - 8) c += 9000; if (b[1] < W * 0.08) c += 6000; if (b[1] + b[3] > W - 30) c += 4000; B.forEach((d, j) => { if (j > i) c += cross(b, d) * 12; if (j !== i) c += cross(b, [P[j][0] - 16, P[j][1] - 16, 32, 32]) * 12; }); for (const [x, y] of R) if (x * W > b[0] && x * W < b[0] + b[2] && y * W > b[1] && y * W < b[1] + b[3]) c += 60; c += [0, 4, 14, 18, 26, 26, 30, 30][pick[i]]; });
+    return sum + c; }, 0);
+  const S = settle(seen.length, cost), by = (f) => Object.fromEntries(seen.map((s, i) => [s.id, f(i)]));
+  return { dots: by((i) => D[i]), side: by((i) => S.pick[i]), low: S.low, lines: Object.entries(V.lines || {}).map(([id, L]) => [id, 'M' + L.map(([x, y]) => `${Math.round(x * 1000)} ${Math.round(y * 1000)}`).join('L')]) };
 }

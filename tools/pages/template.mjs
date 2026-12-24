@@ -1,26 +1,21 @@
 // The words, the pictures and the drawings put together into a page. body() gives what is between <body> and </body>, head() what search engines read.
-import { plan, crownSee, crownWalk, doorOpen, doorShut } from './draw.mjs'; import { NEXT } from './liner.mjs'; import { SIDES } from './view.mjs';
+import { plan, crownSee, crownWalk, doorOpen, doorShut } from './draw.mjs'; import { NEXT } from './liner.mjs'; import { SIDES } from './view.mjs'; import { place } from './place.mjs'; import { esc, nb, phone } from './text.mjs';
 export const NAMES = { es: 'Español', en: 'English', de: 'Deutsch', uk: 'Українська' };
 const LIST = { es: 'Idioma', en: 'Language', de: 'Sprache', uk: 'Мова' };
 const W = { es: { by: 'Fotos', src: 'Fuentes', map: 'Distancias medidas en OpenStreetMap', cut: 'recortada', city: 'La vista de la ciudad es nuestra', height: 'relieve', data: 'datos de', from: 'fachada', home: 'Alicante' }, en: { by: 'Photos', src: 'Sources', map: 'Distances measured on OpenStreetMap', cut: 'cut out of its background', city: 'The view of the city is ours', height: 'terrain', data: 'data from', from: 'facade', home: 'Alicante' }, de: { by: 'Fotos', src: 'Quellen', map: 'Entfernungen gemessen auf OpenStreetMap', cut: 'freigestellt', city: 'Die Stadtansicht ist von uns', height: 'Gelände', data: 'Daten von', from: 'Fassade', home: 'Alicante' }, uk: { by: 'Фото', src: 'Джерела', map: 'Відстані виміряно на OpenStreetMap', cut: 'вирізано з тла', city: 'Вид міста наш', height: 'рельєф', data: 'дані', from: 'фасад', home: 'Аліканте' } };
-const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-// numbers stay with their units: 40 minutes, 6 €, 1.2 km
-const MONTH = 'enero|marzo|abril|diciembre|January|March|April|December|Januar|März|Dezember|січня|березня|квітня|грудня';
-export const nb = (s) => esc(s).replace(new RegExp(`(\\d{1,2}\\.?) (?:(de) )?(${MONTH})(?: (de))?(?= (\\d{4}))? ?(\\d{4})?`, 'g'), (m) => m.trimEnd().replace(/ /g, '\u00a0') + (/ $/.test(m) ? ' ' : '')).replace(/(\d) (?=(€|%|°C|°F|km|m|min|Min\.|хв|minut|metr|Meter|кілом|метр|Uhr|horas|hours|Jahr|años|годин|хвилин)(?![a-zа-яіїє]*[-–]))/g, '$1\u00a0').replace(/(St\.|C\.) /g, '$1\u00a0').replace(/tuk-tuks?|тук-тук[а-яіїє]*/gi, '<span class="nw">$&</span>').replace(/(^|[^\d:])(\d{1,2}\.) (?=[A-ZÄÖÜ])/g, '$1$2\u00a0');
 const img = (c, file, alt, sizes, small = 440, big = 880, h = 0.75) => `<img src="${c.img}${file}.webp" srcset="${c.img}${file}-${small}.webp ${small}w, ${c.img}${file}.webp ${big}w" sizes="${sizes}" width="${big}" height="${Math.round(big * h)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
-const one = (c, file, alt) => `<img src="${c.img}${file}.webp" width="640" height="480" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+export const one = (c, file, alt) => `<img src="${c.img}${file}.webp" width="640" height="480" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 const PIC = '(min-width:900px) 300px, 94vw', SINGLE = new Set(['firepaint', 'castle', 'postiguet', 'santacruz', 'carbonell', 'moor', 'market', 'nicolas', 'maca', 'oceanrace', 'canalejas', 'icarus']);
 const pic = (c, file, alt) => (SINGLE.has(file) ? one(c, file, alt) : img(c, file, alt, PIC));
 
-const top = (c, page) => `<header class="top w"><a class="brand" href="${c.game()}">${esc(c.name)}</a><nav class="langs" aria-label="${LIST[c.lang]}">${['es', 'en', 'de'].map((l) => `<a href="${c.page(page, l)}" hreflang="${l}" lang="${l}" data-lang="${l}" title="${NAMES[l]}"${l === c.lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav></header>`;
-const facts = (t, note) => `<section class="facts"><div class="w"><dl>${t.facts.map(([k, b, s]) => `<div><dt>${esc(k)}</dt><dd><b>${nb(b)}</b>${nb(s)}</dd></div>`).join('')}</dl>${note ? `<p class="note">${phone(nb(note))}</p>` : ''}</div></section>`;
-const phone = (s) => s.replace(/\+34 965 216 026/g, '<a href="tel:+34965216026" style="white-space:nowrap">+34&nbsp;965&nbsp;216&nbsp;026</a>');
-const faq = (t) => `<section class="sec faq"><div class="w"><h2>${esc(t.faqTitle)}</h2><dl>${t.faq.map(([q, a]) => `<div><dt>${nb(q)}</dt><dd>${phone(nb(a))}</dd></div>`).join('')}</dl></div></section>`;
+export const top = (c, page) => `<header class="top w"><a class="brand" href="${c.game()}">${esc(c.name)}</a><nav class="langs" aria-label="${LIST[c.lang]}">${['es', 'en', 'de'].map((l) => `<a href="${c.page(page, l)}" hreflang="${l}" lang="${l}" data-lang="${l}" title="${NAMES[l]}"${l === c.lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('')}</nav></header>`;
+export const facts = (t, note) => `<section class="facts"><div class="w"><dl>${t.facts.map(([k, b, s]) => `<div><dt>${esc(k)}</dt><dd><b>${nb(b)}</b>${nb(s)}</dd></div>`).join('')}</dl>${note ? `<p class="note">${phone(nb(note))}</p>` : ''}</div></section>`;
+export const faq = (t) => `<section class="sec faq"><div class="w"><h2>${esc(t.faqTitle)}</h2><dl>${t.faq.map(([q, a]) => `<div><dt>${nb(q)}</dt><dd>${phone(nb(a))}</dd></div>`).join('')}</dl></div></section>`;
 const tour = (c, text, place) => { const u = c.tour(place); return u ? `<a class="btn line" href="${esc(u)}" data-tour><span>${nb(text)}</span></a>` : ''; };
-const game = (c, t, file, place, h) => `<section class="sky game">${img(c, file, t.gameAlt, '(min-width:760px) 58vw, 100vw', 760, h === 0.525 ? 1200 : 1440, h)}<div><h2>${esc(t.game)}</h2><p>${esc(t.gameText(c.name))}</p><div class="btns"><a class="btn" href="${c.game(place)}">${esc(t.play)}</a>${tour(c, t.tour, place)}</div></div></section>`;
+export const game = (c, t, file, place, h) => `<section class="sky game">${img(c, file, t.gameAlt, '(min-width:760px) 58vw, 100vw', 760, h === 0.525 ? 1200 : 1440, h)}<div><h2>${esc(t.game)}</h2><p>${esc(t.gameText(c.name))}</p><div class="btns"><a class="btn" href="${c.game(place)}">${esc(t.play)}</a>${tour(c, t.tour, place)}</div></div></section>`;
 const links = (L) => L.map(([n, u]) => `<a href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join(', ');
 const credit = (w, L) => L.map(([what, q, extra]) => `${esc(what)}: <a href="${esc(q.sourceUrl)}" rel="noopener">${esc(q.author)}</a>, ${esc(q.license)}${extra ? `, ${extra}` : ''}`).join('; ');
-const foot = (c, page, photos, view) => { const w = W[c.lang]; return `<div class="waves" aria-hidden="true"></div><footer class="foot"><div class="w">${page.t.notMsc ? `<p><b>${esc(page.t.notMsc)}</b></p>` : ''}<p>${w.src}: ${links(page.sources)}. ${w.map}, © OpenStreetMap contributors, ODbL.${view ? ` ${w.city}: ${w.data} OpenStreetMap; ${w.height} © IGN (CNIG), CC BY 4.0.` : ''}</p><p>${w.by}: ${credit(w, photos)}.</p></div></footer>`; };
+export const foot = (c, page, photos, view) => { const w = W[c.lang]; return `<div class="waves" aria-hidden="true"></div><footer class="foot"><div class="w">${page.t.notMsc ? `<p><b>${esc(page.t.notMsc)}</b></p>` : ''}<p>${w.src}: ${links(page.sources)}. ${w.map}, © OpenStreetMap contributors, ODbL.${view ? ` ${w.city}: ${w.data} OpenStreetMap; ${w.height} © IGN (CNIG), CC BY 4.0.` : ''}</p><p>${w.by}: ${credit(w, photos)}.</p></div></footer>`; };
 
 export function church(c, page) {
   const t = page.t, say = (id) => { const s = c.story(id), q = s[c.lang]; return { id, name: q.name, title: q.title || q.name, short: q.short, long: q.long || [], credit: s.photo && s.photo.credit }; };
@@ -57,13 +52,14 @@ export function liner(c, page) {
     + foot(c, page, Object.values(page.pics).map((p) => [p.name[c.lang] || p.name.en, p.credit]), true) + '</div>';
 }
 
-export const body = (c, page) => (page.kind === 'place' ? church : liner)(c, page);
+export const body = (c, page) => ({ church, place, liner })[page.kind](c, page);
 
 // what search engines and messengers read
 export function data(c, page, url) {
   const t = page.t, crumbs = { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: c.name, item: c.root }, { '@type': 'ListItem', position: 2, name: t.h1, item: url }] };
-  const at = { '@type': 'PostalAddress', streetAddress: 'Plaza de Santa María 1', postalCode: '03001', addressLocality: 'Alicante', addressCountry: 'ES' };
-  const main = page.kind === 'place' ? { '@type': ['Church', 'TouristAttraction'], name: t.h1, description: t.desc, url, image: c.share, address: at, geo: { '@type': 'GeoCoordinates', latitude: page.geo[0], longitude: page.geo[1] }, telephone: page.phone, isAccessibleForFree: false, openingHoursSpecification: page.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes })) }
+  const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], at = { '@type': 'PostalAddress', streetAddress: page.street, postalCode: page.post, addressLocality: 'Alicante', addressCountry: 'ES' };
+  const main = page.kind !== 'liner' ? { '@type': page.type, name: t.h1, description: t.desc, url, image: c.share, address: at, geo: { '@type': 'GeoCoordinates', latitude: page.geo[0], longitude: page.geo[1] }, ...(page.phone ? { telephone: page.phone } : {}), isAccessibleForFree: !!page.free,
+    ...(page.hours ? { openingHoursSpecification: page.hours.map((h) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: h.days === 'all' ? DAYS : h.days, opens: h.opens, closes: h.closes, ...(h.from ? { validFrom: h.from, validThrough: h.to } : {}) })) } : {}) }
     : { '@type': 'TouristTrip', name: t.title, description: t.desc, url, image: c.share, itinerary: { '@type': 'ItemList', itemListElement: page.stops.filter((s) => s.n).map((s) => ({ '@type': 'ListItem', position: s.n, item: { '@type': 'TouristAttraction', name: t.s[s.key][0] } })) } };
   return { '@context': 'https://schema.org', '@graph': [main, crumbs] };
 }
