@@ -1,5 +1,5 @@
 // The service worker: the second start comes from the phone's own memory, and the game opens without internet.
-//   the page             from the network, so a new release is seen at once; from memory when the network is down or silent for 5 s
+//   the pages            the game, and sideways.html that turns it: from the network, so a new release is seen at once; from memory when the network is down or silent for 5 s
 //   ?v=<version>         from memory, else the network: such an address never changes its content (tools/bump-version.mjs)
 //   ?t=<time>            data edited by hand: from the network, from memory only without it
 //   the other files      from memory at once, and a fresh copy for the next time
@@ -7,8 +7,9 @@
 // It also lets Chrome on Android offer "Install app". To switch it off for everybody: publish an sw.js that deletes the caches and passes everything on.
 const CACHE = 'crazy-tuk-1', HOME = new URL(self.registration.scope), OTHER = /^(version\.json|sw\.js|(live|town|board|count|stats|q|find|landing|docs)(\/|\.html|$)|assets\/audio\/music\/)/;
 const pathOf = (u) => u.pathname.slice(HOME.pathname.length), ours = (u) => u.origin === HOME.origin && u.pathname.startsWith(HOME.pathname) && !OTHER.test(pathOf(u));
-const keyOf = (u) => (u.searchParams.has('t') ? u.origin + u.pathname : u.href), isPage = (u) => ['', 'index.html'].includes(pathOf(u));
-const put = async (key, r) => { if (!r || !r.ok || r.type !== 'basic') return; const copy = r.clone(); try { await (await caches.open(CACHE)).put(key, copy); } catch { /* no room: it stays online only */ } };
+const keyOf = (u) => (u.searchParams.has('t') ? u.origin + u.pathname : u.href), SIDE = `${HOME.href}sideways.html`, isPage = (u) => ['', 'index.html', 'sideways.html', 'sideways'].includes(pathOf(u)), pageOf = (u) => (pathOf(u).startsWith('sideways') ? SIDE : HOME.href);
+// Cloudflare sends sideways.html on to /sideways; a page may not be opened from an answer that came through a redirect, so such a one is kept as a plain answer
+const put = async (key, r) => { if (!r || !r.ok || r.type !== 'basic') return; const copy = r.redirected ? new Response(r.clone().body, { headers: r.headers }) : r.clone(); try { await (await caches.open(CACHE)).put(key, copy); } catch { /* no room: it stays online only */ } };
 const from = async (key) => (await caches.open(CACHE)).match(key);
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -24,7 +25,7 @@ async function keep(list, version) {
   const c = await caches.open(CACHE), todo = [...new Set(list)].map((h) => new URL(h)).filter((u) => ours(u) && !isPage(u));
   const one = async () => { for (let u; (u = todo.pop());) { const key = keyOf(u); if (await c.match(key)) continue; try { await put(key, await fetch(u.href, { cache: 'force-cache' })); } catch { /* next time */ } } };
   await Promise.all([one(), one(), one(), one()]);
-  try { await put(HOME.href, await fetch(HOME.href)); } catch { /* next time */ }
+  for (const p of [HOME.href, SIDE]) try { await put(p, await fetch(p)); } catch { /* next time */ }
   for (const r of await c.keys()) { const u = new URL(r.url), v = u.searchParams.get('v'); if (v && v !== version && !pathOf(u).startsWith('vendor/')) await c.delete(r); }
 }
 
@@ -36,10 +37,10 @@ self.addEventListener('fetch', (e) => {
   else e.respondWith((async () => { const m = await from(r.url), n = fetch(r).then(async (q) => { await put(r.url, q.clone()); return q; }); if (!m) return n; e.waitUntil(n.catch(() => {})); return m; })());
 });
 async function page(e) {
-  const live = (async () => { const r = (await e.preloadResponse) || await fetch(e.request); e.waitUntil(put(HOME.href, r.clone())); return r; })();
+  const at = pageOf(new URL(e.request.url)), live = (async () => { const r = (await e.preloadResponse) || await fetch(e.request); e.waitUntil(put(at, r.clone())); return r; })();
   e.waitUntil(live.catch(() => {}));
   try { return await Promise.race([live, new Promise((_, no) => setTimeout(no, 5000))]); } catch { /* no network, or a very slow one */ }
-  const kept = await from(HOME.href); if (kept) return kept;
+  const kept = await from(at); if (kept) return kept;
   try { return await live; } catch { return new Response(OFFLINE, { headers: { 'content-type': 'text/html; charset=utf-8' } }); }
 }
 const OFFLINE = `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Alicantuk</title><style>

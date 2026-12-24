@@ -42,7 +42,7 @@ html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; 
 .ph-menu .ph-title { background: none; border: 0; color: #fff; font: 700 18px system-ui, sans-serif; padding: 8px 4px; min-height: 44px; text-align: left; touch-action: manipulation; }
 .ph-menu .col { display: flex; flex-direction: column; gap: 8px; }
 .ph-menu label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 15px; min-height: 40px; }
-.ph-menu select { font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 6px 12px; max-width: 60%; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .35); background: #16283a; color: #fff; }
+.ph-menu select { -webkit-appearance: none; appearance: none; font: 600 15px system-ui, sans-serif; min-height: 44px; padding: 6px 34px 6px 12px; max-width: 60%; border-radius: 12px; border: 2px solid rgba(255, 255, 255, .35); background: #16283a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffd166' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center / 12px; color: #fff; }
 .ph-menu input[type=checkbox] { width: 22px; height: 22px; }
 .ph-menu .left-col .ph-btn, .ph-menu > .card > .col .ph-btn { min-height: 44px; padding: 7px 14px; }
 .ph-menu .advbtn { grid-column: 1 / -1; min-height: 40px; padding: 6px 14px; font-size: 14px; }
