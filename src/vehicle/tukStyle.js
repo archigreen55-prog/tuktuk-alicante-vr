@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { STYLE, cleanStyle } from './style.js';
+import { fleetCar } from './fleet.js';
 
 const UA = [0x0057b7, 0xffd700], BULBS = [0xff4040, 0xffd23c, 0x44e05a, 0x4aa8ff, 0xff5fd0];
 let glowTex = null;
@@ -72,7 +73,7 @@ export class TukStyle {
       m.rotation.x = -Math.PI / 2; m.position.set(0, 0.09 - this.lift, 0.6); m.renderOrder = 2;
     }
     if (glow.length) mesh(mergeGeometries(glow), new THREE.MeshBasicMaterial({ vertexColors: true }), 'glow');
-    if (M) name = name || 'ALICANTE';   // it has a place for a plate: never a real number
+    if (M) name = name || fleetCar(this.car)?.plate || 'ALICANTE';   // it has a place for a plate: the player's name, else the driver's word, never a real number
     if (name) {   // the plate at the back: the chase camera always sees it
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
       const limo = this.car === 'limo'; g.fillStyle = limo ? '#1747a6' : '#fff'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1747a6'; g.fillRect(0, 0, 26, 64); g.strokeStyle = '#15181c'; g.lineWidth = 5; g.strokeRect(2, 2, 252, 60);

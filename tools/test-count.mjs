@@ -1,10 +1,10 @@
 // The addresses of the printed cards and the counter against a running server: npx wrangler dev, then node tools/test-count.mjs [http://localhost:8787].
 // The sums are read only with the owner's key: COUNT_KEY=... node tools/test-count.mjs, without it that part is left out.
 // Against the server that guests use (an https address) nothing is added to the real sums: only the addresses of the cards, the version and the closed doors are looked at.
-import { readFileSync } from 'node:fs';
 import http from 'node:http';
 import https from 'node:https';
-import { CARDS, follow } from '../server/links.js';
+import { CARDS, DRIVERS, follow, isSource } from '../server/links.js';
+import { readFileSync } from 'node:fs';
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
 const base = process.argv[2] || 'http://localhost:8787', KEY = process.env.COUNT_KEY || '', langs = readFileSync('src/i18n.js', 'utf8');
 
@@ -12,6 +12,9 @@ const base = process.argv[2] || 'http://localhost:8787', KEY = process.env.COUNT
 const asks = (to) => new URL(to, base).searchParams;
 check(Object.entries(CARDS).every(([id, to]) => /^[a-z0-9-]{2,20}$/.test(id) && to.startsWith('/play?') && asks(to).get('from') === id), 'every card leads into the game and names itself in its address');
 check(Object.values(CARDS).every((to) => langs.includes(`'${asks(to).get('lang')}'`)), 'the languages of the cards are languages of the game');
+const rules = readFileSync(new URL('../_redirects', import.meta.url), 'utf8').split('\n').map((l) => l.trim().split(/\s+/)), pattern = /^[a-z0-9-]{2,32}$/;   // the pattern of src/count.js
+check(readFileSync(new URL('../src/count.js', import.meta.url), 'utf8').includes(String(pattern)), 'the page takes the same names for ?from= as this test');
+check(DRIVERS.every((d) => pattern.test(d) && isSource(d) && rules.some(([a, b, code]) => a === `/${d.slice(4)}` && b === `/play?from=${d}#tuk=${d.slice(4)}` && code === '302')), 'every driver has his short address, and his guests are counted', DRIVERS.join(' '));
 check(follow('constructor')[1] === '/play' && follow('TUK-ES')[0] === 'tuk-es', 'an unknown card opens the game, capitals do not matter');
 
 const sums = async () => { const r = await fetch(`${base}/count`, { headers: { 'x-key': KEY } }); return r.ok ? r.json() : null; };

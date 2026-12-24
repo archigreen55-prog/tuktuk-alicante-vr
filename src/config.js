@@ -28,6 +28,11 @@ export const BOOKING = {
   // who drives the real tour: the name of the company and its tax number, for the line under the button (the game only shows the tour and passes the guest on).
   // Empty = no line; the owner gives them together with the number
   company: '', nif: '',
+  // the tours of that company as the ticket offers them: the length in minutes and the price in euros, with per: 'tuk' (for the whole tuk-tuk) or 'person' when it should be said which.
+  // The price depends only on the length and the company (the owner, 24.12.2026). Empty = the guest says how long, the company answers with the price
+  tours: [],   // [{ min: 60, price: 0, per: 'tuk' }]
+  // further companies that sell tours of their own, each written like this: { company, nif, whatsapp, tours }
+  more: [],
   // the message the player's WhatsApp opens with, by language; the name of the game in it tells the company where the guest comes from
   text: {
     uk: `Хочу справжній тур після гри ${GAME.name}`,

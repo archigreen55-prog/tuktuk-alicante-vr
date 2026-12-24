@@ -440,10 +440,9 @@ function artOf(F) {
 }
 function gtDecals(F, u) {
   const pos = [], uv = [], idx = [], patch = (name, nu, nv, f, tex = (u, v) => [u, v]) => { const [x, y, w, h] = RECT[name], o = pos.length / 3; for (let j = 0; j <= nv; j++) for (let i = 0; i <= nu; i++) { const u = i / nu, v = j / nv, [a, b] = tex(u, v); pos.push(...f(u, v)); uv.push((x + 1 + a * (w - 2)) / S, 1 - (y + 1 + (1 - b) * (h - 2)) / S); } for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = o + j * (nu + 1) + i, b = a + 1, c = a + nu + 1, d = c + 1; idx.push(a, b, d, a, d, c); } }, flatOn = (m, w, h) => (u, v) => { const p = V((u - 0.5) * w, (v - 0.5) * h, 0).applyMatrix4(m); return [p.x, p.y, p.z]; };
-  // along the edge of the roof: on both sides and at the back. d: m in from the edge, so that the height grows evenly
+  // along the edge of the roof, on both sides (not at the back: the cover of the spare wheel says the name there). d: m in from the edge, so that the height grows evenly
   const inward = (v, w) => w * (1 - (1 - (0.1 + 0.84 * v)) ** (1 / 3));
   for (const s of SIDES) patch('name', 16, 3, (u, v) => { const z = 0.8 + (0.5 - u) * s * 1.24, d = inward(v, 0.045), h = roofHalf(z), x = h - d; return [s * (x + 0.003), roofY(x, z) + 0.003 * v, z]; });
-  patch('name', 16, 3, (u, v) => { const k = (u - 0.5) * 1.02 / roofHalf(2), z = roofEnd(k) - inward(v, 0.06), x = k * roofHalf(z); return [x, roofY(x, z) + 0.003 * v, z + 0.004]; });
   patch('front', 16, 2, (u, v) => { const x = (0.5 - u) * 0.57, y = lerp(0.9985, 1.0505, v); return face(x, y, lerp(0.0115, 0.0015, smooth(y, 1.0, 1.03)) + 0.0015); });
   patch('cover', 30, 4, (u, v) => { const a = -u * Math.PI * 2, q = v * 0.2275; return [SPARE[0] + Math.cos(a) * q, SPARE[1] + Math.sin(a) * q, T + 0.1595 - 0.09 * q * q]; }, (u, v) => { const a = -u * Math.PI * 2; return [0.5 + 0.494 * v * Math.cos(a), 0.5 + 0.494 * v * Math.sin(a)]; });
   { const c = face(0, 0.888, 0.027); patch('badge', 1, 1, flatOn(at(0, 0.888, c[2] - 0.0098, 0.02, Math.PI), 0.1, 0.072)); }
