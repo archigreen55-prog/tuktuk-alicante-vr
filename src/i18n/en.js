@@ -13,6 +13,7 @@ export default {
   'book.short': 'Book a tour', 'book.see': 'See it for real', 'book.how': 'WhatsApp opens with a ready message. The tuk-tuk company answers you there: the time, the route, the price.', 'book.open': 'Open WhatsApp',
   'book.who': 'This tour is organised, sold and operated by {c}, tax ID {n}. We only show the tour and pass on your booking. {c} gives you the receipt and is responsible for the ride.',
   'rot.title': 'Turn the phone sideways', 'rot.text': 'The game runs only sideways; while the phone is upright, it is paused.',
+  'rot.hand': 'My screen does not turn',
   // ---- events on the way
   'ev.hit': 'Hit!', 'ev.hitBurn': 'Hit! −{v}', 'ev.offRoadOn': 'Off the road!', 'ev.offRoadOff': 'Back on the road', 'ev.nearMiss': 'Near miss! +{v}',
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Back onto the road −3 s', 'ev.smashed': 'Smashed{x}! +{v}',

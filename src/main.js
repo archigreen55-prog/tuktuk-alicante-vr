@@ -273,11 +273,8 @@ if (tourError) console.warn(tourError);
 let terrain = null;
 if (city.meta.terrain) {
   status(t('st.terrain'), 0.18);
-  try {
-    const buf = await (await fetch(`${city.meta.terrain.file}?v=${VERSION}`)).arrayBuffer();
-    terrain = Terrain.fromBin(city.meta.terrain, buf);
-    if (!terrainMode) terrain = Terrain.flat(terrain);
-  } catch (e) { console.warn(`terrain: ${e.message}`); }
+  terrain = Terrain.fromBin(city.meta.terrain, await (await fetch(`${city.meta.terrain.file}?v=${VERSION}`)).arrayBuffer());   // without it another game would open, the flat town of the first versions: then rather none (index.html tries again)
+  if (!terrainMode) terrain = Terrain.flat(terrain);
 }
 const realLook = LOOK === 'real' && !!terrain;   // the photoreal city (src/city/real)
 if (realLook) prepareTerrain(terrain, city);
@@ -441,6 +438,7 @@ const trail = []; let trailLast = null;   // where the tuk-tuk has been during t
 const buildMs = performance.now() - t0;
 console.log(`City built in ${buildMs.toFixed(0)} ms`, cityStats, `collision edges: ${world.edgeCount}`);
 // compile the shaders now (loading screen), not in the first frame
+if (window.__boot) window.__boot.local = true;   // from here on the start waits for the phone only, not for the network (the watch in index.html)
 status(t('st.shaders'), 0.86);
 await new Promise((r) => setTimeout(r, 0));
 const tc0 = performance.now();
@@ -1881,7 +1879,7 @@ if (IS_PHONE || benchOn || params.has('diag')) {
     },
   });
 }
-G.vrButton = vrButton; title.ready(); title.relabel(); if ((performance.getEntriesByType('navigation')[0] || { type: 'navigate' }).type === 'navigate') count('open');   // not a reload; the title's buttons: now, after the phone interface exists (its settings rows)
+G.vrButton = vrButton; title.ready(); title.relabel(); if ((performance.getEntriesByType('navigation')[0] || { type: 'navigate' }).type === 'navigate' ? !(window.__diag.side && window.__diag.side.again) : window.__boot && window.__boot.again) count('open');   // not a reload, unless the first try did not come through; not the same guest once more in the turned frame; the title's buttons: now, after the phone interface exists (its settings rows)
 if (params.has('autostart')) play(titleBgMode);
 
 // test / debugging hook

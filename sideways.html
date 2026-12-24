@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#10161c">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-maskable-512.png">
+<link rel="icon" href="data:,">
+<title>Alicantuk</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: linear-gradient(#22425a, #10161c); touch-action: none; overscroll-behavior: none; }
+  body { position: fixed; inset: 0; box-sizing: border-box; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  #game { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #10161c; }
+</style>
+</head>
+<body>
+<iframe id="game" allow="fullscreen; autoplay; screen-wake-lock; gamepad; web-share; clipboard-write" title="Alicantuk"></iframe>
+<script>
+  // The game for a phone whose screen does not turn: an iPhone with the rotation lock on, the browsers inside Instagram, TikTok and Facebook. The game itself knows nothing of
+  // it: it runs in this frame, and the frame is turned. Who comes here: the first script of index.html (those apps, and a phone that has been here before) and the button on
+  // the "turn the phone" card (src/diag/device.js). The address: sideways.html[?now]#<the address of the game>; ?now: turned from the first picture, else when the game asks for it.
+  {
+    const frame = document.getElementById('game'), home = new URL('./', location.href); let to = home, turned = location.search === '?now', hair = 0; window.__sideways = { again: turned };
+    try { to = new URL(decodeURIComponent(location.hash.slice(1)) || './', location.href); } catch { /* the plain game */ } if (to.origin !== location.origin || !to.pathname.startsWith(home.pathname)) to = home;
+    const lay = () => {
+      const pad = getComputedStyle(document.body), [t, r, b, l] = ['Top', 'Right', 'Bottom', 'Left'].map((k) => parseFloat(pad['padding' + k]) || 0), w = innerWidth - l - r, h = innerHeight - t - b, on = turned && innerHeight > innerWidth;
+      Object.assign(frame.style, { width: (on ? h : w) + 'px', height: (on ? w : h) + 'px', transform: on ? `translate(${l + w}px, ${t}px) rotate(${90 + hair}deg)` : `translate(${l}px, ${t}px)` });
+    };
+    lay(); addEventListener('resize', lay); addEventListener('orientationchange', lay);
+    // The engine of Safari draws of a panel that has just come only what would fit on the upright screen, the right-hand buttons are missing (seen in WebKitGTK 2.52). It looks again
+    // whenever the turn changes, so there the turn changes twice a second, by far less than an eye can see.
+    if (!/Chrom(e|ium)\//.test(navigator.userAgent)) setInterval(() => { hair = hair ? 0 : 1e-4; lay(); }, 500);
+    addEventListener('message', (e) => { if (e.origin === location.origin && e.source === frame.contentWindow && e.data === 'sideways') { turned = true; lay(); } });
+    // a link out of the game (the landing page) leaves the frame too; `at`: where the game itself lives, as the server names it
+    let at = ''; frame.addEventListener('load', () => { try { const u = frame.contentWindow.location; if (u.origin !== location.origin) return; at = at || u.pathname; if (u.pathname !== at) location.replace(u.href); else frame.contentWindow.focus(); } catch { /* another site */ } });
+    frame.src = to.href;
+  }
+</script>
+</body>
+</html>

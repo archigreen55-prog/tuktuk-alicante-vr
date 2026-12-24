@@ -89,6 +89,14 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
   #overlay.ts .ts-bottom { align-items: flex-start; } #overlay.ts .ts-credits { max-width: 62%; } #overlay.ts .ts-small { flex-direction: column; align-items: flex-end; gap: 2px; white-space: normal; }
   #overlay.ts .ts-help { grid-template-columns: 1fr; }
 }
+/* an iPhone upright in Safari has 664 px, a small one 548: everything closer together, the two green buttons side by side, one line at the bottom */
+@media (orientation: portrait) and (max-height: 780px) {
+  #overlay.ts .ts-mid { padding: 52px 20px 52px; gap: 8px; } #overlay.ts .ts-name { font-size: 42px; } #overlay.ts .ts-menu, #overlay.ts .ts-row, #overlay.ts .ts-side { gap: 9px; }
+  #overlay.ts .ts-big { min-height: 86px; padding: 8px 14px; } #overlay.ts .ts-mid-btn { min-height: 64px; padding: 6px 12px; }
+  #overlay.ts .ts-under { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; width: 100%; margin: 0; } #overlay.ts .ts-friends { padding: 6px 8px; font-size: 14.5px; line-height: 1.15; } #overlay.ts .ts-best { grid-column: 1 / -1; padding: 8px 14px; font-size: 14px; }
+  #overlay.ts .ts-rotate { padding: 9px 12px; font-size: 14px; border-width: 1.5px; } #overlay.ts .ts-bottom { align-items: center; padding-bottom: 5px; } #overlay.ts .ts-small { flex-direction: row; align-items: center; gap: 12px; white-space: nowrap; } #overlay.ts .ts-credits { flex: 1; max-width: none; font-size: 11px; }
+}
+@media (orientation: portrait) and (max-height: 600px) { #overlay.ts .ts-rotate, #overlay.ts .ts-tag { display: none; } #overlay.ts .ts-mid { padding-top: 46px; } #overlay.ts .ts-name { font-size: 38px; } #overlay.ts .ts-big { min-height: 68px; } #overlay.ts .ts-mid-btn { min-height: 54px; } }
 `;
 
 const TIPS = 8;

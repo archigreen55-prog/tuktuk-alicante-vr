@@ -13,6 +13,7 @@ export default {
   'book.short': 'Reservar tour', 'book.see': 'Verlo en persona', 'book.how': 'Se abre WhatsApp con un mensaje listo. La empresa de tuk-tuks te contesta allí: la hora, la ruta y el precio.', 'book.open': 'Abrir WhatsApp',
   'book.who': 'Organiza, vende y realiza el tour {c}, NIF {n}. Somos intermediarios: mostramos el tour y enviamos tu reserva. {c} te da el recibo y responde del servicio.',
   'rot.title': 'Gira el móvil', 'rot.text': 'El juego solo funciona en horizontal; mientras el móvil está en vertical, queda en pausa.',
+  'rot.hand': 'Mi pantalla no gira',
   // ---- events on the way
   'ev.hit': '¡Golpe!', 'ev.hitBurn': '¡Golpe! −{v}', 'ev.offRoadOn': '¡Fuera de la calle!', 'ev.offRoadOff': 'De vuelta en la calle', 'ev.nearMiss': '¡Por los pelos! +{v}',
   'ev.drift': '¡Derrape {s} s! +{v}', 'ev.stuck': 'De vuelta a la calle −3 s', 'ev.smashed': '¡Derribado{x}! +{v}',
