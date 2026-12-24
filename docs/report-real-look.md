@@ -408,3 +408,7 @@ Modelled again by eye after photos on Wikimedia Commons (`townStatues.js`); only
 - Guesses: all heights, backs and the likeness of the faces. The lions at the gate are after small street pictures only: a walking lion with a paw on a ball. The small line under the plate of Balmis and the last line of the plate of Barrejón are left out: they cannot be read.
 - Load at q=low in the evening beside them: 411 to 886 thousand triangles, 186 to 406 draw calls. Building all monuments cold: 0.9 to 1.2 s here. Not measured on a phone.
 - Not done again: Jorge Juan (no photo).
+
+### 0.86.1: lighter on a phone in the evening
+
+At q=low the bodies of the statues are cut coarser (cell 1.8 instead of 1.35 times), a statue is drawn in full up to 38 m instead of 45, small parts of the landmarks go from 140 m instead of 200. Measured here at q=low, time=navidad, without the shadow pass: the gate of Canalejas 871 → 813 thousand triangles, the park by the hounds 817 → 771, the monument to Canalejas 680 → 628, the water carrier 609 → 572. Pictures before and after side by side look the same. The repeated warning of `toNonIndexed` came from `pyramid.js` and is gone.
