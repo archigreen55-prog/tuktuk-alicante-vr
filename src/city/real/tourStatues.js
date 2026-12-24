@@ -45,7 +45,7 @@ export function gentleman(o = {}) {   // returns the legs and the coat
   return { legs, coat: q };
 }
 // puts limbs into the kit; size: the grain on a good screen. A phone gets a coarser grain, the far version a rough lump
-export const put = (q, mat, limbs, [x, y, s], c, size, turn = 0, scale = 1, press = null) => { const m = sculpt(limbs, q.k.lite ? Math.max(0.05, 0.1 / scale) : size * (q.cell > 0.06 ? 1.35 : 1)); if (press) for (let i = 0; i < m.p.length; i++) if (i % 3 === press[0]) m.p[i] *= press[1]; place(q.k, mat, m, q.P(x, y, s), q.turn + turn, scale, c); };
+export const put = (q, mat, limbs, [x, y, s], c, size, turn = 0, scale = 1, press = null) => { const m = sculpt(limbs, q.k.lite ? Math.max(0.05, 0.1 / scale) : size * (q.cell > 0.06 ? (size > 0.012 ? 1.8 : 1.35) : 1)); if (press) for (let i = 0; i < m.p.length; i++) if (i % 3 === press[0]) m.p[i] *= press[1]; place(q.k, mat, m, q.P(x, y, s), q.turn + turn, scale, c); };
 // cloth that lies on a body: rows of [y, s from, s to] pressed against the skin of the limbs from the front, `lift` above it, with a visible edge
 const drape = (q, mat, f, rows, lift, c, n = 3, m = 3) => {
   const at = (y, s) => { let x = 0.4; for (let i = 0; i < 24; i++) { const d = f(x, y, s); x -= d; if (d < 0.0008 || x < -0.2) break; } return [x + lift, y, s]; }, R = []; for (let i = 1; i < rows.length; i++) for (let j = i === 1 ? 0 : 1; j <= m; j++) R.push(rows[i - 1].map((v, k) => v + (rows[i][k] - v) * j / m));

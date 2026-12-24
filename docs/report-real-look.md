@@ -314,11 +314,12 @@ Measured at 75 places of the streets (one every ~450 m of road, both ways), phon
 | 0.73.1, with the city beyond the edge | 380 | 430 | 676 | 759 | 211 | 317 |
 | 0.76.1, with its real hills | 378 | 430 | 677 | 759 | 225 | 320 |
 | 0.86.0, wider map, statues along the tours | 396 | 439 | 679 | 756 | 218 | 305 |
+| 0.86.1, coarser statues at q=low | 395 | 430 | 663 | 731 | 216 | 305 |
 
 The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
 twice as far on a computer). At street level the pictures before and after differ in 0 to 2 pixels, from the castle and from the air in at most 0.06 % of them.
-In the evening of these holidays, at 16 statues and 10 streets: 0.76.1 432 thousand triangles in the middle and 844 at most, 0.86.0 472 and 938, with as many draw calls.
+In the evening of these holidays, at 16 statues and 10 streets: 0.76.1 432 thousand triangles in the middle and 844 at most, 0.86.0 472 and 938, 0.86.1 445 and 881, with as many draw calls.
 Memory of the page after the start: 365 MB against 371. Not measured on a phone: the counter (`src/count.js`, pace) will tell after the release.
 
 ## 0.72.0–0.73.0: Barrio de Santa Cruz again, and the city beyond the edge
@@ -408,3 +409,7 @@ Modelled again by eye after photos on Wikimedia Commons (`townStatues.js`); only
 - Guesses: all heights, backs and the likeness of the faces. The lions at the gate are after small street pictures only: a walking lion with a paw on a ball. The small line under the plate of Balmis and the last line of the plate of Barrejón are left out: they cannot be read.
 - Load at q=low in the evening beside them: 411 to 886 thousand triangles, 186 to 406 draw calls. Building all monuments cold: 0.9 to 1.2 s here. Not measured on a phone.
 - Not done again: Jorge Juan (no photo).
+
+### 0.86.1: lighter on a phone in the evening
+
+At q=low the bodies of the statues are cut coarser (cell 1.8 instead of 1.35 times), a statue is drawn in full up to 38 m instead of 45, small parts of the landmarks go from 140 m instead of 200. Measured here at q=low, time=navidad, without the shadow pass: the gate of Canalejas 871 → 813 thousand triangles, the park by the hounds 817 → 771, the monument to Canalejas 680 → 628, the water carrier 609 → 572. Pictures before and after side by side look the same. The repeated warning of `toNonIndexed` came from `pyramid.js` and is gone.
