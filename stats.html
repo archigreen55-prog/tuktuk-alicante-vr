@@ -80,7 +80,7 @@
 <main id="app" aria-live="polite"></main>
 <script type="module">
 const HOME = 'https://crazy-tuk.archigreen55.workers.dev', KEEP = 'crazy-tuk-stats', $ = (id) => document.getElementById(id);
-if (location.hostname.endsWith('.github.io')) location.replace(`${HOME}/stats.html${location.hash}`);
+if (/\.(github\.io|pages\.dev)$/.test(location.hostname)) location.replace(`${HOME}/stats.html${location.hash}`);
 // the key comes with the link once, stays on this device and leaves the address bar, so that a screenshot does not give it away
 let key = location.hash.slice(1); try { if (key) localStorage.setItem(KEEP, key); else key = localStorage.getItem(KEEP) || ''; } catch { /* private window: the link is needed every time */ }
 if (location.hash) history.replaceState(null, '', location.pathname);

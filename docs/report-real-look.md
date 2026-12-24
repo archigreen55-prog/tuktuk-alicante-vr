@@ -413,3 +413,7 @@ Modelled again by eye after photos on Wikimedia Commons (`townStatues.js`); only
 ### 0.86.1: lighter on a phone in the evening
 
 At q=low the bodies of the statues are cut coarser (cell 1.8 instead of 1.35 times), a statue is drawn in full up to 38 m instead of 45, small parts of the landmarks go from 140 m instead of 200. Measured here at q=low, time=navidad, without the shadow pass: the gate of Canalejas 871 → 813 thousand triangles, the park by the hounds 817 → 771, the monument to Canalejas 680 → 628, the water carrier 609 → 572. Pictures before and after side by side look the same. The repeated warning of `toNonIndexed` came from `pyramid.js` and is gone.
+
+### 0.86.2: slits of sky beside pavements
+
+At (67, −691.9) near the Plaza de Toros the sky showed between two pavements: the ground is cut by a mask of 1.1 m texels, and its soft edge reached past the pavement by some centimetres. The shader now cuts at 0.72 of the mask instead of 0.5 (`footprint.js`). Compared before and after at 12 places, three of them from high up: the slits I found are closed and nothing else changed.

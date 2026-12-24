@@ -59,6 +59,7 @@ import { clock as fmtClock, euro, euroWhole } from './ui/dashboard.js';
 import { IS_PHONE, UI, installRotateGuard } from './diag/device.js';
 import { t, pick, field, getLang } from './i18n.js';
 import { startCount, count, Pace } from './count.js';
+import { shareUrl } from './config.js';
 import { garage, tuned, offroad, CLASSES, cleanClass, cleanStyle, STYLE } from './vehicle/style.js';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.js';
 import { Race, RaceLine, RACE, GRID } from './game/race.js';
@@ -785,7 +786,7 @@ function openTown(no = 1) {
 }
 function startTown() { raceUi.close(); if (fullMap.isOpen) fullMap.close(); if (phone) phone.closeMenu(); paused = false; liveCfg = null; play('town', { isTrusted: true }); }
 async function shareTown() {
-  const url = `${location.origin}${location.pathname}#t=${live.no}`, text = t('town.shareText');
+  const url = shareUrl(`#t=${live.no}`), text = t('town.shareText');
   if (IS_PHONE && navigator.share) { try { await navigator.share({ text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'shared'; } }
   try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
 }
@@ -917,13 +918,13 @@ function liveResult(first = null) {
   if (first || raceUi.resultOpen) raceUi.liveResult({ rows, place, final, prize: (livePaid ? livePaid.eur : 0) + own.prize, tips: liveCfg.tips, record: liveCfg.record, title: levelTitle(run.level, getLang()) });
 }
 async function shareRoom() {
-  const url = `${location.origin}${location.pathname}#k=${live.code}`, text = t('live.shareText', { c: live.code });
+  const url = shareUrl(`#k=${live.code}`), text = t('live.shareText', { c: live.code });
   if (IS_PHONE && navigator.share) { try { await navigator.share({ text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'shared'; } }
   try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
 }
 // the challenge: the race inside a link; 'shared' | 'copied' | the link itself when neither works
 async function shareRace() {
-  const g = { ...raceLast, name: garage.name || t('race.you') }, url = `${location.origin}${location.pathname}#r=${encodeGhost(g)}`;
+  const g = { ...raceLast, name: garage.name || t('race.you') }, url = shareUrl(`#r=${encodeGhost(g)}`);
   const text = t('race.shareText', { n: g.name, tr: levelTitle(trackOf(g.track), getLang()), s: fmtRace(g.time) });
   if (IS_PHONE && navigator.share) { try { await navigator.share({ text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'shared'; } }
   try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
@@ -934,7 +935,7 @@ const raceUi = createRaceUi({
   help: cornerHelp, setHelp: (on) => saveSetting('race.help', on), onClass: () => updateBestLabel(),
   difficulty: () => raceLevel, setDifficulty: (id) => { raceLevel = id; saveSetting('race.level', id); },
   start: () => startRace(), startChallenge: (g) => startRace(g), challenge: (text) => { const g = ghostFromText(text); return g && trackOf(g.track) ? g : null; }, pending: () => raceGhost,
-  live: { get on() { return !!liveUrl; }, url: () => `${location.origin}${location.pathname}#k=${live.code}`, stats: () => loadSetting('mission.stats', null), get room() { return live; }, get code() { return liveCode; }, get town() { return liveTown; }, openTown, name: liveName, open: openRoom, parse: cleanCode, share: shareRoom, leave: () => { if (live) live.leave(); }, hello: () => { if (live) live.hello(); },
+  live: { get on() { return !!liveUrl; }, url: () => shareUrl(`#k=${live.code}`), stats: () => loadSetting('mission.stats', null), get room() { return live; }, get code() { return liveCode; }, get town() { return liveTown; }, openTown, name: liveName, open: openRoom, parse: cleanCode, share: shareRoom, leave: () => { if (live) live.leave(); }, hello: () => { if (live) live.hello(); },
     back: () => { goHome(true); if (live) raceUi.lobby(); else raceUi.openFriends(); } },
   champ: { standing: champ, race: (id) => { raceTrack = id; saveSetting('race.track', id); startRace(); },
     get server() { return !!boardUrl(); }, get on() { return loadSetting('board.on', false) === true; }, get id() { return loadSetting('board.id', 0); },
