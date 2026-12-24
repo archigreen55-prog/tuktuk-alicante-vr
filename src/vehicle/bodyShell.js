@@ -3,12 +3,11 @@
 // The frame: metres, forward = -z, the ground at y = 0. The seats, the bar, the pedal and the dashboard keep their old places (tuktuk.js).
 import * as THREE from 'three';
 import { limoParts } from './limo.js';
-import { blancoParts } from './blanco.js';
 import { monsterParts, sleighParts } from './otherCars.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const HP = Math.PI / 2, V = (x, y, z) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep;
-export const WHEEL_R = 0.27, FRONT_Z = -1.27, SLOT = { body: 1, lower: 2, roof: 3, rim: 4 }, PART = { front: 1, rear: 2, steer: 3, legF: 4, legH: 5 };
+export const WHEEL_R = 0.27, FRONT_Z = -1.27, SLOT = { body: 1, lower: 2, roof: 3, rim: 4, cushion: 5, quilt: 6, plate: 7, canvas: 8, tread: 9 }, PART = { front: 1, rear: 2, steer: 3, legF: 4, legH: 5 };
 
 // a part ready to merge. o: { shine, glow, part, slot, pedal: number | (x, y, z) => number, m: Matrix4 }
 export function finish(geo, color, o = {}) {
@@ -36,10 +35,9 @@ export function skin(rows, flip) {
 
 const C = { frame: 0x1d1e20, chrome: 0xe4e8ec, tire: 0x17181a, wall: 0xe9e4d8, floor: 0x37393c, under: 0x141517, leather: 0x6b3a22, piping: 0xe8dcc4, lamp: 0xfff1cf, tail: 0xc4120e, amber: 0xf08a12, lining: 0xd9ceb4, fringe: 0xf3ead4 };
 
-// slots: { body, bodyDark, roof, rim } factory colours; ext: m the body is longer than the short one; benches: z of the passenger benches; car: 'tuk' | 'monster' | 'sleigh' | 'limo' | 'blanco'
+// slots: { body, bodyDark, roof, rim } factory colours; ext: m the body is longer than the short one; benches: z of the passenger benches; car: 'tuk' | 'monster' | 'sleigh' | 'limo' (the vehicles of fleet.js have their own models: tuktuk.js)
 export function buildShell({ slots, ext, benches, car = 'tuk' }) {
   if (car === 'limo') { const L = []; return { parts: L, ...limoParts(L) }; }
-  if (car === 'blanco') { const L = []; return { parts: L, ...blancoParts(L) }; }
   const P = [], add = (g, c, o) => P.push(finish(g, c, o)), paint = { shine: 0.5, slot: SLOT.body }, low = { shine: 0.5, slot: SLOT.lower }, chrome = { shine: 1 };
   const REAR = 1.48 + ext, wz = 0.98 + ext * 0.55;
 
