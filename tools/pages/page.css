@@ -123,14 +123,18 @@
 .dot.l span{left:auto;right:calc(100% + 5px)}
 .dot.u span,.dot.d span{left:50%;top:auto;bottom:calc(100% + 4px);transform:translateX(-50%)}
 .dot.d span{top:calc(100% + 4px);bottom:auto}
+.dot.e span{left:auto;right:0;transform:none}
+.dot.b span{left:0;transform:none}
 .ship{position:absolute;z-index:1;transform:translate(-50%,0);color:#fff;font-weight:800;font-size:1.125rem;white-space:nowrap}
 .city .copy{position:absolute;z-index:3;right:max(1.25rem,calc((100cqw - 1180px)/2));top:50%;transform:translateY(-54%);width:min(37cqw,30rem)}
 .city h1{font-size:clamp(2.4rem,4.9cqw,4.6rem)}
-.when{margin-top:1rem;text-wrap:balance;font-weight:800;font-size:clamp(1.15rem,1.7cqw,1.45rem);line-height:1.2}
+.nw{white-space:nowrap}
+.when span{display:inline-block}
+.when{margin-top:1rem;font-weight:800;font-size:clamp(1.15rem,1.7cqw,1.45rem);line-height:1.2}
 .city .lead{font-size:clamp(1.0625rem,1.5cqw,1.3125rem);margin-top:.7rem}
 .city .btns{margin-top:1.2rem}
 @media (prefers-reduced-motion:no-preference){
-  .stage .draw{stroke-dasharray:1;animation:draw 3.2s .5s cubic-bezier(.4,.1,.4,1) both}
+  .stage .draw{stroke-dasharray:1;animation:draw 4.2s .5s cubic-bezier(.4,.1,.4,1) both}
   .stage .dot{animation:pop .35s var(--d,0s) backwards}
   @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
   @keyframes pop{from{transform:scale(0)}}
@@ -138,7 +142,7 @@
 
 /* the day: the same red line runs down the page */
 .day{position:relative;margin-top:2.4rem}
-.leg{position:relative;display:grid;grid-template-columns:5.6rem 3.2rem minmax(0,1fr) minmax(0,300px);column-gap:1rem;padding-bottom:2.4rem;scroll-margin-top:1rem}
+.leg{position:relative;display:grid;grid-template-columns:5.6rem 3.2rem minmax(0,1fr) minmax(0,300px);grid-template-rows:auto 1fr;column-gap:1rem;padding-bottom:2.4rem;scroll-margin-top:1rem}
 .leg::before{content:"";position:absolute;left:calc(5.6rem + 1rem + 1.6rem - 3px);top:.5rem;bottom:-.5rem;width:6px;background:var(--rojo)}
 .leg:last-child::before{display:none}
 .leg:last-child{padding-bottom:0}
@@ -148,6 +152,8 @@
 .leg p{margin-top:.45rem;max-width:56ch}
 .leg .pic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--piedra)}
 .leg .go{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.leg .hop{grid-column:3;margin-top:.6rem;font-size:1rem;opacity:.74}
+.leg .pic{grid-column:4;grid-row:1/span 2}
 
 .doors{background:#eef4fa}
 .doors .two{gap:1.5rem}
@@ -156,6 +162,7 @@
 .door li{padding:.62rem 0;border-top:1px solid var(--linea)}
 .door ul{margin-top:.9rem}
 .door b{display:block;font-weight:800;line-height:1.25}
+.door>p{margin-top:1rem}
 .doors .tip{margin-top:1.4rem;font-weight:700;max-width:60ch}
 .ways li+li{margin-top:.9rem}
 .ways ul{margin-top:1rem}
@@ -174,11 +181,11 @@
   .plan svg{max-height:none}
   .stop .pic{margin-bottom:.9rem}
   .facts dl{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem 1.5rem}
-  .leg{grid-template-columns:3.4rem minmax(0,1fr);column-gap:.9rem}
+  .leg{grid-template-columns:3.4rem minmax(0,1fr);grid-template-rows:none;column-gap:.9rem}
   .leg::before{left:calc(1.7rem - 3px)}
   .leg time{grid-column:2;text-align:left;font-size:1.5rem}
-  .leg .mark{grid-row:1/span 3;grid-column:1}
-  .leg .txt,.leg .pic{grid-column:2}
+  .leg .mark{grid-row:1/span 4;grid-column:1}
+  .leg .txt,.leg .pic,.leg .hop{grid-column:2;grid-row:auto}
   .leg .pic{margin-top:.9rem;max-width:460px}
 }
 @media (max-width:759px){
@@ -200,6 +207,7 @@
   .when{font-size:1.25rem}
   .pg .stage .wide{display:none}
   .pg .stage svg.tall,.pg .stage b.tall{display:block}
+  .pg .ship.tall{margin-top:-17px}
   .pg .stage a.tall{display:grid}
   .dot span{display:none}
   .pg .dot{width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-width:2px;font-size:1rem}
