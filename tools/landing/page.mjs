@@ -27,7 +27,7 @@ const ARROW = (d, box, cls) => `<svg class="arr ${cls}" viewBox="${box}" aria-hi
 
 // lang: of the page; t(key): its text; base: the address of the pages; path: of this one; files: the address of the game's files; data: for page.js; css, js, first: what goes
 // inside; book: there is a number for bookings; tuk: the drawing of the tuk-tuk (tools/landing/tuk.js)
-export function page({ lang, t, base, path, files, data, css, js, first, book, names, playUrl, tuk, head = '' }) {
+export function page({ lang, t, base, path, files, data, css, js, first, book, firms = [], priced = false, lengths = [30, 60, 90], names, playUrl, tuk, head = '' }) {
   const T = (key, tag = 'span', attr = '') => `<${tag}${attr ? ` ${attr}` : ''} data-t="${key}">${esc(t(key))}</${tag}>`;
   const A = (key, name) => `${name}="${esc(t(key))}" data-a="${name}:${key}"`;
   const at = (p) => (base ? `${base}/${p}` : p), play = (extra = '') => esc(`${playUrl}?lang=${lang}${extra}`);
@@ -36,6 +36,10 @@ export function page({ lang, t, base, path, files, data, css, js, first, book, n
   // words on a coloured label, a little askew; every line of a long one gets its own
   const label = (key, tag = 'span', cls = '') => `<${tag} class="lb${cls ? ` ${cls}` : ''}">${T(key, 'b')}</${tag}>`;
   const far = (state, box) => tuk.svg(state, { box, yaws: [] });   // down the page: his picture comes when he is near
+  // the ticket: the lengths that are offered (page.js writes them again in another language), and the companies where there is a choice or a price to show
+  const many = firms.length > 1, length = (m) => ([30, 60, 90].includes(m) ? t(`t.${m}`) : m < 60 ? `${m} ${t('t.min')}` : `${String(m / 60).replace('.', lang === 'en' ? '.' : ',')} ${t('t.hr')}`);
+  const lengthOpts = () => lengths.map((m) => `<button type="button" class="opt" data-v="${m}" aria-pressed="false">${esc(length(m))}</button>`).join('');
+  const firmAsk = () => (many || priced ? `        <fieldset class="ask" id="firmAsk">${T('t.firm', 'legend')}${many && priced ? T('t.firm.first', 'p', 'class="none" id="firmHint"') : ''}<div class="firms">${firms.map((f, i) => `<button type="button" class="opt firm" data-f="${i}" aria-pressed="false"><b>${esc(f.c)}</b><span></span></button>`).join('')}</div></fieldset>\n` : '');
   const one = PLACES[0][0], set = (id, s) => `img/${id}-${s}-s.webp 1040w, img/${id}-${s}-l.webp 1600w`, wide = '(min-width: 760px) 660px, 340px', alt = (s) => esc(t(`alt.${s}`).replace('{v}', names[one]));
 
   const out = base ? ' target="_blank" rel="noopener"' : '';   // a page shown before a release opens the links its own way
@@ -156,13 +160,13 @@ ${PLACES.map(([id]) => { const pic = `<img src="img/${id}.webp" width="480" heig
 ${book ? `      <form class="ticket" id="tour" aria-labelledby="tk">
         <div class="yura" aria-hidden="true">${T('r.hand', 'span', 'class="pen"')}${ARROW('M4 22Q46 -10 92 16M70 22L94 18L80 -2', '-6 -8 110 44', '')}${HAND}</div>
         <h3 id="tk">${T('t.h')}</h3>
-        <div class="ask">${T('t.see', 'h4')}${T('t.none', 'p', 'class="none" id="none"')}<ul class="chips" id="chips"></ul></div>
-        ${opts('day', `${opt('0', 't.today')}${opt('1', 't.tomorrow')}<label class="opt date" data-v="date"><span id="dateText" data-t="t.date">${esc(t('t.date'))}</span><input type="date" id="date" ${A('t.date', 'aria-label')}></label>`)}
+        ${opts('long', lengthOpts())}
+${firmAsk()}        ${opts('day', `${opt('0', 't.today')}${opt('1', 't.tomorrow')}<label class="opt date" data-v="date"><span id="dateText" data-t="t.date">${esc(t('t.date'))}</span><input type="date" id="date" ${A('t.date', 'aria-label')}></label>`)}
         ${opts('when', ['am', 'pm', 'eve'].map((v) => opt(v, `t.${v}`)).join(''))}
-        ${opts('long', ['30', '60', '90'].map((v) => opt(v, `t.${v}`)).join(''))}
         ${opts('people', ['1', '2', '3', '4', '5', '6+'].map((v) => opt(v)).join(''))}
+        <div class="ask">${T('t.see', 'h4')}${T('t.wish', 'p', 'class="fine"')}${T('t.none', 'p', 'class="none" id="none"')}<ul class="chips" id="chips"></ul></div>
         <div class="stub">
-          ${T('t.msg', 'p', 'class="lbl"')}
+${priced ? `          <p class="price" id="price">${T('t.price')} <strong id="sum"></strong> <small id="per"></small></p>\n` : ''}          ${T('t.msg', 'p', 'class="lbl"')}
           <div class="bubble" id="bubble"><p id="mine"></p><p id="theirs" lang="es"></p></div>
           <a class="btn grn" id="send"${out} href="#">${CHAT}${T('book.open')}</a>
           ${T('book.how', 'p', 'class="fine"')}
@@ -178,7 +182,7 @@ ${book ? `      <form class="ticket" id="tour" aria-labelledby="tk">
   <div class="wide">
     <div class="head"><h2>${label('q.h')}</h2><div class="host" data-act="think">${far({ yaw: 18, x: .2, y: -.2, b: .8, c: .2 })}</div></div>
     <div class="list">
-${(book ? [1, 2, 3, 4, 5] : [1, 2, 3]).map((n) => `      <details${n === 1 ? ' open' : ''}><summary>${T(`q.${n}`)}</summary>${T(n === 5 ? 'book.who' : `a.${n}`, 'p')}</details>`).join('\n')}
+${(book ? [1, 2, 3, 4, 5] : [1, 2, 3]).map((n) => `      <details${n === 1 ? ' open' : ''}><summary>${T(`q.${n}`)}</summary>${T(n === 5 ? (many ? 'a.5.many' : 'book.who') : `a.${n}`, 'p')}</details>`).join('\n')}
     </div>
   </div>
 </section>

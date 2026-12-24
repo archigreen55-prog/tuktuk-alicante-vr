@@ -136,19 +136,43 @@ for (const d of $$('.asks details')) d.addEventListener('toggle', () => { if (d.
   bed.addEventListener('pointerenter', up); $('#sleeper').addEventListener('click', up); $('#wake').addEventListener('focus', up); }
 
 // ---- the ticket: what is marked goes into the message, nothing has to be
-const picked = [], ask = {}, form = $('#tour');
+const picked = [], ask = {}, form = $('#tour'), firms = D.firms || [];
+// the length and the company make the price; the company of the message is the one marked, or the only one that does the length
+const tourOf = (f, min) => f && f.tours.find((x) => x.min === min);
+const able = () => (ask.long ? firms.filter((f) => !f.tours.length || tourOf(f, +ask.long)) : firms);
+const chosen = () => (firms.length === 1 ? firms[0] : able().find((f) => String(firms.indexOf(f)) === ask.firm) || (ask.long && able().length === 1 ? able()[0] : null));
+const length = (l, min) => D.text[l][`t.${min}`] || (min < 60 ? `${min} ${D.text[l]['t.min']}` : `${String(min / 60).replace('.', l === 'en' ? '.' : ',')} ${D.text[l]['t.hr']}`);
+const money = (l, v) => (l === 'en' ? `€${v}` : `${v}\u00a0€`);
+const price = (l) => { const x = ask.long && tourOf(chosen(), +ask.long); return x && x.price ? `${money(l, x.price)}${x.per ? ` ${D.text[l][`per.${x.per}`]}` : ''}` : ''; };
 const names = {};   // places of the game beyond the ten of the page, in Spanish: fetched only for a guest who comes with them
 const real = (id) => (D.places[id] ? D.places[id].real : names[id]), nameOf = (id, l) => (D.places[id] ? D.places[id][l] : names[id]);
 const dayOf = (v) => { const d = new Date(); if (v === '1') d.setDate(d.getDate() + 1); return v === 'date' ? new Date(`${ask.date}T12:00`) : d; };
 const dated = (l, long) => dayOf(ask.day).toLocaleDateString({ en: 'en-GB', uk: 'uk-UA' }[l] || l, long ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'numeric' });
 function message(l) {
-  const w = (key, v) => String(D.text[l][key]).replace('{v}', v), out = [w('m.hi', D.name)];
-  if (picked.length) out.push(`${w('m.see')}: ${picked.map(real).join(', ')}`);
+  const w = (key, v) => String(D.text[l][key]).replace('{v}', v), out = [w('m.hi', D.name)], f = chosen();
+  if (f && firms.length > 1) out.push(`${w('m.firm')}: ${f.c}`);
+  if (ask.long) out.push(`${w('m.long')}: ${length(l, +ask.long)}`);
+  if (price(l)) out.push(`${w('m.price')}: ${price(l)}`);
   const day = ask.day && [ask.day === '0' ? `${w('t.today').toLowerCase()}, ${dated(l)}` : ask.day === '1' ? `${w('t.tomorrow').toLowerCase()}, ${dated(l)}` : dated(l, true), ask.when && w(`t.${ask.when}`).toLowerCase()].filter(Boolean).join(', ');
   if (day || ask.when) out.push(`${w('m.day')}: ${day || w(`t.${ask.when}`).toLowerCase()}`);
-  if (ask.long) out.push(`${w('m.long')}: ${w(`t.${ask.long}`)}`);
   if (ask.people) out.push(`${w('m.people')}: ${ask.people}`);
+  if (picked.length) out.push(`${w('m.see')}: ${picked.map(real).join(', ')}`);
   return out;
+}
+// the lengths in the guest's language, the companies that offer the marked one, each with its price for it
+function offers() {
+  for (const o of $$('[data-ask="long"] .opt')) o.textContent = length(lang, +o.dataset.v);
+  const wait = !ask.long && firms.length > 1 && firms.some((f) => f.tours.length), list = able(), f = chosen(), hint = $('#firmHint');
+  if (hint) hint.hidden = !wait;
+  for (const b of $$('.firm')) {
+    const x = firms[b.dataset.f], tour = ask.long && tourOf(x, +ask.long), known = !!(tour && tour.price), sum = $('span', b);
+    b.hidden = wait || !list.includes(x); b.setAttribute('aria-pressed', x === f);
+    sum.textContent = known ? money(lang, tour.price) : ask.long ? t('t.price.firm') : ''; sum.classList.toggle('sum', known);
+  }
+  if (!$('#price')) return;
+  const x = ask.long && tourOf(f, +ask.long), known = !!(x && x.price);
+  $('#sum').textContent = known ? money(lang, x.price) : t(f && ask.long ? 't.price.firm' : 't.price.none'); $('#sum').classList.toggle('words', !known);
+  $('#per').textContent = known && x.per ? t(`per.${x.per}`) : '';
 }
 function ticket() {
   if (!form) return;
@@ -157,8 +181,11 @@ function ticket() {
   $('#chips').replaceChildren(...picked.map((id) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = nameOf(id, lang); b.setAttribute('aria-label', t('t.drop', { v: nameOf(id, lang) })); b.addEventListener('click', () => { toggle(id); const next = $('#chips button') || $('#tour .opt'); if (next) next.focus({ preventScroll: true }); }); li.append(b); return li; }));
   for (const g of $$('[data-ask]')) for (const o of $$('.opt', g)) { const on = ask[g.dataset.ask] === o.dataset.v; if (o.tagName === 'BUTTON') o.setAttribute('aria-pressed', on); else o.classList.toggle('on', on); }
   $('#dateText').textContent = ask.day === 'date' ? dated(lang, true) : t('t.date');
-  const mine = message(lang).join('\n'), es = lang === 'es' ? '' : message('es').join('\n'), href = `https://wa.me/${D.phone}?text=${encodeURIComponent((es ? `${mine}\n\n${es}` : mine).replace(/\u2011/g, '-').replace(/\u00a0/g, ' '))}`;
-  $('#mine').textContent = mine; $('#theirs').textContent = es; $('#send').href = $('#barGo').href = href; $('#barT').textContent = picked.length ? t('b.n', { v: picked.length }) : t('t.h');
+  offers();
+  const f = chosen(), need = firms.length > 1 && !f;   // several companies and none yet: the message waits for one
+  if (firms.length > 1) $('#who').textContent = f ? t('book.who', { c: f.c, n: f.n }) : t('a.5.many');
+  const mine = message(lang).join('\n'), es = lang === 'es' ? '' : message('es').join('\n'), href = need ? '#firmAsk' : `https://wa.me/${(f || firms[0] || {}).phone || ''}?text=${encodeURIComponent((es ? `${mine}\n\n${es}` : mine).replace(/\u2011/g, '-').replace(/\u00a0/g, ' '))}`;
+  $('#mine').textContent = mine; $('#theirs').textContent = es; $('#send').href = $('#barGo').href = href; $('#barT').textContent = price(lang) ? `${ask.long < 60 ? `${ask.long}\u00a0${t('t.min')}` : `${String(ask.long / 60).replace('.', lang === 'en' ? '.' : ',')}\u00a0${t('t.hr')}`}\u00a0· ${money(lang, tourOf(f, +ask.long).price)}` : picked.length ? t('b.n', { v: picked.length }) : t('t.h');
 }
 function toggle(id) {
   const i = picked.indexOf(id); if (i < 0) picked.push(id); else picked.splice(i, 1); count('ask'); ticket();
@@ -170,7 +197,13 @@ if (form) {
   const date = $('#date'), iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); date.min = iso(new Date()); date.max = iso(new Date(Date.now() + 366 * 864e5));
   date.addEventListener('change', () => { ask.date = date.value; ask.day = date.value ? 'date' : undefined; count('ask'); ticket(); });
   form.addEventListener('submit', (e) => e.preventDefault());
-  for (const a of [$('#send'), $('#barGo')]) a.addEventListener('click', () => count('book'));
+  for (const b of $$('.firm')) b.addEventListener('click', () => { ask.firm = b.dataset.f; count('ask'); ticket(); });
+  // WhatsApp with no company marked leads to what is still to be marked
+  for (const a of [$('#send'), $('#barGo')]) a.addEventListener('click', (e) => {
+    if (firms.length < 2 || chosen()) return count('book');
+    e.preventDefault(); const box = ask.long ? $('#firmAsk') : $('[data-ask="long"]').parentNode;
+    box.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); box.classList.add('nudge'); setTimeout(() => box.classList.remove('nudge'), 1800); $('.opt', box).focus({ preventScroll: true });
+  });
   // the bar with WhatsApp: beside the places and the ticket, until its own button is on the screen
   let near = false, own = false; const bar = () => $('#bar').classList.toggle('on', near && !own);
   new IntersectionObserver(([e]) => { near = e.isIntersecting; bar(); }, { rootMargin: '-35% 0px -35% 0px' }).observe($('.trip'));
