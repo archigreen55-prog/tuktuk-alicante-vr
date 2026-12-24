@@ -1,7 +1,7 @@
 /* The pages for people who look for Alicante in Google. Colours of the place itself: the azure of its sky and sea, the stone of the facade and the paving, the red of the Explanada, the yellow of the tuk-tuk. */
 :root{--azul:#0a64b4;--hondo:#074a88;--piedra:#decbb2;--tinta:#10263c;--rojo:#c6281e;--sol:#ffc531;--blanco:#fff;--linea:#d5dde6;--gap:clamp(3.25rem,7vw,6rem)}
 *{box-sizing:border-box}
-.pg{margin:0;background:var(--blanco);color:var(--tinta);font:400 1.1875rem/1.45 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;overflow-x:clip;font-variant-numeric:lining-nums;font-variant-ligatures:common-ligatures no-contextual}
+.pg{margin:0;background:var(--blanco);color:var(--tinta);font:400 1.1875rem/1.45 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;overflow-x:clip;font-variant-numeric:lining-nums;font-variant-ligatures:none}
 :where(.pg) :where(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0;padding:0}
 :where(.pg) :where(ul,ol){list-style:none}
 :where(.pg) :where(img,svg){display:block}
