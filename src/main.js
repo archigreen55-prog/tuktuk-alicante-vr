@@ -1780,10 +1780,12 @@ title.onClose = () => { chaseInit = false; cab.snap = true; if (rotateGuard) rot
 $('attr').style.display = 'none';
 if (rotateGuard) rotateGuard.quiet = true;
 if (tourSpec && graph) titleSpot();
-// the menu music needs a tap first (autoplay): the first touch or key on the title starts it; the 'Музика' switch rules as usual
+// the menu music needs a tap first (autoplay): the first touch, click or key starts it; the 'Музика' switch rules as usual. The end of a touch, not its beginning: only that is a tap
+// for an iPhone. Every later tap brings back the sound that a phone call has stopped; out of sight the game is silent (in the headset the page itself may count as hidden)
 arcadeSound.musicPlayer.set('menu');
-const musicNudge = () => { if (title.isOpen && !arcadeSound.musicPlayer.cur) { arcadeSound.musicPlayer.set(null); arcadeSound.musicPlayer.set('menu'); } };
-addEventListener('pointerdown', musicNudge, { capture: true }); addEventListener('keydown', musicNudge, { capture: true });
+const soundTap = () => { horn.wake(); arcadeSound.musicPlayer.tapped(); };
+for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, soundTap, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { const off = document.hidden && !inVR; if (off) horn.sleep(); else horn.wake(); arcadeSound.musicPlayer.setHidden(off); });
 title.onLang = () => { placeCredits(); if (tour && gameMode === 'tour' && tour.state === 'waiting') { startTour(); if (title.isOpen) titleSpot(); } placeAttr(); };
 placeAttr();
 // Esc on a PC: the pause menu (a second Esc closes it, Help closes first); the title is reached through "Main menu"
@@ -1823,6 +1825,8 @@ const reportCtx = {
   }),
 };
 let diagUI = null;
+// A guest has no use for the FPS button: it stands on the owner's device, where somebody has already used it, and after the first look at the diagnostics (pause menu, Settings)
+const fpsButton = () => editorOn || benchOn || params.has('diag') || loadSetting('diagWidget.v2', null) !== null;
 function runBench() {
   if (!graph || benchStations.length < 3) { flash('Замір недоступний: немає графа доріг або місць', 5, '#ff7a5c'); return; }
   bench = new Bench({ stations: benchStations, stats: frameStats, api: benchApi, passes: benchPasses, ...benchTime });
@@ -1841,7 +1845,7 @@ function benchUrl() {
 if (IS_PHONE || benchOn || params.has('diag')) {
   diagUI = createDiagUI({ stats: frameStats, get cap() { return frameCap.fps; }, visible: benchOn || (IS_PHONE && !touch), side: touch ? 'right' : 'left', getReport: () => buildReport(reportCtx), onBench: () => (benchOn ? runBench() : (location.href = benchUrl())) });
   setInterval(() => { if (bench) diagUI.setProgress(bench.status()); }, 250);
-  if (touch) diagUI.setVisible(false);   // the phone start screen is crowded: the FPS button appears when the game starts
+  if (touch) diagUI.setVisible(false);   // the phone start screen is crowded: the FPS button appears when the game starts (fpsButton)
   if (benchOn) {
     title.show(false);
     if (benchStations.length < 3) diagUI.open();
@@ -1869,8 +1873,8 @@ if (IS_PHONE || benchOn || params.has('diag')) {
       toggleMap: () => { mapOn = !mapOn; saveSetting('minimap', mapOn); },
       openMap: () => fullMap.open(), openStories: () => stories.album(),
       mapOn: () => mapOn,
-      openDiagnostics: () => { if (diagUI) diagUI.open(); },
-      applyFov, applyRes, version: VERSION, onStarted: () => { if (diagUI) diagUI.setVisible(true); },
+      openDiagnostics: () => { if (!diagUI) return; if (!fpsButton()) saveSetting('diagWidget.v2', false); diagUI.setVisible(true); diagUI.open(); },
+      applyFov, applyRes, version: VERSION, onStarted: () => { if (diagUI && fpsButton()) diagUI.setVisible(true); },
       get credit() { return fullCredit(); },
       get creditBase() { return t('credit.base'); },
       goHome, openHelp: () => helpLayer.open(),

@@ -285,7 +285,7 @@ export function createFullMap({ city, getTour, getTrail, getWalk = () => null, g
   function drawScale() {
     const nice = [10, 20, 50, 100, 200, 500, 1000]; let m = nice[0];
     for (const c of nice) if (c * view.s <= 150) m = c;
-    const px = m * view.s, x0 = 14, y0 = view.H - 22;
+    const px = m * view.s, x0 = (titleEl ? titleEl.offsetLeft : 10) + 4, y0 = view.H - 22;   // under the title, clear of a notch
     g.fillStyle = 'rgba(255, 250, 240, .92)'; g.beginPath(); if (g.roundRect) g.roundRect(x0 - 8, y0 - 26, px + 78, 40, 10); else g.rect(x0 - 8, y0 - 26, px + 78, 40); g.fill();
     g.strokeStyle = '#10161c'; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, y0 - 6); g.lineTo(x0, y0); g.lineTo(x0 + px, y0); g.lineTo(x0 + px, y0 - 6); g.stroke();
     g.font = FONT; g.fillStyle = '#10161c'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';

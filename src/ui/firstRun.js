@@ -7,7 +7,7 @@ import { loadSetting, saveSetting } from '../settings.js';
 
 const SEEN = 'hint.seen';
 const CSS = /* css */ `
-.fr-layer { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; background: rgba(6, 10, 16, .55); color: #fff; font-family: system-ui, sans-serif; }
+.fr-layer { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: rgba(6, 10, 16, .55); color: #fff; font-family: system-ui, sans-serif; }
 .fr-layer.open { display: flex; }
 .fr-card { width: min(94vw, 880px); max-height: 96vh; overflow-y: auto; box-sizing: border-box; padding: 14px 18px 14px; border-radius: 18px; background: rgba(15, 28, 44, .96); box-shadow: 0 10px 40px rgba(0, 0, 0, .5); }
 .fr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
