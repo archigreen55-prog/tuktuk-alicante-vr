@@ -1,6 +1,7 @@
 // More monuments of the town, after open photos (docs/report-real-look.md). Same form as in monuments.js: [name, x, z, turn, draw, radius that stops a car].
 // Places from OpenStreetMap: quijano, heroes, archer, cannon, sempere. The knights stand on the terrace of the castle, where the ground is flat. The others stand where their photos show them, to a few metres.
 import { col } from './kit.js';
+import { arniches } from './tourStatues.js';
 
 const WHITE = col('#f1ede4', 1), PALE = col('#e9ddc6', 0.98), STONE = col('#e2c6a0', 0.95), GREY = col('#a8a297', 0.9), DARK = col('#35342f', 0.7), BRONZE = col('#4b4a40', 0.75), RUST = col('#6b4a36', 0.75), CORTEN = col('#7b4a30', 0.85), STEEL = col('#c3c8ca', 1.05), SLATE = col('#4a5058', 0.9), PLINTH = col('#d9cdb4', 1), WATER = col('#6fa9a6', 0.9);
 
@@ -27,8 +28,6 @@ function frog(q) { const c = PALE; q.turn3('stone', 0, 0, 0, [[0.62, -0.2], [0.6
 // Ruperto Chapí in front of the theatre: a cream bust with a cloak over its shoulder, lilies round the foot
 function chapi(q) { q.square('trim', 0.62, -0.2, 0.25, PLINTH); q.square('trim', 0.47, 0.25, 2.1, PLINTH, 0.05); q.box('vertex', 0.455, 0.47, -0.27, 0.27, 0.45, 0.95, SLATE); if (!q.k.lite) for (const [y, w] of [[1.7, 0.2], [1.5, 0.3], [1.28, 0.32]]) q.box('vertex', 0.44, 0.452, -w, w, y, y + 0.07, STONE); q.figure('bust', 'trim', 0, 2.1, 0, 0, 1.35, PLINTH, { beard: 1, hair: 1 }, 0.5); lilies(q, 1.7, 34); }
 const lilies = (q, R, n) => { if (q.k.lite) return; for (let i = 0; i < n; i++) { const a = i * 2.4, r = 0.75 + (R - 0.75) * ((i * 0.618) % 1), x = Math.cos(a) * r, s = Math.sin(a) * r; for (let j = 0; j < 5; j++) { const t = a * 3 + j * 1.2566, dx = Math.cos(t) * 0.34, ds = Math.sin(t) * 0.34, w = [-Math.sin(t) * 0.03, Math.cos(t) * 0.03], c = col(j % 2 ? '#4d6b33' : '#3d5a2b', 0.9); sheet(q, [[x - w[0], 0, s - w[1]], [x + w[0], 0, s + w[1]], [x + dx * 0.7 + w[0], 0.42, s + ds * 0.7 + w[1]], [x + dx, 0.5, s + ds]], [Math.cos(t), 0.3, Math.sin(t)], c); } } };
-// Carlos Arniches (Daniel Bañuls): a tall block with his medal, the figures of his theatre standing out of the stone above
-function arniches(q) { q.square('stone', 1.05, -0.2, 0.12, GREY); q.square('trim', 0.8, 0.12, 0.8, PALE); q.square('trim', 0.5, 0.8, 3.0, PALE, 0.02); if (!q.k.lite) { for (const y of [1.55, 2.3]) q.box('vertex', -0.505, 0.505, -0.505, 0.505, y, y + 0.015, STONE); q.box('trim', 0.49, 0.53, -0.2, 0.2, 2.42, 2.9, WHITE); q.box('trim', 0.49, 0.51, -0.3, 0.3, 1.0, 2.2, WHITE); } q.box('trim', -0.42, 0.0, -0.42, 0.42, 3.0, 5.0, PALE, 0.03); q.figure('mourner', 'trim', 0.12, 3.0, 0.16, 0.1, 1.3, PALE, 0, 0.6); q.figure('mourner', 'trim', 0.06, 3.35, -0.18, -0.4, 1.1, PALE, 0, 0.6); }
 // Francisco Javier Balmis: a dark bronze bust on a leaning pillar of rusted steel with a glass plate
 function balmis(q) { q.box('vertex', -0.2, 0.2, -0.42, 0.42, -0.1, 1.85, CORTEN); q.box('vertex', 0.2, 0.215, -0.3, 0.3, 0.75, 1.72, col('#8f9a9e', 0.95)); q.figure('bust', 'vertex', 0, 1.85, 0, 0, 1.25, DARK, { hair: 1 }, 0.5); }
 // Eugenio Barrejón: a small black bust on a white pillar in three steps
@@ -92,7 +91,7 @@ function nativity(q) {
 }
 
 export const STATUES = [
-  ['quijano', 146, -632, 1.2, quijano, 4.2], ['frog', 158, -625, 2.4, frog, 0.7], ['chapi', 41.3, -38.6, 1.19, chapi, 1], ['arniches', -52, 497, 0.8, arniches, 1.1], ['balmis', -117, 293, 2.2, balmis, 0.6], ['barrejon', -205, 243, 1.3, barrejon, 1.1],
+  ['quijano', 146, -632, 1.2, quijano, 4.2], ['frog', 158, -625, 2.4, frog, 0.7], ['chapi', 41.3, -38.6, 1.19, chapi, 1], ['arniches', -52, 497, 0.8, arniches, 1.1, 0.7], ['balmis', -117, 293, 2.2, balmis, 0.6], ['barrejon', -205, 243, 1.3, barrejon, 1.1],
   ['pieds noirs', 6.4, 439, 2.4, pieds, 1.9], ['heroes', -449, -791, 0.6, heroes, 1.5], ['knights', 558, -316, 0.6, knights, 2.3], ['archer', 555, -353, 0.4, archer, 0.9], ['lancer', 545, -338, 0.3, lancer, 0.9], ['cannon', 535, -376, -0.9, cannon, 1.2],
   ['sempere', -738, 277, 0, sempere, 10.2], ['25 de mayo', -26, -319, 1.5708, may25, 0], ['despertar', 840, -101, 0.65, despertar, 1], ['natividad', -738.4, 353, -0.19, nativity, 0.6],
 ];

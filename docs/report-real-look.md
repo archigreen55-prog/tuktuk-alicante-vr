@@ -386,3 +386,14 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 
 - `monuments.js`, `bulls`: one rider behind the herd instead of two, grey worn bronze instead of almost black, pale ground, as on «Monumento a los toros, Alicante» 01 and 05 (Varondán, CC BY-SA 4.0).
 - `cruzGate.js`, `drawEdge`: where Carrer de Sant Antoni ends for cars the pavement hung over the slope and a house showed under it. A stone wall with a rail now carries it; it is solid for the tuk-tuk. No photo of this side: the wall copies the one beside it.
+
+### 0.85.0: the statues along the tours
+
+Modelled again by eye after photos on Wikimedia Commons; nothing of the photos is in the game, except that the words on the stones are the same.
+
+- `tourStatues.js`: a head with eye sockets, lids, lips and combed hair (`portrait`), a man in a suit or coat (`gentleman`) with lapels laid on the cloth (`dress`), a sheet of letters (`lettersMaterial`). Emilio Varela («Estatua del pintor Emilio Varela -1», Varondán): on the mosaic without a pedestal. Gabriel Miró («Monumento a Gabriel Miró, Alicante 01», Varondán). Archibald Dickson («Busto del capitán del Stanbrook, Archibald Dickson», Varondán): of the text on the plate only the beginning is written, the other languages are lines. Rubén Darío («Monumento a Rubén Darío, Alicante, España», Foundling). Carlos Arniches («Monumento a Carlos Arniches 01» and 02, Varondán).
+- `parkStatues.js`: Canalejas («Alicante - Monumento a Canalejas y rotonda ajardinada 5», Zarateman; «Monument a Canalejas d'Alacant, lleó», Joanbanjo), the hounds («Gos d'Alcibíades, parc de Canalejas d'Alacant», Joanbanjo), the boy with the flute («Xiquet flautista, parc de Canalejas, Alacant», Joanbanjo; «Fuente del Niño Flautista -1», Varondán), Maisonnave («Monumento a Eleuterio Maisonnave», Foundling; «… Maisonnave 2», Zarateman).
+- Guesses: all heights, the backs, the groups on the sides of Canalejas that no photo shows from near, the likeness of the faces. All three hounds are one model.
+- `sculpt.js`: a limb with a negative melt radius is cut out; blocks far from the skin and limbs far from a block are skipped.
+- Load at q=low in the evening beside them: 628 to 927 thousand triangles, 284 to 466 draw calls; the busiest place of the town had 1120. Building all monuments takes about half a second longer here. Not measured on a phone.
+- Not done again: Jorge Juan (no photo), the lions at the gate, the water carrier, Balmis, Barrejón and the figures at the castle.

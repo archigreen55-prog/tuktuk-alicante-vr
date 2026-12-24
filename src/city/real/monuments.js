@@ -7,6 +7,8 @@ import * as F from './figures.js';
 import { STATUES } from './statues.js';
 import { CARTELS } from './kiosk.js';
 import { guardian, conscripts } from './portStatues.js';
+import { varela, miro, dickson, dario } from './tourStatues.js';
+import { canalejas, dogOnFoot, flautist, maisonnave } from './parkStatues.js';
 
 export const STONE = col('#e2c6a0', 0.95), PALE = col('#e9ddc6', 0.98), WHITE = col('#f1ede4', 1), GREY = col('#a8a297', 0.9), BRONZE = col('#4b4a40', 0.75), DARK = col('#35342f', 0.7), RUST = col('#6e3b26', 0.8), GRANITE = col('#c9bba6', 0.95);
 const ROSE = col('#d8b49c', 0.95), WATER = col('#6fa9a6', 0.9);
@@ -35,32 +37,8 @@ export class Spot {
 }
 const made = {};
 
-// José Canalejas (Vicente Bañuls, 1916): a shaft on a broad foot, groups below and above, the bronze statesman in front of it
-function canalejas(q) {
-  q.ring('trim', 7.2, -0.3, 0.55, 0.5, GRANITE, 40); q.turn3('trim', 0, 0, 0, [[3.9, -0.2], [3.9, 0.5], [3.7, 0.55], [3.7, 0.95], [0, 0.95]], 8, PALE, { a0: Math.PI / 8 });
-  q.box('trim', -2.6, 2.2, -2.1, 2.1, 0.9, 2.1, STONE, 0.45); q.box('trim', -2.1, 1.4, -1.6, 1.6, 2.1, 2.9, STONE, 0.35, 0.3); q.box('trim', -1.7, 0.6, -1.15, 1.15, 2.9, 9.4, STONE, 0.28, 0.3); for (const s of [-1, 1]) q.box('trim', -1.35, 0.25, s * 1.12 - 0.2, s * 1.12 + 0.2, 2.9, 7.4, PALE, 0.12, 0.1);
-  q.box('trim', -1.55, 0.45, -1.0, 1.0, 9.3, 9.65, PALE, -0.12); q.box('trim', -1.4, 0.3, -0.85, 0.85, 9.65, 10.7, STONE, 0.2);
-  for (const [x, s, t, y, m] of [[0.35, 0.55, 0.3, 8.5, 0.95], [0.35, -0.55, -0.4, 8.55, 0.95], [-0.6, 0.95, 1.5, 8.5, 1], [-0.6, -0.95, -1.5, 8.5, 1], [-1.4, 0, 3.1, 8.5, 1]]) q.figure('mourner', 'trim', x, y, s, t, m, PALE);
-  q.figure('mourner', 'trim', -0.45, 10.6, 0, 0.6, 1.75, PALE); for (const s of [-1, 1]) { q.figure('mourner', 'trim', -0.7, 2.75, s * 1.35, s * 1.3, 1.35, PALE); q.figure('mourner', 'trim', 0.35, 2.3, s * 1.5, s * 0.9, 1.1, PALE); }
-  q.box('trim', 0.5, 2.0, -0.75, 0.75, 0.9, 5.0, GREY, 0.12); q.box('trim', 0.45, 2.0, -0.8, 0.8, 5.0, 5.2, PALE, 0.05); q.person( 'vertex', 1.3, 5.2, 0, 0, 1.55, BRONZE, { coat: 1, beard: 1, arms: [[[0.05, 1.15, 0.27], [0.3, 1.22, 0.16]], [[-0.06, 1.13, -0.27], [0.05, 0.86, -0.27]]] });
-  q.box('trim', 1.6, 3.4, 0.5, 2.2, 0.9, 1.35, STONE, 0.1); q.figure('lyingLion', 'trim', 2.35, 1.3, 1.35, 0, 1.25, PALE);
-}
-// a dog or a lion on a stone foot
+// a lion on a stone foot
 const footed = (name, w, h, scale, c) => (q) => { q.box('stone', -w - 0.12, w + 0.12, -w * 0.72 - 0.12, w * 0.72 + 0.12, -0.3, 0.22, c, 0); q.box('trim', -w, w, -w * 0.72, w * 0.72, 0.22, h - 0.2, c, 0.04); q.box('trim', -w - 0.1, w + 0.1, -w * 0.72 - 0.1, w * 0.72 + 0.1, h - 0.2, h, c, 0.03); q.figure(name, 'trim', 0, h, 0, 0, scale, PALE, 0, 0.8); };
-// the fountain of the boy with the flute (Vicente Bañuls, 1911): an eight-sided pool, a carved basin, a fence of iron hoops
-function flautist(q) {
-  const o = { a0: Math.PI / 8 }; q.turn3('stone', 0, 0, 0, [[3.75, -0.3], [3.75, 0.16], [3.5, 0.16]], 8, PALE, o); q.turn3('vertex', 0, 0, 0, [[3.5, 0.15], [2.5, 0.2]], 8, col('#6b5233'), o);
-  q.turn3('trim', 0, 0, 0, [[2.62, 0], [2.5, 0.22], [2.36, 0.34], [2.6, 0.5], [2.62, 0.66], [2.2, 0.7], [2.15, 0.4]], 8, WHITE, o); q.turn3('vertex', 0, 0, 0, [[2.2, 0.52], [0, 0.521]], 8, WATER, o);
-  q.turn3('trim', 0, 0, 0.35, [[0.52, 0], [0.58, 0.3], [0.68, 0.7], [0.8, 0.78], [0.8, 0.88], [0.3, 0.9]], 12, WHITE); q.figure('flautist', 'trim', 0, 1.2, 0, 0, 0.95, WHITE, 0, 0.75);
-  if (q.k.lite) return; for (let i = 0; i < 40; i++) { const a = i / 40 * 6.2832, r = 3.58 * Math.cos(Math.PI / 8) / Math.cos(((a + Math.PI / 8 + Math.PI / 8) % (Math.PI / 4)) - Math.PI / 8) , x = Math.cos(a) * r, s = Math.sin(a) * r; q.turn3('iron', x, s, 0.16, [[0.016, 0], [0.016, 0.6]], 3, DARK); }
-  for (const y of [0.3, 0.72]) q.turn3('iron', 0, 0, 0, [[3.6, y], [3.6, y + 0.03], [3.56, y + 0.03]], 8, DARK, o);
-}
-// Eleuterio Maisonnave (Vicente Bañuls, 1895)
-function maisonnave(q) {
-  q.square('stone', 1.6, -0.3, 0.3, GREY); q.square('trim', 1.42, 0.3, 1.35, PALE, 0.04); q.square('trim', 1.5, 1.35, 1.5, PALE, 0.1); for (const a of [-1, 1]) for (const b of [-1, 1]) q.turn3('trim', a * 1.18, b * 1.18, 1.5, [[0.3, 0], [0.34, 0.14], [0.26, 0.3], [0, 0.34]], 10, PALE);
-  q.square('trim', 1.12, 1.5, 4.6, PALE, 0.22); q.square('trim', 0.98, 4.55, 4.75, PALE, -0.16); q.square('trim', 1.22, 4.75, 4.98, PALE, 0.02); for (const a of [-1, 1]) for (const b of [-1, 1]) q.turn3('trim', a * 0.86, b * 0.86, 3.95, [[0.1, 0], [0.2, 0.2], [0.17, 0.4], [0.24, 0.6]], 8, STONE);
-  q.square('trim', 0.72, 4.98, 5.3, PALE, 0.15); q.person( 'vertex', 0, 5.3, 0, 0, 1.5, BRONZE, { coat: 1, beard: 1, arms: [[[-0.1, 1.15, 0.36], [0.06, 1.02, 0.18]], [[0.06, 1.13, -0.3], [0.24, 0.98, -0.3]]] });
-}
 // the water carrier in the round pool of the Plaza de Gabriel Miró (Vicente Bañuls, 1918)
 function waterCarrier(q) {
   q.turn3('stone', 0, 0, 0, [[5.6, -0.3], [5.6, 0.25], [5.4, 0.45], [5.0, 0.48], [4.85, 0.3], [4.85, 0]], 40, ROSE); q.turn3('vertex', 0, 0, 0, [[4.9, 0.3], [0, 0.301]], 32, WATER); q.turn3('trim', 0, 0, 0, [[1.1, 0], [1.05, 0.6], [0.8, 0.9], [0.95, 1.0], [0.55, 1.3], [0.45, 2.0], [0.6, 2.15], [0.35, 2.4], [0, 2.45]], 12, col('#d6a564', 0.95), { twist: (a) => 1 + 0.08 * Math.cos(a * 4) });
@@ -120,11 +98,11 @@ const statue = (h, scale, o, c = BRONZE) => (q) => { if (h > 0.3) { q.square('st
 
 // [name, x, z, turn, draw, radius that stops a car, share of the distance up to which it is drawn in full (1)]; the names are those of OpenStreetMap
 export const MONUMENTS = [
-  ['canalejas', -15.2, 418.2, -0.55, canalejas, 7.3], ['dog a', -32.3, 436.1, 2.0, footed('dog', 0.75, 1.35, 1.1, GREY), 1], ['dog b', -21.4, 443.3, 1.2, footed('dog', 0.75, 1.35, 1.1, GREY), 1], ['dog c', -38.3, 469.7, 2.2, footed('dog', 0.75, 1.35, 1.1, GREY), 1],
+  ['canalejas', -15.2, 418.2, -0.55, canalejas, 7.3], ['dog a', -32.3, 436.1, 2.0, dogOnFoot, 1, 0.6], ['dog b', -21.4, 443.3, 1.2, dogOnFoot, 1, 0.6], ['dog c', -38.3, 469.7, 2.2, dogOnFoot, 1, 0.6],
   ['lion a', -96.8, 522.2, -2.56, footed('lion', 0.95, 1.7, 1.05, PALE), 1.2], ['lion b', -103.9, 533.1, -2.56, footed('lion', 0.95, 1.7, 1.05, PALE), 1.2],   // at the gate to Carrer de Bilbao, from street photos
-  ['flautist', -59.7, 487.7, 0.6, flautist, 3.8], ['maisonnave', -254.1, 245.9, 1.05, maisonnave, 1.8], ['aguadora', 89, 262, 2.6, waterCarrier, 5.7], ['miro', 96, 277, 2.6, bustOn(2.6, 0.45, WHITE, { herm: 1 }), 0.7], ['cross', -237, 272.6, 1.05, cross, 2.4],
+  ['flautist', -59.7, 487.7, 0.6, flautist, 3.8, 0.7], ['maisonnave', -254.1, 245.9, 1.05, maisonnave, 1.8, 0.75], ['aguadora', 89, 262, 2.6, waterCarrier, 5.7], ['miro', 96, 277, 2.6, miro, 0.7, 0.6], ['cross', -237, 272.6, 1.05, cross, 2.4],
   ['icarus', 459, 246, 1.9, icarus, 0], ['adivinador', 514, 189, 0.4, divine, 1.3], ['bulls', 75.5, -700, 0.5, bulls, 9.3], ['foguerer', 83, -648, 1.2, foguerer, 4.5], ['campoamor', -18, -864, 0.3, campoamor, 0.9], ['constitution', 133, -95, -1.2, constitution, 0],
-  ['angels', 562.5, 177, 1.27, guardian, 0.8, 0.55], ['caidos aire', 519.6, 166.6, 1.8, conscripts, 1.9, 0.6], ['varela', 213.4, 291.6, 2.6, statue(0.05, 1.05, { hat: 1, glasses: 1, moustache: 1, jacket: 1, arms: [[[0.02, 1.14, 0.3], [0.28, 1.1, 0.12]], [[0.0, 1.14, -0.3], [0.26, 1.02, -0.22]]] }), 0.6], ['jorge juan', 38, 456, -2.5, bustOn(1.7, 0.4, GREY, { hair: 1 }, 'vertex', BRONZE), 0.6], ['dickson', 489, 243, 2.2, bustOn(1.5, 0.35, GREY, {}, 'vertex', BRONZE), 0.6], ['dario', 660, -16, 0.8, bustOn(1.95, 0.36, WHITE, { hair: 1 }, 'vertex', BRONZE), 0.6],
+  ['angels', 562.5, 177, 1.27, guardian, 0.8, 0.55], ['caidos aire', 519.6, 166.6, 1.8, conscripts, 1.9, 0.6], ['varela', 213.4, 291.6, 2.6, varela, 0.6, 0.6], ['jorge juan', 38, 456, -2.5, bustOn(1.7, 0.4, GREY, { hair: 1 }, 'vertex', BRONZE), 0.6], ['dickson', 489, 243, 2.2, dickson, 1.1, 0.6], ['dario', 660, -16, 0.8, dario, 0.6, 0.6],
   ...STATUES, ...CARTELS,
 ];
 export function buildMonuments({ H, mats, low, sea = 0 }) {
