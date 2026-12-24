@@ -126,6 +126,9 @@
 .dot.d span{top:calc(100% + 4px);bottom:auto}
 .dot.e span{left:auto;right:0;transform:none}
 .dot.b span{left:0;transform:none}
+.dot.ru span,.dot.lu span,.dot.rd span,.dot.ld span{left:calc(100% + 1px);top:calc(50% + 2px);transform:none}
+.dot.ru span,.dot.lu span{top:auto;bottom:calc(50% + 2px)}
+.dot.lu span,.dot.ld span{left:auto;right:calc(100% + 1px)}
 .ship{position:absolute;z-index:1;transform:translate(-50%,0);color:#fff;font-weight:800;font-size:1.125rem;white-space:nowrap}
 .city .copy{position:absolute;z-index:3;right:max(1.25rem,calc((100cqw - 1180px)/2));top:50%;transform:translateY(-54%);width:min(37cqw,30rem)}
 .city h1{font-size:clamp(2.4rem,4.9cqw,4.6rem)}
@@ -250,7 +253,7 @@
   .pg .dot{width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-width:2px;font-size:1rem}
   .btns .btn{flex:1 1 100%}
 }
-@media (max-width:1019px){.scene .dot span{display:none}}
+@media (max-width:1019px){.scene .dot span{display:none}.pg .stage .dot{width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-width:2px;font-size:1rem}}
 @media (max-width:759px){
   .air .box{display:block;min-height:0}
   .air .copy{width:auto;margin:0 1.25rem;padding:.9rem 0 0}
