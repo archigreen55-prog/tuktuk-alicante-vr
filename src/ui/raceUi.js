@@ -72,7 +72,10 @@ export function createRaceUi(api) {
   const carRow = (c) => {
     const name = (i) => { const f = fleetCar(STYLE.car[i][0]); return f ? f.brand : t('garage.car.' + STYLE.car[i][0]); }; el('h3', null, t('garage.car'), c);
     seg(c, STYLE.car.map((_, i) => [i, `${G.hasCar(i) ? '' : '🔒 '}${name(i)}`]), seen ?? G.style.car, (i) => { if (G.hasCar(i)) { seen = null; G.style = { ...G.style, car: i }; G.save(); api.onStyle(); } else { seen = i; api.look(i); } drawGarage(); });
-    const about = () => { const id = STYLE.car[seen ?? G.style.car][0]; el('div', 'note', t(`garage.car.${fleetCar(id) ? 'fleet' : id}.d`), c).style.margin = '6px 0 8px'; }; if (seen == null) { about(); return; }
+    const about = () => { const id = STYLE.car[seen ?? G.style.car][0]; el('div', 'note', t(`garage.car.${fleetCar(id) ? 'fleet' : id}.d`), c).style.margin = '6px 0 8px'; }; if (seen == null) {
+      about(); if (!fleetCar(STYLE.car[G.style.car][0])) return;   // the vehicle of a real driver: a link that opens the game on it, for him to send round
+      const box = el('div', null, null, c), row = el('div', 'btns', null, box), note = el('div', 'note', '', box); btn(row, t('garage.give'), shareTo(box, note, api.giveCar, 'race.copied')); return;
+    }
     const p = CAR_PRICE[seen], b = btn(el('div', 'btns', null, c), t('garage.carBuy', { n: name(seen), p: euro(p) }), () => { if (G.buyCar(seen)) { seen = null; api.onStyle(); drawGarage(); } }, true); b.disabled = p > G.wallet; b.parentNode.style.marginTop = '8px';
     el('div', 'note', p > G.wallet ? t('garage.carShort', { v: euro(p - G.wallet) }) : t('garage.carLook'), c).style.margin = '6px 0 8px';
     about();
