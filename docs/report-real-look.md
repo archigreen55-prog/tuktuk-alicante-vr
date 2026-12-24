@@ -396,4 +396,13 @@ Modelled again by eye after photos on Wikimedia Commons; nothing of the photos i
 - Guesses: all heights, the backs, the groups on the sides of Canalejas that no photo shows from near, the likeness of the faces. All three hounds are one model.
 - `sculpt.js`: a limb with a negative melt radius is cut out; blocks far from the skin and limbs far from a block are skipped.
 - Load at q=low in the evening beside them: 628 to 927 thousand triangles, 284 to 466 draw calls; the busiest place of the town had 1120. Building all monuments takes about half a second longer here. Not measured on a phone.
-- Not done again: Jorge Juan (no photo), the lions at the gate, the water carrier, Balmis, Barrejón and the figures at the castle.
+- Not done again: Jorge Juan (no photo).
+
+### 0.86.0: more statues, the water carrier and the warriors of the castle
+
+Modelled again by eye after photos on Wikimedia Commons (`townStatues.js`); only the words on the stones are taken from the photos.
+
+- Balmis («Monumento a Francisco Javier Balmis en Alicante», Varondán), Barrejón («Monumento a Eugenio Barrejón, Plaza de Calvo Sotelo», Foundling), Chapí («Monumento a Ruperto Chapí 01», Varondán), Campoamor («Monumento a Campoamor, Alicante 01», Varondán), the water carrier («Fuente de La Aguadora, Alicante 02», Varondán), the knights («Conjunto escultórico de MAM Romero», Varondán), the lancer and the archer («… estàtua de llancer», «Estàtua d'arquer …», Joanbanjo).
+- Guesses: all heights, backs and the likeness of the faces. The lions at the gate are after small street pictures only: a walking lion with a paw on a ball. The small line under the plate of Balmis and the last line of the plate of Barrejón are left out: they cannot be read.
+- Load at q=low in the evening beside them: 411 to 886 thousand triangles, 186 to 406 draw calls. Building all monuments cold: 0.9 to 1.2 s here. Not measured on a phone.
+- Not done again: Jorge Juan (no photo).

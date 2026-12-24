@@ -8,6 +8,7 @@ import { STATUES } from './statues.js';
 import { CARTELS } from './kiosk.js';
 import { guardian, conscripts } from './portStatues.js';
 import { varela, miro, dickson, dario } from './tourStatues.js';
+import { campoamor, waterCarrier, lionOnFoot } from './townStatues.js';
 import { canalejas, dogOnFoot, flautist, maisonnave } from './parkStatues.js';
 
 export const STONE = col('#e2c6a0', 0.95), PALE = col('#e9ddc6', 0.98), WHITE = col('#f1ede4', 1), GREY = col('#a8a297', 0.9), BRONZE = col('#4b4a40', 0.75), DARK = col('#35342f', 0.7), RUST = col('#6e3b26', 0.8), GRANITE = col('#c9bba6', 0.95);
@@ -37,17 +38,7 @@ export class Spot {
 }
 const made = {};
 
-// a lion on a stone foot
-const footed = (name, w, h, scale, c) => (q) => { q.box('stone', -w - 0.12, w + 0.12, -w * 0.72 - 0.12, w * 0.72 + 0.12, -0.3, 0.22, c, 0); q.box('trim', -w, w, -w * 0.72, w * 0.72, 0.22, h - 0.2, c, 0.04); q.box('trim', -w - 0.1, w + 0.1, -w * 0.72 - 0.1, w * 0.72 + 0.1, h - 0.2, h, c, 0.03); q.figure(name, 'trim', 0, h, 0, 0, scale, PALE, 0, 0.8); };
-// the water carrier in the round pool of the Plaza de Gabriel Miró (Vicente Bañuls, 1918)
-function waterCarrier(q) {
-  q.turn3('stone', 0, 0, 0, [[5.6, -0.3], [5.6, 0.25], [5.4, 0.45], [5.0, 0.48], [4.85, 0.3], [4.85, 0]], 40, ROSE); q.turn3('vertex', 0, 0, 0, [[4.9, 0.3], [0, 0.301]], 32, WATER); q.turn3('trim', 0, 0, 0, [[1.1, 0], [1.05, 0.6], [0.8, 0.9], [0.95, 1.0], [0.55, 1.3], [0.45, 2.0], [0.6, 2.15], [0.35, 2.4], [0, 2.45]], 12, col('#d6a564', 0.95), { twist: (a) => 1 + 0.08 * Math.cos(a * 4) });
-  for (let i = 0; i < 4; i++) q.figure('waterGirl', 'trim', Math.cos(i * 1.571) * 0.55, 1.25, Math.sin(i * 1.571) * 0.55, i * 1.571, 0.75, col('#d9b27a', 0.95), 0, 1.3); q.figure('waterGirl', 'trim', 0, 2.4, 0, 0, 1.05, STONE);
-  if (!q.k.lite) for (let i = 0; i < 28; i++) { const a = i / 28 * 6.2832; for (let j = 0; j < 5; j++) { const t = j / 5, u = (j + 1) / 5, r = (v) => 4.6 - 3.1 * v, y = (v) => 0.35 + 1.6 * 4 * v * (1 - v), A = [Math.cos(a) * r(t), Math.sin(a) * r(t)], B = [Math.cos(a) * r(u), Math.sin(a) * r(u)], w = 0.03; q.k.quad('cloth', [q.P(A[0] - Math.sin(a) * w, y(t), A[1] + Math.cos(a) * w), q.P(A[0] + Math.sin(a) * w, y(t), A[1] - Math.cos(a) * w), q.P(B[0] + Math.sin(a) * w, y(u), B[1] - Math.cos(a) * w), q.P(B[0] - Math.sin(a) * w, y(u), B[1] + Math.cos(a) * w)], Array(4).fill([0, 1, 0]), [0, 0, 1, 0, 1, 1, 0, 1], col('#ffffff', 1.3)); } }
-}
 const bustOn = (h, w, c, o = {}, m = 'trim', b = WHITE) => (q) => { q.square('stone', w * 1.35, -0.3, 0.5, c, 0); q.square('trim', w, 0.5, h, c, 0.02); if (!q.k.lite && o.plate !== 0) q.box('vertex', w - 0.02, w + 0.015, -w * 0.8, w * 0.8, h - 0.95, h - 0.3, DARK); if (o.herm) { q.box(m, -0.2, 0.2, -0.38, 0.38, h, h + 0.44, b, 0.01); q.box(m, -0.2, 0.2, -0.38, 0.38, h + 0.44, h + 0.56, b, 0.08, 0.2); } else q.square('trim', w * 0.8, h, h + 0.22, b); q.figure('bust', m, 0, h + 0.22, 0, 0, 1.15, b, o, 0.36); };
-// Ramón de Campoamor: a stepped stone pillar with scrolls and a garland
-function campoamor(q) { q.square('stone', 0.85, -0.3, 0.35, GREY); q.square('trim', 0.72, 0.35, 2.3, WHITE, 0.03); q.square('trim', 0.8, 2.3, 2.5, WHITE, 0.03); for (const s of [-1, 1]) q.turn3('trim', 0.62, s * 0.72, 2.5, [[0.16, 0], [0.18, 0.1], [0.12, 0.2], [0, 0.22]], 8, WHITE); q.square('trim', 0.62, 2.5, 3.3, WHITE, 0.02); q.square('trim', 0.5, 3.3, 3.6, WHITE, 0.04); q.figure('bust', 'trim', 0, 3.6, 0, 0, 1.35, WHITE, { hair: 1, beard: 1 }, 0.36); }
 // the cross and its arch on Avinguda del Doctor Gadea
 function cross(q) { q.plants(2.5, 1.7, 26, ['agave', 'agave', 'agave', 'bush'], 0.7);
   const c = col('#e6cf9e', 0.95); q.box('trim', -0.28, 0.28, -0.28, 0.28, 0, 10.4, c); q.box('trim', -0.28, 0.28, -1.7, 1.7, 8.2, 8.75, c); for (const s of [-1, 1]) q.box('trim', -0.22, 0.22, s * 1.9 - 0.22, s * 1.9 + 0.22, 0, 4.4, c);
@@ -99,9 +90,9 @@ const statue = (h, scale, o, c = BRONZE) => (q) => { if (h > 0.3) { q.square('st
 // [name, x, z, turn, draw, radius that stops a car, share of the distance up to which it is drawn in full (1)]; the names are those of OpenStreetMap
 export const MONUMENTS = [
   ['canalejas', -15.2, 418.2, -0.55, canalejas, 7.3], ['dog a', -32.3, 436.1, 2.0, dogOnFoot, 1, 0.6], ['dog b', -21.4, 443.3, 1.2, dogOnFoot, 1, 0.6], ['dog c', -38.3, 469.7, 2.2, dogOnFoot, 1, 0.6],
-  ['lion a', -96.8, 522.2, -2.56, footed('lion', 0.95, 1.7, 1.05, PALE), 1.2], ['lion b', -103.9, 533.1, -2.56, footed('lion', 0.95, 1.7, 1.05, PALE), 1.2],   // at the gate to Carrer de Bilbao, from street photos
-  ['flautist', -59.7, 487.7, 0.6, flautist, 3.8, 0.7], ['maisonnave', -254.1, 245.9, 1.05, maisonnave, 1.8, 0.75], ['aguadora', 89, 262, 2.6, waterCarrier, 5.7], ['miro', 96, 277, 2.6, miro, 0.7, 0.6], ['cross', -237, 272.6, 1.05, cross, 2.4],
-  ['icarus', 459, 246, 1.9, icarus, 0], ['adivinador', 514, 189, 0.4, divine, 1.3], ['bulls', 75.5, -700, 0.5, bulls, 9.3], ['foguerer', 83, -648, 1.2, foguerer, 4.5], ['campoamor', -18, -864, 0.3, campoamor, 0.9], ['constitution', 133, -95, -1.2, constitution, 0],
+  ['lion a', -96.8, 522.2, -2.56, lionOnFoot, 1.2, 0.6], ['lion b', -103.9, 533.1, -2.56, lionOnFoot, 1.2, 0.6],   // at the gate to Carrer de Bilbao, from street photos
+  ['flautist', -59.7, 487.7, 0.6, flautist, 3.8, 0.7], ['maisonnave', -254.1, 245.9, 1.05, maisonnave, 1.8, 0.75], ['aguadora', 89, 262, 2.6, waterCarrier, 5.7, 0.8], ['miro', 96, 277, 2.6, miro, 0.7, 0.6], ['cross', -237, 272.6, 1.05, cross, 2.4],
+  ['icarus', 459, 246, 1.9, icarus, 0], ['adivinador', 514, 189, 0.4, divine, 1.3], ['bulls', 75.5, -700, 0.5, bulls, 9.3], ['foguerer', 83, -648, 1.2, foguerer, 4.5], ['campoamor', -18, -864, 0.3, campoamor, 0.9, 0.6], ['constitution', 133, -95, -1.2, constitution, 0],
   ['angels', 562.5, 177, 1.27, guardian, 0.8, 0.55], ['caidos aire', 519.6, 166.6, 1.8, conscripts, 1.9, 0.6], ['varela', 213.4, 291.6, 2.6, varela, 0.6, 0.6], ['jorge juan', 38, 456, -2.5, bustOn(1.7, 0.4, GREY, { hair: 1 }, 'vertex', BRONZE), 0.6], ['dickson', 489, 243, 2.2, dickson, 1.1, 0.6], ['dario', 660, -16, 0.8, dario, 0.6, 0.6],
   ...STATUES, ...CARTELS,
 ];
