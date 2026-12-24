@@ -106,9 +106,10 @@ if (form) {
 }
 
 // ---- the counter: the page was opened by a new guest, the ticket was opened out of the game or begun here, WhatsApp was opened; only sums of the day, as in the game (src/count.js)
-const sent = new Set();
+// Not counted: robots and the owner's own devices, as there
+const sent = new Set(), owner = () => { try { return localStorage.getItem('tuktuk.editor') === 'true'; } catch { return false; } };
 function count(e) {
-  if (!D.count || !atHome || navigator.webdriver || sent.has(e)) return; sent.add(e);
+  if (!D.count || !atHome || navigator.webdriver || owner() || sent.has(e)) return; sent.add(e);
   const text = JSON.stringify({ e, from }); if (!(navigator.sendBeacon && navigator.sendBeacon(D.count, text))) fetch(D.count, { method: 'POST', body: text, keepalive: true, mode: 'no-cors' }).catch(() => {});
 }
 if (game === null) count('page'); else if (form && location.hash === '#tour') count('ask');

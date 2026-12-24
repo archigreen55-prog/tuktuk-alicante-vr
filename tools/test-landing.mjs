@@ -46,9 +46,16 @@ function goes(files, page, address) {
   new Function('location', 'navigator', 'document', run)({ pathname: at.pathname, search: at.search, hash: at.hash, hostname: at.hostname, replace: (x) => { out = x; } }, { languages: ['de-DE'] }, { documentElement: { dataset: {}, style: {} } }); return out;
 }
 const G = 'https://someone.github.io/game/landing/', bare = await build({ site: '' });
-check(goes(built, 'index.html', `${NEW}/#k=AB2C`) === '/play#k=AB2C' && goes(built, 'index.html', `${NEW}/?from=tuk-es&lang=es`) === '/play?from=tuk-es&lang=es' && goes(built, 'index.html', `${NEW}/?pwa=1`) === '/play?pwa=1', 'a link to a friend, a printed card and an old icon reach the game');
+check(goes(built, 'index.html', `${NEW}/#k=AB2C`) === '/play#k=AB2C' && goes(built, 'index.html', `${NEW}/?from=tuk-es&lang=es`) === '/play?from=tuk-es&lang=es' && goes(built, 'index.html', `${NEW}/?pwa=1`) === '/play?pwa=1' && goes(built, 'index.html', `${NEW}/?editor=off`) === '/play?editor=off', 'a link to a friend, a printed card, an old icon and the link to the editor reach the game');
 check([`${NEW}/`, `${NEW}/?utm_source=tiktok`, `${NEW}/?game=tuk-es&see=castle#tour`].every((a) => goes(built, 'index.html', a) === null) && goes(built, 'es.html', `${NEW}/es?game=1#tour`) === null, 'a guest of the page stays on it');
 check(goes(bare, 'index.html', G) === null && goes(bare, 'index.html', `${G}#t=1`) === '../#t=1', 'on GitHub Pages the game is one folder up');
 check(goes(site, 'es.html', `${G}es`) === `${NEW}/es` && goes(site, 'index.html', 'https://live.someone.workers.dev/?utm_source=x') === `${NEW}/?utm_source=x` && goes(site, 'index.html', `${NEW}/`) === null, 'once the address is set, the others lead to it');
 check(pages.every(([, s]) => s.includes(GAME.name.toUpperCase())), 'it is called as the game', GAME.name);
+
+// its counter
+const counter = /const sent = new Set[\s\S]*?\n}\n/.exec(built['index.html'])[0];
+function counted(editor, webdriver = false) {
+  let n = 0; new Function('D', 'atHome', 'from', 'navigator', 'localStorage', `${counter}count('page'); count('page');`)({ count: '/count' }, true, 'page', { webdriver, sendBeacon: () => { n++; return true; } }, { getItem: (k) => (k === 'tuktuk.editor' ? editor : null) }); return n;
+}
+check(counted(null) === 1 && counted('false') === 1 && counted('true') === 0 && counted(null, true) === 0, "a guest is counted once, robots and the owner's own devices never");
 console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);

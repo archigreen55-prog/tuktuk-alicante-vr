@@ -48,11 +48,11 @@ const KEEP = `
 { const h = window.claude && claude.hot, back = (d) => { if (!d || !d.picked) return; picked.splice(0, 9, ...d.picked); Object.assign(ask, d.ask); speak(d.lang); };
   if (h) { if (h.snapshot) h.snapshot(() => ({ picked, ask, lang })); if (h.ready) h.ready(back); else back(h.data); } }`;
 
-// the old addresses of the game (links to friends, printed cards, the installed icon) led to the root: they go on into the game. GitHub Pages is not for business, and the server's
+// the old addresses of the game (links to friends, printed cards, the installed icon, the owner's link to the level editor) led to the root: they go on into the game. GitHub Pages is not for business, and the server's
 // address is for the server: from both to the site
 const FORWARD = (site, path) => `(function () {
   var q = new URLSearchParams(location.search), home = /^\\/(es|en|de|uk)?$/.test(location.pathname);
-  if (/^#[ktr]=/.test(location.hash) || ['from', 'place', 'mode', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
+  if (/^#[ktr]=/.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
 ${site ? `  else if (/\\.(github\\.io|workers\\.dev)$/.test(location.hostname)) location.replace('${site}/${path}' + location.search + location.hash);\n` : ''}})();`;
 const CHOOSE = `
 (function () {   // the language of the browser, as in the game (src/i18n.js); hidden until the texts are changed, the script at the end of the page does it
