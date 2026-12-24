@@ -44,10 +44,10 @@ const K = {
 
 export function place(c, page) {
   const t = page.t, k = K[c.lang], shot = page.air || c.slug, credits = [], day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(c.lang === 'en' ? 'en-GB' : c.lang, { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
-  // a stop is either a story of the game (by its id) or the page's own words: own[id] = [label, title, text, more]
+  // a stop is either a story of the game (by its id) or the page's own words: own[id] = [label, title, text, more]; titles[id] = another title for a story
   const S = page.stops.map((id, i) => {
     const own = t.own && t.own[id], s = own ? null : c.story(id), q = s && s[c.lang]; if (s && !q) throw new Error(`${page.id}: ${id} has no ${c.lang}, write it in own`);
-    const key = page.pics && id in page.pics ? page.pics[id] : id, pic = key && c.hasStory(key) ? c.photo(key) : null, title = own ? own[1] : q.title || q.name; if (pic) credits.push([title, pic.credit]);
+    const key = page.pics && id in page.pics ? page.pics[id] : id, pic = key && c.hasStory(key) ? c.photo(key) : null, title = own ? own[1] : (t.titles && t.titles[id]) || q.title || q.name; if (pic) credits.push([title, pic.credit]);
     return { id, n: i + 1, label: own ? own[0] : t.labels[id], title, text: [].concat(own ? own[2] : q.short.join(' ')), more: own ? [].concat(own[3] || []) : (page.brief || []).includes(id) ? [] : q.long || [], pic, to: page.to && c.has(page.to[id]) ? page.to[id] : null };
   });
   const V = airView(c.air[shot] || { pts: {} }, S), num = (s, cls = '') => { const p = V.dots[s.id]; return p ? `<a class="dot ${cls || SIDES[V.side[s.id]] || ''}" href="#stop-${s.n}" data-stop="${s.n}" style="left:${(p[0] * 100).toFixed(1)}%;top:${(p[1] * 100).toFixed(1)}%" aria-label="${s.n}. ${esc(s.label)}">${s.n}${cls ? '' : `<span>${esc(s.label)}</span>`}</a>` : ''; };
