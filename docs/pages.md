@@ -24,6 +24,16 @@ node tools/test-pages.mjs                       # builds them and reads them bac
 
 The name of the game, its address and the WhatsApp number come from `src/config.js`. Without a number there is no tour button.
 
+Where the buttons lead depends on what stands at the root of the site (`ways` in `build-pages.mjs`):
+
+| | today: the game at the root | with the landing page (`_redirects` has `/play`, docs/address.md) |
+|---|---|---|
+| the logo | the game | the landing page in the language of the page, `/es` |
+| “Open in the game” | `?place=<id>&lang=es` | `/play?place=<id>&from=google&lang=es`; `google` is the source for the counter |
+| the tour | WhatsApp | the ticket of the landing page with the place, or the day of the ship, `/es?see=<id>#tour`, `/es?day=2027-04-05#tour` |
+
+The folders `es/`, `en/`, `de/` of the pages and the addresses `/es`, `/en`, `/de` of the landing page live side by side: the rules in `_redirects` are for the exact address, so never write `/es/*` there. With the landing page `sitemap.xml` names its five addresses as well, and `robots.txt` names the sitemap.
+
 A new page needs, before anything is written:
 
 - hours and prices from the place itself or from two sources that agree; the day they were looked at goes into `checked` and into the note on the page;

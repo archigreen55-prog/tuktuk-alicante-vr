@@ -35,6 +35,17 @@ for (const k of ['title', 'desc']) { const by = new Map(); for (const [p, v] of 
 for (const [p, L] of alts) for (const q of L) ok(`${p} is built like ${q}`, seen.get(p).shape === seen.get(q).shape, `${seen.get(p).shape} | ${seen.get(q).shape}`);
 for (const p of seen.keys()) ok(`${p} has a way in`, [...seen].some(([q, v]) => !alts.get(p).includes(q) && v.links.has(p)));
 if (own) rmSync(dir, { recursive: true, force: true });
+// the same pages once the landing page stands at the root (docs/address.md): the root is no longer the game, so no button may lead there by a relative link
+if (own) {
+  const at = mkdtempSync(join(tmpdir(), 'pages-')), base = 'https://example.pages.dev'; execFileSync(process.execPath, [join(HERE, 'build-pages.mjs'), '--out', at, '--site', base, '--landed'], { stdio: 'ignore' });
+  for (const path of seen.keys()) {
+    const s = readFileSync(join(at, path, 'index.html'), 'utf8'), lang = path.slice(0, 2), to = [...s.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+    ok(`${path} the logo leads to the landing page`, s.includes(`<a class="brand" href="${base}/${lang}">`)); ok(`${path} the game is at /play`, to.some((u) => u.startsWith(`${base}/play?`) && u.endsWith(`from=google&lang=${lang}`)));
+    ok(`${path} nothing leads to the old root`, !to.some((u) => /^(\.\.\/)+(\?|$)/.test(u)), to.find((u) => /^(\.\.\/)+(\?|$)/.test(u))); ok(`${path} a copy leads to the site`, s.includes("location.replace(document.querySelector('link[rel=canonical]').href"));
+  }
+  const all = readFileSync(join(at, 'sitemap.xml'), 'utf8'); for (const l of ['', 'es', 'en', 'de', 'uk']) ok(`the landing page /${l} in the sitemap`, all.includes(`<loc>${base}/${l}</loc>`));
+  ok('robots.txt names the sitemap', readFileSync(join(at, 'robots.txt'), 'utf8').includes(`Sitemap: ${base}/sitemap.xml`)); rmSync(at, { recursive: true, force: true });
+}
 // the places: a walk is as long one way as the other, and a ship that stops at a place links to its page
 const church = (await import('./pages/basilica.mjs')).default, places = Object.fromEntries((await Promise.all(readdirSync(join(HERE, 'pages/places')).map(async (f) => (await import(`./pages/places/${f}`)).default))).map((p) => [p.id, p]));
 for (const p of Object.values(places)) for (const [id, m] of p.walks) { const back = places[id] && places[id].walks.find(([q]) => q === p.id); if (back) ok(`${p.id} and ${id}: the same metres both ways`, Math.abs(back[1] - m) <= Math.max(25, m * 0.06), `${m} and ${back[1]}`); }
