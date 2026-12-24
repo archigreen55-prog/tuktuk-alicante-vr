@@ -1,0 +1,26 @@
+// What moves on the pages. Without this script everything is still there to read.
+(() => {
+  const on = (root) => {
+    // the crown: one number, how near he is; the same geometry in both pictures
+    const box = root.querySelector('.crown');
+    if (box) {
+      const $ = (s) => box.querySelector(s), slide = $('input'), out = $('output'), crown = $('[data-crown]'), rays = $('[data-rays]'), man = $('[data-man]'), ray = $('[data-ray]'), hit = $('[data-hit]'), leg = [$('[data-leg1]'), $('[data-leg2]')], T = box.dataset;
+      const HV = 146, BODY = 48, UP = 39, DEEP = 22;   // the head over his eyes, the height of the figure, the crown over the head, the crown behind the head
+      const set = () => {
+        const k = slide.value / 100, x = 40 + 270 * k, D = 392 - x, a = Math.atan(HV / D), lift = Math.max(0, (Math.atan((HV + UP) / (D + DEEP)) - a) / (a - Math.atan((HV - BODY) / D))), near = lift < 0.035;
+        crown.setAttribute('transform', `translate(180 ${(151 - lift * 150).toFixed(1)})`); rays.setAttribute('opacity', Math.max(0, 1 - lift / 0.07).toFixed(2));
+        const y = 266 - HV / D * (414 - x); ray.setAttribute('d', `M${x.toFixed(1)} 266L414 ${y.toFixed(1)}`); hit.setAttribute('cy', y.toFixed(1)); hit.setAttribute('fill', near ? '#ffc531' : '#fff'); hit.setAttribute('r', near ? 7 : 5);
+        man.setAttribute('transform', `translate(${x.toFixed(1)} 300)`); const s = Math.sin(x / 7) * 7; leg[0].setAttribute('d', `M0 -17L${s.toFixed(1)} 0`); leg[1].setAttribute('d', `M0 -17L${(-s).toFixed(1)} 0`);
+        const say = near ? T.near : k < 0.08 ? T.far : T.mid; if (out.textContent !== say) out.textContent = say;
+      };
+      slide.addEventListener('input', set); set();
+    }
+    // the number on the plan lights up while its stop is on the screen
+    const nums = [...root.querySelectorAll('.plan a[data-stop]')];
+    if (nums.length && 'IntersectionObserver' in window) {
+      const seen = new Map(), io = new IntersectionObserver((L) => { for (const e of L) seen.set(e.target.dataset.n, e.isIntersecting ? e.intersectionRatio : 0); let best = null, r = 0.2; for (const [n, v] of seen) if (v > r) { r = v; best = n; } for (const a of nums) a.classList.toggle('on', a.dataset.stop === best); }, { threshold: [0, 0.25, 0.5, 0.75, 1], rootMargin: '-10% 0px -30% 0px' });
+      root.querySelectorAll('.stop').forEach((s) => io.observe(s));
+    }
+  };
+  window.pageOn = on; if (!window.pageShell) on(document);
+})();

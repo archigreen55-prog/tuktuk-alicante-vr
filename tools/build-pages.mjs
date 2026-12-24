@@ -1,0 +1,55 @@
+// Builds the pages that people find in Google: one about a place, one about a call of a ship, each in Spanish, English and German.
+//   node tools/build-pages.mjs --out <folder>            the pages as they will stand on the site (es/…, en/…, de/…, assets/pages/, sitemap.xml)
+//   node tools/build-pages.mjs --sample <folder>         the same pages as pieces for the private preview, with Ukrainian and with the buttons that wait for a number
+//   --site https://name.pages.dev                        the address; without it SITE of src/config.js, and without that the address of today
+// The texts about the things to see are data/stories.json, everything else is in tools/pages/<page>.mjs. The name of the game and the number for the tours come from src/config.js.
+import { readFileSync, writeFileSync, mkdirSync, cpSync, existsSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path'; import { fileURLToPath } from 'node:url';
+import { GAME, SITE, bookingLink } from '../src/config.js';
+import { body, data, NAMES } from './pages/template.mjs'; import { waves } from './pages/draw.mjs';
+import basilica from './pages/basilica.mjs'; import divina from './pages/msc-divina.mjs';
+
+const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..'), arg = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
+const TODAY = 'https://archigreen55-prog.github.io/tuktuk-alicante-vr', site = (arg('site') || SITE || TODAY).replace(/\/$/, '');
+const PAGES = [basilica, divina], byId = Object.fromEntries(PAGES.map((p) => [p.id, p])), LANGS = ['es', 'en', 'de'];
+const stories = new Map(JSON.parse(readFileSync(join(ROOT, 'data/stories.json'), 'utf8')).stories.map((s) => [s.id, s]));
+const map = JSON.parse(readFileSync(join(ROOT, 'data/stories-map.json'), 'utf8')), spots = map.stories || map.places || map, spotList = Array.isArray(spots) ? spots : Object.entries(spots).map(([id, s]) => ({ id, ...s }));
+const view = JSON.parse(readFileSync(join(HERE, 'pages/city-view.json'), 'utf8'));
+const css = (font) => `${[[400, ''], [800, ''], [900, '']].map(([w]) => `@font-face{font-family:"Alegreya Sans";font-weight:${w};font-display:swap;src:url(${font}${w}.woff2) format("woff2")}`).join('')}\n${readFileSync(join(HERE, 'pages/page.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\n\s*/g, '\n').trim()}\n.waves{background-image:${waves()}}`;
+const js = readFileSync(join(HERE, 'pages/page.js'), 'utf8');
+const story = (id) => { const s = stories.get(id); if (!s) throw new Error(`no story ${id}`); return s; };
+const spot = (id) => { const s = spotList.find((s) => s.id === id); return [Math.max(-10, Math.min(12.4, s.e)), s.v]; };
+const context = (lang, o) => ({ lang, name: GAME.name, story, spot, view, root: site + '/', share: `${site}/assets/pages/share.jpg`, tour: (place) => bookingLink(lang, place ? story(place).es.name : ''), ...o });
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+function head(c, page, url, css) {
+  const t = page.t, alt = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${site}/${page.path[l]}">`).join('\n') + `\n<link rel="alternate" hreflang="x-default" href="${site}/${page.path.en}">`;
+  const pre = page.kind === 'place' ? `<link rel="preload" as="image" imagesrcset="${c.img}facade-1000.webp 1000w, ${c.img}facade-1400.webp 1400w, ${c.img}facade-1800.webp 1800w" imagesizes="(min-width:1180px) 780px, (min-width:760px) 66vw, 118vw" fetchpriority="high">` : '';
+  return `<!doctype html>\n<html lang="${c.lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(t.title)}</title>\n<meta name="description" content="${esc(t.desc)}">\n<link rel="canonical" href="${url}">\n${alt}\n<meta name="theme-color" content="#0a64b4">\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="${esc(GAME.name)}">\n<meta property="og:title" content="${esc(t.title)}">\n<meta property="og:description" content="${esc(t.desc)}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${site}/assets/pages/share-${page.kind}.jpg">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="${{ es: 'es_ES', en: 'en_GB', de: 'de_DE' }[c.lang]}">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="icon" href="data:,">\n<link rel="preload" as="font" type="font/woff2" href="${c.font}900.woff2" crossorigin>\n${pre}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify(data(c, page, url)).replace(/</g, '\\u003c')}</script>\n</head>\n`;
+}
+
+const out = arg('out'), sample = arg('sample');
+if (out) {
+  const dir = resolve(out), done = [];
+  for (const p of PAGES) for (const lang of LANGS) {
+    const path = p.path[lang], up = '../'.repeat(path.split('/').length - 1), img = `${up}assets/pages/`, page = { ...p, t: p[lang], other: p.other };
+    const c = context(lang, { img, font: img + 'font/', game: (id) => `${up}${id ? `?place=${id}` : ''}`, page: (q, l) => { const g = typeof q === 'string' ? byId[q] : byId[q.id]; return up + g.path[l]; } }), url = `${site}/${path}`;
+    c.share = `${site}/assets/pages/share-${p.kind}.jpg`;
+    const html = `${head(c, page, url, css(c.font))}<body style="margin:0">\n${body(c, page)}\n<script>${js.replace(/^\/\/.*\n/, '')}</script>\n</body>\n</html>\n`;
+    mkdirSync(join(dir, path), { recursive: true }); writeFileSync(join(dir, path, 'index.html'), html); done.push([path, html.length]);
+  }
+  const urls = PAGES.flatMap((p) => LANGS.map((l) => `<url><loc>${site}/${p.path[l]}</loc><lastmod>${p.checked}</lastmod>${LANGS.map((k) => `<xhtml:link rel="alternate" hreflang="${k}" href="${site}/${p.path[k]}"/>`).join('')}</url>`));
+  writeFileSync(join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n<url><loc>${site}/</loc></url>\n${urls.join('\n')}\n</urlset>\n`);
+  if (existsSync(join(ROOT, 'assets/pages')) && resolve(ROOT) !== dir) cpSync(join(ROOT, 'assets/pages'), join(dir, 'assets/pages'), { recursive: true });
+  for (const [p, n] of done) console.log(p, `${(n / 1024).toFixed(0)} KB`);
+}
+if (sample) {
+  const dir = resolve(sample); mkdirSync(join(dir, 'page'), { recursive: true }); const key = { place: 'basilica', liner: 'liner' };
+  for (const p of PAGES) for (const lang of [...LANGS, 'uk']) {
+    const page = { ...p, t: p[lang], other: p.other }, c = context(lang, { img: 'img/', game: (id) => `${TODAY}/${id ? `?place=${id}` : ''}`, page: (q, l) => `#${typeof q === 'string' ? 'basilica' : key[q.kind]}-${l}`, tour: (place) => bookingLink(lang, place ? story(place).es.name : '') || '#tour' });
+    writeFileSync(join(dir, 'page', `${key[p.kind]}-${lang}.json`), JSON.stringify({ title: p[lang].title, desc: p[lang].desc, path: p.path[lang] || p.path.es, body: body(c, page) }));
+  }
+  writeFileSync(join(dir, 'page.css'), css('font/').replace(/src:url\(font\/(\d+)\.woff2\) format\("woff2"\)\}/g, 'src:url(font/$1.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2212}@font-face{font-family:"Alegreya Sans";font-weight:$1;font-display:swap;src:url(font/$1-cyr.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}'));
+  writeFileSync(join(dir, 'page.js'), js); console.log('sample', dir);
+}
+if (!out && !sample) { console.log('say --out <folder> or --sample <folder>'); process.exitCode = 1; }
