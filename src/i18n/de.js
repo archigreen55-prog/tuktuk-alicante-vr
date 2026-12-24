@@ -13,6 +13,7 @@ export default {
   'book.short': 'Tour buchen', 'book.see': 'In echt sehen', 'book.how': 'WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk-Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.', 'book.open': 'WhatsApp öffnen',
   'book.who': 'Diese Tour organisiert, verkauft und fährt {c}, NIF {n}. Wir zeigen die Tour nur und geben deine Anfrage weiter. {c} gibt dir die Quittung und ist für die Fahrt verantwortlich.',
   'rot.title': 'Dreh das Handy quer', 'rot.text': 'Das Spiel läuft nur im Querformat; solange das Handy hochkant ist, macht es Pause.',
+  'rot.hand': 'Mein Bildschirm dreht sich nicht',
   // ---- events on the way
   'ev.hit': 'Rums!', 'ev.hitBurn': 'Rums! −{v}', 'ev.offRoadOn': 'Neben der Straße!', 'ev.offRoadOff': 'Wieder auf der Straße', 'ev.nearMiss': 'Knapp vorbei! +{v}',
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Zurück auf die Straße −3 s', 'ev.smashed': 'Umgefahren{x}! +{v}',

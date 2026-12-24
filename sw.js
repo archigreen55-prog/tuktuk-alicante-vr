@@ -1,6 +1,6 @@
 // The service worker: the second start comes from the phone's own memory, and the game opens without internet.
-//   the pages            the game (/play on its own address, the root elsewhere) and the landing page at the root: from the network, so a new release is seen at once; from
-//                        memory, each under its own address, when the network is down or silent for 5 s
+//   the pages            the game (/play on its own address, the root elsewhere), sideways.html that turns it, and the landing page at the root: from the network, so a new
+//                        release is seen at once; from memory, each under its own address, when the network is down or silent for 5 s
 //   ?v=<version>         from memory, else the network: such an address never changes its content (tools/bump-version.mjs)
 //   ?t=<time>            data edited by hand: from the network, from memory only without it
 //   the other files      from memory at once, and a fresh copy for the next time
@@ -8,8 +8,10 @@
 // It also lets Chrome on Android offer "Install app". To switch it off for everybody: publish an sw.js that deletes the caches and passes everything on.
 const CACHE = 'crazy-tuk-1', HOME = new URL(self.registration.scope), OTHER = /^(version\.json|sw\.js|(live|town|board|count|stats|q|find|landing|docs)(\/|\.html|$)|assets\/audio\/music\/)/;
 const pathOf = (u) => u.pathname.slice(HOME.pathname.length), ours = (u) => u.origin === HOME.origin && u.pathname.startsWith(HOME.pathname) && !OTHER.test(pathOf(u));
-const keyOf = (u) => (u.searchParams.has('t') ? u.origin + u.pathname : u.href), isPage = (u) => ['', 'index.html', 'play'].includes(pathOf(u)), pageOf = (u) => (pathOf(u) === 'play' ? `${HOME.href}play` : HOME.href);
-const put = async (key, r) => { if (!r || !r.ok || r.type !== 'basic') return; const copy = r.clone(); try { await (await caches.open(CACHE)).put(key, copy); } catch { /* no room: it stays online only */ } };
+const SIDE = `${HOME.href}sideways.html`, PLAY = `${HOME.href}play`, PAGES = { '': HOME.href, 'index.html': HOME.href, play: PLAY, sideways: SIDE, 'sideways.html': SIDE };
+const keyOf = (u) => (u.searchParams.has('t') ? u.origin + u.pathname : u.href), pageOf = (u) => (Object.hasOwn(PAGES, pathOf(u)) ? PAGES[pathOf(u)] : null), isPage = (u) => pageOf(u) !== null;
+// Cloudflare sends sideways.html on to /sideways; a page may not be opened from an answer that came through a redirect, so such a one is kept as a plain answer
+const put = async (key, r) => { if (!r || !r.ok || r.type !== 'basic') return; const copy = r.redirected ? new Response(r.clone().body, { headers: r.headers }) : r.clone(); try { await (await caches.open(CACHE)).put(key, copy); } catch { /* no room: it stays online only */ } };
 const from = async (key) => (await caches.open(CACHE)).match(key);
 
 self.addEventListener('install', () => self.skipWaiting());
@@ -25,7 +27,7 @@ async function keep(list, version, at) {
   const c = await caches.open(CACHE), todo = [...new Set(list)].map((h) => new URL(h)).filter((u) => ours(u) && !isPage(u));
   const one = async () => { for (let u; (u = todo.pop());) { const key = keyOf(u); if (await c.match(key)) continue; try { await put(key, await fetch(u.href, { cache: 'force-cache' })); } catch { /* next time */ } } };
   await Promise.all([one(), one(), one(), one()]);
-  if (isPage(at)) try { await put(pageOf(at), await fetch(pageOf(at))); } catch { /* next time */ }
+  if (isPage(at)) for (const p of new Set([pageOf(at), SIDE])) try { await put(p, await fetch(p)); } catch { /* next time */ }   // the page he came with and the one that turns it
   for (const r of await c.keys()) { const u = new URL(r.url), v = u.searchParams.get('v'); if (v && v !== version && !pathOf(u).startsWith('vendor/')) await c.delete(r); }
 }
 
