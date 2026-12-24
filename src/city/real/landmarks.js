@@ -276,5 +276,5 @@ export function buildLandmarks({ city, H, mats, low }) {
     const near = full.build(mats, `real landmark ${b.id}`), far = lite.build(mats, `real landmark far ${b.id}`, true), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
   }
   const D = low ? 95 : 230, update = (cam) => { for (const l of list) { const d = Math.hypot(cam.x - l.cx, cam.z - l.cz), on = d < D + (l.near.visible ? 12 : 0); l.show(on); } };
-  return { group, update, stats, batch: (renderer) => group.add(...batchHouses(list, 'real landmarks batch', renderer, low ? 200 : 400)) };
+  return { group, update, stats, batch: (renderer) => group.add(...batchHouses(list, 'real landmarks batch', renderer, low ? 140 : 400)) };
 }
