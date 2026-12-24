@@ -4,6 +4,7 @@ import { t } from '../i18n.js';
 import { createRoomUi, ROOM_CSS } from './roomUi.js';
 import { bookPill } from './bookButton.js';
 import { STYLE, STYLE_KEYS, unlocked, UPGRADES, UP_MAX, CLASSES, NAME_MAX, cleanName, CAR_PRICE } from '../vehicle/style.js';
+import { fleetCar } from '../vehicle/fleet.js';
 
 const CSS = `
 .rh { position: fixed; inset: 0; pointer-events: none; z-index: 6; font-family: system-ui, sans-serif; color: #fff; display: none; } .rh.on { display: block; }
@@ -69,9 +70,9 @@ export function createRaceUi(api) {
   // the vehicle: tuk-tuk, monster, sleigh; a locked one gets a button with its price
   let seen = null;   // a vehicle looked at before it is bought
   const carRow = (c) => {
-    const name = (i) => t('garage.car.' + STYLE.car[i][0]); el('h3', null, t('garage.car'), c);
+    const name = (i) => { const f = fleetCar(STYLE.car[i][0]); return f ? f.brand : t('garage.car.' + STYLE.car[i][0]); }; el('h3', null, t('garage.car'), c);
     seg(c, STYLE.car.map((_, i) => [i, `${G.hasCar(i) ? '' : '🔒 '}${name(i)}`]), seen ?? G.style.car, (i) => { if (G.hasCar(i)) { seen = null; G.style = { ...G.style, car: i }; G.save(); api.onStyle(); } else { seen = i; api.look(i); } drawGarage(); });
-    const about = () => { el('div', 'note', t(`garage.car.${STYLE.car[seen ?? G.style.car][0]}.d`), c).style.margin = '6px 0 8px'; }; if (seen == null) { about(); return; }
+    const about = () => { const id = STYLE.car[seen ?? G.style.car][0]; el('div', 'note', t(`garage.car.${fleetCar(id) ? 'fleet' : id}.d`), c).style.margin = '6px 0 8px'; }; if (seen == null) { about(); return; }
     const p = CAR_PRICE[seen], b = btn(el('div', 'btns', null, c), t('garage.carBuy', { n: name(seen), p: euro(p) }), () => { if (G.buyCar(seen)) { seen = null; api.onStyle(); drawGarage(); } }, true); b.disabled = p > G.wallet; b.parentNode.style.marginTop = '8px';
     el('div', 'note', p > G.wallet ? t('garage.carShort', { v: euro(p - G.wallet) }) : t('garage.carLook'), c).style.margin = '6px 0 8px';
     about();
@@ -170,7 +171,7 @@ export function createRaceUi(api) {
     const b = el('div', 'body', null, panel);
     el('div', 'note', t('garage.earn'), b).style.margin = '2px 0 4px'; carRow(b); if (seen != null) { b.scrollTop = keep; return; }   // paint and parts come after the purchase
     classRow(b, drawGarage, 'h3'); el('h3', null, t('garage.name'), b); nameField(b);
-    const car = STYLE.car[G.style.car][0], fixed = { sleigh: ['roof', 'topper', 'rims'], limo: ['body', 'roof', 'livery', 'topper', 'rims'], blanco: ['body', 'roof', 'livery', 'topper', 'rims'] }[car] || [];
+    const car = STYLE.car[G.style.car][0], fixed = car === 'sleigh' ? ['roof', 'topper', 'rims'] : car === 'limo' || fleetCar(car) ? ['body', 'roof', 'livery', 'topper', 'rims'] : [];
     for (const k of STYLE_KEYS) {
       if (k === 'car' || fixed.includes(k)) continue;   // the sleigh has none of these, the tour tuk-tuk wears its own paint
       el('h3', null, t('garage.' + k), b); const colours = STYLE[k].every((o) => o.length > 1 || o[0] === 'none');

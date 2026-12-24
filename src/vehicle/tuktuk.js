@@ -7,7 +7,8 @@ import { Dashboard } from '../ui/dashboard.js';
 import { TukStyle } from './tukStyle.js';
 import { buildShell, windscreen, finish, rbox, at, WHEEL_R, FRONT_Z } from './bodyShell.js';
 import { LIMO, limoDecals, limoGlass } from './limo.js';
-import { BLANCO, blancoGlass } from './blanco.js';
+import { GT } from './gt.js';
+import { fleetCar } from './fleet.js';
 import { MONSTER } from './otherCars.js';
 import { coarse } from './lod.js';
 import { carName } from './style.js';
@@ -71,10 +72,14 @@ function limb(a, b, r0, r1, sides = 12) {
 
 // The body is the same for everybody: built once, shared corners joined (a phone then shades about a quarter of the vertices), and copied for each
 // tuk-tuk, because the garage paints into the copy.
-const bases = {}, LIFT = { tuk: 0, monster: MONSTER.lift, sleigh: 0.1, limo: 0, blanco: 0 }, ROLL = { tuk: WHEEL_R, monster: MONSTER.r, sleigh: 0.9, limo: LIMO.r, blanco: BLANCO.r };
+const bases = {}, LIFT = { monster: MONSTER.lift, sleigh: 0.1 }, ROLL = { monster: MONSTER.r, sleigh: 0.9, limo: LIMO.r };
+// The models for the rows of fleet.js. A model: r (the wheels), tail (z of the back), seats, plate { y, z, w, h }, dash { y, z, tilt }, shadow [across, along, z],
+// roof [half the width, height, z, z] (its shade: shine.js), parts(list, row), glass(), decals(row, uniforms of shine.js)
+const SHADOW_Y = 0.095;   // m: above the asphalt of the real streets, which is drawn up to 8 cm over the ground the wheels stand on
+const MODELS = { gt: GT }, modelOf = (car) => { const f = fleetCar(car); return f ? MODELS[f.base] : null; }, DASH = { y: 1.134, z: -0.875, tilt: -0.45 };
 function bodyGeometry(car) {
   if (bases[car]) return { ...bases[car], geo: bases[car].geo.clone() };
-  const shell = buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z, car }), sleigh = car === 'sleigh', trousers = sleigh ? 0xb5121f : C.trousers;
+  const M = modelOf(car), own = [], shell = M ? { parts: own, ...M.parts(own, fleetCar(car)) } : buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z, car }), sleigh = car === 'sleigh', trousers = sleigh ? 0xb5121f : C.trousers;
   const P = shell.parts, add = (g, c, o) => P.push(finish(g, c, o)), chrome = { shine: 1 };
   // steering column along the steering axis (the handlebar on top turns: see createHandlebar)
   if (!sleigh) add(cyl(0.025, 0.3, 12), C.chrome, { ...chrome, m: at(0, 0.884, -0.723, BAR_TILT) });
@@ -105,7 +110,7 @@ export function createTukTuk({ version = '', rival = false } = {}) {
   const group = new THREE.Group();
   group.name = 'tuktuk';
   const glass = new THREE.Mesh(windscreen(), glassMaterial()); glass.name = 'tuktuk glass'; glass.renderOrder = 4;
-  const shadow = contactShadow(2.05, 4.5); shadow.position.set(0, 0.035, 0.55);
+  const shadow = contactShadow(2.05, 4.5); shadow.position.set(0, SHADOW_Y, 0.55);
   group.add(body, glass, shadow);
 
   const handlebar = createHandlebar();
@@ -113,8 +118,7 @@ export function createTukTuk({ version = '', rival = false } = {}) {
 
   const dashboard = rival ? null : new Dashboard(version);
   if (dashboard) {
-    dashboard.mesh.position.set(0, 1.134, -0.875);
-    dashboard.mesh.rotation.x = -0.45;
+    dashboard.mesh.position.set(0, DASH.y, DASH.z); dashboard.mesh.rotation.x = DASH.tilt;
     group.add(dashboard.mesh);
   }
 
@@ -129,7 +133,7 @@ export function createTukTuk({ version = '', rival = false } = {}) {
   const setPedal = (brake) => { const b = Math.min(1, Math.max(0, brake)); shine.u.uPedal.value = PEDAL_MAX * b; shine.u.uBrake.value = b; };
   // the wheels: metres rolled since the last frame (backwards < 0), the front one follows the handlebar; or the gallop of the reindeer. dt: s
   const roll = (dist, dt = 1 / 60) => {
-    const u = shine.u, sl = car === 'sleigh', turn = dist / ROLL[car]; u.uSpin.value = (u.uSpin.value - (sl ? Math.max(-0.35, Math.min(0.35, turn)) : turn)) % (Math.PI * 2); u.uPulse.value.multiplyScalar(Math.exp(-dt * 7));
+    const u = shine.u, sl = car === 'sleigh', turn = dist / wheel; u.uSpin.value = (u.uSpin.value - (sl ? Math.max(-0.35, Math.min(0.35, turn)) : turn)) % (Math.PI * 2); u.uPulse.value.multiplyScalar(Math.exp(-dt * 7));
     if (sl) { u.uGait.value += (Math.min(0.75, Math.abs(dist) / Math.max(dt, 1e-3) * 0.08) - u.uGait.value) * (1 - Math.exp(-dt * 5)); api.lift = LIFT.sleigh + Math.sin(u.uSpin.value) * 0.05 * u.uGait.value; }
     shine.u.uSteer.value = THREE.MathUtils.clamp(handlebar.steer.rotation.y, -0.5, 0.5);
   };
@@ -139,21 +143,22 @@ export function createTukTuk({ version = '', rival = false } = {}) {
 
   // another vehicle on the same seats: a new body; what stands on the group (driver, passengers, camera) goes up with `lift` (main.js, rivals.js)
   // a rival far away: the coarse body, no handlebar (rivals.js)
-  let decals = null, far = null, isFar = false;
+  let decals = null, far = null, isFar = false, wheel = WHEEL_R, model = null;
   const setFar = (on) => {
     if (on === isFar) return; isFar = on; if (on && !far) { const b = bases[car]; far = (b.far || (b.far = coarse(b.geo))).clone(); look.copyPaint(far); }
     body.geometry = on ? far : geo; handlebar.pivot.visible = !on;
   };
   const dispose = () => { geo.dispose(); if (far) far.dispose(); };
   const setCar = (next) => {
-    if (next === car) return; car = next; const s = bodyGeometry(car); dispose(); far = null; isFar = false; handlebar.pivot.visible = true; geo = body.geometry = s.geo; look.setBody(geo, car, LIFT[car]);
-    shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0;
+    if (next === car) return; car = next; model = modelOf(car); wheel = model ? model.r : ROLL[car] || WHEEL_R; const lift = LIFT[car] || 0, S = model ? model.shadow : [car === 'monster' ? 1.35 : 1, car === 'sleigh' ? 1.3 : 1, car === 'sleigh' ? -0.2 : 0.55], D = (model && model.dash) || DASH; const s = bodyGeometry(car); dispose(); far = null; isFar = false; handlebar.pivot.visible = true; geo = body.geometry = s.geo; look.setBody(geo, car, lift, model);
+    shine.u.uHubF.value = s.hubFront; shine.u.uHubR.value = s.hubRear; shine.u.uSpin.value = shine.u.uGait.value = 0; shine.u.uRoof.value.fromArray((model && model.roof) || [0, 0, 0, 0]);
     if (decals) { decals.removeFromParent(); decals.geometry.dispose(); decals.material.dispose(); decals = null; }
-    if (car === 'limo') group.add(decals = limoDecals());
-    glass.geometry.dispose(); glass.geometry = car === 'limo' ? limoGlass() : car === 'blanco' ? blancoGlass() : windscreen(); glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.y = 0.035 - LIFT[car]; shadow.scale.set(car === 'monster' ? 1.35 : 1, 1, car === 'sleigh' ? 1.3 : car === 'blanco' ? 0.88 : 1); shadow.position.z = car === 'sleigh' ? -0.2 : car === 'blanco' ? 0.32 : 0.55;
-    api.lift = LIFT[car]; api.car = car; group.userData.lift = LIFT[car];
+    if (car === 'limo') group.add(decals = limoDecals()); else if (model) group.add(decals = model.decals(fleetCar(car), shine.u));
+    glass.geometry.dispose(); glass.geometry = car === 'limo' ? limoGlass() : model ? model.glass() : windscreen(); glass.visible = car !== 'sleigh'; handlebar.show(car !== 'sleigh'); shadow.position.set(0, SHADOW_Y - lift, S[2]); shadow.scale.set(S[0], 1, S[1]);
+    if (dashboard) { dashboard.mesh.position.set(0, D.y, D.z); dashboard.mesh.rotation.x = D.tilt; }
+    api.lift = lift; api.car = car; group.userData.lift = lift;
   };
-  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), get seats() { return car === 'blanco' ? BLANCO.seats : SEATS; }, setStyle: (style, name, locked = false) => { setCar(carName(style)); look.set(style, name, locked); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
+  const api = { group, dashboard, seat, handlebar, setPedal, roll, setFar, dispose, lift: 0, car, pulse: (color, k = 1) => shine.u.uPulse.value.set(color).multiplyScalar(k), get seats() { return model ? model.seats : SEATS; }, setStyle: (style, name, locked = false) => { setCar(carName(style)); look.set(style, name, locked); if (far) look.copyPaint(far); }, get triangles() { return body.geometry.index.count / 3; } };
   return api;
 }
 

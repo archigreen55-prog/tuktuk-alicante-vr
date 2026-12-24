@@ -134,7 +134,7 @@ export class Tourists {
   setSeats(seats) { if (seats === this.seats) return; for (const f of this.figs) { f.seat = seats[Math.max(0, this.seats.indexOf(f.seat))]; if (f.state === 'seated') this.sit(f); } this.seats = seats; }
 
   standAt(f) {
-    this.world.add(f.root);
+    this.world.add(f.root); f.root.scale.setScalar(1);
     f.root.position.set(f.stand[0], this.groundY(f.stand[0], f.stand[1]), f.stand[1]);
     f.root.rotation.set(0, Math.atan2(-this.facing[0], -this.facing[1]), 0);
     f.state = 'stand';
@@ -188,7 +188,7 @@ export class Tourists {
   // all of it in the frame of the tuk-tuk, so that the player sees it at any speed: a somersault over the side, a sprint beside the tuk-tuk, a leap back in
   jump(f) { f.state = 'leap'; f.t = 0; f.side = f.seat.x < 0 ? -1 : 1; this.events.push('jump'); }
   away(f, dt) {
-    const p = f.root.position, b = f.bones, side = f.side, seatY = f.seat.y - 0.95 * f.s + 0.03, h = this.vehicle.rotation.y, c = Math.cos(h), n = Math.sin(h);
+    const p = f.root.position, b = f.bones, side = f.side, seatY = this.settle(f), h = this.vehicle.rotation.y, c = Math.cos(h), n = Math.sin(h);
     const floor = (x, z) => this.groundY(this.vehicle.position.x + x * c + z * n, this.vehicle.position.z - x * n + z * c) - this.vehicle.position.y;
     const wave = () => { b[B.lArm].rotation.x = -2.7 + Math.sin(f.t * 19) * 0.45; b[B.rArm].rotation.x = -2.7 - Math.sin(f.t * 19) * 0.45; };
     const X = side * 2.3, far = f.seat.z + 0.6;
@@ -250,7 +250,7 @@ export class Tourists {
     for (const f of this.figs) {
       const d = this.doorLocal(f);
       const door = this.vehicle.localToWorld(this.tmpV.set(d.x, 0, d.z)).clone();
-      this.world.add(f.root);
+      this.world.add(f.root); f.root.scale.setScalar(1);
       f.root.position.set(door.x, this.groundY(door.x, door.z), door.z);
       const dx = goal[0] - door.x, dz = goal[1] - door.z, L = Math.hypot(dx, dz) || 1;
       const walk = Math.min(8, L);
@@ -266,9 +266,12 @@ export class Tourists {
   sideOf(p) { return this.vehicle.worldToLocal(this.tmpV.set(p[0], 0, p[1])).x < 0 ? -1 : 1; }
   doorLocal(f) { return { x: (this.side || 1) * 1.05, z: f.seat.z }; }
 
+  // the height of the root on the seat; under a low roof (seat.top) a tall one makes himself smaller
+  settle(f) { const k = f.seat.top ? Math.min(1, (f.seat.top - f.seat.y - 0.03) / (0.92 * f.s)) : 1; f.root.scale.setScalar(k); return f.seat.y - 0.95 * f.s * k + 0.03; }
+
   sit(f) {
     this.vehicle.add(f.root);
-    f.root.position.set(f.seat.x, f.seat.y - 0.95 * f.s + 0.03, f.seat.z);
+    f.root.position.set(f.seat.x, this.settle(f), f.seat.z);
     f.root.rotation.set(0, 0, 0);
     f.state = 'seated';
     pose(f, 'sit', 0);
@@ -296,7 +299,7 @@ export class Tourists {
         this.animateSeated(f, dt, this.figs.indexOf(f));
       } else if (f.state === 'hop') {
         const k = Math.min(1, f.t / HOP_TIME), d = this.doorLocal(f);
-        const y = f.seat.y - 0.95 * f.s + 0.03, y0 = -(this.vehicle.userData.lift || 0);
+        const y = this.settle(f), y0 = -(this.vehicle.userData.lift || 0);
         f.root.position.set(d.x + (f.seat.x - d.x) * k, y0 + (y - y0) * k + Math.sin(k * Math.PI) * 0.25, d.z + (f.seat.z - d.z) * k);
         f.root.rotation.set(0, (1 - k) * (this.side || 1) * Math.PI / 2, 0);
         pose(f, k < 0.5 ? 'walk' : 'sit', 0);

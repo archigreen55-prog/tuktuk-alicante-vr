@@ -62,6 +62,7 @@ import { t, pick, field, getLang } from './i18n.js';
 import { startCount, count, Pace } from './count.js';
 import { shareUrl } from './config.js';
 import { garage, tuned, offroad, CLASSES, cleanClass, cleanStyle, STYLE } from './vehicle/style.js';
+import { fleetCar } from './vehicle/fleet.js';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.js';
 import { Race, RaceLine, RACE, GRID } from './game/race.js';
 import { LiveRoom } from './game/live.js';
@@ -1705,7 +1706,7 @@ let titleAngle = 0, titleLive = false;   // s since the title opened; whether it
 // Where the tuk-tuk stands: for the title on the mosaic of the Explanada, facing the sea end of it, where the loading screen has drawn the avenue (src/ui/poster.js); for the
 // garage in the Rambla, where the camera has room to go round it
 const TITLE_SPOT = { x: 452.33, z: 179.2, heading: -1.0976 }, GARAGE_SPOT = realLook ? { x: 235.6, z: 143.5, heading: 0.41 } : { x: 467.7, z: 190.6, heading: 2.04 };
-const LAMP = 1.3, LAMP_UP = { monster: 0.8, sleigh: null, blanco: null };   // m: from the middle of the tuk-tuk to its headlamp; the vehicles that have it higher, or none in the middle
+const LAMP = 1.3, LAMP_UP = { monster: 0.8, sleigh: null };   // m: from the middle of the tuk-tuk to its headlamp; the vehicles that have it higher, or none in the middle (nor have those of fleet.js)
 function titleSpot() { const S = raceUi.garageOpen ? GARAGE_SPOT : TITLE_SPOT; phys.teleport(S.x, S.z, S.heading); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; }
 // The camera stands before the tuk-tuk and keeps its headlamp at the point of the screen where the logo had it (title.stand()): not by turning, which would move the avenue,
 // but by shifting the lens. After the first look it sways slowly round the lamp.
@@ -1715,7 +1716,7 @@ function titleView() {
   camera.position.set(lx + Math.sin(a) * D, gy + eye, lz + Math.cos(a) * D); camera.rotation.set(0, a, 0);
   const f = S.m * VIEW.d, up = S.y - (eye - VIEW.lamp) * f / D, w = 2 * Math.max(S.x, S.w - S.x), h = 2 * Math.max(up, S.h - up);   // px: the focal length, the height of the horizon, the picture of which the screen is a part
   camera.fov = 2 * Math.atan(h / 2 / f) * 180 / Math.PI; camera.setViewOffset(w, h, w / 2 - S.x, h / 2 - up, S.w, S.h);
-  title.lamp = tuk.car in LAMP_UP ? LAMP_UP[tuk.car] : 0;
+  title.lamp = fleetCar(tuk.car) ? null : tuk.car in LAMP_UP ? LAMP_UP[tuk.car] : 0;
 }
 function straightLens(fov) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); else if (Math.abs(camera.fov - fov) < 0.05) return; camera.aspect = innerWidth / innerHeight; camera.fov = fov; camera.updateProjectionMatrix(); }
 // an interrupted free ride (src/game/resume.js): the title offers to go on from the same place
