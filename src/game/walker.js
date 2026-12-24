@@ -40,29 +40,43 @@ export class HeightGrid {
   at(x, z) { const i = Math.floor((x - this.x0) / this.cell), j = Math.floor((z - this.z0) / this.cell); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -Infinity : this.h[j * this.nx + i]; }
 }
 
+// takes away what is thinner than half a metre (aerials, ropes, railings): the lowest of the neighbours, then the highest of those
+export function open3(h, n) {
+  const t = new Float32Array(h.length), pass = (a, b, d, f) => { for (let i = 0; i < a.length; i++) { const k = d === 1 ? i % n : (i / n) | 0; b[i] = f(a[i], k > 0 ? a[i - d] : a[i], k < n - 1 ? a[i + d] : a[i]); } };
+  pass(h, t, 1, Math.min); pass(t, h, n, Math.min); pass(h, t, 1, Math.max); pass(t, h, n, Math.max); return h;
+}
+
 // decks: HeightGrids of anything else he can walk up: steps, ramps
-// roofs: Map building id -> HeightGrid (houses whose drawn roof is not the flat lid of city.json); paving: a HeightGrid of raised pavements
+// skin: what is drawn there, seen from above, { at(x, z) } (roofMap.js): the true roofs of the houses, towers, terraces; without it a house has the flat lid of city.json
+// paving: a HeightGrid of raised pavements
 export class FootWorld {
-  constructor({ city, groundY, bounds, cars = [], roofs = new Map(), paving = null, decks = [] }) {
-    this.groundY = groundY; this.bounds = bounds; this.paving = paving; this.decks = decks;
+  constructor({ city, groundY, bounds, cars = [], skin = null, drawn = new Set(), paving = null, decks = [] }) {
+    this.skin = skin; this.groundY = groundY; this.bounds = bounds; this.paving = paving; this.decks = decks;
     this.cells = new Map(); this.q = 0; this.sea = city.sea && city.sea.length ? pairs(city.sea) : null;
     const solid = (ring, top, o = {}) => {
       const xs = ring.map((p) => p[0]), zs = ring.map((p) => p[1]);
-      this.put({ ring, holes: [], top, roof: null, open: false, seen: 0, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), ...o });
+      this.put({ ring, holes: [], top, house: false, open: false, seen: 0, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), ...o });
     };
-    for (const b of city.buildings) solid(pairs(b.p), (b.y || 0) + b.h, { holes: (b.holes || []).map(pairs), roof: roofs.get(b.id) || null });
+    for (const b of city.buildings) solid(pairs(b.p), (b.y || 0) + b.h, { holes: (b.holes || []).map(pairs), house: true, sure: drawn.has(b.id) });
     for (const f of cars) { const ring = pairs(f), n = ring.length; solid(ring, groundY(ring.reduce((a, p) => a + p[0], 0) / n, ring.reduce((a, p) => a + p[1], 0) / n) + 1.45); }
     for (const w of city.walls || []) { const p = pairs(w.p), n = w.closed ? p.length : p.length - 1; for (let i = 0; i < n; i++) { const a = p[i], b = p[(i + 1) % p.length]; solid([a, b], w.top ?? Math.max(groundY(...a), groundY(...b)) + w.h, { open: true }); } }
   }
   put(s) { for (let i = Math.floor((s.x0 - 1) / CELL); i <= Math.floor((s.x1 + 1) / CELL); i++) for (let j = Math.floor((s.z0 - 1) / CELL); j <= Math.floor((s.z1 + 1) / CELL); j++) { const k = i * 4096 + j; let c = this.cells.get(k); if (!c) this.cells.set(k, (c = [])); c.push(s); } }
   near(x, z) { return this.cells.get(Math.floor(x / CELL) * 4096 + Math.floor(z / CELL)) || []; }
   inside(s, x, z) { return !s.open && x >= s.x0 && x <= s.x1 && z >= s.z0 && z <= s.z1 && inRing(s.ring, x, z) && !s.holes.some((h) => inRing(h, x, z)); }
-  topOf(s, x, z) { const g = s.roof ? s.roof.at(x, z) : -Infinity; return g > -Infinity ? g : s.top; }
+  // where nothing of a house is seen it keeps its lid; the redrawn ones (`drawn`) are believed in any case: a bullring is open, a terrace is low
+  topOf(s, x, z) { if (!s.house || !this.skin) return s.top; const h = this.skin.at(x, z), g = this.groundY(x, z); return h > (s.sure ? -1e3 : g + Math.min(1.5, (s.top - g) * 0.5)) ? Math.max(h, g) : s.top; }
+  // stuck in a house whose true roof became known only now: that roof, when it is not far above him
+  lift(x, z, y) { for (const s of this.near(x, z)) if (s.house && this.inside(s, x, z)) { const t = this.topOf(s, x, z); if (t > y + WALK.step && t < y + 7) return t; } return null; }
+  // the height of a house just behind the wall beside him
+  edgeTop(s, x, z, r) { if (!this.skin) return s.top; let t = -Infinity; for (let k = 0; k < 8; k++) { const a = x + Math.sin(k * 0.7854) * r * 1.6, b = z + Math.cos(k * 0.7854) * r * 1.6; if (this.inside(s, a, b)) t = Math.max(t, this.topOf(s, a, b)); } return t; }
+  over(x, z) { return this.near(x, z).some((s) => s.house && this.inside(s, x, z)); }
   overSea(x, z) { return !!this.sea && inRing(this.sea, x, z); }
   // the height of what is under his feet when they are at y
   floor(x, z, y) {
     let f = this.groundY(x, z); const lim = y + WALK.step;
     if (this.paving) { const p = this.paving.at(x, z); if (p > f && p < f + 1) f = p; }
+    if (this.skin) { const p = this.skin.at(x, z); if (p > f && p <= lim) f = p; }
     for (const d of this.decks) { const p = d.at(x, z); if (p > f && p <= lim) f = p; }
     for (const s of this.near(x, z)) if (this.inside(s, x, z)) { const t = this.topOf(s, x, z); if (t > f && t <= lim) f = t; }
     return f;
@@ -82,8 +96,8 @@ export class FootWorld {
   push(x, z, y, r = WALK.r, shore = true) {
     const lim = y + WALK.step;
     for (const s of this.near(x, z)) {
-      if (s.top <= lim || x < s.x0 - r || x > s.x1 + r || z < s.z0 - r || z > s.z1 + r) continue;
-      const inn = this.inside(s, x, z); if (inn && this.topOf(s, x, z) <= lim) continue;   // over the lower part of a stepped roof
+      if (!s.house && s.top <= lim || x < s.x0 - r || x > s.x1 + r || z < s.z0 - r || z > s.z1 + r) continue;
+      const inn = this.inside(s, x, z); if (!inn && s.house && this.edgeTop(s, x, z, r) <= lim) continue; if (inn && this.topOf(s, x, z) <= lim) continue;   // over the lower part of a stepped roof
       let bd = Infinity, bx = 0, bz = 0;
       for (const ring of [s.ring, ...s.holes]) for (let i = 0, n = s.open ? 1 : ring.length; i < n; i++) {
         const [ax, az] = ring[i], [cx, cz] = ring[(i + 1) % ring.length], ex = cx - ax, ez = cz - az, l = ex * ex + ez * ez, t = l > 0 ? Math.max(0, Math.min(1, ((x - ax) * ex + (z - az) * ez) / l)) : 0, px = ax + ex * t, pz = az + ez * t, d = Math.hypot(x - px, z - pz);
@@ -135,11 +149,17 @@ export class Walker {
     else this.thrust = near(this.thrust, 0, 6, dt);
 
     // sideways: out of every wall that is higher than his knees; the shore stops him on foot
-    const ox = this.x, oz = this.z; let [x, z] = W.push(this.x + this.vx * dt, this.z + this.vz * dt, this.y);
+    const ox = this.x, oz = this.z; let tx = ox + this.vx * dt, tz = oz + this.vz * dt; const up = W.lift(ox, oz, this.y); if (up !== null) this.y = up;
+    // a tower or a higher storey on the roof he is on: along it, not off the roof
+    if (W.over(ox, oz)) {
+      const hits = (x, z) => { const l = Math.hypot(x - ox, z - oz); if (l < 1e-6) return false; const k = 1 + WALK.r / l; return W.over(x, z) && W.solid(ox + (x - ox) * k, oz + (z - oz) * k, this.y + WALK.step); };
+      if (hits(tx, tz)) { if (!hits(tx, oz)) tz = oz; else if (!hits(ox, tz)) tx = ox; else { tx = ox; tz = oz; } }
+    }
+    let [x, z] = W.push(tx, tz, this.y);
     if (this.mode === 'walk' && W.overSea(x, z)) { if (!W.overSea(x, oz)) z = oz; else if (!W.overSea(ox, z)) x = ox; else { x = ox; z = oz; } }
     if (W.solid(x, z, this.y + WALK.step)) { x = ox; z = oz; }   // squeezed between two walls
     this.x = x; this.z = z;
-    if (dt > 0) { const rx = (x - ox) / dt, rz = (z - oz) / dt; if (Math.hypot(rx - this.vx, rz - this.vz) > 0.5) { this.vx = rx; this.vz = rz; } }
+    if (dt > 0) { const rx = (x - ox) / dt, rz = (z - oz) / dt; if (Math.hypot(rx - this.vx, rz - this.vz) > 0.5) { const q = Math.min(1, this.speed / (Math.hypot(rx, rz) || 1)); this.vx = rx * q; this.vz = rz * q; } }   // a wall slows him, it does not throw him
 
     // up and down
     const water = W.overSea(x, z), floor = water ? Math.max(W.groundY(x, z), 0) + WALK.seaGap : W.floor(x, z, this.y);

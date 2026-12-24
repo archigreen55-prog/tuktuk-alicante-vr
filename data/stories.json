@@ -1087,7 +1087,7 @@
     "long": [
      "Fast 80 Jahre baute man an dem Rathaus, von 1701 bis 1780. Den ersten Entwurf zeichnete Vicente Soler schon 1699, Hauptarchitekt des Neubaus war Vicente Mingot, und nach dessen Tod vollendete Lorenzo Chápuli das Werk. Die Fassade ist symmetrisch: drei Stockwerke in der Mitte, zwei hohe Türme an den Seiten. Durchgänge unter dem Gebäude führen von der Plaza del Ayuntamiento zur Plaza de la Santísima Faz auf der anderen Seite.",
      "Die größte Besonderheit ist die Cota cero, die „Nullmarke“. An der ersten Stufe der Prunktreppe im Inneren gibt es eine Markierung, von der aus die Höhe über dem Meer für jeden Punkt in Spanien gemessen wurde. Warum Alicante? Das Mittelmeer ist hier ruhig, fast ohne Gezeiten, deshalb lässt sich der Meeresspiegel genau messen. An vielen alten Bahnhöfen Spaniens hängen noch Tafeln mit der Höhe „über dem mittleren Spiegel des Mittelmeers in Alicante“: Gezählt wurde von hier aus.",
-     "Über der Dachbalustrade sieht man die Kuppel des Treppenhauses. Drinnen, neben der Marke, steht eine Skulptur von Salvador Dalí. Zu den Hogueras wird auf dem Platz vor dem Rathaus das wichtigste Feuer der Stadt aufgebaut.",
+     "Über der Dachbalustrade sieht man die Kuppel des Treppenhauses. Drinnen, neben der Marke, steht eine Skulptur von Salvador Dalí. Beim Fest der Hogueras steht auf dem Platz vor dem Rathaus die wichtigste der riesigen Figuren, die am Ende verbrannt werden.",
      "Vom Tuk-Tuk aus sieht man beide Türme und die Balustrade mit der Kuppel gut. Wer auf dem Platz langsam fährt, bekommt ein schönes Foto."
     ],
     "questions": [
@@ -2540,7 +2540,7 @@
      },
      {
       "q": "Was geschah 1938?",
-      "a": "Italienische Flugzeuge, Verbündete Francos, bombardierten den Markt am Morgen, als er voller Menschen war. Hunderte starben."
+      "a": "Italienische Flugzeuge, die für Franco kämpften, bombardierten den Markt am Morgen, als er voller Menschen war. Hunderte starben."
      }
     ]
    },
@@ -2645,7 +2645,7 @@
      "Es el corazón de las Hogueras: en junio, cada día a las dos de la tarde, aquí retumba la mascletà, una ensordecedora «sinfonía» de pólvora."
     ],
     "long": [
-     "La fuente es obra del escultor Daniel Bañuls Martínez. En 1929 ganó un concurso con un proyecto llamado «Levante» (la costa este de España); la fuente se construyó en 1930 y se inauguró el 11 de mayo de 1931. La columna central tiene bajorrelieves de estilo «oriental» y figuras femeninas. Alrededor hay cuatro esculturas de caballos, cada una con dos niños: uno cabalga y el otro está entre las patas. Dicen que los «luceros» son los cuatro astros errantes del cielo nocturno que inspiraron al autor. Por los caballos, durante un tiempo la plaza se llamó incluso «plaza de los Caballos».",
+     "La fuente es obra del escultor Daniel Bañuls Martínez. En 1929 ganó un concurso con un proyecto llamado «Levante»; la fuente se construyó en 1930 y se inauguró el 11 de mayo de 1931. La columna central tiene bajorrelieves de estilo «oriental» y figuras femeninas. Alrededor hay cuatro esculturas de caballos, cada una con dos niños: uno cabalga y el otro está entre las patas. Dicen que los «luceros» son los cuatro astros errantes del cielo nocturno que inspiraron al autor. Por los caballos, durante un tiempo la plaza se llamó incluso «plaza de los Caballos».",
      "El gran momento son las Hogueras de San Juan, del 20 al 24 de junio. Cada día a las 14:00 hay mascletà en Luceros. No son fuegos artificiales en el cielo, sino una serie rítmica de explosiones que hace temblar el suelo y se siente en el pecho. El estruendo es tan fuerte que durante las mascletàs las esculturas de la fuente se cubren con cajas que las protegen de la vibración.",
      "Bajo la plaza está la estación Luceros del TRAM. Desde aquí el centro se abre en todas direcciones, y la avenida Alfonso el Sabio lleva a la Rambla y al casco antiguo.",
      "La fuente es bonita por todos los lados: lo mejor es dar una vuelta entera a la plaza y ver los cuatro caballos."
@@ -2889,6 +2889,34 @@
     "look": "Find the blue dome above the roofs. It can be seen from many streets of the old town.",
     "legend": "Next to the figure of the saint there is a tub with three children. According to the legend a butcher killed them, and Nicholas brought them back to life."
    },
+   "es": {
+    "name": "San Nicolás",
+    "title": "La iglesia del verdadero Papá Noel",
+    "short": [
+     "Esta concatedral está dedicada a san Nicolás de Bari, de quien viene Papá Noel.",
+     "El 6 de diciembre, su día, el santo recorre la ciudad a caballo y se pasa por el mercado navideño."
+    ],
+    "long": [
+     "La iglesia se construyó entre 1616 y 1662 sin apenas adornos: así le gustaba construir a Juan de Herrera, y el arquitecto Agustín Bernardino fue su discípulo. La cúpula se alza casi 45 metros.",
+     "Dentro hay un claustro tranquilo, una capilla de la Comunión muy rica y un órgano nuevo de 2.382 tubos, que sonó por primera vez en 2021."
+    ],
+    "look": "Busca la cúpula azul sobre los tejados. Se ve desde muchas calles del casco antiguo.",
+    "legend": "Junto a la figura del santo hay una cuba con tres niños. Según la leyenda, un carnicero los mató, y Nicolás les devolvió la vida."
+   },
+   "de": {
+    "name": "San Nicolás",
+    "title": "Die Kirche des echten Nikolaus",
+    "short": [
+     "Diese Konkathedrale ist dem heiligen Nikolaus von Bari geweiht, dem Vorbild des Weihnachtsmanns.",
+     "Am 6. Dezember, seinem Tag, reitet der Heilige auf einem Pferd durch die Stadt und schaut auf dem Weihnachtsmarkt vorbei."
+    ],
+    "long": [
+     "Die Kirche wurde zwischen 1616 und 1662 fast ohne Schmuck gebaut: So baute Juan de Herrera am liebsten, und der Architekt Agustín Bernardino war sein Schüler. Die Kuppel ist fast 45 Meter hoch.",
+     "Innen gibt es einen stillen Kreuzgang, eine prächtige Kommunionkapelle und eine neue Orgel mit 2.382 Pfeifen, die 2021 zum ersten Mal erklang."
+    ],
+    "look": "Such die blaue Kuppel über den Dächern. Man sieht sie von vielen Straßen der Altstadt.",
+    "legend": "Neben der Figur des Heiligen steht ein Bottich mit drei Kindern. Der Legende nach tötete sie ein Metzger, und Nikolaus erweckte sie wieder zum Leben."
+   },
    "sources": [
     {
      "title": "Wikipedia: Concatedral de San Nicolás de Bari",
@@ -2937,6 +2965,32 @@
      "The old façade was completely rebuilt in the late nineteen-sixties. High-speed trains have come here since 2013."
     ],
     "look": "A straight avenue runs from the station towards the sea. Drive along it and count how many minutes it takes to see the water."
+   },
+   "es": {
+    "name": "La estación",
+    "title": "La estación donde empezó el verano",
+    "short": [
+     "El 4 de enero de 1858 llegó aquí el primer tren de Madrid.",
+     "Desde entonces los madrileños vienen a Alicante en busca del mar."
+    ],
+    "long": [
+     "En marzo empezó a llevar viajeros, y en mayo la reina Isabel II inauguró la línea con toda solemnidad. Para la capital era el camino más corto al mar.",
+     "La antigua fachada se rehízo por completo a finales de los años sesenta. Desde 2013 llegan aquí trenes de alta velocidad."
+    ],
+    "look": "De la estación sale una avenida recta hacia el mar. Recórrela y cuenta los minutos que tardas en ver el agua."
+   },
+   "de": {
+    "name": "Der Bahnhof",
+    "title": "Der Bahnhof, an dem der Sommer begann",
+    "short": [
+     "Am 4. Januar 1858 kam hier der erste Zug aus Madrid an.",
+     "Seitdem fahren die Leute aus Madrid nach Alicante ans Meer."
+    ],
+    "long": [
+     "Ab März fuhren Reisende mit, und im Mai eröffnete Königin Isabella II. feierlich die Strecke. Für die Hauptstadt war das der kürzeste Weg ans Meer.",
+     "Die alte Fassade wurde Ende der Sechzigerjahre völlig umgebaut. Seit 2013 kommen hier Hochgeschwindigkeitszüge an."
+    ],
+    "look": "Vom Bahnhof führt eine gerade Avenida Richtung Meer. Fahr sie entlang und zähl die Minuten, bis du das Wasser siehst."
    },
    "sources": [
     {
@@ -2987,6 +3041,32 @@
      "In the Civil War a bomb destroyed part of the theatre. Juan Vidal rebuilt it, and in 1941 the curtain went up again."
     ],
     "look": "Count the columns on the façade."
+   },
+   "es": {
+    "name": "Teatro Principal",
+    "title": "El teatro que pagaron los comerciantes",
+    "short": [
+     "Alicante quería un teatro de verdad, como los de las grandes ciudades, y los comerciantes lo pagaron entre todos.",
+     "Se inauguró el 25 de septiembre de 1847 y costó 960.000 reales."
+    ],
+    "long": [
+     "La primera obra fue «Guzmán el Bueno», y en la sala cabían 1.159 personas. El arquitecto Emilio Jover puso en la entrada seis columnas lisas, como en un templo griego.",
+     "En la Guerra Civil una bomba destruyó parte del teatro. Lo reconstruyó Juan Vidal, y en 1941 volvió a levantarse el telón."
+    ],
+    "look": "Cuenta las columnas de la fachada."
+   },
+   "de": {
+    "name": "Teatro Principal",
+    "title": "Das Theater, das die Kaufleute bezahlten",
+    "short": [
+     "Alicante wollte ein richtiges Theater wie die großen Städte, und die Kaufleute legten dafür selbst zusammen.",
+     "Eröffnet wurde es am 25. September 1847, gekostet hat es 960.000 Reales."
+    ],
+    "long": [
+     "Das erste Stück war „Guzmán el Bueno“, und der Saal fasste 1.159 Menschen. Der Architekt Emilio Jover stellte sechs glatte Säulen vor den Eingang, wie bei einem griechischen Tempel.",
+     "Im Bürgerkrieg zerstörte eine Bombe einen Teil des Theaters. Juan Vidal baute es wieder auf, und 1941 hob sich der Vorhang erneut."
+    ],
+    "look": "Zähl die Säulen an der Fassade."
    },
    "sources": [
     {
@@ -3040,6 +3120,30 @@
     ],
     "look": "Go into the garden and walk from the gate to the stairs right along the middle."
    },
+   "es": {
+    "name": "Palacio Provincial",
+    "title": "El palacio de la provincia",
+    "short": [
+     "Desde aquí se gobierna toda la provincia de Alicante, de las playas a los pueblos de montaña.",
+     "Juan Vidal proyectó el palacio en 1928."
+    ],
+    "long": [
+     "A los lados hay dos torres en forma de cubo y, en el centro, una amplia escalera: todo es simétrico, como en un palacio de verdad. En el jardín de la entrada se esconden bancos de azulejos, bustos y una fuente."
+    ],
+    "look": "Entra en el jardín y camina desde la verja hasta la escalera justo por el centro."
+   },
+   "de": {
+    "name": "Provinzpalast",
+    "title": "Der Palast der Provinz",
+    "short": [
+     "Von hier aus wird die ganze Provinz Alicante verwaltet, von den Stränden bis zu den Bergdörfern.",
+     "Juan Vidal entwarf den Palast 1928."
+    ],
+    "long": [
+     "An den Seiten stehen zwei würfelförmige Türme, in der Mitte eine breite Treppe: Alles ist symmetrisch, wie bei einem echten Palast. Im Garten vor dem Eingang verstecken sich Bänke mit Kacheln, Büsten und ein Brunnen."
+    ],
+    "look": "Geh in den Garten und lauf vom Tor bis zur Treppe genau in der Mitte."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: Diputación Provincial de Alicante",
@@ -3088,6 +3192,32 @@
      "A sculpture by Salvador Dalí, “Saint John the Baptist”, stands by the staircase. And under the building next door you can see the walls of the Islamic city, for free."
     ],
     "look": "Find the main entrance between the two pairs of twisted columns. The stairs are right behind it."
+   },
+   "es": {
+    "name": "La cota cero",
+    "title": "El escalón desde el que se miden las montañas",
+    "short": [
+     "Cuando en España dicen «a 600 metros sobre el nivel del mar», se refieren al mar de aquí, al de Alicante.",
+     "En el primer escalón de la escalera principal del Ayuntamiento hay una marca de bronce: está 3,40 metros por encima del agua."
+    ],
+    "long": [
+     "El nivel del mar se midió junto al puerto durante cuatro años, de 1870 a 1874. De ese punto salieron líneas de medición por todo el país, y la primera marca quedó aquí, en el Ayuntamiento.",
+     "Junto a la escalera está la escultura «San Juan Bautista», de Salvador Dalí. Y bajo el edificio vecino se pueden ver gratis los muros de la ciudad islámica."
+    ],
+    "look": "Busca la entrada principal entre los dos pares de columnas retorcidas. La escalera está justo detrás."
+   },
+   "de": {
+    "name": "Die Nullmarke",
+    "title": "Die Stufe, von der aus man die Berge misst",
+    "short": [
+     "Wenn man in Spanien „600 Meter über dem Meer“ sagt, meint man das Meer genau hier in Alicante.",
+     "Auf der ersten Stufe der Haupttreppe im Rathaus sitzt eine Marke aus Bronze: 3,40 Meter über dem Wasser."
+    ],
+    "long": [
+     "Vier Jahre lang, von 1870 bis 1874, maß man am Hafen den Meeresspiegel. Von diesem Punkt gingen die Messlinien durch das ganze Land, und die erste Marke kam hierher, ins Rathaus.",
+     "Neben der Treppe steht die Skulptur „Johannes der Täufer“ von Salvador Dalí. Und unter dem Nachbarhaus kann man kostenlos die Mauern der islamischen Stadt sehen."
+    ],
+    "look": "Such den Haupteingang zwischen den zwei Paaren gedrehter Säulen. Die Treppe liegt gleich dahinter."
    },
    "sources": [
     {
@@ -3141,6 +3271,32 @@
     ],
     "look": "Go down to the lowest step."
    },
+   "es": {
+    "name": "Escaleritas de la Reina",
+    "title": "Las Escaleritas de la Reina",
+    "short": [
+     "Estos escalones bajan directos al mar.",
+     "De 1870 a 1874 se midió aquí dónde empieza el cero de España."
+    ],
+    "long": [
+     "El Mediterráneo casi no tiene mareas, por eso el agua está quieta y es fácil de medir. La altura de las montañas del país se cuenta desde aquí.",
+     "También se viene aquí a recordar a los marineros que no volvieron: se deja una corona de laurel sobre el agua."
+    ],
+    "look": "Baja hasta el último escalón."
+   },
+   "de": {
+    "name": "Treppe der Königin",
+    "title": "Die Treppe der Königin",
+    "short": [
+     "Diese Stufen führen direkt ins Meer.",
+     "Von 1870 bis 1874 maß man hier, wo in Spanien die Null beginnt."
+    ],
+    "long": [
+     "Das Mittelmeer hat fast keine Gezeiten, deshalb steht das Wasser ruhig und lässt sich leicht messen. Von hier aus zählt man die Höhe der Berge im ganzen Land.",
+     "Hierher kommt man auch, um an die Seeleute zu erinnern, die nicht zurückkehrten: Man legt einen Lorbeerkranz direkt aufs Wasser."
+    ],
+    "look": "Geh bis zur untersten Stufe hinunter."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: 150 aniversario de la cota cero",
@@ -3192,7 +3348,7 @@
      "Aquí no entra ningún coche: las calles son tan estrechas y empinadas que solo se va a pie."
     ],
     "long": [
-     "Cada mayo el barrio celebra las Cruces de Mayo. Los vecinos hacen con sus propias manos cruces de flores y las colocan en las calles: en 2026 hubo más de veinte. Por los documentos, la fiesta se conoce desde 1837, y uno de sus juegos consiste en romper un botijo.",
+     "Cada mayo el barrio celebra las Cruces de Mayo. Los vecinos hacen con sus propias manos cruces de flores y las colocan en las calles: en 2026 hubo más de veinte. La fiesta está documentada desde 1837, y uno de sus juegos consiste en romper un botijo.",
      "Arriba está la ermita de Santa Cruz. Se apoya en el torreón de la Ampolla, uno de los pocos restos de la antigua muralla de la ciudad."
     ],
     "look": "Fíjate en las ventanas y los balcones: qué puertas son azules aquí y cuáles no."
@@ -3339,7 +3495,7 @@
     ],
     "long": [
      "Є вертеп зі скла, дерева й глини, а є велика сцена з аліканськими селянами замість пастухів. Музей стоїть у домі дев’ятнадцятого століття, у якому зберегли старий колодязь для дощової води. Вхід безплатний.",
-     "Аліканте взагалі любить вертепи з розмахом. 2020 року Книга рекордів Гіннеса визнала тутешній найбільшим у світі: Йосип заввишки вісімнадцять метрів."
+     "Аліканте взагалі любить вертепи з розмахом. 2020 року Книга рекордів Гіннеса визнала тутешній найбільшим у світі: Йосип разом із посохом має вісімнадцять метрів заввишки."
     ]
    },
    "en": {
@@ -3351,7 +3507,31 @@
     ],
     "long": [
      "There is one made of glass slag, and there is a large scene with the country folk of Alicante. The museum is in a house of the nineteenth century with an old cistern for rainwater. Entrance is free.",
-     "Alicante likes its nativity scenes big. In 2020 Guinness World Records recognised the local one as the largest in the world: its Joseph is eighteen metres tall."
+     "Alicante likes its nativity scenes big. In 2020 Guinness World Records recognised the local one as the largest in the world: its Joseph, staff included, is eighteen metres tall."
+    ]
+   },
+   "es": {
+    "name": "Museo de Belenes",
+    "title": "El Museo de Belenes",
+    "short": [
+     "En esta casa es Navidad todo el año.",
+     "Aquí hay belenes de España, Italia, Perú, Japón, China y hasta de África."
+    ],
+    "long": [
+     "Hay uno hecho de escoria de vidrio y una gran escena con los campesinos de Alicante. El museo ocupa una casa del siglo XIX con un antiguo aljibe para el agua de lluvia. La entrada es gratis.",
+     "A Alicante le gustan los belenes grandes. En 2020 el Guinness World Records reconoció el suyo como el más grande del mundo: su san José, contando la vara, mide 18 metros."
+    ]
+   },
+   "de": {
+    "name": "Krippenmuseum",
+    "title": "Das Krippenmuseum",
+    "short": [
+     "In diesem Haus ist das ganze Jahr Weihnachten.",
+     "Hier sind Krippen aus Spanien, Italien, Peru, Japan, China und sogar aus Afrika versammelt."
+    ],
+    "long": [
+     "Eine ist aus Glasschlacke gemacht, eine große Szene zeigt das Landvolk von Alicante. Das Museum ist in einem Haus aus dem 19. Jahrhundert mit einer alten Zisterne für Regenwasser. Der Eintritt ist frei.",
+     "Alicante mag seine Krippen groß. 2020 erkannte Guinness World Records die hiesige als größte der Welt an: Ihr Josef ist mit seinem Stab 18 Meter hoch."
     ]
    },
    "sources": [
@@ -3396,6 +3576,32 @@
     ],
     "look": "He is best seen from the side, from the beach. Find the nose first.",
     "legend": "A caliph had a daughter, Cántara, and two men asked for her hand. Almanzor brought ships full of spices, and Alí promised to bring water to the city. While he was digging the canal, he and Cántara fell in love, but the caliph chose riches. The lovers perished, the caliph died of grief, and his face turned to stone on the mountain. And the city, they say, was named after the two of them: Alicántara."
+   },
+   "es": {
+    "name": "La Cara del Moro",
+    "title": "La Cara del Moro",
+    "short": [
+     "Mira desde aquí la roca que hay bajo el castillo: la frente, la nariz, la barbilla.",
+     "El gigante de piedra se ve desde la playa del Postiguet, y en la ciudad lo conoce todo el mundo."
+    ],
+    "long": [
+     "El agua y el viento tallaron la roca, y la imaginación hizo el resto."
+    ],
+    "look": "Donde mejor se ve es de perfil, desde la playa. Busca primero la nariz.",
+    "legend": "Un califa tenía una hija, Cántara, y dos hombres pidieron su mano. Almanzor trajo barcos cargados de especias, y Alí prometió traer agua a la ciudad. Mientras cavaba el canal, él y Cántara se enamoraron, pero el califa eligió las riquezas. Los enamorados murieron, el califa murió de pena, y su cara se convirtió en piedra en el monte. Y la ciudad, dicen, recibió el nombre de los dos: Alicántara."
+   },
+   "de": {
+    "name": "Das Maurengesicht",
+    "title": "Das Gesicht des Mauren",
+    "short": [
+     "Schau von hier auf den Felsen unter der Burg: Stirn, Nase, Kinn.",
+     "Den Riesen aus Stein sieht man vom Strand Postiguet, und in der Stadt kennt ihn jeder."
+    ],
+    "long": [
+     "Wasser und Wind haben den Felsen geformt, den Rest hat die Fantasie erledigt."
+    ],
+    "look": "Am besten sieht man ihn von der Seite, vom Strand aus. Such zuerst die Nase.",
+    "legend": "Ein Kalif hatte eine Tochter, Cántara, und zwei Männer hielten um ihre Hand an. Almanzor brachte Schiffe voller Gewürze, und Alí versprach, Wasser in die Stadt zu leiten. Während er den Kanal grub, verliebten er und Cántara sich ineinander, doch der Kalif wählte den Reichtum. Die Liebenden kamen um, der Kalif starb vor Kummer, und sein Gesicht wurde am Berg zu Stein. Und die Stadt, so heißt es, bekam den Namen der beiden: Alicántara."
    },
    "sources": [
     {
@@ -3449,6 +3655,32 @@
      "The castle did not surrender even after the explosion. The garrison left only a month and a half later, in April."
     ],
     "look": "Look down from this terrace: the tunnel was somewhere under these rocks."
+   },
+   "es": {
+    "name": "La mina de 1709",
+    "title": "La explosión bajo el castillo",
+    "short": [
+     "En el invierno de 1709 excavaron un túnel bajo este monte y lo cargaron con casi 70 toneladas de pólvora.",
+     "El general francés le enseñó la mina al comandante enemigo y le propuso rendirse."
+    ],
+    "long": [
+     "El comandante Richards bajó, lo vio todo y volvió con sus soldados. El 4 de marzo el monte tembló: murió Richards y, con él, una veintena de sus hombres.",
+     "El castillo no se rindió ni siquiera después de la explosión. La guarnición no se marchó hasta mes y medio más tarde, en abril."
+    ],
+    "look": "Mira hacia abajo desde esta terraza: el túnel estaba en algún punto bajo estas rocas."
+   },
+   "de": {
+    "name": "Die Mine von 1709",
+    "title": "Die Explosion unter der Burg",
+    "short": [
+     "Im Winter 1709 grub man einen Tunnel unter diesen Berg und füllte ihn mit fast 70 Tonnen Schießpulver.",
+     "Der französische General zeigte die Mine dem feindlichen Kommandanten und forderte ihn auf, sich zu ergeben."
+    ],
+    "long": [
+     "Kommandant Richards stieg hinunter, sah alles und kehrte zu seinen Soldaten zurück. Am 4. März bebte der Berg: Richards kam ums Leben und mit ihm rund zwanzig seiner Männer.",
+     "Selbst nach der Explosion ergab sich die Burg nicht. Die Besatzung zog erst anderthalb Monate später ab, im April."
+    ],
+    "look": "Schau von dieser Terrasse hinunter: Der Tunnel lag irgendwo unter diesen Felsen."
    },
    "sources": [
     {
@@ -3507,6 +3739,32 @@
     ],
     "look": "Walk along the steel sheets: the glints on them change with every step and every cloud."
    },
+   "es": {
+    "name": "El ascensor del castillo",
+    "title": "El ascensor dentro del monte",
+    "short": [
+     "Al castillo se puede subir por dentro del monte: de estas puertas sale un túnel de 205 metros que entra en la roca.",
+     "Al final esperan dos ascensores que suben casi 143 metros, hasta la misma fortaleza."
+    ],
+    "long": [
+     "Los ascensores funcionan desde 1963. Hasta entonces el castillo estaba abandonado, y ese año se abrió a las visitas.",
+     "En el muro de piedra de la entrada cuelgan cinco planchas de acero inoxidable, cada una de dos metros por uno y medio. Es «Luminarias», de Eduardo Lastres, de 2015. El artista dobló el acero en una prensa, en líneas rectas y cruces, para que atrape el sol y las nubes cada vez de otra manera. Fue su homenaje a Eusebio Sempere, treinta años después de su muerte."
+    ],
+    "look": "Camina a lo largo de las planchas de acero: los reflejos cambian con cada paso y con cada nube."
+   },
+   "de": {
+    "name": "Der Burgaufzug",
+    "title": "Der Aufzug im Berg",
+    "short": [
+     "Zur Burg kommt man auch durch den Berg: Hinter diesen Türen führt ein 205 Meter langer Tunnel in den Felsen.",
+     "Am Ende warten zwei Aufzüge, die fast 143 Meter hinauffahren, direkt zur Festung."
+    ],
+    "long": [
+     "Die Aufzüge fahren seit 1963. Bis dahin lag die Burg verlassen da, und in jenem Jahr wurde sie für Besucher geöffnet.",
+     "An der Steinmauer am Eingang hängen fünf Platten aus Edelstahl, jede zwei mal anderthalb Meter groß. Das ist „Luminarias“ von Eduardo Lastres, 2015. Er faltete den Stahl in einer Presse zu geraden Linien und Kreuzen, damit er Sonne und Wolken jedes Mal anders einfängt. Es war seine Hommage an Eusebio Sempere, dreißig Jahre nach dessen Tod."
+    ],
+    "look": "Geh an den Stahlplatten entlang: Die Lichtreflexe ändern sich mit jedem Schritt und jeder Wolke."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: Castillo de Santa Bárbara",
@@ -3552,6 +3810,30 @@
     ],
     "legend": "They say the ghost of Nicolás Peris still walks the castle. He did not give up the keys of the city even when the king of Aragon took the fortress."
    },
+   "es": {
+    "name": "Dibujos del calabozo",
+    "title": "Barcos en las paredes del calabozo",
+    "short": [
+     "En las paredes del castillo se conservan dibujos de hace siglos.",
+     "En las antiguas cocinas, alguien dibujó con carbón los barcos que veía en el puerto."
+    ],
+    "long": [
+     "Y en las celdas, los presos de la Guerra Civil grabaron sus nombres y hasta tableros para jugar a las damas y al tres en raya. A finales de los años ochenta se calcaron con cuidado para conservarlos."
+    ],
+    "legend": "Dicen que el fantasma de Nicolás Peris todavía recorre el castillo. No entregó las llaves de la ciudad ni siquiera cuando el rey de Aragón tomó la fortaleza."
+   },
+   "de": {
+    "name": "Kerkerzeichnungen",
+    "title": "Schiffe an den Kerkerwänden",
+    "short": [
+     "An den Wänden der Burg sind jahrhundertealte Zeichnungen erhalten.",
+     "In den alten Küchen zeichnete jemand mit Kohle die Schiffe, die er im Hafen sah."
+    ],
+    "long": [
+     "Und in den Zellen ritzten Gefangene des Bürgerkriegs ihre Namen ein und sogar Spielfelder für Dame und Tic-Tac-Toe. Ende der Achtzigerjahre wurden sie sorgfältig abgepaust, um sie zu bewahren."
+    ],
+    "legend": "Es heißt, der Geist von Nicolás Peris gehe noch immer in der Burg um. Er gab die Schlüssel der Stadt selbst dann nicht her, als der König von Aragón die Festung einnahm."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: Los graffiti del Castillo de Santa Bárbara",
@@ -3589,7 +3871,7 @@
     "long": [
      "Його комедії були такі живі, що їхні герої заговорили говіркою мадридських кварталів, і вже не розбереш, хто в кого навчився: письменник у вулиці чи вулиця в нього."
     ],
-    "look": "Бронзовий Арнічес сидить у парку Каналехас. Поїдь до нього в гості."
+    "look": "Пам’ятник Арнічесу стоїть у парку Каналехас. Поїдь до нього в гості."
    },
    "en": {
     "name": "The Arniches house",
@@ -3601,7 +3883,31 @@
     "long": [
      "His comedies were so lively that nobody can tell any more who learned from whom: the writer from the street, or the street from him."
     ],
-    "look": "The bust of Arniches is in the Canalejas park. Go and visit him."
+    "look": "The monument to Arniches is in the Canalejas park. Go and visit him."
+   },
+   "es": {
+    "name": "Casa de Arniches",
+    "title": "Aquí nació Arniches",
+    "short": [
+     "En esta fachada hay una placa: el 11 de octubre de 1866 nació aquí Carlos Arniches.",
+     "Se fue a Madrid y la hizo reír durante décadas."
+    ],
+    "long": [
+     "Sus comedias eran tan vivas que ya nadie sabe quién aprendió de quién: el escritor de la calle, o la calle de él."
+    ],
+    "look": "El monumento a Arniches está en el parque de Canalejas. Ve a visitarlo."
+   },
+   "de": {
+    "name": "Das Arniches-Haus",
+    "title": "Hier wurde Arniches geboren",
+    "short": [
+     "An dieser Wand hängt eine Tafel: Am 11. Oktober 1866 wurde hier Carlos Arniches geboren.",
+     "Er ging nach Madrid und brachte die Stadt jahrzehntelang zum Lachen."
+    ],
+    "long": [
+     "Seine Komödien waren so lebendig, dass heute niemand mehr sagen kann, wer von wem gelernt hat: der Schriftsteller von der Straße oder die Straße von ihm."
+    ],
+    "look": "Das Denkmal für Arniches steht im Canalejas-Park. Besuch ihn dort."
    },
    "sources": [
     {
@@ -3646,6 +3952,32 @@
      "It has only two hundred and sixty-four seats: a hundred and seventy downstairs, the rest on the balcony. Since 2013 it has also been home to the Filmoteca, which shows old and art-house films."
     ],
     "look": "Find two more traces of Arniches in the town: his monument and the plaque on the house where he was born."
+   },
+   "es": {
+    "name": "Teatro Arniches",
+    "title": "El segundo teatro de la ciudad",
+    "short": [
+     "Al otro lado de la plaza redonda, en la avenida de Aguilera, hay un teatro pequeño.",
+     "Lleva el nombre de Carlos Arniches, el alicantino que hizo reír a todo Madrid con sus comedias."
+    ],
+    "long": [
+     "El teatro se construyó a finales de los años setenta. Después cerró por obras: levantaron el escenario, añadieron un segundo piso a la sala, y en 2004 volvió a abrir.",
+     "Solo tiene 264 butacas: 170 abajo y las demás en el balcón. Desde 2013 es también la casa de la Filmoteca, que pone cine antiguo y de autor."
+    ],
+    "look": "Busca en la ciudad otras dos huellas de Arniches: su monumento y la placa en la casa donde nació."
+   },
+   "de": {
+    "name": "Teatro Arniches",
+    "title": "Das zweite Theater der Stadt",
+    "short": [
+     "Jenseits des runden Platzes, an der Avenida de Aguilera, steht ein kleines Theater.",
+     "Es ist nach Carlos Arniches benannt, dem Mann aus Alicante, über dessen Komödien ganz Madrid lachte."
+    ],
+    "long": [
+     "Gebaut wurde das Theater Ende der Siebzigerjahre. Dann schloss es wegen Umbaus: Die Bühne wurde angehoben, der Saal bekam ein zweites Geschoss, und 2004 öffnete es wieder.",
+     "Es hat nur 264 Plätze: 170 unten, die übrigen auf dem Balkon. Seit 2013 ist hier auch die Filmoteca zu Hause, die alte Filme und Autorenkino zeigt."
+    ],
+    "look": "Such in der Stadt zwei weitere Spuren von Arniches: sein Denkmal und die Tafel an seinem Geburtshaus."
    },
    "sources": [
     {
@@ -3699,6 +4031,32 @@
      "By the first plan the hotel was to be no taller than the old customs house: only two floors above the ground floor. The builder explained that nobody can dig basements in filled ground, and he was allowed to go higher."
     ],
     "look": "Look at the main entrance: this is where the real tuk-tuk tour begins."
+   },
+   "es": {
+    "name": "Hotel Meliá",
+    "title": "El hotel que está donde estaba el mar",
+    "short": [
+     "El suelo de este hotel se ganó directamente al mar.",
+     "Abrió el 2 de marzo de 1973 y desde entonces está entre la playa y el puerto, como un barco amarrado."
+    ],
+    "long": [
+     "Al principio tenía 355 habitaciones; hoy tiene 545. Al comienzo casi todos los huéspedes eran españoles; ahora la mayoría viene de otros países. Aquí se ha alojado la selección española de fútbol, y también los actores que rodaban en los estudios de Alicante.",
+     "En el primer proyecto, el hotel no podía ser más alto que la antigua aduana: solo dos plantas sobre la baja. El constructor explicó que en un terreno de relleno no se pueden excavar sótanos, y le dejaron construir más alto."
+    ],
+    "look": "Fíjate en la entrada principal: aquí empieza el tour en tuk-tuk de verdad."
+   },
+   "de": {
+    "name": "Hotel Meliá",
+    "title": "Das Hotel, wo früher das Meer war",
+    "short": [
+     "Der Boden unter diesem Hotel wurde direkt ins Meer geschüttet.",
+     "Es öffnete am 2. März 1973 und liegt seitdem zwischen Strand und Hafen wie ein vertäutes Schiff."
+    ],
+    "long": [
+     "Am Anfang hatte es 355 Zimmer, heute sind es 545. Zuerst waren fast alle Gäste Spanier, heute kommen die meisten aus anderen Ländern. Hier wohnten schon die spanische Fußballnationalmannschaft und die Schauspieler, die in den Studios von Alicante drehten.",
+     "Nach dem ersten Plan sollte das Hotel nicht höher sein als das alte Zollhaus: nur zwei Stockwerke über dem Erdgeschoss. Der Bauherr erklärte, dass man in aufgeschüttetem Boden keine Keller graben kann, und durfte höher bauen."
+    ],
+    "look": "Schau dir den Haupteingang an: Hier beginnt die echte Tuk-Tuk-Tour."
    },
    "sources": [
     {
@@ -3754,6 +4112,32 @@
     ],
     "look": "Try it right now: go to the edge of the square and walk up to the door."
    },
+   "es": {
+    "name": "La Virgen coronada",
+    "title": "La corona que baja",
+    "short": [
+     "Ponte lejos de la puerta, mira a la Virgen que hay sobre la entrada y camina hacia ella.",
+     "La corona de piedra que flota encima irá bajando poco a poco hasta posarse en su cabeza."
+    ],
+    "long": [
+     "Este efecto óptico lo ideó el escultor Juan Bautista Borja en 1728. La corona y la figura están a distinta profundidad, y por eso, para quien se acerca, van al encuentro una de la otra. Un profesor de la universidad de aquí habla de una ilusión óptica de hace tres siglos.",
+     "Borja dejó también una firma: en una puerta lateral hay castillitos o torres tallados. Y desde lo alto de las tres entradas te miran unas máscaras de piedra."
+    ],
+    "look": "Pruébalo ahora mismo: aléjate hasta el borde de la plaza y acércate a la puerta."
+   },
+   "de": {
+    "name": "Die gekrönte Jungfrau",
+    "title": "Die Krone, die herabsinkt",
+    "short": [
+     "Stell dich weit weg von der Tür, schau zur Jungfrau Maria über dem Eingang und geh auf sie zu.",
+     "Die Krone aus Stein, die über ihr schwebt, sinkt langsam herab, bis sie auf ihrem Kopf sitzt."
+    ],
+    "long": [
+     "Diesen optischen Effekt dachte sich der Bildhauer Juan Bautista Borja 1728 aus. Krone und Figur sitzen in unterschiedlicher Tiefe, und so wandern sie beim Näherkommen aufeinander zu. Ein Professor der hiesigen Universität spricht von einer dreihundert Jahre alten optischen Täuschung.",
+     "Borja hinterließ auch eine Unterschrift: Eine Seitentür schmücken kleine Burgen oder Türme. Und über allen drei Eingängen schauen steinerne Masken auf dich herab."
+    ],
+    "look": "Probier es gleich aus: Geh bis an den Rand des Platzes und dann auf die Tür zu."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
@@ -3804,6 +4188,32 @@
      "The two towers look alike only from afar. The right one is from the fourteenth century, and the left one was added in the eighteenth."
     ],
     "look": "Step back into the square and compare the towers. Find the clock on the left one and the little barred window on the right one."
+   },
+   "es": {
+    "name": "El campanario viejo",
+    "title": "La torre con una celda para fugitivos",
+    "short": [
+     "A la derecha de la entrada hay una torre de cinco esquinas y cinco campanas.",
+     "A media altura de la escalera de caracol hay un cuartito donde se escondían quienes pedían asilo a la iglesia."
+    ],
+    "long": [
+     "La iglesia tuvo en su día derecho de asilo: a quien lograba entrar aquí corriendo no se le podía detener. En las paredes del cuarto todavía se ven anotaciones de varios siglos.",
+     "Las dos torres solo se parecen de lejos. La de la derecha es del siglo XIV, y la de la izquierda se añadió en el XVIII."
+    ],
+    "look": "Vuelve a la plaza y compara las torres. Busca el reloj en la izquierda y la ventanita con reja en la derecha."
+   },
+   "de": {
+    "name": "Der alte Glockenturm",
+    "title": "Der Turm mit der Zelle für Flüchtige",
+    "short": [
+     "Rechts vom Eingang steht ein Turm mit fünf Ecken und fünf Glocken.",
+     "Auf halber Höhe der Wendeltreppe liegt eine kleine Kammer, in der sich versteckte, wer die Kirche um Asyl bat."
+    ],
+    "long": [
+     "Die Kirche hatte einst das Asylrecht: Wer es schaffte, hier hineinzulaufen, durfte nicht festgenommen werden. An den Wänden der Kammer sieht man noch Notizen aus mehreren Jahrhunderten.",
+     "Die beiden Türme sehen nur von Weitem gleich aus. Der rechte stammt aus dem 14. Jahrhundert, der linke kam erst im 18. Jahrhundert dazu."
+    ],
+    "look": "Geh zurück auf den Platz und vergleiche die Türme. Such die Uhr am linken und das kleine vergitterte Fenster am rechten."
    },
    "sources": [
     {
@@ -3860,6 +4270,30 @@
     ],
     "look": "Walk round the font and look at the carving on the marble."
    },
+   "es": {
+    "name": "La pila de mármol",
+    "title": "La pila bautismal de mármol",
+    "short": [
+     "Esta pila bautismal de mármol se talló en el siglo XVI, en pleno Renacimiento.",
+     "La guía de la ciudad la llama enorme, y no exagera."
+    ],
+    "long": [
+     "Junto a la pila empezaba la vida de todos los que nacían en la parroquia. Aquí bautizaron también a Francesc Castelló, en mayo de 1914, y 87 años después lo declararon beato. Su retrato cuelga muy cerca."
+    ],
+    "look": "Da una vuelta a la pila y fíjate en los relieves del mármol."
+   },
+   "de": {
+    "name": "Das Taufbecken",
+    "title": "Das Taufbecken aus Marmor",
+    "short": [
+     "Dieses Taufbecken aus Marmor wurde im 16. Jahrhundert gehauen, in der Renaissance.",
+     "Der Stadtführer nennt es riesig, und das ist nicht übertrieben."
+    ],
+    "long": [
+     "Am Taufbecken begann das Leben aller, die in dieser Gemeinde zur Welt kamen. Im Mai 1914 wurde hier auch Francesc Castelló getauft, und 87 Jahre später wurde er seliggesprochen. Sein Porträt hängt ganz in der Nähe."
+    ],
+    "look": "Geh um das Becken herum und sieh dir die Reliefs im Marmor an."
+   },
    "sources": [
     {
      "title": "Alicante Turismo: The Santa María Basilica",
@@ -3908,6 +4342,28 @@
     ],
     "long": [
      "All of old Alicante knows this carver: “La Marinera”, the Virgin of the convent of the Blood of Christ a few streets from here, is by a Bautista Vera too."
+    ]
+   },
+   "es": {
+    "name": "Cristo de las Ánimas",
+    "title": "El Cristo de las Ánimas",
+    "short": [
+     "Este crucifijo lo talló Bautista Vera Morelló en 1735.",
+     "Es más antiguo que el altar mayor dorado."
+    ],
+    "long": [
+     "Todo el viejo Alicante conoce a este tallista: «La Marinera», la Virgen del convento de la Sangre de Cristo, a unas calles de aquí, también es de un Bautista Vera."
+    ]
+   },
+   "de": {
+    "name": "Christus der Seelen",
+    "title": "Der Christus der Seelen",
+    "short": [
+     "Dieses Kruzifix schnitzte Bautista Vera Morelló im Jahr 1735.",
+     "Es ist älter als der goldene Hochaltar."
+    ],
+    "long": [
+     "Das ganze alte Alicante kennt diesen Schnitzer: Auch „La Marinera“, die Madonna im Kloster Sangre de Cristo ein paar Straßen weiter, stammt von einem Bautista Vera."
     ]
    },
    "sources": [
@@ -3961,6 +4417,30 @@
      "Mariona did marry later and had children. In 2001 pope John Paul the Second declared Francesc blessed."
     ]
    },
+   "es": {
+    "name": "Francesc Castelló",
+    "title": "El joven que escribió tres cartas",
+    "short": [
+     "Francesc Castelló nació en Alicante en 1914, y doce días después lo bautizaron en esta iglesia.",
+     "Se hizo químico y tenía novia, Mariona."
+    ],
+    "long": [
+     "En septiembre de 1936 lo condenaron en Lleida por decir que era católico. Antes de que lo fusilaran, Francesc, de 22 años, escribió tres cartas: a sus hermanas y a su tía, a su novia y a un amigo, el sacerdote Román Galán. A Mariona le pidió que no llorara y que se casara si podía.",
+     "Mariona se casó más tarde y tuvo hijos. En 2001 el papa Juan Pablo II declaró beato a Francesc."
+    ]
+   },
+   "de": {
+    "name": "Francesc Castelló",
+    "title": "Der junge Mann, der drei Briefe schrieb",
+    "short": [
+     "Francesc Castelló wurde 1914 in Alicante geboren und zwölf Tage später in dieser Kirche getauft.",
+     "Er wurde Chemiker und hatte eine Verlobte, Mariona."
+    ],
+    "long": [
+     "Im September 1936 wurde er in Lleida verurteilt, weil er sagte, dass er katholisch sei. Vor seiner Erschießung schrieb der 22-jährige Francesc drei Briefe: an seine Schwestern und seine Tante, an seine Verlobte und an einen Freund, den Priester Román Galán. Mariona bat er, nicht zu weinen und zu heiraten, wenn sie könne.",
+     "Mariona heiratete später und bekam Kinder. Im Jahr 2001 wurde Francesc von Papst Johannes Paul II. seliggesprochen."
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia: Francesc de Paula Castelló Aleu",
@@ -4011,6 +4491,28 @@
      "Alicante celebrates Holy Week right in the streets: dozens of people carry large wooden sculptures on their shoulders, step by step. For the rest of the year many of them live in this very church."
     ]
    },
+   "es": {
+    "name": "Virgen de la Paz",
+    "title": "La Virgen de la Paz",
+    "short": [
+     "La talló Juan Ferrándiz Guitaví en 1861.",
+     "En Semana Santa la imagen deja su capilla y sale a la ciudad."
+    ],
+    "long": [
+     "Alicante celebra la Semana Santa en plena calle: decenas de personas llevan a hombros grandes esculturas de madera, paso a paso. El resto del año, muchas de ellas viven en esta misma iglesia."
+    ]
+   },
+   "de": {
+    "name": "Madonna des Friedens",
+    "title": "Unsere Liebe Frau des Friedens",
+    "short": [
+     "Geschnitzt hat sie Juan Ferrándiz Guitaví im Jahr 1861.",
+     "In der Karwoche verlässt die Figur ihre Kapelle und zieht durch die Stadt."
+    ],
+    "long": [
+     "Alicante feiert die Karwoche mitten auf der Straße: Dutzende Menschen tragen große Holzskulpturen auf den Schultern, Schritt für Schritt. Den Rest des Jahres stehen viele davon hier in dieser Kirche."
+    ]
+   },
    "sources": [
     {
      "title": "Semana Santa de Alicante 2017, programa del Ayuntamiento",
@@ -4058,6 +4560,32 @@
     ],
     "look": "Count how many turns one column makes.",
     "legend": "Why is every José in Spain also a Pepe? They say that monks wrote two letters P next to the name of Joseph, Latin for “putative father”. Linguists do not quite believe it, but everybody loves the story."
+   },
+   "es": {
+    "name": "San José",
+    "title": "La capilla de san José",
+    "short": [
+     "José lleva en brazos al Niño Jesús, entre columnas doradas y retorcidas.",
+     "El 19 de marzo, día de san José, España celebra el Día del Padre."
+    ],
+    "long": [
+     "A los maestros del barroco les encantaban las columnas retorcidas: con las espirales, el retablo parece moverse. Se llaman salomónicas, por la leyenda del templo del rey Salomón. Columnas así, pero de piedra, flanquean la puerta del Ayuntamiento de Alicante."
+    ],
+    "look": "Cuenta cuántas vueltas da una columna.",
+    "legend": "¿Por qué en España todo José es también Pepe? Dicen que los monjes escribían dos letras P junto al nombre de José, por el latín «pater putativus», padre putativo. Los lingüistas no se lo creen del todo, pero a todo el mundo le encanta la historia."
+   },
+   "de": {
+    "name": "Der heilige Josef",
+    "title": "Die Kapelle des heiligen Josef",
+    "short": [
+     "Josef hält den kleinen Jesus im Arm, zwischen goldenen, gedrehten Säulen.",
+     "Am 19. März, dem Josefstag, feiert Spanien den Vatertag."
+    ],
+    "long": [
+     "Die Meister des Barock liebten gedrehte Säulen: Durch die Spiralen scheint sich der Altar zu bewegen. Man nennt sie salomonisch, nach der Legende vom Tempel des Königs Salomo. Solche Säulen, nur aus Stein, stehen am Eingang des Rathauses von Alicante."
+    ],
+    "look": "Zähl, wie viele Windungen eine Säule hat.",
+    "legend": "Warum ist in Spanien jeder José auch ein Pepe? Man erzählt, dass Mönche neben Josefs Namen zwei P schrieben, für das lateinische „pater putativus“, vermeintlicher Vater. Sprachforscher glauben das nicht so recht, aber alle lieben die Geschichte."
    },
    "sources": [
     {
@@ -4109,6 +4637,30 @@
     ],
     "look": "Golden scrolls spread round the figure. Find the crown on her head."
    },
+   "es": {
+    "name": "Virgen del Carmen",
+    "title": "La Virgen del Carmen",
+    "short": [
+     "Protege a los marineros y a los pescadores.",
+     "En 1944 la coronaron junto al mar, en la plaza del Mar."
+    ],
+    "long": [
+     "Su hermandad cuenta que fue la primera Virgen del Carmen coronada en Alicante. Cuando se cumplieron 75 años, en octubre de 2019, la procesión volvió a cruzar la ciudad hasta la misma plaza, y en las Escaleritas de la Reina se dejó una corona de laurel en memoria de los que se perdieron en el mar."
+    ],
+    "look": "Alrededor de la imagen se abren volutas doradas. Busca la corona en su cabeza."
+   },
+   "de": {
+    "name": "Madonna vom Karmel",
+    "title": "Unsere Liebe Frau vom Berge Karmel",
+    "short": [
+     "Sie beschützt Seeleute und Fischer.",
+     "Im Jahr 1944 wurde sie direkt am Meer gekrönt, auf der Plaza del Mar."
+    ],
+    "long": [
+     "Ihre Bruderschaft sagt, sie sei die erste Madonna vom Karmel gewesen, die in Alicante gekrönt wurde. Nach 75 Jahren, im Oktober 2019, zog die Prozession wieder durch die Stadt zu demselben Platz, und an der Treppe der Königin legte man einen Lorbeerkranz für alle nieder, die auf See geblieben sind."
+    ],
+    "look": "Rund um die Figur breiten sich goldene Voluten aus. Such die Krone auf ihrem Kopf."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: 75 Aniversario de la Coronación de la Virgen del Carmen",
@@ -4156,6 +4708,32 @@
     ],
     "look": "See what each brother is holding. One has a palm branch: that is how martyrs were marked.",
     "legend": "They say that once, in a dream, they gave a man somebody else’s leg, and it took. Artists painted this story hundreds of years before real transplants."
+   },
+   "es": {
+    "name": "Los santos médicos",
+    "title": "Los santos médicos",
+    "short": [
+     "Cosme y Damián eran gemelos y médicos.",
+     "No cobraban por su trabajo, por eso los griegos los llamaban anárgiros, los que no aceptan dinero."
+    ],
+    "long": [
+     "Son los patronos de cirujanos, farmacéuticos y gemelos, y su día es el 26 de septiembre. Detrás de ellos cuelga un cuadro en el que Jesús devuelve la vida a Lázaro."
+    ],
+    "look": "Mira qué lleva cada hermano en la mano. Uno tiene una palma: así se señalaba a los mártires.",
+    "legend": "Cuentan que una vez, en sueños, le pusieron a un hombre la pierna de otro, y prendió. Los artistas pintaron esta historia cientos de años antes de los trasplantes de verdad."
+   },
+   "de": {
+    "name": "Die heiligen Ärzte",
+    "title": "Die heiligen Ärzte",
+    "short": [
+     "Kosmas und Damian waren Zwillinge und Ärzte.",
+     "Sie nahmen kein Geld für ihre Arbeit, deshalb nannten die Griechen sie „die Silberlosen“."
+    ],
+    "long": [
+     "Sie sind die Patrone der Chirurgen, Apotheker und Zwillinge, ihr Tag ist der 26. September. Hinter ihnen hängt ein Bild, auf dem Jesus Lazarus wieder zum Leben erweckt."
+    ],
+    "look": "Sieh nach, was jeder der Brüder in der Hand hält. Einer hat einen Palmzweig: So kennzeichnete man Märtyrer.",
+    "legend": "Man erzählt, dass sie einmal im Traum einem Mann das Bein eines anderen ansetzten, und es wuchs an. Künstler malten diese Geschichte Hunderte Jahre vor den echten Transplantationen."
    },
    "sources": [
     {
@@ -4207,6 +4785,30 @@
      "The organ before it burned in the fire of 1484. The Civil War did not spare the church either: things were burned in it, and then it became an army store. Some sources say the old organ burned then too, others say it survived. We are still finding out."
     ],
     "look": "The organ hangs above the chapel of the holy doctors. Stand opposite, by the right wall: you can see all the pipes from there."
+   },
+   "es": {
+    "name": "El órgano",
+    "title": "El órgano",
+    "short": [
+     "La guía de la ciudad fecha en 1653 este órgano del barroco valenciano.",
+     "Todavía suena en las misas."
+    ],
+    "long": [
+     "El órgano anterior ardió en el incendio de 1484. La Guerra Civil tampoco perdonó a la iglesia: aquí se quemaron objetos, y después fue almacén del ejército. Unas fuentes dicen que el viejo órgano ardió entonces, otras, que se salvó. Todavía lo estamos averiguando."
+    ],
+    "look": "El órgano está sobre la capilla de los santos médicos. Ponte enfrente, junto a la pared derecha: desde allí se ven todos los tubos."
+   },
+   "de": {
+    "name": "Die Orgel",
+    "title": "Die Orgel",
+    "short": [
+     "Der Stadtführer datiert diese Orgel des valencianischen Barock auf das Jahr 1653.",
+     "Sie erklingt noch immer in den Gottesdiensten."
+    ],
+    "long": [
+     "Die Orgel davor verbrannte beim Brand von 1484. Auch der Bürgerkrieg verschonte die Kirche nicht: Hier wurden Dinge verbrannt, danach war sie ein Lager der Armee. Manche Quellen sagen, die alte Orgel sei damals verbrannt, andere, sie habe überlebt. Wir gehen dem noch nach."
+    ],
+    "look": "Die Orgel hängt über der Kapelle der heiligen Ärzte. Stell dich gegenüber an die rechte Wand: Von dort sieht man alle Pfeifen."
    },
    "sources": [
     {
@@ -4260,6 +4862,32 @@
      "In Spanish churches figures like this wear real clothes: a dress, a cloak, lace."
     ],
     "look": "There is a glass case under the figure. Bend down and look inside."
+   },
+   "es": {
+    "name": "Virgen de la Soledad",
+    "title": "La Virgen de la Soledad",
+    "short": [
+     "Se la representa en el día en que su hijo ya ha muerto y la resurrección aún no ha llegado.",
+     "Por eso está sola, con las manos juntas."
+    ],
+    "long": [
+     "La imagen la hizo un maestro desconocido en el siglo XIX, y la tradición de su hermandad viene del XVII. Se recuperó en 1982.",
+     "En las iglesias españolas, imágenes como esta llevan ropa de verdad: vestido, manto, encajes."
+    ],
+    "look": "Bajo la imagen hay una urna de cristal. Agáchate y mira dentro."
+   },
+   "de": {
+    "name": "Madonna der Einsamkeit",
+    "title": "Unsere Liebe Frau der Einsamkeit",
+    "short": [
+     "Sie ist an dem Tag dargestellt, an dem ihr Sohn schon tot und die Auferstehung noch nicht gekommen ist.",
+     "Deshalb steht sie allein, mit gefalteten Händen."
+    ],
+    "long": [
+     "Die Skulptur schuf ein unbekannter Meister im 19. Jahrhundert, die Tradition ihrer Bruderschaft reicht bis ins 17. Jahrhundert zurück. Neu belebt wurde sie 1982.",
+     "In spanischen Kirchen tragen solche Figuren echte Kleidung: Kleid, Umhang, Spitze."
+    ],
+    "look": "Unter der Figur steht ein Glasschrein. Bück dich und schau hinein."
    },
    "sources": [
     {
@@ -4315,6 +4943,34 @@
      "The painter Antonio Villanueva worked on the canvases for the new altar. The bill of August 1756 survives: twenty-five libras for them."
     ],
     "look": "Stand in the aisle in the middle of the nave. From there you see the whole altar at once, from the floor to the vault."
+   },
+   "es": {
+    "name": "El altar mayor",
+    "title": "El altar mayor",
+    "short": [
+     "El altar dorado se hizo en el siglo XVIII, en el lujoso estilo rococó.",
+     "Está dedicado a la Asunción de la Virgen, el nombre que la iglesia recibió ya en 1248."
+    ],
+    "long": [
+     "Antes había aquí un retablo gótico con catorce tablas, atribuido al maestro Rodrigo de Osona. En el centro estaba una Virgen de piedra, que sigue en esta iglesia.",
+     "Las tablas viajaron por el mundo. La Natividad y la Adoración de los Reyes se vendieron en una subasta en Londres en 1923, y hoy están en el Museo del Prado. El Calvario se quedó muy cerca, en el museo del palacio de Gravina.",
+     "El pintor Antonio Villanueva trabajó en los lienzos del altar nuevo. Se conserva la cuenta de agosto de 1756: 25 libras por ellos."
+    ],
+    "look": "Ponte en el pasillo, en medio de la nave. Desde allí se ve todo el altar a la vez, del suelo a la bóveda."
+   },
+   "de": {
+    "name": "Der Hochaltar",
+    "title": "Der Hochaltar",
+    "short": [
+     "Der goldene Altar entstand im 18. Jahrhundert, im üppigen Stil des Rokoko.",
+     "Er ist Mariä Himmelfahrt geweiht, und diesen Namen bekam die Kirche schon 1248."
+    ],
+    "long": [
+     "Vorher stand hier ein gotischer Altar mit vierzehn Tafelbildern, der dem Meister Rodrigo de Osona zugeschrieben wird. In seiner Mitte stand eine Madonna aus Stein, und sie ist noch immer in dieser Kirche.",
+     "Die Bilder reisten durch die Welt. Die Geburt Christi und die Anbetung der Könige wurden 1923 in London versteigert und sind heute im Prado. Die Kreuzigung blieb ganz in der Nähe, im Museum im Palast Gravina.",
+     "Der Maler Antonio Villanueva arbeitete an den Gemälden für den neuen Altar. Die Rechnung vom August 1756 ist erhalten: 25 Libras dafür."
+    ],
+    "look": "Stell dich in den Gang mitten im Kirchenschiff. Von dort siehst du den ganzen Altar auf einmal, vom Boden bis zum Gewölbe."
    },
    "sources": [
     {
@@ -4377,6 +5033,32 @@
     ],
     "look": "Count the ribs that meet above the altar. The wall has five sides there."
    },
+   "es": {
+    "name": "La bóveda",
+    "title": "Una bóveda que se sostiene sola",
+    "short": [
+     "Mira hacia arriba: ninguna columna sostiene este techo.",
+     "Los nervios de piedra llevan el peso a los muros, y las capillas apuntalan los muros."
+    ],
+    "long": [
+     "Por eso las capillas van en fila entre gruesos contrafuertes, y la nave es tan ancha y despejada. Así es el gótico de las ciudades mediterráneas: no tan alto como en el norte, pero espacioso.",
+     "Donde se cruzan los nervios están las claves. Sin ellas, la bóveda se caería."
+    ],
+    "look": "Cuenta los nervios que se juntan sobre el altar. Allí el muro tiene cinco lados."
+   },
+   "de": {
+    "name": "Das Gewölbe",
+    "title": "Ein Gewölbe, das sich selbst hält",
+    "short": [
+     "Schau nach oben: Keine einzige Säule trägt diese Decke.",
+     "Rippen aus Stein leiten das Gewicht in die Mauern, und die Kapellen stützen die Mauern."
+    ],
+    "long": [
+     "Deshalb liegen die Kapellen in einer Reihe zwischen dicken Pfeilern, und das Kirchenschiff ist so breit und leer. Das ist die Gotik der Mittelmeerstädte: nicht so hoch wie im Norden, dafür geräumig.",
+     "Wo sich die Rippen treffen, sitzen Schlusssteine. Ohne sie würde das Gewölbe einstürzen."
+    ],
+    "look": "Zähl die Rippen, die sich über dem Altar treffen. Dort hat die Wand fünf Seiten."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Historia de la basílica de Santa María",
@@ -4431,6 +5113,34 @@
     "look": "Find both angels at the top and the sandal at the bottom. It is easy to miss.",
     "legend": "They say a merchant stole the icon from Crete, and his six-year-old daughter saw in a dream which church in Rome it should hang in."
    },
+   "es": {
+    "name": "El icono de la sandalia",
+    "title": "El icono de la sandalia que se cae",
+    "short": [
+     "Fíjate en los pies del Niño: una sandalia se ha soltado y cuelga de la correa.",
+     "El pequeño Jesús vio a dos ángeles con una lanza y una cruz, se asustó y corrió hacia su madre."
+    ],
+    "long": [
+     "Es la Virgen del Perpetuo Socorro, uno de los iconos más conocidos del mundo. El original antiguo se pintó en Creta, y desde 1866 está en Roma. Las letras griegas junto a las cabezas significan «Madre de Dios» y «Jesucristo».",
+     "El retablo dorado que lo rodea es neogótico: torrecillas y arcos puntiagudos, como una catedral diminuta."
+    ],
+    "look": "Busca los dos ángeles arriba y la sandalia abajo. Es fácil no verla.",
+    "legend": "Dicen que un mercader robó el icono en Creta, y que su hija de seis años vio en sueños en qué iglesia de Roma tenía que estar."
+   },
+   "de": {
+    "name": "Ikone mit der Sandale",
+    "title": "Die Ikone mit der rutschenden Sandale",
+    "short": [
+     "Schau auf die Füße des Kindes: Eine Sandale hat sich gelöst und hängt am Riemen.",
+     "Der kleine Jesus sah zwei Engel mit einer Lanze und einem Kreuz, erschrak und flüchtete zu seiner Mutter."
+    ],
+    "long": [
+     "Das ist Unsere Liebe Frau von der immerwährenden Hilfe, eine der bekanntesten Ikonen der Welt. Das alte Original wurde auf Kreta gemalt, seit 1866 ist es in Rom. Die griechischen Buchstaben neben den Köpfen bedeuten „Mutter Gottes“ und „Jesus Christus“.",
+     "Der goldene Altar ringsum ist neugotisch: spitze Türmchen und Bögen wie bei einer winzigen Kathedrale."
+    ],
+    "look": "Such die beiden Engel oben und die Sandale unten. Man übersieht sie leicht.",
+    "legend": "Man erzählt, ein Kaufmann habe die Ikone auf Kreta gestohlen, und seine sechsjährige Tochter habe im Traum gesehen, in welcher Kirche Roms sie hängen soll."
+   },
    "sources": [
     {
      "title": "Wikipedia: Our Lady of Perpetual Help",
@@ -4477,6 +5187,28 @@
     ],
     "long": [
      "Her main shrine is in Zaragoza. The story goes that the Virgin appeared there to the apostle James on the bank of the Ebro, standing on a pillar of jasper. Since then Pilar has also been a very common name for women."
+    ]
+   },
+   "es": {
+    "name": "Virgen del Pilar",
+    "title": "La Virgen del Pilar",
+    "short": [
+     "La pequeña Virgen del Pilar está sobre una columna: de ahí le viene el nombre.",
+     "Su día, el 12 de octubre, es también la fiesta nacional de España."
+    ],
+    "long": [
+     "Su santuario principal está en Zaragoza. Cuentan que allí, a orillas del Ebro, la Virgen se apareció al apóstol Santiago sobre un pilar de jaspe. Desde entonces, Pilar es también un nombre de mujer muy común."
+    ]
+   },
+   "de": {
+    "name": "Virgen del Pilar",
+    "title": "Die Madonna auf der Säule",
+    "short": [
+     "Die kleine Virgen del Pilar steht auf einer Säule: Pilar heißt auf Spanisch einfach Pfeiler.",
+     "Ihr Tag, der 12. Oktober, ist auch der Nationalfeiertag Spaniens."
+    ],
+    "long": [
+     "Ihr wichtigstes Heiligtum ist in Saragossa. Dort soll Maria am Ufer des Ebro dem Apostel Jakobus erschienen sein, auf einem Pfeiler aus Jaspis. Seitdem ist Pilar auch ein sehr verbreiteter Frauenname."
     ]
    },
    "sources": [
@@ -4535,6 +5267,34 @@
     "look": "Find the flames above the church in the painting, and the people who are watching them.",
     "legend": "The chronicler Viravens wrote that the round marks of three hosts stayed on the bottom of the chest."
    },
+   "es": {
+    "name": "El cuadro del incendio",
+    "title": "El cuadro del incendio",
+    "short": [
+     "El 31 de agosto de 1484 esta iglesia ardió.",
+     "Los soldados y los cañones de los barcos del puerto dieron la alarma, pero el altar, el coro y el órgano se quemaron."
+    ],
+    "long": [
+     "Al día siguiente, un sacerdote encontró entre las cenizas una arqueta con hostias consagradas. Estaba intacta. La ciudad lo llamó milagro, y en 1602 se instituyó una fiesta en su recuerdo.",
+     "El cuadro de aquella noche es de Antonio Villanueva. Le pagaron 70 libras por él y otras 20 por el marco."
+    ],
+    "look": "Busca en el cuadro las llamas sobre la iglesia y a la gente que las mira.",
+    "legend": "El cronista Viravens escribió que en el fondo de la arqueta quedaron las marcas redondas de tres hostias."
+   },
+   "de": {
+    "name": "Das Bild vom Brand",
+    "title": "Das Bild vom Brand",
+    "short": [
+     "Am 31. August 1484 stand diese Kirche in Flammen.",
+     "Soldaten und die Kanonen der Schiffe im Hafen schlugen Alarm, doch Altar, Chor und Orgel verbrannten."
+    ],
+    "long": [
+     "Am nächsten Tag fand ein Priester in der Asche ein Kästchen mit geweihten Hostien. Es war unversehrt. Die Stadt nannte das ein Wunder, und 1602 führte man zur Erinnerung ein Fest ein.",
+     "Das Bild jener Nacht malte Antonio Villanueva. Er bekam dafür 70 Libras und weitere 20 für den Rahmen."
+    ],
+    "look": "Such auf dem Bild die Flammen über der Kirche und die Menschen, die ihnen zusehen.",
+    "legend": "Der Chronist Viravens schrieb, am Boden des Kästchens seien die runden Abdrücke von drei Hostien geblieben."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Misterios de la Basílica de Santa María",
@@ -4588,6 +5348,32 @@
     ],
     "look": "Compare the ceiling here and in the nave: there the ribs meet in a star, and here there are only even squares."
    },
+   "es": {
+    "name": "La Inmaculada",
+    "title": "La capilla de la Inmaculada",
+    "short": [
+     "Tras esta puerta hay otra época: una capilla de finales del siglo XVI, del Renacimiento.",
+     "Su techo está hecho de cuadros de piedra, como una enorme tableta de chocolate."
+    ],
+    "long": [
+     "La imagen de la Virgen la talló en el siglo XVIII José Esteve Bonet, de Valencia. Sufrió daños en la Guerra Civil.",
+     "En el suelo hay una losa de mármol de la familia Scorcia, la dueña de la capilla."
+    ],
+    "look": "Compara el techo de aquí con el de la nave: allí los nervios se juntan en una estrella, y aquí solo hay cuadros iguales."
+   },
+   "de": {
+    "name": "Die Unbefleckte",
+    "title": "Die Kapelle der Unbefleckten Empfängnis",
+    "short": [
+     "Hinter dieser Tür beginnt eine andere Zeit: eine Kapelle aus dem späten 16. Jahrhundert, aus der Renaissance.",
+     "Ihre Decke besteht aus steinernen Quadraten, wie eine riesige Tafel Schokolade."
+    ],
+    "long": [
+     "Die Marienfigur schnitzte José Esteve Bonet aus Valencia im 18. Jahrhundert. Im Bürgerkrieg wurde sie beschädigt.",
+     "Im Boden liegt eine Marmorplatte der Familie Scorcia, der die Kapelle gehörte."
+    ],
+    "look": "Vergleiche die Decke hier mit der im Kirchenschiff: Dort treffen sich die Rippen in einem Stern, hier gibt es nur gleichmäßige Quadrate."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: Iglesia de Santa María",
@@ -4637,6 +5423,30 @@
      "Italians were nothing strange for Alicante: the port traded with the whole Mediterranean, and merchants from Genoa settled here with their families. On the coat of arms, under the helmet, a beast stands on its hind legs."
     ],
     "look": "The inscription runs along all four sides of the slab. To finish reading it you have to walk round it."
+   },
+   "es": {
+    "name": "La losa de los Scorcia",
+    "title": "La losa de la familia Scorcia",
+    "short": [
+     "Bajo esta losa de mármol está enterrada la noble familia Scorcia.",
+     "La inscripción en latín menciona a los condes de Lavagna, una ciudad cerca de Génova."
+    ],
+    "long": [
+     "En Alicante los italianos no eran nada raro: el puerto comerciaba con todo el Mediterráneo, y aquí se instalaban con sus familias mercaderes de Génova. En el escudo, bajo el yelmo, hay una fiera levantada sobre las patas traseras."
+    ],
+    "look": "La inscripción recorre los cuatro lados de la losa. Para leerla entera hay que darle la vuelta."
+   },
+   "de": {
+    "name": "Die Scorcia-Platte",
+    "title": "Die Grabplatte der Familie Scorcia",
+    "short": [
+     "Unter dieser Marmorplatte liegt die Adelsfamilie Scorcia begraben.",
+     "Die lateinische Inschrift erwähnt die Grafen von Lavagna, einer Stadt bei Genua."
+    ],
+    "long": [
+     "Italiener waren in Alicante nichts Ungewöhnliches: Der Hafen handelte mit dem ganzen Mittelmeerraum, und Kaufleute aus Genua ließen sich hier mit ihren Familien nieder. Im Wappen steht unter dem Helm ein Tier auf den Hinterbeinen."
+    ],
+    "look": "Die Inschrift läuft an allen vier Seiten der Platte entlang. Wer sie zu Ende lesen will, muss um die Platte herumgehen."
    },
    "sources": [
     {
@@ -4690,6 +5500,32 @@
     ],
     "look": "Find the angel who is holding somebody by the hand."
    },
+   "es": {
+    "name": "Ánimas del purgatorio",
+    "title": "El altar de las ánimas del purgatorio",
+    "short": [
+     "En la parte de abajo del cuadro, la gente está entre las llamas y levanta las manos.",
+     "Es el purgatorio: los ángeles ya están sacando a los primeros."
+    ],
+    "long": [
+     "En los altares así, la madera negra con oro no busca la belleza, sino el recogimiento: aquí se rezaba por los difuntos. Arriba a la derecha se ve a la Virgen, a la que todos se dirigen.",
+     "Delante del cuadro está Jesús, que cae bajo el peso de la cruz. Imágenes como esta salen a la calle en Semana Santa."
+    ],
+    "look": "Busca al ángel que lleva a alguien de la mano."
+   },
+   "de": {
+    "name": "Seelen im Fegefeuer",
+    "title": "Der Altar der Seelen im Fegefeuer",
+    "short": [
+     "Unten auf dem Bild stehen Menschen in den Flammen und strecken die Hände nach oben.",
+     "Das ist das Fegefeuer: Die Engel ziehen schon die Ersten heraus."
+    ],
+    "long": [
+     "Schwarzes Holz mit Gold wählte man bei solchen Altären wegen der Stimmung, nicht wegen der Schönheit: Hier betete man für die Toten. Oben rechts sieht man die Jungfrau Maria, an die sich alle wenden.",
+     "Vor dem Bild steht Jesus, der unter dem Kreuz fällt. Solche Figuren trägt man in der Karwoche durch die Straßen."
+    ],
+    "look": "Such den Engel, der jemanden an der Hand hält."
+   },
    "sources": [
     {
      "title": "Wikimedia Commons: Basílica de Santa Maria d’Alacant",
@@ -4742,6 +5578,30 @@
      "He stands in the Communion chapel, under a dome."
     ]
    },
+   "es": {
+    "name": "Cristo del Mar",
+    "title": "El Cristo del Mar",
+    "short": [
+     "Esta imagen tiene el nombre más marinero de toda la iglesia: Cristo del Mar.",
+     "La talla actual la hizo el maestro sevillano Antonio Castillo Lastrucci en 1942."
+    ],
+    "long": [
+     "La hermandad del Cristo del Mar existe desde 1917, y la tradición es aún más antigua, del siglo XIX. La imagen es de los años posteriores a la Guerra Civil, en la que saquearon la iglesia.",
+     "Está en la capilla de la Comunión, bajo una cúpula."
+    ]
+   },
+   "de": {
+    "name": "Christus des Meeres",
+    "title": "Der Christus des Meeres",
+    "short": [
+     "Kein Name in dieser Kirche klingt so sehr nach See: Cristo del Mar, Christus des Meeres.",
+     "Die heutige Figur schuf der Meister Antonio Castillo Lastrucci aus Sevilla 1942."
+    ],
+    "long": [
+     "Die Bruderschaft des Cristo del Mar gibt es seit 1917, die Tradition ist noch älter, aus dem 19. Jahrhundert. Die Figur stammt aus den Jahren nach dem Bürgerkrieg, in dem die Kirche geplündert wurde.",
+     "Er steht in der Kommunionkapelle, unter einer Kuppel."
+    ]
+   },
    "sources": [
     {
      "title": "Semana Santa de Alicante 2017, programa del Ayuntamiento",
@@ -4779,6 +5639,28 @@
     ],
     "long": [
      "Why lost things? The story goes that a book with Anthony’s own notes disappeared. He prayed, and the thief brought it back himself."
+    ]
+   },
+   "es": {
+    "name": "San Antonio",
+    "title": "San Antonio",
+    "short": [
+     "A él se acude cuando se ha perdido algo: las llaves, la cartera o el amor.",
+     "San Antonio de Padua nació en Lisboa, y su día es el 13 de junio."
+    ],
+    "long": [
+     "¿Por qué las cosas perdidas? Cuentan que a Antonio le desapareció un libro con sus propias notas. Rezó, y el mismo ladrón se lo devolvió."
+    ]
+   },
+   "de": {
+    "name": "Der heilige Antonius",
+    "title": "Der heilige Antonius",
+    "short": [
+     "An ihn wendet man sich, wenn man etwas verloren hat: Schlüssel, Geldbeutel oder die Liebe.",
+     "Antonius von Padua wurde in Lissabon geboren, sein Tag ist der 13. Juni."
+    ],
+    "long": [
+     "Warum gerade verlorene Dinge? Man erzählt, dass ein Buch mit seinen eigenen Notizen verschwand. Antonius betete, und der Dieb brachte es selbst zurück."
     ]
    },
    "sources": [
@@ -4833,6 +5715,32 @@
     "look": "Look at the feet of the saints: both of them are barefoot on the cold tiles.",
     "legend": "They say somebody wanted to poison John the Evangelist with wine from the chalice. He blessed it, the poison came out as a snake, and the saint drank without harm."
    },
+   "es": {
+    "name": "Los dos Juanes",
+    "title": "Los dos Juanes",
+    "short": [
+     "En esta tabla antigua hay dos santos con el mismo nombre.",
+     "A la izquierda está Juan Bautista con un cordero, y a la derecha, Juan Evangelista con un cáliz."
+    ],
+    "long": [
+     "El fondo es de oro, con el dibujo de una tela cara, y el suelo, de azulejos. Así se pintaba a finales del siglo XV, cuando el viejo fondo dorado se encontró con la nueva moda del espacio real."
+    ],
+    "look": "Mira los pies de los santos: los dos van descalzos sobre las baldosas frías.",
+    "legend": "Dicen que alguien quiso envenenar a Juan Evangelista con el vino del cáliz. Él lo bendijo, el veneno salió en forma de serpiente, y el santo bebió sin sufrir daño."
+   },
+   "de": {
+    "name": "Die zwei Johannes",
+    "title": "Die zwei Johannes",
+    "short": [
+     "Auf dieser alten Tafel stehen zwei Heilige mit demselben Namen.",
+     "Links steht Johannes der Täufer mit einem Lamm, rechts Johannes der Evangelist mit einem Kelch."
+    ],
+    "long": [
+     "Der Hintergrund ist golden, mit dem Muster eines teuren Stoffs, und der Boden ist gefliest. So malte man im späten 15. Jahrhundert, als der alte Goldgrund auf die neue Mode des echten Raums traf."
+    ],
+    "look": "Schau auf die Füße der Heiligen: Beide stehen barfuß auf den kalten Fliesen.",
+    "legend": "Man erzählt, jemand habe Johannes den Evangelisten mit dem Wein aus dem Kelch vergiften wollen. Er segnete ihn, das Gift kam als Schlange heraus, und der Heilige trank, ohne Schaden zu nehmen."
+   },
    "sources": [
     {
      "title": "Wikimedia Commons: foto del cuadro",
@@ -4883,6 +5791,30 @@
      "She is carved of sandstone, and nobody knows the name of the master. The paintings that used to surround her now hang in museums in Madrid and Alicante, and she alone has stayed at home."
     ],
     "look": "Look closely at the folds of her clothes: the stone falls softly here, like cloth."
+   },
+   "es": {
+    "name": "La Virgen gótica",
+    "title": "La Virgen gótica",
+    "short": [
+     "Esta Virgen de piedra ha sobrevivido a un incendio, a un bombardeo y a una guerra civil.",
+     "En el siglo XV estaba en el centro del antiguo altar mayor."
+    ],
+    "long": [
+     "Está tallada en arenisca, y nadie conoce el nombre del maestro. Las tablas que la rodeaban cuelgan hoy en museos de Madrid y Alicante, y solo ella se ha quedado en casa."
+    ],
+    "look": "Fíjate bien en los pliegues de su ropa: aquí la piedra cae con suavidad, como una tela."
+   },
+   "de": {
+    "name": "Die gotische Madonna",
+    "title": "Die gotische Madonna",
+    "short": [
+     "Diese Madonna aus Stein hat einen Brand, eine Beschießung und einen Bürgerkrieg überlebt.",
+     "Im 15. Jahrhundert stand sie in der Mitte des alten Hochaltars."
+    ],
+    "long": [
+     "Sie ist aus Sandstein gehauen, und den Namen des Meisters kennt niemand. Die Bilder, die sie einst umgaben, hängen heute in Museen in Madrid und Alicante, nur sie ist zu Hause geblieben."
+    ],
+    "look": "Sieh dir die Falten ihres Gewands genau an: Der Stein fällt hier weich wie Stoff."
    },
    "sources": [
     {
@@ -4937,6 +5869,32 @@
     ],
     "look": "The lions stand at the entrance to the park. Walk on along the avenue: the dogs and the little flute player from the same garden are there."
    },
+   "es": {
+    "name": "Leones de mármol",
+    "title": "Los leones de un jardín privado",
+    "short": [
+     "Estos leones llegaron aquí desde el jardín de una casa.",
+     "Adornaban la finca Buena Vista, cerca de San Juan, y en 1932 la familia Prytz los regaló a la ciudad."
+    ],
+    "long": [
+     "Están tallados en mármol de Carrara, la misma piedra con la que trabajaba Miguel Ángel. Después del regalo, las esculturas esperaron ocho años su sitio: no se colocaron en el parque hasta 1940.",
+     "Con los leones, la ciudad recibió también unos perros de piedra y un niño con una flauta. Todos siguen siendo vecinos en el parque de Canalejas."
+    ],
+    "look": "Los leones están en la entrada del parque. Sigue por el paseo: allí te esperan los perros y el pequeño flautista del mismo jardín."
+   },
+   "de": {
+    "name": "Marmorlöwen",
+    "title": "Löwen aus einem Privatgarten",
+    "short": [
+     "Diese Löwen sind aus einem privaten Garten hierher umgezogen.",
+     "Früher schmückten sie das Landgut Buena Vista bei San Juan, und 1932 schenkte die Familie Prytz sie der Stadt."
+    ],
+    "long": [
+     "Sie sind aus Carrara-Marmor gehauen, dem Stein, mit dem auch Michelangelo arbeitete. Nach der Schenkung warteten die Skulpturen acht Jahre auf ihren Platz: Erst 1940 stellte man sie im Park auf.",
+     "Mit den Löwen bekam die Stadt auch Steinhunde und einen Jungen mit Flöte. Sie alle sind bis heute Nachbarn im Canalejas-Park."
+    ],
+    "look": "Die Löwen stehen am Eingang des Parks. Geh die Allee weiter: Dort warten die Hunde und der kleine Flötenspieler aus demselben Garten."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Los leones de Canalejas",
@@ -4985,6 +5943,32 @@
      "For centuries mastiffs guarded Spanish flocks and estates, so they were a natural choice for the gate of a country house."
     ],
     "look": "Find all the stone dogs in the park. A hint: they stand not far from each other, by the paths."
+   },
+   "es": {
+    "name": "Perros de piedra",
+    "title": "Los perros de piedra",
+    "short": [
+     "Estos mastines de mármol guardaban la finca de la familia Prytz.",
+     "Ahora tienen más trabajo: guardan todo un parque."
+    ],
+    "long": [
+     "Los perros llegaron de la finca Buena Vista con los leones y el niño de la flauta. La familia los regaló a la ciudad en 1932, y ocupan su sitio actual desde 1940.",
+     "Durante siglos, los mastines cuidaron en España de rebaños y fincas, así que eran una elección natural para la puerta de una casa de campo."
+    ],
+    "look": "Busca todos los perros de piedra del parque. Una pista: están cerca unos de otros, junto a los caminos."
+   },
+   "de": {
+    "name": "Steinerne Hunde",
+    "title": "Die steinernen Hunde",
+    "short": [
+     "Diese Mastiffs aus Marmor bewachten früher das Landgut der Familie Prytz.",
+     "Heute haben sie mehr zu tun: Sie bewachen einen ganzen Stadtpark."
+    ],
+    "long": [
+     "Die Hunde kamen zusammen mit den Löwen und dem Jungen mit der Flöte vom Landgut Buena Vista. Die Familie schenkte sie 1932 der Stadt, an ihrem heutigen Platz stehen sie seit 1940.",
+     "Jahrhundertelang bewachten Mastiffs in Spanien Herden und Höfe, sie passten also gut ans Tor eines Landhauses."
+    ],
+    "look": "Finde alle steinernen Hunde im Park. Ein Tipp: Sie stehen nicht weit voneinander, an den Wegen."
    },
    "sources": [
     {
@@ -5035,6 +6019,30 @@
      "The figure was brought from the Buena Vista estate of the Prytz family. In the park the boy got a fountain of his own, so now his music sounds together with the water."
     ],
     "look": "Walk round the fountain: the boy can be seen between the trees from every path."
+   },
+   "es": {
+    "name": "El niño de la flauta",
+    "title": "El niño de la flauta",
+    "short": [
+     "Un pequeño músico toca en medio de una fuente del parque de Canalejas.",
+     "Viene del mismo jardín que los leones y los perros de mármol."
+    ],
+    "long": [
+     "La figura se trajo de la finca Buena Vista, de la familia Prytz. En el parque, el niño recibió su propia fuente, y desde entonces su música suena con el agua."
+    ],
+    "look": "Da una vuelta a la fuente: al niño se le ve entre los árboles desde todos los caminos."
+   },
+   "de": {
+    "name": "Der Flötenspieler",
+    "title": "Der Junge mit der Flöte",
+    "short": [
+     "Mitten in einem Brunnen im Canalejas-Park spielt ein kleiner Musiker.",
+     "Er stammt aus demselben Garten wie die Marmorlöwen und die Hunde."
+    ],
+    "long": [
+     "Die Figur kam vom Landgut Buena Vista der Familie Prytz. Im Park bekam der Junge einen eigenen Brunnen, und seitdem erklingt seine Musik zusammen mit dem Wasser."
+    ],
+    "look": "Geh um den Brunnen herum: Der Junge ist von jedem Weg aus zwischen den Bäumen zu sehen."
    },
    "sources": [
     {
@@ -5090,6 +6098,32 @@
     ],
     "look": "The words “To an illustrious son of Alicante” face his own avenue, but he looks another way: after all the moves the figure and the inscription no longer match."
    },
+   "es": {
+    "name": "Eleuterio Maisonnave",
+    "title": "Eleuterio Maisonnave",
+    "short": [
+     "Este es el primer alcalde de Alicante elegido por los propios vecinos.",
+     "Maisonnave ganó las elecciones en enero de 1869, con solo 28 años."
+    ],
+    "long": [
+     "Después fue ministro de la Primera República. Durante la epidemia de fiebre amarilla de 1870 ayudó a la ciudad, y en 1877 fundó la Caja de Ahorros de Alicante y fue su primer presidente.",
+     "Murió en Madrid en 1890, y ese mismo año el Ayuntamiento decidió dedicarle una estatua. Vicente Bañuls hizo la figura de bronce en 1894: levita abrochada y, encima, un largo gabán. El pedestal lo diseñó el arquitecto José Guardiola Picó. Desde entonces el monumento ha cambiado de sitio varias veces."
+    ],
+    "look": "La inscripción «Al ilustre hijo de Alicante» mira hacia su avenida, pero él mira hacia otro lado: después de tantas mudanzas, la figura y el texto ya no coinciden."
+   },
+   "de": {
+    "name": "Eleuterio Maisonnave",
+    "title": "Eleuterio Maisonnave",
+    "short": [
+     "Das ist der erste Bürgermeister von Alicante, den die Einwohner selbst gewählt haben.",
+     "Maisonnave gewann die Wahl im Januar 1869, mit nur 28 Jahren."
+    ],
+    "long": [
+     "Später war er Minister der Ersten Spanischen Republik. Während der Gelbfieberepidemie von 1870 half er der leidenden Stadt, und 1877 gründete er die Sparkasse von Alicante und wurde ihr erster Präsident.",
+     "Er starb 1890 in Madrid, und noch im selben Jahr beschloss der Stadtrat, ihm ein Denkmal zu setzen. Vicente Bañuls schuf 1894 die Bronzefigur: ein zugeknöpfter Gehrock, darüber ein langer Mantel. Den Sockel entwarf der Architekt José Guardiola Picó. Seitdem ist das Denkmal mehrmals umgezogen."
+    ],
+    "look": "Die Inschrift „Al ilustre hijo de Alicante“ (dem berühmten Sohn Alicantes) zeigt zu seiner Avenida, er selbst schaut woandershin: Nach den vielen Umzügen passen Figur und Inschrift nicht mehr zusammen."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Maisonnave, a la sombra de la cruz",
@@ -5143,6 +6177,32 @@
      "The round basin is older than the girl: it was opened on 16 October 1898, at the feast for the water from Sax. Mayor Ricardo Pascual del Pobil ordered the sculpture in 1916, and in 1921 the architect Juan Vidal added a mosaic of broken tiles around it."
     ],
     "look": "Look at the coloured mosaic of the basin. The restorers brought back its first colours."
+   },
+   "es": {
+    "name": "La Aguadora",
+    "title": "La Aguadora, la joven del cántaro",
+    "short": [
+     "Esta fuente celebra algo muy sencillo: el agua potable.",
+     "En 1898 llegó por fin a Alicante el agua de Sax, y la ciudad quiso festejarlo en piedra."
+    ],
+    "long": [
+     "Una joven con delantal inclina el cántaro y vierte agua sobre Pan, el dios de los bosques y los rebaños. Debajo, tres pequeños faunos con cola de pez echan agua por la boca en una concha. Para la figura posó una vecina del escultor Vicente Bañuls: Susana Llaneras Rico, de 17 años. En 2018 le dedicaron una calle.",
+     "El estanque redondo es más antiguo que la joven: se inauguró el 16 de octubre de 1898, en la fiesta por el agua de Sax. El alcalde Ricardo Pascual del Pobil encargó la escultura en 1916, y en 1921 el arquitecto Juan Vidal añadió alrededor un mosaico de azulejos rotos."
+    ],
+    "look": "Fíjate en el mosaico de colores del estanque. Los restauradores le devolvieron sus primeros tonos."
+   },
+   "de": {
+    "name": "La Aguadora",
+    "title": "La Aguadora, die Wasserträgerin",
+    "short": [
+     "Dieser Brunnen feiert etwas ganz Einfaches: Trinkwasser.",
+     "1898 kam das Wasser aus Sax endlich in Alicante an, und die Stadt wollte das in Stein feiern."
+    ],
+    "long": [
+     "Ein Mädchen mit Schürze neigt seinen Krug und gießt Wasser über Pan, den Gott der Wälder und Herden. Darunter speien drei kleine Faune mit Fischschwänzen Wasser in eine Muschel. Modell stand eine Nachbarin des Bildhauers Vicente Bañuls: die 17-jährige Susana Llaneras Rico. 2018 wurde eine Straße nach ihr benannt.",
+     "Das runde Becken ist älter als das Mädchen: Es wurde am 16. Oktober 1898 eingeweiht, beim Fest für das Wasser aus Sax. Die Skulptur bestellte Bürgermeister Ricardo Pascual del Pobil 1916, und 1921 fügte der Architekt Juan Vidal ringsum ein Mosaik aus Fliesenscherben hinzu."
+    ],
+    "look": "Sieh dir das bunte Mosaik des Beckens an. Die Restauratoren haben ihm seine ersten Farben zurückgegeben."
    },
    "sources": [
     {
@@ -5202,6 +6262,32 @@
     ],
     "look": "Giant fig trees grow behind the bust. The thickest trunk is more than ten metres round."
    },
+   "es": {
+    "name": "Gabriel Miró",
+    "title": "Gabriel Miró",
+    "short": [
+     "Esta plaza lleva el nombre de un escritor que nació a unos pasos de aquí.",
+     "Gabriel Miró vino al mundo en 1879 en el número 20 de la calle Castaños."
+    ],
+    "long": [
+     "Miró escribía despacio y con gran viveza: sobre la luz, los olores y la memoria. Sus novelas más conocidas suceden en Oleza, una ciudad inventada en la que es fácil reconocer la cercana Orihuela.",
+     "Murió en Madrid en 1930, y cinco años después, en mayo de 1935, se inauguró este busto en la plaza."
+    ],
+    "look": "Detrás del busto crecen unos ficus gigantes. El tronco más grueso mide más de diez metros de contorno."
+   },
+   "de": {
+    "name": "Gabriel Miró",
+    "title": "Gabriel Miró",
+    "short": [
+     "Dieser Platz trägt den Namen eines Schriftstellers, der nur ein paar Schritte entfernt geboren wurde.",
+     "Gabriel Miró kam 1879 in der Calle Castaños Nummer 20 zur Welt."
+    ],
+    "long": [
+     "Miró schrieb langsam und sehr anschaulich: über Licht, Gerüche und Erinnerung. Seine bekanntesten Romane spielen in der erfundenen Stadt Oleza, in der man leicht das nahe Orihuela erkennt.",
+     "Er starb 1930 in Madrid, und fünf Jahre später, im Mai 1935, wurde diese Büste auf dem Platz enthüllt."
+    ],
+    "look": "Hinter der Büste wachsen riesige Feigenbäume. Der dickste Stamm misst mehr als zehn Meter im Umfang."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: El barrio de San Francisco",
@@ -5260,6 +6346,32 @@
     ],
     "look": "Next to it, by the steps into the water, the sea level is measured from which the height of every mountain in Spain is counted."
    },
+   "es": {
+    "name": "Ícaro",
+    "title": "Ícaro con una tabla de surf",
+    "short": [
+     "Al final Ícaro lo consiguió, pero ya no necesita alas de cera: ahora tiene una tabla de surf.",
+     "Esa es la broma de la escultora Esperanza d’Ors, y el título completo es «El regreso de Ícaro con su ala de surf»."
+    ],
+    "long": [
+     "La figura, de bronce y aluminio, mide unos cuatro metros. Se colocó en el mismo borde del muelle en 1999 y costó unos ocho millones de pesetas.",
+     "En 2020 hubo que vallar la estatua: en las redes sociales, los adolescentes competían por saltar desde ella al muelle."
+    ],
+    "look": "Al lado, junto a los escalones que bajan al agua, se mide el nivel del mar desde el que se cuenta la altura de las montañas de España."
+   },
+   "de": {
+    "name": "Ikarus",
+    "title": "Ikarus mit dem Surfbrett",
+    "short": [
+     "Ikarus hat es doch noch geschafft, nur braucht er keine Flügel mehr: Jetzt hat er ein Surfbrett.",
+     "Das ist der Scherz der Bildhauerin Esperanza d’Ors, und der volle Titel lautet „Die Rückkehr des Ikarus mit seinem Surfbrett“."
+    ],
+    "long": [
+     "Die Figur aus Bronze und Aluminium ist rund vier Meter hoch. Sie wurde 1999 direkt an die Kante des Kais gestellt und kostete rund acht Millionen Peseten.",
+     "2020 musste man die Statue einzäunen: In den sozialen Netzwerken wetteiferten Jugendliche darum, von ihr auf den Kai zu springen."
+    ],
+    "look": "Gleich daneben, an den Stufen zum Wasser, wird der Meeresspiegel gemessen, von dem aus man die Höhe der Berge Spaniens zählt."
+   },
    "sources": [
     {
      "title": "El Español: Ícaro y Agamenón",
@@ -5313,6 +6425,32 @@
      "She first showed her work only at the end of the seventies, when she was about fifty. More than forty exhibitions of her own followed. And “Awakening” appeared in 2002, the year she turned seventy-six. Her favourite subjects are simple: women, love, expecting a child, solitude."
     ],
     "look": "Stand beside her and look where she is looking: at the sea."
+   },
+   "es": {
+    "name": "«Despertar»",
+    "title": "«Despertar», de Margot González",
+    "short": [
+     "Esta mujer de bronce, de más de dos metros, está de cara al mar como si acabara de abrir los ojos.",
+     "Se llama «Despertar», pero aquí la apodan en broma «la Culona» por sus generosas curvas."
+    ],
+    "long": [
+     "Margot González nunca pensó en ser escultora. Nació en Cartagena en 1926, hija de un oficial, llegó a Alicante de niña y fue a la escuela de artes de la ciudad. El dinero no sobraba, y precisamente por eso se matriculó en escultura.",
+     "No mostró su obra hasta finales de los años setenta, con unos cincuenta años. Después vinieron más de cuarenta exposiciones individuales. «Despertar» apareció en 2002, el año en que cumplió 76. Sus temas preferidos son sencillos: la mujer, el amor, la espera de un hijo, la soledad."
+    ],
+    "look": "Ponte a su lado y mira hacia donde mira ella: al mar."
+   },
+   "de": {
+    "name": "„Erwachen“",
+    "title": "„Erwachen“ von Margot González",
+    "short": [
+     "Diese Frau aus Bronze, über zwei Meter groß, steht zum Meer gewandt, als wäre sie gerade erst aufgewacht.",
+     "Eigentlich heißt sie „Despertar“, auf Deutsch „Erwachen“, doch hier nennt man sie wegen ihrer üppigen Kurven scherzhaft „la Culona“."
+    ],
+    "long": [
+     "Margot González wollte nie Bildhauerin werden. Sie wurde 1926 in Cartagena als Tochter eines Offiziers geboren, kam als Mädchen nach Alicante und besuchte hier die Kunstschule. Das Geld war knapp, und genau deshalb schrieb sie sich für Bildhauerei ein.",
+     "Ihre Arbeiten zeigte sie erst Ende der Siebzigerjahre, mit etwa fünfzig. Danach folgten mehr als vierzig Einzelausstellungen. „Despertar“ entstand 2002, in dem Jahr, in dem sie 76 wurde. Ihre Lieblingsthemen sind einfach: Frauen, Liebe, die Erwartung eines Kindes, Einsamkeit."
+    ],
+    "look": "Stell dich neben sie und schau dorthin, wohin sie schaut: aufs Meer."
    },
    "sources": [
     {
@@ -5374,6 +6512,30 @@
     ],
     "look": "Walk round the statue and count the faces. From each side the Fortune-teller looks different."
    },
+   "es": {
+    "name": "El Adivinador",
+    "title": "El Adivinador, de Juan Ripollés",
+    "short": [
+     "El Adivinador tiene varias caras a la vez, y sobre su cabeza giran números.",
+     "La figura de bronce, de casi ocho metros, es obra del artista Juan Ripollés."
+    ],
+    "long": [
+     "Un banco regaló la estatua a la ciudad en julio de 2010. Pesa unas cuatro toneladas, y aun así un temporal le rompió la parte de arriba en marzo de 2022."
+    ],
+    "look": "Da una vuelta a la estatua y cuenta las caras. Desde cada lado, el Adivinador parece otro."
+   },
+   "de": {
+    "name": "El Adivinador",
+    "title": "El Adivinador, der Wahrsager",
+    "short": [
+     "Der Wahrsager hat mehrere Gesichter zugleich, und über seinem Kopf wirbeln Zahlen.",
+     "Die fast acht Meter hohe Bronzefigur schuf der Künstler Juan Ripollés."
+    ],
+    "long": [
+     "Eine Bank schenkte die Statue im Juli 2010 der Stadt. Sie wiegt etwa vier Tonnen, und doch brach ihr ein Sturm im März 2022 die Spitze ab."
+    ],
+    "look": "Geh um die Statue herum und zähle die Gesichter. Von jeder Seite sieht der Wahrsager anders aus."
+   },
    "sources": [
     {
      "title": "Around Us: El Adivinador",
@@ -5420,6 +6582,30 @@
      "The sculptor Nacho Martín placed his group right by the ring: a rider leads five bulls to where the public is already waiting for them."
     ],
     "look": "Stand in front of the first bull. That is how the people running ahead saw them."
+   },
+   "es": {
+    "name": "Los toros",
+    "title": "El encierro: toros camino de la plaza",
+    "short": [
+     "Cinco toros de bronce y un jinete corren directos a la plaza de toros.",
+     "Así era un encierro: el día en que llevaban los toros a la plaza por las calles."
+    ],
+    "long": [
+     "El escultor Nacho Martín colocó el grupo junto a la misma plaza: un jinete guía a cinco toros hacia donde ya los espera el público."
+    ],
+    "look": "Ponte delante del primer toro. Así los veían quienes corrían por delante."
+   },
+   "de": {
+    "name": "Die Stiere",
+    "title": "Encierro: Stiere auf dem Weg zur Arena",
+    "short": [
+     "Fünf Stiere aus Bronze und ein Reiter stürmen direkt auf die Stierkampfarena zu.",
+     "So sah ein Encierro aus: der Tag, an dem man die Stiere mitten durch die Straßen zur Arena trieb."
+    ],
+    "long": [
+     "Der Bildhauer Nacho Martín stellte seine Gruppe gleich neben die Arena: Ein Reiter führt fünf Stiere dorthin, wo das Publikum schon auf sie wartet."
+    ],
+    "look": "Stell dich vor den ersten Stier. So sahen ihn die Menschen, die vorausliefen."
    },
    "sources": [
     {
@@ -5470,6 +6656,32 @@
      "José Gutiérrez Carbonell made the monument in 1982 of concrete, stone, marble and bronze."
     ],
     "look": "Find the three generations on the monument: a man, a woman and a child."
+   },
+   "es": {
+    "name": "El Foguerer",
+    "title": "Monumento al Foguerer",
+    "short": [
+     "Un foguerer trabaja todo el año en figuras enormes para quemarlas en una sola noche.",
+     "El hombre, la mujer y el niño de este monumento son las generaciones que se pasan la fiesta de las Hogueras."
+    ],
+    "long": [
+     "La gran fiesta de Alicante es en junio, en torno a San Juan. Por toda la ciudad se levantan monumentos satíricos altos como casas, y en la noche del 24 al 25 de junio arden.",
+     "José Gutiérrez Carbonell hizo este monumento en 1982, de hormigón, piedra, mármol y bronce."
+    ],
+    "look": "Busca en el monumento las tres generaciones: el hombre, la mujer y el niño."
+   },
+   "de": {
+    "name": "Der Foguerer",
+    "title": "Denkmal für den Foguerer",
+    "short": [
+     "Ein Foguerer baut das ganze Jahr an riesigen Figuren, nur um sie in einer Nacht zu verbrennen.",
+     "Der Mann, die Frau und das Kind dieses Denkmals stehen für die Generationen, die das Fest der Hogueras weitergeben."
+    ],
+    "long": [
+     "Das größte Fest von Alicante ist im Juni, um den Johannistag. In der ganzen Stadt wachsen satirische Bauten, hoch wie Häuser, und in der Nacht vom 24. auf den 25. Juni gehen sie in Flammen auf.",
+     "José Gutiérrez Carbonell schuf das Denkmal 1982 aus Beton, Stein, Marmor und Bronze."
+    ],
+    "look": "Finde die drei Generationen am Denkmal: den Mann, die Frau und das Kind."
    },
    "sources": [
     {
@@ -5523,6 +6735,32 @@
     ],
     "look": "The pedestal says simply: “Alicante to Campoamor”."
    },
+   "es": {
+    "name": "Ramón de Campoamor",
+    "title": "Ramón de Campoamor, el poeta gobernador",
+    "short": [
+     "El poeta Ramón de Campoamor llegó a gobernador de Alicante con 31 años.",
+     "Ordenó que todos los pueblos de la provincia encalaran sus casas antes del 15 de diciembre."
+    ],
+    "long": [
+     "Fue gobernador, más o menos, de 1848 a 1851. Aquí también se casó: con Guillermina O’Gorman, en la capilla de la finca Abril.",
+     "Este paseo se terminó en su época, y en 1917, cien años después de su nacimiento, recibió su nombre."
+    ],
+    "look": "En el pedestal se lee, sin más: «Alicante a Campoamor»."
+   },
+   "de": {
+    "name": "Ramón de Campoamor",
+    "title": "Ramón de Campoamor, der dichtende Gouverneur",
+    "short": [
+     "Der Dichter Ramón de Campoamor wurde mit 31 Jahren Gouverneur von Alicante.",
+     "Er befahl allen Dörfern der Provinz, ihre Häuser bis zum 15. Dezember weiß zu kalken."
+    ],
+    "long": [
+     "Gouverneur war er etwa von 1848 bis 1851. Hier heiratete der Dichter auch: Guillermina O’Gorman, in der Kapelle des Landguts Abril.",
+     "Diese Promenade wurde zu seiner Zeit fertig, und 1917, hundert Jahre nach seiner Geburt, bekam sie seinen Namen."
+    ],
+    "look": "Auf dem Sockel steht schlicht: „Alicante a Campoamor“, Alicante für Campoamor."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Un joven poeta, gobernador civil de Alicante",
@@ -5569,6 +6807,28 @@
      "Its author, Arcadi Blasco from nearby Mutxamel, began as a potter and came to large sculpture through clay. The monument stands at the top of the Rambla, where thousands of people pass every day."
     ]
    },
+   "es": {
+    "name": "La Constitución",
+    "title": "Monumento a la Constitución",
+    "short": [
+     "Tras casi cuarenta años de dictadura, España aprobó en 1978 una nueva Constitución.",
+     "Con este monumento, los alicantinos le dieron las gracias en 1986."
+    ],
+    "long": [
+     "Su autor, Arcadi Blasco, del vecino Mutxamel, empezó como ceramista y llegó a la gran escultura a través del barro. El monumento está en lo alto de la Rambla, por donde pasan cada día miles de personas."
+    ]
+   },
+   "de": {
+    "name": "Die Verfassung",
+    "title": "Denkmal für die Verfassung",
+    "short": [
+     "Nach fast vierzig Jahren Diktatur gab sich Spanien 1978 eine neue Verfassung.",
+     "Mit diesem Denkmal bedankten sich die Menschen in Alicante 1986 dafür."
+    ],
+    "long": [
+     "Sein Schöpfer Arcadi Blasco aus dem nahen Mutxamel begann als Keramiker und kam über den Ton zur großen Skulptur. Das Denkmal steht am oberen Ende der Rambla, wo jeden Tag Tausende vorbeikommen."
+    ]
+   },
    "sources": [
     {
      "title": "Turisme Mutxamel: Ruta Alicante",
@@ -5593,39 +6853,173 @@
   {
    "id": "angels",
    "group": "statues",
-   "icon": "👮",
+   "icon": "👼",
    "kind": "statue",
+   "year": "2022",
+   "by": "Juan José Quirós Illán",
    "uk": {
-    "name": "Ангели-охоронці",
-    "title": "Ангели-охоронці",
+    "name": "Ангел-охоронець",
+    "title": "Ангел-охоронець поліції",
     "short": [
-     "Ангели-охоронці в Іспанії мають офіційну роботу: вони покровителі національної поліції.",
-     "Їхній день поліцейські святкують другого жовтня."
+     "Бронзовий ангел оберігає дівчинку в святковій сукні: так Аліканте подякувало своїй поліції.",
+     "Ангели-охоронці в Іспанії мають офіційну роботу: вони покровителі національної поліції."
     ],
     "long": [
-     "Пам’ятник стоїть недалеко від пляжу Постіґет. Про дату й автора ми поки не знайшли надійного джерела, тож розповідаємо лише те, що видно."
+     "Сукня в дівчинки не проста: так вбирається bellea, королева свята Хогерас, яке буває в червні.",
+     "Фігуру зробив скульптор Хуан Хосе Кірос Ільян із Картахени, а відкрили її 2 червня 2022 року. Сама поліція набагато старша: її заснував король Фердинанд Сьомий у 1824 році, а перший відділок в Аліканте з’явився 14 липня 1844 року. День своїх ангелів поліцейські святкують 2 жовтня."
     ],
-    "look": "Стань так, щоб за пам’ятником було видно замок: виходить одне з найкращих фото набережної."
+    "look": "Поглянь на руки: ангел підняв одну вгору, другу поклав дівчинці на плече, а вона теж махає. Стань перед пам’ятником: за ним видно замок."
    },
    "en": {
-    "name": "The guardian angels",
-    "title": "Guardian angels",
+    "name": "The guardian angel",
+    "title": "The guardian angel of the police",
     "short": [
-     "Guardian angels have an official job in Spain: they are the patrons of the National Police.",
-     "The police celebrate their day on the second of October."
+     "A bronze angel shelters a girl in a festive dress: this is how Alicante thanked its police.",
+     "Guardian angels have an official job in Spain: they are the patrons of the National Police."
     ],
     "long": [
-     "The monument stands near the Postiguet beach. We have not yet found a reliable source for its date and author, so we only tell what can be seen."
+     "The girl’s dress is a special one: it is what a bellea wears, a queen of the Hogueras, the great festival in June.",
+     "The figure was made by the sculptor Juan José Quirós Illán from Cartagena and unveiled on 2 June 2022. The police force itself is much older: King Ferdinand the Seventh founded it in 1824, and its first station in Alicante opened on 14 July 1844. The police celebrate the day of their angels on 2 October."
     ],
-    "look": "Stand so that the castle is behind the monument: it makes one of the best photos of the seafront."
+    "look": "Look at the hands: the angel raises one and lays the other on the girl’s shoulder, and she is waving too. Stand in front of the monument: the castle is behind it."
+   },
+   "es": {
+    "name": "El ángel custodio",
+    "title": "El ángel custodio de la Policía",
+    "short": [
+     "Un ángel de bronce ampara a una niña vestida de fiesta: así homenajeó Alicante a su Policía.",
+     "Los ángeles custodios tienen en España un trabajo oficial: son los patronos de la Policía Nacional."
+    ],
+    "long": [
+     "El vestido de la niña es especial: es el de una bellea, la reina de las Hogueras, la gran fiesta de junio.",
+     "La figura es obra del escultor cartagenero Juan José Quirós Illán y se inauguró el 2 de junio de 2022. La Policía es mucho más antigua: la creó el rey Fernando VII en 1824, y su primera comisaría en Alicante abrió el 14 de julio de 1844. Los policías celebran el día de sus ángeles el 2 de octubre."
+    ],
+    "look": "Fíjate en las manos: el ángel levanta una y pone la otra en el hombro de la niña, y ella también saluda. Ponte delante del monumento: detrás se ve el castillo."
+   },
+   "de": {
+    "name": "Der Schutzengel",
+    "title": "Der Schutzengel der Polizei",
+    "short": [
+     "Ein Engel aus Bronze beschützt ein Mädchen im Festkleid: So dankte Alicante seiner Polizei.",
+     "Schutzengel haben in Spanien ein offizielles Amt: Sie sind die Patrone der Nationalpolizei."
+    ],
+    "long": [
+     "Das Kleid des Mädchens ist etwas Besonderes: Es ist das Kleid einer Bellea, einer Königin der Hogueras, des großen Festes im Juni.",
+     "Geschaffen hat die Figur der Bildhauer Juan José Quirós Illán aus Cartagena, enthüllt wurde sie am 2. Juni 2022. Die Polizei selbst ist viel älter: König Ferdinand VII. gründete sie 1824, und ihre erste Wache in Alicante öffnete am 14. Juli 1844. Den Tag ihrer Engel feiern die Polizisten am 2. Oktober."
+    ],
+    "look": "Achte auf die Hände: Der Engel hebt die eine und legt die andere auf die Schulter des Mädchens, und auch das Mädchen winkt. Stell dich vor das Denkmal: Dahinter sieht man die Burg."
    },
    "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: Paseo de la Policía Nacional",
+     "url": "https://www.alicante.es/es/noticias/alicante-dedicara-paseo-gran-sur-policia-nacional-motivo-del-bicentenario"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: homenaje a la Policía Nacional",
+     "url": "https://www.alicante.es/es/noticias/alicante-homenajea-policia-nacional-bicentenario-paseo-gran-sur"
+    },
     {
      "title": "OpenStreetMap",
      "url": "https://www.openstreetmap.org/copyright"
     }
    ],
    "reviewed": false
+  },
+  {
+   "id": "reemplazo",
+   "group": "statues",
+   "icon": "🎖️",
+   "kind": "statue",
+   "year": "2001",
+   "by": "Martín de Vidales",
+   "uk": {
+    "name": "Солдат-строковик",
+    "title": "Пам’ятник солдатам строкової служби",
+    "short": [
+     "Троє бронзових хлопців за живоплотом служать у трьох військах: на суходолі, на морі й у повітрі.",
+     "Пам’ятник відкрили в червні 2001 року, а вже в грудні обов’язкової служби в Іспанії не стало."
+    ],
+    "long": [
+     "Іспанською він зветься Monumento al Soldado de Reemplazo, тобто солдатові заміни: щороку нові хлопці ставали на місце тих, хто вже відслужив. Усі називали цю службу коротко, la mili, і в останні роки вона тривала дев’ять місяців.",
+     "Обов’язковою для всіх її зробив у 1912 році уряд Хосе Каналехаса. Його власний пам’ятник стоїть у парку в кінці Еспланади. За солдатами скульптор Мартін де Відалес поставив їхні знаки: орла з мечем для суходолу, вітрило для моря й крила з короною для неба."
+    ],
+    "look": "Знайди серед трьох моряка: на ньому кругла шапочка без козирка. А тоді глянь за них: орел із мечем це знак сухопутного війська, а крила з короною знак військово-повітряних сил."
+   },
+   "en": {
+    "name": "The conscript",
+    "title": "Monument to the conscript soldier",
+    "short": [
+     "Three bronze lads behind the hedge serve in three forces: on land, at sea and in the air.",
+     "The monument was unveiled in June 2001, and that very December compulsory military service in Spain came to an end."
+    ],
+    "long": [
+     "In Spanish it is the Monumento al Soldado de Reemplazo, the soldier of the replacement: every year new lads took the places of those who had served. Everyone called the service simply la mili, and in its last years it took nine months.",
+     "It was the government of José Canalejas that made it compulsory for all, in 1912. His own monument stands in the park at the end of the Explanada. Behind the soldiers the sculptor Martín de Vidales set their signs: an eagle with a sword for the land, a sail for the sea and wings with a crown for the air."
+    ],
+    "look": "Find the sailor among the three: he wears a round cap without a peak. Then look behind them: the eagle with the sword is the emblem of the army, and the wings with a crown are that of the air force."
+   },
+   "es": {
+    "name": "El soldado de reemplazo",
+    "title": "Monumento al Soldado de Reemplazo",
+    "short": [
+     "Tres muchachos de bronce asoman tras el seto y sirven en tres ejércitos: en tierra, en el mar y en el aire.",
+     "El monumento se inauguró en junio de 2001 y ese mismo diciembre quedó suspendido en España el servicio militar obligatorio."
+    ],
+    "long": [
+     "Reemplazo quiere decir sustitución: cada año, nuevos muchachos ocupaban el lugar de los que ya habían cumplido. Todo el mundo llamaba a aquel servicio la mili, y en sus últimos años duraba nueve meses.",
+     "Fue el Gobierno de José Canalejas el que lo hizo obligatorio para todos, en 1912. Su propio monumento está en el parque, al final de la Explanada. Detrás de los soldados, el escultor Martín de Vidales puso sus símbolos: un águila con espada por la tierra, una vela por el mar y unas alas con corona por el aire."
+    ],
+    "look": "Busca al marinero entre los tres: lleva una gorra redonda sin visera. Mira después detrás de ellos: el águila con la espada es el emblema del Ejército de Tierra, y las alas con corona, el del Ejército del Aire."
+   },
+   "de": {
+    "name": "Der Wehrpflichtige",
+    "title": "Denkmal für die Wehrpflichtigen",
+    "short": [
+     "Drei junge Männer aus Bronze stehen hinter der Hecke und dienen zu Lande, zu Wasser und in der Luft.",
+     "Enthüllt wurde das Denkmal im Juni 2001, und noch im Dezember desselben Jahres endete in Spanien die Wehrpflicht."
+    ],
+    "long": [
+     "Auf Spanisch heißt es Monumento al Soldado de Reemplazo, Denkmal für den Soldaten der Ablösung: Jedes Jahr rückten junge Männer für jene nach, die ihren Dienst geleistet hatten. Alle nannten ihn kurz la mili, und in den letzten Jahren dauerte er neun Monate.",
+     "Zur Pflicht für alle machte ihn 1912 die Regierung von José Canalejas. Sein eigenes Denkmal steht im Park am Ende der Explanada. Hinter die Soldaten stellte der Bildhauer Martín de Vidales ihre Zeichen: einen Adler mit Schwert für das Land, ein Segel für das Meer und Flügel mit einer Krone für die Luft."
+    ],
+    "look": "Such unter den dreien den Matrosen: Er trägt eine runde Mütze ohne Schirm. Schau dann hinter sie: Der Adler mit dem Schwert ist das Zeichen des Heeres, die Flügel mit der Krone sind das der Luftwaffe."
+   },
+   "sources": [
+    {
+     "title": "Escultura y Arte: Al Soldado de Reemplazo, Alicante",
+     "url": "https://esculturayarte.com/026638/Al-Soldado-de-Reemplazo-en-Alicante.html"
+    },
+    {
+     "title": "Wikipedia: Monumento al Soldado de Reemplazo",
+     "url": "https://es.wikipedia.org/wiki/Monumento_al_Soldado_de_Reemplazo"
+    },
+    {
+     "title": "BOE: Real Decreto 247/2001, fin del servicio militar",
+     "url": "https://www.boe.es/eli/es/rd/2001/03/09/247"
+    },
+    {
+     "title": "El Debate: 25 años del fin de la mili",
+     "url": "https://www.eldebate.com/espana/defensa/20260322/adios-mili-25-anos-suspension-servicio-militar-espana_398410.html"
+    },
+    {
+     "title": "Wikipedia: Conscription in Spain",
+     "url": "https://en.wikipedia.org/wiki/Conscription_in_Spain"
+    },
+    {
+     "title": "Ejército de Tierra: su emblema",
+     "url": "https://ejercito.defensa.gob.es/en/personal/Escudos/ejercito_de_tierra.html"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/reemplazo.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Puerta_del_Mar,_Alicante_04.jpg"
+    }
+   }
   },
   {
    "id": "varela",
@@ -5658,6 +7052,32 @@
      "The figure, one metre seventy tall, was cast after family photographs: the clothes, the hat and the glasses are just like the artist’s own."
     ],
     "look": "See where his brush is pointing and stand next to him: you will see the Explanada through a painter’s eyes."
+   },
+   "es": {
+    "name": "Emilio Varela",
+    "title": "Emilio Varela",
+    "short": [
+     "Parece que este hombre está a punto de pintar las palmeras de la Explanada.",
+     "Emilio Varela las pintó de verdad muchas veces, y en 2024 el artista volvió, en bronce, a su lugar preferido."
+    ],
+    "long": [
+     "Varela nació muy cerca, en el barrio de San Francisco, en la calle Barón de Finestrat, y estudió en Madrid con el famoso Joaquín Sorolla. Pintó la ciudad, los jardines de los alrededores, bodegones y muchos autorretratos.",
+     "La figura, de 1,70 metros, se fundió a partir de fotos de la familia: la ropa, el sombrero y las gafas son como los del propio artista."
+    ],
+    "look": "Fíjate hacia dónde apunta su pincel y ponte a su lado: verás la Explanada con ojos de pintor."
+   },
+   "de": {
+    "name": "Emilio Varela",
+    "title": "Emilio Varela",
+    "short": [
+     "Es sieht aus, als wollte dieser Mann gleich die Palmen der Explanada malen.",
+     "Emilio Varela hat sie wirklich oft gemalt, und 2024 kehrte der Künstler in Bronze an seinen Lieblingsplatz zurück."
+    ],
+    "long": [
+     "Varela wurde ganz in der Nähe geboren, im Viertel San Francisco, in der Calle Barón de Finestrat, und studierte in Madrid beim berühmten Joaquín Sorolla. Er malte die Stadt, die Gärten ringsum, Stillleben und viele Selbstporträts.",
+     "Die 1,70 Meter große Figur wurde nach Familienfotos gegossen: Kleidung, Hut und Brille sind wie beim Künstler selbst."
+    ],
+    "look": "Schau, wohin sein Pinsel zeigt, und stell dich neben ihn: Dann siehst du die Explanada mit den Augen eines Malers."
    },
    "sources": [
     {
@@ -5712,6 +7132,32 @@
      "The bust was put up only recently, in June 2025."
     ]
    },
+   "es": {
+    "name": "Jorge Juan",
+    "title": "Jorge Juan, marino y espía",
+    "short": [
+     "Este marino midió la Tierra y después fue a Londres como espía.",
+     "Jorge Juan nació en 1713 en Novelda, a media hora en coche de aquí."
+    ],
+    "long": [
+     "Durante nueve años, él y unos científicos franceses midieron la longitud de un grado cerca del ecuador. Así se demostró que la Tierra está achatada por los polos, como había predicho Newton.",
+     "En 1749, con el nombre de Mr Josues, se instaló en Londres, aprendió los secretos de los constructores de barcos ingleses y trajo a España a unos cincuenta artesanos. Su retrato estaba en el mayor billete español, el de 10.000 pesetas.",
+     "El busto se colocó hace poco, en junio de 2025."
+    ]
+   },
+   "de": {
+    "name": "Jorge Juan",
+    "title": "Jorge Juan, Seemann und Spion",
+    "short": [
+     "Dieser Seemann vermaß die Erde und ging dann als Spion nach London.",
+     "Jorge Juan wurde 1713 in Novelda geboren, eine halbe Autostunde von hier."
+    ],
+    "long": [
+     "Neun Jahre lang maßen er und französische Wissenschaftler nahe dem Äquator die Länge eines Breitengrads. Das bewies, dass die Erde an den Polen abgeflacht ist, wie Newton es vorhergesagt hatte.",
+     "1749 ließ er sich als Mr Josues in London nieder, lernte die Geheimnisse der englischen Schiffbauer kennen und holte rund fünfzig Handwerker nach Spanien. Sein Porträt war auf dem größten spanischen Geldschein, dem zu 10.000 Peseten.",
+     "Die Büste steht erst seit Kurzem hier, seit Juni 2025."
+    ]
+   },
    "sources": [
     {
      "title": "Wikipedia: Jorge Juan y Santacilia",
@@ -5743,6 +7189,8 @@
    "group": "statues",
    "icon": "🖋️",
    "kind": "statue",
+   "year": "1974",
+   "by": "Santiago de Santiago",
    "uk": {
     "name": "Рубен Даріо",
     "title": "Поет, який дивиться на море",
@@ -5768,6 +7216,32 @@
      "The bronze bust is by Santiago de Santiago. Nicaragua gave it to the city in July 1974 on one condition: the poet had to look at the sea. Later it was damaged, taken away in 1985 and then found in a warehouse. Restored, Darío came back on 11 November 2009."
     ],
     "look": "His words are carved on the pedestal: “To be Spanish is a mark of nobility”. Next to him you can see a piece of the sixteenth-century city wall."
+   },
+   "es": {
+    "name": "Rubén Darío",
+    "title": "El poeta que mira al mar",
+    "short": [
+     "En 1914 el poeta más famoso de América Latina vivió aquí, en la calle San Fernando, y pidió que lo viera un médico de la ciudad.",
+     "Rubén Darío cambió toda la poesía en español, y no es casualidad que ahora esté junto al mar."
+    ],
+    "long": [
+     "Darío nació en Nicaragua en 1867, y con 21 años publicó «Azul». Con ese libro empezó el modernismo: un estilo nuevo y musical que llegó a España desde América, y no al revés. A Alicante vino ya muy enfermo. Lo que le recetó el doctor Ricardo Ayela sigue siendo un secreto, y dos años después Darío murió.",
+     "El busto de bronce es de Santiago de Santiago. Nicaragua lo regaló a la ciudad en julio de 1974 con una condición: el poeta tenía que mirar al mar. Después lo dañaron, en 1985 lo retiraron y más tarde apareció en un almacén. Restaurado, Darío volvió el 11 de noviembre de 2009."
+    ],
+    "look": "En el pedestal están grabadas sus palabras: «Ser español es timbre de nobleza». Al lado se ve un trozo de la muralla del siglo XVI."
+   },
+   "de": {
+    "name": "Rubén Darío",
+    "title": "Der Dichter, der aufs Meer schaut",
+    "short": [
+     "1914 wohnte der berühmteste Dichter Lateinamerikas hier, in der Calle San Fernando, und bat um einen Arzt aus der Stadt.",
+     "Rubén Darío hat die ganze Dichtung in spanischer Sprache verändert, und dass er heute am Meer steht, ist kein Zufall."
+    ],
+    "long": [
+     "Darío wurde 1867 in Nicaragua geboren, mit 21 veröffentlichte er „Azul“. Mit diesem Buch begann der Modernismo: ein neuer, musikalischer Stil, der aus Amerika nach Spanien kam und nicht umgekehrt. Nach Alicante kam er schon schwer krank. Was ihm Doktor Ricardo Ayela verschrieb, bleibt ein Geheimnis, und zwei Jahre später starb Darío.",
+     "Die Bronzebüste stammt von Santiago de Santiago. Nicaragua schenkte sie der Stadt im Juli 1974 unter einer Bedingung: Der Dichter sollte aufs Meer schauen. Später wurde sie beschädigt, 1985 entfernt und dann in einem Lager wiedergefunden. Restauriert kehrte Darío am 11. November 2009 zurück."
+    ],
+    "look": "In den Sockel sind seine Worte gemeißelt: „Ser español es timbre de nobleza“. Das heißt etwa: Spanier zu sein ist ein Zeichen von Adel. Daneben siehst du ein Stück der Stadtmauer aus dem 16. Jahrhundert."
    },
    "sources": [
     {
@@ -5796,8 +7270,6 @@
     }
    ],
    "reviewed": false,
-   "year": "1974",
-   "by": "Santiago de Santiago",
    "photo": {
     "src": "assets/tour/stories/dario.webp",
     "credit": {
@@ -5840,6 +7312,32 @@
      "On the fifteenth of September Quijano died of cholera. It is said that his last words were: “I know I am going to die, but I die happy”. People raised the money for the pantheon themselves, the architect was Francisco Morell, and it was opened in 1857."
     ],
     "look": "Four sculptures stand around the obelisk: faith, courage, charity and temperance. And there is an artificial grotto in the garden."
+   },
+   "es": {
+    "name": "Panteón de Quijano",
+    "title": "Panteón de Quijano",
+    "short": [
+     "El gobernador Trino González de Quijano pasó menos de un mes en Alicante, y la ciudad lo recuerda desde hace más de siglo y medio.",
+     "Llegó en agosto de 1854, cuando el cólera hacía estragos aquí."
+    ],
+    "long": [
+     "Muchos huyeron: de los 18.000 habitantes, 8.000 dejaron la ciudad. Quijano viajó 36 horas hacia la epidemia. Mandó abrir las tiendas y no subir los precios, hizo gratuitas las medicinas y ordenó cocer día y noche horchata de arroz para enfermos y sanos. Él mismo visitaba a los enfermos y repartía dinero de su bolsillo.",
+     "El 15 de septiembre Quijano murió de cólera. Dicen que sus últimas palabras fueron: «Sé que voy a morir, pero muero contento». El dinero para el panteón lo reunieron los propios vecinos. El arquitecto fue Francisco Morell, y se inauguró en 1857."
+    ],
+    "look": "Alrededor del obelisco hay cuatro esculturas: la fe, el valor, la caridad y la templanza. Y en el jardín hay una gruta artificial."
+   },
+   "de": {
+    "name": "Panteón de Quijano",
+    "title": "Panteón de Quijano, das Grabmal des Gouverneurs",
+    "short": [
+     "Gouverneur Trino González de Quijano war nicht einmal einen Monat in Alicante, und doch erinnert sich die Stadt seit mehr als anderthalb Jahrhunderten an ihn.",
+     "Er kam im August 1854, als hier die Cholera wütete."
+    ],
+    "long": [
+     "Viele flohen: Von 18.000 Einwohnern verließen 8.000 die Stadt. Quijano reiste 36 Stunden, der Epidemie entgegen. Er ließ die Läden öffnen, verbot höhere Preise, machte Arzneien kostenlos und ließ Tag und Nacht Reis-Horchata für Kranke und Gesunde kochen. Er besuchte die Kranken selbst und verteilte Geld aus der eigenen Tasche.",
+     "Am 15. September starb Quijano an der Cholera. Seine letzten Worte sollen gewesen sein: „Ich weiß, dass ich sterbe, aber ich sterbe zufrieden“. Das Geld für das Grabmal sammelten die Einwohner selbst. Architekt war Francisco Morell, und 1857 wurde es eingeweiht."
+    ],
+    "look": "Rund um den Obelisken stehen vier Skulpturen: Glaube, Mut, Nächstenliebe und Mäßigung. Und im Garten gibt es eine künstliche Grotte."
    },
    "sources": [
     {
@@ -5892,6 +7390,32 @@
      "Nobody knows who carved the frogs: even those who study the sculptures of the city have not found the name."
     ],
     "look": "The frog has its nose in the air, as if waiting for rain. In the real garden look for the second one too."
+   },
+   "es": {
+    "name": "La rana de piedra",
+    "title": "Las ranas de un jardín romántico",
+    "short": [
+     "Junto al Panteón de Quijano vive una pareja de ranas de piedra, y esta es una de ellas.",
+     "Adornaban el más pequeño de los dos estanques: los mayores venían a este jardín por el gobernador, y los niños, por las ranas."
+    ],
+    "long": [
+     "Los jardines así gustaban mucho en el siglo XIX: agua, animales de piedra y una gruta artificial. La de aquí es una de las pocas que quedan en la ciudad. Durante años los jardineros guardaron en ella sus herramientas, y en 2011 se restauró.",
+     "Nadie sabe quién talló las ranas: ni siquiera quienes estudian las esculturas de la ciudad han encontrado el nombre."
+    ],
+    "look": "La rana tiene el hocico levantado, como si esperara la lluvia. En el jardín de verdad busca también la segunda."
+   },
+   "de": {
+    "name": "Der steinerne Frosch",
+    "title": "Die Frösche eines romantischen Gartens",
+    "short": [
+     "Am Grabmal von Quijano lebt ein Paar steinerner Frösche, und das hier ist einer davon.",
+     "Sie schmückten den kleineren von zwei Teichen: Die Erwachsenen kamen wegen des Gouverneurs in diesen Garten, die Kinder wegen der Frösche."
+    ],
+    "long": [
+     "Solche Gärten liebte man im 19. Jahrhundert: Wasser, Tiere aus Stein und eine künstliche Höhle. Diese hier ist eine der wenigen, die in der Stadt erhalten sind. Jahrelang bewahrten die Gärtner darin ihr Werkzeug auf, 2011 wurde sie restauriert.",
+     "Niemand weiß, wer die Frösche geschaffen hat: Selbst Kenner der Skulpturen dieser Stadt haben den Namen nicht gefunden."
+    ],
+    "look": "Der Frosch streckt die Schnauze nach oben, als würde er auf Regen warten. Such im echten Garten auch den zweiten."
    },
    "sources": [
     {
@@ -5957,6 +7481,32 @@
     ],
     "look": "The words on the pedestal: “Alicante to its fellow countryman, the great musician Chapí”. The corners of the pedestal look like trunks of palms."
    },
+   "es": {
+    "name": "Ruperto Chapí",
+    "title": "Ruperto Chapí",
+    "short": [
+     "Hijo de un barbero de Villena, con nueve años ya tocaba en la banda del pueblo, y con quince la dirigía.",
+     "Después Ruperto Chapí fue uno de los compositores más conocidos de la zarzuela, la opereta española."
+    ],
+    "long": [
+     "Su zarzuela más famosa, «La Revoltosa», se estrenó en 1897. Chapí fue uno de los fundadores de la sociedad que todavía protege los derechos de los compositores españoles.",
+     "Nació el 27 de marzo de 1851 y murió en Madrid en 1909. La plaza delante del Teatro Principal lleva su nombre, y el día de su cumpleaños le traen flores."
+    ],
+    "look": "En el pedestal, Alicante lo llama paisano y gran músico. Las esquinas del pedestal parecen troncos de palmera."
+   },
+   "de": {
+    "name": "Ruperto Chapí",
+    "title": "Ruperto Chapí",
+    "short": [
+     "Der Sohn eines Barbiers aus Villena spielte schon mit neun Jahren in der Stadtkapelle, mit fünfzehn leitete er sie.",
+     "Später wurde Ruperto Chapí einer der bekanntesten Komponisten der Zarzuela, der spanischen Operette."
+    ],
+    "long": [
+     "Seine berühmteste Zarzuela, „La Revoltosa“, hatte 1897 Premiere. Chapí gehörte zu den Gründern der Gesellschaft, die bis heute die Rechte spanischer Komponisten schützt.",
+     "Geboren wurde er am 27. März 1851, gestorben ist er 1909 in Madrid. Der Platz vor dem Teatro Principal trägt seinen Namen, und an seinem Geburtstag bringt man Blumen hierher."
+    ],
+    "look": "Auf dem Sockel nennt Alicante ihn seinen Landsmann und einen großen Musiker. Die Ecken des Sockels sehen aus wie Palmenstämme."
+   },
    "sources": [
     {
      "title": "Wikipedia: Ruperto Chapí",
@@ -5987,6 +7537,8 @@
    "group": "statues",
    "icon": "🎭",
    "kind": "statue",
+   "year": "1948",
+   "by": "Daniel Bañuls",
    "uk": {
     "name": "Карлос Арнічес",
     "title": "Карлос Арнічес і муза театру",
@@ -6015,6 +7567,34 @@
     ],
     "look": "Find the profile of Arniches himself on the pedestal, and by Thalia a mask with two faces: tragedy and comedy."
    },
+   "es": {
+    "name": "Carlos Arniches",
+    "title": "Carlos Arniches y la musa del teatro",
+    "short": [
+     "Este alicantino enseñó a Madrid a reírse de sí mismo: Carlos Arniches se hizo famoso con comedias sobre la gente sencilla de la capital.",
+     "Pero la figura del monumento no es él: es Talía, la musa del teatro."
+    ],
+    "long": [
+     "Arniches nació aquí el 11 de octubre de 1866 y murió en Madrid el 16 de abril de 1943. Inventó un género propio, la «tragedia grotesca»: te ríes, y detrás de la risa ves la pena. También escribió la letra de zarzuelas, y entre quienes les pusieron música estaba Ruperto Chapí.",
+     "El retrato es de Daniel Bañuls, el autor de la fuente de Luceros. Se inauguró en el castillo de San Fernando en 1948 y se trasladó aquí en 1951. Bañuls murió antes de acabar el monumento, y la máscara de Jano, con sus dos caras, la añadió José Gutiérrez Carbonell, el autor del Monumento al Foguerer.",
+     "La casa donde nació Arniches está a unas calles de aquí, con una placa en la fachada. Y Alicante tiene un teatro con su nombre."
+    ],
+    "look": "Busca en el pedestal el perfil del propio Arniches y, junto a Talía, una máscara con dos caras: la tragedia y la comedia."
+   },
+   "de": {
+    "name": "Carlos Arniches",
+    "title": "Carlos Arniches und die Muse des Theaters",
+    "short": [
+     "Dieser Mann aus Alicante lehrte Madrid, über sich selbst zu lachen: Carlos Arniches wurde mit Komödien über die einfachen Leute der Hauptstadt berühmt.",
+     "Die Figur am Denkmal ist aber nicht er, sondern Thalia, die Muse des Theaters."
+    ],
+    "long": [
+     "Arniches wurde am 11. Oktober 1866 hier geboren und starb am 16. April 1943 in Madrid. Er erfand eine eigene Gattung, die „groteske Tragödie“: Man lacht, und hinter dem Lachen sieht man das Leid. Er schrieb auch Texte für Zarzuelas, und zu denen, die sie vertonten, gehörte Ruperto Chapí.",
+     "Das Porträt stammt von Daniel Bañuls, dem Schöpfer des Brunnens auf dem Luceros-Platz. Es wurde 1948 in der Burg San Fernando enthüllt und 1951 hierher versetzt. Bañuls starb, bevor das Denkmal fertig war. Die Janusmaske mit den zwei Gesichtern ergänzte José Gutiérrez Carbonell, von dem auch das Foguerer-Denkmal ist.",
+     "Das Geburtshaus von Arniches steht ein paar Straßen weiter, mit einer Tafel an der Wand. Und in Alicante ist ein Theater nach ihm benannt."
+    ],
+    "look": "Such am Sockel das Profil von Arniches selbst und bei Thalia eine Maske mit zwei Gesichtern: Tragödie und Komödie."
+   },
    "sources": [
     {
      "title": "Wikipedia: Carlos Arniches",
@@ -6030,8 +7610,6 @@
     }
    ],
    "reviewed": false,
-   "year": "1948",
-   "by": "Daniel Bañuls",
    "photo": {
     "src": "assets/tour/stories/arniches.webp",
     "credit": {
@@ -6075,6 +7653,34 @@
     ],
     "look": "The plaque says: “The people of Alicante in memory of Francisco Javier de Balmis”. The bust was a gift to the city from the Rotary Club."
    },
+   "es": {
+    "name": "El doctor Balmis",
+    "title": "Francisco Javier Balmis",
+    "short": [
+     "Un médico de Alicante decidió proteger de la viruela a medio mundo cuando aún no había neveras.",
+     "Llevó la vacuna al otro lado del océano en personas vivas: en 22 niños huérfanos."
+    ],
+    "long": [
+     "La expedición salió de A Coruña el 30 de noviembre de 1803. A los niños los vacunaban por turnos, uno tras otro, y así la vacuna siguió viva durante el viaje. De ellos cuidaba Isabel Zendal, la rectora del orfanato.",
+     "En tres años se vacunó a cientos de miles de personas en América, Filipinas y China. Edward Jenner, el inventor de la vacuna, escribió que no podía imaginar en la historia un ejemplo más noble de filantropía.",
+     "En 2020 el Ejército español llamó «Balmis» a su operación contra el coronavirus."
+    ],
+    "look": "En la placa se lee: «El pueblo de Alicante a la memoria de Francisco Javier de Balmis y Berenguer». El busto fue un regalo del Rotary Club a la ciudad."
+   },
+   "de": {
+    "name": "Doktor Balmis",
+    "title": "Francisco Javier Balmis",
+    "short": [
+     "Ein Arzt aus Alicante wollte die halbe Welt vor den Pocken schützen, als es noch keine Kühlschränke gab.",
+     "Er brachte den Impfstoff in lebenden Menschen über den Ozean: in 22 Waisenjungen."
+    ],
+    "long": [
+     "Die Expedition lief am 30. November 1803 in A Coruña aus. Die Kinder wurden der Reihe nach geimpft, eines nach dem anderen, und so blieb der Impfstoff unterwegs lebendig. Um die Jungen kümmerte sich Isabel Zendal, die Leiterin des Waisenhauses.",
+     "In drei Jahren wurden Hunderttausende Menschen in Amerika, auf den Philippinen und in China geimpft. Edward Jenner, der Erfinder der Impfung, schrieb, er könne sich in der Geschichte kein edleres Beispiel von Menschenliebe vorstellen.",
+     "2020 nannte die spanische Armee ihren Einsatz gegen das Coronavirus „Balmis“."
+    ],
+    "look": "Auf der Tafel steht: „El pueblo de Alicante a la memoria de Francisco Javier de Balmis y Berenguer“, das Volk von Alicante zum Gedenken an Balmis. Die Büste schenkte der Rotary Club der Stadt."
+   },
    "sources": [
     {
      "title": "Wikipedia: Balmis Expedition",
@@ -6105,6 +7711,8 @@
    "group": "statues",
    "icon": "🏛️",
    "kind": "statue",
+   "year": "1884",
+   "by": "Antonio Yerro",
    "uk": {
     "name": "Губернатор Барехон",
     "title": "Людина двох епідемій",
@@ -6133,6 +7741,34 @@
     ],
     "look": "The composer Óscar Esplá was born next to it, at number three of this square."
    },
+   "es": {
+    "name": "Gobernador Barrejón",
+    "title": "El hombre de las dos epidemias",
+    "short": [
+     "El 15 de septiembre de 1854 el gobernador Quijano murió de cólera, y ese mismo día ocupó su puesto un coronel retirado, Eugenio Barrejón.",
+     "Dieciséis años después, ya como alcalde, ayudó a Alicante a superar la fiebre amarilla."
+    ],
+    "long": [
+     "El cólera de aquel verano se llevó 1.964 vidas en la ciudad en 47 días. Barrejón, que se había instalado aquí después del ejército, continuó el trabajo de Quijano. La fiebre amarilla de 1870 llegó por mar desde Barcelona y mató a otras 1.380 personas.",
+     "Murió en Alicante el 4 de febrero de 1878: ese año figura en la placa. El busto de bronce lo pagaron los propios vecinos, que reunieron el dinero por toda la ciudad. Lo hizo Antonio Yerro, y la columna que lo sostiene se empezó en 1884.",
+     "Hasta 1939 Alicante tuvo también una calle Barrejón. Hoy es la calle Portugal."
+    ],
+    "look": "Al lado, en el número 3 de esta plaza, nació el compositor Óscar Esplá."
+   },
+   "de": {
+    "name": "Gouverneur Barrejón",
+    "title": "Der Mann der zwei Epidemien",
+    "short": [
+     "Am 15. September 1854 starb Gouverneur Quijano an der Cholera, und noch am selben Tag trat ein Oberst im Ruhestand an seine Stelle, Eugenio Barrejón.",
+     "Sechzehn Jahre später, nun als Bürgermeister, half er Alicante durch das Gelbfieber."
+    ],
+    "long": [
+     "Die Cholera jenes Sommers forderte in der Stadt in 47 Tagen 1.964 Leben. Barrejón, der sich nach der Armee hier niedergelassen hatte, setzte Quijanos Arbeit fort. Das Gelbfieber von 1870 kam über das Meer aus Barcelona und tötete weitere 1.380 Menschen.",
+     "Er starb am 4. Februar 1878 in Alicante: Dieses Jahr steht auf der Tafel. Die Bronzebüste bezahlten die Einwohner selbst, gesammelt wurde in der ganzen Stadt. Geschaffen hat sie Antonio Yerro, und die Säule darunter wurde 1884 begonnen.",
+     "Bis 1939 hatte Alicante auch eine Calle Barrejón. Heute heißt sie Calle Portugal."
+    ],
+    "look": "Gleich nebenan, im Haus Nummer 3 an diesem Platz, wurde der Komponist Óscar Esplá geboren."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: senderos por el centro",
@@ -6152,8 +7788,6 @@
     }
    ],
    "reviewed": false,
-   "year": "1884",
-   "by": "Antonio Yerro",
    "photo": {
     "src": "assets/tour/stories/barrejon.webp",
     "credit": {
@@ -6193,6 +7827,30 @@
      "There used to be more of them. In 2016 two, a Moor and a Christian, were moved to San Blas square: next to the old walls visitors took them for real history."
     ],
     "look": "Among the archer, the riders and the cannon it is easy to imagine a siege. Look where they aim: that is where the enemy came from."
+   },
+   "es": {
+    "name": "Guerreros de hierro",
+    "title": "Los guerreros de hierro del castillo",
+    "short": [
+     "El castillo de Santa Bárbara todavía tiene guardia, solo que ahora es de hierro.",
+     "A estos guerreros los soldó Miguel Ángel Martínez Romero, conocido aquí como Mam Romero."
+    ],
+    "long": [
+     "Antes había más. En 2016, dos de ellos, un moro y un cristiano, se trasladaron a la plaza de San Blas: junto a las viejas murallas, los visitantes los tomaban por historia de verdad."
+    ],
+    "look": "Entre el arquero, los jinetes y el cañón es fácil imaginar un asedio. Mira hacia dónde apuntan: de allí venía el enemigo."
+   },
+   "de": {
+    "name": "Eiserne Krieger",
+    "title": "Die eisernen Krieger der Burg",
+    "short": [
+     "Die Burg Santa Bárbara hat noch immer Wachen, nur sind sie heute aus Eisen.",
+     "Zusammengeschweißt hat diese Krieger Miguel Ángel Martínez Romero, hier bekannt als Mam Romero."
+    ],
+    "long": [
+     "Früher waren es mehr. 2016 kamen zwei von ihnen, ein Maure und ein Christ, auf die Plaza San Blas: Neben den alten Mauern hielten Besucher sie für echte Geschichte."
+    ],
+    "look": "Zwischen dem Bogenschützen, den Reitern und der Kanone kann man sich leicht eine Belagerung vorstellen. Schau, wohin sie zielen: Von dort kam der Feind."
    },
    "sources": [
     {
@@ -6239,6 +7897,30 @@
      "The worst thing happened here underground. In 1709 the French dug a mine under the rock: about fifteen hundred quintals of gunpowder. They even invited the English governor, Richards, to come down and look at it. He saw the mine, refused to surrender, and on the fourth of March he died with some twenty of his men."
     ],
     "look": "Look along the barrel: the port is below you, and beyond it Tabarca island, if the day is clear."
+   },
+   "es": {
+    "name": "El cañón",
+    "title": "Un cañón en las murallas",
+    "short": [
+     "Desde aquí los artilleros veían cada barco a muchos kilómetros de distancia.",
+     "El castillo está a más de 160 metros de altura, así que una bala de cañón llegaba muy lejos mar adentro."
+    ],
+    "long": [
+     "Lo peor ocurrió aquí bajo tierra. En 1709 los franceses excavaron una mina bajo la roca: unos 1.500 quintales de pólvora. Incluso invitaron al gobernador inglés, Richards, a bajar a verla. Él vio la mina, se negó a rendirse y el 4 de marzo murió con una veintena de sus hombres."
+    ],
+    "look": "Mira a lo largo del cañón: abajo está el puerto y, más allá, la isla de Tabarca, si el día es claro."
+   },
+   "de": {
+    "name": "Die Kanone",
+    "title": "Eine Kanone auf den Mauern",
+    "short": [
+     "Von hier sahen die Kanoniere jedes Schiff schon aus vielen Kilometern Entfernung.",
+     "Die Burg liegt mehr als 160 Meter hoch, eine Kanonenkugel flog also weit aufs Meer hinaus."
+    ],
+    "long": [
+     "Das Schlimmste geschah hier unter der Erde. 1709 gruben die Franzosen eine Mine unter den Felsen: etwa 1.500 Zentner Schießpulver. Sie luden sogar den englischen Gouverneur Richards ein, hinunterzusteigen und sie sich anzusehen. Er sah die Mine, weigerte sich aufzugeben und starb am 4. März mit rund zwanzig seiner Männer."
+    ],
+    "look": "Schau am Rohr entlang: Unter dir liegt der Hafen und dahinter die Insel Tabarca, wenn der Tag klar ist."
    },
    "sources": [
     {
@@ -6290,6 +7972,32 @@
     ],
     "look": "Move slowly and keep your eyes on the star: the pattern changes even when it stands still."
    },
+   "es": {
+    "name": "«Como una estrella»",
+    "title": "«Como una estrella», de Eusebio Sempere",
+    "short": [
+     "Esta estrella de acero se hizo para girar y cambiar de dibujo ante tus ojos.",
+     "Eusebio Sempere la construyó con tubos pulidos que parecen flotar cuando pasas a su lado."
+    ],
+    "long": [
+     "Esta escultura no recuerda a ningún héroe: lo que importa en ella son el movimiento y la luz. Dentro se esconde un cuerpo de doce caras, de cada una de esas caras de cinco lados salen tubos de acero, y un motor eléctrico hace girar toda la bola. Sempere la regaló a la ciudad el 30 de septiembre de 1978, el mismo día en que entregó su colección de pintura, y se la dedicó a un amigo, el alcalde de entonces, Ambrosio Luciáñez.",
+     "Al principio la estrella estuvo en la plaza del Portal de Elche, y en 1997 se trasladó aquí, a una plaza que recibió su nombre: la plaza de la Estrella. El arquitecto Alejandro Ybarra dibujó la fuente con cinco lados, como las caras de la propia estrella, y pensó que la luz llegara desde abajo, a través del cristal."
+    ],
+    "look": "Muévete despacio sin apartar la vista de la estrella: el dibujo cambia aunque ella esté parada."
+   },
+   "de": {
+    "name": "„Wie ein Stern“",
+    "title": "„Wie ein Stern“ von Eusebio Sempere",
+    "short": [
+     "Dieser Stern aus Stahl wurde gemacht, um sich zu drehen und vor deinen Augen sein Muster zu ändern.",
+     "Eusebio Sempere baute ihn aus polierten Rohren, die zu schweben scheinen, wenn du vorbeigehst."
+    ],
+    "long": [
+     "Diese Skulptur ehrt keinen Helden: Hier zählen Bewegung und Licht. Im Inneren steckt ein Körper mit zwölf Flächen, aus jeder fünfeckigen Fläche ragen Stahlrohre, und ein Elektromotor dreht die ganze Kugel. Sempere schenkte sie der Stadt am 30. September 1978, am selben Tag, an dem er seine Gemäldesammlung übergab, und widmete sie einem Freund, dem damaligen Bürgermeister Ambrosio Luciáñez.",
+     "Zuerst stand der Stern auf der Plaza del Portal de Elche, und 1997 zog er hierher um, auf einen Platz, der nach ihm benannt wurde: die Plaza de la Estrella, den Sternplatz. Der Architekt Alejandro Ybarra zeichnete das Brunnenbecken mit fünf Seiten, wie die Flächen des Sterns, und ließ das Licht von unten kommen, durch Glas."
+    ],
+    "look": "Beweg dich langsam und lass den Stern nicht aus den Augen: Das Muster ändert sich, auch wenn er stillsteht."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: Ruta Sempere",
@@ -6308,6 +8016,89 @@
      "license": "CC0",
      "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Alicante_-_Plaza_de_la_Estrella.jpg"
+    }
+   }
+  },
+  {
+   "id": "natividad",
+   "group": "statues",
+   "icon": "🌠",
+   "kind": "statue",
+   "year": "1984",
+   "uk": {
+    "name": "Пам’ятник Різдву",
+    "title": "Пам’ятник Різдву на бульварі Óscar Esplá",
+    "short": [
+     "Марія, Йосиф і немовля ніби намальовані однією хвилястою лінією, а над ними висить комета.",
+     "На стрічці написано Paz en la tierra, «Мир на землі»: так ангели вітали пастухів у різдвяну ніч."
+    ],
+    "long": [
+     "Це подарунок місту від майстрів вертепів. Їхня спілка з’явилася 1959 року, а на своє двадцятип’ятиріччя, навесні 1984 року, коли до Аліканте з’їхалися майстри з усієї Іспанії, вона поставила тут цю бронзу.",
+     "А почав усе святий Франциск Ассізький: у ніч перед Різдвом 1223 року він улаштував в італійській печері першу таку сцену, з живими людьми й тваринами. Тому майстри вертепів вважають його своїм покровителем. Їхній музей чекає в старому місті, на вулиці San Agustín, і вхід туди безплатний."
+    ],
+    "look": "Прочитай слова на стрічці, а тоді знайди зірку: вона висить просто над головою Йосифа."
+   },
+   "en": {
+    "name": "The Nativity",
+    "title": "Monument to the Nativity on Avenida Óscar Esplá",
+    "short": [
+     "Mary, Joseph and the baby seem to be drawn with a single flowing line, and a comet hangs above them.",
+     "The ribbon says Paz en la tierra, peace on earth: that is how the angels greeted the shepherds on Christmas night."
+    ],
+    "long": [
+     "It is a gift to the city from the makers of nativity scenes. Their association was founded in 1959, and for its twenty-fifth birthday, in the spring of 1984, when crib makers from all over Spain met in Alicante, it put up this bronze.",
+     "It all began with Saint Francis of Assisi: on Christmas Eve of 1223 he staged the first scene of this kind in a cave in Italy, with living people and animals. That is why crib makers hold him as their patron. Their museum is in the old town, in Calle San Agustín, and entrance is free."
+    ],
+    "look": "Read the words on the ribbon, then find the star: it hangs right above Joseph’s head."
+   },
+   "es": {
+    "name": "La Natividad",
+    "title": "Monumento a la Natividad, avenida Óscar Esplá",
+    "short": [
+     "María, José y el Niño parecen dibujados con una sola línea ondulante, y sobre ellos cuelga un cometa.",
+     "En la cinta se lee Paz en la tierra: así saludaron los ángeles a los pastores en la noche de Navidad."
+    ],
+    "long": [
+     "Es un regalo de los belenistas a la ciudad. Su asociación nació en 1959 y, por su veinticinco aniversario, en la primavera de 1984, cuando se reunieron en Alicante belenistas de toda España, colocó aquí este bronce.",
+     "Todo empezó con san Francisco de Asís: en la Nochebuena de 1223 montó en una gruta de Italia la primera escena de este tipo, con personas y animales vivos. Por eso los belenistas lo tienen por patrón. Su museo te espera en el casco antiguo, en la calle San Agustín, y la entrada es gratis."
+    ],
+    "look": "Lee las palabras de la cinta y busca después la estrella: cuelga justo sobre la cabeza de José."
+   },
+   "de": {
+    "name": "Die Geburt Christi",
+    "title": "Denkmal der Geburt Christi, Avenida Óscar Esplá",
+    "short": [
+     "Maria, Josef und das Kind wirken wie mit einer einzigen geschwungenen Linie gezeichnet, und über ihnen hängt ein Komet.",
+     "Auf dem Band steht Paz en la tierra, Friede auf Erden: So grüßten die Engel die Hirten in der Weihnachtsnacht."
+    ],
+    "long": [
+     "Es ist ein Geschenk der Krippenbauer an die Stadt. Ihr Verein entstand 1959, und zu seinem fünfundzwanzigsten Geburtstag, im Frühjahr 1984, als sich in Alicante Krippenbauer aus ganz Spanien trafen, stellte er hier diese Bronze auf.",
+     "Angefangen hat alles mit dem heiligen Franz von Assisi: Am Heiligen Abend 1223 stellte er in einer Grotte in Italien die erste Szene dieser Art nach, mit lebenden Menschen und Tieren. Deshalb ist er der Patron der Krippenbauer. Ihr Museum findest du in der Altstadt, in der Calle San Agustín, und der Eintritt ist frei."
+    ],
+    "look": "Lies die Worte auf dem Band und such dann den Stern: Er hängt genau über Josefs Kopf."
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: El belenismo en Alicante",
+     "url": "https://www.alicante.es/sites/default/files/documentos/202010/belenismo-alicante.pdf"
+    },
+    {
+     "title": "La placa del monumento, foto de Varondán",
+     "url": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Natividad_en_Alicante_02.jpg"
+    },
+    {
+     "title": "Ayuntamiento de Alicante: Museo de Belenes",
+     "url": "https://www.alicante.es/es/equipamientos/museo-belenes"
+    }
+   ],
+   "reviewed": false,
+   "photo": {
+    "src": "assets/tour/stories/natividad.webp",
+    "credit": {
+     "author": "Varondán",
+     "license": "CC BY-SA 4.0",
+     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+     "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monumento_a_la_Natividad_en_Alicante_02.jpg"
     }
    }
   },
@@ -6345,6 +8136,34 @@
      "Inside the first three figures there is about a tonne of iron: a frame welded from tubes. The outside is mostly light foam, coated against fire."
     ],
     "look": "Compare the folds of the cloaks with the figures on the Luceros fountain and with the Aguadora: they were the artist’s teachers."
+   },
+   "es": {
+    "name": "El belén gigante",
+    "title": "El belén del libro de los récords",
+    "short": [
+     "Aquí san José mide 17 metros: un turista adulto solo le llega al tobillo.",
+     "El 1 de diciembre de 2020 estas figuras entraron en el Guinness World Records y le quitaron el primer puesto a Monterrey, en México."
+    ],
+    "long": [
+     "María está de rodillas y aun así mide más de diez metros. El Niño Jesús es más alto que una canasta de baloncesto. En 2022 se les unieron los Reyes Magos, Melchor, Gaspar y Baltasar, y el más alto mide 16 metros.",
+     "Las figuras las diseñó un artista de aquí, José Manuel García, a quien todos llaman Pachi. Tomó el estilo de las estatuas de la propia Alicante: la Aguadora, Canalejas, los caballos de Luceros y el Monumento al Foguerer. El azul de la ropa de María representa la pureza; el turbante de José, la esperanza, y el blanco del Niño, la pureza y la alegría.",
+     "Dentro de las tres primeras figuras hay cerca de una tonelada de hierro: un armazón de tubos soldados. Por fuera son casi todo espuma ligera, con un tratamiento contra el fuego."
+    ],
+    "look": "Compara los pliegues de los mantos con las figuras de la fuente de Luceros y con la Aguadora: fueron las maestras del artista."
+   },
+   "de": {
+    "name": "Die Riesenkrippe",
+    "title": "Die Krippe aus dem Buch der Rekorde",
+    "short": [
+     "Der heilige Josef ist hier 17 Meter groß: Ein erwachsener Tourist reicht ihm nur bis zum Knöchel.",
+     "Am 1. Dezember 2020 kamen diese Figuren ins Guinness-Buch der Rekorde und nahmen Monterrey in Mexiko den ersten Platz ab."
+    ],
+    "long": [
+     "Maria kniet und ist trotzdem mehr als zehn Meter groß. Das Jesuskind ist höher als ein Basketballkorb. 2022 kamen die Heiligen Drei Könige dazu, Melchior, Caspar und Balthasar, und der größte von ihnen misst 16 Meter.",
+     "Entworfen hat die Figuren ein Künstler von hier, José Manuel García, den alle Pachi nennen. Den Stil nahm er von den Statuen Alicantes: der Aguadora, Canalejas, den Pferden von Luceros und dem Foguerer-Denkmal. Das Blau von Marias Kleid steht für Reinheit, Josefs Turban für Hoffnung und das Weiß des Kindes für Reinheit und Freude.",
+     "In den ersten drei Figuren steckt etwa eine Tonne Eisen: ein Gerüst aus geschweißten Rohren. Außen sind sie größtenteils aus leichtem Schaumstoff, gegen Feuer beschichtet."
+    ],
+    "look": "Vergleiche die Falten der Umhänge mit den Figuren am Luceros-Brunnen und mit der Aguadora: Sie waren die Lehrmeister des Künstlers."
    },
    "sources": [
     {
@@ -6910,6 +8729,7 @@
    "group": "houses",
    "icon": "🖌️",
    "year": "1955",
+   "by": "Manuel Baeza",
    "uk": {
     "name": "Готель «Карлтон»",
     "title": "Готель, де картини сховані всередині",
@@ -6953,8 +8773,7 @@
      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Antiguo_Hotel_Carlton,_Alicante_01.jpg"
     }
-   },
-   "by": "Manuel Baeza"
+   }
   },
   {
    "id": "gransol",
@@ -7650,6 +9469,32 @@
     ],
     "look": "The sign in the paving was unveiled on 25 May 2013, exactly seventy-five years later. At night it glows. Stand here quietly for a minute."
    },
+   "es": {
+    "name": "25 de mayo de 1938",
+    "title": "El 25 de mayo de 1938",
+    "short": [
+     "Aquella mañana el mercado estaba lleno de gente, porque había llegado pescado.",
+     "Aviones italianos, aliados de Franco, bombardearon la ciudad y mataron a más de 300 civiles."
+    ],
+    "long": [
+     "Hubo cerca de mil heridos. Las bombas no cayeron solo en el mercado: dos alcanzaron la Caja de Ahorros de la calle San Fernando, y otras, las calles cercanas y la redacción de un periódico.",
+     "La plaza que hay detrás del mercado lleva el nombre de aquel día. El mercado conserva todavía la sirena antiaérea y un reloj que marca la hora aproximada del ataque."
+    ],
+    "look": "La señal en el pavimento se inauguró el 25 de mayo de 2013, justo 75 años después. De noche se ilumina. Quédate aquí un minuto en silencio."
+   },
+   "de": {
+    "name": "25. Mai 1938",
+    "title": "Der 25. Mai 1938",
+    "short": [
+     "An jenem Morgen war der Markt voller Menschen, denn es war Fisch eingetroffen.",
+     "Italienische Flugzeuge, die für Franco kämpften, bombardierten die Stadt und töteten mehr als 300 Zivilisten."
+    ],
+    "long": [
+     "Etwa tausend Menschen wurden verletzt. Die Bomben trafen nicht nur den Markt: Zwei schlugen in der Sparkasse in der Calle San Fernando ein, andere in den Straßen ringsum und in einer Zeitungsredaktion.",
+     "Der Platz hinter dem Markt ist nach jenem Tag benannt. Im Markt gibt es bis heute die Luftschutzsirene und eine Uhr, die die ungefähre Zeit des Angriffs zeigt."
+    ],
+    "look": "Das Zeichen im Pflaster wurde am 25. Mai 2013 enthüllt, genau 75 Jahre später. Nachts leuchtet es. Bleib hier eine Minute still stehen."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Los otros escenarios del bombardeo del 25 de mayo de 1938",
@@ -7710,6 +9555,34 @@
     ],
     "look": "Look from the bust at the port: the last big ship with refugees left from these quays."
    },
+   "es": {
+    "name": "El capitán Dickson",
+    "title": "El capitán del Stanbrook",
+    "short": [
+     "El capitán Archibald Dickson tenía orden de cargar en Alicante naranjas, tabaco y azafrán.",
+     "En su lugar cargó personas: más de 2.600 refugiados en un solo barco de mercancías."
+    ],
+    "long": [
+     "Era la noche del 28 al 29 de marzo de 1939, en los últimos días de la Guerra Civil. El Stanbrook se hizo a la mar tan cargado que la gente iba de pie, apretada en la cubierta, y los llevó a todos hasta Orán, en Argelia.",
+     "En noviembre de ese mismo año, ya en la Segunda Guerra Mundial, un submarino alemán hundió el barco. Murieron el capitán Dickson y toda su tripulación.",
+     "El busto del paseo marítimo se inauguró el 30 de marzo de 2014."
+    ],
+    "look": "Mira desde el busto hacia el puerto: de estos muelles salió el último gran barco con refugiados."
+   },
+   "de": {
+    "name": "Kapitän Dickson",
+    "title": "Der Kapitän der Stanbrook",
+    "short": [
+     "Kapitän Archibald Dickson hatte den Auftrag, in Alicante Orangen, Tabak und Safran zu laden.",
+     "Stattdessen nahm er Menschen an Bord: mehr als 2.600 Flüchtlinge auf einem einzigen Frachter."
+    ],
+    "long": [
+     "Es war die Nacht auf den 29. März 1939, in den letzten Tagen des Bürgerkriegs. Die Stanbrook lief so überladen aus, dass die Menschen dicht gedrängt an Deck standen, und brachte sie alle nach Oran in Algerien.",
+     "Im November desselben Jahres, schon im Zweiten Weltkrieg, versenkte ein deutsches U-Boot das Schiff. Kapitän Dickson und seine ganze Besatzung kamen ums Leben.",
+     "Die Büste an der Promenade wurde am 30. März 2014 enthüllt."
+    ],
+    "look": "Schau von der Büste zum Hafen: Von diesen Kais legte das letzte große Schiff mit Flüchtlingen ab."
+   },
    "sources": [
     {
      "title": "Wikipedia: SS Stanbrook",
@@ -7768,6 +9641,32 @@
     ],
     "look": "There are a few steps of empty space between the two figures. Stand in the middle: that is the way they had to come."
    },
+   "es": {
+    "name": "«Gracias, Alicante»",
+    "title": "«Gracias, Alicante»",
+    "short": [
+     "Un hombre acaba de llegar con dos maletas, y el otro ya le abre los brazos.",
+     "Así recuerda la ciudad el verano de 1962, cuando miles de personas huyeron de Argelia."
+    ],
+    "long": [
+     "Tenían pasaporte francés, pero muchos eran nietos de españoles. De abril a agosto, unos 50.000 se mudaron a España, y el 70 por ciento desembarcó aquí, en Alicante.",
+     "El monumento, de 2,30 metros, se inauguró en octubre de 2014."
+    ],
+    "look": "Entre las dos figuras quedan unos pasos de espacio vacío. Ponte en medio: ese es el camino que tuvieron que recorrer."
+   },
+   "de": {
+    "name": "„Danke, Alicante“",
+    "title": "„Danke, Alicante“",
+    "short": [
+     "Der eine Mann ist gerade mit zwei Koffern angekommen, der andere breitet schon die Arme nach ihm aus.",
+     "So erinnert die Stadt an den Sommer 1962, als Tausende Menschen aus Algerien flohen."
+    ],
+    "long": [
+     "Sie hatten französische Pässe, doch bei vielen waren die Großeltern Spanier. Von April bis August zogen rund 50.000 von ihnen nach Spanien, und 70 Prozent gingen genau hier an Land, in Alicante.",
+     "Das 2,30 Meter hohe Denkmal wurde im Oktober 2014 enthüllt."
+    ],
+    "look": "Zwischen den beiden Figuren liegen ein paar Schritte leerer Raum. Stell dich in die Mitte: Das ist der Weg, den sie gehen mussten."
+   },
    "sources": [
     {
      "title": "University of Stirling: Pieds-noirs memorials",
@@ -7815,6 +9714,32 @@
      "San Fernando castle on this hill was finished just then, but it never had to fire."
     ],
     "look": "You can see both castles from here. Find Santa Bárbara on the mountain opposite."
+   },
+   "es": {
+    "name": "Los héroes de 1812",
+    "title": "Héroes de la guerra contra Napoleón",
+    "short": [
+     "En enero de 1812, el general francés Montbrun llegó ante la ciudad y le exigió que se rindiera.",
+     "El gobernador Antonio de la Cruz respondió con una salva de artillería."
+    ],
+    "long": [
+     "El 16 de enero Montbrun se retiró. Alicante y Cádiz son de las pocas grandes ciudades de España que Napoleón nunca tomó.",
+     "El castillo de San Fernando, en esta colina, se terminó justo entonces, pero nunca tuvo que disparar."
+    ],
+    "look": "Desde aquí se ven los dos castillos. Busca el de Santa Bárbara en el monte de enfrente."
+   },
+   "de": {
+    "name": "Die Helden von 1812",
+    "title": "Helden des Krieges gegen Napoleon",
+    "short": [
+     "Im Januar 1812 rückte der französische General Montbrun vor die Stadt und forderte sie auf, sich zu ergeben.",
+     "Gouverneur Antonio de la Cruz antwortete mit einer Salve der Artillerie."
+    ],
+    "long": [
+     "Am 16. Januar zog Montbrun ab. Alicante und Cádiz gehören zu den wenigen großen Städten Spaniens, die Napoleon nie einnahm.",
+     "Die Burg San Fernando auf diesem Hügel wurde genau damals fertig, doch schießen musste sie nie."
+    ],
+    "look": "Von hier siehst du beide Burgen. Such Santa Bárbara auf dem Berg gegenüber."
    },
    "sources": [
     {
@@ -7866,6 +9791,30 @@
     "long": [
      "It was designed by the architects Miguel López and Miguel Abad Miró. Later López and a colleague renewed the Explanada that the whole world knows.",
      "Eleuterio Maisonnave, a republican mayor and minister, now stands in the shadow of the cross. Two different Spains ended up side by side in one square."
+    ]
+   },
+   "es": {
+    "name": "La Cruz de los Caídos",
+    "title": "La Cruz de los Caídos",
+    "short": [
+     "Esta cruz de hormigón, de nueve metros y medio, apareció en 1939, nada más acabar la Guerra Civil.",
+     "Cruces así se levantaron entonces por toda España, por los caídos del bando vencedor."
+    ],
+    "long": [
+     "La diseñaron los arquitectos Miguel López y Miguel Abad Miró. Más tarde, López y un colega renovaron la Explanada que conoce todo el mundo.",
+     "Eleuterio Maisonnave, alcalde y ministro republicano, está hoy a la sombra de la cruz. Dos Españas distintas acabaron juntas en una misma plaza."
+    ]
+   },
+   "de": {
+    "name": "Das Kreuz der Gefallenen",
+    "title": "Das Kreuz der Gefallenen",
+    "short": [
+     "Dieses neuneinhalb Meter hohe Betonkreuz entstand 1939, gleich nach dem Ende des Bürgerkriegs.",
+     "Solche Kreuze stellte man damals in ganz Spanien auf, für die Gefallenen der Siegerseite."
+    ],
+    "long": [
+     "Entworfen haben es die Architekten Miguel López und Miguel Abad Miró. Später erneuerten López und ein Kollege die Explanada, die heute alle Welt kennt.",
+     "Eleuterio Maisonnave, republikanischer Bürgermeister und Minister, steht heute im Schatten des Kreuzes. So stehen zwei verschiedene Spanien nebeneinander auf einem Platz."
     ]
    },
    "sources": [
@@ -7924,6 +9873,34 @@
     ],
     "look": "The statue is gone, but it left a trace: look for the sign Paseo Mártires de la Libertad on the road along the port."
    },
+   "es": {
+    "name": "Mártires de la Libertad",
+    "title": "El monumento perdido a los Mártires de la Libertad",
+    "short": [
+     "Aquí había una mujer de mármol, la imagen de la Libertad, y cada 8 de marzo la ciudad acudía a ella.",
+     "Recordaba al oficial Pantaleón Boné y a 23 de sus compañeros, fusilados en este paseo en 1844."
+    ],
+    "long": [
+     "Boné tenía 32 años. A finales de enero de 1844 llevó a sus hombres a Alicante, se alzó contra el Gobierno de Madrid y al día siguiente ya tenía el castillo de Santa Bárbara. Mandó a los sastres coser uniformes y a los panaderos hacer más pan. Pero el ejército del Gobierno sitió la ciudad, Boné intentó huir y lo atraparon en Sella, un pueblo de la montaña. El 8 de marzo lo fusilaron con sus oficiales, sin juicio.",
+     "La estatua era obra de Vicente Bañuls y se inauguró el 8 de marzo de 1907, justo 63 años después. Al principio la Libertad estuvo en el centro del paseo. En 1914 la trasladaron aquí para dejar sitio al monumento a Canalejas, también de Bañuls.",
+     "En la Guerra Civil la estatua perdió la cabeza: si fue una bomba o la mano de alguien, nadie lo sabe. Después de la guerra, las nuevas autoridades mandaron desmontarla, y nadie puede decir dónde acabaron las piedras. También borraron del paseo el nombre de los mártires, pero ha vuelto: hoy lo lleva la vía entre la Explanada y el puerto."
+    ],
+    "look": "La estatua ya no está, pero dejó huella: busca el letrero Paseo Mártires de la Libertad en la vía que bordea el puerto."
+   },
+   "de": {
+    "name": "Märtyrer der Freiheit",
+    "title": "Das verschwundene Denkmal für die Märtyrer der Freiheit",
+    "short": [
+     "Hier stand eine Frau aus Marmor, das Bild der Freiheit, und jedes Jahr am 8. März kam die Stadt zu ihr.",
+     "Sie erinnerte an den Offizier Pantaleón Boné und 23 seiner Kameraden, die 1844 an dieser Promenade erschossen wurden."
+    ],
+    "long": [
+     "Boné war 32. Ende Januar 1844 führte er seine Männer nach Alicante, erhob sich gegen die Regierung in Madrid und hielt schon am nächsten Tag die Burg Santa Bárbara. Er ließ die Schneider Uniformen nähen und die Bäcker mehr Brot backen. Doch die Armee der Regierung belagerte die Stadt, Boné versuchte zu fliehen und wurde im Bergdorf Sella gefasst. Am 8. März wurden er und seine Offiziere ohne Prozess erschossen.",
+     "Die Statue war ein Werk von Vicente Bañuls und wurde am 8. März 1907 enthüllt, genau 63 Jahre später. Zuerst stand die Freiheit mitten auf der Promenade. 1914 versetzte man sie hierher, um Platz für das Denkmal für Canalejas zu machen, das ebenfalls Bañuls schuf.",
+     "Im Bürgerkrieg verlor die Statue den Kopf: ob durch eine Bombe oder durch jemandes Hand, weiß niemand. Nach dem Krieg ließen die neuen Machthaber sie abbauen, und niemand kann sagen, wohin die Steine kamen. Auch der Name der Märtyrer verschwand von der Promenade, doch er ist zurück: Heute trägt ihn die Straße zwischen der Explanada und dem Hafen."
+    ],
+    "look": "Die Statue ist weg, aber sie hat eine Spur hinterlassen: Such das Schild Paseo Mártires de la Libertad an der Straße am Hafen."
+   },
    "sources": [
     {
      "title": "Alicantepedia: Monumento a los Mártires de la Libertad",
@@ -7958,7 +9935,7 @@
     "name": "Мікель Ґрау",
     "title": "Мікель Ґрау, двадцять два роки",
     "short": [
-     "Пізно ввечері шостого жовтня 1977 року четверо молодих людей клеїли на цій площі плакати до свята валенсійської землі.",
+     "Пізно ввечері шостого жовтня 1977 року четверо молодих людей клеїли на цій площі плакати до дев’ятого жовтня, свята валенсійської землі.",
      "З балкона кинули цеглину, і вона влучила в Мікеля Ґрау, якому було двадцять два."
     ],
     "long": [
@@ -7971,7 +9948,7 @@
     "name": "Miquel Grau",
     "title": "Miquel Grau, twenty-two years old",
     "short": [
-     "Late in the evening of 6 October 1977 four young people were putting up posters in this square for the feast of the Valencian land.",
+     "Late in the evening of 6 October 1977 four young people were putting up posters in this square for the ninth of October, the feast day of the Valencian land.",
      "Somebody threw a brick from a balcony, and it hit Miquel Grau, who was twenty-two."
     ],
     "long": [
@@ -7979,6 +9956,32 @@
      "The dictator Franco had died two years earlier, and the country was only learning to live differently. About eighteen thousand people came out in Alicante to see Miquel off. In 2015 the city awarded him its Gold Medal, and a plaque appeared where he fell."
     ],
     "look": "Find the plaque with his name in the square and stand by it for a minute."
+   },
+   "es": {
+    "name": "Miquel Grau",
+    "title": "Miquel Grau, 22 años",
+    "short": [
+     "Ya de noche, el 6 de octubre de 1977, cuatro jóvenes pegaban carteles en esta plaza para el 9 de octubre, la fiesta de los valencianos.",
+     "Alguien tiró un ladrillo desde un balcón y le dio a Miquel Grau, que tenía 22 años."
+    ],
+    "long": [
+     "Estuvo diez días en coma y murió el 16 de octubre. El ladrillo lo tiró un simpatizante de un partido de extrema derecha. El tribunal lo condenó a doce años, y después la pena se redujo a la mitad.",
+     "El dictador Franco había muerto dos años antes, y el país apenas aprendía a vivir de otra manera. Unas 18.000 personas salieron a la calle en Alicante para despedir a Miquel. En 2015 la ciudad le concedió su Medalla de Oro, y en el lugar donde cayó se puso una placa."
+    ],
+    "look": "Busca en la plaza la placa con su nombre y quédate un minuto junto a ella."
+   },
+   "de": {
+    "name": "Miquel Grau",
+    "title": "Miquel Grau, 22 Jahre alt",
+    "short": [
+     "Spät am Abend des 6. Oktober 1977 klebten vier junge Leute auf diesem Platz Plakate für den 9. Oktober, den Festtag des Valencianischen Landes.",
+     "Jemand warf einen Ziegelstein von einem Balkon und traf Miquel Grau, der 22 war."
+    ],
+    "long": [
+     "Er lag zehn Tage im Koma und starb am 16. Oktober. Den Stein warf ein Anhänger einer rechtsextremen Partei. Das Gericht gab ihm zwölf Jahre, später wurde die Strafe halbiert.",
+     "Der Diktator Franco war zwei Jahre zuvor gestorben, und das Land lernte gerade erst, anders zu leben. Rund 18.000 Menschen gingen in Alicante auf die Straße, um von Miquel Abschied zu nehmen. 2015 verlieh ihm die Stadt ihre Goldmedaille, und dort, wo er fiel, wurde eine Tafel angebracht."
+    ],
+    "look": "Such auf dem Platz die Tafel mit seinem Namen und bleib eine Minute bei ihr stehen."
    },
    "sources": [
     {
@@ -8031,6 +10034,32 @@
      "It was opened to visitors in 2015: you can go down the stairs into it."
     ],
     "look": "The entrances to the shelters are small and easy to miss. Imagine having a few minutes to get here after the siren."
+   },
+   "es": {
+    "name": "Refugio Séneca",
+    "title": "El refugio de la plaza Séneca",
+    "short": [
+     "Bajo esta plaza hay un refugio donde la gente se protegía de las bombas.",
+     "Durante la Guerra Civil, Alicante sufrió 71 bombardeos."
+    ],
+    "long": [
+     "En el verano de 1938 la ciudad tenía 55 refugios para 38.000 personas y proyectaba otros 37. El de la plaza Séneca, el número 31 de la lista, aparece en un documento ya en marzo de 1937.",
+     "Se abrió a las visitas en 2015: se puede bajar por las escaleras y entrar."
+    ],
+    "look": "Las entradas de los refugios son pequeñas y es fácil pasarlas por alto. Imagina que solo tienes unos minutos para llegar hasta aquí después de la sirena."
+   },
+   "de": {
+    "name": "Schutzraum Séneca",
+    "title": "Der Schutzraum an der Plaza Séneca",
+    "short": [
+     "Unter diesem Platz liegt ein Schutzraum, in dem sich die Menschen vor den Bomben in Sicherheit brachten.",
+     "Während des Bürgerkriegs wurde Alicante 71-mal aus der Luft angegriffen."
+    ],
+    "long": [
+     "Im Sommer 1938 hatte die Stadt 55 Schutzräume für 38.000 Menschen und plante 37 weitere. Der an der Plaza Séneca, die Nummer 31 auf der Liste, wird schon im März 1937 in einem Dokument erwähnt.",
+     "Seit 2015 ist er für Besucher offen: Man kann über die Treppe hinuntersteigen."
+    ],
+    "look": "Die Eingänge der Schutzräume sind klein und leicht zu übersehen. Stell dir vor, du hättest nach der Sirene nur ein paar Minuten bis hierher."
    },
    "sources": [
     {
@@ -8086,6 +10115,30 @@
     ],
     "look": "Find the bust of Balmis himself in the garden: he has a story too, and a very moving one."
    },
+   "es": {
+    "name": "Refugio Balmis",
+    "title": "El refugio de la plaza del Doctor Balmis",
+    "short": [
+     "Bajo la plaza del Doctor Balmis se esconden seis salas y 198 metros cuadrados de oscuridad.",
+     "Es el refugio número 46 de la Guerra Civil."
+    ],
+    "long": [
+     "Arriba hay ahora un jardín tranquilo, y desde 2015 el refugio se puede visitar con guía."
+    ],
+    "look": "Busca en el jardín el busto del propio Balmis: él también tiene una historia, y es muy emocionante."
+   },
+   "de": {
+    "name": "Schutzraum Balmis",
+    "title": "Der Schutzraum an der Plaza Doctor Balmis",
+    "short": [
+     "Unter dem Platz von Doktor Balmis verbergen sich sechs Räume und 198 Quadratmeter Dunkelheit.",
+     "Es ist der Schutzraum Nummer 46 des Bürgerkriegs."
+    ],
+    "long": [
+     "Darüber liegt heute ein ruhiger Garten, und seit 2015 kann man den Schutzraum mit einer Führung besuchen."
+    ],
+    "look": "Such im Garten die Büste von Balmis selbst: Auch er hat eine Geschichte, und sie ist sehr bewegend."
+   },
    "sources": [
     {
      "title": "Lozano, Lumbreras: refugios antiaéreos de Alicante, Lucentum 2015",
@@ -8136,6 +10189,28 @@
     ],
     "long": [
      "The Civil War lasted from 1936 to 1939, and Alicante stayed republican almost to its last day. The port and the station were targets for the planes, so shelters were dug right under the squares."
+    ]
+   },
+   "es": {
+    "name": "Centro de los refugios",
+    "title": "El centro de los refugios antiaéreos",
+    "short": [
+     "Esta antigua casa de máquinas cuenta cómo vivía la ciudad bajo las bombas.",
+     "De aquí salen las visitas a los refugios Séneca y Balmis."
+    ],
+    "long": [
+     "La Guerra Civil duró de 1936 a 1939, y Alicante siguió siendo republicana casi hasta el último día. El puerto y la estación eran objetivos de los aviones, por eso los refugios se excavaron justo debajo de las plazas."
+    ]
+   },
+   "de": {
+    "name": "Zentrum der Schutzräume",
+    "title": "Das Zentrum der Schutzräume",
+    "short": [
+     "Dieses alte Maschinenhaus erzählt, wie die Stadt unter den Bomben lebte.",
+     "Hier beginnen die Führungen durch die Schutzräume Séneca und Balmis."
+    ],
+    "long": [
+     "Der Bürgerkrieg dauerte von 1936 bis 1939, und Alicante blieb fast bis zum letzten Tag republikanisch. Hafen und Bahnhof waren Ziele der Flugzeuge, deshalb grub man die Schutzräume direkt unter den Plätzen."
     ]
    },
    "sources": [
@@ -8911,6 +10986,32 @@
     ],
     "look": "The tax office is dressed like an Italian Renaissance palace, though it is less than a hundred years old."
    },
+   "es": {
+    "name": "Plaza de la Montañeta",
+    "title": "Plaza de la Montañeta, una plaza que fue un cerro",
+    "short": [
+     "Montañeta quiere decir «montaña pequeña», y aquí hubo de verdad un cerro de unos veinte metros.",
+     "Arriba tenía una torre vigía y un molino de viento: lo construyeron durante la guerra contra Napoleón para que la ciudad tuviera harina."
+    ],
+    "long": [
+     "El gobernador le quitó las muelas a un molinero llamado Juan Rovira. Él protestó durante años e incluso dejó de pagar impuestos, hasta que el 31 de diciembre de 1815 el alcalde mandó devolverle las piedras, bajo multa de 200 ducados.",
+     "El arrendatario se marchó al cabo de un año, en 1848 nadie quiso comprar el molino, y en 1867 el Ayuntamiento pidió derribar las ruinas. Hoy la plaza está rodeada de edificios oficiales."
+    ],
+    "look": "La sede de Hacienda va vestida de palacio del Renacimiento italiano, aunque tiene menos de cien años."
+   },
+   "de": {
+    "name": "Plaza de la Montañeta",
+    "title": "Plaza de la Montañeta: ein Platz, der ein Hügel war",
+    "short": [
+     "Montañeta heißt „kleiner Berg“, und hier war wirklich ein Hügel, etwa zwanzig Meter hoch.",
+     "Oben standen ein Wachturm und eine Windmühle: Sie wurde im Krieg gegen Napoleon gebaut, damit die Stadt Mehl hatte."
+    ],
+    "long": [
+     "Der Gouverneur nahm die Mühlsteine einem Müller namens Juan Rovira weg. Der beschwerte sich jahrelang und zahlte nicht einmal mehr Steuern, bis der Bürgermeister am 31. Dezember 1815 befahl, ihm die Steine zurückzugeben, bei einer Strafe von 200 Dukaten.",
+     "Der Pächter gab nach einem Jahr auf, 1848 wollte niemand die Mühle kaufen, und 1867 bat die Stadt darum, die Ruine abzureißen. Heute stehen rund um den Platz Behörden."
+    ],
+    "look": "Das Finanzamt sieht aus wie ein Palast der italienischen Renaissance, obwohl es noch keine hundert Jahre alt ist."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: Un molino en la Montañeta",
@@ -9062,6 +11163,32 @@
     ],
     "look": "The four giants around the kiosk are fig trees. Their trunks are over a metre wide at the base."
    },
+   "es": {
+    "name": "Portal de Elche",
+    "title": "Plaza del Portal de Elche, la puerta hacia Elche",
+    "short": [
+     "Aquí había una puerta de la muralla, y en ella empezaba el camino a Elche.",
+     "En esta plaza ahorcaban a los condenados, y el alcalde Maisonnave plantó aquí un árbol de la libertad para dejarle un recuerdo mejor."
+    ],
+    "long": [
+     "La puerta se levantó en 1558, la muralla se derribó en 1821, y la plaza quedó unida a la Rambla. Con cada gobierno le cambiaba el nombre: plaza de la Constitución, de Fernando VII, otra vez de la Constitución, del General Franco.",
+     "El quiosco del centro es una copia: el antiguo se retiró en 1975."
+    ],
+    "look": "Los cuatro gigantes que rodean el quiosco son ficus. Sus troncos miden más de un metro de ancho en la base."
+   },
+   "de": {
+    "name": "Portal de Elche",
+    "title": "Plaza del Portal de Elche, das Tor nach Elche",
+    "short": [
+     "Hier stand ein Tor in der Stadtmauer, und dort begann der Weg in die Stadt Elche.",
+     "Auf diesem Platz wurden Verbrecher gehängt, deshalb pflanzte Bürgermeister Maisonnave hier einen Freiheitsbaum: Der Platz sollte eine bessere Erinnerung bekommen."
+    ],
+    "long": [
+     "Das Tor wurde 1558 gebaut, die Mauer 1821 abgerissen, und der Platz wuchs mit der Rambla zusammen. Seinen Namen änderte er mit jeder Regierung: Verfassungsplatz, Ferdinand VII., wieder Verfassungsplatz, General Franco.",
+     "Der Kiosk in der Mitte ist eine Kopie: Den alten baute man 1975 ab."
+    ],
+    "look": "Die vier Riesen rund um den Kiosk sind Feigenbäume. Ihre Stämme sind unten über einen Meter breit."
+   },
    "sources": [
     {
      "title": "Alicante Plaza: El árbol de la libertad",
@@ -9090,7 +11217,7 @@
      "Навесні до монастиря, де вона зберігається, пішки йдуть близько трьохсот тисяч людей."
     ],
     "long": [
-     "Паломництво буває щороку, на другий четвер після Великодня: вісім кілометрів від собору Святого Миколая, з довгими очеретинами й гілочками розмарину в руках. Дорогою пригощають вином і анісовим печивом."
+     "Паломництво буває щороку, на другий четвер після Великодня: трохи більше шести кілометрів від собору Святого Миколая, з довгими очеретинами й гілочками розмарину в руках. Дорогою пригощають вином і анісовим печивом."
     ],
     "look": "На фонтані викарбуване те саме обличчя, а навпроти стоїть хрест із керамічною картиною.",
     "legend": "Розповідають, що 17 березня 1489 року, під час тяжкої посухи, реліквію несли в процесії, і з правого ока на тканині скотилася сльоза. А невдовзі пішов дощ."
@@ -9103,12 +11230,42 @@
      "Every spring about three hundred thousand people walk to the monastery where it is kept."
     ],
     "long": [
-     "The pilgrimage is held every year on the second Thursday after Easter: eight kilometres from the cathedral of San Nicolás, with long canes and sprigs of rosemary in hand. On the way people are treated to wine and aniseed rolls."
+     "The pilgrimage is held every year on the second Thursday after Easter: a little over six kilometres from the cathedral of San Nicolás, with long canes and sprigs of rosemary in hand. On the way people are treated to wine and aniseed rolls."
     ],
     "look": "The same face is carved on the fountain, and opposite stands a cross with a ceramic picture.",
     "legend": "They say that on 17 March 1489, during a terrible drought, the relic was carried in a procession, and a tear rolled down from the right eye on the cloth. Soon afterwards it began to rain."
    },
+   "es": {
+    "name": "Plaza Santísima Faz",
+    "title": "Plaza de la Santísima Faz",
+    "short": [
+     "La plaza lleva el nombre de la Santa Faz, un paño en el que, según la tradición, quedó el rostro de Cristo.",
+     "Cada primavera, unas 300.000 personas caminan hasta el monasterio donde se guarda."
+    ],
+    "long": [
+     "La romería es cada año el segundo jueves después del Domingo de Pascua: algo más de seis kilómetros desde la concatedral de San Nicolás, con una caña en la mano y una ramita de romero. Por el camino se ofrecen vino y rollitos de anís."
+    ],
+    "look": "El mismo rostro está tallado en la fuente, y enfrente hay una cruz con un cuadro de cerámica.",
+    "legend": "Cuentan que el 17 de marzo de 1489, en medio de una sequía terrible, sacaron la reliquia en procesión, y del ojo derecho del paño cayó una lágrima. Poco después empezó a llover."
+   },
+   "de": {
+    "name": "Platz Santísima Faz",
+    "title": "Plaza de la Santísima Faz",
+    "short": [
+     "Der Platz ist nach der Santa Faz benannt, einem Tuch, das der Überlieferung nach das Gesicht Christi trägt.",
+     "Jedes Frühjahr gehen rund 300.000 Menschen zu Fuß zu dem Kloster, in dem es aufbewahrt wird."
+    ],
+    "long": [
+     "Die Wallfahrt findet jedes Jahr am zweiten Donnerstag nach Ostern statt: gut sechs Kilometer von der Konkathedrale San Nicolás, mit langen Rohrstöcken und Rosmarinzweigen in der Hand. Unterwegs gibt es Wein und Aniskringel."
+    ],
+    "look": "Dasselbe Gesicht ist in den Brunnen gemeißelt, und gegenüber steht ein Kreuz mit einem Keramikbild.",
+    "legend": "Man erzählt, dass die Reliquie am 17. März 1489, während einer schrecklichen Dürre, in einer Prozession getragen wurde und eine Träne aus dem rechten Auge auf dem Tuch rann. Bald darauf begann es zu regnen."
+   },
    "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: la Santa Faz de 2026",
+     "url": "https://www.alicante.es/es/noticias/unos-330000-peregrinos-ponen-sus-miradas-santa-faz-que-sera-bien-interes-cultual"
+    },
     {
      "title": "Ayuntamiento de Alicante: Romería al Monasterio de la Santa Faz",
      "url": "https://www.alicante.es/es/contenidos/romeria-al-monasterio-santa-faz"
@@ -9168,6 +11325,34 @@
     ],
     "look": "Look underfoot for squares standing on one corner: Sempere’s drawing began with them."
    },
+   "es": {
+    "name": "El pavimento de Sempere",
+    "title": "Avenida Óscar Esplá: el pavimento de Eusebio Sempere",
+    "short": [
+     "El paseo central de esta avenida se pensó como un cuadro que se puede pisar: el artista Eusebio Sempere lo dibujó en dos tonos de azul.",
+     "Trabajó sobre papel cuadriculado, y cada cuadrito se convirtió en una baldosa de 40 por 40 centímetros."
+    ],
+    "long": [
+     "En diciembre de 1977 Sempere escribió al alcalde: que hicieran las baldosas en dos azules, uno claro y otro oscuro, y si era demasiado difícil, que pusieran las corrientes. El alcalde, Ambrosio Luciáñez, no quiso ni oír hablar de las corrientes. Solo un mes después, el artista contó a un periódico que hacer algo artístico no había salido más caro que comprarlo hecho.",
+     "Así que en el suelo quedaron 4.000 metros cuadrados de cuadrados, rectángulos y líneas rectas, pensados para vibrar como la luz. Desde entonces el paseo se ha reformado bastante, y ya no es del todo como lo imaginó su autor.",
+     "La avenida lleva el nombre del compositor Óscar Esplá. Que se sepa, el compositor y el artista no fueron amigos. Pero están enterrados muy cerca, en el monasterio de la Santa Faz: nadie más de nuestra época descansa allí, y solo los separan unos metros."
+    ],
+    "look": "Busca en el suelo los cuadrados apoyados en una esquina: con ellos empezó el dibujo de Sempere."
+   },
+   "de": {
+    "name": "Semperes Pflaster",
+    "title": "Avenida Óscar Esplá: das Pflaster von Eusebio Sempere",
+    "short": [
+     "Der Weg in der Mitte dieser Avenida war als Gemälde gedacht, über das man gehen kann: Der Künstler Eusebio Sempere entwarf es in zwei Blautönen.",
+     "Er arbeitete auf kariertem Papier, und aus jedem Kästchen wurde eine Platte von 40 mal 40 Zentimetern."
+    ],
+    "long": [
+     "Im Dezember 1977 schrieb Sempere dem Bürgermeister: Man solle die Platten in zwei Blautönen machen, einem hellen und einem dunklen, und wenn das zu schwierig sei, gewöhnliche verlegen. Bürgermeister Ambrosio Luciáñez wollte von gewöhnlichen nichts hören. Schon einen Monat später erzählte der Künstler einer Zeitung, etwas Künstlerisches zu machen sei nicht teurer gewesen, als es fertig zu kaufen.",
+     "So lagen nun auf 4.000 Quadratmetern Quadrate, Rechtecke und gerade Linien unter den Füßen, die wie Licht flimmern sollten. Seitdem wurde der Weg ziemlich verändert und ist nicht mehr ganz so, wie sein Schöpfer ihn sich gedacht hat.",
+     "Die Avenida selbst trägt den Namen des Komponisten Óscar Esplá. Soweit man weiß, waren der Komponist und der Künstler keine Freunde. Und doch liegen sie nah beieinander begraben, im Kloster Santa Faz: Sonst ruht dort niemand aus unserer Zeit, und nur wenige Meter trennen die beiden."
+    ],
+    "look": "Such am Boden Quadrate, die auf einer Ecke stehen: Mit ihnen begann Semperes Zeichnung."
+   },
    "sources": [
     {
      "title": "Ayuntamiento de Alicante: Ruta Sempere",
@@ -9205,6 +11390,30 @@
      "The blast and the fire damaged the houses around, and the old Consulate of the Sea had to be pulled down. In August 1944 the town hall approved the plan of a new square: an even rectangle with arcades."
     ],
     "look": "The architects left their signature on one of the imitation stones of the front: López y Muñoz. It is hard to find, and a pleasure to spot."
+   },
+   "es": {
+    "name": "Plaza del Ayuntamiento",
+    "title": "Plaza del Ayuntamiento, una plaza tras una explosión",
+    "short": [
+     "Esta plaza tan amplia nació de una desgracia: el 31 de julio de 1943 explotó muy cerca la armería «El Gato».",
+     "Murieron 17 personas, entre ellas bomberos y policías."
+    ],
+    "long": [
+     "La explosión y el fuego dañaron las casas de alrededor, y hubo que derribar el antiguo Consulado del Mar. En agosto de 1944 el Ayuntamiento aprobó el proyecto de una plaza nueva: un rectángulo regular con soportales."
+    ],
+    "look": "Los arquitectos dejaron su firma en una de las falsas piedras de la fachada: López y Muñoz. Cuesta encontrarla, y da alegría descubrirla."
+   },
+   "de": {
+    "name": "Rathausplatz",
+    "title": "Plaza del Ayuntamiento: ein Platz nach einer Explosion",
+    "short": [
+     "Dieser weite Platz entstand aus einem Unglück: Am 31. Juli 1943 explodierte ganz in der Nähe das Waffengeschäft „El Gato“.",
+     "Siebzehn Menschen starben, darunter Feuerwehrleute und Polizisten."
+    ],
+    "long": [
+     "Druckwelle und Feuer beschädigten die Häuser ringsum, und das alte Seekonsulat musste abgerissen werden. Im August 1944 genehmigte das Rathaus den Plan für einen neuen Platz: ein gleichmäßiges Rechteck mit Arkaden."
+    ],
+    "look": "Die Architekten haben auf einem der nachgeahmten Steine der Fassade unterschrieben: López y Muñoz. Die Stelle ist schwer zu finden, umso größer ist die Freude."
    },
    "sources": [
     {

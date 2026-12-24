@@ -87,7 +87,7 @@ function pack() {
 // the flame: bright and thin at the nozzle, fading out downwards
 function flame(r, l, inner, outer) {
   const g = new THREE.CylinderGeometry(r * 0.6, r * 0.05, l, 12, 6, true).translate(0, -l / 2, 0), p = g.attributes.position, c = new Float32Array(p.count * 3), a = new THREE.Color(inner), b = new THREE.Color(outer), q = new THREE.Color();
-  for (let i = 0; i < p.count; i++) { const k = -p.getY(i) / l, w = 1 + 0.9 * Math.sin(Math.min(1, k * 2.2) * Math.PI) * (1 - k); p.setX(i, p.getX(i) * w); p.setZ(i, p.getZ(i) * w); q.copy(a).lerp(b, Math.min(1, k * 1.4)).multiplyScalar((1 - k) ** 1.3); c.set([q.r, q.g, q.b], i * 3); }
+  for (let i = 0; i < p.count; i++) { const k = -p.getY(i) / l, w = 1 + 0.9 * Math.sin(Math.min(1, k * 2.2) * Math.PI) * (1 - k); p.setX(i, p.getX(i) * w); p.setZ(i, p.getZ(i) * w); q.copy(a).lerp(b, Math.min(1, k * 1.4)).multiplyScalar(Math.max(0, 1 - k) ** 1.3); c.set([q.r, q.g, q.b], i * 3); }
   g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g;
 }
 

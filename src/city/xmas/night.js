@@ -8,6 +8,9 @@ export const NAVIDAD = {
   windows: 2.4, shops: 2.1, sea: 0x5a5f8c, lamps: 6, sky: { turbidity: 1, rayleigh: 1, mie: 0, g: 0, cover: 0, density: 0 }, bloom: 0.34, amb: 0.09,
 };
 
+// late: the glow in the west is gone, what one sees is what the lamps light
+export const NOCHE = { ...NAVIDAD, deep: 1, color: 0x8ea2e0, power: 0.16, hemi: [0x46507e, 0x3c3038, 0.42], env: 0.22, fog: [0x14131f, 150, 1200], sea: 0x232a48, amb: 0.045 };
+
 const TALL = 200, SIZE = 1024;
 let map = null, org = [0, 0], span = [1, 1];
 
@@ -45,12 +48,12 @@ export function paintNight({ strips, pools, H }) {
 }
 
 // The sky after sunset, drawn once into the cube of the sky box. It has the uniforms of three's Sky, which the caller sets.
-export function eveningSky() {
+export function eveningSky(deep = 0) {
   const num = () => ({ value: 0 });
   return new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, uniforms: { turbidity: num(), rayleigh: num(), mieCoefficient: num(), mieDirectionalG: num(), sunPosition: { value: new THREE.Vector3() } },
+    side: THREE.BackSide, depthWrite: false, uniforms: { turbidity: num(), rayleigh: num(), mieCoefficient: num(), mieDirectionalG: num(), sunPosition: { value: new THREE.Vector3() }, uDeep: { value: deep } },
     vertexShader: 'varying vec3 vD; void main() { vD = (modelMatrix * vec4(position, 1.0)).xyz - cameraPosition; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',
-    fragmentShader: `uniform vec3 sunPosition; varying vec3 vD;
+    fragmentShader: `uniform vec3 sunPosition; uniform float uDeep; varying vec3 vD;
 float h3(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float n3(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y), mix(mix(h3(i + vec3(0, 0, 1)), h3(i + vec3(1, 0, 1)), f.x), mix(h3(i + vec3(0, 1, 1)), h3(i + vec3(1, 1, 1)), f.x), f.y), f.z); }
 float fbm(vec3 p) { float s = 0.0, a = 0.5; for (int i = 0; i < 5; i++) { s += a * n3(p); p = p * 2.03 + 1.7; a *= 0.5; } return s; }
@@ -61,6 +64,7 @@ void main() {
   // long clouds, lit from below on the side of the sunset
   vec3 q = d / (y + 0.22); float k = fbm(vec3(q.x * 1.1 + q.z * 0.5, 2.0, q.z * 3.2 - q.x * 1.4)), cl = smoothstep(0.50, 0.74, k) * smoothstep(0.015, 0.12, y) * (1.0 - 0.6 * smoothstep(0.4, 0.9, y));
   c = mix(c, mix(vec3(0.10, 0.085, 0.20), vec3(1.05, 0.33, 0.24), w * (1.0 - 0.75 * smoothstep(0.08, 0.6, y))) * (0.75 + 0.5 * k), cl * 0.72);
+  c = mix(c, mix(vec3(0.075, 0.058, 0.062), vec3(0.006, 0.010, 0.030), smoothstep(0.0, 0.34, y)) * (1.0 + 0.5 * cl * (1.0 - y)), uDeep);   // night: the town's own haze over the roofs
   // the first stars
   vec3 s = d * 190.0, id = floor(s); float r = h3(id + 3.0), st = step(0.9965, r) * smoothstep(0.42, 0.0, length(fract(s) - 0.5)); c += vec3(0.75, 0.82, 1.0) * st * smoothstep(0.22, 0.7, y) * (1.0 - cl);
   gl_FragColor = vec4(c, 1.0);

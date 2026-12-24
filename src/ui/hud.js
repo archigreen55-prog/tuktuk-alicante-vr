@@ -6,6 +6,7 @@ import { t } from '../i18n.js';
 import { bookButton, bookLine } from './bookButton.js';
 import { IS_PHONE } from '../diag/device.js';
 import { iconOf, drawBadge, zoneColor } from './placeIcons.js';
+import { inColumn } from './topColumn.js';
 import { photoCreditText } from './placeDetail.js';
 
 export class DesktopHud {
@@ -21,6 +22,7 @@ export class DesktopHud {
     this.chip = document.createElement('button'); this.chip.id = 'placeChip'; this.chip.type = 'button'; this.chip.style.display = 'none'; document.body.appendChild(this.chip);
     this.chip.addEventListener('click', () => { if (this.onMore) this.onMore(true); });   // the stop just left: the chip opens its description
     this.card.addEventListener('click', (e) => { if (e.target.closest('[data-more]') && this.onMore) { e.preventDefault(); this.onMore(); } });
+    const up = (e) => () => e.style.display === 'block'; inColumn(this.chip, 5, up(this.chip)); inColumn(this.status, 0, up(this.status), { own: true }); if (IS_PHONE) inColumn(this.card, 4, up(this.card), { min: 54 });   // on a PC the card is below
   }
 
   // panel: the same object as the dashboard's tour state (or null in free ride)

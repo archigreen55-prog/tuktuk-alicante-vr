@@ -1,6 +1,8 @@
 // More monuments of the town, after open photos (docs/report-real-look.md). Same form as in monuments.js: [name, x, z, turn, draw, radius that stops a car].
 // Places from OpenStreetMap: quijano, heroes, archer, cannon, sempere. The knights stand on the terrace of the castle, where the ground is flat. The others stand where their photos show them, to a few metres.
 import { col } from './kit.js';
+import { arniches } from './tourStatues.js';
+import { balmis, barrejon, chapi, knights, archer, lancer } from './townStatues.js';
 
 const WHITE = col('#f1ede4', 1), PALE = col('#e9ddc6', 0.98), STONE = col('#e2c6a0', 0.95), GREY = col('#a8a297', 0.9), DARK = col('#35342f', 0.7), BRONZE = col('#4b4a40', 0.75), RUST = col('#6b4a36', 0.75), CORTEN = col('#7b4a30', 0.85), STEEL = col('#c3c8ca', 1.05), SLATE = col('#4a5058', 0.9), PLINTH = col('#d9cdb4', 1), WATER = col('#6fa9a6', 0.9);
 
@@ -24,15 +26,7 @@ function quijano(q) {
 }
 // the stone frog of the Parque de Quijano
 function frog(q) { const c = PALE; q.turn3('stone', 0, 0, 0, [[0.62, -0.2], [0.6, 0.35], [0.52, 0.42], [0, 0.43]], 10, STONE); q.figure('frog', 'trim', 0, 0.42, 0, 0, 1, c, 0, 0.7); }
-// Ruperto Chapí in front of the theatre: a cream bust with a cloak over its shoulder, lilies round the foot
-function chapi(q) { q.square('trim', 0.62, -0.2, 0.25, PLINTH); q.square('trim', 0.47, 0.25, 2.1, PLINTH, 0.05); q.box('vertex', 0.455, 0.47, -0.27, 0.27, 0.45, 0.95, SLATE); if (!q.k.lite) for (const [y, w] of [[1.7, 0.2], [1.5, 0.3], [1.28, 0.32]]) q.box('vertex', 0.44, 0.452, -w, w, y, y + 0.07, STONE); q.figure('bust', 'trim', 0, 2.1, 0, 0, 1.35, PLINTH, { beard: 1, hair: 1 }, 0.5); lilies(q, 1.7, 34); }
 const lilies = (q, R, n) => { if (q.k.lite) return; for (let i = 0; i < n; i++) { const a = i * 2.4, r = 0.75 + (R - 0.75) * ((i * 0.618) % 1), x = Math.cos(a) * r, s = Math.sin(a) * r; for (let j = 0; j < 5; j++) { const t = a * 3 + j * 1.2566, dx = Math.cos(t) * 0.34, ds = Math.sin(t) * 0.34, w = [-Math.sin(t) * 0.03, Math.cos(t) * 0.03], c = col(j % 2 ? '#4d6b33' : '#3d5a2b', 0.9); sheet(q, [[x - w[0], 0, s - w[1]], [x + w[0], 0, s + w[1]], [x + dx * 0.7 + w[0], 0.42, s + ds * 0.7 + w[1]], [x + dx, 0.5, s + ds]], [Math.cos(t), 0.3, Math.sin(t)], c); } } };
-// Carlos Arniches (Daniel Bañuls): a tall block with his medal, the figures of his theatre standing out of the stone above
-function arniches(q) { q.square('stone', 1.05, -0.2, 0.12, GREY); q.square('trim', 0.8, 0.12, 0.8, PALE); q.square('trim', 0.5, 0.8, 3.0, PALE, 0.02); if (!q.k.lite) { for (const y of [1.55, 2.3]) q.box('vertex', -0.505, 0.505, -0.505, 0.505, y, y + 0.015, STONE); q.box('trim', 0.49, 0.53, -0.2, 0.2, 2.42, 2.9, WHITE); q.box('trim', 0.49, 0.51, -0.3, 0.3, 1.0, 2.2, WHITE); } q.box('trim', -0.42, 0.0, -0.42, 0.42, 3.0, 5.0, PALE, 0.03); q.figure('mourner', 'trim', 0.12, 3.0, 0.16, 0.1, 1.3, PALE, 0, 0.6); q.figure('mourner', 'trim', 0.06, 3.35, -0.18, -0.4, 1.1, PALE, 0, 0.6); }
-// Francisco Javier Balmis: a dark bronze bust on a leaning pillar of rusted steel with a glass plate
-function balmis(q) { q.box('vertex', -0.2, 0.2, -0.42, 0.42, -0.1, 1.85, CORTEN); q.box('vertex', 0.2, 0.215, -0.3, 0.3, 0.75, 1.72, col('#8f9a9e', 0.95)); q.figure('bust', 'vertex', 0, 1.85, 0, 0, 1.25, DARK, { hair: 1 }, 0.5); }
-// Eugenio Barrejón: a small black bust on a white pillar in three steps
-function barrejon(q) { q.square('trim', 1.0, -0.2, 0.3, WHITE); q.square('trim', 0.8, 0.3, 0.75, WHITE, 0.1); q.square('trim', 0.56, 0.75, 2.6, WHITE, 0.06); q.square('trim', 0.66, 2.6, 2.8, WHITE, 0.04); q.square('trim', 0.4, 2.8, 3.2, WHITE, 0.08); q.box('vertex', 0.53, 0.56, -0.3, 0.3, 1.2, 1.9, DARK); q.turn3('vertex', 0, 0, 3.2, [[0.2, 0], [0.12, 0.12], [0.16, 0.25]], 10, DARK); q.figure('bust', 'vertex', 0, 3.42, 0, 0, 1.2, DARK, { beard: 1 }, 0.5); }
 // "Gracias Alicante", from the French of Algeria (Toni Marí Sart, 2014): one arrives with two suitcases, the other opens his arms
 function pieds(q) {
   const c = RUST; q.figure('thinMan', 'vertex', -0.75, 0, 0.2, 0.0, 1.25, c, { bags: 1 }); q.figure('thinMan', 'vertex', 0.95, 0, -0.2, 3.1416, 1.2, c, {});
@@ -46,23 +40,14 @@ function heroes(q) {
   q.turn3('trim', 0, 0, 7.6, [[0.4, 0], [0.5, 0.15], [0.62, 0.4]], 16, PALE); q.square('trim', 0.66, 8.0, 8.2, PALE); q.turn3('trim', 0, 0, 8.2, [[0.3, 0], [0.24, 0.15], [0.44, 0.45], [0.46, 0.8], [0.34, 1.2], [0.12, 1.45], [0.02, 1.5]], 14, STONE);
   for (let i = 0; i < 9; i++) { const a = i / 9 * 6.2832 + 0.3, r = 3.0; q.turn3('vertex', Math.cos(a) * r, Math.sin(a) * r, 0, [[1.0, 0], [1.25, 0.6], [1.05, 1.25], [0.5, 1.55], [0, 1.6]], 8, col(i % 2 ? '#3f5a2c' : '#4a6632', 0.85)); }
 }
-// the iron warriors of the castle
-const helm = (q, x, s, y) => { q.turn3('vertex', x, s, y, [[0.17, 0], [0.18, 0.25], [0.12, 0.4], [0.02, 0.48]], 8, RUST); };
-function knights(q) {
-  for (const [x, t, sh] of [[-1.35, 0, 0], [1.35, 3.1416, 1]]) { const m = Math.cos(t); q.turn3('vertex', x, 0, -0.1, [[0.95, 0], [0.95, 0.14], [0, 0.141]], 20, RUST); q.figure('warrior', 'vertex', x, 0.04, 0, t, 1.25, RUST, { arms: [[[0.2, 1.2, 0.34], [0.45, 1.3, 0.2]], [[0.1, 1.15, -0.36], [0.42, 1.22, -0.18]]] }); helm(q, x, 0, 2.0); rod(q, [x + m * 0.5, 1.6, 0.12 * m], [x + m * 1.15, 3.0, 0.5 * m], 0.045, RUST, 'vertex', 4); rod(q, [x + m * 0.45, 1.75, -0.12], [x + m * 0.7, 1.72, 0.38], 0.03, RUST, 'vertex', 4); if (sh) sheet(q, [[x + 0.25, 1.35, 0.35], [x + 0.25, 1.35, 0.95], [x + 0.3, 2.25, 0.95], [x + 0.3, 2.25, 0.35]], [1, 0, 0], RUST); }
-}
-function archer(q) {
-  q.turn3('vertex', 0, 0, -0.1, [[0.8, 0], [0.8, 0.14], [0, 0.141]], 20, RUST); q.figure('warrior', 'vertex', 0, 0.04, 0, 1.5708, 1.25, RUST, { arms: [[[-0.05, 1.42, 0.45], [0, 1.5, 0.75]], [[-0.05, 1.42, -0.42], [0.08, 1.48, -0.12]]] }); helm(q, 0, 0, 2.0);
-  const B = Array.from({ length: 13 }, (_, i) => { const a = -1.15 + (i / 12) * 2.3; return [-0.15 - Math.cos(a) * 0.95, 1.9 + Math.sin(a) * 1.25, 0]; }); for (let i = 1; i < 13; i++) rod(q, B[i - 1], B[i], 0.025, RUST, 'vertex', 4); rod(q, B[0], [0.1, 1.88, 0], 0.008, DARK, 'vertex', 3); rod(q, [0.1, 1.88, 0], B[12], 0.008, DARK, 'vertex', 3); rod(q, [0.15, 1.86, 0], [-1.5, 1.98, 0], 0.016, RUST, 'vertex', 4);
-}
-function lancer(q) { q.turn3('vertex', 0, 0, -0.1, [[0.8, 0], [0.8, 0.14], [0, 0.141]], 20, RUST); q.figure('warrior', 'vertex', 0, 0.04, 0, 0, 1.25, RUST, { arms: [[[0.1, 1.2, 0.36], [0.35, 1.15, 0.4]], [[-0.1, 1.55, -0.36], [0.02, 1.85, -0.3]]] }); helm(q, 0, 0, 2.0); rod(q, [-1.2, 1.75, -0.37], [1.7, 2.8, -0.37], 0.025, RUST, 'vertex', 4); sheet(q, [[0.5, 0.95, 0.2], [0.5, 0.95, 0.75], [0.5, 1.95, 0.85], [0.5, 1.95, 0.1]], [1, 0, 0], RUST); }
 function cannon(q) { for (const x of [-0.55, 0.45]) q.box('stone', x - 0.2, x + 0.2, -0.4, 0.4, -0.2, 0.55, STONE); const pr = [[-1.1, 0.24], [-0.95, 0.27], [0.2, 0.2], [1.2, 0.15], [1.3, 0.21], [1.4, 0.19]]; for (let i = 1; i < pr.length; i++) { const [a, r0] = pr[i - 1], [b, r1] = pr[i]; rod(q, [a, 0.78, 0], [b, 0.78, 0], (r0 + r1) / 2, DARK, 'vertex', 10); } rod(q, [-1.25, 0.78, 0], [-1.1, 0.78, 0], 0.09, DARK, 'vertex', 8); }
-// "Como una estrella" (Eusebio Sempere, 1978): a twelve-sided body of polished steel tubes on an axis over a round sheet of water
+// "Como una estrella" (Eusebio Sempere, 1978): a twelve-sided body of polished steel tubes on an axis over the round fountain of the Glorieta de la Estrella
 function sempere(q) {
-  q.turn3('stone', 0, 0, 0, [[5.6, -0.3], [5.6, 0.4], [5.2, 0.42], [5.2, 0.3]], 36, GREY); q.turn3('vertex', 0, 0, 0, [[5.2, 0.32], [0.4, 0.36]], 32, WATER); q.turn3('vertex', 0, 0, 0, [[0.4, 0], [0.32, 0.7], [0.07, 0.8], [0.06, 3.2]], 10, DARK);
-  const g = (1 + Math.sqrt(5)) / 2, ax = []; for (const a of [-1, 1]) for (const b of [-1, 1]) ax.push([0, a, b * g], [a, b * g, 0], [a * g, 0, b]); const cy = 3.4;
-  for (const v of ax) { const l = Math.hypot(...v), u = v.map((w) => w / l), t = Math.abs(u[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0]; let e = [u[1] * t[2] - u[2] * t[1], u[2] * t[0] - u[0] * t[2], u[0] * t[1] - u[1] * t[0]]; const el = Math.hypot(...e); e = e.map((w) => w / el); const f = [u[1] * e[2] - u[2] * e[1], u[2] * e[0] - u[0] * e[2], u[0] * e[1] - u[1] * e[0]], n = q.k.lite ? 5 : 15;
-    for (let i = 0; i < n; i++) { const a = i / n * 6.2832, r = 0.33 * (1 - 0.12 * Math.abs(Math.sin(a * 2.5))), len = 0.55 + (u[1] > 0.3 ? 0.55 : 0) + 0.25 * Math.cos(a * 5), p = (d) => [0, 1, 2].map((j) => u[j] * d + (e[j] * Math.cos(a) + f[j] * Math.sin(a)) * r + (j === 1 ? cy : 0)); rod(q, p(0.5), p(0.5 + len), 0.017, STEEL, 'metal', 5); } }
+  // the dry fountain of the roundabout (photos: Zarateman, Varondán): a low wall in a shallow ring, a sloping roof of slabs, grass round the foot
+  const S = q.k.lite ? 24 : 48, SLAB = col('#a98f70', 1.02), TURF = col('#55803a'); q.turn3('stone', 0, 0, 0, [[10.3, -0.3], [10.3, 0.22], [9.9, 0.24], [9.5, 0.1], [8.9, 0.1]], S, GREY); q.turn3('stone', 0, 0, 0, [[8.6, 0], [8.75, 0.55]], S, GREY); q.turn3('stone', 0, 0, 0, [[8.95, 0.55], [8.95, 0.85], [8.8, 0.9]], S, SLAB); q.turn3('stone', 0, 0, 0, [[8.8, 0.9], [4.3, 1.55], [4.3, 1.7]], S, SLAB, { around: 24 }); q.turn3('vertex', 0, 0, 0, [[4.3, 1.62], [3.6, 1.86], [0, 1.95]], S, TURF); q.turn3('vertex', 0, 0, 0, [[0.6, 1.8], [0.55, 2.15], [0.09, 2.2], [0.08, 4.4]], 10, DARK);
+  const ax = [[0, 1, 0], [0, -1, 0]]; for (let i = 0; i < 5; i++) for (const m of [1, -1]) { const a = (i + (m > 0 ? 0 : 0.5)) / 5 * 6.2832; ax.push([0.894 * Math.cos(a), 0.447 * m, 0.894 * Math.sin(a)]); } const cy = 4.5;
+  for (const v of ax) { const l = Math.hypot(...v), u = v.map((w) => w / l), t = Math.abs(u[1]) > 0.8 ? [1, 0, 0] : [0, 1, 0]; let e = [u[1] * t[2] - u[2] * t[1], u[2] * t[0] - u[0] * t[2], u[0] * t[1] - u[1] * t[0]]; const el = Math.hypot(...e); e = e.map((w) => w / el); const f = [u[1] * e[2] - u[2] * e[1], u[2] * e[0] - u[0] * e[2], u[0] * e[1] - u[1] * e[0]], n = q.k.lite ? 6 : 16;
+    for (let i = 0; i < n; i++) { const a = i / n * 6.2832, r = 0.33 * (1 - 0.12 * Math.abs(Math.sin(a * 2.5))), len = 0.85 + (u[1] > 0.8 ? 1.5 : 0) + 0.2 * Math.cos(a * 5), p = (d) => [0, 1, 2].map((j) => u[j] * d + (e[j] * Math.cos(a) + f[j] * Math.sin(a)) * r + (j === 1 ? cy : 0)); rod(q, p(0.45), p(0.45 + len), 0.026, STEEL, 'metal', 5); } }
 }
 // 25 May 1938, the bombing of the market: a steel plate with three hundred holes in the pavement behind it
 function may25(q) { const W = 2.6, H = 2.1; q.box('metal', -H, H, -W, W, -0.1, 0.035, STEEL); if (q.k.lite) return; const y = 0.042, up = Array(4).fill([0, 1, 0]), mark = (x, s, a, b, t) => { const c = Math.cos(t), d = Math.sin(t); q.k.quad('vertex', [[-a, -b], [a, -b], [a, b], [-a, b]].map(([u, v]) => q.P(x + u * c - v * d, y, s + u * d + v * c)), up, [0, 0, 1, 0, 1, 1, 0, 1], DARK); }; for (let i = 0; i < 9; i++) for (let j = 0; j < 17; j++) mark(-H + 0.35 + i * 0.33, -W + 0.25 + j * 0.3, 0.07, 0.014, (i * 7 + j * 5) % 4 * 0.7); for (const [x, w] of [[1.35, 1.9], [1.6, 2.2], [1.85, 1.1]]) for (let j = 0; j < 18; j++) if (j % 6 !== 5) mark(x, -w + (j + 0.5) * (2 * w / 18), 0.06, w / 26, 0); }
@@ -74,8 +59,24 @@ function despertar(q) {
   for (let i = from; i < c.length; i += 3) { const y = p[i + 1] - O[1], a = Math.atan2(p[i + 2] - O[2], p[i] - O[0]), w = Math.sin(a * 9 + Math.sin(y * 2.3) * 1.4) * 0.5 + Math.sin(a * 23 + y * 1.7) * 0.3 + Math.sin(y * 7 + a * 3) * 0.2, m = Math.min(1, Math.max(0, 0.75 - y * 0.24 + w * 0.42)); c[i] *= A.r + (B.r - A.r) * m; c[i + 1] *= A.g + (B.g - A.g) * m; c[i + 2] *= A.b + (B.b - A.b) * m; }
 }
 
+// the Nativity (association of crib makers, 1984) on the boulevard of Óscar Esplà: a frame of ochre bronze with a comet and a ribbon, the family inside, on a block of washed concrete.
+// After open photos (Wikimedia Commons: Varondán); the place is read off the photos (the bank and the arcade behind it), to some twenty metres
+function nativity(q) {
+  const G = col('#b08a45', 1.05), L = col('#c9a667', 1.05), U = (px, py, d = 0) => [d, 1.2 + (1290 - py) / 522, -(px - 627) / 522], line = (P, r, c, d = 0) => { const n = q.k.lite ? 1 : 5, out = []; for (let i = 0; i < P.length - 1; i++) { const [a, b, e, f] = [P[Math.max(0, i - 1)], P[i], P[i + 1], P[Math.min(P.length - 1, i + 2)]]; for (let j = 0; j < n; j++) { const t = j / n; out.push([0, 1].map((k) => 0.5 * (2 * b[k] + (e[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * e[k] - f[k]) * t * t + (3 * b[k] - a[k] - 3 * e[k] + f[k]) * t ** 3))); } } out.push(P[P.length - 1]);
+    for (let i = 1; i < out.length; i++) { const t = (i - 0.5) / (out.length - 1), over = (u, v) => [u[0] + (u[0] - v[0]) * 0.12, u[1] + (u[1] - v[1]) * 0.12]; rod(q, U(...over(out[i - 1], out[i]), d), U(...over(out[i], out[i - 1]), d), r * (0.8 + 0.45 * t), c, 'vertex', 8); } };
+  q.square('trim', 0.4, -0.2, 0.18, GREY); q.square('trim', 0.46, 0.18, 1.2, col('#c8b9a0', 0.95), 0.01); q.box('vertex', 0.455, 0.48, -0.28, 0.28, 0.55, 1.03, G);
+  for (const m of [1, -1]) { q.box('vertex', -0.14, 0.02, m * 0.215 - 0.068, m * 0.215 + 0.068, 1.2, 3.0, G); q.box('vertex', -0.14, 0.02, m * 0.13 - 0.05, m * 0.13 + 0.05, 2.78, 3.0, G); } q.box('vertex', -0.14, 0.02, -0.283, 0.283, 2.86, 3.0, G);
+  for (const [w, y0, y1, d] of [[0.055, 2.55, 3.36, 0.03], [0.034, 2.55, 3.46, 0.045], [0.014, 2.5, 3.58, 0.06]]) q.box('vertex', -0.02, d, -w, w, y0, y1, L);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * 6.2832 + 1.5708, b = (h) => [0.05, 2.43 + Math.sin(a + h) * 0.045, Math.cos(a + h) * 0.045], t = [0.05, 2.43 + Math.sin(a) * (i === 3 ? 0.2 : 0.14), Math.cos(a) * 0.14]; sheet(q, [b(-0.6), t, t, b(0.6)], [1, 0, 0], L); }
+  for (let i = 0; i < 8; i++) { const f = (j) => { const t = j / 4 - 1; return [0.09 - 0.04 * t * t, 2.62 + 0.08 * t * t, t * 0.34]; }, a = f(i), b = f(i + 1); sheet(q, [[a[0], a[1], a[2]], [b[0], b[1], b[2]], [b[0], b[1] + 0.11, b[2]], [a[0], a[1] + 0.11, a[2]]], [1, 0, 0], L); }
+  const ball = (px, py, r, d) => { const [x, y, z] = U(px, py, d); q.turn3('vertex', x, z, y, [[0, -r * 1.2], [r * 0.8, -r * 0.75], [r, 0], [r * 0.8, r * 0.75], [0, r * 1.15]], 8, L); };
+  ball(604, 855, 0.055, 0.1); line([[600, 895], [560, 930], [540, 1010], [548, 1090], [545, 1170], [505, 1285]], 0.048, L, 0.1); line([[610, 895], [622, 960], [600, 1010]], 0.04, L, 0.09); line([[545, 1060], [580, 1090]], 0.035, L, 0.13); line([[545, 1190], [600, 1260], [660, 1292]], 0.04, L, 0.1);
+  ball(642, 988, 0.052, 0.13); line([[655, 965], [695, 1020], [722, 1100], [715, 1170], [660, 1130]], 0.05, L, 0.1); line([[715, 1170], [680, 1220], [720, 1290]], 0.045, L, 0.1); line([[655, 1130], [605, 1170], [585, 1240]], 0.03, L, 0.12);
+  ball(600, 1048, 0.034, 0.17); line([[605, 1070], [635, 1105]], 0.042, L, 0.16); line([[610, 1070], [632, 1030]], 0.015, L, 0.17); line([[598, 1075], [570, 1088]], 0.015, L, 0.17);
+}
+
 export const STATUES = [
-  ['quijano', 146, -632, 1.2, quijano, 4.2], ['frog', 158, -625, 2.4, frog, 0.7], ['chapi', 41.3, -38.6, 1.19, chapi, 1], ['arniches', -52, 497, 0.8, arniches, 1.1], ['balmis', -117, 293, 2.2, balmis, 0.6], ['barrejon', -205, 243, 1.3, barrejon, 1.1],
+  ['quijano', 146, -632, 1.2, quijano, 4.2], ['frog', 158, -625, 2.4, frog, 0.7], ['chapi', 41.3, -38.6, 1.19, chapi, 1, 0.6], ['arniches', -52, 497, 0.8, arniches, 1.1, 0.7], ['balmis', -117, 293, 2.2, balmis, 0.6, 0.6], ['barrejon', -205, 243, 1.3, barrejon, 1.1, 0.6],
   ['pieds noirs', 6.4, 439, 2.4, pieds, 1.9], ['heroes', -449, -791, 0.6, heroes, 1.5], ['knights', 558, -316, 0.6, knights, 2.3], ['archer', 555, -353, 0.4, archer, 0.9], ['lancer', 545, -338, 0.3, lancer, 0.9], ['cannon', 535, -376, -0.9, cannon, 1.2],
-  ['sempere', -738, 277, 0, sempere, 5.8], ['25 de mayo', -26, -319, 1.5708, may25, 0], ['despertar', 840, -101, 0.65, despertar, 1],
+  ['sempere', -738, 277, 0, sempere, 10.2], ['25 de mayo', -26, -319, 1.5708, may25, 0], ['despertar', 840, -101, 0.65, despertar, 1], ['natividad', -738.4, 353, -0.19, nativity, 0.6],
 ];

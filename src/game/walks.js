@@ -35,7 +35,7 @@ export function createWalks(g) {
       if (kind === 'down') start(w, w.down, 'down'); else if (kind === 'far') start(w, [...s.p, ...w.up.slice(1)], 'up', new Way(s.p).L); else { start(w, w.up, 'up'); if (!g.onFoot()) g.out(); } g.sound('gate.ok');
     },
     close() { const p = g.me(); hidden = [p.x, p.z]; top = offer = null; stop(); g.ui.set(null); },
-    // s: null (a menu, a race, a tour with guests) or { kmh, held: another card is up }
+    // s: null (a menu, a race, a tour with guests) or { kmh, held: another card is up, told: a story is being told, a new walk waits for its end }
     frame(dt, s) {
       if (!s) { if (idle === 0) { g.ui.set(null); g.marks.hide(); } if ((idle += dt) > 3) { stop(); offer = top = null; } return; } idle = 0; const p = g.me(), on = g.onFoot();
       if (go) {
@@ -43,7 +43,7 @@ export function createWalks(g) {
         if (go.leg === 'down' && !on) stop(); else if (on && p.low && near(p, go.way.p.at(-1), go.leg === 'up' ? go.w.r : 5)) reach(); else g.marks.show(go.way, go.s, dt);
       }
       if (!go && (wait -= dt) <= 0) { wait = 0.2; offer = look(p, on, s.kmh); }
-      g.ui.set(s.held && !go ? null : line(on, p));
+      g.ui.set(s.held || (s.told && !go) ? null : line(on, p));
     },
     // for the maps: the points of the way and a number that changes with it
     get line() { return go ? go.way.p : null; }, get version() { return version; }, get now() { return go ? go.leg : offer ? offer.kind : null; }, done,

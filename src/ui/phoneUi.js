@@ -14,18 +14,20 @@ const CSS = /* css */ `
 html.ui-phone { touch-action: manipulation; overscroll-behavior: none; }
 html.ui-phone #attr, html.ui-phone #debug, html.ui-phone #vrbutton { display: none !important; }
 /* start screen: two columns, no tables of keys */
-/* the desktop HUD, restyled */
+/* the desktop HUD, restyled; 97vh: the pedals and the hand brake grow with the height of the screen, the card stays left of them */
 html.ui-phone #tourHud { left: 50%; right: auto; top: 6px; transform: translateX(-50%); min-width: 0; width: max-content; max-width: min(44vw, 340px); padding: 5px 10px; font-size: 13px; text-align: center; pointer-events: none; }
 html.ui-phone #placeChip { top: 100px; max-width: min(52vw, 400px); padding: 7px 14px; font-size: 13px; }
 html.ui-phone #tourHud .l1 { font-size: 12px; } html.ui-phone #tourHud .l2 { font-size: 16px; } html.ui-phone #tourHud .l3, html.ui-phone #tourHud .l4 { font-size: 13px; }
-html.ui-phone #tourCard { left: 50%; bottom: auto; top: 54px; transform: translateX(-50%); width: min(58vw, 540px); max-height: calc(100vh - 150px); overflow-y: auto; font-size: 15px; z-index: 8; background: rgba(10, 14, 20, .88); pointer-events: none; }
+html.ui-phone #tourCard { left: 50%; bottom: auto; top: 54px; transform: translateX(-50%); width: min(58vw, 540px, 100vw - 97vh - 56px); max-height: calc(100vh - 96px - var(--at, 54px)); overflow-y: auto; font-size: 15px; z-index: 8; background: rgba(10, 14, 20, .88); pointer-events: none; }
 html.ui-phone #tourCard.mode-card, html.ui-phone #tourCard.mode-summary { pointer-events: auto; touch-action: pan-y; }
+html.ui-phone #tourCard.mode-card { max-height: calc(87vh - 26px - var(--at, 54px)); }   /* down to the horn: its last line says to hold still for the photo */
 html.ui-phone #tourCard.mode-card .b { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
-html.ui-phone #tourCard.mode-text { width: min(52vw, 480px); top: 58px; font-size: 14px; padding: 8px 12px; }
+html.ui-phone #tourCard.mode-text { width: min(52vw, 480px, 100vw - 97vh - 56px); top: 58px; font-size: 14px; padding: 8px 12px; }
 html.ui-phone #tourCard .t { font-size: 18px; } html.ui-phone #tourCard .c { font-size: 13px; }
 html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; bottom: auto; width: 110px; height: 110px; z-index: 8; pointer-events: auto; transition: width .15s, height .15s; }
 /* toast, summary buttons, menu */
-.ph-toast { position: fixed; left: 50%; top: 31%; transform: translateX(-50%); z-index: 45; max-width: 60vw; padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 20px/1.25 system-ui, sans-serif; text-align: center; pointer-events: none; display: none; }
+.ph-toast { position: fixed; left: 50%; top: max(31%, var(--col, 0px)); transform: translateX(-50%); z-index: 45; max-width: min(60vw, 100vw - 97vh - 56px); padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 20px/1.25 system-ui, sans-serif; text-align: center; pointer-events: none; display: none; }
+@media (max-height: 405px) { html.ui-phone .ph-toast { top: max(118px, var(--col, 0px)); } }   /* under "get out" */
 .ph-sum { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 45; display: none; gap: 14px; max-width: 96vw; } .ph-sum > * { white-space: nowrap; }
 .ph-btn { font: 700 16px system-ui, sans-serif; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 2px solid #ffd166; background: rgba(16, 22, 28, .9); color: #ffd166; touch-action: manipulation; }
 .ph-more { position: fixed; right: 12px; bottom: 10px; z-index: 95; display: none; width: 42px; height: 42px; padding: 0; border-radius: 50%; border: 2px solid #ffd166; background: rgba(16, 22, 28, .92); color: #ffd166; font: 700 20px system-ui, sans-serif; box-shadow: 0 2px 10px rgba(0, 0, 0, .5); }
@@ -91,7 +93,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     { label: 'set.music', group: 'sound', check: true, get: () => loadSetting('music.on', true) !== false, set: (v) => { saveSetting('music.on', v); api.applySound(); } },
     { label: 'set.fov', group: 'picture', options: () => [[90, t('set.fovNear')], [100, t('set.fovMid')], [110, t('set.fovWide')]], get: () => settings.fov, set: (v) => { saveSetting('phone.fov', +v); api.applyFov(); } },
     { label: 'set.res', group: 'picture', options: () => [['std', t('set.resStd')], ['high', t('set.resHigh')], ['eco', t('set.resEco')]], get: () => loadSetting('phone.res', 'std'), set: (v) => { saveSetting('phone.res', v); api.applyRes(); } },
-    ...(api.timeOfDay ? [{ label: 'set.time', group: 'picture', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
+    ...(api.timeOfDay ? [{ label: 'set.time', group: 'picture', options: () => [['evening', t('set.timeEvening')], ['navidad', t('set.timeNavidad')], ['noche', t('set.timeNoche')], ['day', t('set.timeDay')]], get: api.timeOfDay, set: (v) => { saveSetting('look.time', v); location.reload(); } }] : []),   // the city is built for one light, so the page starts again
     { label: 'set.vibration', group: 'sound', check: true, get: () => settings.vibrate, set: (v) => { saveSetting('phone.vibrate', v); touch.setConfig({ vibrate: v }); } },
     { label: 'set.lookReturn', group: 'drive', check: true, get: () => settings.lookReturn, set: (v) => { saveSetting('phone.lookReturn', v); touch.setConfig({ lookReturn: v }); } },
   ];

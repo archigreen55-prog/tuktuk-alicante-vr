@@ -10,7 +10,7 @@ export default {
   'sum.skill': 'Skill', 'sum.skillLine': 'smashed {sm} · near misses {nm} · drift {d} s → {v}', 'sum.dist': 'Distance', 'sum.notReached': 'not reached',
   'sum.again': 'Again', 'sum.tour': 'Real tour', 'sum.book': 'Book the real tour', 'sum.trial': 'Test drive · ',
   'sum.note': "It's a game. On the real tour we don't break walls, but the thrill is the same 😉",
-  'book.short': 'Book a tour', 'book.how': 'WhatsApp opens with a ready message. The tuk-tuk company answers you there: the time, the route, the price.', 'book.open': 'Open WhatsApp',
+  'book.short': 'Book a tour', 'book.see': 'See it for real', 'book.how': 'WhatsApp opens with a ready message. The tuk-tuk company answers you there: the time, the route, the price.', 'book.open': 'Open WhatsApp',
   'book.who': 'This tour is organised, sold and operated by {c}, tax ID {n}. We only show the tour and pass on your booking. {c} gives you the receipt and is responsible for the ride.',
   'rot.title': 'Turn the phone sideways', 'rot.text': 'The game runs only sideways; while the phone is upright, it is paused.',
   // ---- events on the way
@@ -51,7 +51,7 @@ export default {
     'set.steer': 'Steering', 'set.steerButtons': 'buttons', 'set.steerSlider': 'slider', 'set.gas': 'Gas pedal', 'set.gasAnalog': 'smooth', 'set.gasFull': 'full',
   'set.level': 'Crazy Tuk level', 'set.autoGas': 'The tuk-tuk holds the gas itself', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Field of view',
   'set.res': 'Quality', 'set.resStd': 'normal', 'set.resHigh': 'high', 'set.resEco': 'economy',
-  'set.time': 'Time of day (the game restarts)', 'set.timeEvening': 'Sunset', 'set.timeNavidad': 'Christmas evening', 'set.timeDay': 'Day', 
+  'set.time': 'Time of day (the game restarts)', 'set.timeEvening': 'Sunset', 'set.timeNavidad': 'Christmas evening', 'set.timeNoche': 'Christmas at night', 'set.timeDay': 'Day', 
   'set.vibration': 'Vibration', 'set.lookReturn': 'The view returns forward by itself', 'set.language': 'Language',
   // ---- phone interface: menu
   'ph.newTour': 'New tour', 'ph.freeRide': 'Free ride', 'ph.more': '↓ more settings', 'ph.install': 'Install as an app',
@@ -213,7 +213,7 @@ export default {
   'race.share': 'Challenge a friend', 'race.shareNote': 'Your friend gets a link and races your run.', 'race.copied': 'Link copied. Paste it into the chat with your friend.', 'race.copyByHand': 'Copy this link and send it to your friend:',
   'race.shareText': '{n} challenges you to a tuk-tuk race in Alicante: {tr}, {s}. Beat it!', 'race.again': 'Again', 'race.rematch': 'Hand the phone to a friend', 'race.menu': 'Main menu', 'race.invite': '{n} challenges you: {tr}, {s}', 'race.take': 'Accept', 'race.unavailable': 'The races did not load',
   'pick.coins': 'Coins go to the garage: {v} so far. They buy vehicles, engine and tyres', 'garage.carShort': 'Have a look for now. {v} more to go', 'garage.carLook': 'Have a look and buy it whenever you like',
-  'fare.ask': '🙋 They offer {v} for a tour', 'fare.what.half': '30 min tour · {n} sights', 'fare.what.hour': '1 hour tour · {n} sights', 'fare.yes': 'Take', 'fare.no': 'Not now', 'fare.nope': 'No', 'fare.haggle': 'Haggle', 'fare.name': 'Say it', 'fare.firm': 'I insist', 'fare.say': 'How much do you want?', 'fare.now': 'They offer {v}', 'fare.lastWord': 'Their last word: {v}',
+  'fare.ask': '🙋 {v} for a tour?', 'fare.what.half': '30 min tour · {n} sights', 'fare.what.hour': '1 hour tour · {n} sights', 'fare.yes': 'Take', 'fare.no': 'Not now', 'fare.nope': 'No', 'fare.haggle': 'Haggle', 'fare.name': 'Say it', 'fare.firm': 'I insist', 'fare.say': 'How much do you want?', 'fare.now': 'They offer {v}', 'fare.lastWord': 'Their last word: {v}',
   'fare.r.more': '“Too much, but we add a bit”', 'fare.r.last': '“We cannot pay more”', 'fare.r.gone': '👋 No deal, they walked away', 'fare.ship': '🙋 Can you take us?', 'fare.shipTo': 'We are going to: {v}',
   'fare.wait': '👍 Deal: {v}', 'fare.coming': 'Wait, they are coming', 'fare.closer': 'Drive closer and stop', 'fare.taken': 'Somebody else took them', 'fare.far': 'You drove off, they are still waiting',
   'fare.hint': '🙋 Drive up to people and take the tour or haggle. Nobody gets in unasked', 'fare.sign.half': '30 min · {v}', 'fare.sign.hour': '1 h · {v}',
@@ -242,4 +242,6 @@ export default {
   'sto.mute': '🔇 text only', 'sto.noVoice': '🔇 There is no voice here yet, so follow the text', 'sto.soundOn': '🔈 Turn the sound on with the round button at the top',
   'sto.marks': 'Story signs over the places', 'sto.auto': 'Audio guide starts by itself nearby', 'ph.stories': '📖 Stories of the town',
   'sto.g.sights': 'Main sights', 'sto.g.basilica': 'Inside the basilica', 'sto.g.statues': 'Statues', 'sto.g.houses': 'Houses', 'sto.g.war': 'War and memory', 'sto.g.old': 'House by house',
+  'sto.g.agenda': 'What’s on', 'ag.name': 'What’s on', 'ag.title': 'What’s on in Alicante', 'ag.map': 'Map of the town', 'ag.now': 'on now', 'ag.later': 'Later', 'ag.none': 'No big events in the next few days. The map of the centre is on the column: pick a place and go.', 'ag.check': 'Times can change: check the official page before you go.',
+  'ag.k.cartelexplanada': 'Column on the Explanada', 'ag.k.cartelpuertadelmar': 'Column at Puerta del Mar', 'ag.k.cartelmercado': 'Column by the market', 'ag.k.cartelpuerto': 'Column by the port',
 };

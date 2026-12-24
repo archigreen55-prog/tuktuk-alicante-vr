@@ -1,5 +1,5 @@
 {
- "_help": "Where a story stands: monument(s) of src/city/real/monuments.js, osm houses of city.json, p [x, z] in metres of the game, line [[x, z], ...] of a street, or room with e to the right, v into the church, y up. h: height, r: radius or half the width of a line, at: where the sign hangs (tools/place-stories.mjs), sign: its height, picture: the place of TukTuk OS whose drawing on the map opens it, name: the short name of a place, album: the group of stories inside it, halt: where the tuk-tuk is put to see it (the stop of the tour when it is not said), when: it stands there only while the streets are dressed for that season.",
+ "_help": "Where a story stands: monument(s) of src/city/real/monuments.js, osm houses of city.json, p [x, z] in metres of the game, line [[x, z], ...] of a street, or room with e to the right, v into the church, y up. h: height, r: radius or half the width of a line, at: where the sign hangs (tools/place-stories.mjs), sign: its height, picture: the place of TukTuk OS whose drawing on the map opens it, name: the short name of a place, album: the group of stories inside it, halt: where the tuk-tuk is put to see it (the stop of the tour when it is not said), when: it stands there only while the streets are dressed for that season. live: the poster columns, whose text is not in stories.json but follows the date (data/events.json, src/game/agenda.js).",
  "stories": {
   "nicolas": {"osm": ["way/83998999", "relation/1256494"], "at": [271.3, 24.3]},
   "estacion": {"osm": ["way/20987191"], "picture": "estacion", "at": [-772.6, 130.5]},
@@ -13,7 +13,7 @@
   "lift": {"p": [798, -109.5], "r": 2, "h": 3, "halt": [822, -106]},
   "graffiti": {"p": [646, -359], "h": 2, "r": 2},
   "arnicheshouse": {"p": [-4.7, 212.9], "h": 3, "r": 0.8},
-  "arnichestheatre": {"p": [-764, 300], "kind": "square", "r": 16, "h": 3, "picture": "teatroArniches"},
+  "arnichestheatre": {"osm": ["way/274134319"], "kind": "house", "picture": "teatroArniches", "at": [-767.7, 297.7], "sign": 7},
   "meliahotel": {"osm": ["way/156841485"], "at": [617.9, 318.2], "picture": "melia"},
   "crownvirgin": {"p": [571.5, -40.0], "h": 9, "r": 2.2, "sign": 6},
   "belltower": {"p": [575.6, -32.6], "h": 16, "r": 3, "sign": 4.6, "halt": [550, -47]},
@@ -51,7 +51,8 @@
   "foguerer": {"monuments": ["foguerer"], "h": 6.5},
   "campoamor": {"monuments": ["campoamor"]},
   "constitution": {"monuments": ["constitution"], "h": 6},
-  "angels": {"monuments": ["angels"], "h": 4},
+  "angels": {"monuments": ["angels"], "h": 3.2},
+  "reemplazo": {"monuments": ["caidos aire"], "h": 3.6, "at": [518.8, 166.4]},
   "varela": {"monuments": ["varela"], "h": 1.8},
   "jorgejuan": {"monuments": ["jorge juan"]},
   "dario": {"monuments": ["dario"]},
@@ -64,6 +65,7 @@
   "warriors": {"monuments": ["knights", "archer", "lancer"], "h": 2.6},
   "cannon": {"monuments": ["cannon"], "h": 1.6},
   "sempere": {"monuments": ["sempere"], "h": 9},
+  "natividad": {"monuments": ["natividad"], "h": 3.6},
   "belengigante": {"p": [431.5, 91.5], "r": 7, "h": 17, "at": [427.3, 84.7], "sign": 5, "when": "navidad"},
   "lamaignere": {"osm": ["relation/21057400"], "at": [410.9, 170.1]},
   "chapuli": {"osm": ["way/1534643762"], "at": [384.9, 183.3]},
@@ -194,5 +196,11 @@
   "mercado": {"name": {"uk": "Центральний ринок", "en": "Central Market"}, "osm": ["way/21410214"], "icon": "🍅", "at": [-14.8, -234.2]},
   "luceros": {"name": {"uk": "Площа Лусерос", "en": "Luceros Square"}, "kind": "square", "icon": "⛲", "p": [-409.4, -28], "r": 26, "h": 8},
   "sanFrancisco": {"name": {"uk": "Вулиця з грибами", "en": "Mushroom Street"}, "kind": "street", "icon": "🍄", "at": [60, 204], "r": 5, "line": [[100.7, 197.2], [21.1, 211.4], [-42.1, 226]]}
+ },
+ "live": {
+  "cartelexplanada": {"monument": "cartel explanada", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5},
+  "cartelpuertadelmar": {"monument": "cartel puerta del mar", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5},
+  "cartelmercado": {"monument": "cartel mercado", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5},
+  "cartelpuerto": {"monument": "cartel puerto", "group": "agenda", "kind": "statue", "icon": "🗓️", "h": 4.4, "sign": 5.5}
  }
 }

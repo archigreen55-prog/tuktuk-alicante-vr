@@ -6,6 +6,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { RoadGraph } from '../src/game/route.js';
 import { mergePlaces } from '../src/game/placesData.js';
 import { Terrain } from '../src/city/terrain.js';
+import { PLAZA_MAR, LEVEL as MALL_Y, CAR_PARK, HALL, INSIDE, toWorld } from '../src/city/real/plazaMarShape.js';
 import { BBOX, ORIGIN, M_LAT, M_LON, proj, unproj, rectOf } from './area.mjs';
 import { roadProfile, pinJunctions, carveRoad, shapeInside } from './terrain-ops.mjs';
 
@@ -180,7 +181,8 @@ function addBuilding(outer, holes, t, id, osmId) {
 for (const e of E) {
   const t = e.tags || {};
   if (!t.building) continue;
-  if (e.type === 'way') addBuilding(geomToPts(e.geometry), [], t, e.id, 'way/' + e.id);
+  if ('way/' + e.id === PLAZA_MAR) addBuilding(HALL.map((p) => toWorld(...p)), [], t, e.id, PLAZA_MAR);   // without its car park: the tuk-tuk drives there
+  else if (e.type === 'way') addBuilding(geomToPts(e.geometry), [], t, e.id, 'way/' + e.id);
   else if (e.type === 'relation') {
     const seg = (role) => e.members.filter((m) => m.type === 'way' && m.role === role && m.geometry)
       .map((m) => m.geometry.map((g, i) => ({ ...g, id: (i === 0 || i === m.geometry.length - 1) ? `${g.lat.toFixed(7)},${g.lon.toFixed(7)}` : `${m.ref}:${i}` })));
@@ -217,7 +219,7 @@ let junctionCount = 0;
 const EXPLANADA_WAY = 20490190;
 for (const e of E) {
   const t = e.tags || {};
-  if (e.type !== 'way' || !t.highway || !ROAD_W[t.highway]) continue;
+  if (e.type !== 'way' || !t.highway || !ROAD_W[t.highway] || INSIDE.has(e.id)) continue;
   const pts = geomToPts(e.geometry);
   if (t.area === 'yes') {
     const ring = cleanRing(pts);
@@ -465,6 +467,17 @@ const SIDEWALK_W = { primary: 3.5, primary_link: 2, secondary: 3, secondary_link
 const CARVE_RANK = ['pedestrian', 'service', 'living_street', 'busway', 'residential', 'unclassified', 'tertiary', 'secondary', 'primary_link', 'primary'];
 const terrainStats = {};
 const nodeHeight = new Map(); // OSM node id -> smoothed road height (the tour graph reads grades from it)
+// the Pyramid (src/city/real/pyramid.js) stands on a level terrace cut into the slope: 45° to the map, metres along and across its slab
+{
+  const X = 1166, Z = -1168, Y = 28.8, SOFT = 12, c = Math.SQRT1_2, t = terrain;
+  for (let j = 0; j < t.rows; j++) for (let i = 0; i < t.cols; i++) {
+    const x = t.x0 + i * t.dx - X, z = t.z0 + j * t.dz - Z, u = (x - z) * c, v = (x + z) * c, d = Math.hypot(Math.max(-74 - u, 0, u - 93), Math.max(-33 - v, 0, v - 38));
+    if (d < SOFT) t.set(i, j, Y + (t.at(i, j) - Y) * (d / SOFT) ** 2 * (3 - 2 * d / SOFT));
+  }
+  // the car park of Plaza Mar 2 is level up to its wall and three metres into the house
+  const near = (x, z) => [[0, 0], [3, 0], [-3, 0], [0, 3], [0, -3]].some(([a, b]) => pip([x + a, z + b], CAR_PARK)), hall = HALL.map((p) => toWorld(...p));
+  for (let j = 0; j < t.rows; j++) for (let i = 0; i < t.cols; i++) { const x = t.x0 + i * t.dx, z = t.z0 + j * t.dz; if (pip([x, z], CAR_PARK) || (pip([x, z], hall) && near(x, z))) t.set(i, j, MALL_Y); }
+}
 {
   const order = roads.map((r, i) => i).sort((a, b) => CARVE_RANK.indexOf(roads[a].k) - CARVE_RANK.indexOf(roads[b].k));
   const profiles = roads.map((r, i) => ({ P: roadProfile(terrain, ringPts(r.p)), nodes: roadNodes[i], rank: CARVE_RANK.indexOf(r.k) }));
@@ -721,6 +734,8 @@ function backAlong(rp, dists) {
   return out;
 }
 const tourPlaces = {};
+// stops that stay where the races, records and tours were made when the map grew to the north-east (0.77.0): metres of the game
+const STOP_AT = { postiguet: [648.3, 25.8], adda: [55.2, -958] };
 const tourIssues = [];
 for (const [id, spec] of Object.entries(tourSpec?.places || {})) {
   const found = spec.osm ? resolveOsm(spec.osm) : null;
@@ -739,10 +754,10 @@ for (const [id, spec] of Object.entries(tourSpec?.places || {})) {
   if (!look) { tourIssues.push(`${id}: needs "osm" or "at"`); continue; }
   // a drivable street place (the Rambla) snaps to itself unless `road` says otherwise
   const roadName = spec.road || (found?.street && found.els.some((e) => drivable(e.tags)) ? spec.osm : null);
-  const rp = nearestRoadPoint(at || look, roadName);
+  const rp = nearestRoadPoint(STOP_AT[id] || at || look, roadName); if (rp && STOP_AT[id]) rp.d = Math.hypot(rp.q[0] - look[0], rp.q[1] - look[1]);
   if (!rp) { tourIssues.push(`${id}: no drivable street nearby`); continue; }
-  // a point of TukTuk OS outside the play area has no street of the game near it (the Palmeral, the stadium): not a place of the game (a place with a road hint is snapped on purpose: Postiguet)
-  if (spec.os && !spec.road && rp.d > OUT_OF_ZONE) { tourIssues.push(`${id}: outside the play area (the nearest street is ${Math.round(rp.d)} m away)`); console.log(`place ${id.padEnd(13)} outside the play area (the nearest street is ${Math.round(rp.d)} m away): not a place of the game`); continue; }
+  // (the stadium Rico Pérez stands beyond the edge though its street is inside now) a point of TukTuk OS outside the play area has no street of the game near it (the Palmeral, the stadium): not a place of the game (a place with a road hint is snapped on purpose: Postiguet)
+  if (spec.os && !spec.road && (rp.d > OUT_OF_ZONE || id === 'ricoPerez')) { tourIssues.push(`${id}: outside the play area (the nearest street is ${Math.round(rp.d)} m away)`); console.log(`place ${id.padEnd(13)} outside the play area (the nearest street is ${Math.round(rp.d)} m away): not a place of the game`); continue; }
   tourPlaces[id] = {
     name: osmName, osm: osmIds.slice(0, 6), street: found?.street || false,
     look: [r1(look[0]), r1(look[1])], p: [r1(rp.q[0]), r1(rp.q[1])], d: rp.dir.map((v) => +v.toFixed(3)),

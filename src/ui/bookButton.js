@@ -1,6 +1,6 @@
 // "Book the real tour" (0.68.0): the way from the game to a real tuk-tuk, a link into the WhatsApp of the business (src/config.js). Two shapes: the big button on
-// the screens where a ride has just ended, with the line about who drives the tour above it, and a small one for the title, the pause menu and the headers of the
-// race tables, which first opens a card with the same line and button. Never while driving. Without a number in config.js there is nothing at all. The texts and
+// the screens where a ride has just ended, with the line about who drives the tour above it, and a small one for the title, the pause menu, the headers of the
+// race tables and the story of a place (0.82.0: the message then names the place), which first opens a card with the same line and button. Never while driving. Without a number in config.js there is nothing at all. The texts and
 // the link follow the language; opening WhatsApp is counted (src/count.js) as a sum, without anything about the player.
 import { t, getLang } from '../i18n.js';
 import { BOOKING, bookingLink } from '../config.js';
@@ -18,7 +18,11 @@ button.bk.pill, .rs button.bk.pill, .ph-menu button.bk.pill { flex: none; min-he
 const LIVE = new Map();   // element -> how it is written; again after a change of the language
 let styled = false;
 const live = (e, draw) => { for (const q of LIVE.keys()) if (!q.isConnected && q !== e) LIVE.delete(q); LIVE.set(e, draw); draw(); return e; };
-if (typeof addEventListener === 'function') addEventListener('tuktuk-lang', () => { for (const [e, draw] of LIVE) if (e.isConnected) draw(); });
+let shut = null;   // closes the small card while it is open
+if (typeof addEventListener === 'function') {
+  addEventListener('tuktuk-lang', () => { for (const [e, draw] of LIVE) if (e.isConnected) draw(); });
+  addEventListener('popstate', () => { if (shut) shut(); });   // the Back key; set here, while loading, to come before the card under it, which keeps the event for itself
+}
 const el = (tag, cls, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (parent) parent.append(e); return e; };
 function ready() {
   if (!bookingLink()) return false;
@@ -32,19 +36,20 @@ export function bookLine(parent) {
   const p = el('p', 'bk-who', parent); return live(p, () => { p.textContent = t('book.who', { c: BOOKING.company, n: BOOKING.nif }); });
 }
 // late: on a finish screen it appears a moment later, so that a stray tap of the ride does not land on it. Returns the link, or null while there is no number
-export function bookButton(parent, { late = false, text = 'sum.book' } = {}) {
+export function bookButton(parent, { late = false, text = 'sum.book', place = '' } = {}) {
   if (!ready()) return null;
   const a = el('a', late ? 'bk late' : 'bk', parent); a.target = '_blank'; a.rel = 'noopener'; a.addEventListener('click', () => count('book'));
-  return live(a, () => { a.href = bookingLink(getLang()); a.textContent = `🛺 ${t(text)}`; });
+  return live(a, () => { a.href = bookingLink(getLang(), place); a.textContent = `🛺 ${t(text)}`; });
 }
-export function bookPill(parent) {
+export function bookPill(parent, { text = 'book.short', place = '' } = {}) {
   if (!ready()) return null;
-  const b = el('button', 'bk pill', parent); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); openCard(); });
-  return live(b, () => { b.textContent = `🛺 ${t('book.short')}`; });
+  const b = el('button', 'bk pill', parent); b.type = 'button'; b.addEventListener('click', (e) => { e.stopPropagation(); openCard(place); });
+  return live(b, () => { b.textContent = `🛺 ${t(text)}`; });
 }
-function openCard() {
-  const s = el('div', 'bk-sheet', document.body), c = el('div', 'bk-card', s), h = el('header', '', c), close = () => s.remove(); s.setAttribute('role', 'dialog');
+function openCard(place) {
+  const s = el('div', 'bk-sheet', document.body), c = el('div', 'bk-card', s), h = el('header', '', c), key = (e) => { if (e.code !== 'Escape') return; close(); e.preventDefault(); e.stopImmediatePropagation(); };   // only this card, not the story under it
+  const close = () => { s.remove(); shut = null; removeEventListener('keydown', key, true); }; if (shut) shut(); shut = close; addEventListener('keydown', key, true); s.setAttribute('role', 'dialog');
   el('span', '', h).textContent = t('sum.book'); const x = el('button', '', h); x.type = 'button'; x.textContent = '✕'; x.setAttribute('aria-label', t('diag.close')); x.addEventListener('click', close);
-  el('p', '', c).textContent = t('book.how'); bookLine(c); bookButton(c, { text: 'book.open' }).addEventListener('click', close);
+  el('p', '', c).textContent = t('book.how'); bookLine(c); bookButton(c, { text: 'book.open', place }).addEventListener('click', close);
   s.addEventListener('click', (e) => { if (e.target === s) close(); });
 }

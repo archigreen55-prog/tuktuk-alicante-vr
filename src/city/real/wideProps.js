@@ -8,6 +8,8 @@ import { reserved } from './santaMaria.js';
 import { cruzWays, onStairs } from './cruzWays.js';
 import { plantFort } from './fort.js';
 import { PINE, DARK, SCRUB, plantCastle, pineFar, shrubFar, pineMaterial } from './castleWalk.js';
+import { inPuertaMar, plantPuertaMar } from './puertaMar.js';
+import { inBoulevard, plantBoulevard } from './boulevard.js';
 import { inLuceros, plantLuceros, lucerosGeometry } from './luceros.js';
 import { GLASS, toldoAt, toldoOf, lookOf, hasBalcony, solidParapet, wallColor, ihash, FADE, FADE_LOW } from './wide.js';
 import { propGeometry, lampPost, CAR_COLORS } from './props.js';
@@ -16,6 +18,7 @@ import { plantFigs, figGeometry, nearFig } from './ficus.js';
 import { plantCanalejas, inCanalejas, acrossCanalejas } from './canalejas.js';
 import { plantPlay, playGeometry } from './play.js';
 import { plantCruz } from './santaCruz.js';
+import { cartelFree } from './kiosk.js';
 import { plantPaths, benchGeometry } from './paths.js';
 import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
 
@@ -73,10 +76,11 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // awnings over the real cafés and shops (shops.js)
   shops.forEach((s, i) => { if (!awningOf(s, i)) return; Z.set(s.nx, 0, s.nz); X.crossVectors(Y, Z); B.makeBasis(X, Y, Z); const y = s.y + Math.min(3.05, s.h - 0.95) + 0.02; cells.add('awning', s.x, s.z, new THREE.Matrix4().compose(P.set(s.x + s.nx * 0.04, y, s.z + s.nz * 0.04), Q.setFromRotationMatrix(B), S.set(Math.min(s.w - 0.1, 4.8), 1, 1)), AWN[Math.floor(rand(i * 5 + 1) * 4)]); });
   // ---------- along the streets ----------
-  const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), s.length ? S.set(...s) : S.setScalar(s)), c); };
+  const lit = [], strung = (x, z) => Math.hypot(x + 409, z + 28.3) < 27 || toAvenue(x, z) < 9 || (x > -760 && x < -660 && z > 290 && z < 620);   // palms that carry strings of light at Christmas
+  const put = (layer, x, z, r, s, y = H(x, z), c = null) => { if (layer === 'palmFar' && strung(x, z)) lit.push([x, z, r, s]); if (layer === 'tree') put('treeFar', x, z, r, s, y, c); return cells.add(layer, x, z, new THREE.Matrix4().compose(P.set(x, y, z), Q.setFromAxisAngle(Y, r), s.length ? S.set(...s) : S.setScalar(s)), c); };
   const palmAt = new Set(); for (let i = 0; i < city.palms.length; i += 2) palmAt.add(Math.round(city.palms[i] / 4) + ',' + Math.round(city.palms[i + 1] / 4)); const palmNear = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) if (palmAt.has((Math.round(x / 4) + i) + ',' + (Math.round(z / 4) + j))) return true; return false; };
   const stage = city.buildings.find((b) => b.id === CONCHA), [sx, sz] = stage ? pairs(stage.p).reduce((a, q, i, l) => [a[0] + q[0] / l.length, a[1] + q[1] / l.length], [0, 0]) : [1e6, 1e6];   // no street trees and benches under the shell of La Concha
-  const okay = (x, z) => !onStairs(x, z) && Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
+  const okay = (x, z) => !onStairs(x, z) && cartelFree(x, z) && Math.hypot(x - sx, z - sz) > 9 && x > bounds.minX + 4 && x < bounds.maxX - 4 && z > bounds.minZ + 4 && z < bounds.maxZ - 4 && !inside(city.sea, x, z) && !(axis.near(x, z).d < 24);
   const lamps = [], line = new Set(); for (const [x, z] of keepClear) line.add(Math.round(x / 2) + ',' + Math.round(z / 2));   // the lines of the race drivers: no parked car on them
   const onLine = (x, z, ux, uz) => { for (let a = -4; a <= 4; a++) for (let b = -2.5; b <= 2.5; b++) if (line.has(Math.round((x + ux * a - uz * b) / 2) + ',' + Math.round((z + uz * a + ux * b) / 2))) return true; return false; };
   // the avenue of Doctor Gadea and Federico Soto: date palms down its middle, leafy trees on its pavements (photos); the map's palms stand the other way round
@@ -90,7 +94,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
         for (const sd of [1, -1]) {
           const px = (o) => [cx - uz * sd * o, cz + ux * sd * o];
           if (n % 6 === (sd > 0 ? 0 : 3) && (big || sd === side0)) { const [x, z] = px(hw + 0.55); if (okay(x, z) && site.roadFree(x, z, 0.4, id) && site.wallFree(x, z, 0.5)) { put('lamp', x, z, Math.atan2(uz * sd, -ux * sd), 1); lamps.push([x + uz * sd * 1.7, z - ux * sd * 1.7]); } continue; }
-          if (treed && n % 2 === 0) { const [x, z] = px(hw + 0.95); if (okay(x, z) && site.roadFree(x, z, 0.8, id) && site.wallFree(x, z, 1.35) && !palmNear(x, z) && !nearFig(x, z, 9) && !(x > 485 && x < 545 && z > 150 && z < 215) /* open pavement by the tourist office */) { const [mx, mz] = px(hw + 17); if (/Doctor Gadea|Federico Soto/.test(r.n || '') && toAvenue(mx, mz) < 9) { for (const l of ['palm', 'palmFar']) put(l, x, z, rand(n * 5 + id) * 6.28, 0.8 + rand(n * 3 + id) * 0.3); } else put('tree', x, z, rand(n * 5 + id) * 6.28, (site.wallFree(x, z, 2.6) ? 0.85 : 0.62) + rand(n * 3 + id) * 0.2); } }
+          if (treed && n % 2 === 0) { const [x, z] = px(hw + 0.95); if (okay(x, z) && site.roadFree(x, z, 0.8, id) && site.wallFree(x, z, 1.35) && !palmNear(x, z) && !nearFig(x, z, 9) && !inPuertaMar(x, z) && !inBoulevard(x, z) && Math.hypot(x + 738, z - 277) > 12 && !(x > 485 && x < 545 && z > 150 && z < 215) /* open pavement by the tourist office */) { const [mx, mz] = px(hw + 17); if (/Doctor Gadea|Federico Soto/.test(r.n || '') && toAvenue(mx, mz) < 9) { for (const l of ['palm', 'palmFar']) put(l, x, z, rand(n * 5 + id) * 6.28, 0.8 + rand(n * 3 + id) * 0.3); } else put('tree', x, z, rand(n * 5 + id) * 6.28, (site.wallFree(x, z, 2.6) ? 0.85 : 0.62) + rand(n * 3 + id) * 0.2); } }
           if (!big && r.w >= 6 && sd === side0 && rand(id * 5 + 9) < 0.75 && rand(n * 11 + id) < 0.7) {   // parked half on the pavement, on one side
             const [x, z] = px(hw - 0.3); if (okay(x, z) && !onLine(x, z, ux, uz) && [-6, 6].every((e) => site.roadFree(x + ux * e, z + uz * e, 1.5, id)) && site.roadFree(x, z, 1, id) && site.wallFree(x, z, 1.25) && t > 7 && t < l - 7) { const c = Math.floor(rand(n * 13 + id) * 8); put('car', x, z, Math.atan2(ux, uz) + (rand(n + id) < 0.5 ? Math.PI : 0), 1, H(x, z) + 0.06, new THREE.Color(CAR_COLORS[c])); footprints.push([[1, 2], [1, -2], [-1, -2], [-1, 2]].flatMap(([a, b]) => [x - uz * a * 0.86 + ux * b, z + ux * a * 0.86 + uz * b])); }
           }
@@ -99,15 +103,17 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
       at += l;
     }
   });
+  // plane trees and clipped hedges along the walk of Avinguda de la Constitució (photos); the spacing is a guess
+  for (const r of city.roads) if (r.n === 'Avinguda de la Constitució' && r.k === 'pedestrian') { const p = pairs(r.p); let s = 9; for (let i = 1; i < p.length; i++) { const [ax, az] = p[i - 1], l = Math.hypot(p[i][0] - ax, p[i][1] - az), ux = (p[i][0] - ax) / l, uz = (p[i][1] - az) / l; for (; s < l; s += 8.5) for (const e of [-1, 1]) { const x = ax + ux * s - uz * e * 5.4, z = az + uz * s + ux * e * 5.4; if (Math.hypot(x - 55.5, z + 95.5) < 9 || Math.hypot(x - 9.5, z + 184.5) < 9 || !okay(x, z) || !site.wallFree(x, z, 1.6)) continue; put('tree', x, z, s * 2.3 + e, 0.86 + rand(s + e) * 0.16); footprints.push([[0.2, 0.2], [0.2, -0.2], [-0.2, -0.2], [-0.2, 0.2]].flatMap(([a, b]) => [x + a, z + b])); for (const d of [-2.2, 2.2]) put('hedge', x + ux * d, z + uz * d, -Math.atan2(uz, ux), 0.75); } s -= l; } }
   // ---------- the Explanada ----------
   const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
   placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
   plantFigs(put, H, inCanalejas); plantCanalejas({ put, H, seats, lampAt: (x, z) => lamps.push([x, z]) }); plantPlay({ put, H, free: site.wallFree, foot: (f) => footprints.push(f) });
   plantCruz({ put });
   plantPaths({ put, H, site, lampAt: (x, z) => lamps.push([x, z]) });
-  plantLuceros({ put }); if (castle) plantCastle({ ...castle, city, put, H, site }); plantFort({ put, H, site, PINE, DARK, SCRUB });
+  plantLuceros({ put }); plantPuertaMar({ put }); plantBoulevard({ put }); if (castle) plantCastle({ ...castle, city, put, H, site }); plantFort({ put, H, site, PINE, DARK, SCRUB });
   const expl = city.plazas.find((p) => p.k === 'explanada');
-  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; if (nearFig(x, z, 5)) continue; if (acrossCanalejas(x, z)) { put('tree', x, z, rand(i) * 6, 1.0 + rand(i + 1) * 0.4); continue; } if (toAvenue(x, z) < 8) { put('tree', x, z, rand(i) * 6, (site.wallFree(x, z, 2.6) ? 0.8 : 0.6) + rand(i + 1) * 0.2); continue; } for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
+  for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; if (nearFig(x, z, 5) || inBoulevard(x, z) || Math.hypot((x - 75.5) * 0.7, (z + 700) * 0.7) < 6.6) continue; if (acrossCanalejas(x, z)) { put('tree', x, z, rand(i) * 6, 1.0 + rand(i + 1) * 0.4); continue; } if (toAvenue(x, z) < 8) { put('tree', x, z, rand(i) * 6, (site.wallFree(x, z, 2.6) ? 0.8 : 0.6) + rand(i + 1) * 0.2); continue; } for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);
     if (expl && [0, -7, 7].some((d) => inside(expl.p, x + d * Math.sin(expl.axis), z + d * Math.cos(expl.axis)))) put('bush', x, z, rand(i + 2) * 6, 0.85 + rand(i + 3) * 0.45); }   // the planted beds under the palms of the promenade
   scene.traverse((o) => { if (/^palm (trunks|crowns)$/.test(o.name)) o.visible = false; });
 
@@ -128,7 +134,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   const c = new THREE.Vector3(1e9, 0, 0);
   function update(p) { if (Math.hypot(p.x - c.x, p.z - c.z, p.y - c.y) < 4) return; c.copy(p); const up = Math.max(0, p.y - H(p.x, p.z) - 25); for (const o of items) { const d = Math.hypot(Math.max(0, Math.abs(p.x - o.x) - o.q), Math.max(0, Math.abs(p.z - o.z) - o.q), up); o.im.visible = d < o.far && d >= o.from; if (o.thin) o.im.count = Math.ceil(o.n * Math.min(1, Math.max(0.35, 1.1 - d / 170))); } }
   group.updateMatrixWorld(true);
-  return { group, update, footprints, lamps, counts, site, seats };
+  return { group, update, footprints, lamps, lit, counts, site, seats };
 }
 function bushGeometry() {   // a low clipped bush around a trunk: nine leaf cards on a dome
   const p = [], n = [], u = [], l = [];

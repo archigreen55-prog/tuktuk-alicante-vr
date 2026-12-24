@@ -1,28 +1,34 @@
 // Alicante at Christmas, December 2026 (?look=real&time=navidad), after the city's list and press photos of that year: a tree of 19 m and
-// a star to walk through on Avinguda de la Constitució, a ball and a golden ring on the Explanada, a gift box on La Muntanyeta, garlands
-// over the avenues, ribbons on the lamp posts, angels, the Belén Gigante. Photos are models for the drawing; none of them is in the game.
+// a star to walk through on Avinguda de la Constitució, a ball and a golden ring on the Explanada, an arch of gift boxes on La Muntanyeta,
+// garlands over the avenues, ribbons on the lamp posts, angels, the Belén Gigante. Photos are models for the drawing; none of them is in the game.
 // The number and the exact places of the garlands are not known: they hang at even distances along the streets that have them.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { paintNight } from './night.js';
 import { buildBelen, buildAngels } from './belen.js';
 import { Leds } from './led.js';
+import { giftArch, moonSeat, palaceShow, goldCurtain, palmLights } from './displays.js';
+import { fair, marketLight } from './fair.js';
+import { MARKET } from '../real/market.js';
+import { RIDE } from '../real/canalejas.js';
+import { storeWall } from '../real/avenue.js';
 import { pairs } from '../geo.js';
 
 const GOLD = [1.5, 0.98, 0.36], SOFT = [0.95, 0.66, 0.3], WHITE = [0.95, 1.0, 1.15], ART = [1.0, 1.0, 1.0], ROPE = [1.0, 0.86, 0.55], CHAMPAGNE = [205, 160, 98];
-const TREE = [79, -62], STAR = [9.5, -184.5], RING = [283, 249], ANGELS = [[180, -95, 2.2], [-535, -214, 1.0], [78, -716, 0.4]];
+const TREE = [55.5, -95.5], STAR = [9.5, -184.5], RING = [283, 249], GIFT = [-195, 122.5, 0.78, 0.63], MOON = [42.5, -123.5, -0.87, 0.494], SHOW = [-588, 18.2, 0.907, -0.421], ANGELS = [[180, -95, 2.2], [-535, -214, 1.0]];
 
 // garlands: motif, width and height of the panel, the lowest edge above the street, metres between two
-const KINDS = { stars: { w: 15, h: 2.8, y: 7.4, gap: 34 }, flake: { w: 12.5, h: 2.8, y: 6.6, gap: 32 }, baubles: { w: 13, h: 2.9, y: 7.6, gap: 30 }, small: { art: 'flake', w: 7.6, h: 1.75, y: 5.4, gap: 24 } };
+const KINDS = { stars: { w: 15, h: 2.8, y: 7.4, gap: 34 }, flake: { w: 12.5, h: 2.8, y: 6.6, gap: 32 }, baubles: { w: 13, h: 2.9, y: 7.6, gap: 30 }, small: { art: 'flake', w: 7.6, h: 1.75, y: 5.4, gap: 24 }, spray: { w: 7.6, h: 4.5, y: 6.0, gap: 30 },
+  pets: { w: 15, h: 2.7, y: 7.2, gap: 34, rows: [['wreath', 'wreath', 'cart', 'wreath', 'cat'], ['cat', 'cart', 'wreath', 'cart', 'wreath', 'wreath']] } };
 const STREETS = [
-  [/^Avinguda Alfons el Savi$/, 'stars', [[96, -264], [-14, -213], [-233, -112], [-350, -56]]],
+  [/^Avinguda Alfons el Savi$/, 'pets', [[96, -264], [-14, -213], [-233, -112], [-350, -56]]],
   [/^Rambla de Méndez Núñez$/, 'baubles', [[272, 224], [248, 172], [209, 82], [181, 21], [150, -45], [132, -132], [112, -206], [101, -253]]],
-  [/^Avinguda de Maisonnave$/, 'flake', [[-275, 245], [-357, 253], [-464, 261], [-590, 270], [-700, 279]]],
+  [/^Avinguda de Maisonnave$/, 'spray', [[-275, 245], [-357, 253], [-464, 261], [-590, 270], [-700, 279]]],
   [/^Avinguda de Federico Soto$/, 'stars', [[-388, 10], [-341, 90], [-300, 160], [-264, 226]]], [/^Avinguda del Doctor Gadea$/, 'flake'], [/^Avinguda de l'Estació$/, 'stars'], [/^Avinguda de Benito Pérez Galdós$/, 'flake'], [/^Avinguda del General Marvá$/, 'flake'], [/^Carrer de Sant Ferran$/, 'flake'], [/^Avinguda d'Òscar Esplà$/, 'stars'],
   [/^(Carrer de Castaños|Carrer Major|Carrer de Sant Francesc|Carrer Bailén|Carrer de Bailén|Carrer del Teatre|Carrer de Bazán|Carrer del Capità Segarra)$/, 'small'],
 ];
 
-export function buildXmas({ city, H, low, lamps, shops, keepClear = [] }) {
+export function buildXmas({ city, H, low, lamps, shops, palms = [], keepClear = [] }) {
   const group = new THREE.Group(); group.name = 'xmas'; const led = new Leds(), solid = [], footprints = [], pools = [], notes = {};
   const put = (geo, color, x = 0, y = 0, z = 0) => { const g = geo.index ? geo.toNonIndexed() : geo, n = g.attributes.position.count, c = new THREE.Color(color), a = new Float32Array(n * 3); for (let i = 0; i < n; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); if (x || y || z) g.translate(x, y, z); solid.push(g); };
   const pool = (x, z, r, c = CHAMPAGNE) => pools.push({ x, z, r, c });
@@ -34,7 +40,7 @@ export function buildXmas({ city, H, low, lamps, shops, keepClear = [] }) {
   // ---------- garlands over the streets ----------
   const hung = []; let count = 0;
   const line = (p, kind) => { const K = KINDS[kind]; let s = K.gap * 0.5; for (let i = 1; i < p.length; i++) { const [ax, az] = p[i - 1], [bx, bz] = p[i], l = Math.hypot(bx - ax, bz - az); if (l < 0.5) continue; const ux = (bx - ax) / l, uz = (bz - az) / l;
-    for (; s < l; s += K.gap) { const x = ax + ux * s, z = az + uz * s; if (hung.some(([a, b]) => Math.hypot(a - x, b - z) < K.gap * 0.72)) continue; hung.push([x, z]); const y = H(x, z) + K.y, nx = -uz, nz = ux; led.art(K.art || kind, panel(x, z, nx, nz, K.w, y, K.h), ART); pool(x, z, K.w); count++; const c = K.w / 2 + (kind === 'small' ? 1.5 : 5), t = 0.025; for (const d of [K.h * 0.92, K.h * 0.3]) put(new THREE.BoxGeometry(c * 2, t, t).rotateY(Math.atan2(-nz, nx)), '#1c1a1e', x, y + d, z); }   // two steel cables
+    for (; s < l; s += K.gap) { const x = ax + ux * s, z = az + uz * s; if (hung.some(([a, b]) => Math.hypot(a - x, b - z) < K.gap * 0.72)) continue; hung.push([x, z]); const y = H(x, z) + K.y, nx = -uz, nz = ux; if (K.rows) { const row = K.rows[count % 2], W = row.map((n) => K.h * (n === 'wreath' ? 1 : n === 'cat' ? 1.2 : 1.3)), all = W.reduce((a, b) => a + b, 0); for (const f of [1, -1]) { let u = -all / 2; row.forEach((n, j) => { const c = (u + W[j] / 2) * f, big = n === 'cart' ? 0.35 : 0; led.art(n, panel(x + nx * c + ux * f * -0.03, z + nz * c + uz * f * -0.03, nx * f, nz * f, W[j], y - big, K.h + big), ART); u += W[j]; }); if (low) break; } } else led.art(K.art || kind, panel(x, z, nx, nz, K.w, y, K.h), ART); pool(x, z, K.w); count++; const c = K.w / 2 + (kind === 'small' ? 1.5 : 5), t = 0.025; for (const d of [K.h * 0.92, K.h * 0.3]) put(new THREE.BoxGeometry(c * 2, t, t).rotateY(Math.atan2(-nz, nx)), '#1c1a1e', x, y + d, z); }   // two steel cables
     s -= l; } };
   for (const [re, kind, path] of STREETS) { if (path) { line(path, kind); continue; } for (const r of city.roads) if (re.test(r.n || '') && r.k !== 'service') line(pairs(r.p), kind); }
   // "Felices Fiestas" where one drives into the centre
@@ -75,11 +81,15 @@ export function buildXmas({ city, H, low, lamps, shops, keepClear = [] }) {
     for (const [a, k] of [[2.05, 1], [2.72, 1.05]]) for (const d of [-D - 0.25, D + 0.25]) { const [px, py, pz] = W(a, 4.7, d); led.art('bauble', panel(px, pz, ux, uz, 1.75 * k, py - 1.1, 2.85 * k), ART); }
     for (const s of [-1, 1]) { const [px, , pz] = W(s > 0 ? from : to, 4.1, 0); round(px, pz, 0.85, 8); clear('ring foot', px, pz); } led.glow([x, y + 3.6, z], 8, [0.24, 0.16, 0.06]); pool(x, z, 18, [235, 178, 98]); }
 
-  // ---------- the gift box on Plaça de la Muntanyeta ----------
-  { const [x, z] = [-191, 117], y = H(x, z), A = 3.6; clear('gift', x, z); put(new THREE.BoxGeometry(A * 0.96, A * 0.96, A * 0.96), '#5a3c10', x, y + A / 2, z);
-    for (const [ux, uz] of [[1, 0], [0, 1], [-1, 0], [0, -1]]) { const cx = x + uz * A / 2, cz = z - ux * A / 2, v = panel(cx, cz, ux, uz, A, y, A); led.strings(v, [[0, 0], [A, 0], [A, A], [0, A]], GOLD); led.art('solid', panel(cx + uz * 0.03, cz - ux * 0.03, ux, uz, 0.5, y, A), [0.62, 0.65, 0.72]); led.tube([v[0], v[1], v[2], v[3], v[0]], 0.05, ROPE); }
-    for (const a of [0.6, 1.4, 2.2, 3.0]) led.tube(Array.from({ length: 17 }, (_, i) => { const t = i / 16 * 3.1416, r = Math.sin(t) * 1.35 * Math.cos(t * 0.5) * 1.3; return [x + Math.cos(a * 2) * r, y + A + Math.sin(t) * 0.95 * (0.6 + Math.sin(t * 0.5)), z + Math.sin(a * 2) * r]; }), 0.06, WHITE);
-    led.glow([x, y + 2, z], 6, [0.24, 0.16, 0.06]); round(x, z, A * 0.7, 8); pool(x, z, 15, [235, 178, 98]); }
+  // ---------- what the owner's pictures of 23 December 2026 show (displays.js) ----------
+  const kit = { led, put, pool, round, H }; giftArch(kit, ...GIFT); clear('gift', GIFT[0], GIFT[1]); moonSeat(kit, ...MOON); clear('moon', MOON[0], MOON[1]);
+  footprints.push(...palaceShow(kit, ...SHOW)); clear('palace', SHOW[0], SHOW[1]);
+  { const W = storeWall(city, H); if (W) goldCurtain(kit, W, 6.3, 25.7, 2.35); }
+  // ---------- after press photos: the market on Federico Soto, the pink Mercado Central, the tree that is a ride (ride.js) ----------
+  footprints.push(...fair(kit, lamps)); { const b = city.buildings.find((q) => q.id === MARKET); if (b) marketLight(kit, b); }
+  pool(RIDE[0], RIDE[1], 17, [120, 150, 190]); led.glow([RIDE[0], H(...RIDE) + 6.5, RIDE[1]], 9, [0.07, 0.1, 0.16]);
+  palmLights(led, H, palms, low); for (const [x, z] of palms) pool(x, z, 7, [120, 84, 40]);
+  for (const r of [9, 20]) pool(-409, -28.3, r, [120, 112, 96]);   // the fountain of Luceros is floodlit
 
   // ---------- ribbons on the lamp posts of Constitució, swags on the arcades of the town hall square ----------
   { const p = [[-3, -206], [1, -199], [46, -118], [80, -57]]; let s = 16; for (let i = 1; i < p.length; i++) { const [ax, az] = p[i - 1], [bx, bz] = p[i], l = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / l, uz = (bz - az) / l; for (; s < l; s += 17) for (const e of [-1, 1]) { const x = ax + ux * s - uz * e * 5.6, z = az + uz * s + ux * e * 5.6, y = H(x, z); if (Math.hypot(x - TREE[0], z - TREE[1]) < 7 || Math.hypot(x - STAR[0], z - STAR[1]) < 7) continue; put(new THREE.CylinderGeometry(0.06, 0.12, 5.4, 7), '#17181a', x, y + 2.7, z); put(new THREE.CylinderGeometry(0.2, 0.26, 0.7, 8), '#17181a', x, y + 0.35, z); led.art('ribbon', panel(x + uz * e * 0.62, z - ux * e * 0.62, -uz, ux, 0.95, y + 2.7, 2.7), WHITE); led.glow([x, y + 5.7, z], 1.5, [1.0, 0.72, 0.4]); put(new THREE.SphereGeometry(0.2, 8, 6), '#fff2cc', x, y + 5.6, z); pool(x, z, 8, [120, 92, 56]); } s -= l; } }
@@ -98,6 +108,6 @@ export function buildXmas({ city, H, low, lamps, shops, keepClear = [] }) {
   const lamb = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }); lamb.defines = { REAL_AMB: '0.30' }; const steel = new THREE.Mesh(mergeGeometries(solid), lamb); steel.name = 'xmas frames'; steel.frustumCulled = false; group.add(steel, ...led.build(low));
   const near = [[belen.meshes, bx, bz], ...angels.map((m, i) => [[m], ANGELS[i][0], ANGELS[i][1]])];
   group.updateMatrixWorld(true); group.updateMatrixWorld = () => {};
-  return { group, footprints, stats: { garlands: count, belen: belen.tris, angel: angels[0].geometry.index.count / 3, panels: led.a.i.length / 6, strings: led.s.i.length / 6, frames: steel.geometry.attributes.position.count / 3, notes },
+  return { group, footprints, stats: { garlands: count, palms: palms.length, belen: belen.tris, angel: angels[0].geometry.index.count / 3, panels: led.a.i.length / 6, strings: led.s.i.length / 6, frames: steel.geometry.attributes.position.count / 3, notes },
     update(eye) { for (const [l, x, z] of near) { const v = (eye.x - x) ** 2 + (eye.z - z) ** 2 < 260 ** 2; for (const m of l) m.visible = v; } }, tick() {} };
 }

@@ -10,7 +10,7 @@ export default {
   'sum.skill': 'Destreza', 'sum.skillLine': 'derribados {sm} · por los pelos {nm} · derrape {d} s → {v}', 'sum.dist': 'Distancia', 'sum.notReached': 'sin llegar',
   'sum.again': 'Otra vez', 'sum.tour': 'Tour tranquilo', 'sum.book': 'Reservar el tour real', 'sum.trial': 'Prueba · ',
   'sum.note': 'Es un juego. En el tour real no tiramos paredes, pero se disfruta igual 😉',
-  'book.short': 'Reservar tour', 'book.how': 'Se abre WhatsApp con un mensaje listo. La empresa de tuk-tuks te contesta allí: la hora, la ruta y el precio.', 'book.open': 'Abrir WhatsApp',
+  'book.short': 'Reservar tour', 'book.see': 'Verlo en persona', 'book.how': 'Se abre WhatsApp con un mensaje listo. La empresa de tuk-tuks te contesta allí: la hora, la ruta y el precio.', 'book.open': 'Abrir WhatsApp',
   'book.who': 'Organiza, vende y realiza el tour {c}, NIF {n}. Somos intermediarios: mostramos el tour y enviamos tu reserva. {c} te da el recibo y responde del servicio.',
   'rot.title': 'Gira el móvil', 'rot.text': 'El juego solo funciona en horizontal; mientras el móvil está en vertical, queda en pausa.',
   // ---- events on the way
@@ -51,7 +51,7 @@ export default {
   // ---- settings
   'set.steer': 'Dirección', 'set.steerButtons': 'botones', 'set.steerSlider': 'deslizador', 'set.gas': 'Acelerador', 'set.gasAnalog': 'gradual', 'set.gasFull': 'a fondo', 'set.level': 'Nivel de Crazy Tuk',
   'set.autoGas': 'El tuk-tuk acelera solo', 'set.sound': 'Sonido', 'set.music': 'Música', 'set.fov': 'Campo de visión', 'set.res': 'Calidad', 'set.resStd': 'normal', 'set.resHigh': 'alta', 'set.resEco': 'ahorro',
-  'set.time': 'Hora del día (el juego se reinicia)', 'set.timeEvening': 'Atardecer', 'set.timeNavidad': 'Noche de Navidad', 'set.timeDay': 'Día',
+  'set.time': 'Hora del día (el juego se reinicia)', 'set.timeEvening': 'Atardecer', 'set.timeNavidad': 'Noche de Navidad', 'set.timeNoche': 'Navidad de noche', 'set.timeDay': 'Día',
   'set.vibration': 'Vibración', 'set.lookReturn': 'La vista vuelve sola al frente', 'set.language': 'Idioma',
   // ---- the pause menu
   'ph.newTour': 'Nuevo tour', 'ph.freeRide': 'Paseo libre', 'ph.more': '↓ más ajustes', 'ph.install': 'Instalar como app', 'ph.fsNo': 'Aquí no hay pantalla completa. Abre el juego en Chrome.',
@@ -139,6 +139,8 @@ export default {
   'sto.count': 'Encontradas {n} de {m}. Acércate a un lugar en tuk-tuk o a pie: la primera historia da +5 €, una serie completa +50 € más', 'sto.seen': 'encontrada', 'sto.new': 'dentro de la basílica', 'sto.away': 'a {n} m', 'sto.awayKm': 'a {n} km', 'sto.found': '📖 +{v} € · {g}: {n} de {m}', 'sto.whole': '🏆 {g}: ¡todas! +{v} €',
   'sto.none': 'Esta casa aún no tiene historia. La más cercana: {v}, {n} m', 'sto.mute': '🔇 solo texto', 'sto.noVoice': '🔇 Aquí aún no hay voz, sigue el texto', 'sto.soundOn': '🔈 Activa el sonido con el botón redondo de arriba', 'sto.marks': 'Señales de historias sobre los lugares', 'sto.auto': 'La audioguía empieza sola al acercarte', 'ph.stories': '📖 Historias de la ciudad',
   'sto.g.sights': 'Lugares principales', 'sto.g.basilica': 'Dentro de la basílica', 'sto.g.statues': 'Estatuas', 'sto.g.houses': 'Edificios', 'sto.g.war': 'Guerra y memoria', 'sto.g.old': 'Casa por casa',
+  'sto.g.agenda': 'Agenda', 'ag.name': 'Agenda', 'ag.title': 'Qué hay en Alicante', 'ag.map': 'Mapa de la ciudad', 'ag.now': 'ahora', 'ag.later': 'Más adelante', 'ag.none': 'Estos días no hay grandes eventos. En la columna está el plano del centro: elige un lugar y vamos.', 'ag.check': 'Los horarios pueden cambiar: míralos en la página oficial antes de salir.',
+  'ag.k.cartelexplanada': 'Columna de la Explanada', 'ag.k.cartelpuertadelmar': 'Columna de Puerta del Mar', 'ag.k.cartelmercado': 'Columna del Mercado', 'ag.k.cartelpuerto': 'Columna del puerto',
   'wk.near': 'subida a pie, {n} min', 'wk.far': 'sube a pie, {n} m', 'wk.go': 'Vamos', 'wk.lead': 'Guíame', 'wk.left': 'faltan {n} m', 'wk.stairs': 'desde aquí solo escaleras', 'wk.out': 'Bajar', 'wk.hide': 'Ocultar',
   'wk.top': '{v}: ¡ya estás arriba!', 'wk.down': 'De vuelta abajo', 'wk.other': 'por otro camino, {n} m', 'wk.foot': 'Otra vez abajo, al pie de las escaleras',
 };

@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { Kit, col } from './kit.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { sculpt, place } from './sculpt.js';
+import { waterSheet, Spray } from './water.js';
 
 const CX = -409, CZ = -28.3, TURN = 1.17, FLAT = 24, EDGE = 31;   // TURN: the direction of Avinguda de Federico Soto
 const POOL = 11.4, BOWL = 4.75, RIM = 1.75;
@@ -122,16 +123,14 @@ export function buildLuceros({ H, mats, low, city }) {
   for (let i = 0; i < 4; i++) { const a = TURN + i * Math.PI / 2; for (let r = 16; r < 29; r += 2.2) for (const s of [-1, 1]) lay([pt(a, r), pt(a, r + 2.2), pt(a, r + 2.2, s * W), pt(a, r, s * W)]); }
   const paths = p.build(mats, 'real luceros paths'); for (const m of paths.children) m.castShadow = false;
   // ---- water: two still sheets with moving ripples, arcs and foaming jets
-  const time = { value: 0 }, sheet = new THREE.MeshLambertMaterial({ color: WATER }); sheet.onBeforeCompile = (sh) => { sh.uniforms.uT = time; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = position.xz;'); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vW; uniform float uT;').replace('#include <color_fragment>', '#include <color_fragment>\nfloat q = sin(vW.x * 3.1 + uT * 1.7 + 1.3 * sin(vW.y * 2.3 - uT)) * sin(vW.y * 3.7 - uT * 1.3 + 1.1 * sin(vW.x * 1.9 + uT * 0.7)); diffuseColor.rgb *= 0.9 + 0.22 * q + 0.55 * smoothstep(0.72, 1.0, abs(q)); totalEmissiveRadiance += diffuseColor.rgb * 0.28;'); };
+  const time = { value: 0 }, sheet = waterSheet(WATER, time);
   const disc = (r0, r1, y) => { const m = new THREE.Mesh(new THREE.RingGeometry(r0, r1, 48, 1).rotateX(-Math.PI / 2).translate(CX, y, CZ), sheet); m.name = 'real luceros water'; m.receiveShadow = true; return m; };
-  const v = [], uv = [], kind = [], strip = (pts, w, side, k) => { const n = pts.length - 1; for (let i = 0; i < n; i++) { const A = pts[i], B = pts[i + 1], wa = w(i / n), wb = w((i + 1) / n), a = [A[0] - side[0] * wa, A[1], A[2] - side[1] * wa], b = [A[0] + side[0] * wa, A[1], A[2] + side[1] * wa], c = [B[0] + side[0] * wb, B[1], B[2] + side[1] * wb], d = [B[0] - side[0] * wb, B[1], B[2] - side[1] * wb]; v.push(...a, ...b, ...c, ...a, ...c, ...d); uv.push(0, i / n, 1, i / n, 1, (i + 1) / n, 0, i / n, 1, (i + 1) / n, 0, (i + 1) / n); for (let j = 0; j < 6; j++) kind.push(k); } };
+  const spray = new Spray(), strip = spray.strip.bind(spray);
   const arc = (a, r0, y0, r1, y1, h, w, s0 = 0, s1 = 0) => { const pts = []; for (let i = 0; i <= 10; i++) { const t = i / 10, r = r0 + (r1 - r0) * t, s = s0 + (s1 - s0) * t; pts.push([CX + Math.cos(a) * r - Math.sin(a) * s, y0 + (y1 - y0) * t + 4 * h * t * (1 - t), CZ + Math.sin(a) * r + Math.cos(a) * s]); } const f = (t) => w * (0.5 + 1.2 * t); strip(pts, f, [-Math.sin(a), Math.cos(a)], r1 * 0.37 % 1); strip(pts, f, [Math.cos(a), Math.sin(a)], r1 * 0.71 % 1); };
   for (let i = 0; i < 16; i++) { const a = TURN + (i + 0.5) * Math.PI / 8; arc(a, 10.6, 0.3, 5.6, 0.35, 1.7, 0.05); arc(a, 10.6, 0.3, 7.4, 0.35, 1.0, 0.05); }
   for (let i = 0; i < 4; i++) { const a = TURN + i * Math.PI / 2, d = a + Math.PI / 4; for (const s of [-1, 0, 1]) arc(a, 2.95, RIM + 1.15, 5.3 + (s ? 0 : 0.4), 0.35, 0.25, 0.06, s * 0.3, s * 0.9); for (const s of [-1, 1]) arc(d, 4.0, RIM + 1.9, 6.3, 0.35, 0.35, 0.045, s * 0.12, s * 1.1);
     const [x, z] = [CX + Math.cos(d) * 8.6, CZ + Math.sin(d) * 8.6], pts = Array.from({ length: 7 }, (_, j) => [x, 0.3 + j * 0.42, z]), f = (t) => 0.3 - 0.2 * t; for (const s of [[1, 0], [0, 1], [0.7, 0.7]]) strip(pts, f, s, 0.3 + i * 0.13); }
-  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); wg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); wg.setAttribute('kind', new THREE.Float32BufferAttribute(kind, 1));
-  const jets = new THREE.Mesh(wg, new THREE.ShaderMaterial({ uniforms: { uT: time }, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: 'attribute float kind; varying vec2 vU; varying float vK; void main() { vU = uv; vK = kind; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-    fragmentShader: 'uniform float uT; varying vec2 vU; varying float vK; float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); } void main() { float s = vU.y * 34.0 - uT * 26.0 + vK * 31.0; vec2 c = vec2(floor(vU.x * 5.0), floor(s)); float n = mix(h(c), h(c + vec2(0.0, 1.0)), fract(s)); float e = 1.0 - abs(vU.x * 2.0 - 1.0); float a = smoothstep(0.0, 0.6, e) * (0.35 + 0.65 * n) * 0.85; gl_FragColor = vec4(vec3(1.0, 0.96, 0.9) * 0.92, a);\n#include <colorspace_fragment>\n}' })); jets.name = 'real luceros jets'; jets.renderOrder = 6;
+  const jets = spray.build(time, 'real luceros jets');
   near.add(jets); near.position.y = far.position.y = paths.position.y = Y; const water = new THREE.Group(); water.add(disc(BOWL - 0.6, POOL + 0.05, 0.36), disc(3.2, BOWL - 0.3, RIM - 0.12)); water.position.y = Y; group.add(near, far, paths, water); for (const o of [near, far, paths, water]) for (const m of o.children) m.matrixAutoUpdate = false;
   far.visible = false; group.updateMatrixWorld(true); const D = low ? 70 : 130; let on = true;
   const ring = (r, n) => Array.from({ length: n }, (_, i) => [CX + Math.cos(i / n * 6.2832) * r, CZ + Math.sin(i / n * 6.2832) * r]).flat();

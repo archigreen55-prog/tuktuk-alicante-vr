@@ -10,7 +10,7 @@ export default {
   'sum.skill': 'Können', 'sum.skillLine': 'umgefahren {sm} · knapp vorbei {nm} · Drift {d} s → {v}', 'sum.dist': 'Strecke', 'sum.notReached': 'nicht erreicht',
   'sum.again': 'Noch einmal', 'sum.tour': 'Stadttour', 'sum.book': 'Echte Tour buchen', 'sum.trial': 'Testfahrt · ',
   'sum.note': 'Das ist ein Spiel. Auf der echten Tour fahren wir keine Wände um, aber Spaß macht sie genauso 😉',
-  'book.short': 'Tour buchen', 'book.how': 'WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk-Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.', 'book.open': 'WhatsApp öffnen',
+  'book.short': 'Tour buchen', 'book.see': 'In echt sehen', 'book.how': 'WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk-Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.', 'book.open': 'WhatsApp öffnen',
   'book.who': 'Diese Tour organisiert, verkauft und fährt {c}, NIF {n}. Wir zeigen die Tour nur und geben deine Anfrage weiter. {c} gibt dir die Quittung und ist für die Fahrt verantwortlich.',
   'rot.title': 'Dreh das Handy quer', 'rot.text': 'Das Spiel läuft nur im Querformat; solange das Handy hochkant ist, macht es Pause.',
   // ---- events on the way
@@ -51,7 +51,7 @@ export default {
   // ---- settings
   'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Crazy-Tuk-Level',
   'set.autoGas': 'Das Tuk-Tuk gibt selbst Gas', 'set.sound': 'Ton', 'set.music': 'Musik', 'set.fov': 'Blickfeld', 'set.res': 'Bildqualität', 'set.resStd': 'normal', 'set.resHigh': 'hoch', 'set.resEco': 'sparsam',
-  'set.time': 'Tageszeit (das Spiel startet neu)', 'set.timeEvening': 'Sonnenuntergang', 'set.timeNavidad': 'Weihnachtsabend', 'set.timeDay': 'Tag',
+  'set.time': 'Tageszeit (das Spiel startet neu)', 'set.timeEvening': 'Sonnenuntergang', 'set.timeNavidad': 'Weihnachtsabend', 'set.timeNoche': 'Weihnachten bei Nacht', 'set.timeDay': 'Tag',
   'set.vibration': 'Vibration', 'set.lookReturn': 'Der Blick geht von selbst nach vorn zurück', 'set.language': 'Sprache',
   // ---- the pause menu
   'ph.newTour': 'Neue Tour', 'ph.freeRide': 'Freie Fahrt', 'ph.more': '↓ mehr Einstellungen', 'ph.install': 'Als App installieren', 'ph.fsNo': 'Hier geht kein Vollbild. Öffne das Spiel in Chrome.',
@@ -116,7 +116,7 @@ export default {
   'race.again': 'Noch einmal', 'race.rematch': 'Handy weitergeben', 'race.menu': 'Hauptmenü', 'race.invite': '{n} fordert dich heraus: {tr}, {s}', 'race.take': 'Annehmen', 'race.unavailable': 'Die Rennen wurden nicht geladen', 'pick.coins': 'Münzen gehen in die Garage: bisher {v}. Dafür gibt es Fahrzeuge, Motor und Reifen',
   'garage.carShort': 'Schau dich erst mal um. Es fehlen {v}', 'garage.carLook': 'Schau es dir an und kauf es, wann du willst',
   // ---- tours to haggle over (the free ride)
-  'fare.ask': '🙋 Sie bieten {v} für eine Tour', 'fare.what.half': '30 Min. Tour · {n} Sehenswürdigkeiten', 'fare.what.hour': '1 Stunde Tour · {n} Sehenswürdigkeiten', 'fare.yes': 'Annehmen', 'fare.no': 'Jetzt nicht', 'fare.nope': 'Nein', 'fare.haggle': 'Handeln', 'fare.name': 'Vorschlagen', 'fare.firm': 'Ich bleibe dabei', 'fare.say': 'Wie viel willst du?',
+  'fare.ask': '🙋 {v} für eine Tour?', 'fare.what.half': '30 Min. · {n} Orte', 'fare.what.hour': '1 Stunde · {n} Orte', 'fare.yes': 'Annehmen', 'fare.no': 'Jetzt nicht', 'fare.nope': 'Nein', 'fare.haggle': 'Handeln', 'fare.name': 'Vorschlagen', 'fare.firm': 'Ich bleibe dabei', 'fare.say': 'Wie viel willst du?',
   'fare.now': 'Sie bieten {v}', 'fare.lastWord': 'Ihr letztes Wort: {v}', 'fare.r.more': '„Zu viel, aber wir legen etwas drauf“', 'fare.r.last': '„Mehr können wir nicht zahlen“', 'fare.r.gone': '👋 Kein Geschäft, sie sind weg', 'fare.ship': '🙋 Nimmst du uns mit?', 'fare.shipTo': 'Wir wollen nach: {v}', 'fare.wait': '👍 Abgemacht: {v}', 'fare.coming': 'Warte, sie kommen',
   'fare.closer': 'Fahr näher heran und halte an', 'fare.taken': 'Jemand anderes hat sie mitgenommen', 'fare.far': 'Du bist weggefahren, sie warten noch', 'fare.hint': '🙋 Fahr zu den Leuten, nimm die Tour an oder handle. Ungefragt steigt niemand ein', 'fare.sign.half': '30 Min. · {v}', 'fare.sign.hour': '1 Std. · {v}', 'fare.boarding': 'Sie steigen ein, warte',
   'fare.go.half': 'Eine Tour von 30 Minuten!', 'fare.go.hour': 'Eine Tour von einer Stunde!', 'fare.show': 'Zeig ihnen: {v}', 'fare.slow': 'langsamer', 'fare.last': 'Absetzen: {v}', 'fare.late': 'Die Zeit der Tour ist um: halt an', 'fare.done': 'Tour fertig! +{v}, Trinkgeld {t}', 'fare.part': '{n} von {m} gezeigt. +{v}',
@@ -139,6 +139,8 @@ export default {
   'sto.count': '{n} von {m} gefunden. Fahr oder geh zu einem Ort: Die erste Geschichte bringt +5 €, eine ganze Reihe weitere +50 €', 'sto.seen': 'gefunden', 'sto.new': 'in der Basilika', 'sto.away': '{n} m entfernt', 'sto.awayKm': '{n} km entfernt', 'sto.found': '📖 +{v} € · {g}: {n} von {m}', 'sto.whole': '🏆 {g}: alle gefunden! +{v} €',
   'sto.none': 'Zu diesem Haus gibt es noch keine Geschichte. Die nächste: {v}, {n} m', 'sto.mute': '🔇 nur Text', 'sto.noVoice': '🔇 Hier gibt es noch keine Stimme, lies einfach mit', 'sto.soundOn': '🔈 Schalte den Ton mit dem runden Knopf oben ein', 'sto.marks': 'Zeichen der Geschichten über den Orten', 'sto.auto': 'Der Audioguide startet in der Nähe von selbst', 'ph.stories': '📖 Geschichten der Stadt',
   'sto.g.sights': 'Sehenswürdigkeiten', 'sto.g.basilica': 'In der Basilika', 'sto.g.statues': 'Statuen', 'sto.g.houses': 'Häuser', 'sto.g.war': 'Krieg und Erinnerung', 'sto.g.old': 'Haus für Haus',
+  'sto.g.agenda': 'Was ist los', 'ag.name': 'Was ist los', 'ag.title': 'Was ist los in Alicante', 'ag.map': 'Stadtplan', 'ag.now': 'läuft gerade', 'ag.later': 'Später', 'ag.none': 'In den nächsten Tagen gibt es keine großen Feste. An der Säule hängt der Plan der Innenstadt: Such dir einen Ort aus und los.', 'ag.check': 'Die Zeiten können sich ändern: Sieh vorher auf der offiziellen Seite nach.',
+  'ag.k.cartelexplanada': 'Säule an der Explanada', 'ag.k.cartelpuertadelmar': 'Säule an der Puerta del Mar', 'ag.k.cartelmercado': 'Säule am Markt', 'ag.k.cartelpuerto': 'Säule am Hafen',
   'wk.near': 'zu Fuß hinauf, {n} Min.', 'wk.far': 'zu Fuß hinauf, {n} m', 'wk.go': 'Los', 'wk.lead': 'Führ mich', 'wk.left': 'noch {n} m', 'wk.stairs': 'ab hier nur Treppen', 'wk.out': 'Aussteigen', 'wk.hide': 'Ausblenden',
   'wk.top': '{v}: Du bist oben!', 'wk.down': 'Wieder hinunter', 'wk.other': 'auf anderem Weg, {n} m', 'wk.foot': 'Wieder unten, am Fuß der Treppe',
 };

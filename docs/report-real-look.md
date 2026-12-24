@@ -313,16 +313,18 @@ Measured at 75 places of the streets (one every ~450 m of road, both ways), phon
 | 0.70.0 | 334 | 399 | 658 | 731 | 194 | 313 |
 | 0.73.1, with the city beyond the edge | 380 | 430 | 676 | 759 | 211 | 317 |
 | 0.76.1, with its real hills | 378 | 430 | 677 | 759 | 225 | 320 |
+| 0.86.0, wider map, statues along the tours | 396 | 439 | 679 | 756 | 218 | 305 |
 
 The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
 twice as far on a computer). At street level the pictures before and after differ in 0 to 2 pixels, from the castle and from the air in at most 0.06 % of them.
+In the evening of these holidays, at 16 statues and 10 streets: 0.76.1 432 thousand triangles in the middle and 844 at most, 0.86.0 472 and 938, with as many draw calls.
 Memory of the page after the start: 365 MB against 371. Not measured on a phone: the counter (`src/count.js`, pace) will tell after the release.
 
 ## 0.72.0–0.73.0: Barrio de Santa Cruz again, and the city beyond the edge
 
 - Santa Cruz: the lanes are level from wall to wall (`src/city/real/cruzLevel.js`), the way in with the blue house, the white corner, the wall with the hedge and the raised pavement is drawn after photos 08 and 09 of the series "Calle San Antonio, Alicante" by Varondán (Wikimedia Commons, CC BY-SA 4.0), `src/city/real/cruzGate.js`. The photos were references only; the private name on the tiles is left out.
-- Beyond the edge of the play area: 4027 real outlines, streets and parks up to 950 m farther (OpenStreetMap, ODbL; `tools/build-outskirts.mjs`, `data/outskirts.json`, `src/city/real/outskirts.js`). Outlines, streets and, where the map has them, storeys are real; walls, windows, roofs and trees are not. The ground there is a level continuation of the edge: the real heights wait for the IGN data. The file loads after the first picture.
+- Beyond the edge of the play area: 4027 real outlines, streets and parks up to 950 m farther (OpenStreetMap, ODbL; `tools/build-outskirts.mjs`, `data/outskirts.json`, `src/city/real/outskirts.js`). Outlines, streets and, where the map has them, storeys are real; walls, windows, roofs and trees are not. The ground there was a level continuation of the edge until 0.74.0 (see below). The file loads after the first picture.
 - Phone mode: about 20 to 35 more draw calls and 20 to 60 thousand more triangles per view, measured in a headless browser, not on a phone.
 
 ## 0.71.0–0.73.3: Santa Cruz on foot, the stairs of the postcard
@@ -341,3 +343,68 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 - Beyond the edge of the map the ground now has its real heights (IGN, MDT05, CC BY 4.0; `tools/build-outskirts-dem.mjs`, `data/outskirts-dem.bin`): Serra Grossa and the coast to the north-east stand where they are.
 - Nine houses on the square of Carrer de Sant Antoni were lifted by the slope behind them to four or five floors. They now have one or two floors on the square and climb the hill in terraces, as in the photos by Varondán (`stepped()` in `santaCruz.js`). The rooms on the upper terraces are guesses.
 - Carrer de Sant Joan under the castle rock (`sanJuan.js`), after "Calle San Juan, Alicante" 01 and 02 by Varondán (Wikimedia Commons, CC BY-SA 4.0): the new row (relation/3609183), the white pair with the pergola (way/269011560) and ten old coloured houses. Backs, ground floors behind the cars and the colours of the houses farthest from the camera are guesses. The street has no trees, as in the photos.
+
+### 0.77.0: the map up to La Pirámide, Plaza Mar 2
+
+- The play area grew to the north-east (`tools/area.mjs`): 5006 houses instead of 4254, 1128 streets instead of 928. The old houses keep their ids, outlines and heights. New OSM elements were read from the map tiles and merged with `merge.py` and `merge2.py` (`/mnt/project-files/game/tools/real/`); new heights are IGN MDT05, the old lattice was kept. New data inside the old area was left out on purpose.
+- `STOP_AT` in `tools/build-city.mjs` keeps the stops of Postiguet and ADDA where they were, so races, records and tours do not change. The stadium Rico Pérez is still beyond the edge.
+- La Pirámide stands on a level terrace of the play terrain, `way/266286896` is no longer drawn as an ordinary block.
+- `plazaMarShape.js`, `plazaMar.js`: Plaza Mar 2 (`way/1457824001`). By photos (Wikimedia Commons: Zarateman, public domain; Carlos Quesada, CC BY-SA 4.0; Varondán): pillars, framed pink panels, the porch, the cinemas, the vault, posters, names, the footbridge. A guess: the back, the north-east side, the rows of parked cars, all numbers of bays. The tuk-tuk can drive on the lower car park (33.7 m, as in the height model); the upper one and its ramps are only drawn; the footbridge cannot be walked yet.
+- Brand names are plain letters, no logo files.
+- Santa Cruz: the ground no longer climbs through the wall of the square, and the paving beside the stairs does not lean on it.
+- Load at q=low, 9 views: the old centre is as before or lighter (far carriageway cells are left out at street level), near the new district up to a quarter more triangles (up to about 320 thousand). Not measured on a phone.
+- `test-valet.mjs`: 7 % instead of 5 % of the calls may take longer than 20 s, because the land round Plaza Mar 2 is open.
+
+### 0.79.0: Puerta del Mar, Teatro Arniches
+
+- `puertaMar.js`: the round fountain (`way/592793240`), lawns, palms, the flag (`node/9456720881`). The mound of the height model under the fountain is levelled. By photos «Puerta del Mar, Alicante» 01–04 (Wikimedia Commons, Varondán, CC BY-SA 4.0). A guess: heights, where each palm stands. The coat of arms on the flag is left out.
+- `statues.js`: the monument to the fallen of the Air Force (`node/13610250128`), by the same photos; its back is not on them.
+- `arniches.js`: Teatro Arniches (`way/274134319`) with the offices above it, by «Teatro Arniches, Alicante» 01–03 (Varondán, CC BY-SA 4.0) and «Alicante - Teatro Arniches» (Zarateman, public domain). The offices also stand on `way/274134323`, which the city data has no block for; `ARNICHES_YARD` stops the tuk-tuk there. The posters are plain colours, no faces. A guess: the south and the west side.
+- `water.js`: the moving water of both fountains, taken out of `luceros.js`.
+- Load at q=low: at Puerta del Mar +4 % triangles (724 thousand), elsewhere as before. Not measured on a phone.
+- The advertising columns with events come from their own branch (0.78.0).
+
+### 0.80.0: the boulevard of Óscar Esplà, Glorieta de la Estrella
+
+- `boulevard.js`: the three middle strips of Avinguda d'Òscar Esplà (the edges follow from the carriageways in `data/city.json`): grooved paving in two tones, lawns, wavy railing, blue benches, palms, figs. By «Avenida Óscar Esplá -1» (Varondán, CC BY-SA 4.0), «… (hacia el sur)» and «… (hacia el norte)» (Carlos Quesada). A guess: the drawing of the paving is simplified, and so is the place of every tree and bench.
+- `statues.js`, `sempere`: the round fountain under the steel star, without water as in «Alicante - Plaza de la Estrella» (Zarateman, public domain). The mound of the height model is levelled (`levelDisc`).
+- The bulls on Plaza de España: no palms inside the fence (three points of the map stood there), bars in the fence.
+- Fixed: a dark strip 100 m long in the sky from the roof of Teatro Arniches (0.79.0).
+- Load at q=low: the boulevard 309 thousand triangles (was 257), the roundabout 309 (was 293). Not measured on a phone.
+
+### After 0.80.0: the monument to the Nativity
+
+- `statues.js`, `nativity`: by «Monumento a la Natividad en Alicante» and its 01–03 (Wikimedia Commons, Varondán, CC BY-SA 4.0). It stands on the boulevard of Óscar Esplà; the place is worked out from the paving, the railing and the bank sign on the photos, so it may be some twenty metres off. The words on the ribbon and the plate are left out.
+
+### 0.81.0: the two bronzes of Puerta del Mar
+
+- `portStatues.js`, `guardian`: «Santos Ángeles Custodios» (Juan José Quirós Illán, 2022): the angel, the girl in the dress of a bellea, the block of red marble. It stood in the wrong place (571, 162) and was another figure; now (562.5, 177), measured from open street photos (Panoramax, January 2026): the striped tower stands behind it on the left, the castle on the right. The figures are by eye after the photos of the unveiling (alicante.es, only looked at, not used). A guess: the back of the wings.
+- `portStatues.js`, `conscripts`: OpenStreetMap calls `node/13610250128` a memorial to the fallen of the Air Force. It is «Al Soldado de Reemplazo» (Martín de Vidales, 2001): a sailor, a soldier and an airman, behind them the eagle with the sword, the sail and the wings with the crown, the signs of the three forces. By «Puerta del Mar, Alicante 04» (Varondán, CC BY-SA 4.0); place, turn and height of the pillar agree with an open street photo from the west. The key in `MONUMENTS` stays `caidos aire`. A guess: the back, and everything below the hedge. The two inscribed stones on the lawn are not drawn.
+- `puertaMar.js`: six small sago palms in the bed behind the angel.
+- `monuments.js`: a monument can say how near one must be to see it in full (`share`); these two 25 and 27 m at q=low, 47 and 51 m otherwise.
+- Load at q=low: on the square 689 thousand triangles (was 665), beside the angel 344 (was 323), beside the soldiers 435 to 448 (was 398). Building the two takes about 90 ms here. Not measured on a phone.
+
+### 0.84.0: mistakes on the owner's screenshots
+
+- `monuments.js`, `bulls`: one rider behind the herd instead of two, grey worn bronze instead of almost black, pale ground, as on «Monumento a los toros, Alicante» 01 and 05 (Varondán, CC BY-SA 4.0).
+- `cruzGate.js`, `drawEdge`: where Carrer de Sant Antoni ends for cars the pavement hung over the slope and a house showed under it. A stone wall with a rail now carries it; it is solid for the tuk-tuk. No photo of this side: the wall copies the one beside it.
+
+### 0.85.0: the statues along the tours
+
+Modelled again by eye after photos on Wikimedia Commons; nothing of the photos is in the game, except that the words on the stones are the same.
+
+- `tourStatues.js`: a head with eye sockets, lids, lips and combed hair (`portrait`), a man in a suit or coat (`gentleman`) with lapels laid on the cloth (`dress`), a sheet of letters (`lettersMaterial`). Emilio Varela («Estatua del pintor Emilio Varela -1», Varondán): on the mosaic without a pedestal. Gabriel Miró («Monumento a Gabriel Miró, Alicante 01», Varondán). Archibald Dickson («Busto del capitán del Stanbrook, Archibald Dickson», Varondán): of the text on the plate only the beginning is written, the other languages are lines. Rubén Darío («Monumento a Rubén Darío, Alicante, España», Foundling). Carlos Arniches («Monumento a Carlos Arniches 01» and 02, Varondán).
+- `parkStatues.js`: Canalejas («Alicante - Monumento a Canalejas y rotonda ajardinada 5», Zarateman; «Monument a Canalejas d'Alacant, lleó», Joanbanjo), the hounds («Gos d'Alcibíades, parc de Canalejas d'Alacant», Joanbanjo), the boy with the flute («Xiquet flautista, parc de Canalejas, Alacant», Joanbanjo; «Fuente del Niño Flautista -1», Varondán), Maisonnave («Monumento a Eleuterio Maisonnave», Foundling; «… Maisonnave 2», Zarateman).
+- Guesses: all heights, the backs, the groups on the sides of Canalejas that no photo shows from near, the likeness of the faces. All three hounds are one model.
+- `sculpt.js`: a limb with a negative melt radius is cut out; blocks far from the skin and limbs far from a block are skipped.
+- Load at q=low in the evening beside them: 628 to 927 thousand triangles, 284 to 466 draw calls; the busiest place of the town had 1120. Building all monuments takes about half a second longer here. Not measured on a phone.
+- Not done again: Jorge Juan (no photo).
+
+### 0.86.0: more statues, the water carrier and the warriors of the castle
+
+Modelled again by eye after photos on Wikimedia Commons (`townStatues.js`); only the words on the stones are taken from the photos.
+
+- Balmis («Monumento a Francisco Javier Balmis en Alicante», Varondán), Barrejón («Monumento a Eugenio Barrejón, Plaza de Calvo Sotelo», Foundling), Chapí («Monumento a Ruperto Chapí 01», Varondán), Campoamor («Monumento a Campoamor, Alicante 01», Varondán), the water carrier («Fuente de La Aguadora, Alicante 02», Varondán), the knights («Conjunto escultórico de MAM Romero», Varondán), the lancer and the archer («… estàtua de llancer», «Estàtua d'arquer …», Joanbanjo).
+- Guesses: all heights, backs and the likeness of the faces. The lions at the gate are after small street pictures only: a walking lion with a paw on a ball. The small line under the plate of Balmis and the last line of the plate of Barrejón are left out: they cannot be read.
+- Load at q=low in the evening beside them: 411 to 886 thousand triangles, 186 to 406 draw calls. Building all monuments cold: 0.9 to 1.2 s here. Not measured on a phone.
+- Not done again: Jorge Juan (no photo).

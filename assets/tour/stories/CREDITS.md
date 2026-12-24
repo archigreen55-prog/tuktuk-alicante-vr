@@ -140,3 +140,5 @@
 | despertar.webp | «Пробудження» | Halina Frederiksen | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(68).jpg) |
 | sanfernando43.webp | Дім на Сан-Фернандо | chisloup | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Commons](https://commons.wikimedia.org/wiki/File:Alicante_-_panoramio_(12).jpg) |
 | sanrafael.webp | Сходи Сан-Рафаель | Varondán | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Calle_San_Rafael,_Alicante.jpg) |
+| reemplazo.webp | Солдат-строковик | Varondán | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Puerta_del_Mar,_Alicante_04.jpg) |
+| natividad.webp | Пам’ятник Різдву | Varondán | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](https://commons.wikimedia.org/wiki/File:Monumento_a_la_Natividad_en_Alicante_02.jpg) |
