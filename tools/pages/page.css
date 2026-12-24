@@ -1,10 +1,10 @@
 /* The pages for people who look for Alicante in Google. Colours of the place itself: the azure of its sky and sea, the stone of the facade and the paving, the red of the Explanada, the yellow of the tuk-tuk. */
 :root{--azul:#0a64b4;--hondo:#074a88;--piedra:#decbb2;--tinta:#10263c;--rojo:#c6281e;--sol:#ffc531;--blanco:#fff;--linea:#d5dde6;--gap:clamp(3.25rem,7vw,6rem)}
 *{box-sizing:border-box}
-.pg{margin:0;background:var(--blanco);color:var(--tinta);font:400 1.1875rem/1.45 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;overflow-x:clip;font-variant-numeric:lining-nums}
-.pg h1,.pg h2,.pg h3,.pg p,.pg ul,.pg ol,.pg dl,.pg dd,.pg figure{margin:0;padding:0}
-.pg ul,.pg ol{list-style:none}
-.pg img,.pg svg{display:block}
+.pg{margin:0;background:var(--blanco);color:var(--tinta);font:400 1.1875rem/1.45 "Alegreya Sans",system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;overflow-x:clip;font-variant-numeric:lining-nums;font-variant-ligatures:common-ligatures no-contextual}
+:where(.pg) :where(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0;padding:0}
+:where(.pg) :where(ul,ol){list-style:none}
+:where(.pg) :where(img,svg){display:block}
 .pg h1{font-weight:900;font-size:clamp(2.7rem,5.6vw,5rem);line-height:.96;letter-spacing:-.012em;text-wrap:balance}
 .pg h2{font-weight:900;font-size:clamp(2.05rem,3.9vw,3.15rem);line-height:1.02;letter-spacing:-.008em;text-wrap:balance;max-width:22ch}
 .pg h3{font-weight:800;font-size:1.65rem;line-height:1.12;text-wrap:balance}
@@ -14,9 +14,7 @@
 .lead{font-size:clamp(1.25rem,1.9vw,1.5rem);line-height:1.36;text-wrap:pretty}
 .btns{display:flex;flex-wrap:wrap;gap:.75rem}
 .pg .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.45rem 1.35rem;border-radius:8px;border:2px solid var(--sol);background:var(--sol);color:var(--tinta);font-weight:800;font-size:1.1875rem;line-height:1.15;text-align:center;text-decoration:none}
-.pg .btn:hover{background:#ffd566;border-color:#ffd566}
 .pg .btn.line{background:none;border-color:currentColor;color:#fff}
-.pg .btn.line:hover{background:#fff;border-color:#fff;color:var(--hondo)}
 
 /* the bar and the sky */
 .sky{background:var(--azul);color:#fff}
@@ -24,7 +22,6 @@
 .pg .brand{color:#fff;font-weight:900;font-size:1.6rem;letter-spacing:-.01em;text-decoration:none}
 .langs{display:flex;gap:.15rem}
 .pg .langs a{color:#fff;font-weight:700;font-size:1.0625rem;text-decoration:none;padding:.65rem .6rem;min-width:44px;text-align:center}
-.pg .langs a:hover{text-decoration:underline}
 .pg .langs a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--sol);text-underline-offset:.35em}
 .hero{position:relative;overflow:hidden}
 .hero .btns{margin-top:1.6rem}
@@ -37,9 +34,9 @@
 .church img{position:relative;width:100%;height:auto}
 .church figure::before{content:"";position:absolute;left:-100vw;right:-100vw;bottom:0;height:6.4%;background:var(--piedra)}
 .facts{background:var(--piedra);padding:clamp(1.25rem,2.6vw,2.2rem) 0 clamp(1.8rem,3.4vw,2.9rem)}
-.facts dl{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:1.4rem 2.6rem}
+.facts dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem 2.6rem}
 .facts dt{font-weight:700;font-size:1.0625rem}
-.facts dd{max-width:21ch;font-size:1.0625rem;line-height:1.3}
+.facts dd{max-width:25ch;font-size:1.0625rem;line-height:1.3}
 .facts dd b{display:block;font-weight:900;font-size:1.6rem;line-height:1.08;margin-bottom:.28rem;text-wrap:balance}
 .facts .note{margin-top:1.5rem;max-width:74ch;font-size:1.0625rem}
 
@@ -69,7 +66,7 @@
 /* the crown that comes down */
 .stop.wide{grid-template-columns:minmax(0,1fr)}
 .crown{margin-top:1.3rem;background:var(--azul);color:#fff}
-.crown .views{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,13fr);align-items:stretch}
+.crown .views{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,13fr);align-items:stretch;gap:4px;background:#fff}
 .crown .views svg{width:100%;height:100%;display:block}
 .crown .ctl{padding:1rem 1.25rem 1.25rem}
 .crown label{display:block;font-weight:800;font-size:1.25rem}
@@ -99,7 +96,7 @@
 /* the game */
 .game{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);align-items:center}
 .game img{width:100%;height:100%;min-height:380px;object-fit:cover}
-.game div{padding:clamp(2rem,4.5vw,4.5rem) clamp(1.25rem,4.5vw,4.5rem)}
+.game>div{padding:clamp(2rem,4.5vw,4.5rem) clamp(1.25rem,4.5vw,4.5rem)}
 .game p{margin:1rem 0 1.6rem;max-width:42ch}
 
 .faq dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.9rem clamp(2rem,6vw,5rem);margin-top:2rem}
@@ -124,6 +121,8 @@
 .pg .dot::after{content:"";position:absolute;inset:-7px}
 .dot span{position:absolute;left:calc(100% + 5px);top:50%;transform:translateY(-50%);padding:.18rem .5rem .22rem;background:#fff;color:var(--tinta);font-weight:800;font-size:1rem;white-space:nowrap}
 .dot.l span{left:auto;right:calc(100% + 5px)}
+.dot.u span,.dot.d span{left:50%;top:auto;bottom:calc(100% + 4px);transform:translateX(-50%)}
+.dot.d span{top:calc(100% + 4px);bottom:auto}
 .ship{position:absolute;z-index:1;transform:translate(-50%,0);color:#fff;font-weight:800;font-size:1.125rem;white-space:nowrap}
 .city .copy{position:absolute;z-index:3;right:max(1.25rem,calc((100cqw - 1180px)/2));top:50%;transform:translateY(-54%);width:min(37cqw,30rem)}
 .city h1{font-size:clamp(2.4rem,4.9cqw,4.6rem)}
@@ -164,6 +163,11 @@
 .ships .rows{columns:2;column-gap:clamp(2rem,6vw,5rem);margin-top:1.4rem}
 .ships .rows li{break-inside:avoid}
 
+@media (hover:hover){
+  .pg .btn:hover{background:#ffd566;border-color:#ffd566}
+  .pg .btn.line:hover{background:#fff;border-color:#fff;color:var(--hondo)}
+  .pg .langs a:hover{text-decoration:underline}
+}
 @media (max-width:900px){
   .walk,.stop{grid-template-columns:minmax(0,1fr)}
   .plan{position:static;max-width:460px}
@@ -186,6 +190,7 @@
   .two,.faq dl,.game{grid-template-columns:minmax(0,1fr)}
   .crown .views{grid-template-columns:minmax(0,1fr)}
   .crown .views .see{aspect-ratio:36/27}
+  .crown output{min-height:2.9em}
   .game img{min-height:0;aspect-ratio:16/10}
   .city .box{height:auto;min-height:0;overflow:visible}
   .stage{position:relative;top:0;width:100%;aspect-ratio:1080/1180;margin-top:-11%}

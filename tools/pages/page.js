@@ -14,6 +14,11 @@
         const say = near ? T.near : k < 0.08 ? T.far : T.mid; if (out.textContent !== say) out.textContent = say;
       };
       slide.addEventListener('input', set); set();
+      // the first time the crown is on the screen he walks up to the door by himself, so that everybody sees what the slider does
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+        let raf = 0; const once = new IntersectionObserver((L) => { if (!L.some((e) => e.isIntersecting)) return; once.disconnect(); let t0 = 0; const go = (t) => { t0 = t0 || t; const k = Math.min(1, Math.max(0, (t - t0 - 500) / 4600)); slide.value = 100 * (k < 0.5 ? 2 * k * k : 1 - 2 * (1 - k) * (1 - k)); set(); if (k < 1) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }, { threshold: 0.7 });
+        once.observe($('.views')); for (const e of ['pointerdown', 'keydown']) slide.addEventListener(e, () => { once.disconnect(); cancelAnimationFrame(raf); });
+      }
     }
     // the number on the plan lights up while its stop is on the screen
     const nums = [...root.querySelectorAll('.plan a[data-stop]')];
