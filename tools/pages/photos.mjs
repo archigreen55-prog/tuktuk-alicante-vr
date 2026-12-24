@@ -1,0 +1,19 @@
+// Free photos that stand in the repository without a story of their own (assets/tour/CREDITS.md) or only for the pages (assets/pages/). A photo of a story carries its credit in data/stories.json.
+const credit = (author, license, file) => ({ author, license, sourceUrl: `https://commons.wikimedia.org/wiki/File:${file}` });
+const tour = (id, ...q) => ({ src: `assets/tour/${id}/photo.webp`, credit: credit(...q) });
+const page = (file, ...q) => ({ src: `assets/pages/${file}.webp`, credit: credit(...q) });
+export const PHOTOS = {
+  casaCarbonell: tour('casaCarbonell', 'Choinowski', 'CC BY-SA 4.0', 'Casa_Carbonell_2017.jpg'), explanada: tour('explanada', 'kallerna', 'CC BY-SA 4.0', 'Explanada_de_Espa%C3%B1a_Alicante_1.jpg'),
+  canalejas: tour('canalejas', 'Varondán', 'CC BY-SA 4.0', 'Casa_Alberola_y_monumento_a_Canalejas,_Alicante_02.jpg'), ficus: tour('ficus', 'Kolforn', 'CC BY 3.0', 'Giant_Ficus_tree,_Parque_de_Canalejas,_Alicante,_16_July_2016.JPG'),
+  rambla: tour('rambla', 'Zarateman', 'CC0 1.0', 'Alicante_-_Rambla_de_M%C3%A9ndez_N%C3%BA%C3%B1ez_02.jpg'), townHall: tour('townHall', 'Diego Delso', 'CC BY-SA 3.0', 'Ayuntamiento_de_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_34.JPG'),
+  santaMaria: tour('santaMaria', 'Diego Delso', 'CC BY-SA 3.0', 'Bas%C3%ADlica_de_Santa_Mar%C3%ADa,_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_41.JPG'), postiguet: tour('postiguet', 'kallerna', 'CC BY-SA 4.0', 'Playa_del_Postiguet_2.jpg'),
+  marq: tour('marq', 'Concepcion AMAT ORTA', 'CC BY 3.0', 'VIEW_,_%C2%AE%27s_-_DigiGraf_-_%C3%90_-_%E2%94%BC_,_ALICANTE_MARQ_(MUSEO_ARQUEOL%C3%93GICO_de_ALICANTE)_-_panoramio_(11).jpg'), castle: tour('castle', 'Michael Kranewitter', 'CC BY-SA 3.0', 'Alicante_-_Castillo_de_Santa_B%C3%A1rbara_22.11.2010_16.JPG'),
+  sanFernando: tour('sanFernando', 'Varondán', 'CC BY-SA 4.0', 'Castillo_de_San_Fernando,_Alicante_-2.jpg'), mercado: tour('mercado', 'Varondán', 'CC BY-SA 4.0', 'Mercado_Central_de_Alicante_03.jpg'),
+  sanFrancisco: tour('sanFrancisco', 'Emilio J. Rodríguez Posada', 'CC BY-SA 4.0', 'Alicante_en_julio_de_2022_149.jpg'), colegioSanAntonio: tour('colegioSanAntonio', 'Varondán', 'CC BY-SA 4.0', 'Colegio_San_Antonio_de_Padua_-_Franciscanos,_Alicante.jpg'),
+  ricoPerez: tour('ricoPerez', 'Dilema', 'Public domain', 'Estadio_Jos%C3%A9_Rico_P%C3%A9rez_en_obras.jpg'),
+  liftdoor: page('p-liftdoor', 'Varondán', 'CC BY-SA 4.0', 'Entrada_al_ascensor_del_Castillo_de_Santa_B%C3%A1rbara.jpg'), tunnel: page('p-tunnel', 'Varondán', 'CC BY-SA 4.0', 'Castillo_de_Santa_B%C3%A1rbara_-_Entrada_al_t%C3%BAnel_del_ascensor.jpg'),
+  horses: page('p-horses', 'Joanbanjo', 'CC BY-SA 3.0', 'Cavalls_de_la_font_de_Llevant_d%27Alacant.JPG'), woman: page('p-woman', 'Joanbanjo', 'CC BY-SA 3.0', 'Font_de_Llevant_d%27Alacant,_pinacle.JPG'), children: page('p-children', 'Joanbanjo', 'CC BY-SA 3.0', 'Font_de_Llevant,_detall.JPG'), fountain: page('p-fountain', 'Zarateman', 'CC0 1.0', 'Alicante_-_Plaza_de_los_Luceros,_Fuente_de_Levante_07.jpg'),
+  gransol: page('p-gransol', 'Joanbanjo', 'CC BY-SA 3.0', 'La_Rambla_i_el_Gran_Sol,_Alacant.JPG'), liftouse: page('p-liftouse', 'Zarateman', 'CC0 1.0', 'Alicante_-_Rambla_de_M%C3%A9ndez_N%C3%BA%C3%B1ez,_Casa_del_Ascensor_2.jpg'),
+  dome: page('p-dome', 'Zarateman', 'CC0 1.0', 'Alicante_-_Concatedral_de_San_Nicol%C3%A0s_de_Bari_10.jpg'), chapel: page('p-chapel', 'Zarateman', 'CC0 1.0', 'Alicante_-_Concatedral_de_San_Nicol%C3%A0s_de_Bari_16.jpg'), nave: page('p-nave', 'Zarateman', 'CC0 1.0', 'Alicante_-_Concatedral_de_San_Nicol%C3%A0s_de_Bari_18.jpg'), altar: page('p-altar', 'Jl FilpoC', 'CC BY-SA 4.0', 'Altar_mayor_de_la_Concatedral_de_San_Nicol%C3%A1s_de_Bari,_Alicante.jpg'),
+  theatre: page('p-theatre', 'Zarateman', 'CC0 1.0', 'Alicante_-_Teatro_Principal_4.jpg'), pediment: page('p-pediment', 'Joanbanjo', 'CC BY-SA 3.0', 'Front%C3%B3_del_teatre_principal_d%27Alacant.JPG'),
+};

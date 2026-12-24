@@ -32,6 +32,19 @@ const seen = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replac
 check(langs.every((l) => { const s = full[`${l}.html`]; return s.includes('id="tour"') && s.includes('"phone":"34600000000"') && seen(s).includes(WHO.company) && seen(s).includes(WHO.nif); }), 'with the number, the company and its tax number there is a ticket, and it says who drives');
 for (const lost of Object.keys(WHO)) { const s = await build({ booking: { ...WHO, [lost]: '' } }); check(langs.every((l) => !s[`${l}.html`].includes('id="tour"') && !/WhatsApp/i.test(seen(s[`${l}.html`]))), `without ${lost} the page is about the game alone`); }
 
+// the ticket's lengths, prices and companies (src/config.js: tours, more): the guest marks how long, then whose tour and at what price
+{
+  const TWO = { ...WHO, tours: [{ min: 60, price: 60, per: 'tuk' }, { min: 30, price: 35 }], more: [{ company: 'Tuk Dos S.L.', nif: 'B11111111', whatsapp: '+34 611 111 111', tours: [{ min: 60, price: 55 }, { min: 120, price: 100 }] }, { company: 'Half S.L.', nif: '', whatsapp: '34622000000', tours: [{ min: 45, price: 1 }] }] };
+  const es = (await build({ booking: TWO }))['es.html'], opts = [...(/data-ask="long">([\s\S]*?)<\/div>/.exec(es) || [, ''])[1].matchAll(/data-v="(\d+)"/g)].map((m) => +m[1]);
+  check(String(opts) === '30,60,120' && [...es.matchAll(/class="opt firm"[^>]*><b>([^<]*)<\/b>/g)].map((m) => m[1]).join() === 'Tuk Uno S.L.,Tuk Dos S.L.' && es.includes('id="price"') && !es.includes('Half S.L.'), 'the ticket offers the lengths of the companies that are complete, and their names', opts.join(' '));
+  check(!full['es.html'].includes('id="firmAsk"') && !full['es.html'].includes('id="price"') && /data-v="90"/.test(full['es.html']), 'one company without prices: no choice of companies and no price, the guest says how long he would like');
+  const D = JSON.parse(/id="data">([\s\S]*?)<\/script>/.exec(es)[1]), code = es.slice(es.indexOf('const tourOf'), es.indexOf('// the lengths in the guest'));
+  const say = (ask, l = 'es') => new Function('D', 'ask', 'picked', 'firms', `${code}; return { to: (chosen() || {}).phone || '-', text: message('${l}').join(' | ').replace(/\\u00a0/g, ' ').replace(/\\u2011/g, '-') };`)(D, ask, [], D.firms);
+  const none = say({}), one = say({ long: '120' }), two = say({ long: '60' }), dos = say({ long: '60', firm: '1' }), uno = say({ long: '60', firm: '0' }, 'en'), half = say({ long: '30' });
+  check(none.to === '-' && two.to === '-' && !/Precio|Empresa/.test(two.text) && one.to === '34611111111' && half.to === '34600000000', 'no company is marked for him unless only one does that length', `${two.to} ${one.to} ${half.to}`);
+  check(dos.to === '34611111111' && /Empresa: Tuk Dos S\.L\. \| Duraci[^|]*1 hora \| Precio en la web: 55/.test(dos.text) && uno.to === '34600000000' && /Price on the website: €60 per tuk-tuk/.test(uno.text) && /Duración: 2 h \| Precio en la web: 100/.test(one.text), 'the message says whose tour, how long and the price he has seen, and goes to that company', dos.text);
+}
+
 // the addresses
 const rules = text('_redirects').split('\n').map((l) => l.replace(/#.*/, '').trim().split(/\s+/)).filter((r) => r.length === 3), to = (p) => { for (const [a, b, code] of rules) if (a === p || (a.endsWith('*') && p.startsWith(a.slice(0, -1)))) return [b.replace(':splat', p.slice(a.length - 1)), +code]; return null; };
 check(String(to('/')) === '/landing/,200' && String(to('/play')) === '/,200' && String(to('/play/')) === '/play,301', 'the page is at the root and the game at /play');
