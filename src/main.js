@@ -61,7 +61,7 @@ import { IS_PHONE, UI, installRotateGuard } from './diag/device.js';
 import { t, pick, field, getLang } from './i18n.js';
 import { startCount, count, Pace } from './count.js';
 import { shareUrl } from './config.js';
-import { garage, tuned, offroad, CLASSES, cleanClass, cleanStyle, STYLE } from './vehicle/style.js';
+import { garage, tuned, offroad, CLASSES, cleanClass, cleanStyle, STYLE, carName, carHash } from './vehicle/style.js';
 import { fleetCar } from './vehicle/fleet.js';
 import { Recorder, encodeGhost, decodeGhost, ghostFromText } from './game/ghost.js';
 import { Race, RaceLine, RACE, GRID } from './game/race.js';
@@ -384,6 +384,8 @@ tuk.dashboard.mesh.visible = hudIn3D;
 const marker = new StopMarker(scene);
 const tourists = new Tourists(scene, tuk.group, SEATS, groundY);
 const driver = new Driver(tuk.group, tuk.handlebar);   // the figure at the handlebar (src/game/driver.js): the racer in Crazy Tuk, the taxi driver otherwise, Santa in his sleigh
+// …/#tuk=alicante-tours-nl: he sits in that vehicle at once. The word leaves the address, so that a reload gives him the one he has taken since
+if (garage.takeHash(location.hash)) history.replaceState(history.state, '', location.pathname + location.search);
 dressTuk();
 const hud = new DesktopHud(minimap);
 let mapOn = loadSetting('minimap', true) !== false;
@@ -788,11 +790,13 @@ function openTown(no = 1) {
   room.inTown = true; if (!room.local) { room.join(no); raceUi.lobby(); }
 }
 function startTown() { raceUi.close(); if (fullMap.isOpen) fullMap.close(); if (phone) phone.closeMenu(); paused = false; liveCfg = null; play('town', { isTrusted: true }); }
-async function shareTown() {
-  const url = shareUrl(`#t=${live.no}`), text = t('town.shareText');
+// gives a link away: 'shared' | 'copied' | the link itself when neither works
+async function giveLink(text, hash) {
+  const url = shareUrl(hash);
   if (IS_PHONE && navigator.share) { try { await navigator.share({ text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'shared'; } }
   try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
 }
+const shareTown = () => giveLink(t('town.shareText'), `#t=${live.no}`);
 const townUi = createTownUi({
   say: (i) => live && live.say({ t: 'say', i }), invite: shareTown, get canInvite() { return !!live && !live.local; },
   people: () => (live && live.inTown && live.view ? live.view.players.map((p) => ({ name: townName(p), color: bodyColor(p.style), me: p.id === live.you, off: p.off, n: live.view.round ? live.view.round.done.filter((d) => d === p.id).length : 0 })) : []),
@@ -920,17 +924,11 @@ function liveResult(first = null) {
   if (final && !livePaid) { livePaid = { eur: RACE.prize[place - 1] || 0 }; garage.earn(livePaid.eur); if (place === 1) driver.cheer(); }
   if (first || raceUi.resultOpen) raceUi.liveResult({ rows, place, final, prize: (livePaid ? livePaid.eur : 0) + own.prize, tips: liveCfg.tips, record: liveCfg.record, title: levelTitle(run.level, getLang()) });
 }
-async function shareRoom() {
-  const url = shareUrl(`#k=${live.code}`), text = t('live.shareText', { c: live.code });
-  if (IS_PHONE && navigator.share) { try { await navigator.share({ text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'shared'; } }
-  try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
-}
-// the challenge: the race inside a link; 'shared' | 'copied' | the link itself when neither works
-async function shareRace() {
-  const g = { ...raceLast, name: garage.name || t('race.you') }, url = shareUrl(`#r=${encodeGhost(g)}`);
-  const text = t('race.shareText', { n: g.name, tr: levelTitle(trackOf(g.track), getLang()), s: fmtRace(g.time) });
-  if (IS_PHONE && navigator.share) { try { await navigator.share({ text, url }); return 'shared'; } catch (e) { if (e.name === 'AbortError') return 'shared'; } }
-  try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
+const shareRoom = () => giveLink(t('live.shareText', { c: live.code }), `#k=${live.code}`);
+// the challenge: the race inside a link
+function shareRace() {
+  const g = { ...raceLast, name: garage.name || t('race.you') };
+  return giveLink(t('race.shareText', { n: g.name, tr: levelTitle(trackOf(g.track), getLang()), s: fmtRace(g.time) }), `#r=${encodeGhost(g)}`);
 }
 const raceUi = createRaceUi({
   garage, onStyle: () => { dressTuk(); if (live) live.hello(); }, look: (car) => { if (car == null) dressTuk(); else { tuk.setStyle({ ...garage.style, car }, garage.name, true); driver.setCostume(tuk.car === 'sleigh' ? 'santa' : null); } titleAngle = 0; }, onGarage: (on) => { title.setGarage(on); titleAngle = 0; if (title.isOpen) titleSpot(); },
@@ -945,7 +943,7 @@ const raceUi = createRaceUi({
     table: async (cls) => { const d = await (await fetch(boardUrl(), { cache: 'no-store' })).json(); return d.classes ? d.classes[cls] : cls ? { all: [], tracks: {} } : d; },
     join: async () => { const r = await sendAll(); if (r.ok) saveSetting('board.on', true); return r; }, forget: async () => { await boardPost({ forget: true }); saveSetting('board.on', false); saveSetting('board.id', 0); },
     ghost: async (track, cls, id) => decodeGhost((await (await fetch(`${boardUrl()}/ghost?track=${track}&cls=${cls}&id=${id}`)).json()).code) },
-  again: () => startArcade(), rematch: () => { const g = { ...raceLast, name: garage.name || t('race.you') }; startRace(g); }, share: shareRace, home: () => goHome(),
+  giveCar: () => giveLink(t('garage.giveText', { n: fleetCar(carName(garage.style)).brand }), carHash(garage.style.car)), again: () => startArcade(), rematch: () => { const g = { ...raceLast, name: garage.name || t('race.you') }; startRace(g); }, share: shareRace, home: () => goHome(),
 });
 G.openRaces = () => raceUi.openMenu(); G.openFriends = () => (live ? raceUi.lobby() : raceUi.openFriends()); G.openTown = () => openTown(); G.openGarage = () => raceUi.openGarage();
 document.addEventListener('visibilitychange', () => { if (live && !document.hidden) live.wake(); });
