@@ -32,7 +32,7 @@ const WEEK = {
   de: { title: 'Öffnungszeiten', days: ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'], shut: 'geschlossen', now: 'Jetzt geöffnet bis {b} Uhr.', soon: 'Öffnet heute um {a} Uhr.', none: 'Heute geschlossen.', done: 'Für heute schon geschlossen.' },
   uk: { title: 'Години роботи', days: ['Понеділок', 'Вівторок', 'Середа', 'Четвер', 'П’ятниця', 'Субота', 'Неділя'], shut: 'зачинено', now: 'Зараз відчинено, до {b}.', soon: 'Сьогодні відчиняється о {a}.', none: 'Сьогодні зачинено.', done: 'На сьогодні вже зачинено.' },
 };
-// page.week: { days: seven lists of [from, to] in minutes, Monday first; shut: ['12-25'], alt: { from: '06-15', to: '09-15', days } }; the script lights today and says whether the door is open now
+// page.week: { days: seven lists of [from, to] in minutes, Monday first; shut: ['12-25'], short: { days: ['12-24', '2027-03-29'], hours: [[600, 840]] }, alt: { from: '06-15', to: '09-15', days } }; the script lights today and says whether the door is open now
 const hm = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const week = (c, page, t) => { const w = WEEK[c.lang], q = page.week; if (!q) return ''; return `<div class="week" data-week='${esc(JSON.stringify({ ...q, say: { now: w.now, soon: w.soon, none: w.none, done: w.done, shut: w.shut } }))}'><h3>${esc((t.week && t.week[0]) || w.title)}</h3><p class="today" data-now hidden></p><ol>${q.days.map((L, i) => `<li><b>${esc(w.days[i])}</b><span>${L.length ? L.map(([a, b]) => `${hm(a)}–${hm(b)}`).join('<br>') : esc(w.shut)}</span></li>`).join('')}</ol>${t.week && t.week[1] ? `<p class="fine">${phone(nb(t.week[1]))}</p>` : ''}</div>`; };
 const K = {
@@ -44,8 +44,9 @@ const K = {
 
 export function place(c, page) {
   const t = page.t, k = K[c.lang], shot = page.air || c.slug, credits = [], day = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString(c.lang === 'en' ? 'en-GB' : c.lang, { weekday: 'short', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  // until: { gold: '2027-05-02' } takes a stop away after its last day
   // a stop is either a story of the game (by its id) or the page's own words: own[id] = [label, title, text, more]; titles[id] = another title for a story
-  const S = page.stops.map((id, i) => {
+  const S = page.stops.filter((id) => !page.until || !(page.until[id] < new Date().toISOString().slice(0, 10))).map((id, i) => {
     const own = t.own && t.own[id], s = own ? null : c.story(id), q = s && s[c.lang]; if (s && !q) throw new Error(`${page.id}: ${id} has no ${c.lang}, write it in own`);
     const key = page.pics && id in page.pics ? page.pics[id] : id, pic = key && c.hasStory(key) ? c.photo(key) : null, title = own ? own[1] : (t.titles && t.titles[id]) || q.title || q.name; if (pic) credits.push([title, pic.credit]);
     return { id, n: i + 1, label: own ? own[0] : t.labels[id], title, text: [].concat(own ? own[2] : q.short.join(' ')), more: own ? [].concat(own[3] || []) : (page.brief || []).includes(id) ? [] : q.long || [], pic, to: page.to && c.has(page.to[id]) ? page.to[id] : null };
@@ -53,7 +54,7 @@ export function place(c, page) {
   const V = airView(c.air[shot] || { pts: {} }, S), num = (s, cls = '') => { const p = V.dots[s.id]; return p ? `<a class="dot ${cls || SIDES[V.side[s.id]] || ''}" href="#stop-${s.n}" data-stop="${s.n}" style="left:${(p[0] * 100).toFixed(1)}%;top:${(p[1] * 100).toFixed(1)}%" aria-label="${s.n}. ${esc(s.label)}">${s.n}${cls ? '' : `<span>${esc(s.label)}</span>`}</a>` : ''; };
   const lines = V.lines.length ? `<svg viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${V.lines.map(([id, L]) => `<path class="c1 draw" pathLength="1" d="${L}"/><path class="c2 draw ${id}" pathLength="1" d="${L}"/>`).join('')}</svg>` : '';
   const shotImg = (sizes, alt, eager) => `<img src="${c.img}air-${shot}.webp" srcset="${c.img}air-${shot}-640.webp 640w, ${c.img}air-${shot}.webp 1200w" sizes="${sizes}" width="1200" height="1200" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
-  const stop = (s) => `<li class="stop${s.pic ? '' : ' plain'}" id="stop-${s.n}" data-n="${s.n}">${s.pic ? `<div class="pic"><img src="${s.pic.src}" width="640" height="480" alt="${esc(s.title)}" loading="lazy" decoding="async"></div>` : ''}<div><h3><span class="num">${s.n}</span>${nb(s.title)}</h3>${s.text.map((p) => `<p>${phone(nb(p))}</p>`).join('')}${s.more.length ? `<details><summary>${esc(k.rest)}</summary>${s.more.map((p) => `<p>${nb(p)}</p>`).join('')}</details>` : ''}${s.to ? `<a class="go" href="${c.page(s.to, c.lang)}">${esc(k.more)}</a>` : ''}</div></li>`;
+  const stop = (s) => `<li class="stop${s.pic ? '' : ' plain'}" id="stop-${s.n}" data-n="${s.n}"${page.until && page.until[s.id] ? ` data-until="${page.until[s.id]}"` : ''}>${s.pic ? `<div class="pic"><img src="${s.pic.src}" width="640" height="480" alt="${esc(s.title)}" loading="lazy" decoding="async"></div>` : ''}<div><h3><span class="num">${s.n}</span>${nb(s.title)}</h3>${s.text.map((p) => `<p>${phone(nb(p))}</p>`).join('')}${s.more.length ? `<details><summary>${esc(k.rest)}</summary>${s.more.map((p) => `<p>${nb(p)}</p>`).join('')}</details>` : ''}${s.to ? `<a class="go" href="${c.page(s.to, c.lang)}">${esc(k.more)}</a>` : ''}</div></li>`;
   const min = (m) => (m ? k.min(Math.max(1, Math.round(m / 75))) : k.next).replace(' ', '\u00a0');
   const walks = page.walks.map(([id, m, up]) => { const name = nb(PLACES[id][c.lang]), u = c.has(id) && c.page(id, c.lang); return `<li><span>${u ? `<a href="${u}">${name}</a>` : name}</span><b>${esc(up ? k.min(up).replace(' ', '\u00a0') : min(m))}</b></li>`; }).join('');
   const lead = page.first === 'block';   // the drawing comes before the stops

@@ -27,12 +27,13 @@
       const seen = new Map(), io = new IntersectionObserver((L) => { for (const e of L) seen.set(e.target.dataset.n, e.isIntersecting ? e.intersectionRatio : 0); let best = null, r = 0.2; for (const [n, v] of seen) if (v > r) { r = v; best = n; } for (const a of nums) a.classList.toggle('on', a.dataset.stop === best); }, { threshold: [0, 0.25, 0.5, 0.75, 1], rootMargin: '-10% 0px -30% 0px' });
       root.querySelectorAll('.stop').forEach((s) => io.observe(s));
     }
+    root.querySelectorAll('[data-until]').forEach((e) => { e.hidden = Date.now() > Date.parse(e.dataset.until + 'T23:59:59+02:00'); });   // what has ended, an exhibition
     const wk = root.querySelector('[data-week]');
     if (wk) {
-      const D = JSON.parse(wk.dataset.week), P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const D = JSON.parse(wk.dataset.week), P = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', weekday: 'short', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map((p) => [p.type, p.value]));
       const md = P.month + '-' + P.day, now = +P.hour * 60 + +P.minute, i = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(P.weekday), summer = D.alt && md >= D.alt.from && md <= D.alt.to, hm = (m) => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'), li = [...wk.querySelectorAll('li')], out = wk.querySelector('[data-now]');
       if (summer) li.forEach((e, k) => { e.lastElementChild.innerHTML = D.alt.days[k].length ? D.alt.days[k].map(([a, b]) => hm(a) + '–' + hm(b)).join('<br>') : D.say.shut; });
-      const L = (D.shut || []).includes(md) ? [] : (summer ? D.alt : D).days[i], in_ = L.find(([a, b]) => now >= a && now < b), next = L.find(([a]) => now < a); li[i].classList.add('now');
+      const L = (D.shut || []).includes(md) ? [] : D.short && (D.short.days.includes(md) || D.short.days.includes(P.year + '-' + md)) ? D.short.hours : (summer ? D.alt : D).days[i], in_ = L.find(([a, b]) => now >= a && now < b), next = L.find(([a]) => now < a); li[i].classList.add('now');
       out.textContent = (!L.length ? D.say.none : in_ ? D.say.now : next ? D.say.soon : D.say.done).replace('{b}', in_ ? hm(in_[1]) : '').replace('{a}', next ? hm(next[0]) : ''); out.hidden = false;
     }
     /* the drawings of the pages */
