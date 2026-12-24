@@ -314,11 +314,12 @@ Measured at 75 places of the streets (one every ~450 m of road, both ways), phon
 | 0.73.1, with the city beyond the edge | 380 | 430 | 676 | 759 | 211 | 317 |
 | 0.76.1, with its real hills | 378 | 430 | 677 | 759 | 225 | 320 |
 | 0.86.0, wider map, statues along the tours | 396 | 439 | 679 | 756 | 218 | 305 |
+| 0.86.1, coarser statues at q=low | 395 | 430 | 663 | 731 | 216 | 305 |
 
 The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
 twice as far on a computer). At street level the pictures before and after differ in 0 to 2 pixels, from the castle and from the air in at most 0.06 % of them.
-In the evening of these holidays, at 16 statues and 10 streets: 0.76.1 432 thousand triangles in the middle and 844 at most, 0.86.0 472 and 938, with as many draw calls.
+In the evening of these holidays, at 16 statues and 10 streets: 0.76.1 432 thousand triangles in the middle and 844 at most, 0.86.0 472 and 938, 0.86.1 445 and 881, with as many draw calls.
 Memory of the page after the start: 365 MB against 371. Not measured on a phone: the counter (`src/count.js`, pace) will tell after the release.
 
 ## 0.72.0–0.73.0: Barrio de Santa Cruz again, and the city beyond the edge
