@@ -1,4 +1,13 @@
 // Site settings the owner fills in by hand (no build step: plain values).
+
+// The address of the game for everybody, without a slash at the end ('https://name.pages.dev', docs/address.md): links to friends lead there from every public copy.
+// Empty = every copy gives its own address. Not by hand: node tools/set-site.mjs <address> writes it here and into the previews for messengers.
+export const SITE = '';
+// a link to give away; hash: '#k=<room>', '#t=<town>', '#r=<race>'. A private copy or a developer's machine always gives itself
+export function shareUrl(hash, at = location, site = SITE) {
+  return (site && /\.(github\.io|workers\.dev|pages\.dev)$/.test(at.hostname) ? `${site}/` : `${at.origin}${at.pathname}`) + hash;
+}
+
 export const BOOKING = {
   // WhatsApp Business number for the "Book the real tour" button (src/ui/bookButton.js): international format, digits only, no "+" (for example '34600123456').
   // Only a business number, never a private one. Empty = there is no such button anywhere in the game.

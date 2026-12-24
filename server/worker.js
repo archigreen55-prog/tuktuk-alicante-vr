@@ -2,6 +2,7 @@
 // /town/<number> is a WebSocket into the common town, /q/<card> the printed cards, /count the sums of the visits; everything else is a copy of the game (static files).
 import { cleanCode } from '../src/game/liveCode.js';
 import { TOWN } from '../src/game/townRules.js';
+import { SITE } from '../src/config.js';
 import { follow } from './links.js';
 import { read, isOwner } from './count.js';
 export { Room } from './room.js';
@@ -9,8 +10,9 @@ export { Board } from './board.js';
 export { Town } from './town.js';
 export { Count } from './count.js';
 
-// pages that may use it: the public game, this worker's own copy, a developer's machine
-const allowed = (origin, self) => { try { const u = new URL(origin); return u.origin === 'https://archigreen55-prog.github.io' || u.host === self || ['localhost', '127.0.0.1', 'game.local'].includes(u.hostname); } catch { return false; } };
+// pages that may use it: the public game on both its addresses, this worker's own copy, a developer's machine
+const GAME = ['https://archigreen55-prog.github.io', SITE];
+const allowed = (origin, self) => { try { const u = new URL(origin); return GAME.includes(u.origin) || u.host === self || ['localhost', '127.0.0.1', 'game.local'].includes(u.hostname); } catch { return false; } };
 
 export default {
   async fetch(req, env, ctx) {

@@ -42,7 +42,7 @@
     const stamp = () => ((performance.now() - D.t0) / 1000).toFixed(1) + 's';
     const text = (v) => (v && (v.stack || v.message)) || String(v);
     // a player of the public game never sees the red strip (the report keeps the errors): it is for ?diag, the owner's device (the key of the level editor), a local or private copy
-    const strip = q.has('diag') || !/\.(github\.io|workers\.dev)$/.test(location.hostname) || (() => { try { return localStorage.getItem('tuktuk.editor') === 'true'; } catch { return false; } })();
+    const strip = q.has('diag') || !/\.(github\.io|workers\.dev|pages\.dev)$/.test(location.hostname) || (() => { try { return localStorage.getItem('tuktuk.editor') === 'true'; } catch { return false; } })();
     function showBanner() {
       if (!strip) return;
       if (!D.banner) {

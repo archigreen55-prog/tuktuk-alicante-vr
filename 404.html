@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Crazy Tuk</title>
+<!-- An address with a mistake in it: shown by GitHub Pages and by Cloudflare Pages (without this file the latter would answer every missing file with the game itself) -->
+<style>
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; box-sizing: border-box; padding: 24px; text-align: center; background: linear-gradient(#22425a, #10161c); color: #fff; font: 600 17px/1.45 system-ui, sans-serif; }
+h1 { margin: 0; font-size: 44px; font-weight: 900; color: #ffd166; text-shadow: 0 3px 0 #9a6400; }
+p { margin: 0; max-width: 30em; }
+a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 14px; background: #ffd166; color: #222; font-weight: 800; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1>CRAZY TUK</h1>
+<p>There is no such page here, but the game is one tap away.</p>
+<a href="/">To the game</a>
+<script>
+const T = { uk: ['Такої сторінки тут немає, але до гри один дотик.', 'До гри'], es: ['Aquí no existe esa página, pero el juego está a un toque.', 'Al juego'], de: ['Diese Seite gibt es hier nicht, aber das Spiel ist nur einen Fingertipp entfernt.', 'Zum Spiel'] };
+const l = (navigator.languages || [navigator.language || 'en']).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === 'en' || T[x]), a = document.querySelector('a');
+if (T[l]) { document.documentElement.lang = l; document.querySelector('p').textContent = T[l][0]; a.textContent = T[l][1]; }
+if (location.hostname.endsWith('.github.io')) a.href = `/${location.pathname.split('/')[1]}/`;
+</script>
+</body>
+</html>
