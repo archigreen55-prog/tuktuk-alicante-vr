@@ -7,8 +7,8 @@
 export const NEAR = { drive: 26, foot: 11, room: 4.6 };   // m from the edge of the thing: from here its name is offered even when he looks past it
 // The aim: of the things around him the one he looks at is chosen. far: m from which a thing in the middle of the view is offered (air: with the jetpack); cone: degrees from the
 // middle that count as "looks at it"; the price of a thing (the cheapest is chosen): free: degrees that cost nothing, turn: each degree more (close: so many times more in a room, where the things hang side by side), most: at the edge of the view, away: not in
-// view, walk: at the distance NEAR; house, wide (a street, a square; sign: when he looks at its sign), minor: they yield to a statue; stay: the one he has now is so much cheaper, so that it does not flicker
-export const GAZE = { far: { drive: 45, foot: 30, air: 60, room: 11 }, cone: 14, free: 3, turn: 0.5, close: 3, most: 15, away: 18, walk: 6.6, house: 3, wide: 20, sign: 8, stay: 2.5 };
+// view, walk: at the distance NEAR; house, wide (a street, a square; sign: when he looks at its sign), minor: they yield to a statue; stay: the one he has now is so much cheaper, so that it does not flicker; edge: px from the side of the screen, there nothing is chosen with the arrow
+export const GAZE = { far: { drive: 45, foot: 30, air: 60, room: 11 }, cone: 14, free: 3, turn: 0.5, close: 3, most: 15, away: 18, walk: 6.6, house: 3, wide: 20, sign: 8, stay: 2.5, edge: 24 };
 export const SIGN = 52;                                                // px: the sign of the chosen thing (storyMarks.js); its frame stands round it
 export const TAP = { far: 260, finger: 30, house: 45 };              // m; px round a sign; m to a house without a story that still gets an answer
 const MINOR = { range: 0.6, least: 8, far: 1.8, behind: 6 };          // a small story ("minor" in stories.json): it is offered from nearer, never from less than 8 m, looked at from 1.8 times as far, and yields to a big one unless he looks straight at it
@@ -37,13 +37,16 @@ export function toOutline(p, x, z) {
   return { d: inside(p, x, z) ? 0 : Math.sqrt(best), x: bx, z: bz };
 }
 
-// Which houses the line of sight meets, and which first. Their walls are the outlines of data/city.json, their roofs are flat here.
+// Which houses the line of sight meets, and which first. Their walls are the outlines of data/city.json, their roofs are flat here. walls: the walls of the castle and of the
+// town as well, [{ p, h, closed, top }]: as high as for a walker (walker.js), on the ground H
+const TALL = 2;   // m: a wall that hides something
 export class Sight {
-  constructor(buildings) { this.b = buildings; const n = buildings.length, c = this.c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const p = buildings[i].p; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let k = 0; k < p.length; k += 2) { x0 = Math.min(x0, p[k]); x1 = Math.max(x1, p[k]); z0 = Math.min(z0, p[k + 1]); z1 = Math.max(z1, p[k + 1]); } c[i * 3] = (x0 + x1) / 2; c[i * 3 + 1] = (z0 + z1) / 2; c[i * 3 + 2] = Math.hypot(x1 - x0, z1 - z0) / 2; } }
+  constructor(buildings, walls = [], H = () => 0) { this.w = walls.filter((w) => w.h >= TALL).map((w) => { const p = w.p, n = p.length / 2, s = []; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let i = 0; i < (w.closed ? n : n - 1); i++) { const a = [p[i * 2], p[i * 2 + 1]], j = (i + 1) % n, b = [p[j * 2], p[j * 2 + 1]], g = [H(...a), H(...b)]; s.push(...a, ...b, Math.min(...g) - 1, w.top ?? Math.max(...g) + w.h); x0 = Math.min(x0, a[0], b[0]); x1 = Math.max(x1, a[0], b[0]); z0 = Math.min(z0, a[1], b[1]); z1 = Math.max(z1, a[1], b[1]); } return { s, x: (x0 + x1) / 2, z: (z0 + z1) / 2, r: Math.hypot(x1 - x0, z1 - z0) / 2 }; });
+    this.b = buildings; const n = buildings.length, c = this.c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const p = buildings[i].p; let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (let k = 0; k < p.length; k += 2) { x0 = Math.min(x0, p[k]); x1 = Math.max(x1, p[k]); z0 = Math.min(z0, p[k + 1]); z1 = Math.max(z1, p[k + 1]); } c[i * 3] = (x0 + x1) / 2; c[i * 3 + 1] = (z0 + z1) / 2; c[i * 3 + 2] = Math.hypot(x1 - x0, z1 - z0) / 2; } }
   // the house a point stands in
   over(x, z) { const c = this.c; for (let i = 0; i < this.b.length; i++) if (Math.abs(c[i * 3] - x) <= c[i * 3 + 2] && Math.abs(c[i * 3 + 1] - z) <= c[i * 3 + 2] && inside(this.b[i].p, x, z)) return this.b[i]; return null; }
-  // o, d: [x, y, z], d of length 1; far: metres along it. Returns { t, b } or null
-  first(o, d, far) {
+  // o, d: [x, y, z], d of length 1; far: metres along it; walls: false for the houses alone. Returns { t, b: the house, or the wall, which has no id } or null
+  first(o, d, far, walls = true) {
     const c = this.c, h = Math.hypot(d[0], d[2]); let best = far, hit = null;
     for (let i = 0; i < this.b.length; i++) {
       const dx = c[i * 3] - o[0], dz = c[i * 3 + 1] - o[2], R = c[i * 3 + 2]; if (Math.abs(dx) > best * h + R + 1 || Math.abs(dz) > best * h + R + 1) continue;
@@ -51,6 +54,10 @@ export class Sight {
       const b = this.b[i], p = b.p, lo = (b.y || 0) - 1, hi = (b.y || 0) + b.h;
       for (let k = 0, j = p.length - 2; k < p.length; j = k, k += 2) { const ex = p[k] - p[j], ez = p[k + 1] - p[j + 1], den = d[0] * ez - d[2] * ex; if (Math.abs(den) < 1e-9) continue; const ax = p[j] - o[0], az = p[j + 1] - o[2], t = (ax * ez - az * ex) / den, s = (ax * d[2] - az * d[0]) / den; if (t <= 0.05 || t >= best || s < 0 || s > 1) continue; const y = o[1] + d[1] * t; if (y >= lo && y <= hi) { best = t; hit = b; } }
       if (d[1] < -1e-4) { const t = (hi - o[1]) / d[1]; if (t > 0.05 && t < best && inside(p, o[0] + d[0] * t, o[2] + d[2] * t)) { best = t; hit = b; } }   // from above, onto the roof
+    }
+    if (walls && h > 1e-4) for (const w of this.w) {
+      const dx = w.x - o[0], dz = w.z - o[2]; if (Math.abs(dx) > best * h + w.r + 1 || Math.abs(dz) > best * h + w.r + 1 || Math.abs(dx * d[2] - dz * d[0]) / h > w.r) continue; const s = w.s;
+      for (let k = 0; k < s.length; k += 6) { const ex = s[k + 2] - s[k], ez = s[k + 3] - s[k + 1], den = d[0] * ez - d[2] * ex; if (Math.abs(den) < 1e-9) continue; const ax = s[k] - o[0], az = s[k + 1] - o[2], t = (ax * ez - az * ex) / den, u = (ax * d[2] - az * d[0]) / den, y = o[1] + d[1] * t; if (t > 0.05 && t < best && u >= 0 && u <= 1 && y >= s[k + 4] && y <= s[k + 5]) { best = t; hit = w; } }
     }
     return hit ? { t: best, b: hit } : null;
   }
@@ -67,23 +74,23 @@ export function aside(signs) {
 const HEIGHT = { statue: 3.2, church: 14, house: 14, square: 1.5, street: 1.5 };
 
 export class Stories {
-  // data, map: the two files; spec: data/tour.json with TukTuk OS merged in; places: city.tour.places; H(x, z): the ground;
+  // data, map: the two files; spec: data/tour.json with TukTuk OS merged in; places: city.tour.places; H(x, z): the ground; buildings, walls: city.json;
   // monuments: [{ name, x, z, r, and as they are drawn (monuments.js, sizes): y: the ground under it, h: its height, w: from its middle to its edge }]
   // when: the season the streets are dressed for; what stands there only then has the same word in stories-map.json
   // live(story, language): the text of the things under `live` of the map, or null: then they are left out
-  constructor({ data, map, when = '', spec = null, places = {}, buildings = [], monuments = [], H = () => 0, live = null }) {
-    this.live = live; this.sight = new Sight(buildings); this.list = []; this.byId = new Map(); this.byPicture = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
+  constructor({ data, map, when = '', spec = null, places = {}, buildings = [], walls = [], monuments = [], H = () => 0, live = null }) {
+    this.live = live; this.H = H; this.sight = new Sight(buildings, walls, H); this.list = []; this.byId = new Map(); this.byPicture = new Map(); this.byHouse = new Map(); this.spec = spec; this.texts = new Map();
     const houses = new Map(buildings.map((b) => [b.id, b])), stones = new Map(monuments.map((m) => [m.name, m])); this.missing = [];
     const add = (id, m, rest) => {
       const s = { id, kind: m.kind || rest.kind || 'house', group: rest.group || m.group || 'sights', icon: rest.icon || m.icon || '', room: m.room || null, h: m.h || 0, r: m.r || 0, spots: [], houses: [], ...rest };
       if (s.room) { s.e = m.e; s.v = m.v; s.y = m.y || 0; s.h = m.h || 2.4; s.w = m.w || 1.6; } else {
-        for (const n of m.monuments || (m.monument ? [m.monument] : [])) { const q = stones.get(n); if (q) s.spots.push({ x: q.x, z: q.z, r: Math.max(0.6, q.r || 0), y: q.y, h: q.h, w: q.w }); else this.missing.push(`${id}: пам'ятник ${n}`); }
+        for (const n of m.monuments || (m.monument ? [m.monument] : [])) { const q = stones.get(n); if (q) s.spots.push({ x: q.x, z: q.z, r: Math.max(0.6, q.r || 0), y: q.y, h: q.h, w: q.w, fig: true }); else this.missing.push(`${id}: пам'ятник ${n}`); }
         for (const o of m.osm || []) { const b = houses.get(o); if (b) { s.houses.push(b); if (!this.byHouse.has(o)) this.byHouse.set(o, id); } else this.missing.push(`${id}: дім ${o}`); }
         if (m.p) s.spots.push({ x: m.p[0], z: m.p[1], r: m.r || 0.6 }); s.line = m.line || null; if (!s.spots.length && !s.houses.length && !s.line) { this.missing.push(`${id}: немає місця`); return; }
-        if (m.size && s.spots[0]) [s.spots[0].h, s.spots[0].w] = m.size;   // the fountain in the middle of its square: its height, from its middle to its edge
+        if (m.size && s.spots[0]) { [s.spots[0].h, s.spots[0].w] = m.size; s.spots[0].fig = true; }   // the fountain in the middle of its square: its height, from its middle to its edge
         s.h = m.h || (s.houses.length ? Math.max(...s.houses.map((b) => b.h)) : HEIGHT[s.kind] || 3); s.at = m.at || (s.spots[0] ? [s.spots[0].x, s.spots[0].z] : s.houses[0] ? this.front(s.houses[0]) : s.line[s.line.length >> 1]);   // where its sign hangs
         s.ground = H(s.at[0], s.at[1]); s.signY = s.ground + (m.sign || (s.houses.length && !s.spots.length ? 3.4 : Math.min(9, ((!m.at && s.spots[0] && s.spots[0].h) || s.h) + 0.7))); s.wide = (s.kind === 'square' || s.kind === 'street') && !m.size;
-        for (const q of s.spots) { q.fig = !!q.w || s.kind === 'statue'; q.y ??= H(q.x, q.z); q.h ||= s.h; q.w ||= Math.max(0.7, q.r * 0.9); q.sign = m.at || m.sign || s.wide || s.spots.length < 2 ? null : [q.x, q.y + Math.min(9, q.h + 0.7), q.z]; }   // of several figures the sign goes to the one he looks at
+        for (const q of s.spots) { q.bare = !q.fig; q.fig ||= s.kind === 'statue'; q.y ??= H(q.x, q.z); q.h ||= s.h; q.w ||= Math.max(0.7, q.r * 0.9); q.sign = m.at || m.sign || s.wide || s.spots.length < 2 ? null : [q.x, q.y + Math.min(9, q.h + 0.7), q.z]; }   // of several figures the sign goes to the one he looks at
       }
       this.list.push(s); this.byId.set(id, s);
     };
@@ -114,7 +121,7 @@ export class Stories {
     }
     all.sort((a, b) => a[0] - b[0]); let n = 0, tight = null, hidden = null; for (const q of all) {
       if (++n > 400) break; if (this.sight.over(q[1], q[2]) || !fits(q[1], q[2], q[3])) continue; const dx = x - q[1], dz = z - q[2], d = Math.hypot(dx, dz) || 1;
-      if (d > 3 && !s.line && this.sight.first([q[1], s.ground + 3, q[2]], [dx / d, 0, dz / d], d - 1.5)) hidden = hidden || q; else if (!open(q[1], q[2], dx / d, dz / d)) tight = tight || q; else { if (tight && q[0] > tight[0] + 40) break; return { at: q.slice(1), poor: 0 }; }   // not a street farther only for the camera
+      if (d > 3 && !s.line && this.sight.first([q[1], s.ground + 3, q[2]], [dx / d, 0, dz / d], d - 1.5, false)) hidden = hidden || q; else if (!open(q[1], q[2], dx / d, dz / d)) tight = tight || q; else { if (tight && q[0] > tight[0] + 40) break; return { at: q.slice(1), poor: 0 }; }   // not a street farther only for the camera
     } const q = tight || hidden; return q ? { at: q.slice(1), poor: tight ? 1 : 2 } : null;
   }
   // where the drawing of a place stands on the map: on its house (the point of the tour is the stop on the road)
@@ -132,17 +139,21 @@ export class Stories {
   // metres from (x, z) to the edge of the thing
   distance(s, x, z, line = true) { let d = 1e9; for (const q of s.spots) d = Math.min(d, Math.max(0, Math.hypot(q.x - x, q.z - z) - q.r)); for (const b of s.houses) if (d > 0) d = Math.min(d, toOutline(b.p, x, z).d); if (s.line && line) for (let i = 1; i < s.line.length; i++) { const [ax, az] = s.line[i - 1], dx = s.line[i][0] - ax, dz = s.line[i][1] - az, t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1))); d = Math.min(d, Math.max(0, Math.hypot(ax + dx * t - x, az + dz * t - z) - (s.r || 8))); } return d; }
   // the frame of a thing on the screen, px: { x0, y0, x1, y1 }, or null when it is behind the camera. A figure (fig) and what hangs in a room have their own size; a house, a street
-  // and a square have the frame of their sign. q: which of its spots; v, room: as in pick()
-  frame(s, v, room = null, q = s.spots && s.spots[0]) {
+  // and a square have the frame of their sign, and so has a place where nothing stands (bare: the Queen's steps, a plaque) when the frame is drawn. q: which of its spots; v, room: as in pick()
+  frame(s, v, room = null, q = s.spots && s.spots[0], drawn = true) {
     const box = (x, z, y0, y1, w) => { const f = { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 }; for (const y of [y0, y1]) for (const k of [-w, w]) { const p = v.see(x + v.right[0] * k, y, z + v.right[1] * k); if (!p) return null; f.x0 = Math.min(f.x0, p[0]); f.x1 = Math.max(f.x1, p[0]); f.y0 = Math.min(f.y0, p[1]); f.y1 = Math.max(f.y1, p[1]); } return f; };
-    if (s.room) { const [x, z] = room.at(s.e, s.v); return box(x, z, room.y + s.y, room.y + s.y + s.h, s.w / 2); } if (q && q.fig) return box(q.x, q.z, q.y, q.y + q.h, q.w);
+    if (s.room) { const [x, z] = room.at(s.e, s.v); return box(x, z, room.y + s.y, room.y + s.y + s.h, s.w / 2); } if (q && q.fig && !(drawn && q.bare)) return box(q.x, q.z, q.y, q.y + q.h, q.w);
     const p = v.see(...this.hung(s)), k = SIGN * 0.6; if (!p) return null; const x = p[0] + (s.shift || 0), y = p[1] - SIGN * 0.56; return { x0: x - k, y0: y - k, x1: x + k, y1: y + k };
   }
   // where the sign of a story hangs now
   hung(s) { return s.hang || [s.at[0], s.shown ?? s.signY, s.at[1]]; }
-  // a house stands between the eye and the point
-  hidden(v, x, y, z) { const d = [x - v.eye[0], y - v.eye[1], z - v.eye[2]], l = Math.hypot(...d) || 1; return !!this.sight.first(v.eye, d.map((k) => k / l), l - 1.2); }
-  // what he looks at, and what is beside him: [{ s, q: which of its spots, d: m, f: its frame or null when it is not in view, cost }], the best first. me: { x, z, y (his feet), room, e, v }; v: the view
+  // a house, a wall or a hill stands between the eye and the point
+  hidden(v, x, y, z) {
+    const [a, b, c] = v.eye, l = Math.hypot(x - a, y - b, z - c) || 1, d = [(x - a) / l, (y - b) / l, (z - c) / l]; if (this.sight.first(v.eye, d, l - 1.2)) return true;
+    for (let t = 3; t < l - 2; t += 1.5) if (b + d[1] * t < this.H(a + d[0] * t, c + d[2] * t) - 0.3) return true; return false;
+  }
+  // what he looks at, and what is beside him: [{ s, q: which of its spots, d: m, f: its frame or null when it is not in view, cost, side }], the best first; side: he neither looks at it nor stands
+  // beside it, it is only on the screen: the last ones, never chosen by themselves, the arrow goes to them. me: { x, z, y (his feet), room, e, v }; v: the view
   // through the middle of the screen, as in pick(), with right: [x, z] of the unit vector to the right, w, h: px of the screen, f: px of the tangent of 45 degrees; range, far: NEAR, GAZE.far of the way
   // he moves; was: the story he has now; all: the small ones too (he walks or stands; to one who drives past them only a tap on the house opens them)
   aim(me, v, { range, far, was = null, all = true, room = null }) {
@@ -153,11 +164,11 @@ export class Stories {
       if (!s.room && !s.line && (Math.abs(s.at[0] - me.x) > far + 90 || Math.abs(s.at[1] - me.z) > far + 90)) continue;
       for (const q of s.room || s.wide || !s.spots.length ? [null] : s.spots) {
         let d = s.room ? Math.max(0, Math.hypot(s.e - me.e, s.v - me.v) - s.w * 0.5) : q ? Math.max(0, Math.hypot(q.x - me.x, q.z - me.z) - q.r) : this.distance(s, me.x, me.z); if (!s.room && me.y != null) d = Math.hypot(d, Math.max(0, me.y - (q ? q.y + q.h : s.houses.length ? Math.max(...s.houses.map((b) => (b.y || 0) + b.h)) : s.ground + 2)));   // with the jetpack over it
-        if (d > reach) continue; let f = this.frame(s, v, room, q || undefined); if (f && (f.x1 < 0 || f.x0 > v.w || f.y1 < 0 || f.y0 > v.h)) f = null;
-        let looks = facing === s.id ? 0 : f ? Math.atan(Math.hypot(off(f.x0, f.x1, cx), off(f.y0, f.y1, cy) * (s.room ? 0.6 : 0.25)) / v.f) * 180 / Math.PI : 180; const seen = () => d <= beside || (!s.wide && looks <= G.cone * (mine ? 1.5 : 1)); if (!seen()) continue;
-        if (f && !s.room && d > 3 && this.hidden(v, ...(q && q.fig ? [q.x, q.y + q.h * 0.7, q.z] : this.hung(s)))) { f = null; if (looks) looks = 180; if (!seen()) continue; }
-        const cost = d * G.walk / range + (s.wide ? (looks <= 6 && Math.hypot(s.at[0] - me.x, s.at[1] - me.z) < far ? G.sign : G.wide) : looks > 179 ? G.away : Math.min(G.most, Math.max(0, looks - (s.room ? 1 : G.free)) * G.turn * (s.room ? G.close : 1))) + (s.houses.length && !s.spots.length ? G.house : 0) + (s.minor ? (looks <= G.free ? 2 : MINOR.behind) : 0) - (mine ? G.stay : 0) - (mine && s.on === q ? 1 : 0);   // a statue before the house behind it, a house before the square
-        if (!best || cost < best.cost) best = { s, q, d, f, looks, cost };
+        if (d > reach) continue; let f = this.frame(s, v, room, q || undefined, false); if (f && (f.x1 < 0 || f.x0 > v.w || f.y1 < 0 || f.y0 > v.h)) f = null;
+        let looks = facing === s.id ? 0 : f ? Math.atan(Math.hypot(off(f.x0, f.x1, cx), off(f.y0, f.y1, cy) * (s.room ? 0.6 : 0.25)) / v.f) * 180 / Math.PI : 180; const seen = () => d <= beside || (!s.wide && looks <= G.cone * (mine ? 1.5 : 1)), mid = f ? (f.x0 + f.x1) / 2 : -1; let side = !seen(); if (side && (s.wide || s.minor || mid < G.edge || mid > v.w - G.edge)) continue;
+        if (f && !s.room && d > 3 && this.hidden(v, ...(q && q.fig ? [q.x, q.y + q.h * 0.7, q.z] : this.hung(s)))) { f = null; if (looks) looks = 180; side = !seen(); if (side) continue; }
+        const cost = d * G.walk / range + (s.wide ? (looks <= 6 && Math.hypot(s.at[0] - me.x, s.at[1] - me.z) < far ? G.sign : G.wide) : looks > 179 ? G.away : Math.min(G.most, Math.max(0, looks - (s.room ? 1 : G.free)) * G.turn * (s.room ? G.close : 1))) + (s.houses.length && !s.spots.length ? G.house : 0) + (s.minor ? (looks <= G.free ? 2 : MINOR.behind) : 0) - (mine ? G.stay : 0) - (mine && s.on === q ? 1 : 0) + (side ? 1e3 : 0);   // a statue before the house behind it, a house before the square
+        if (!best || cost < best.cost) best = { s, q, d, f, looks, cost, side };
       }
       if (best) out.push(best);
     }
