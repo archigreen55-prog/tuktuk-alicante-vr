@@ -16,7 +16,7 @@
   "arnichestheatre": {"osm": ["way/274134319"], "kind": "house", "picture": "teatroArniches", "at": [-767.7, 297.7], "sign": 7},
   "meliahotel": {"osm": ["way/156841485"], "at": [617.9, 318.2], "picture": "melia"},
   "crownvirgin": {"p": [571.5, -40.0], "h": 9, "r": 2.2, "sign": 6},
-  "belltower": {"p": [575.6, -32.6], "h": 16, "r": 3, "sign": 4.6, "halt": [550, -47]},
+  "belltower": {"size": [16, 2.7], "p": [575.6, -32.6], "h": 16, "r": 3, "sign": 4.6, "halt": [550, -47]},
   "font": {"room": "santa-maria", "e": -3.7, "v": 4.6, "y": 0, "h": 1.95, "w": 1.9},
   "cristoanimas": {"room": "santa-maria", "e": -3.72, "v": 0.9, "y": 1.05, "h": 2.9, "w": 1.7},
   "castello": {"room": "santa-maria", "e": -1.98, "v": 0.7, "y": 1.4, "h": 0.56, "w": 0.6},
@@ -26,11 +26,11 @@
   "medicos": {"room": "santa-maria", "e": -9.7, "v": 21.6, "y": 1.2, "h": 3.2, "w": 3.0},
   "organ": {"room": "santa-maria", "e": -4.8, "v": 20.5, "y": 4.6, "h": 6.6, "w": 1.8},
   "soledad": {"room": "santa-maria", "e": -9.6, "v": 27.6, "y": 1.05, "h": 4.0, "w": 3.2},
-  "altar": {"room": "santa-maria", "e": 0, "v": 33.5, "y": 1.0, "h": 9.5, "w": 7},
+  "altar": {"room": "santa-maria", "e": 0, "v": 33.5, "y": 1.0, "h": 9.5, "w": 9.8},
   "vault": {"room": "santa-maria", "e": 0, "v": 15.6, "y": 9.5, "h": 6, "w": 6},
   "socorro": {"room": "santa-maria", "e": 9.6, "v": 27.6, "y": 0.6, "h": 5.6, "w": 2.8},
   "pilar": {"room": "santa-maria", "e": 9.3, "v": 21.3, "y": 1.1, "h": 1.9, "w": 1.6},
-  "firepaint": {"room": "santa-maria", "e": 9.9, "v": 22.6, "y": 1.2, "h": 4.2, "w": 3.0},
+  "firepaint": {"room": "santa-maria", "e": 9.9, "v": 21.6, "y": 1.1, "h": 4.2, "w": 3.4},
   "inmaculada": {"room": "santa-maria", "e": 11.0, "v": 15.6, "y": 0.5, "h": 5.5, "w": 3.6},
   "scorcia": {"room": "santa-maria", "e": 7.2, "v": 15.6, "y": 0.02, "h": 0.4, "w": 1.2},
   "animas": {"room": "santa-maria", "e": 9.5, "v": 9.6, "y": 0.9, "h": 6.0, "w": 3.4},
@@ -174,7 +174,7 @@
   "militares": {"osm": ["relation/3585062"], "at": [-202.2, 31]},
   "joaquincosta": {"osm": ["way/270523264"], "at": [-448.6, 400.8]},
   "marbeuf": {"osm": ["way/269579653"], "at": [426.5, -99.4]},
-  "fachada1730": {"p": [265.5, 12.3], "r": 4, "h": 9}
+  "fachada1730": {"size": [9, 3.6], "p": [265.5, 12.3], "r": 4, "h": 9}
  },
  "places": {
   "casaCarbonell": {"name": {"uk": "Каса Карбонель", "en": "Casa Carbonell"}, "osm": ["relation/21053576"], "icon": "🏛️", "at": [448.6, 150.8]},
@@ -195,7 +195,7 @@
   "ricoPerez": {"name": {"uk": "Стадіон Ріко Перес", "en": "Rico Pérez Stadium"}, "icon": "⚽"},
   "adda": {"name": {"uk": "Концертний зал ADDA", "en": "ADDA Concert Hall"}, "osm": ["way/138298706", "way/328631386"], "icon": "🎼", "at": [-44.6, -993.5]},
   "mercado": {"name": {"uk": "Центральний ринок", "en": "Central Market"}, "osm": ["way/21410214"], "icon": "🍅", "at": [-14.8, -234.2]},
-  "luceros": {"name": {"uk": "Площа Лусерос", "en": "Luceros Square"}, "kind": "square", "icon": "⛲", "p": [-409.4, -28], "r": 26, "h": 8},
+  "luceros": {"name": {"uk": "Площа Лусерос", "en": "Luceros Square"}, "kind": "square", "icon": "⛲", "p": [-409.4, -28], "r": 26, "h": 8, "size": [13.6, 5]},
   "sanFrancisco": {"name": {"uk": "Вулиця з грибами", "en": "Mushroom Street"}, "kind": "street", "icon": "🍄", "at": [60, 204], "r": 5, "line": [[100.7, 197.2], [21.1, 211.4], [-42.1, 226]]}
  },
  "live": {

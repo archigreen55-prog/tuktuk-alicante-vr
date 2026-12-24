@@ -26,7 +26,7 @@ html.ui-phone #tourCard.mode-text { width: min(52vw, 480px, 100vw - 97vh - 56px)
 html.ui-phone #tourCard .t { font-size: 18px; } html.ui-phone #tourCard .c { font-size: 13px; }
 html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; bottom: auto; width: 110px; height: 110px; z-index: 8; pointer-events: auto; transition: width .15s, height .15s; }
 /* toast, summary buttons, menu */
-.ph-toast { position: fixed; left: 50%; top: max(31%, var(--col, 0px)); transform: translateX(-50%); z-index: 45; max-width: min(60vw, 100vw - 97vh - 56px); padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 20px/1.25 system-ui, sans-serif; text-align: center; pointer-events: none; display: none; }
+.ph-toast { position: fixed; left: 50%; top: max(31%, var(--col, 0px)); transform: translateX(-50%); z-index: 45; max-width: min(60vw, 100vw - 97vh - 62px); padding: 8px 16px; border-radius: 12px; background: rgba(10, 14, 20, .78); color: #ffd166; font: 700 20px/1.25 system-ui, sans-serif; text-align: center; pointer-events: none; display: none; }
 @media (max-height: 405px) { html.ui-phone .ph-toast { top: max(118px, var(--col, 0px)); } }   /* under "get out" */
 .ph-sum { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 45; display: none; gap: 14px; max-width: 96vw; } .ph-sum > * { white-space: nowrap; }
 .ph-btn { font: 700 16px system-ui, sans-serif; min-height: 48px; padding: 10px 20px; border-radius: 12px; border: 2px solid #ffd166; background: rgba(16, 22, 28, .9); color: #ffd166; touch-action: manipulation; }
