@@ -137,6 +137,8 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 .tick::after{content:"";position:absolute;left:9.5px;top:4.5px;width:10px;height:16px;border:solid #fff;border-width:0 4px 4px 0;transform:rotate(43deg);opacity:.55}
 .pick[aria-pressed=true]{border-color:var(--grn);background:var(--grn)}.pick[aria-pressed=true] .tick{background:var(--grn);transform:scale(1.16) rotate(-6deg)}.pick[aria-pressed=true] .tick::after{border-color:var(--ink);opacity:1}
 .pick:active{transform:scale(.97)!important}
+.more{display:flex;align-items:center;justify-content:center;min-height:34px;margin-top:4px;text-align:center;font-weight:800;font-size:13.5px;line-height:1.25;color:#fff;text-decoration:underline;text-underline-offset:3px;text-shadow:0 1px 0 rgba(6,40,80,.75),0 0 9px rgba(6,40,80,.55)}
+.more .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .ticket{position:relative;align-self:start;background:#fff;border-radius:18px;padding:24px 18px 20px;display:grid;gap:18px;box-shadow:4px 8px 0 rgba(6,40,80,.4)}
 .ticket h3{font:700 23px/1.2 var(--head);text-transform:uppercase}

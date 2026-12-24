@@ -2,7 +2,7 @@
 // markup, styles, scripts, the drawing of the tuk-tuk), the address, the number and the company in src/config.js, the booking lines of src/i18n, the stories of the places. Never edit the built files.
 //   node tools/make-landing.mjs                    after a change of any of these; tools/test-landing.mjs says when it has been forgotten
 //   node tools/make-landing.mjs --preview <folder> one page to show before a release: with the booking and a made-up company, the game opens from the public copy
-import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { BOOKING, GAME, SITE, hasTicket } from '../src/config.js';
@@ -27,7 +27,14 @@ export async function build({ booking = BOOKING, site = SITE, preview = false } 
     for (const k of Object.keys(out)) out[k] = out[k].replace(/tuk-tuk/gi, (m) => m.replace('-', '\u2011')).replace(/тук-тук/gi, (m) => m.replace('-', '\u2011')).replace(/(?<=^|[\s(«¡¿])([\p{L}]{1,2}) (?=[\p{L}\d])/gu, '$1\u00a0');   // a tuk-tuk is never torn at the end of a line, and no small word is left alone there
   }
   for (const [id, real] of PLACES) places[id] = { real, ...Object.fromEntries(LANGS.map(([l]) => [l, stories[id][l].name])) };
+  // under a tile, the page for Google about that place, once the pages stand on the site (tools/build-pages.mjs --here); in Ukrainian there is none, so the English one
+  const more = {};
+  if (site && !preview) {
+    const pages = [(await import('./pages/basilica.mjs')).default, ...await Promise.all(readdirSync(at('tools/pages/places')).map(async (f) => (await import(pathToFileURL(at(`tools/pages/places/${f}`)))).default))];
+    for (const p of pages) if (places[p.id]) more[p.id] = Object.fromEntries(LANGS.map(([l]) => [l, `${site}/${p.path[l] || p.path.en}`]));
+  }
   const data = { name: GAME.name, langs: Object.fromEntries(LANGS.map(([l, short]) => [l, short])), who, phone, text, places, names: 'names.json', count: LIVE ? `${LIVE.replace(/^ws/, 'http').replace(/\/$/, '')}/count` : '' };
+  if (Object.keys(more).length) data.more = more;
   if (preview) Object.assign(data, { home: false, play: `${files}/`, count: '' });
   const css = read('tools/landing/style.css').trim(), drawing = read('tools/landing/tuk.js').trim(), tuk = new Function(`${drawing}\nreturn Tuk;`)(), js = `${drawing}\n\n${read('tools/landing/page.js').trim()}${preview ? KEEP : ''}`;
   const make = (lang, path, first, head = '') => page({ lang, path, first, head, css, js, data, book, tuk, base: preview ? '' : site || `${files}/landing`, files, names: Object.fromEntries(PLACES.map(([id]) => [id, places[id][lang]])), playUrl: preview ? data.play : 'play', t: (k) => text[lang][k].replace(/\{(\w)\}/g, (m, x) => who[x] ?? m) });

@@ -17,6 +17,7 @@ function speak(l, byHand = false) {
   for (const e of $$('[data-n]')) e.textContent = D.places[e.dataset.n][l];
   for (const e of $$('[data-l]')) e.setAttribute('aria-label', D.places[e.dataset.l][l]);
   for (const e of $$('[data-play]')) e.href = playHref(e.dataset.play);
+  for (const e of $$('[data-more]')) e.href = D.more[e.dataset.more][l];
   document.title = t('doc.title'); $('.lang span').textContent = D.langs[l]; $('.lang select').value = l; titles(front, here); say(line.dataset.t);
   if (byHand && atHome) history.replaceState(null, '', `/${l}${location.search}${location.hash}`);
   ticket();

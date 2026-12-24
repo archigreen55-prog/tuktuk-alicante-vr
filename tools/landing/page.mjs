@@ -36,6 +36,8 @@ export function page({ lang, t, base, path, files, data, css, js, first, book, n
   // words on a coloured label, a little askew; every line of a long one gets its own
   const label = (key, tag = 'span', cls = '') => `<${tag} class="lb${cls ? ` ${cls}` : ''}">${T(key, 'b')}</${tag}>`;
   const far = (state, box) => tuk.svg(state, { box, yaws: [] });   // down the page: his picture comes when he is near
+  // the page about the place (make-landing.mjs); the name is there for those who only hear the link
+  const more = (id) => (data.more && data.more[id] ? `<a class="more" href="${esc(data.more[id][lang])}" data-more="${id}">${T('p.more')}<span class="vh">: <span data-n="${id}">${esc(names[id])}</span></span></a>` : '');
   const one = PLACES[0][0], set = (id, s) => `img/${id}-${s}-s.webp 1040w, img/${id}-${s}-l.webp 1600w`, wide = '(min-width: 760px) 660px, 340px', alt = (s) => esc(t(`alt.${s}`).replace('{v}', names[one]));
 
   const out = base ? ' target="_blank" rel="noopener"' : '';   // a page shown before a release opens the links its own way
@@ -151,7 +153,7 @@ ${[['race', T('g.cousin', 'span', 'class="pen cousin"')], ['tour', ''], ['fly', 
     </div><div class="host" id="guide" data-act="tour">${far({ yaw: -18, x: -.25, y: -.25, b: 1 })}<span class="lb wow" hidden><b></b></span></div></div>
     <div class="trip${book ? '' : ' solo'}">
       <ul class="places" id="places">
-${PLACES.map(([id]) => { const pic = `<img src="img/${id}.webp" width="480" height="384" loading="lazy" alt=""><strong data-n="${id}">${esc(names[id])}</strong>`; return `        <li class="place" data-id="${id}">${book ? `<button type="button" class="pick" aria-pressed="false">${pic}<i class="tick"></i></button>` : `<a class="pick" href="${play(`&place=${id}`)}" data-play="place=${id}">${pic}</a>`}</li>`; }).join('\n')}
+${PLACES.map(([id]) => { const pic = `<img src="img/${id}.webp" width="480" height="384" loading="lazy" alt=""><strong data-n="${id}">${esc(names[id])}</strong>`; return `        <li class="place" data-id="${id}">${book ? `<button type="button" class="pick" aria-pressed="false">${pic}<i class="tick"></i></button>` : `<a class="pick" href="${play(`&place=${id}`)}" data-play="place=${id}">${pic}</a>`}${more(id)}</li>`; }).join('\n')}
       </ul>
 ${book ? `      <form class="ticket" id="tour" aria-labelledby="tk">
         <div class="yura" aria-hidden="true">${T('r.hand', 'span', 'class="pen"')}${ARROW('M4 22Q46 -10 92 16M70 22L94 18L80 -2', '-6 -8 110 44', '')}${HAND}</div>
