@@ -33,7 +33,7 @@ if (base.startsWith('https')) {
 { const r = await scan('no-such-card'); check(r.status === 302 && r.to === '/play', 'an unknown card still opens the game'); }
 await scan('port-de', { 'user-agent': 'WhatsApp/2.23' }); await scan('port-de', { 'sec-fetch-mode': 'no-cors' });   // a preview in a messenger, a script
 { const r = await fetch(`${base}/q/tuk-es`); check(r.ok && /src\/main\.js/.test(await r.text()), 'the address of a card opens the game'); }
-{ const r = await fetch(`${base}/`), s = await r.text(); check(r.ok && s.includes('id="glass"') && !s.includes('src/main.js'), 'the root opens the landing page'); }
+{ const r = await fetch(`${base}/`), s = await r.text(); check(r.ok && s.includes('id="hero"') && !s.includes('src/main.js'), 'the root opens the landing page'); }
 check(await send({ e: 'open', from: 'port-de' }) === 204 && await send({ e: 'play', from: 'port-de' }) === 204 && await send({ e: 'end' }) === 204 && await send({ e: 'book', from: 'invented' }) === 204, 'the steps of a visit are taken');
 check(await send({ e: 'page', from: 'page' }) === 204 && await send({ e: 'ask', from: 'tuk-de' }) === 204, 'so are those of the landing page');
 check(await send({ e: 'pace', d: 'phone', v: '0.68.0', a: 47.3, m: 31.8, from: '' }) === 204, 'the smoothness is taken');

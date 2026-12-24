@@ -1,5 +1,5 @@
 // The landing page: landing/index.html (in the language of the browser), es, en, de, uk .html, names.json and the manifest of the game at /play, built from tools/landing/ (words,
-// markup, styles, script), the address, the number and the company in src/config.js, the booking lines of src/i18n, the stories of the places. Never edit the built files.
+// markup, styles, scripts, the drawing of the tuk-tuk), the address, the number and the company in src/config.js, the booking lines of src/i18n, the stories of the places. Never edit the built files.
 //   node tools/make-landing.mjs                    after a change of any of these; tools/test-landing.mjs says when it has been forgotten
 //   node tools/make-landing.mjs --preview <folder> one page to show before a release: with the booking and a made-up company, the game opens from the public copy
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,13 +24,13 @@ export async function build({ booking = BOOKING, site = SITE, preview = false } 
     for (const k of Object.keys(own)) if (!k.endsWith('.solo')) out[k] = (!book && own[`${k}.solo`]) || own[k];
     for (const k of SHARED) out[k] = game[k];
     if (preview) out['doc.title'] = `Лендінг ${GAME.name}`;   // its name in the list of pages
-    for (const k of Object.keys(out)) out[k] = out[k].replace(/tuk-tuk/gi, (m) => m.replace('-', '\u2011')).replace(/тук-тук/gi, (m) => m.replace('-', '\u2011'));   // a tuk-tuk is never torn at the end of a line
+    for (const k of Object.keys(out)) out[k] = out[k].replace(/tuk-tuk/gi, (m) => m.replace('-', '\u2011')).replace(/тук-тук/gi, (m) => m.replace('-', '\u2011')).replace(/(?<=^|[\s(«])([\p{L}]{1,2}) (?=[\p{L}\d])/gu, '$1\u00a0');   // a tuk-tuk is never torn at the end of a line, and no small word is left alone there
   }
-  for (const [id, real] of PLACES) places[id] = { real, ...Object.fromEntries(LANGS.map(([l]) => [l, [stories[id][l].name, stories[id][l].short[0]]])) };
+  for (const [id, real] of PLACES) places[id] = { real, ...Object.fromEntries(LANGS.map(([l]) => [l, stories[id][l].name])) };
   const data = { name: GAME.name, langs: Object.fromEntries(LANGS.map(([l, short]) => [l, short])), who, phone, text, places, names: 'names.json', count: LIVE ? `${LIVE.replace(/^ws/, 'http').replace(/\/$/, '')}/count` : '' };
   if (preview) Object.assign(data, { home: false, play: `${files}/`, count: '' });
-  const css = read('tools/landing/style.css').trim(), js = read('tools/landing/page.js').trim() + (preview ? KEEP : '');
-  const make = (lang, path, first, head = '') => page({ lang, path, first, head, css, js, data, book, base: preview ? '' : site || `${files}/landing`, files, facts: Object.fromEntries(PLACES.map(([id]) => [id, places[id][lang]])), playUrl: preview ? data.play : 'play', t: (k) => text[lang][k].replace(/\{(\w)\}/g, (m, x) => who[x] ?? m) });
+  const css = read('tools/landing/style.css').trim(), drawing = read('tools/landing/tuk.js').trim(), tuk = new Function(`${drawing}\nreturn Tuk;`)(), js = `${drawing}\n\n${read('tools/landing/page.js').trim()}${preview ? KEEP : ''}`;
+  const make = (lang, path, first, head = '') => page({ lang, path, first, head, css, js, data, book, tuk, base: preview ? '' : site || `${files}/landing`, files, names: Object.fromEntries(PLACES.map(([id]) => [id, places[id][lang]])), playUrl: preview ? data.play : 'play', t: (k) => text[lang][k].replace(/\{(\w)\}/g, (m, x) => who[x] ?? m) });
   if (preview) return { 'index.html': make('uk', '', '', `<meta name="claude:search" content="${SEARCH}">\n`) };
   const out = { 'names.json': `${JSON.stringify(Object.fromEntries(Object.values(stories).filter((s) => !places[s.id]).map((s) => [s.id, (s.es || s.en || s.uk).name || (s.es || s.en || s.uk).title])), null, 0).replace(/","/g, '",\n"')}\n` };
   for (const [l] of LANGS) out[`${l}.html`] = make(l, l, FORWARD(site, l));
@@ -42,7 +42,7 @@ export async function build({ booking = BOOKING, site = SITE, preview = false } 
 }
 
 // only for the page that is shown before a release: what it is for a search among such pages, and what has been marked outlives a new version of it
-const SEARCH = 'Landing page of Alicantuk, a browser game about driving a tuk-tuk through Alicante. A visitor starts the game or puts together a real tuk-tuk tour: places, day, people, and a ready WhatsApp message. It looks like a yellow tuk-tuk with a blue fringed roof; a windscreen wiper compares a photo of the Explanada with the game. Also: home page, booking page, website.';
+const SEARCH = 'Landing page of Alicantuk, a browser game about driving a tuk-tuk through Alicante. The white cartoon tuk-tuk of the YouTube channel hosts it and speaks for himself: he pulls the line between a photo and the game at ten sights, invites to drive, and helps to put together a real tour (places, day, people, a ready WhatsApp message). Also: home page, booking page, website.';
 const KEEP = `
 
 { const h = window.claude && claude.hot, back = (d) => { if (!d || !d.picked) return; picked.splice(0, 9, ...d.picked); Object.assign(ask, d.ask); speak(d.lang); };

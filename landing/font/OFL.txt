@@ -1,5 +1,6 @@
-Outfit (outfit-*.woff2), the typeface of the logo: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
-Onest (onest-*.woff2): Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
+Unbounded (unbounded-caps.woff2), the labels: Copyright 2022 The Unbounded Project Authors (https://github.com/googlefonts/unbounded)
+Montserrat (montserrat.woff2), the text: Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+Caveat (caveat.woff2), the notes made with a marker: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
 This Font Software (here only the characters the page needs) is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

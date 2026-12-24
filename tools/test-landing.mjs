@@ -3,7 +3,7 @@
 //   node tools/test-landing.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { GAME } from '../src/config.js';
-import { LANGS, PLACES, TEXT } from './landing/text.mjs';
+import { LANGS, LICENCES, PHOTOS, PLACES, TEXT } from './landing/text.mjs';
 import { build } from './make-landing.mjs';
 import { meta, siteOf } from './lib/site.mjs';
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
@@ -14,8 +14,12 @@ const built = await build(), stale = Object.entries(built).filter(([f, s]) => !e
 check(!stale.length, 'landing/ is what the sources give (node tools/make-landing.mjs)', stale.join(' '));
 const pages = Object.entries(built).filter(([f]) => f.endsWith('.html')), used = new Set(pages.flatMap(([, s]) => s.match(/(?:img|font)\/[\w-]+\.\w+/g))), kept = ['img', 'font'].flatMap((d) => readdirSync(`landing/${d}`).map((f) => `${d}/${f}`));
 check([...used].every((f) => existsSync(`landing/${f}`)), 'every picture and font is there', used.size); check(kept.every((f) => used.has(f) || f.endsWith('.txt')), 'and none is left over', kept.filter((f) => !used.has(f)).join(' '));
-const first = pages.map(([, s]) => s.length + ['img/glass-game-s.webp', 'img/glass-real-s.webp', 'font/outfit-latin.woff2', 'font/onest-cyrillic.woff2'].reduce((n, f) => n + statSync(`landing/${f}`).size, 0));
+const first = pages.map(([, s]) => s.length + [`img/${PLACES[0][0]}-game-s.webp`, `img/${PLACES[0][0]}-real-s.webp`, 'img/ten.webp', 'img/tuk.webp', 'font/unbounded-caps.woff2', 'font/montserrat.woff2', 'font/caveat.woff2'].reduce((n, f) => n + statSync(`landing/${f}`).size, 0));
 check(Math.max(...first) < 560e3, 'what a phone loads before it is scrolled is light', `${Math.round(Math.max(...first) / 1024)} KB`);
+
+const shown = PLACES.filter(([id]) => ['', '-real-s', '-real-l', '-game-s', '-game-l'].every((s) => used.has(`img/${id}${s}.webp`)) && langs.every((l) => TEXT[l][`s.${id}`])).length;
+check(PLACES.length === 10 && shown === 10, 'ten places on the first screen, each as a photograph and in the game, and he has something to say about each', shown);
+check(PHOTOS.length === PLACES.length && PHOTOS.every(([what, who, lic, url]) => what && who && LICENCES[lic] && /^https:\/\/commons\.wikimedia\.org\//.test(url)), 'every photograph has its author and licence', PHOTOS.length);
 
 // the words
 const keys = (l) => Object.keys(TEXT[l]).sort().join(' '), odd = langs.filter((l) => keys(l) !== keys(langs[0])), empty = langs.flatMap((l) => Object.entries(TEXT[l]).filter(([, s]) => !String(s).trim()).map(([k]) => `${l} ${k}`));
