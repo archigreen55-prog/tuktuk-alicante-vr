@@ -35,6 +35,7 @@ export function page({ lang, t, base, path, files, data, css, js, first, book, n
   const opt = (v, key) => (key ? T(key, 'button', `type="button" class="opt" data-v="${v}" aria-pressed="false"`) : `<button type="button" class="opt" data-v="${v}" aria-pressed="false">${v}</button>`);
   // words on a coloured label, a little askew; every line of a long one gets its own
   const label = (key, tag = 'span', cls = '') => `<${tag} class="lb${cls ? ` ${cls}` : ''}">${T(key, 'b')}</${tag}>`;
+  const far = (state, box) => tuk.svg(state, { box, yaws: [] });   // down the page: his picture comes when he is near
   const one = PLACES[0][0], set = (id, s) => `img/${id}-${s}-s.webp 1040w, img/${id}-${s}-l.webp 1600w`, wide = '(min-width: 760px) 660px, 340px', alt = (s) => esc(t(`alt.${s}`).replace('{v}', names[one]));
 
   const out = base ? ' target="_blank" rel="noopener"' : '';   // a page shown before a release opens the links its own way
@@ -107,6 +108,21 @@ ${book ? `      <a class="btn grn" href="#real" id="toTour">${PIN}<span>${T('yes
   </div>
 </section>
 
+<section class="scene meet" id="who-am-i"><div class="rays" aria-hidden="true"><i></i></div>${WAVE}
+  <div class="wide">
+    <h2>${label('i.h', 'span', 'ink')}</h2>
+    ${T('i.p', 'p', 'class="talk"')}
+    <div class="self" id="self">
+      <button type="button" class="host" id="nose" data-act="self" ${A('i.nose', 'aria-label')}>${far({ yaw: 36, x: .1, y: .1, b: 1.2 }, '162 262 1030 660')}</button>
+      <span class="pen roof">${T('i.roof')}${ARROW('M8 4Q10 34 50 46M26 54L54 48L40 24', '-6 -8 72 72', '')}</span>
+      <span class="pen eyes">${T('i.eyes')}${ARROW('M52 4Q50 34 14 48M20 24L10 50L38 54', '-6 -8 72 72', '')}</span>
+      <span class="pen doors">${T('i.doors')}</span>${ARROW('M10 104Q4 38 44 10M17 5L48 8L41 38', '-6 -4 66 114', 'in')}
+      <span class="pen nose">${T('i.nose')}</span>${ARROW('M36 112Q74 48 12 10M40 1L8 8L20 38', '-2 -8 72 126', 'up')}
+      <span class="lb wow" hidden><b></b></span>
+    </div>
+  </div>
+</section>
+
 <section class="scene drive" id="game"><div class="rays" aria-hidden="true"><i></i></div>${WAVE}
   <div class="wide">
     <h2>${label('g.h')}</h2>
@@ -117,7 +133,7 @@ ${book ? `      <a class="btn grn" href="#real" id="toTour">${PIN}<span>${T('yes
         <svg class="thumbs" viewBox="-560 -250 1120 520" aria-hidden="true"><g transform="translate(-404 150) rotate(24)"><g class="th">${THUMB}</g></g><g transform="translate(410 140) rotate(-24) scale(-1 1)"><g class="th two">${THUMB}</g></g></svg>
         <span class="pen thatsme">${T('g.me')}${ARROW('M6 10Q60 -4 86 40M66 34L88 42L96 20', '-6 -10 112 62', '')}</span>
       </div>
-      <div class="host" data-act="ride">${tuk.svg({ x: .15, y: .45, b: 1.6 })}</div>
+      <div class="host" data-act="ride">${far({ x: .15, y: .45, b: 1.6 })}</div>
     </div>
     <a class="btn yel big" href="${play()}" data-play>${PLAY}${T('play')}</a>
     ${T('note', 'p', 'class="note"')}
@@ -132,7 +148,7 @@ ${[['race', T('g.cousin', 'span', 'class="pen cousin"')], ['tour', ''], ['fly', 
     <div class="head"><div>
       <h2>${label('r.h', 'span', 'grn')}</h2>
       ${T('r.p', 'p', 'class="talk" id="rp"')}
-    </div><div class="host" id="guide" data-act="tour">${tuk.svg({ yaw: -18, x: -.25, y: -.25, b: 1 })}<span class="lb wow" hidden><b></b></span></div></div>
+    </div><div class="host" id="guide" data-act="tour">${far({ yaw: -18, x: -.25, y: -.25, b: 1 })}<span class="lb wow" hidden><b></b></span></div></div>
     <div class="trip${book ? '' : ' solo'}">
       <ul class="places" id="places">
 ${PLACES.map(([id]) => { const pic = `<img src="img/${id}.webp" width="480" height="384" loading="lazy" alt=""><strong data-n="${id}">${esc(names[id])}</strong>`; return `        <li class="place" data-id="${id}">${book ? `<button type="button" class="pick" aria-pressed="false">${pic}<i class="tick"></i></button>` : `<a class="pick" href="${play(`&place=${id}`)}" data-play="place=${id}">${pic}</a>`}</li>`; }).join('\n')}
@@ -160,7 +176,7 @@ ${book ? `      <form class="ticket" id="tour" aria-labelledby="tk">
 
 <section class="scene asks">${WAVE}
   <div class="wide">
-    <div class="head"><h2>${label('q.h')}</h2><div class="host" data-act="think">${tuk.svg({ yaw: 18, x: .2, y: -.2, b: .8, c: .2 })}</div></div>
+    <div class="head"><h2>${label('q.h')}</h2><div class="host" data-act="think">${far({ yaw: 18, x: .2, y: -.2, b: .8, c: .2 })}</div></div>
     <div class="list">
 ${(book ? [1, 2, 3, 4, 5] : [1, 2, 3]).map((n) => `      <details${n === 1 ? ' open' : ''}><summary>${T(`q.${n}`)}</summary>${T(n === 5 ? 'book.who' : `a.${n}`, 'p')}</details>`).join('\n')}
     </div>
@@ -170,7 +186,7 @@ ${(book ? [1, 2, 3, 4, 5] : [1, 2, 3]).map((n) => `      <details${n === 1 ? ' o
 
 <footer class="scene night">${WAVE}
   <div class="wide">
-    <div class="bed"><div class="host" id="sleeper" data-act="sleep">${tuk.svg({ c: 1, t: -.12, b: -.2 })}<span class="zzz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>
+    <div class="bed"><div class="host" id="sleeper" data-act="sleep">${far({ c: 1, t: -.12, b: -.2 })}<span class="zzz" aria-hidden="true"><i>Z</i><i>z</i><i>z</i></span></div>
       <a class="btn yel" id="wake" href="${play()}" data-play>${PLAY}${T('f.wake')}</a></div>
     <p class="plate"><i aria-hidden="true">E</i><span>${esc(data.name.toUpperCase())}</span></p>
     <div class="legal">
@@ -181,7 +197,7 @@ ${(book ? [1, 2, 3, 4, 5] : [1, 2, 3]).map((n) => `      <details${n === 1 ? ' o
   </div>
 </footer>
 
-${book ? `<div class="bar" id="bar"><div class="face" data-act="bar">${tuk.svg({ b: 1 }, { box: '430 270 540 262' })}<span class="lb wow" hidden><b></b></span></div><p id="barT"></p><a class="btn grn" id="barGo"${out} href="#">${CHAT}${T('book.open')}</a></div>\n` : ''}
+${book ? `<div class="bar" id="bar"><div class="face" data-act="bar">${far({ b: 1 }, '430 270 540 262')}<span class="lb wow" hidden><b></b></span></div><p id="barT"></p><a class="btn grn" id="barGo"${out} href="#">${CHAT}${T('book.open')}</a></div>\n` : ''}
 <script type="application/json" id="data">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>
 <script>
 ${js}

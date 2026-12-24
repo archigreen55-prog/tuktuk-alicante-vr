@@ -29,7 +29,8 @@ class Actor {
   constructor(el, mood) {
     Object.assign(this, { el, svg: $('.tuk', el), mood, now: { x: 0, y: 0, b: 1, t: 0, c: 0, g: 0, wink: 0 }, yaw: 0, seen: false, next: 1 + Math.random() * 2, shut: -9, y: 0, vy: 0, s: 1, vs: 0, lean: 0, thin: 1 });
     this.tuk = new Tuk.Live(this.svg); this.yaw = this.tuk.yaw; Object.assign(this.now, mood); cast.push(this);
-    new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) { this.tuk.load(); wake(); } }, { rootMargin: '40px' }).observe(el);
+    new IntersectionObserver(([e]) => { this.seen = e.isIntersecting; if (this.seen) wake(); }, { rootMargin: '40px' }).observe(el);
+    new IntersectionObserver(([e], o) => { if (e.isIntersecting) { this.tuk.load(); o.disconnect(); } }, { rootMargin: '700px' }).observe(el);   // his pictures
   }
   hop(k = 1) { if (!calm && !this.y) { this.vy = 150 * k; this.vs -= 2.4 * k; } }
   blink(t = last / 1000) { this.shut = t; }
@@ -112,7 +113,7 @@ knob.addEventListener('keydown', (e) => {
   if (!d) return; e.preventDefault(); hands(); goal = clamp(goal + d, .03, .97); if (calm) cut(goal); wake();
 });
 thumbs.forEach((b, i) => b.addEventListener('click', () => { hands(); goal = .5; if (i !== here) visit(i); else me.hop(); if (calm) cut(.5); }));
-me.tuk.load(); setTimeout(() => me.hop(1.1), 450);
+setTimeout(() => me.hop(1.1), 450);
 
 // ---- the way into the game stays at hand once the big button is gone
 new IntersectionObserver(([e]) => { const past = !e.isIntersecting && e.boundingClientRect.top < 100; root.classList.toggle('past', past); $('#go').tabIndex = past ? 0 : -1; }, { rootMargin: '-60px 0px 0px' }).observe($('#yes'));
@@ -125,9 +126,11 @@ new IntersectionObserver(([e]) => { film.seen = e.isIntersecting; roll(film.seen
 hold.addEventListener('click', () => { stopped = !stopped; roll(true); });
 
 // ---- the others of him, further down
-const MOODS = { ride: { x: .1, y: .5, b: 1.7, t: -.08, sway: .12 }, tour: { yaw: -18, x: -.3, y: -.3, b: 1, sway: .14, pace: 1.3 }, think: { yaw: 18, x: .1, y: -.3, b: .9, c: .16, t: .08, sway: .2, pace: 1.1 }, sleep: { c: 1, b: -.2, t: -.12, y: -.2 }, bar: { b: 1.1 } };
+const MOODS = { self: { yaw: 36, x: .1, y: .06, b: 1.3, sway: .16, pace: 1.5 }, ride: { x: .1, y: .5, b: 1.7, t: -.08, sway: .12 }, tour: { yaw: -18, x: -.3, y: -.3, b: 1, sway: .14, pace: 1.3 }, think: { yaw: 18, x: .1, y: -.3, b: .9, c: .16, t: .08, sway: .2, pace: 1.1 }, sleep: { c: 1, b: -.2, t: -.12, y: -.2 }, bar: { b: 1.1 } };
 const others = Object.fromEntries($$('[data-act]').map((e) => [e.dataset.act, new Actor(e, MOODS[e.dataset.act])]));
 for (const d of $$('.asks details')) d.addEventListener('toggle', () => { if (d.open) { others.think.hop(.6); others.think.blink(); } });
+{ const him = others.self, at = $('#self'); let n = 0, off = 0;   // his nose asks not to be pressed
+  $('#nose').addEventListener('click', () => { him.mood = { yaw: 36, b: 2.3, t: -.2, g: .95, y: .1, shake: 1 }; him.hop(1.2); at.classList.add('met'); shout($('.wow', at), t(['beep', 'i.no.1', 'i.no.2'][n++ % 3])); clearTimeout(off); off = setTimeout(() => { him.mood = MOODS.self; }, 900); if (calm) { Object.assign(him.now, him.mood); him.draw(); } }); }
 { const him = others.sleep, bed = $('.bed'); let off = 0;   // he sleeps until someone touches him or the button
   const up = () => { bed.classList.add('up'); him.mood = { c: 0, b: 2.3, t: -.2, g: .9 }; him.hop(1.2); clearTimeout(off); off = setTimeout(() => { bed.classList.remove('up'); him.mood = MOODS.sleep; }, 4200); if (calm) { Object.assign(him.now, him.mood); him.draw(); } };
   bed.addEventListener('pointerenter', up); $('#sleeper').addEventListener('click', up); $('#wake').addEventListener('focus', up); }

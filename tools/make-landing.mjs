@@ -24,7 +24,7 @@ export async function build({ booking = BOOKING, site = SITE, preview = false } 
     for (const k of Object.keys(own)) if (!k.endsWith('.solo')) out[k] = (!book && own[`${k}.solo`]) || own[k];
     for (const k of SHARED) out[k] = game[k];
     if (preview) out['doc.title'] = `Лендінг ${GAME.name}`;   // its name in the list of pages
-    for (const k of Object.keys(out)) out[k] = out[k].replace(/tuk-tuk/gi, (m) => m.replace('-', '\u2011')).replace(/тук-тук/gi, (m) => m.replace('-', '\u2011')).replace(/(?<=^|[\s(«])([\p{L}]{1,2}) (?=[\p{L}\d])/gu, '$1\u00a0');   // a tuk-tuk is never torn at the end of a line, and no small word is left alone there
+    for (const k of Object.keys(out)) out[k] = out[k].replace(/tuk-tuk/gi, (m) => m.replace('-', '\u2011')).replace(/тук-тук/gi, (m) => m.replace('-', '\u2011')).replace(/(?<=^|[\s(«¡¿])([\p{L}]{1,2}) (?=[\p{L}\d])/gu, '$1\u00a0');   // a tuk-tuk is never torn at the end of a line, and no small word is left alone there
   }
   for (const [id, real] of PLACES) places[id] = { real, ...Object.fromEntries(LANGS.map(([l]) => [l, stories[id][l].name])) };
   const data = { name: GAME.name, langs: Object.fromEntries(LANGS.map(([l, short]) => [l, short])), who, phone, text, places, names: 'names.json', count: LIVE ? `${LIVE.replace(/^ws/, 'http').replace(/\/$/, '')}/count` : '' };
