@@ -175,7 +175,7 @@
 .week li.now b{color:var(--rojo)}
 .rows a{font-weight:700}
 .rows dd,.rows b{max-width:62%}
-.rows dd{white-space:normal;text-align:right}
+.rows dd{flex:0 1 auto;white-space:normal;text-align:right;text-wrap:balance}
 
 /* the day: the same red line runs down the page */
 .day{position:relative;margin-top:2.4rem}

@@ -4,7 +4,7 @@ import { nb, sec, head, esc, json } from './kit.mjs';
 export default {
   html(c, page, b) {
     const q = page.block, P = q.long / q.cells, wall = Array.from({ length: q.cells }, (_, i) => `<path d="M${(i * P + 0.7).toFixed(2)} 0h1v2.1h-1zM${(i * P + 0.7).toFixed(2)} 3.7h1v2.1h-1z"/>`).join('');
-    return sec('tour', `${head(b)}<div class="deep" data-tour="${json({ long: q.long, n: q.cells, at: q.at })}"><div class="look"><canvas role="img" aria-label="${esc(b.alt)}" hidden></canvas><svg class="map" viewBox="-1.6 -0.4 ${q.long + 2} 6.6" aria-hidden="true"><rect x="0" y="0" width="${q.long}" height="5.8"/>${wall}<circle class="me" cx="0" cy="2.9" r=".72"/></svg></div>`
+    return sec('tour', `${head(b)}<div class="deep" data-corridor="${json({ long: q.long, n: q.cells, at: q.at })}"><div class="look"><canvas role="img" aria-label="${esc(b.alt)}" hidden></canvas><svg class="map" viewBox="-1.6 -0.4 ${q.long + 2} 6.6" aria-hidden="true"><rect x="0" y="0" width="${q.long}" height="5.8"/>${wall}<circle class="me" cx="0" cy="2.9" r=".72"/></svg></div>`
       + `<div class="tell"><ol class="says">${b.says.map(([h, t], i) => { const ink = q.at[i].ink; return `<li>${ink ? `<p class="ink" lang="es">${esc(ink.join(' ').replace('_', '…'))}</p>` : ''}<h3>${nb(h)}</h3><p>${nb(t)}</p></li>`; }).join('')}</ol><p class="ctl" hidden><button type="button" class="btn" data-on data-go="${esc(b.go)}" data-next="${esc(b.on)}" data-again="${esc(b.again)}">${esc(b.go)}</button><button type="button" class="btn line" data-back>${esc(b.back)}</button></p></div></div><p class="fine">${nb(b.note)}</p>`);
   },
   css: `.tour{background:#1a1510;color:#f4ebdc}
@@ -27,9 +27,9 @@ export default {
 .tour .btn:disabled{opacity:.35;cursor:default}
 @media (max-width:899px){.look canvas{margin-inline:calc(50% - 50vw);width:100vw;height:clamp(300px,52vh,440px)}}
 @media (min-width:900px){.deep.ready{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:0 2.6rem;align-items:center}.deep.ready .says{margin-top:0}}`,
-  js: `const box = root.querySelector('[data-tour]');
+  js: `const box = root.querySelector('[data-corridor]');
       if (box) {
-        const D = JSON.parse(box.dataset.tour), cv = box.querySelector('canvas'), g = cv.getContext('2d'), me = box.querySelector('.me'), L = [...box.querySelectorAll('.says li')], go = box.querySelector('[data-on]'), back = box.querySelector('[data-back]');
+        const D = JSON.parse(box.dataset.corridor), cv = box.querySelector('canvas'), g = cv.getContext('2d'), me = box.querySelector('.me'), L = [...box.querySelectorAll('.says li')], go = box.querySelector('[data-on]'), back = box.querySelector('[data-back]');
         // metres: half the passage, half the whole width, the ceiling, how thick the walls are, from one wall to the next
         const P = 0.75, W = 2.85, H = 2.5, T = 1, STEP = D.long / D.n, z0 = (i) => 0.7 + i * STEP, LAMPS = Array.from({ length: Math.ceil(D.n / 2) }, (_, i) => z0(2 * i) + T + STEP * 0.27);
         // the letters are strokes, after the hand that painted them
