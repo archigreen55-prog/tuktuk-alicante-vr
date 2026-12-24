@@ -42,7 +42,7 @@ ${LANGS.map(([l]) => `<link rel="alternate" hreflang="${l}" href="${at(l)}">`).j
 ` : ''}<meta name="theme-color" content="#1B45F0">
 ${base ? `<link rel="icon" href="../assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
-` : ''}<link rel="preload" as="font" type="font/woff2" href="font/dela-${lang === 'uk' ? 'cyrillic' : 'latin'}.woff2" crossorigin>
+` : ''}<link rel="preload" as="font" type="font/woff2" href="font/${lang === 'uk' ? 'onest-cyrillic' : 'outfit-latin'}.woff2" crossorigin>
 <style>
 ${css}
 </style>

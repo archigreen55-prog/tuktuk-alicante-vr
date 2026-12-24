@@ -14,7 +14,7 @@ const built = await build(), stale = Object.entries(built).filter(([f, s]) => !e
 check(!stale.length, 'landing/ is what the sources give (node tools/make-landing.mjs)', stale.join(' '));
 const pages = Object.entries(built).filter(([f]) => f.endsWith('.html')), used = new Set(pages.flatMap(([, s]) => s.match(/(?:img|font)\/[\w-]+\.\w+/g))), kept = ['img', 'font'].flatMap((d) => readdirSync(`landing/${d}`).map((f) => `${d}/${f}`));
 check([...used].every((f) => existsSync(`landing/${f}`)), 'every picture and font is there', used.size); check(kept.every((f) => used.has(f) || f.endsWith('.txt')), 'and none is left over', kept.filter((f) => !used.has(f)).join(' '));
-const first = pages.map(([, s]) => s.length + ['img/glass-game-s.webp', 'img/glass-real-s.webp', 'font/dela-cyrillic.woff2', 'font/onest-cyrillic.woff2'].reduce((n, f) => n + statSync(`landing/${f}`).size, 0));
+const first = pages.map(([, s]) => s.length + ['img/glass-game-s.webp', 'img/glass-real-s.webp', 'font/outfit-latin.woff2', 'font/onest-cyrillic.woff2'].reduce((n, f) => n + statSync(`landing/${f}`).size, 0));
 check(Math.max(...first) < 560e3, 'what a phone loads before it is scrolled is light', `${Math.round(Math.max(...first) / 1024)} KB`);
 
 // the words

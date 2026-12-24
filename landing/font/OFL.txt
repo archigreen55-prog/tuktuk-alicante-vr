@@ -1,4 +1,4 @@
-Dela Gothic One (dela-*.woff2): Copyright 2020 The Dela Gothic Project Authors (https://github.com/syakuzen/DelaGothic)
+Outfit (outfit-*.woff2), the typeface of the logo: Copyright 2021 The Outfit Project Authors (https://github.com/Outfitio/Outfit-Fonts)
 Onest (onest-*.woff2): Copyright 2021 The Onest Project Authors (https://github.com/simpals/onest)
 
 This Font Software (here only the characters the page needs) is licensed under the SIL Open Font License, Version 1.1.
