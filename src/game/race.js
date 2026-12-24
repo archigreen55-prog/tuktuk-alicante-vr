@@ -157,7 +157,7 @@ export class Race {
     r.own = 0.35; if (this.shield > 0) return null; this.tip.kick(d.vx * Math.cos(me.heading) - d.vz * Math.sin(me.heading));
     return { hit: { type: 'hit', name: r.name, closing: Math.hypot(d.vx, d.vz) * 1.4, nitro: 0, x: (r.x + me.x) / 2, z: (r.z + me.z) / 2 }, push: { vx: d.vx, vz: d.vz, w: d.w, x: 0, z: 0 } };
   }
-  // after run.update(); me: { x, z, vx, vz, heading, spin?, nitro? } (the physics). Fills `events` (for the texts and sounds: hit, cut, wall, fell, rose)
+  // after run.update(), me: { x, z, vx, vz, heading, spin?, nitro? } (the physics). Fills `events` (for the texts and sounds: hit, cut, wall, fell, rose)
   // and `push`: what the contacts do to the player, { vx, vz, w, x, z }, or null
   update(dt, me) {
     this.events = []; this.push = null;
