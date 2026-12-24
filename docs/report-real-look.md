@@ -386,3 +386,23 @@ Memory of the page after the start: 365 MB against 371. Not measured on a phone:
 
 - `monuments.js`, `bulls`: one rider behind the herd instead of two, grey worn bronze instead of almost black, pale ground, as on «Monumento a los toros, Alicante» 01 and 05 (Varondán, CC BY-SA 4.0).
 - `cruzGate.js`, `drawEdge`: where Carrer de Sant Antoni ends for cars the pavement hung over the slope and a house showed under it. A stone wall with a rail now carries it; it is solid for the tuk-tuk. No photo of this side: the wall copies the one beside it.
+
+### 0.85.0: the statues along the tours
+
+Modelled again by eye after photos on Wikimedia Commons; nothing of the photos is in the game, except that the words on the stones are the same.
+
+- `tourStatues.js`: a head with eye sockets, lids, lips and combed hair (`portrait`), a man in a suit or coat (`gentleman`) with lapels laid on the cloth (`dress`), a sheet of letters (`lettersMaterial`). Emilio Varela («Estatua del pintor Emilio Varela -1», Varondán): on the mosaic without a pedestal. Gabriel Miró («Monumento a Gabriel Miró, Alicante 01», Varondán). Archibald Dickson («Busto del capitán del Stanbrook, Archibald Dickson», Varondán): of the text on the plate only the beginning is written, the other languages are lines. Rubén Darío («Monumento a Rubén Darío, Alicante, España», Foundling). Carlos Arniches («Monumento a Carlos Arniches 01» and 02, Varondán).
+- `parkStatues.js`: Canalejas («Alicante - Monumento a Canalejas y rotonda ajardinada 5», Zarateman; «Monument a Canalejas d'Alacant, lleó», Joanbanjo), the hounds («Gos d'Alcibíades, parc de Canalejas d'Alacant», Joanbanjo), the boy with the flute («Xiquet flautista, parc de Canalejas, Alacant», Joanbanjo; «Fuente del Niño Flautista -1», Varondán), Maisonnave («Monumento a Eleuterio Maisonnave», Foundling; «… Maisonnave 2», Zarateman).
+- Guesses: all heights, the backs, the groups on the sides of Canalejas that no photo shows from near, the likeness of the faces. All three hounds are one model.
+- `sculpt.js`: a limb with a negative melt radius is cut out; blocks far from the skin and limbs far from a block are skipped.
+- Load at q=low in the evening beside them: 628 to 927 thousand triangles, 284 to 466 draw calls; the busiest place of the town had 1120. Building all monuments takes about half a second longer here. Not measured on a phone.
+- Not done again: Jorge Juan (no photo).
+
+### 0.86.0: more statues, the water carrier and the warriors of the castle
+
+Modelled again by eye after photos on Wikimedia Commons (`townStatues.js`); only the words on the stones are taken from the photos.
+
+- Balmis («Monumento a Francisco Javier Balmis en Alicante», Varondán), Barrejón («Monumento a Eugenio Barrejón, Plaza de Calvo Sotelo», Foundling), Chapí («Monumento a Ruperto Chapí 01», Varondán), Campoamor («Monumento a Campoamor, Alicante 01», Varondán), the water carrier («Fuente de La Aguadora, Alicante 02», Varondán), the knights («Conjunto escultórico de MAM Romero», Varondán), the lancer and the archer («… estàtua de llancer», «Estàtua d'arquer …», Joanbanjo).
+- Guesses: all heights, backs and the likeness of the faces. The lions at the gate are after small street pictures only: a walking lion with a paw on a ball. The small line under the plate of Balmis and the last line of the plate of Barrejón are left out: they cannot be read.
+- Load at q=low in the evening beside them: 411 to 886 thousand triangles, 186 to 406 draw calls. Building all monuments cold: 0.9 to 1.2 s here. Not measured on a phone.
+- Not done again: Jorge Juan (no photo).
