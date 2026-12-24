@@ -7,6 +7,10 @@
 /en /landing/en 200
 /de /landing/de 200
 /uk /landing/uk 200
+/es/ /es 301
+/en/ /en 301
+/de/ /de 301
+/uk/ /uk 301
 /names.json /landing/names.json 200
 /manifest.webmanifest /landing/manifest.webmanifest 200
 /img/* /landing/img/:splat 200

@@ -7,5 +7,5 @@ export const CARDS = Object.fromEntries(['tuk', 'port'].flatMap((place) => ['es'
 
 // where a card leads: [its name or 'other', the address]; an unknown card still opens the game
 export function follow(id) { const c = String(id || '').toLowerCase(); return Object.hasOwn(CARDS, c) ? [c, CARDS[c]] : ['other', GAME]; }
-// what the counter takes for ?from=: a card, or 'page', the landing page (tools/landing/page.js)
-export const isSource = (id) => id === 'page' || Object.hasOwn(CARDS, id);
+// what the counter takes for ?from=: a card, 'page', the landing page (tools/landing/page.js), or 'google', the pages about places and ships (docs/pages.md)
+export const isSource = (id) => id === 'page' || id === 'google' || Object.hasOwn(CARDS, id);

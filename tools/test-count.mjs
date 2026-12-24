@@ -35,7 +35,7 @@ await scan('port-de', { 'user-agent': 'WhatsApp/2.23' }); await scan('port-de', 
 { const r = await fetch(`${base}/q/tuk-es`); check(r.ok && /src\/main\.js/.test(await r.text()), 'the address of a card opens the game'); }
 { const r = await fetch(`${base}/`), s = await r.text(); check(r.ok && s.includes('id="hero"') && !s.includes('src/main.js'), 'the root opens the landing page'); }
 check(await send({ e: 'open', from: 'port-de' }) === 204 && await send({ e: 'play', from: 'port-de' }) === 204 && await send({ e: 'end' }) === 204 && await send({ e: 'book', from: 'invented' }) === 204, 'the steps of a visit are taken');
-check(await send({ e: 'page', from: 'page' }) === 204 && await send({ e: 'ask', from: 'tuk-de' }) === 204, 'so are those of the landing page');
+check(await send({ e: 'page', from: 'page' }) === 204 && await send({ e: 'ask', from: 'tuk-de' }) === 204 && await send({ e: 'page', from: 'google' }) === 204, 'so are those of the landing page and of the pages for Google');
 check(await send({ e: 'pace', d: 'phone', v: '0.68.0', a: 47.3, m: 31.8, from: '' }) === 204, 'the smoothness is taken');
 check((await Promise.all(['', 'null', '[]', '{"e":"scan"}', '{"e":"buy"}', { e: 'pace', d: 'tv', v: '0.68.0', a: 50, m: 50 }, { e: 'pace', d: 'pc', v: '<b>', a: 50, m: 50 }, { e: 'pace', d: 'pc', v: '0.68.0', a: 'x', m: 50 }, { e: 'open', from: 'x'.repeat(400) }].map((o) => send(o)))).every((s) => s === 400), 'rubbish is refused');
 check(await send({ e: 'open' }, { origin: 'https://evil.example' }) === 403, 'another site is refused');
@@ -46,7 +46,7 @@ if (KEY) {
   check(!!after, 'the key opens the sums');
   const grew = (e, src) => of(after, e, src) - of(before, e, src);
   check(grew('scan', 'port-de') === 1 && grew('scan', 'other') === 1 && grew('scan', 'tuk-es') === 0, 'one scan is one scan, a preview in a messenger and a script are none', [grew('scan', 'port-de'), grew('scan', 'other'), grew('scan', 'tuk-es')].join(' '));
-  check(grew('open', 'port-de') === 1 && grew('play', 'port-de') === 1 && grew('end', '') === 1 && grew('book', 'other') === 1 && grew('page', 'page') === 1 && grew('ask', 'tuk-de') === 1, 'the steps are counted by card');
+  check(grew('open', 'port-de') === 1 && grew('play', 'port-de') === 1 && grew('end', '') === 1 && grew('book', 'other') === 1 && grew('page', 'page') === 1 && grew('page', 'google') === 1 && grew('ask', 'tuk-de') === 1, 'the steps are counted by card');
   check(after.pace.some((r) => r.day === after.today && r.d === 'phone' && r.v === '0.68.0' && r.a === 45 && r.m === 30), 'frames a second are rounded to five');
   check(Object.keys(after).join() === 'today,visit,pace' && Object.keys(after.visit[0]).join() === 'day,e,src,n' && Object.keys(after.pace[0]).join() === 'day,v,d,a,m,n', 'nothing but sums is kept');
 } else console.log('--   COUNT_KEY is not given: the sums are not checked');

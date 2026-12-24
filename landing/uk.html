@@ -466,7 +466,7 @@ const Tuk = (() => {
 const D = JSON.parse(document.getElementById('data').textContent), $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, spare = !!navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
 const query = new URLSearchParams(location.search), atHome = D.home !== false && /^\/(es|en|de|uk)?$/.test(location.pathname);   // on the address of the game itself: / and /es
-const game = query.get('game'), from = game === null ? 'page' : game === '1' ? '' : game;   // he comes out of the game (sitePage in src/config.js): the card that has led him there, or '1' for none
+const game = query.get('game'), from = game === null ? 'page' : game === '1' ? '' : game;   // he comes out of the game (sitePage in src/config.js): the card that has led him there, '1' for none, or 'google': he has read a page about a place or a ship (docs/pages.md)
 let lang = root.lang;
 const t = (key, v = {}) => String((D.text[lang] || D.text.en)[key] ?? key).replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
 
@@ -638,8 +638,9 @@ if (form) {
   let near = false, own = false; const bar = () => $('#bar').classList.toggle('on', near && !own);
   new IntersectionObserver(([e]) => { near = e.isIntersecting; bar(); }, { rootMargin: '-35% 0px -35% 0px' }).observe($('.trip'));
   new IntersectionObserver(([e]) => { own = e.isIntersecting; bar(); }).observe($('#send'));
-  // from the game: ?see=mercado,townHall, the places he asks about on the way
-  const see = (query.get('see') || '').split(',').filter((id) => /^[\w-]{2,40}$/.test(id)).slice(0, 12), take = () => { for (const id of see) if (real(id) && !picked.includes(id)) picked.push(id); const n = $('#rp'); if (picked.length) n.dataset.t = 'r.came'; speak(lang); };
+  // from the game: ?see=mercado,townHall, the places he asks about on the way; from the page of a place the same, from the page of a ship ?day=2027-04-05
+  const on = query.get('day') || ''; if (/^\d{4}-\d\d-\d\d$/.test(on) && on >= date.min && on <= date.max) { date.value = on; if (date.value) { ask.date = on; ask.day = 'date'; } }   // the field itself refuses a day that does not exist
+  const see = (query.get('see') || '').split(',').filter((id) => /^[\w-]{2,40}$/.test(id)).slice(0, 12), take = () => { for (const id of see) if (real(id) && !picked.includes(id)) picked.push(id); const n = $('#rp'); if (picked.length && game !== null && from !== 'google') n.dataset.t = 'r.came'; speak(lang); };
   if (see.length) (see.every((id) => D.places[id]) ? Promise.resolve() : fetch(D.names).then((r) => r.json()).then((o) => Object.assign(names, o))).catch(() => {}).then(take);
 }
 

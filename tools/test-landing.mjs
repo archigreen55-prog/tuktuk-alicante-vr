@@ -35,8 +35,8 @@ for (const lost of Object.keys(WHO)) { const s = await build({ booking: { ...WHO
 // the addresses
 const rules = text('_redirects').split('\n').map((l) => l.replace(/#.*/, '').trim().split(/\s+/)).filter((r) => r.length === 3), to = (p) => { for (const [a, b, code] of rules) if (a === p || (a.endsWith('*') && p.startsWith(a.slice(0, -1)))) return [b.replace(':splat', p.slice(a.length - 1)), +code]; return null; };
 check(String(to('/')) === '/landing/,200' && String(to('/play')) === '/,200' && String(to('/play/')) === '/play,301', 'the page is at the root and the game at /play');
-check(langs.every((l) => String(to(`/${l}`)) === `/landing/${l},200`) && [...used, 'names.json', 'manifest.webmanifest'].every((f) => String(to(`/${f}`)) === `/landing/${f},200`), 'its languages and files are found there too');
-check(!['img', 'font', 'play', 'names.json', ...langs].some((f) => existsSync(f)), 'the game has no file that these addresses would hide'); check(!text('.assetsignore').split('\n').includes('landing'), 'the server gives the page away');
+check(langs.every((l) => String(to(`/${l}`)) === `/landing/${l},200` && String(to(`/${l}/`)) === `/${l},301` && to(`/${l}/lift/`) === null) && [...used, 'names.json', 'manifest.webmanifest'].every((f) => String(to(`/${f}`)) === `/landing/${f},200`), 'its languages and files are found there too, and the pages for Google keep their folders es/, en/, de/');
+check(!['img', 'font', 'play', 'names.json', ...langs.map((l) => `${l}/index.html`)].some((f) => existsSync(f)), 'the game has no file that these addresses would hide'); check(!text('.assetsignore').split('\n').includes('landing'), 'the server gives the page away');
 const app = JSON.parse(built['manifest.webmanifest']), own = JSON.parse(text('manifest.webmanifest'));
 check(app.start_url.startsWith(app.scope) && app.scope === '/play' && app.name === own.name && app.icons.length === own.icons.length && app.icons.every((i) => i.src.startsWith('/') && existsSync(i.src.slice(1))), 'the installed icon opens the game');
 const site = await build({ site: NEW, booking: WHO }), head = (l) => Object.fromEntries([...site[l ? `${l}.html` : 'index.html'].matchAll(/<(?:meta property|link rel)="(og:url|og:image|canonical)" (?:content|href)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
@@ -55,6 +55,15 @@ check([`${NEW}/`, `${NEW}/?utm_source=tiktok`, `${NEW}/?game=tuk-es&see=castle#t
 check(goes(bare, 'index.html', G) === null && goes(bare, 'index.html', `${G}#t=1`) === '../#t=1', 'on GitHub Pages the game is one folder up');
 check(goes(site, 'es.html', `${G}es`) === `${NEW}/es` && goes(site, 'index.html', 'https://live.someone.workers.dev/?utm_source=x') === `${NEW}/?utm_source=x` && goes(site, 'index.html', `${NEW}/`) === null, 'once the address is set, the others lead to it');
 check(pages.every(([, s]) => s.includes(GAME.name.toUpperCase())), 'it is called as the game', GAME.name);
+
+// what the ticket takes out of the address: the places, the day of a ship; that he has been there in the game is said only to one who comes out of it
+{
+  const part = (from, to) => { const s = built['index.html'], i = s.indexOf(from), j = s.indexOf(to, i); return i < 0 || j < 0 ? '' : s.slice(i, j); }, code = part("const on = query.get('day')", "\n  if (see.length)");
+  const ask = (search, today = '2027-03-01') => { const q = new URLSearchParams(search), game = q.get('game'), ask = {}, picked = [], line = { dataset: {} }, from = game === null ? 'page' : game === '1' ? '' : game;
+    new Function('query', 'game', 'from', 'date', 'ask', 'picked', 'real', '$', 'speak', 'lang', `${code}; take();`)(q, game, from, { min: today, max: '2028-03-01' }, ask, picked, (id) => id !== 'nowhere', () => line, () => {}, 'es'); return [ask.day, ask.date, picked.join('+'), line.dataset.t].map((x) => x || '-').join(' '); };
+  check(!!code && ask('?game=google&day=2027-04-05') === 'date 2027-04-05 - -' && ask('?game=google&day=2027-02-30') === '- - - -' && ask('?day=tomorrow') === '- - - -', 'the day of a ship is written in, a day that is over or none is not');
+  check(ask('?game=google&see=luceros,nowhere') === '- - luceros -' && ask('?game=1&see=castle,mercado') === '- - castle+mercado r.came' && ask('?game=tuk-es&see=castle') === '- - castle r.came' && ask('?see=castle') === '- - castle -', 'the places are marked, and only a guest of the game is told that he has just been there');
+}
 
 // its counter
 const counter = /const sent = new Set[\s\S]*?\n}\n/.exec(built['index.html'])[0];
