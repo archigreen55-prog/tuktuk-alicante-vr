@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Crazy Tuk: Alicante — tuk-tuk racing in your browser</title>
+<title>Alicantuk — tuk-tuk racing in your browser</title>
 <meta name="description" content="Race a tourist tuk-tuk through the real streets of Alicante. Gates, drift, nitro and tips. Plays in the browser, no install.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Crazy Tuk: Alicante">
-<meta property="og:title" content="Crazy Tuk: Alicante">
+<meta property="og:site_name" content="Alicantuk">
+<meta property="og:title" content="Alicantuk">
 <meta property="og:description" content="Race a tourist tuk-tuk through the real streets of Alicante. Gates, drift, nitro and tips. Plays in the browser, no install.">
 <meta property="og:url" content="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/">
 <meta property="og:image" content="https://archigreen55-prog.github.io/tuktuk-alicante-vr/assets/og-image.jpg">
@@ -87,7 +87,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--dim)}footer .wrap{display:
 </head>
 <body>
 <header><nav aria-label="Main">
-  <a class="logo" href="#top">CRAZY <span>TUK</span></a>
+  <a class="logo" href="#top">ALICAN<span>TUK</span></a>
   <div class="links">
     <a href="#how" data-k="navHow"></a><a href="#tips" data-k="navTips"></a><a href="#crew" data-k="navCrew"></a><a href="#levels" data-k="navLevels"></a><a href="#dev" data-k="navDev"></a>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="uk">UA</button></div>
@@ -98,7 +98,7 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--dim)}footer .wrap{display:
 <section id="top" class="hero wrap">
   <div class="txt">
     <div class="eyebrow" data-k="heroEyebrow"></div>
-    <h1>CRAZY<br><span>TUK</span></h1>
+    <h1>ALICAN<span>TUK</span></h1>
     <div class="city" data-k="city"></div>
     <p class="tagline" data-k="tagline"></p>
     <p class="muted" style="max-width:52ch" data-k="pitch"></p>
@@ -259,14 +259,14 @@ var T = {
         modesTitle: 'Race it, ride it, roam it.',
         modesP: 'Start on the title screen and pick how you want to see Alicante.',
         modes: [
-          { tag: 'LIVE', tagStyle: tag.live, name: 'Crazy Tuk.', p: 'Gates, tips, drift and nitro against the clock.' },
+          { tag: 'LIVE', tagStyle: tag.live, name: 'Wild ride.', p: 'Gates, tips, drift and nitro against the clock.' },
           { tag: 'LIVE', tagStyle: tag.live, name: 'Real tour.', p: 'A calm ride with tourists: stops, facts, the driver points at every landmark.' },
           { tag: 'LIVE', tagStyle: tag.live, name: 'Free ride.', p: 'No timer, just the city.' },
           { tag: 'TEST', tagStyle: tag.test, name: 'Stay on the road.', p: 'Narrow-lane levels where leaving the street burns your tips.' },
           { tag: 'SOON', tagStyle: tag.soon, name: 'Jumps.', p: 'Stunt levels down the old-town hills.' },
           { tag: 'SOON', tagStyle: tag.soon, name: 'Leaderboard.', p: 'Beat your friends’ records.' }
         ],
-        titleAlt: 'The Crazy Tuk title screen on a phone: big yellow play button, real tour and free ride',
+        titleAlt: 'The Alicantuk title screen on a phone: big yellow play button, real tour and free ride',
         titleCaption: 'The title screen on a phone, in English and Ukrainian.',
         levelsEyebrow: 'Levels',
         levelsTitle: 'Short sprint or the full tour.',
@@ -284,7 +284,7 @@ var T = {
         doneTitle: 'Already in the game',
         done: [
           { t: 'Real Alicante streets and hills, built from open map and terrain data' },
-          { t: 'Crazy Tuk: gates, tips, combo, drift and a nitro tank' },
+          { t: 'Wild ride: gates, tips, combo, drift and a nitro tank' },
           { t: 'Cones, bins, tables and umbrellas to smash' },
           { t: 'A driver and two tourists who react to how you drive' },
           { t: 'Real tour and free ride modes' },
@@ -307,7 +307,7 @@ var T = {
         vrP: 'In VR you sit in the driver’s seat and hold the handlebar yourself.',
         finalTitle: 'Hold on to your hat.',
         finalNote: 'It’s a game. On a real tour we don’t smash the terraces, but the thrill is the same.',
-        footerLeft: 'Crazy Tuk: Alicante · game in development'
+        footerLeft: 'Alicantuk · game in development'
       },
       uk: {
         navHow: 'Як грати', navTips: 'Чайові', navCrew: 'Хто в тук-туку', navLevels: 'Рівні', navDev: 'Розробка',
@@ -364,14 +364,14 @@ var T = {
         modesTitle: 'Ганяй, катай, гуляй.',
         modesP: 'Починаєш на заставці й обираєш, яким побачити Аліканте.',
         modes: [
-          { tag: 'Є', tagStyle: tag.live, name: 'Crazy Tuk.', p: 'Ворота, чайові, дрифт і нітро на час.' },
+          { tag: 'Є', tagStyle: tag.live, name: 'Шалена їзда.', p: 'Ворота, чайові, дрифт і нітро на час.' },
           { tag: 'Є', tagStyle: tag.live, name: 'Справжній тур.', p: 'Спокійна поїздка з туристами: зупинки, факти, водій показує рукою на кожну пам’ятку.' },
           { tag: 'Є', tagStyle: tag.live, name: 'Вільна їзда.', p: 'Без таймера, просто місто.' },
           { tag: 'ТЕСТ', tagStyle: tag.test, name: 'Не з’їжджай з дороги.', p: 'Рівні у вузьких провулках: з’їхав з вулиці — чайові горять.' },
           { tag: 'СКОРО', tagStyle: tag.soon, name: 'Стрибки.', p: 'Каскадерські рівні з пагорбів старого міста.' },
           { tag: 'СКОРО', tagStyle: tag.soon, name: 'Таблиця рекордів.', p: 'Поб’єш рекорди друзів.' }
         ],
-        titleAlt: 'Заставка Crazy Tuk на телефоні: велика жовта кнопка, справжній тур і вільна їзда',
+        titleAlt: 'Заставка Alicantuk на телефоні: велика жовта кнопка, справжній тур і вільна їзда',
         titleCaption: 'Заставка на телефоні, англійською та українською.',
         levelsEyebrow: 'Рівні',
         levelsTitle: 'Короткий спринт або весь тур.',
@@ -389,7 +389,7 @@ var T = {
         doneTitle: 'Уже в грі',
         done: [
           { t: 'Справжні вулиці й пагорби Аліканте з відкритих даних карти й рельєфу' },
-          { t: 'Crazy Tuk: ворота, чайові, комбо, дрифт і бак нітро' },
+          { t: 'Шалена їзда: ворота, чайові, комбо, дрифт і бак нітро' },
           { t: 'Конуси, смітники, столики й парасолі, які можна розносити' },
           { t: 'Водій і двоє туристів, які реагують на твою їзду' },
           { t: 'Справжній тур і вільна їзда' },
@@ -412,17 +412,17 @@ var T = {
         vrP: 'У VR ти сидиш на місці водія й сам тримаєш кермо.',
         finalTitle: 'Тримай капелюх.',
         finalNote: 'Це гра. На справжньому турі ми не ламаємо терас, але драйв той самий.',
-        footerLeft: 'Crazy Tuk: Alicante · гра в розробці'
+        footerLeft: 'Alicantuk · гра в розробці'
       }
     };
     var crewData = {
       en: [
-        { img: 'img/racer.jpg', alt: 'The racer driver in a white helmet and green jacket at the handlebar', mode: 'Crazy Tuk', role: 'The racer', p: 'Helmet on, jacket in tuk-tuk colours. Leans into corners, looks into the drift, punches the air on every exact gate.', quote: '“Brakes are a suggestion.”' },
+        { img: 'img/racer.jpg', alt: 'The racer driver in a white helmet and green jacket at the handlebar', mode: 'Wild ride', role: 'The racer', p: 'Helmet on, jacket in tuk-tuk colours. Leans into corners, looks into the drift, punches the air on every exact gate.', quote: '“Brakes are a suggestion.”' },
         { img: 'img/taxi.jpg', alt: 'The taxi driver in a blue cap and white shirt at the handlebar', mode: 'Real tour', role: 'The guide', p: 'Cap, white shirt, moustache. Drives calmly and points at every landmark at the stops.', quote: '“On your left, the oldest church in town.”' },
         { img: 'img/drift.jpg', alt: 'Two tourists on the back bench of the tuk-tuk', mode: 'Back bench', role: 'The tourists', p: 'Two passengers who lean with every turn, flinch at every crash and throw their hands up on a perfect gate.', quote: '“Again! Again!”' }
       ],
       uk: [
-        { img: 'img/racer.jpg', alt: 'Водій-гонщик у білому шоломі й зеленій куртці за кермом', mode: 'Crazy Tuk', role: 'Гонщик', p: 'Шолом, куртка в кольорах тук-тука. Нахиляється в поворотах, дивиться в занос і б’є кулаком у повітря на кожних точних воротах.', quote: '«Гальма — це порада.»' },
+        { img: 'img/racer.jpg', alt: 'Водій-гонщик у білому шоломі й зеленій куртці за кермом', mode: 'Шалена їзда', role: 'Гонщик', p: 'Шолом, куртка в кольорах тук-тука. Нахиляється в поворотах, дивиться в занос і б’є кулаком у повітря на кожних точних воротах.', quote: '«Гальма — це порада.»' },
         { img: 'img/taxi.jpg', alt: 'Водій-таксист у синьому кашкеті й білій сорочці за кермом', mode: 'Справжній тур', role: 'Гід', p: 'Кашкет, біла сорочка, вуса. Їде спокійно й на зупинках показує рукою на кожну пам’ятку.', quote: '«Ліворуч — найстаріша церква міста.»' },
         { img: 'img/drift.jpg', alt: 'Двоє туристів на задньому сидінні тук-тука', mode: 'Задня лавка', role: 'Туристи', p: 'Двоє пасажирів, які хиляться в кожному повороті, здригаються від ударів і піднімають руки на ідеальних воротах.', quote: '«Ще! Ще!»' }
       ]

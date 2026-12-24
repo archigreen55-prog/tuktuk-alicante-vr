@@ -6,7 +6,7 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { loadSpec } from './lib/load-spec.mjs';
 import { LINE_MAX, arcadeLines } from '../src/game/placesData.js';
 import { dictionaries, t, setLang, pick, field, fromPhone, LANGS } from '../src/i18n.js';
-import { BOOKING, bookingLink } from '../src/config.js';
+import { BOOKING, GAME, bookingLink } from '../src/config.js';
 import { HELP } from '../src/ui/help.js';
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
 const { en, uk } = dictionaries;
@@ -26,7 +26,7 @@ for (const id of ['es', 'de']) {
   console.log(lack.length ? `note ${id}: shown in English: ${lack.join(', ')}` : `ok   ${id}: complete`);
 }
 const shape = (h) => ['kb', 'quest', 'phone'].map((x) => h[x][1].length).join(); check(LANGS.every(([id]) => dictionaries[id] && HELP[id] && shape(HELP[id]) === shape(HELP.en)), 'every language has its help tables, with the same rows');
-check(LANGS.every(([id]) => /Crazy Tuk/.test(BOOKING.text[id] || '')), 'the message of the booking button exists in every language and names Crazy Tuk');
+check(LANGS.every(([id]) => (BOOKING.text[id] || '').includes(GAME.name)), 'the message of the booking button exists in every language and names the game');
 { const was = BOOKING.whatsapp; BOOKING.whatsapp = ''; const none = bookingLink('es', 'Casa Carbonell'); BOOKING.whatsapp = '+34 600 123 456'; const say = (l, p) => decodeURIComponent(bookingLink(l, p).split('?text=')[1]);
   check(none === null && LANGS.every(([id]) => say(id) === BOOKING.text[id] && say(id, 'Casa Carbonell & Co').endsWith(`. ${BOOKING.see[id]}Casa Carbonell & Co`)) && bookingLink('de').startsWith('https://wa.me/34600123456?'), 'from the card of a place the message names the place; no number, no link'); BOOKING.whatsapp = was; }
 check(fromPhone(['de-DE', 'de', 'en-US']) === 'de' && fromPhone(['ca-ES', 'es-ES', 'en']) === 'es' && fromPhone(['fr-FR', 'en']) === 'en' && fromPhone(['pl']) === 'en' && fromPhone(['en-GB', 'uk-UA']) === 'uk', 'the language of the phone is found');

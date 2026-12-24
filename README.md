@@ -1,4 +1,4 @@
-# Tuk-Tuk Alicante VR
+# Alicantuk
 
 Ride a tuk-tuk through the real centre of Alicante (Explanada de España, Rambla de Méndez Núñez,
 Mercado Central, the port) in the browser — on Meta Quest 3 via WebXR, or on a laptop with the keyboard.

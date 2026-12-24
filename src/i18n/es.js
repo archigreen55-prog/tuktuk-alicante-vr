@@ -17,7 +17,7 @@ export default {
   'ev.hit': '¡Golpe!', 'ev.hitBurn': '¡Golpe! −{v}', 'ev.offRoadOn': '¡Fuera de la calle!', 'ev.offRoadOff': 'De vuelta en la calle', 'ev.nearMiss': '¡Por los pelos! +{v}',
   'ev.drift': '¡Derrape {s} s! +{v}', 'ev.stuck': 'De vuelta a la calle −3 s', 'ev.smashed': '¡Derribado{x}! +{v}',
   // ---- messages
-  'msg.tourUnavailable': 'Tour no disponible', 'msg.levelNotFound': 'Crazy Tuk: nivel no encontrado',
+  'msg.tourUnavailable': 'Tour no disponible', 'msg.levelNotFound': 'Nivel no encontrado',
   'msg.againRun': 'Pulsa otra vez para empezar de nuevo', 'msg.againTour': 'Pulsa otra vez para empezar el tour', 'msg.backOnRoad': 'De vuelta en la calle',
   'msg.trial': 'Prueba. Volver al editor: menú ≡ → «Editor de niveles» (PC: tecla E)', 'msg.tilt': 'Inclinación de la cabina: {v}', 'msg.stress': 'Carga ×{n}', 'msg.stressOff': 'Carga desactivada',
   'msg.hz': 'Pantalla a 72 Hz (antes {v} FPS)', 'msg.vignette': 'Viñeta: {v}', 'msg.recentered': 'Asiento centrado', 'msg.steerHands': 'Dirección: manos (sujeta los dos mandos)', 'msg.steerStick': 'Dirección: stick',
@@ -25,7 +25,7 @@ export default {
   'vr.hintHands': 'Sujeta los dos mandos para girar, gira el derecho para acelerar', 'vr.hintStick': 'Gas: gatillo derecho, freno: gatillo izquierdo',
   'vr.center': 'Vuelve al centro', 'vr.hands': 'Manos a los lados', 'vr.grab': 'Agarra el manillar (grip)',
   // ---- records
-  'best.text': 'Récord: {stars} · {v} · {t}', 'best.arcade': 'Récord de Crazy Tuk: {v} · {stars} · {t}', 'best.none': 'Crazy Tuk: aún sin récord', 'best.noneShort': 'Aún no hay récord. ¡Pon tú el primero!',
+  'best.text': 'Récord: {stars} · {v} · {t}', 'best.arcade': 'Récord del tour loco: {v} · {stars} · {t}', 'best.none': 'Tour loco: aún sin récord', 'best.noneShort': 'Aún no hay récord. ¡Pon tú el primero!',
   // ---- the real tour panel
   'tour.boardingLine': 'Recogida · {v}', 'tour.waiting': 'Pasajeros esperando: {v}', 'tour.seating': 'Los pasajeros suben…', 'tour.approach': 'Acércate despacio y para en la zona amarilla',
   'tour.leaving': 'Los pasajeros bajan…', 'tour.factAhead': 'Dato por el camino · siguiente parada {a}/{b}', 'tour.finishLine': 'Final: de vuelta al hotel', 'tour.stop': 'Parada {a}/{b}',
@@ -49,7 +49,7 @@ export default {
   // ---- the buttons on the phone
   'tc.brake': 'FRENO', 'tc.reverse': 'ATRÁS', 'tc.gas': 'GAS', 'tc.hand': 'MANO', 'tc.nitro': 'NITRO', 'tc.nitroActive': '¡NITRO!',
   // ---- settings
-  'set.steer': 'Dirección', 'set.steerButtons': 'botones', 'set.steerSlider': 'deslizador', 'set.gas': 'Acelerador', 'set.gasAnalog': 'gradual', 'set.gasFull': 'a fondo', 'set.level': 'Nivel de Crazy Tuk',
+  'set.steer': 'Dirección', 'set.steerButtons': 'botones', 'set.steerSlider': 'deslizador', 'set.gas': 'Acelerador', 'set.gasAnalog': 'gradual', 'set.gasFull': 'a fondo', 'set.level': 'Nivel del tour loco',
   'set.autoGas': 'El tuk-tuk acelera solo', 'set.sound': 'Sonido', 'set.music': 'Música', 'set.fov': 'Campo de visión', 'set.res': 'Calidad', 'set.resStd': 'normal', 'set.resHigh': 'alta', 'set.resEco': 'ahorro',
   'set.time': 'Hora del día (el juego se reinicia)', 'set.timeEvening': 'Atardecer', 'set.timeNavidad': 'Noche de Navidad', 'set.timeNoche': 'Navidad de noche', 'set.timeDay': 'Día',
   'set.vibration': 'Vibración', 'set.lookReturn': 'La vista vuelve sola al frente', 'set.language': 'Idioma',
@@ -57,7 +57,7 @@ export default {
   'ph.newTour': 'Nuevo tour', 'ph.freeRide': 'Paseo libre', 'ph.more': '↓ más ajustes', 'ph.install': 'Instalar como app', 'ph.fsNo': 'Aquí no hay pantalla completa. Abre el juego en Chrome.',
   'ph.fsBlocked': 'Aquí no se puede usar la pantalla completa: {why}. Abre el juego en Chrome (⋮ → «Abrir en Chrome») o añádelo a la pantalla de inicio (⋮ → «Añadir a pantalla de inicio» / «Instalar aplicación»).',
   'ph.pause': 'Pausa', 'ph.resume': 'Seguir ▶', 'ph.map': 'Mapa grande', 'ph.resetRoad': 'Volver a la calle', 'ph.resetSureTour': '¿Seguro? En el tour −10 de ánimo', 'ph.resetSure': '¿Seguro? Toca otra vez',
-  'ph.recenter': 'Centrar la vista', 'ph.restartTour': 'Reiniciar el tour', 'ph.restartRun': 'Empezar de nuevo', 'ph.crazy': 'Crazy Tuk', 'ph.editor': 'Editor de niveles', 'ph.sounds': 'Sonidos', 'ph.diag': 'Diagnóstico e informe',
+  'ph.recenter': 'Centrar la vista', 'ph.restartTour': 'Reiniciar el tour', 'ph.restartRun': 'Empezar de nuevo', 'ph.crazy': 'Tour loco', 'ph.editor': 'Editor de niveles', 'ph.sounds': 'Sonidos', 'ph.diag': 'Diagnóstico e informe',
   'ph.fullscreen': 'Pantalla completa ⛶', 'ph.camera': 'Cámara', 'ph.cabTilt': 'Inclinación de la cabina', 'ph.minimap': 'Minimapa', 'ph.yes': 'sí', 'ph.no': 'no', 'ph.version': 'versión {v}',
   'ph.camCockpit': 'Cámara: cabina', 'ph.camChase': 'Cámara: detrás', 'ph.home': 'Menú principal', 'ph.help': 'Cómo se conduce', 'ph.advanced': 'Avanzado',
   'cam.cockpit': 'cabina', 'cam.chase': 'detrás', 'tilt.full': 'completa', 'tilt.half': 'media', 'tilt.off': 'no', 'set.tour': 'Ruta del tour', 'title.creditsTitle': 'Créditos', 'title.creditsLink': 'créditos',
@@ -71,7 +71,7 @@ export default {
   // ---- loading
   'st.textures': 'Dibujando texturas…', 'st.city': 'Cargando la ciudad…', 'st.terrain': 'Terreno…', 'st.photos': 'Fotos de las fachadas…', 'st.models': 'Monumentos en 3D…', 'st.build': 'Construyendo {n} casas…', 'st.shaders': 'Luces y colores…', 'st.ready': 'Listo',
   // ---- the title screen
-  'btn.play': 'Jugar', 'btn.playKb': 'Jugar (teclado)', 'title.sub': 'ALICANTE', 'title.tag': 'Carreras en tuk-tuk por las calles reales de Alicante', 'title.crazy': 'CRAZY TUK', 'title.crazySub': 'carrera · derrapes · nitro · propinas',
+  'btn.play': 'Jugar', 'btn.playKb': 'Jugar (teclado)', 'title.sub': 'ALICANTE', 'title.tag': 'Carreras en tuk-tuk por las calles reales de Alicante', 'title.crazy': 'TOUR LOCO', 'title.crazySub': 'carrera · derrapes · nitro · propinas',
   'title.tour': 'Tour tranquilo', 'title.tourSub': 'paseo con pasajeros', 'title.free': 'Paseo libre', 'title.freeSub': 'conduce y recoge gente', 'title.settings': 'Ajustes ⚙', 'title.help': 'Ayuda', 'title.rotate': '↻ Gira el móvil para jugar', 'title.level': 'Nivel', 'title.best': 'Récord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · fotos: Wikimedia Commons · 3D: Sketchfab · sonidos: créditos',
   'tip.1': '<b>Consejo:</b> cruza la puerta justo por el centro: +25 € y combo.', 'tip.2': '<b>Consejo:</b> con el freno de mano el tuk-tuk derrapa. Los derrapes largos dan dinero.', 'tip.3': '<b>Consejo:</b> el nitro también funciona en parado y es la única forma de pasar de 70 km/h.',
