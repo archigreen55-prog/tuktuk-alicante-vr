@@ -53,6 +53,7 @@ if (wantA) {
   if (items.length) {
     await writeFile(`${SRC}/map.generated.json`, JSON.stringify({ items }, null, 1));
     const r = spawnSync('node', ['tools/prepare-audio.mjs', `${SRC}/map.generated.json`], { stdio: 'inherit' }); if (r.status !== 0) process.exit(r.status || 1);
+    const g = spawnSync('node', ['tools/make-guitar-sounds.mjs'], { stdio: 'inherit' }); if (g.status !== 0) process.exit(g.status || 1);   // the guitar goes last: over the console beeps of sounds.json (gate.*, combo), and with its own slots (coin, tap, fare.no)
   } else console.log('нічого збирати: спершу node tools/fetch-sounds.mjs');
 }
 
