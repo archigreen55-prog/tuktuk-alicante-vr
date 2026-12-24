@@ -45,8 +45,7 @@ nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between
 .lang button[aria-pressed="true"]{background:var(--yellow);color:var(--navy);font-weight:700}
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:44px;padding:64px 20px 64px}
 .hero .txt{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:20px}
-.hero h1{font:400 clamp(64px,11vw,132px)/.9 "Russo One",sans-serif}.hero h1 span{color:var(--yellow)}
-.city{font:400 20px "Russo One",sans-serif;letter-spacing:.42em;color:#D6DEEA}
+.hero h1{font:400 clamp(38px,15vw,88px)/.95 "Russo One",sans-serif}@media(min-width:924px){.hero h1{font-size:clamp(60px,7vw,88px)}}.hero h1 span{color:var(--yellow)}
 .tagline{font:400 clamp(24px,3vw,32px)/1.2 "Russo One",sans-serif}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:18px;text-decoration:none}
@@ -99,7 +98,6 @@ footer{padding:28px 0 36px;font-size:13px;color:var(--dim)}footer .wrap{display:
   <div class="txt">
     <div class="eyebrow" data-k="heroEyebrow"></div>
     <h1>ALICAN<span>TUK</span></h1>
-    <div class="city" data-k="city"></div>
     <p class="tagline" data-k="tagline"></p>
     <p class="muted" style="max-width:52ch" data-k="pitch"></p>
     <div class="btns">
@@ -207,7 +205,6 @@ var T = {
       en: {
         navHow: 'How to play', navTips: 'Tips', navCrew: 'On board', navLevels: 'Levels', navDev: 'Development',
         heroEyebrow: 'Arcade racing · real streets · in your browser',
-        city: 'ALICANTE',
         tagline: 'The tuk-tuk that never brakes.',
         pitch: 'Race a tourist tuk-tuk through the real streets of Alicante. Fly through the pillars of light, drift the old-town corners, smash the terrace chairs and keep your tips.',
         ctaPlay: 'Play in browser', ctaHow: 'How it works',
@@ -312,7 +309,6 @@ var T = {
       uk: {
         navHow: 'Як грати', navTips: 'Чайові', navCrew: 'Хто в тук-туку', navLevels: 'Рівні', navDev: 'Розробка',
         heroEyebrow: 'Аркадні гонки · справжні вулиці · у браузері',
-        city: 'АЛІКАНТЕ',
         tagline: 'Тук-тук, який не гальмує.',
         pitch: 'Ганяй туристичним тук-туком справжніми вулицями Аліканте. Пролітай крізь стовпи світла, дрифтуй на поворотах старого міста, розноси столики терас і не розгуби чайові.',
         ctaPlay: 'Грати в браузері', ctaHow: 'Як це працює',
