@@ -39,7 +39,7 @@ const out = arg('out'), sample = arg('sample');
 if (out) {
   const dir = resolve(out), done = [], used = new Set();
   for (const p of PAGES) for (const lang of LANGS) {
-    const path = p.path[lang], up = '../'.repeat(path.split('/').length - 1), img = `${up}assets/pages/`, page = { ...p, t: p[lang], other: p.other, ships: p.kind === 'liner' ? others(p) : null };
+    const path = p.path[lang], up = '../'.repeat(path.split('/').length - 1), img = `${up}assets/pages/`, page = { ...p, t: p[lang], ships: p.kind === 'liner' ? others(p) : null };
     const c = context(lang, { slug: slug(p), img, font: img + 'font/', photo: (id) => { const q = PHOTOS[id] || story(id).photo; used.add(q.src); return { src: up + q.src, credit: q.credit }; }, game: (id) => `${up}${id ? `?place=${id}` : ''}`, page: (q, l) => { const g = typeof q === 'string' ? byId[q] : byId[q.id]; return up + g.path[l]; } }), url = `${site}/${path}`;
     c.share = `${site}/assets/pages/share-${slug(p)}.jpg`;
     const html = `${head(c, page, url, css(c.font, [p]))}<body style="margin:0">\n${body(c, page)}\n<script>${js([p]).replace(/^\/\/.*\n/, '')}</script>\n</body>\n</html>\n`;
@@ -53,7 +53,7 @@ if (out) {
 if (sample) {
   const dir = resolve(sample); mkdirSync(join(dir, 'page'), { recursive: true }); mkdirSync(join(dir, 'img/st'), { recursive: true }); const key = (p) => (p === basilica || p.id === basilica.id ? 'basilica' : slug(p));
   for (const p of PAGES) for (const lang of [...LANGS, 'uk']) {
-    const page = { ...p, t: p[lang], other: p.other, ships: p.kind === 'liner' ? others(p) : null }, c = context(lang, { slug: slug(p), img: 'img/', photo: (id) => { const q = PHOTOS[id] || story(id).photo, to = `img/st/${id}.webp`; copyFileSync(join(ROOT, q.src), join(dir, to)); return { src: to, credit: q.credit }; }, game: (id) => `${TODAY}/${id ? `?place=${id}` : ''}`, page: (q, l) => `#${key(typeof q === 'string' ? byId[q] : q)}-${l}`, tour: (place) => bookingLink(lang, place ? story(place).es.name : '') || '#tour' });
+    const page = { ...p, t: p[lang], ships: p.kind === 'liner' ? others(p) : null }, c = context(lang, { slug: slug(p), img: 'img/', photo: (id) => { const q = PHOTOS[id] || story(id).photo, to = `img/st/${id}.webp`; copyFileSync(join(ROOT, q.src), join(dir, to)); return { src: to, credit: q.credit }; }, game: (id) => `${TODAY}/${id ? `?place=${id}` : ''}`, page: (q, l) => `#${key(typeof q === 'string' ? byId[q] : q)}-${l}`, tour: (place) => bookingLink(lang, place ? story(place).es.name : '') || '#tour' });
     writeFileSync(join(dir, 'page', `${key(p)}-${lang}.json`), JSON.stringify({ title: p[lang].title, desc: p[lang].desc, path: p.path[lang] || p.path.es, body: body(c, page) }));
   }
   writeFileSync(join(dir, 'page.css'), css('font/', PAGES).replace(/src:url\(font\/(\d+)\.woff2\) format\("woff2"\)\}/g, 'src:url(font/$1.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2212}@font-face{font-family:"Alegreya Sans";font-weight:$1;font-display:swap;src:url(font/$1-cyr.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}'));

@@ -13,9 +13,9 @@ export default call({
   more: [['Mercado Central, alicante.es', 'https://www.alicante.es/es/equipamientos/mercado-central'], ['Ayuntamiento, murciatoday.com', 'https://murciatoday.com/alicante-town-hall-ayuntamiento-de-alicante_1575456-a.html'], ['MSC Euribia, Wikipedia', 'https://en.wikipedia.org/wiki/MSC_Euribia']],
   en: {
     title: 'MSC Euribia in Alicante, 15 April 2027: nine hours ashore',
-    desc: 'In port from 8:00 to 17:00 on a Thursday, when everything is open. Up to 6,327 people come with you, so the old town goes first and the castle at one.',
+    desc: 'In port from 8:00 to 17:00 on a Thursday, when nearly all doors are open. Up to 6,327 people come with you, so the old town goes first and the castle at one.',
     lead: 'Your ship can carry 6,327 passengers, and the lift to the castle opens at ten. So we have turned the usual day round: the old town while it is still waking up, the castle when others sit down to lunch.',
-    facts: [['Thursday', 'Everything is open', 'Market, Town Hall, museums, and a street market as well'], ['Your ship', 'The largest of this spring', 'On our list, that is: up to 6,327 passengers']],
+    facts: [['Thursday', 'Almost everything is open', 'Market, Town Hall, museums, and a street market as well'], ['Your ship', 'The largest of this spring', 'On our list, that is: up to 6,327 passengers']],
     dayIntro: 'About six kilometres. Today the order matters more than the distance.',
     s: {
       off: 'Go early. It is one kilometre along the quay to Puerta del Mar, flat all the way, and there the palms begin on your left.',
@@ -36,9 +36,9 @@ export default call({
   },
   es: {
     title: 'MSC Euribia en Alicante, 15 de abril de 2027: nueve horas',
-    desc: 'En puerto de 8:00 a 17:00, en jueves, con todo abierto. Contigo viajan hasta 6.327 personas: primero el casco antiguo y, a la una, el castillo.',
+    desc: 'En puerto de 8:00 a 17:00, en jueves, con casi todo abierto. Contigo viajan hasta 6.327 personas: primero el casco antiguo y, a la una, el castillo.',
     lead: 'En tu barco caben 6.327 pasajeros, y el ascensor del castillo abre a las diez. Por eso le hemos dado la vuelta al día de siempre: el casco antiguo mientras se despierta y el castillo cuando los demás se sientan a comer.',
-    facts: [['Jueves', 'Todo abierto', 'El mercado, el Ayuntamiento, los museos y un mercadillo en la calle'], ['Tu barco', 'El más grande de la primavera', 'De los de nuestra lista: hasta 6.327 pasajeros']],
+    facts: [['Jueves', 'Casi todo abierto', 'El mercado, el Ayuntamiento, los museos y un mercadillo en la calle'], ['Tu barco', 'El más grande de la primavera', 'De los de nuestra lista: hasta 6.327 pasajeros']],
     dayIntro: 'Unos seis kilómetros. Hoy importa más el orden que la distancia.',
     s: {
       off: 'Sal temprano. Hay un kilómetro por el muelle hasta la Puerta del Mar, todo en llano, y allí empiezan las palmeras, a tu izquierda.',
@@ -59,9 +59,9 @@ export default call({
   },
   de: {
     title: 'MSC Euribia in Alicante, 15. April 2027: neun Stunden',
-    desc: 'Im Hafen von 8 bis 17 Uhr, an einem Donnerstag, alles ist offen. Mit dir kommen bis zu 6.327 Leute: deshalb zuerst die Altstadt und um eins die Burg.',
+    desc: 'Im Hafen von 8 bis 17 Uhr, an einem Donnerstag, fast alles ist offen. Mit dir kommen bis zu 6.327 Leute: deshalb zuerst die Altstadt und um eins die Burg.',
     lead: 'Auf dein Schiff passen 6.327 Passagiere, und der Aufzug zur Burg öffnet um zehn. Darum haben wir den üblichen Tag umgedreht: die Altstadt, solange sie noch aufwacht, und die Burg, wenn die anderen beim Mittagessen sitzen.',
-    facts: [['Donnerstag', 'Alles ist offen', 'Markthalle, Rathaus, Museen und dazu ein Straßenmarkt'], ['Dein Schiff', 'Das größte in diesem Frühjahr', 'Auf unserer Liste: bis zu 6.327 Passagiere']],
+    facts: [['Donnerstag', 'Fast alles ist offen', 'Markthalle, Rathaus, Museen und dazu ein Straßenmarkt'], ['Dein Schiff', 'Das größte in diesem Frühjahr', 'Auf unserer Liste: bis zu 6.327 Passagiere']],
     dayIntro: 'Rund sechs Kilometer. Heute zählt die Reihenfolge mehr als die Entfernung.',
     s: {
       off: 'Geh früh los. Ein Kilometer ist es am Kai entlang bis zur Puerta del Mar, alles eben, und dort beginnen links die Palmen.',
@@ -82,9 +82,9 @@ export default call({
   },
   uk: {
     title: 'MSC Euribia в Аліканте, 15 квітня 2027: дев’ять годин',
-    desc: 'У порту з 8:00 до 17:00, у четвер, коли все відчинено. З тобою до 6327 людей, тому спершу старе місто, а замок о першій.',
+    desc: 'У порту з 8:00 до 17:00, у четвер, коли відчинено майже все. З тобою до 6327 людей, тому спершу старе місто, а замок о першій.',
     lead: 'На твоєму лайнері вміщається 6327 пасажирів, а ліфт до замку відчиняють о десятій. Тому ми перевернули звичний день: старе місто, поки воно прокидається, а замок тоді, коли інші сідають обідати.',
-    facts: [['Четвер', 'Усе відчинено', 'Ринок, мерія, музеї, а ще вуличний базар'], ['Твій лайнер', 'Найбільший цієї весни', 'У нашому списку: до 6327 пасажирів']],
+    facts: [['Четвер', 'Відчинено майже все', 'Ринок, мерія, музеї, а ще вуличний базар'], ['Твій лайнер', 'Найбільший цієї весни', 'У нашому списку: до 6327 пасажирів']],
     dayIntro: 'Близько шести кілометрів. Сьогодні порядок важливіший за відстань.',
     s: {
       off: 'Виходь рано. Кілометр уздовж причалу до Puerta del Mar, весь час рівно, а там ліворуч починаються пальми.',

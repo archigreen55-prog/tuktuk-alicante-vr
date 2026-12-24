@@ -15,7 +15,7 @@ export default call({
     title: 'Oosterdam in Alicante, 22 April 2027: an early day ashore',
     desc: 'In port from 8:00 to 16:00 on a Thursday. A day that starts early and eats early: market, castle, old town, and you are back on board before three.',
     lead: 'Spain sits down to lunch at two, and your ship leaves at four. Those two do not go together. So here is a day that starts early, eats early and still leaves you an hour in hand.',
-    facts: [['Thursday', 'Everything is open', 'The Ocean Race Museum on the quay too, until 16:00'], ['The next day', 'Barcelona on 23 April', 'It is Sant Jordi there: the streets fill with stalls of books and roses']],
+    facts: [['Thursday', 'Every stop is open', 'The Ocean Race Museum on the quay too, until 16:00'], ['The next day', 'Barcelona on 23 April', 'It is Sant Jordi there: the streets fill with stalls of books and roses']],
     dayIntro: 'Nearly six kilometres. The early start is what makes it easy.',
     s: {
       off: 'The day is short, so use the morning. At Puerta del Mar keep left, under the palms: the market lies at the far side of the centre, and this is the pretty way to it.',
@@ -37,7 +37,7 @@ export default call({
     title: 'Oosterdam en Alicante, 22 de abril de 2027: día de madrugar',
     desc: 'En puerto de 8:00 a 16:00, en jueves. Un día que empieza y come temprano: mercado, castillo y casco antiguo, y de vuelta a bordo antes de las tres.',
     lead: 'España se sienta a comer a las dos y tu barco sale a las cuatro. Las dos cosas no casan. Por eso, aquí tienes un día que empieza pronto, come pronto y aún te deja una hora de margen.',
-    facts: [['Jueves', 'Todo abierto', 'También el museo The Ocean Race, en el muelle, hasta las 16:00'], ['Al día siguiente', 'Barcelona, el 23 de abril', 'Allí es Sant Jordi: las calles se llenan de puestos de libros y rosas']],
+    facts: [['Jueves', 'Todas las paradas abren', 'También el museo The Ocean Race, en el muelle, hasta las 16:00'], ['Al día siguiente', 'Barcelona, el 23 de abril', 'Allí es Sant Jordi: las calles se llenan de puestos de libros y rosas']],
     dayIntro: 'Casi seis kilómetros. Madrugar es lo que los hace fáciles.',
     s: {
       off: 'El día es corto, así que aprovecha la mañana. En la Puerta del Mar sigue por la izquierda, bajo las palmeras: el mercado está al otro lado del centro y este es el camino bonito.',
@@ -59,7 +59,7 @@ export default call({
     title: 'Oosterdam in Alicante, 22. April 2027: ein früher Landgang',
     desc: 'Im Hafen von 8 bis 16 Uhr, an einem Donnerstag. Ein Tag, der früh beginnt und früh isst: Markt, Burg und Altstadt, und vor drei bist du wieder an Bord.',
     lead: 'Spanien isst um zwei zu Mittag, und dein Schiff legt um vier ab. Das passt nicht zusammen. Darum gibt es hier einen Tag, der früh beginnt, früh isst und dir noch eine Stunde Reserve lässt.',
-    facts: [['Donnerstag', 'Alles ist offen', 'Auch das Museum The Ocean Race am Kai, bis 16 Uhr'], ['Am nächsten Tag', 'Barcelona am 23. April', 'Dort ist Sant Jordi: Die Straßen füllen sich mit Ständen voller Bücher und Rosen']],
+    facts: [['Donnerstag', 'Jeder Halt ist offen', 'Auch das Museum The Ocean Race am Kai, bis 16 Uhr'], ['Am nächsten Tag', 'Barcelona am 23. April', 'Dort ist Sant Jordi: Die Straßen füllen sich mit Ständen voller Bücher und Rosen']],
     dayIntro: 'Knapp sechs Kilometer. Der frühe Start macht sie leicht.',
     s: {
       off: 'Der Tag ist kurz, also nutz den Morgen. An der Puerta del Mar hältst du dich links, unter den Palmen: Der Markt liegt auf der anderen Seite des Zentrums, und das ist der schöne Weg dorthin.',
@@ -81,7 +81,7 @@ export default call({
     title: 'Oosterdam в Аліканте, 22 квітня 2027: ранній день',
     desc: 'У порту з 8:00 до 16:00, у четвер. День, який рано починається й рано обідає: ринок, замок, старе місто, і до третьої ти вже на борту.',
     lead: 'Іспанія обідає о другій, а твій лайнер відходить о четвертій. Одне з другим не сходиться. Тому тут день, який рано починається, рано обідає і ще лишає тобі годину запасу.',
-    facts: [['Четвер', 'Усе відчинено', 'Музей The Ocean Race на причалі теж, до 16:00'], ['Наступного дня', 'Барселона, 23 квітня', 'Там Сант-Жорді: вулиці повні яток із книжками й трояндами']],
+    facts: [['Четвер', 'Усі зупинки відчинено', 'Музей The Ocean Race на причалі теж, до 16:00'], ['Наступного дня', 'Барселона, 23 квітня', 'Там Сант-Жорді: вулиці повні яток із книжками й трояндами']],
     dayIntro: 'Майже шість кілометрів. Легкими їх робить ранній початок.',
     s: {
       off: 'День короткий, тож бережи ранок. На Puerta del Mar тримайся ліворуч, під пальмами: ринок по той бік центру, і це найгарніша дорога до нього.',
