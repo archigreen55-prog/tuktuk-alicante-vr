@@ -1662,7 +1662,8 @@ if (real) setTimeout(async () => { for (const m of await real.later()) { const s
 // The old start card is gone: the title shows Crazy Tuk (with the level), Real tour (with the tour), Free ride, Settings, Help, EN | UA.
 // While it is open the game stands at the hotel behind it and the camera circles the tuk-tuk (the live background, frame()).
 const vrButton = VRButton.createButton(renderer);
-vrButton.id = 'vrbutton';
+vrButton.id = 'vrbutton'; vrButton.hidden = true;   // in the menu only where there is a headset: "VR not supported" is no use to a guest
+if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then((ok) => { vrButton.hidden = !ok; }, () => { /* not allowed here */ });
 const levelName = (l) => (l.mine ? '✎ ' : '') + levelTitle(l, getLang());
 // the Crazy Tuk level: chosen on the title screen or in the phone's menu; in a run it starts the level at once
 function setLevel(id) {

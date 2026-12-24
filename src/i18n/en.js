@@ -26,7 +26,7 @@ export default {
   'vr.hintHands': 'Hold both grips to steer, twist the right grip for gas', 'vr.hintStick': 'Gas: right trigger, brake: left trigger',
   'vr.center': 'Come back to the centre', 'vr.hands': 'Keep your hands to the sides', 'vr.grab': 'Grab the bar (grip)',
   // ---- records
-  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet', 'best.noneShort': 'No record yet. Be the first!',
+  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet',
   // ---- the real tour panel
   'tour.boardingLine': 'Pick-up · {v}', 'tour.waiting': 'Tourists waiting: {v}', 'tour.seating': 'Tourists getting in…', 'tour.approach': 'Approach slowly and stop in the yellow zone',
   'tour.leaving': 'Tourists getting off…', 'tour.factAhead': 'Fact on the way · stop {a}/{b} next', 'tour.finishLine': 'Finish — back to the hotel', 'tour.stop': 'Stop {a}/{b}',
@@ -81,7 +81,7 @@ export default {
   'st.ready': 'Let’s go!', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
   'title.sub': 'ALICANTE', 'title.tag': 'Tuk-tuk racing through the real streets of Alicante', 'title.crazy': 'WILD RIDE', 'title.crazySub': 'race · drift · nitro · tips',
   'title.tour': 'Real tour', 'title.tourSub': 'calm ride with tourists', 'title.free': 'Free ride', 'title.freeSub': 'ride about, pick people up',
-  'title.settings': 'Settings', 'title.help': 'Help', 'title.rotate': 'Turn the phone sideways to play', 'title.level': 'Level', 'title.best': 'Best',
+  'title.settings': 'Settings', 'title.help': 'Help', 'title.level': 'Level', 'title.best': 'Best',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · photos: Wikimedia Commons · 3D: Sketchfab · sounds: credits',
   'tip.1': '<b>Tip:</b> hit the gate dead-centre for +25 € and a combo.', 'tip.2': '<b>Tip:</b> the handbrake at speed makes the tuk-tuk slide. Long slides pay.',
   'tip.3': '<b>Tip:</b> nitro works from a standstill too, and it is the only way above 70 km/h.', 'tip.4': '<b>Tip:</b> passing a wall closely at speed without touching it pays.',

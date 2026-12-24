@@ -26,7 +26,7 @@ export default {
   'vr.hintHands': 'Zum Lenken beide Griffe halten, rechten Griff für Gas drehen', 'vr.hintStick': 'Gas: rechter Trigger, Bremse: linker Trigger',
   'vr.center': 'Komm zurück in die Mitte', 'vr.hands': 'Hände an die Seiten', 'vr.grab': 'Lenker greifen (Grip)',
   // ---- records
-  'best.text': 'Rekord: {stars} · {v} · {t}', 'best.arcade': 'Rekord der wilden Fahrt: {v} · {stars} · {t}', 'best.none': 'Wilde Fahrt: noch kein Rekord', 'best.noneShort': 'Noch kein Rekord. Sei die Nummer eins!',
+  'best.text': 'Rekord: {stars} · {v} · {t}', 'best.arcade': 'Rekord der wilden Fahrt: {v} · {stars} · {t}', 'best.none': 'Wilde Fahrt: noch kein Rekord',
   // ---- the real tour panel
   'tour.boardingLine': 'Einsteigen · {v}', 'tour.waiting': 'Wartende Gäste: {v}', 'tour.seating': 'Die Gäste steigen ein…', 'tour.approach': 'Langsam heranfahren und in der gelben Zone halten',
   'tour.leaving': 'Die Gäste steigen aus…', 'tour.factAhead': 'Unterwegs erzählt · als Nächstes Halt {a}/{b}', 'tour.finishLine': 'Ziel: zurück zum Hotel', 'tour.stop': 'Halt {a}/{b}',
@@ -74,7 +74,7 @@ export default {
   'st.textures': 'Das Mosaik der Explanada wird ausgerollt…', 'st.city': 'Die Palmen werden gepflanzt…', 'st.terrain': 'Der Burgberg wird aufgeschüttet…', 'st.photos': 'Die Fenster werden geputzt…', 'st.models': 'Die Sehenswürdigkeiten werden aufgestellt…', 'st.build': '{n} Häuser werden gebaut…', 'st.shaders': 'Der Scheinwerfer geht an…', 'st.ready': 'Los geht’s!',
   // ---- the title screen
   'btn.play': 'Spielen', 'btn.playKb': 'Spielen (Tastatur)', 'title.sub': 'ALICANTE', 'title.tag': 'Tuk-Tuk-Rennen durch die echten Straßen von Alicante', 'title.crazy': 'WILDE FAHRT', 'title.crazySub': 'Rennen · Drift · Nitro · Trinkgeld',
-  'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.settings': 'Einstellungen', 'title.help': 'Hilfe', 'title.rotate': 'Dreh das Handy quer und spiel los', 'title.level': 'Level', 'title.best': 'Rekord',
+  'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.settings': 'Einstellungen', 'title.help': 'Hilfe', 'title.level': 'Level', 'title.best': 'Rekord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · Fotos: Wikimedia Commons · 3D: Sketchfab · Klänge: Quellen',
   'tip.1': '<b>Tipp:</b> Triff das Tor genau in der Mitte: +25 € und eine Kombo.', 'tip.2': '<b>Tipp:</b> Mit der Handbremse kommt das Tuk-Tuk bei Tempo ins Rutschen. Lange Drifts bringen Geld.', 'tip.3': '<b>Tipp:</b> Nitro wirkt auch aus dem Stand, und nur damit fährst du über 70 km/h.',
   'tip.4': '<b>Tipp:</b> Knapp und schnell an einer Wand vorbei, ohne sie zu berühren, bringt Geld.', 'tip.5': '<b>Tipp:</b> Umgefahrene Hütchen und Tische bringen Trinkgeld. Wände kosten welches.', 'tip.6': '<b>Tipp:</b> Auf der Stadttour mögen es die Gäste sanft.',
