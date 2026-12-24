@@ -11,7 +11,7 @@ export class ShadowCache {
   constructor({ renderer, sun, dir, half, size, portion, moved }) {
     Object.assign(this, { renderer, sun, half, portion, moved }); this.dir = dir.clone(); this.scene = new THREE.Scene(); this.scene.matrixWorldAutoUpdate = false; this.items = []; this.mats = new Map();
     this.cam = new THREE.OrthographicCamera(-half, half, half, -half, 10, 520); this.centre = new THREE.Vector3(1e9, 0, 0); this.next = new THREE.Vector3(); this.todo = null; this.passes = 0;
-    const target = () => { const t = new THREE.WebGLRenderTarget(size, size); t.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType); t.depthTexture.compareFunction = THREE.LessEqualCompare; t.depthTexture.minFilter = t.depthTexture.magFilter = THREE.LinearFilter; return t; };
+    const target = () => { const t = new THREE.WebGLRenderTarget(size, size, { format: THREE.RedFormat }); /* only its depth is read: the smallest colour there is */ t.depthTexture = new THREE.DepthTexture(size, size, THREE.UnsignedIntType); t.depthTexture.compareFunction = THREE.LessEqualCompare; t.depthTexture.minFilter = t.depthTexture.magFilter = THREE.LinearFilter; return t; };
     this.maps = [target(), target()]; this.texel = 2 * half / size;
     this.right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), this.dir).normalize(); this.up = new THREE.Vector3().crossVectors(this.dir, this.right).normalize();
     renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = false; this.sphere = new THREE.Sphere();

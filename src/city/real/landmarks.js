@@ -18,6 +18,7 @@ import { CATHEDRAL, CLOISTER, cathedral, cloister } from './cathedral.js';
 import { RAMBLA_IDS, RAMBLA_FRONTS, RAMBLA_BUILD, ramblaBays } from './rambla.js';
 import { GATES_IDS, GATES_FRONTS, GATES_BUILD, gatesBays } from './gates.js';
 import { batchHouses } from './houseBatch.js';
+import { pack } from './slim.js';
 import { SAVI_IDS, SAVI_FRONTS, SAVI_BUILD, saviBays } from './savi.js';
 import { UPPER_IDS, UPPER_FRONTS, UPPER_BUILD, upperBays } from './upper.js';
 import { STRAY_IDS, STRAY_FRONTS, STRAY_BUILD, strayBays } from './strays.js';
@@ -273,8 +274,8 @@ export function buildLandmarks({ city, H, mats, low }) {
   const group = new THREE.Group(), list = [], stats = {}; group.name = 'real landmarks';
   for (const b of city.buildings) {
     if (!BUILD[b.id]) continue; const base = baseOf(b, H), full = new Kit(false), lite = new Kit(true); BUILD[b.id](full, b, base, H); BUILD[b.id](lite, b, base, H);
-    const near = full.build(mats, `real landmark ${b.id}`), far = lite.build(mats, `real landmark far ${b.id}`, true), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
+    const near = pack(full.build(mats, `real landmark ${b.id}`)), far = pack(lite.build(mats, `real landmark far ${b.id}`, true)), p = pairs(b.p), cx = p.reduce((a, q) => a + q[0], 0) / p.length, cz = p.reduce((a, q) => a + q[1], 0) / p.length; group.add(near, far); list.push({ near, far, cx, cz }); stats[b.id] = [near.userData.tris, far.userData.tris];
   }
   const D = low ? 95 : 230, update = (cam) => { for (const l of list) { const d = Math.hypot(cam.x - l.cx, cam.z - l.cz), on = d < D + (l.near.visible ? 12 : 0); l.show(on); } };
-  return { group, update, stats, batch: (renderer) => group.add(...batchHouses(list, 'real landmarks batch', renderer, low ? 140 : 400)) };
+  return { group, update, stats, batch: (renderer) => { const l = batchHouses(list, 'real landmarks batch', renderer, low ? 140 : 400); if (l.length) group.add(...l); return l; } };
 }

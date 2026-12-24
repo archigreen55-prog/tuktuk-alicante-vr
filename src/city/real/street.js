@@ -20,6 +20,7 @@ export class Quads {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); g.setIndex(this.i);
+    this.p = this.n = this.uv = this.c = this.i = null;   // one build: the lists are not kept
     g.computeBoundingSphere(); return g;
   }
 }
