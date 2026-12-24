@@ -13,6 +13,7 @@ export default {
   'book.short': 'Book a tour', 'book.see': 'See it for real', 'book.how': 'WhatsApp opens with a ready message. The tuk-tuk company answers you there: the time, the route, the price.', 'book.open': 'Open WhatsApp',
   'book.who': 'This tour is organised, sold and operated by {c}, tax ID {n}. We only show the tour and pass on your booking. {c} gives you the receipt and is responsible for the ride.',
   'rot.title': 'Turn the phone sideways', 'rot.text': 'The game runs only sideways; while the phone is upright, it is paused.',
+  'rot.hand': 'My screen does not turn',
   // ---- events on the way
   'ev.hit': 'Hit!', 'ev.hitBurn': 'Hit! −{v}', 'ev.offRoadOn': 'Off the road!', 'ev.offRoadOff': 'Back on the road', 'ev.nearMiss': 'Near miss! +{v}',
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Back onto the road −3 s', 'ev.smashed': 'Smashed{x}! +{v}',
@@ -25,7 +26,7 @@ export default {
   'vr.hintHands': 'Hold both grips to steer, twist the right grip for gas', 'vr.hintStick': 'Gas: right trigger, brake: left trigger',
   'vr.center': 'Come back to the centre', 'vr.hands': 'Keep your hands to the sides', 'vr.grab': 'Grab the bar (grip)',
   // ---- records
-  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet', 'best.noneShort': 'No record yet. Be the first!',
+  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet',
   // ---- the real tour panel
   'tour.boardingLine': 'Pick-up · {v}', 'tour.waiting': 'Tourists waiting: {v}', 'tour.seating': 'Tourists getting in…', 'tour.approach': 'Approach slowly and stop in the yellow zone',
   'tour.leaving': 'Tourists getting off…', 'tour.factAhead': 'Fact on the way · stop {a}/{b} next', 'tour.finishLine': 'Finish — back to the hotel', 'tour.stop': 'Stop {a}/{b}',
@@ -56,6 +57,7 @@ export default {
   // ---- phone interface: menu
   'ph.newTour': 'New tour', 'ph.freeRide': 'Free ride', 'ph.more': '↓ more settings', 'ph.install': 'Install as an app',
   'ph.fsNo': 'No full screen here. Open the game in Chrome.',
+  'ph.fsIphone': 'Full screen on an iPhone: tap “Share” in the browser, then “Add to Home Screen”, and open the game from its icon.',
   'ph.fsBlocked': 'Full screen is not available here: {why}. Open the game in Chrome itself (⋮ → “Open in Chrome”) or add it to the home screen (⋮ → “Add to Home screen” / “Install app”).',
   'ph.pause': 'Pause', 'ph.resume': 'Resume ▶', 'ph.map': 'Full-screen map', 'ph.resetRoad': 'Back onto the road', 'ph.resetSureTour': 'Sure? In the tour −10 mood', 'ph.resetSure': 'Sure? Tap again',
   'ph.recenter': 'Re-centre the view', 'ph.restartTour': 'Restart the tour', 'ph.restartRun': 'Restart the run', 'ph.crazy': 'Wild ride', 'ph.editor': 'Level editor', 'ph.sounds': 'Sounds',
@@ -75,11 +77,11 @@ export default {
   'ph.advancedOpen': 'Settings ▾', 'ph.advancedClose': 'Settings ▴', 'ph.basic': 'Game', 'ph.tapHint': 'tap',
   'vig.weak': 'weak', 'vig.standard': 'standard', 'vig.strong': 'strong',
   // ---- loading and the title screen
-  'st.textures': 'Drawing textures…', 'st.city': 'Loading the city…', 'st.terrain': 'Terrain…', 'st.photos': 'Facade photos…', 'st.models': '3D landmarks…', 'st.build': 'Building {n} houses…', 'st.shaders': 'Compiling shaders…',
-  'st.ready': 'Ready', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
+  'st.textures': 'Laying the mosaic of the Explanada…', 'st.city': 'Planting the palm trees…', 'st.terrain': 'Raising the castle hill…', 'st.photos': 'Cleaning the windows…', 'st.models': 'Placing the landmarks…', 'st.build': 'Building {n} houses…', 'st.shaders': 'Switching on the headlamp…',
+  'st.ready': 'Let’s go!', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
   'title.sub': 'ALICANTE', 'title.tag': 'Tuk-tuk racing through the real streets of Alicante', 'title.crazy': 'WILD RIDE', 'title.crazySub': 'race · drift · nitro · tips',
   'title.tour': 'Real tour', 'title.tourSub': 'calm ride with tourists', 'title.free': 'Free ride', 'title.freeSub': 'ride about, pick people up',
-  'title.settings': 'Settings ⚙', 'title.help': 'Help', 'title.rotate': '↻ Turn the phone sideways to play', 'title.level': 'Level', 'title.best': 'Best',
+  'title.settings': 'Settings', 'title.help': 'Help', 'title.level': 'Level', 'title.best': 'Best',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · photos: Wikimedia Commons · 3D: Sketchfab · sounds: credits',
   'tip.1': '<b>Tip:</b> hit the gate dead-centre for +25 € and a combo.', 'tip.2': '<b>Tip:</b> the handbrake at speed makes the tuk-tuk slide. Long slides pay.',
   'tip.3': '<b>Tip:</b> nitro works from a standstill too, and it is the only way above 70 km/h.', 'tip.4': '<b>Tip:</b> passing a wall closely at speed without touching it pays.',
@@ -90,7 +92,7 @@ export default {
   'credit.count': 'The game counts how many times it was opened, started, finished and the booking button pressed, and how smoothly it ran. Only sums per day: no cookies and nothing about you.',
   'place.more': 'Read more ▸', 'place.close': 'Close ✕', 'place.questions': 'Guests ask', 'place.sources': 'Sources', 'place.photoBy': 'Photo: {a}, {l}', 'place.portraitBy': 'Portrait: {a}, {l}', 'place.noText': 'Description coming soon', 'credit.sounds': 'Sounds: ', 'credit.photo': 'Facade photo:', 'credit.scan': '3D scan:', 'credit.dash': '© OpenStreetMap contributors · terrain © IGN (CNIG)',
   // the room, the common mission, the settings panel (0.33.0)
-  'title.friends': 'Play with friends', 'title.resume': 'Go on from the same place', 'title.toPlace': 'Ride to: {v}',
+  'title.friends': 'Play with friends', 'title.townSub': 'all players together', 'title.friendsSub': 'invite them with a link', 'title.resume': 'Go on from the same place', 'title.toPlace': 'Ride to: {v}',
   'race.tab.solo': 'Solo',
   'race.tab.friends': 'Friends',
   'race.tab.champ': 'Championship',

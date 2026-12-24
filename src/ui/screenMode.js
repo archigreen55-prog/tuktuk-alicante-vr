@@ -3,6 +3,7 @@
 // decides silently: in 0.10.2 the bench asked for full screen and the address bar stayed.
 
 import { t } from '../i18n.js';
+import { IPHONE, TURNED } from '../diag/device.js';
 const rec = { fullscreen: null, lock: null, wake: null, events: [] };   // { ok, why, t }
 const stamp = () => ((performance.now() - (window.__diag ? window.__diag.t0 : 0)) / 1000).toFixed(1) + 's';
 const note = (text) => { rec.events.push(`[${stamp()}] ${text}`); if (rec.events.length > 20) rec.events.shift(); console.log(`[screen] ${text}`); };
@@ -17,11 +18,15 @@ export const isStandalone = () => matchMedia('(display-mode: standalone)').match
 // Why full screen is not possible at all, or '' when it is (document.fullscreenEnabled is false e.g. in an embedded
 // viewer / Custom Tab opened from another app, or inside an iframe)
 export function fullscreenBlocker() {
-  const el = document.documentElement;
+  const el = document.documentElement; if (TURNED) return 'гру повертає сторінка sideways.html: повний екран зняв би поворот';
   if (!(el.requestFullscreen || el.webkitRequestFullscreen)) return 'у цьому браузері немає API повного екрана';
   if (document.fullscreenEnabled === false) return 'браузер забороняє повний екран на цій сторінці (схоже на вбудований перегляд посилання)';
   return '';
 }
+
+// An iPhone has no full screen for a web page at all: only the icon on its home screen opens the game without the bars
+// of the browser. Opened from that icon the game is already as large as it gets, and the button has nothing to do.
+export const noFullscreenButton = () => TURNED || isStandalone() && !(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
 
 // Must be called from a tap / click handler. Returns { ok, why }. Tries with navigationUI 'hide', then plain.
 export async function enterFullscreen() {
@@ -91,5 +96,5 @@ export function screenReport() {
 // a short message on the page (the start screen has its own place for it)
 export function hintFor(result) {
   if (!result || result.ok) return '';
-  return t('ph.fsNo');   // short: the reason goes to the report (screenReport)
+  return t(IPHONE ? 'ph.fsIphone' : 'ph.fsNo');   // short: the reason goes to the report (screenReport)
 }

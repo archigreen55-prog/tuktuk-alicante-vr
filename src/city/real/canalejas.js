@@ -1,6 +1,6 @@
 // Parque de Canalejas: sandy ground between lawns and hedges, brick beds round the giant figs, benches, globe lamps, the café kiosk, the old carousel
 // and, at Christmas, the tree that is a ride. Places from OpenStreetMap, the look by eye after open photos (docs/report-real-look.md).
-// The ride itself is in xmas/ride.js; its spot is a guess: newspapers only say that it stands in this park.
+// The ride itself is in xmas/ride.js; its spot was measured by eye on the owner's photo of 24 December 2026.
 import * as THREE from 'three';
 import { pairs, rand } from '../geo.js';
 import { Kit, col } from './kit.js';
@@ -12,7 +12,7 @@ const O = [-38.1, 425.5], E = [-0.5486, 0.8361], N = [0.8361, 0.5486], AX = Math
 const at = (s, t) => [O[0] + E[0] * s + N[0] * t, O[1] + E[1] * s + N[1] * t], back = (x, z) => [(x - O[0]) * E[0] + (z - O[1]) * E[1], (x - O[0]) * N[0] + (z - O[1]) * N[1]];   // s along Carrer del Doctor Ramón y Cajal, t from it to the sea
 export const KIOSK = 'way/825140859';
 const GATES = [[49, 57], [115, 124], [167, 175], [208, 218]], gate = (s) => GATES.some(([a, b]) => s > a && s < b);
-export const RIDE = at(47, 13);
+export const RIDE = [-26, 428];   // on the paved square between the park and the monument to Canalejas, to the right of it when one stands behind him
 const CAROUSEL = [-42, 533];
 const SAND = new THREE.Color(1.75, 1.95, 2.15), LITTER = new THREE.Color(1.15, 0.85, 0.6), GRASS = new THREE.Color(1.35, 3.0, 1.5), BRICK = col('#c98363', 1.0), CAP = col('#d9a184', 1), WOOD = col('#6b2d1c'), IRON = col('#23282a'), WHITE = col('#ece6da'), KERB = col('#cfc3ad');
 let ring = null;
@@ -86,7 +86,7 @@ export function buildCanalejas({ H, mats, low, grass, earth, festive }) {
   for (const k of [near, far]) { beds(k, H); kiosk(k, H); carousel(k, H); for (const [a, b] of GATES) for (const s of [a, b]) for (const [t0, t1] of [[4.2, 6.6]]) { const [x, z] = at(s, (t0 + t1) / 2), q = new Spot(k, x, z, AX, H(x, z), 0.1); q.box('trim', -0.18, 0.18, -(t1 - t0) / 2, (t1 - t0) / 2, -0.2, 0.55, WHITE); q.box('trim', -0.24, 0.24, -0.24 + (t1 - t0) / 2, 0.24 + (t1 - t0) / 2, -0.2, 0.95, WHITE, 0.03); } }
   cyclePath(floor, near, cuts, H);
   const F = floor.build(mats, 'real canalejas floor'), A = near.build(mats, 'real canalejas'), B = far.build(mats, 'real canalejas far', true); for (const m of F.children) m.castShadow = false; group.add(F, A, B); const R = festive ? buildRide({ H, mats, low, at: RIDE, turn: AX }) : null; if (R) group.add(R.group); group.updateMatrixWorld(true);
-  const foot = (x, z, r, n = 8) => Array.from({ length: n }, (_, i) => [x + Math.cos(AX + (i + 0.5) / n * 6.2832) * r, z + Math.sin(AX + (i + 0.5) / n * 6.2832) * r]).flat(), footprints = [foot(...CAROUSEL, 5.4, 12), ...FIGS.filter(([x, z]) => inCanalejas(x, z)).map(([x, z, kind]) => foot(x, z, kind === 'big' ? 5.6 : 3.3))]; if (R) footprints.push(foot(R.x, R.z, 6.6, 12));
+  const foot = (x, z, r, n = 8) => Array.from({ length: n }, (_, i) => [x + Math.cos(AX + (i + 0.5) / n * 6.2832) * r, z + Math.sin(AX + (i + 0.5) / n * 6.2832) * r]).flat(), footprints = [foot(...CAROUSEL, 5.4, 12), ...FIGS.filter(([x, z]) => inCanalejas(x, z)).map(([x, z, kind]) => foot(x, z, kind === 'big' ? 5.6 : 3.3))]; if (R) footprints.push(foot(R.x, R.z, 6.5, 12), R.prints);
   const LIM = low ? 90 : 160; let on = true;
   return { group, footprints, tris: F.userData.tris + A.userData.tris, ride: !!R, moving: R && R.spin,
     update(eye) { const [s, t] = back(eye.x, eye.z), d = Math.hypot(Math.max(0, -s, s - LEN), Math.max(0, -t, t - 60)); on = d < LIM + (on ? 6 : 0); A.visible = on; B.visible = !on && d < 420; F.visible = d < 700; if (R) R.group.visible = Math.hypot(eye.x - R.x, eye.z - R.z) < (low ? 260 : 420); },

@@ -13,6 +13,7 @@ export default {
   'book.short': 'Tour buchen', 'book.see': 'In echt sehen', 'book.how': 'WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk-Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.', 'book.open': 'WhatsApp öffnen',
   'book.who': 'Diese Tour organisiert, verkauft und fährt {c}, NIF {n}. Wir zeigen die Tour nur und geben deine Anfrage weiter. {c} gibt dir die Quittung und ist für die Fahrt verantwortlich.',
   'rot.title': 'Dreh das Handy quer', 'rot.text': 'Das Spiel läuft nur im Querformat; solange das Handy hochkant ist, macht es Pause.',
+  'rot.hand': 'Mein Bildschirm dreht sich nicht',
   // ---- events on the way
   'ev.hit': 'Rums!', 'ev.hitBurn': 'Rums! −{v}', 'ev.offRoadOn': 'Neben der Straße!', 'ev.offRoadOff': 'Wieder auf der Straße', 'ev.nearMiss': 'Knapp vorbei! +{v}',
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Zurück auf die Straße −3 s', 'ev.smashed': 'Umgefahren{x}! +{v}',
@@ -25,7 +26,7 @@ export default {
   'vr.hintHands': 'Zum Lenken beide Griffe halten, rechten Griff für Gas drehen', 'vr.hintStick': 'Gas: rechter Trigger, Bremse: linker Trigger',
   'vr.center': 'Komm zurück in die Mitte', 'vr.hands': 'Hände an die Seiten', 'vr.grab': 'Lenker greifen (Grip)',
   // ---- records
-  'best.text': 'Rekord: {stars} · {v} · {t}', 'best.arcade': 'Rekord der wilden Fahrt: {v} · {stars} · {t}', 'best.none': 'Wilde Fahrt: noch kein Rekord', 'best.noneShort': 'Noch kein Rekord. Sei die Nummer eins!',
+  'best.text': 'Rekord: {stars} · {v} · {t}', 'best.arcade': 'Rekord der wilden Fahrt: {v} · {stars} · {t}', 'best.none': 'Wilde Fahrt: noch kein Rekord',
   // ---- the real tour panel
   'tour.boardingLine': 'Einsteigen · {v}', 'tour.waiting': 'Wartende Gäste: {v}', 'tour.seating': 'Die Gäste steigen ein…', 'tour.approach': 'Langsam heranfahren und in der gelben Zone halten',
   'tour.leaving': 'Die Gäste steigen aus…', 'tour.factAhead': 'Unterwegs erzählt · als Nächstes Halt {a}/{b}', 'tour.finishLine': 'Ziel: zurück zum Hotel', 'tour.stop': 'Halt {a}/{b}',
@@ -55,6 +56,7 @@ export default {
   'set.vibration': 'Vibration', 'set.lookReturn': 'Der Blick geht von selbst nach vorn zurück', 'set.language': 'Sprache',
   // ---- the pause menu
   'ph.newTour': 'Neue Tour', 'ph.freeRide': 'Freie Fahrt', 'ph.more': '↓ mehr Einstellungen', 'ph.install': 'Als App installieren', 'ph.fsNo': 'Hier geht kein Vollbild. Öffne das Spiel in Chrome.',
+  'ph.fsIphone': 'Vollbild auf dem iPhone: tippe im Browser auf „Teilen“, dann auf „Zu Home-Bildschirm hinzufügen“, und öffne das Spiel über sein Symbol.',
   'ph.fsBlocked': 'Vollbild ist hier nicht möglich: {why}. Öffne das Spiel direkt in Chrome (⋮ → „In Chrome öffnen“) oder lege es auf den Startbildschirm (⋮ → „Zum Startbildschirm hinzufügen“ / „App installieren“).',
   'ph.pause': 'Pause', 'ph.resume': 'Weiter ▶', 'ph.map': 'Große Karte', 'ph.resetRoad': 'Zurück auf die Straße', 'ph.resetSureTour': 'Sicher? In der Tour −10 Stimmung', 'ph.resetSure': 'Sicher? Noch einmal tippen',
   'ph.recenter': 'Blick zentrieren', 'ph.restartTour': 'Tour neu starten', 'ph.restartRun': 'Fahrt neu starten', 'ph.crazy': 'Wilde Fahrt', 'ph.editor': 'Level-Editor', 'ph.sounds': 'Klänge', 'ph.diag': 'Diagnose und Bericht',
@@ -69,10 +71,10 @@ export default {
   'hint.hand': 'Handbremse bei Tempo = Drift. Lange Drifts bringen Geld', 'hint.nitro': 'Halten: Schub bis 120 km/h und mehr. Der Ring zeigt den Tank; blaue Flaschen, Münzen und perfekte Tore füllen ihn', 'hint.gate': 'Tore: fahr durch den Lichtstrahl. Genau in die Mitte = „Perfekt!“',
   'ph.advancedOpen': 'Einstellungen ▾', 'ph.advancedClose': 'Einstellungen ▴', 'ph.basic': 'Spiel', 'ph.tapHint': 'tippen', 'vig.weak': 'schwach', 'vig.standard': 'normal', 'vig.strong': 'stark',
   // ---- loading
-  'st.textures': 'Texturen werden gezeichnet…', 'st.city': 'Die Stadt wird geladen…', 'st.terrain': 'Gelände…', 'st.photos': 'Fotos der Fassaden…', 'st.models': 'Sehenswürdigkeiten in 3D…', 'st.build': '{n} Häuser werden gebaut…', 'st.shaders': 'Licht und Farben…', 'st.ready': 'Fertig',
+  'st.textures': 'Das Mosaik der Explanada wird ausgerollt…', 'st.city': 'Die Palmen werden gepflanzt…', 'st.terrain': 'Der Burgberg wird aufgeschüttet…', 'st.photos': 'Die Fenster werden geputzt…', 'st.models': 'Die Sehenswürdigkeiten werden aufgestellt…', 'st.build': '{n} Häuser werden gebaut…', 'st.shaders': 'Der Scheinwerfer geht an…', 'st.ready': 'Los geht’s!',
   // ---- the title screen
   'btn.play': 'Spielen', 'btn.playKb': 'Spielen (Tastatur)', 'title.sub': 'ALICANTE', 'title.tag': 'Tuk-Tuk-Rennen durch die echten Straßen von Alicante', 'title.crazy': 'WILDE FAHRT', 'title.crazySub': 'Rennen · Drift · Nitro · Trinkgeld',
-  'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.settings': 'Einstellungen ⚙', 'title.help': 'Hilfe', 'title.rotate': '↻ Dreh das Handy quer und spiel los', 'title.level': 'Level', 'title.best': 'Rekord',
+  'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.settings': 'Einstellungen', 'title.help': 'Hilfe', 'title.level': 'Level', 'title.best': 'Rekord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · Fotos: Wikimedia Commons · 3D: Sketchfab · Klänge: Quellen',
   'tip.1': '<b>Tipp:</b> Triff das Tor genau in der Mitte: +25 € und eine Kombo.', 'tip.2': '<b>Tipp:</b> Mit der Handbremse kommt das Tuk-Tuk bei Tempo ins Rutschen. Lange Drifts bringen Geld.', 'tip.3': '<b>Tipp:</b> Nitro wirkt auch aus dem Stand, und nur damit fährst du über 70 km/h.',
   'tip.4': '<b>Tipp:</b> Knapp und schnell an einer Wand vorbei, ohne sie zu berühren, bringt Geld.', 'tip.5': '<b>Tipp:</b> Umgefahrene Hütchen und Tische bringen Trinkgeld. Wände kosten welches.', 'tip.6': '<b>Tipp:</b> Auf der Stadttour mögen es die Gäste sanft.',
@@ -81,7 +83,7 @@ export default {
   'place.more': 'Mehr lesen ▸', 'place.close': 'Schließen ✕', 'place.questions': 'Gäste fragen', 'place.sources': 'Quellen', 'place.photoBy': 'Foto: {a}, {l}', 'place.portraitBy': 'Porträt: {a}, {l}', 'place.noText': 'Beschreibung folgt',
   'credit.count': 'Das Spiel zählt, wie oft es geöffnet, gestartet, zu Ende gespielt und die Buchungstaste gedrückt wurde, und wie flüssig es lief. Nur Tagessummen: keine Cookies und nichts über dich.',
   'credit.sounds': 'Klänge: ', 'credit.photo': 'Foto der Fassade:', 'credit.scan': '3D-Scan:', 'credit.dash': '© OpenStreetMap contributors · Gelände © IGN (CNIG)',
-  'title.friends': 'Mit Freunden spielen', 'title.resume': 'An derselben Stelle weiter', 'title.toPlace': 'Hinfahren: {v}',
+  'title.friends': 'Mit Freunden spielen', 'title.townSub': 'alle Spieler zusammen', 'title.friendsSub': 'per Link einladen', 'title.resume': 'An derselben Stelle weiter', 'title.toPlace': 'Hinfahren: {v}',
   'race.tab.solo': 'Allein', 'race.tab.friends': 'Freunde', 'race.tab.champ': 'Meisterschaft', 'race.close': 'Schließen', 'race.more': 'Name, Kurven, Herausforderung',
   // ---- the common town
   'town.title': 'Gemeinsame Stadt', 'town.d': 'Ein Tipp und du bist drin: Alle fahren im selben Alicante und schaffen Aufträge zusammen.', 'town.dBots': 'Hier gibt es keinen Server, also fahren Bots mit. Echte Leute sind im öffentlichen Spiel.', 'town.invited': 'Du bist in die gemeinsame Stadt eingeladen',

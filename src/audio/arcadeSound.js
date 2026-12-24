@@ -23,7 +23,7 @@ export const nitroGain = (c) => (c.gain ? c.gain[1] : 0.6);
 
 export class ArcadeSound {
   constructor(horn) {
-    this.horn = horn; this.bank = new SoundBank(horn); this.musicPlayer = new MusicPlayer();
+    this.horn = horn; this.bank = new SoundBank(horn); this.musicPlayer = new MusicPlayer(horn);
     this.on = false; this.sound = true; this.music = true; this.loops = null; this.ready = false; this.gust = 1; this.gustT = 0; this.gustTo = 1; this.low = 1;
     this.last = new Map();
   }

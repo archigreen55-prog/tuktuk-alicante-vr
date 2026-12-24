@@ -59,7 +59,7 @@ export class Kit {
     }
     for (const [k, q] of this.bufs) {
       const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(q.p, 3)); b.setAttribute('normal', new THREE.Float32BufferAttribute(q.n, 3)); b.setAttribute('uv', new THREE.Float32BufferAttribute(q.uv, 2)); b.setAttribute('color', new THREE.Float32BufferAttribute(q.c, 3)); b.setIndex(q.i); b.computeBoundingSphere();
-      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = far ? k === 'vertex' : ['plaster', 'stone', 'trim', 'brick', 'marq'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m);
+      const m = new THREE.Mesh(b, mats[k]); m.name = `${name} ${k}`; m.castShadow = far ? k === 'vertex' : ['plaster', 'stone', 'trim', 'brick', 'marq'].includes(k); /* rails, shutters and carvings are too thin to matter */ m.receiveShadow = true; m.matrixAutoUpdate = false; tris += q.i.length / 3; g.add(m); this.bufs.delete(k);   // the lists weigh more than the mesh: not kept
     }
     g.userData.tris = tris; return g;
   }

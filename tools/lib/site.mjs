@@ -10,7 +10,7 @@ export function named(game) {
   const full = fullName(game), { name } = game, big = name.toUpperCase(), logo = big.replace('TUK', '<span>TUK</span>');   // the second page: TUK in yellow
   return [
     ['index.html', `<title>${full}</title>`], ['index.html', `<meta property="og:site_name" content="${full}">`], ['index.html', `<meta property="og:title" content="${full}">`], ['index.html', `<meta name="twitter:title" content="${full}">`],
-    ['index.html', `<meta property="og:image:alt" content="${name}: a tuk-tuk`], ['index.html', `<div class="ts-name">${big}</div><div class="ts-sub">${game.city.toUpperCase()}</div>`],
+    ['index.html', `<meta property="og:image:alt" content="${name}: a tuk-tuk`], ['index.html', `<div class="ts-logo" role="img" aria-label="${full}">`],
     ['manifest.webmanifest', `"name": "${full}"`], ['manifest.webmanifest', `"short_name": "${name}"`],
     ['sw.js', `<title>${name}</title>`], ['sw.js', `<h1>${big}</h1>`], ['404.html', `<title>${name}</title>`], ['404.html', `<h1>${big}</h1>`],
     ['stats.html', `<title>Лічильник ${name}</title>`], ['stats.html', `<h1>Лічильник ${name}</h1>`],

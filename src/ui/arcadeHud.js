@@ -51,8 +51,8 @@ html.ui-phone .ah-top { width: min(43vw, 100vw - 460px); }   /* a small phone: "
 .ah-flash.show { opacity: 1; transform: none; } .ah-slot:not(.f) .ah-flash { visibility: hidden; }
 .ah-flash small { display: block; font-size: .55em; font-weight: 700; }
 .ah-count { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); font: 900 120px/1 system-ui, sans-serif; text-shadow: 0 3px 10px #000; color: #ffd166; display: none; }
-.ah-sum { position: fixed; inset: 0; z-index: 60; display: none; overflow-y: auto; background: rgba(10, 14, 20, .86); color: #fff; font-family: system-ui, sans-serif; pointer-events: auto; touch-action: pan-y; }
-.ah-sum .card { margin: 8px auto 0; width: min(96vw, 820px); box-sizing: border-box; padding: 14px 18px 0; border-radius: 14px; background: rgba(15, 30, 45, .97); }
+.ah-sum { position: fixed; inset: 0; z-index: 60; display: none; overflow-y: auto; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: rgba(10, 14, 20, .86); color: #fff; font-family: system-ui, sans-serif; pointer-events: auto; touch-action: pan-y; }
+.ah-sum .card { margin: 8px auto 0; width: min(96vw, 820px); max-width: 100%; box-sizing: border-box; padding: 14px 18px 0; border-radius: 14px; background: rgba(15, 30, 45, .97); }
 .ah-sum h2 { margin: 0 0 4px; font-size: 22px; } .ah-sum h2 small { color: #9fb3c8; font-weight: 400; font-size: 14px; margin-left: 8px; }
 .ah-sum .big { font-size: 40px; font-weight: 900; color: #ffd166; line-height: 1.1; } .ah-sum .stars { font-size: 26px; color: #ffd166; letter-spacing: 2px; }
 .ah-sum .rec { color: #6fe06f; font-weight: 700; margin: 2px 0 6px; } .ah-sum .prev { color: #9fb3c8; font-size: 13px; }

@@ -53,6 +53,7 @@ const CSS = /* css */ `
 .tc-fs { right: max(8px, env(safe-area-inset-right)); top: 8px; }
 .tc-cam { right: calc(max(8px, env(safe-area-inset-right)) + 52px); top: 8px; }
 .tc-map { right: calc(max(8px, env(safe-area-inset-right)) + 104px); top: 8px; }
+.tc-root.full .tc-fs { display: none; }   /* the game is an app without the bars of the browser: nothing to switch */
 `;
 
 // pointer capture keeps a finger on its control wherever it slides (it can fail for a pointer that is already gone)
