@@ -23,6 +23,11 @@ export function fullscreenBlocker() {
   return '';
 }
 
+// An iPhone has no full screen for a web page at all: only the icon on its home screen opens the game without the bars
+// of the browser. Opened from that icon the game is already as large as it gets, and the button has nothing to do.
+export const noFullscreenButton = () => isStandalone() && !(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+const IPHONE = /iPhone|iPod/.test(navigator.userAgent);
+
 // Must be called from a tap / click handler. Returns { ok, why }. Tries with navigationUI 'hide', then plain.
 export async function enterFullscreen() {
   if (isFullscreen()) { rec.fullscreen = { ok: true, why: 'вже на весь екран', t: stamp() }; return rec.fullscreen; }
@@ -91,5 +96,5 @@ export function screenReport() {
 // a short message on the page (the start screen has its own place for it)
 export function hintFor(result) {
   if (!result || result.ok) return '';
-  return t('ph.fsNo');   // short: the reason goes to the report (screenReport)
+  return t(IPHONE ? 'ph.fsIphone' : 'ph.fsNo');   // short: the reason goes to the report (screenReport)
 }

@@ -55,6 +55,7 @@ export default {
   'set.vibration': 'Vibración', 'set.lookReturn': 'La vista vuelve sola al frente', 'set.language': 'Idioma',
   // ---- the pause menu
   'ph.newTour': 'Nuevo tour', 'ph.freeRide': 'Paseo libre', 'ph.more': '↓ más ajustes', 'ph.install': 'Instalar como app', 'ph.fsNo': 'Aquí no hay pantalla completa. Abre el juego en Chrome.',
+  'ph.fsIphone': 'Pantalla completa en un iPhone: toca «Compartir» en el navegador, luego «Añadir a pantalla de inicio», y abre el juego desde su icono.',
   'ph.fsBlocked': 'Aquí no se puede usar la pantalla completa: {why}. Abre el juego en Chrome (⋮ → «Abrir en Chrome») o añádelo a la pantalla de inicio (⋮ → «Añadir a pantalla de inicio» / «Instalar aplicación»).',
   'ph.pause': 'Pausa', 'ph.resume': 'Seguir ▶', 'ph.map': 'Mapa grande', 'ph.resetRoad': 'Volver a la calle', 'ph.resetSureTour': '¿Seguro? En el tour −10 de ánimo', 'ph.resetSure': '¿Seguro? Toca otra vez',
   'ph.recenter': 'Centrar la vista', 'ph.restartTour': 'Reiniciar el tour', 'ph.restartRun': 'Empezar de nuevo', 'ph.crazy': 'Tour loco', 'ph.editor': 'Editor de niveles', 'ph.sounds': 'Sonidos', 'ph.diag': 'Diagnóstico e informe',

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#10161c">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/icon-maskable-512.png">
 <title>Alicantuk</title>
 <meta name="description" content="Tuk-tuk racing through the real streets of Alicante. Drift, nitro, gates and tips. Plays in the browser, no install.">
 <!-- link previews (WhatsApp, Telegram): Open Graph; the picture assets/og-image.jpg is 1200x630 -->
@@ -94,7 +95,7 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #bfe3f5; font-family: system-ui, sans-serif; }
   canvas { display: block; }
   /* the loading screen: here and not in src/ui/titleScreen.js, because it stands before the code has arrived (the markup is at the bottom of this page) */
-  #overlay.ts { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; background: #10161c; user-select: none; }
+  #overlay.ts { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; color: #fff; font-family: system-ui, sans-serif; overflow: hidden; background: #10161c; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
   #overlay.ts .ts-bg { position: absolute; inset: 0; background: #1b2a38 url(assets/title-bg.webp) center 70% / cover no-repeat; transition: opacity .8s; }
   #overlay.ts .ts-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10, 16, 24, .45) 0%, rgba(10, 16, 24, .12) 40%, rgba(10, 16, 24, .55) 100%); }
   #overlay.ts .ts-mid { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 36px 16px 30px; min-height: 0; }

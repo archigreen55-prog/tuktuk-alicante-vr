@@ -6,12 +6,14 @@
 import { fillSettingsPanel } from './settingsPanel.js';
 import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { loadSetting, saveSetting } from '../settings.js';
-import { enterFullscreen, lockLandscape, keepAwake, fullscreenBlocker, hintFor, isFullscreen, canInstall, install, onInstallChange, screenReport } from './screenMode.js';
+import { enterFullscreen, lockLandscape, keepAwake, fullscreenBlocker, hintFor, noFullscreenButton, isFullscreen, canInstall, install, onInstallChange, screenReport } from './screenMode.js';
 import { bookButton, bookPill } from './bookButton.js';
 import { t, setLang, getLang, LANGS } from '../i18n.js';
 
 const CSS = /* css */ `
-html.ui-phone { touch-action: manipulation; overscroll-behavior: none; }
+html.ui-phone { touch-action: manipulation; overscroll-behavior: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* a long press must not pick words or open the browser's own menu in the middle of a ride (Safari does both) */
+html.ui-phone body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } html.ui-phone :is(input, textarea) { -webkit-user-select: text; user-select: text; }
 html.ui-phone #attr, html.ui-phone #debug, html.ui-phone #vrbutton { display: none !important; }
 /* start screen: two columns, no tables of keys */
 /* the desktop HUD, restyled; 97vh: the pedals and the hand brake grow with the height of the screen, the card stays left of them */
@@ -34,7 +36,7 @@ html.ui-phone #miniMap { left: max(10px, env(safe-area-inset-left)); top: 62px; 
 .ph-menu .card { padding-bottom: 60px; }
 .ph-btn.main { background: #ffd166; color: #222; }
 .ph-btn.danger.armed { background: #ff7a5c; border-color: #ff7a5c; color: #222; }
-.ph-menu { position: fixed; inset: 0; z-index: 90; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; overscroll-behavior: contain; background: rgba(10, 14, 20, .82); color: #fff; font-family: system-ui, sans-serif; touch-action: pan-y; }
+.ph-menu { position: fixed; inset: 0; z-index: 90; display: none; align-items: flex-start; justify-content: center; overflow-y: auto; overscroll-behavior: contain; padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left); background: rgba(10, 14, 20, .82); color: #fff; font-family: system-ui, sans-serif; touch-action: pan-y; }
 .ph-menu .card { margin: 6px; width: min(96vw, 880px); max-height: none; overflow: visible; box-sizing: border-box; padding: 10px 16px 12px; border-radius: 14px; background: rgba(15, 30, 45, .96); display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px 22px; touch-action: pan-y; }
 .ph-menu h2 { grid-column: 1 / -1; font-size: 18px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 3; margin: -10px -16px 0; padding: 10px 16px; background: rgba(15, 30, 45, .99); border-radius: 14px 14px 0 0; }
 .ph-menu .ph-title { background: none; border: 0; color: #fff; font: 700 18px system-ui, sans-serif; padding: 8px 4px; min-height: 44px; text-align: left; touch-action: manipulation; }
@@ -82,6 +84,8 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     holdUntil = performance.now() + ms; clearTimeout(holdTimer);
     holdTimer = setTimeout(() => { if (performance.now() >= holdUntil) say(false); }, ms + 50);
   };
+
+  const refused = (r) => { const text = hintFor(r); if (text) flashToast(text, Math.max(3000, text.length * 65)); };   // no full screen: why, for as long as it takes to read
 
   // ---------------------------------------------------------------- settings rows (start screen and menu share the setters)
   const defs = [
@@ -161,7 +165,8 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const rowOf = (parent, d) => addRow(parent, d);
   const rowEls = activeDefs.map((d) => rowOf(right, d)), quick = el('div', null, null, right), fillQuick = () => { fillSettingsPanel(quick, defs.filter((d) => ['set.sound', 'set.music'].includes(d.label))); quick.style.gridTemplateColumns = '1fr'; quick.lastChild.remove(); quick.querySelector('h3').remove(); };
   { const label = el('label', null, null, right), s = el('select', null, null, label); label.prepend(tx(document.createTextNode(''), () => t('set.language'))); for (const [id, , name] of LANGS) s.add(new Option(name, id)); s.value = getLang(); s.addEventListener('change', () => setLang(s.value)); addEventListener('tuktuk-lang', () => { s.value = getLang(); }); }
-  act('ph.fullscreen', async () => { const r = await toggleFullscreen(); closeMenu(); if (r && !r.ok) flashToast(hintFor(r), 3000); }, right);
+  const fullBtn = act('ph.fullscreen', async () => { const r = await toggleFullscreen(); closeMenu(); refused(r); }, right);
+  if (noFullscreenButton()) { fullBtn.style.display = 'none'; touch.root.classList.add('full'); }
   // Advanced: the camera, tilt and minimap, the auto-gas and phone settings (above), then the actions
   const labelled = (parent, key, valueFn, onClick) => { const label = el('label', null, null, parent); tx(label.appendChild(document.createTextNode('')), () => t(key)); const b = tx(el('button', 'ph-btn', '', label), valueFn); b.addEventListener('click', () => { onClick(); b.textContent = valueFn(); }); return b; };
   const camSel = labelled(advL, 'ph.camera', () => api.camLabel(), () => api.toggleCamera());
@@ -190,14 +195,14 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     soundBtn.style.display = api.soundLabEnabled && api.soundLabEnabled() ? '' : 'none';
     editorBtn.style.display = api.editorEnabled && api.editorEnabled() ? '' : 'none';
   }
-  scrollHint(menu, () => ui.menuOpen);
-  function closeMenu() { if (!ui.menuOpen) return; ui.menuOpen = false; menu.style.display = 'none'; api.setPaused(false); }
+  const moreHint = scrollHint(menu, () => ui.menuOpen);
+  function closeMenu() { if (!ui.menuOpen) return; ui.menuOpen = false; menu.style.display = 'none'; moreHint(); api.setPaused(false); }
   close.addEventListener('click', closeMenu); close2.addEventListener('click', closeMenu); titleBtn.addEventListener('click', closeMenu);
   menu.addEventListener('click', (e) => { if (e.target === menu) closeMenu(); });   // a tap on the dimmed outside
   touch.hooks.menu = () => (ui.menuOpen ? closeMenu() : openMenu());
   touch.hooks.camera = () => { api.toggleCamera(); flashToast(t(api.camIsCockpit && api.camIsCockpit() ? 'ph.camCockpit' : 'ph.camChase'), 1200); };
   touch.hooks.map = () => { api.openMap(); };   // the 🗺 button: the full-screen map (the minimap on / off is in the menu)
-  touch.hooks.fullscreen = async () => { const r = await toggleFullscreen(); if (r && !r.ok) flashToast(hintFor(r), 3000); };
+  touch.hooks.fullscreen = async () => { refused(await toggleFullscreen()); };
 
   async function toggleFullscreen() {
     if (isFullscreen()) { await document.exitFullscreen().catch(() => {}); return { ok: true, why: 'exit' }; }
@@ -221,6 +226,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   function onHome() { ui.started = false; closeMenu(); touch.setVisible(false); touch.releaseAll(); }
   addEventListener('popstate', () => { if (pc || !ui.started) return; history.pushState({ tuktuk: 1 }, ''); if (ui.menuOpen) closeMenu(); else openMenu(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') openMenu(); });
+  document.addEventListener('gesturestart', (e) => e.preventDefault());   // Safari ignores user-scalable=no: two thumbs on the glass would zoom the page
   // leaving full screen with the system gesture also pauses (and the screen is smaller then)
   document.addEventListener('fullscreenchange', () => { if (ui.started && !isFullscreen() && !ui.menuOpen) { api.applyFov(); } });
 
