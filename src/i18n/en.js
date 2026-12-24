@@ -26,7 +26,7 @@ export default {
   'vr.hintHands': 'Hold both grips to steer, twist the right grip for gas', 'vr.hintStick': 'Gas: right trigger, brake: left trigger',
   'vr.center': 'Come back to the centre', 'vr.hands': 'Keep your hands to the sides', 'vr.grab': 'Grab the bar (grip)',
   // ---- records
-  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet', 'best.noneShort': 'No record yet. Be the first!',
+  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet',
   // ---- the real tour panel
   'tour.boardingLine': 'Pick-up · {v}', 'tour.waiting': 'Tourists waiting: {v}', 'tour.seating': 'Tourists getting in…', 'tour.approach': 'Approach slowly and stop in the yellow zone',
   'tour.leaving': 'Tourists getting off…', 'tour.factAhead': 'Fact on the way · stop {a}/{b} next', 'tour.finishLine': 'Finish — back to the hotel', 'tour.stop': 'Stop {a}/{b}',
@@ -77,11 +77,11 @@ export default {
   'ph.advancedOpen': 'Settings ▾', 'ph.advancedClose': 'Settings ▴', 'ph.basic': 'Game', 'ph.tapHint': 'tap',
   'vig.weak': 'weak', 'vig.standard': 'standard', 'vig.strong': 'strong',
   // ---- loading and the title screen
-  'st.textures': 'Drawing textures…', 'st.city': 'Loading the city…', 'st.terrain': 'Terrain…', 'st.photos': 'Facade photos…', 'st.models': '3D landmarks…', 'st.build': 'Building {n} houses…', 'st.shaders': 'Compiling shaders…',
-  'st.ready': 'Ready', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
+  'st.textures': 'Laying the mosaic of the Explanada…', 'st.city': 'Planting the palm trees…', 'st.terrain': 'Raising the castle hill…', 'st.photos': 'Cleaning the windows…', 'st.models': 'Placing the landmarks…', 'st.build': 'Building {n} houses…', 'st.shaders': 'Switching on the headlamp…',
+  'st.ready': 'Let’s go!', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
   'title.sub': 'ALICANTE', 'title.tag': 'Tuk-tuk racing through the real streets of Alicante', 'title.crazy': 'WILD RIDE', 'title.crazySub': 'race · drift · nitro · tips',
   'title.tour': 'Real tour', 'title.tourSub': 'calm ride with tourists', 'title.free': 'Free ride', 'title.freeSub': 'ride about, pick people up',
-  'title.settings': 'Settings ⚙', 'title.help': 'Help', 'title.rotate': '↻ Turn the phone sideways to play', 'title.level': 'Level', 'title.best': 'Best',
+  'title.settings': 'Settings', 'title.help': 'Help', 'title.level': 'Level', 'title.best': 'Best',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · photos: Wikimedia Commons · 3D: Sketchfab · sounds: credits',
   'tip.1': '<b>Tip:</b> hit the gate dead-centre for +25 € and a combo.', 'tip.2': '<b>Tip:</b> the handbrake at speed makes the tuk-tuk slide. Long slides pay.',
   'tip.3': '<b>Tip:</b> nitro works from a standstill too, and it is the only way above 70 km/h.', 'tip.4': '<b>Tip:</b> passing a wall closely at speed without touching it pays.',
@@ -92,7 +92,7 @@ export default {
   'credit.count': 'The game counts how many times it was opened, started, finished and the booking button pressed, and how smoothly it ran. Only sums per day: no cookies and nothing about you.',
   'place.more': 'Read more ▸', 'place.close': 'Close ✕', 'place.questions': 'Guests ask', 'place.sources': 'Sources', 'place.photoBy': 'Photo: {a}, {l}', 'place.portraitBy': 'Portrait: {a}, {l}', 'place.noText': 'Description coming soon', 'credit.sounds': 'Sounds: ', 'credit.photo': 'Facade photo:', 'credit.scan': '3D scan:', 'credit.dash': '© OpenStreetMap contributors · terrain © IGN (CNIG)',
   // the room, the common mission, the settings panel (0.33.0)
-  'title.friends': 'Play with friends', 'title.resume': 'Go on from the same place', 'title.toPlace': 'Ride to: {v}',
+  'title.friends': 'Play with friends', 'title.townSub': 'all players together', 'title.friendsSub': 'invite them with a link', 'title.resume': 'Go on from the same place', 'title.toPlace': 'Ride to: {v}',
   'race.tab.solo': 'Solo',
   'race.tab.friends': 'Friends',
   'race.tab.champ': 'Championship',

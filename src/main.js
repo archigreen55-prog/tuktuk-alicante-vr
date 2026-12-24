@@ -83,6 +83,7 @@ import { Rivals, label } from './game/rivals.js';
 import { createFoot } from './game/foot.js';
 import { createRaceUi, fmtRace } from './ui/raceUi.js';
 import { createTitleScreen } from './ui/titleScreen.js';
+import { VIEW } from './ui/poster.js';
 import { createResume, reloadOnLostContext } from './game/resume.js';
 import { createFirstRun } from './ui/firstRun.js';
 import { createHelpLayer } from './ui/help.js';
@@ -140,6 +141,7 @@ const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResu
   get settingsDefs() { return G.settingsDefs ? G.settingsDefs() : []; }, get credit() { return G.credit ? G.credit() : ''; } };
 const title = createTitleScreen({ root: $('overlay'), isPhone: IS_PHONE, api: titleApi });
 const status = (text, frac) => { title.setProgress(frac, text); };
+const shown = () => new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 150); });   // the loading screen has drawn its last step: it goes on moving by itself while the page is busy
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); // antialias = MSAA 4x in XR too
@@ -303,7 +305,7 @@ if (modelMode && facadeSpec) {
 const placeCredits = () => { if (city.tour) for (const pl of Object.values(city.tour.places)) pl.credit = [creditLine(photos, pl.osm), modelCreditLine(models, pl.osm)].filter(Boolean).join(' · '); };
 placeCredits();   // the photo / scan credits of the landmark cards (in the language of the interface; redone on a language change)
 status(t('st.build', { n: city.buildings.length }), 0.36);
-await new Promise((r) => setTimeout(r, 0));
+await shown();
 const t0 = performance.now();
 // ?mask=0: ground drawn under the roads too (the 0.10.2 look), for A/B comparison
 if (realLook) await fetch(`data/house-looks.json?v=${VERSION}`).then((r) => r.json()).then((j) => applyLooks(city, j.houses)).catch((e) => console.warn(`house looks: ${e.message}`));   // before buildCity: the style decides the floors
@@ -440,7 +442,7 @@ console.log(`City built in ${buildMs.toFixed(0)} ms`, cityStats, `collision edge
 // compile the shaders now (loading screen), not in the first frame
 if (window.__boot) window.__boot.local = true;   // from here on the start waits for the phone only, not for the network (the watch in index.html)
 status(t('st.shaders'), 0.86);
-await new Promise((r) => setTimeout(r, 0));
+await shown();
 const tc0 = performance.now();
 renderer.compile(scene, camera);
 const compileMs = performance.now() - tc0;
@@ -930,7 +932,7 @@ async function shareRace() {
   try { await navigator.clipboard.writeText(`${text} ${url}`); return 'copied'; } catch { return url; }
 }
 const raceUi = createRaceUi({
-  garage, onStyle: () => { dressTuk(); if (live) live.hello(); }, look: (car) => { if (car == null) dressTuk(); else { tuk.setStyle({ ...garage.style, car }, garage.name, true); driver.setCostume(tuk.car === 'sleigh' ? 'santa' : null); } titleAngle = 0; }, onGarage: (on) => { title.setGarage(on); titleAngle = 0; },
+  garage, onStyle: () => { dressTuk(); if (live) live.hello(); }, look: (car) => { if (car == null) dressTuk(); else { tuk.setStyle({ ...garage.style, car }, garage.name, true); driver.setCostume(tuk.car === 'sleigh' ? 'santa' : null); } titleAngle = 0; }, onGarage: (on) => { title.setGarage(on); titleAngle = 0; if (title.isOpen) titleSpot(); },
   tracks: () => raceTracks.map((l) => [l.id, levelTitle(l, getLang())]), track: () => raceTrack, setTrack: (id) => { raceTrack = id; saveSetting('race.track', id); },
   help: cornerHelp, setHelp: (on) => saveSetting('race.help', on), onClass: () => updateBestLabel(),
   difficulty: () => raceLevel, setDifficulty: (id) => { raceLevel = id; saveSetting('race.level', id); },
@@ -946,7 +948,7 @@ const raceUi = createRaceUi({
 });
 G.openRaces = () => raceUi.openMenu(); G.openFriends = () => (live ? raceUi.lobby() : raceUi.openFriends()); G.openTown = () => openTown(); G.openGarage = () => raceUi.openGarage();
 document.addEventListener('visibilitychange', () => { if (live && !document.hidden) live.wake(); });
-raceUi.banner(title.menuEl, title.menuEl.firstChild);
+raceUi.banner(title.offerEl, null);
 const manualGas = () => loadSetting('arcade.manualGas', false) === true;
 // what the full-screen map and the trail need from a run, in the tour's shape
 function arcadeAsTour() {
@@ -1062,11 +1064,10 @@ const starsOf = (n) => '★'.repeat(n) + '☆'.repeat(5 - n);
 function bestText(b) { return b ? t('best.text', { stars: starsOf(b.stars), v: euro(b.tips), t: fmtClock(b.time) }) : ''; }
 function bestLine(b) { return b ? `${euro(b.tips)} · ${starsOf(b.stars)} · ${fmtClock(b.time)}` : ''; }   // the record without the word in front (the tour summary, the title screen)
 function updateBestLabel() { title.refresh(); }
-// the record line of the title screen: the Crazy Tuk record of the chosen level, else the tour's
+// the record of the chosen level for the button of the title; its name stands beside it
 function titleBest() {
-  const b = loadSetting(`arcade.best.${levelId}`, null), lv = levelById(levelId);
-  if (b) return `🏆 ${t('title.best')}: ${euroWhole(b.tips)} · ${starsOf(b.stars)} · ${fmtClock(b.time)} · ${lv ? levelTitle(lv, getLang()) : ''}`;
-  return t('best.noneShort');
+  const b = loadSetting(`arcade.best.${levelId}`, null);
+  return b ? `${t('title.best')}: ${euroWhole(b.tips)} · ${starsOf(b.stars)} · ${fmtClock(b.time)}` : '';
 }
 const fmtDist = (d) => (d < 1000 ? `${Math.round(d / 10) * 10} ${t('hud.m')}` : `${(d / 1000).toFixed(1)} ${t('hud.km')}`);
 // what the dashboard and the desktop HUD show for the tour (null in free ride)
@@ -1558,26 +1559,14 @@ function frame(now, xrFrame) {
       camera.lookAt(chaseLook);
     }
   }
-  if (title.isOpen && !inVR && title.state === 'menu') {
-    // the live background of the title (the mock-up docs/img/mock-title-landscape-en.png): the tuk-tuk stands on the Explanada, the camera
-    // behind and to its right looks up the palm avenue towards the sea, swaying slowly; the tuk-tuk sits in the left part of the frame,
-    // clear of the buttons
+  if (title.isOpen && !inVR) {
     if (camera.parent !== scene) scene.add(camera);   // the camera is free of the cab (the cockpit holder) while the title is up
-    titleAngle += frameDt;
-    const gy = groundY(x, z), th = tuk.group.rotation.y, fx = -Math.sin(th), fz = -Math.cos(th), rx = Math.cos(th), rz = -Math.sin(th);
+    titleAngle += frameDt; titleLive = true;
     if (raceUi.garageOpen) {   // the garage: slowly round the tuk-tuk, which stays in the part of the screen the panel leaves free
-      const a = th + 0.6 + titleAngle * 0.28, wide = innerWidth > innerHeight, sl = tuk.car === 'sleigh' ? 1 : 0, d = (wide ? 7.4 : 9) + sl * 2.6, ahead = sl * 0.7, cx = x - Math.sin(th) * ahead, cz = z - Math.cos(th) * ahead, px = cx + Math.sin(a) * d, pz = cz + Math.cos(a) * d, k = wide ? 2.1 + sl * 0.9 : 0;   // the reindeer need more room
-      camera.position.set(px, Math.max(gy + 2.7, groundY(px, pz) + 1), pz); camera.lookAt(cx + Math.cos(a) * k, gy + (wide ? 1.05 : -0.6), cz - Math.sin(a) * k);
-    } else {
-    const df = -8 + Math.sin(titleAngle * 0.37) * 0.6, dr = 2.6 + Math.sin(titleAngle * 0.5) * 1.0;
-    const cx = x + fx * df + rx * dr, cz = z + fz * df + rz * dr;
-    camera.position.set(cx, Math.max(gy + 3.2, groundY(cx, cz) + 1.4), cz);
-    camera.lookAt(x + fx * 12 + rx * 2.6, gy + 1.0, z + fz * 12 + rz * 2.6);
-    }
-    const fovT = verticalFov(IS_PHONE ? 78 : 68, camera.aspect);
-    if (Math.abs(camera.fov - fovT) > 0.05) { camera.fov = fovT; camera.updateProjectionMatrix(); }
-    if (!title.live) { title.setLive(true); title.live = true; }
-  } else if (title.live) { title.setLive(false); title.live = false; setCamMode(camMode); chaseInit = false; applyFov(); if (!IS_PHONE) { camera.fov = 72; camera.updateProjectionMatrix(); } }   // the PC cockpit's own field of view
+      const gy = groundY(x, z), th = tuk.group.rotation.y, a = th + 0.6 + titleAngle * 0.28, wide = innerWidth > innerHeight, sl = tuk.car === 'sleigh' ? 1 : 0, d = (wide ? 7.4 : 9) + sl * 2.6, ahead = sl * 0.7, cx = x - Math.sin(th) * ahead, cz = z - Math.cos(th) * ahead, px = cx + Math.sin(a) * d, pz = cz + Math.cos(a) * d, k = wide ? 2.1 + sl * 0.9 : 0;   // the reindeer need more room
+      camera.position.set(px, Math.max(gy + 2.7, groundY(px, pz) + 1), pz); camera.lookAt(cx + Math.cos(a) * k, gy + (wide ? 1.05 : -0.6), cz - Math.sin(a) * k); straightLens(verticalFov(IS_PHONE ? 78 : 68, innerWidth / innerHeight));
+    } else titleView();
+  } else if (titleLive) { titleLive = false; straightLens(camera.fov); setCamMode(camMode); chaseInit = false; applyFov(); if (!IS_PHONE) { camera.fov = 72; camera.updateProjectionMatrix(); } }   // the PC cockpit's own field of view
   camera.updateMatrixWorld(); pickView.update(frameDt, title.isOpen ? null : onRoad, onFoot ? foot : { x: tuk.group.position.x, z: tuk.group.position.z, vx: phys.vx, vz: phys.vz }, camera, title.isOpen || inVR || onFoot ? 0 : Math.abs(phys.forwardSpeed) * 3.6);
   stories.frame(frameDt, storyTime()); if (walks) walks.frame(paused ? 0 : frameDt, walkTime());
   if (run && arcadeFx) {
@@ -1608,6 +1597,7 @@ function frame(now, xrFrame) {
   gpu.begin();
   const renderStart = performance.now();
   for (let i = 0; i < stress; i++) { if (real) real.render(camera); else renderer.render(scene, camera); }
+  if (title.isOpen) title.drawn(performance.now());
   const renderMs = performance.now() - renderStart;   // CPU time to submit the frame (not the GPU time)
   gpu.end();
   perf.calls = renderer.info.render.calls;
@@ -1672,7 +1662,8 @@ if (real) setTimeout(async () => { for (const m of await real.later()) { const s
 // The old start card is gone: the title shows Crazy Tuk (with the level), Real tour (with the tour), Free ride, Settings, Help, EN | UA.
 // While it is open the game stands at the hotel behind it and the camera circles the tuk-tuk (the live background, frame()).
 const vrButton = VRButton.createButton(renderer);
-vrButton.id = 'vrbutton';
+vrButton.id = 'vrbutton'; vrButton.hidden = true;   // in the menu only where there is a headset: "VR not supported" is no use to a guest
+if (navigator.xr) navigator.xr.isSessionSupported('immersive-vr').then((ok) => { vrButton.hidden = !ok; }, () => { /* not allowed here */ });
 const levelName = (l) => (l.mine ? '✎ ' : '') + levelTitle(l, getLang());
 // the Crazy Tuk level: chosen on the title screen or in the phone's menu; in a run it starts the level at once
 function setLevel(id) {
@@ -1710,9 +1701,23 @@ if (!tourSpec || !graph) { if (gameMode !== 'free') gameMode = 'free'; }
 // the game behind the title: the tour's start (the tuk-tuk at the hotel, the tourists waiting) when there is one
 let titleBgMode = gameMode;   // the mode the player will get on the first "play" (?mode=, or the last one)
 if (tourSpec && graph) { gameMode = 'tour'; if (!startTour()) gameMode = 'free'; }
-let titleAngle = 0;
-const TITLE_SPOT = realLook ? { x: 235.6, z: 143.5, heading: 0.41 } : { x: 467.7, z: 190.6, heading: 2.04 };   // where the tuk-tuk stands behind the title: the Explanada (the first gate), facing along the avenue
-function titleSpot() { phys.teleport(TITLE_SPOT.x, TITLE_SPOT.z, TITLE_SPOT.heading); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; }
+let titleAngle = 0, titleLive = false;   // s since the title opened; whether it has the camera
+// Where the tuk-tuk stands: for the title on the mosaic of the Explanada, facing the sea end of it, where the loading screen has drawn the avenue (src/ui/poster.js); for the
+// garage in the Rambla, where the camera has room to go round it
+const TITLE_SPOT = { x: 452.33, z: 179.2, heading: -1.0976 }, GARAGE_SPOT = realLook ? { x: 235.6, z: 143.5, heading: 0.41 } : { x: 467.7, z: 190.6, heading: 2.04 };
+const LAMP = 1.3, LAMP_UP = { monster: 0.8, sleigh: null, blanco: null };   // m: from the middle of the tuk-tuk to its headlamp; the vehicles that have it higher, or none in the middle
+function titleSpot() { const S = raceUi.garageOpen ? GARAGE_SPOT : TITLE_SPOT; phys.teleport(S.x, S.z, S.heading); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; }
+// The camera stands before the tuk-tuk and keeps its headlamp at the point of the screen where the logo had it (title.stand()): not by turning, which would move the avenue,
+// but by shifting the lens. After the first look it sways slowly round the lamp.
+function titleView() {
+  const S = title.stand(), s = title.lit ? titleAngle : 0, go = Math.min(1, s / 9), ease = go * go * (3 - 2 * go), a = TITLE_SPOT.heading + Math.PI + ease * 0.15 * Math.sin(s * 0.21), D = VIEW.d * (1 - ease * 0.07 * (1 - Math.cos(s * 0.13))), eye = VIEW.eye + ease * 0.18 * (1 - Math.cos(s * 0.17));
+  const lx = TITLE_SPOT.x - Math.sin(TITLE_SPOT.heading) * LAMP, lz = TITLE_SPOT.z - Math.cos(TITLE_SPOT.heading) * LAMP, gy = groundY(TITLE_SPOT.x, TITLE_SPOT.z);
+  camera.position.set(lx + Math.sin(a) * D, gy + eye, lz + Math.cos(a) * D); camera.rotation.set(0, a, 0);
+  const f = S.m * VIEW.d, up = S.y - (eye - VIEW.lamp) * f / D, w = 2 * Math.max(S.x, S.w - S.x), h = 2 * Math.max(up, S.h - up);   // px: the focal length, the height of the horizon, the picture of which the screen is a part
+  camera.fov = 2 * Math.atan(h / 2 / f) * 180 / Math.PI; camera.setViewOffset(w, h, w / 2 - S.x, h / 2 - up, S.w, S.h);
+  title.lamp = tuk.car in LAMP_UP ? LAMP_UP[tuk.car] : 0;
+}
+function straightLens(fov) { if (camera.view && camera.view.enabled) camera.clearViewOffset(); else if (Math.abs(camera.fov - fov) < 0.05) return; camera.aspect = innerWidth / innerHeight; camera.fov = fov; camera.updateProjectionMatrix(); }
 // an interrupted free ride (src/game/resume.js): the title offers to go on from the same place
 const resume = createResume({ riding: () => gameMode === 'free' && !mission && !run && !tour && !title.isOpen && !benchOn && !inVR, state: () => ({ x: phys.x, z: phys.z, h: phys.heading, euro: freeEuro }) });
 reloadOnLostContext(renderer.domElement, resume.keep);
@@ -1774,6 +1779,7 @@ Object.assign(G, {
 // one line over the game; the long list opens with a click
 function placeAttr() { $('attr').innerHTML = `<details><summary>© OpenStreetMap contributors · © IGN · <u>${t('title.creditsLink')}</u></summary>${fullCredit()}</details>`; }
 title.onOpen = () => { titleAngle = 0; titleSpot(); arcadeSound.musicPlayer.set('menu'); if (rotateGuard) rotateGuard.quiet = true; $('attr').style.display = 'none'; };
+title.onLit = () => { titleAngle = 0; driver.cheer(); };
 title.onClose = () => { chaseInit = false; cab.snap = true; if (rotateGuard) rotateGuard.quiet = false; $('attr').style.display = ''; };
 $('attr').style.display = 'none';
 if (rotateGuard) rotateGuard.quiet = true;
