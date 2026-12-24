@@ -358,7 +358,7 @@ export function createLevelEditor(opts) {
       let copied = false; try { await navigator.clipboard.writeText(code); copied = true; } catch { try { out.select(); copied = document.execCommand('copy'); } catch { /* the field is there to copy by hand */ } }
       const note = bad.level.length || bad.items.size ? ' (у рівні є зауваження: я їх виправлю, або виправ сам)' : '';
       toast(copied ? `Код скопійовано${note}` : 'Скопіюй код із поля нижче', true);
-      if (navigator.share) { try { await navigator.share({ title: `Рівень Crazy Tuk: ${levelTitle(lv)}`, text: code }); } catch { /* cancelled */ } }
+      if (navigator.share) { try { await navigator.share({ title: `Рівень гри: ${levelTitle(lv)}`, text: code }); } catch { /* cancelled */ } }
     });
     fileBtn.addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(cleanLevel(doc.level), null, 1)], { type: 'application/json' }), a = document.createElement('a');

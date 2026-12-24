@@ -1,10 +1,10 @@
-// One address for the game everywhere (docs/address.md): the previews for messengers, the links to friends, the server; and the printed cards on the game's own address (functions/q/[card].js).
+// One address and one name for the game everywhere (docs/address.md): the previews for messengers, the links to friends, the server; and the printed cards on the game's own address (functions/q/[card].js).
 //   node tools/test-address.mjs
 import { existsSync, readFileSync } from 'node:fs';
-import { SITE, shareUrl } from '../src/config.js';
+import { GAME, SITE, fullName, shareUrl } from '../src/config.js';
 import { CARDS, SERVER } from '../server/links.js';
 import { onRequest } from '../functions/q/[card].js';
-import { meta, siteOf } from './lib/site.mjs';
+import { meta, named, siteOf } from './lib/site.mjs';
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
 const { base } = siteOf(), text = (f) => readFileSync(f, 'utf8');
 
@@ -16,6 +16,13 @@ check(page.canonical === `${base}/` && page['og:image'] === picture && page['twi
 check(second['og:url'] === `${base}/landing/` && second['og:image'] === picture && second['twitter:image'] === picture, 'landing/index.html: the same address');
 check(text('README.md').includes(`**Play:** ${base}/\n`), 'README.md: the same address');
 check(existsSync('assets/og-image.jpg'), 'the picture of the preview exists');
+
+// the name
+const lost = named(GAME).filter(([file, t]) => text(file).split(t).length !== 2);
+check(!lost.length, `every page is called ${fullName()} (tools/set-name.mjs)`, lost.map((x) => x.join(': ')).join(' | '));
+const shown = ['index.html', 'landing/index.html', 'manifest.webmanifest', 'sw.js', '404.html', 'stats.html', 'src/ui/help.js', ...['uk', 'en', 'es', 'de'].map((l) => `src/i18n/${l}.js`)];
+const old = shown.filter((f) => /C(razy|RAZY)(\s|-|<[^>]+>)*T(uk|UK)/.test(text(f).split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n')));   // crazy-tuk in small letters: names of the cache and the server
+check(!old.length, 'the first name of the game, Crazy Tuk, is shown nowhere', old.join(' '));
 
 // the links to friends
 const at = (s) => new URL(s), NEW = 'https://name.pages.dev';

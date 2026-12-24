@@ -17,7 +17,7 @@ export default {
   'ev.hit': 'Rums!', 'ev.hitBurn': 'Rums! −{v}', 'ev.offRoadOn': 'Neben der Straße!', 'ev.offRoadOff': 'Wieder auf der Straße', 'ev.nearMiss': 'Knapp vorbei! +{v}',
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Zurück auf die Straße −3 s', 'ev.smashed': 'Umgefahren{x}! +{v}',
   // ---- messages
-  'msg.tourUnavailable': 'Tour nicht verfügbar', 'msg.levelNotFound': 'Crazy Tuk: Level nicht gefunden',
+  'msg.tourUnavailable': 'Tour nicht verfügbar', 'msg.levelNotFound': 'Level nicht gefunden',
   'msg.againRun': 'Noch einmal drücken: Fahrt neu starten', 'msg.againTour': 'Noch einmal drücken: Tour starten', 'msg.backOnRoad': 'Wieder auf der Straße',
   'msg.trial': 'Testfahrt. Zurück zum Editor: Menü ≡ → „Level-Editor“ (PC: Taste E)', 'msg.tilt': 'Neigung der Kabine: {v}', 'msg.stress': 'Last ×{n}', 'msg.stressOff': 'Last aus',
   'msg.hz': 'Bildrate 72 Hz (vorher {v} FPS)', 'msg.vignette': 'Vignette: {v}', 'msg.recentered': 'Sitz neu zentriert', 'msg.steerHands': 'Lenken: Hände (beide Griffe halten)', 'msg.steerStick': 'Lenken: Stick',
@@ -25,7 +25,7 @@ export default {
   'vr.hintHands': 'Zum Lenken beide Griffe halten, rechten Griff für Gas drehen', 'vr.hintStick': 'Gas: rechter Trigger, Bremse: linker Trigger',
   'vr.center': 'Komm zurück in die Mitte', 'vr.hands': 'Hände an die Seiten', 'vr.grab': 'Lenker greifen (Grip)',
   // ---- records
-  'best.text': 'Rekord: {stars} · {v} · {t}', 'best.arcade': 'Crazy-Tuk-Rekord: {v} · {stars} · {t}', 'best.none': 'Crazy Tuk: noch kein Rekord', 'best.noneShort': 'Noch kein Rekord. Sei die Nummer eins!',
+  'best.text': 'Rekord: {stars} · {v} · {t}', 'best.arcade': 'Rekord der wilden Fahrt: {v} · {stars} · {t}', 'best.none': 'Wilde Fahrt: noch kein Rekord', 'best.noneShort': 'Noch kein Rekord. Sei die Nummer eins!',
   // ---- the real tour panel
   'tour.boardingLine': 'Einsteigen · {v}', 'tour.waiting': 'Wartende Gäste: {v}', 'tour.seating': 'Die Gäste steigen ein…', 'tour.approach': 'Langsam heranfahren und in der gelben Zone halten',
   'tour.leaving': 'Die Gäste steigen aus…', 'tour.factAhead': 'Unterwegs erzählt · als Nächstes Halt {a}/{b}', 'tour.finishLine': 'Ziel: zurück zum Hotel', 'tour.stop': 'Halt {a}/{b}',
@@ -49,7 +49,7 @@ export default {
   // ---- the buttons on the phone
   'tc.brake': 'BREMSE', 'tc.reverse': 'ZURÜCK', 'tc.gas': 'GAS', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
   // ---- settings
-  'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Crazy-Tuk-Level',
+  'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Level der wilden Fahrt',
   'set.autoGas': 'Das Tuk-Tuk gibt selbst Gas', 'set.sound': 'Ton', 'set.music': 'Musik', 'set.fov': 'Blickfeld', 'set.res': 'Bildqualität', 'set.resStd': 'normal', 'set.resHigh': 'hoch', 'set.resEco': 'sparsam',
   'set.time': 'Tageszeit (das Spiel startet neu)', 'set.timeEvening': 'Sonnenuntergang', 'set.timeNavidad': 'Weihnachtsabend', 'set.timeNoche': 'Weihnachten bei Nacht', 'set.timeDay': 'Tag',
   'set.vibration': 'Vibration', 'set.lookReturn': 'Der Blick geht von selbst nach vorn zurück', 'set.language': 'Sprache',
@@ -57,7 +57,7 @@ export default {
   'ph.newTour': 'Neue Tour', 'ph.freeRide': 'Freie Fahrt', 'ph.more': '↓ mehr Einstellungen', 'ph.install': 'Als App installieren', 'ph.fsNo': 'Hier geht kein Vollbild. Öffne das Spiel in Chrome.',
   'ph.fsBlocked': 'Vollbild ist hier nicht möglich: {why}. Öffne das Spiel direkt in Chrome (⋮ → „In Chrome öffnen“) oder lege es auf den Startbildschirm (⋮ → „Zum Startbildschirm hinzufügen“ / „App installieren“).',
   'ph.pause': 'Pause', 'ph.resume': 'Weiter ▶', 'ph.map': 'Große Karte', 'ph.resetRoad': 'Zurück auf die Straße', 'ph.resetSureTour': 'Sicher? In der Tour −10 Stimmung', 'ph.resetSure': 'Sicher? Noch einmal tippen',
-  'ph.recenter': 'Blick zentrieren', 'ph.restartTour': 'Tour neu starten', 'ph.restartRun': 'Fahrt neu starten', 'ph.crazy': 'Crazy Tuk', 'ph.editor': 'Level-Editor', 'ph.sounds': 'Klänge', 'ph.diag': 'Diagnose und Bericht',
+  'ph.recenter': 'Blick zentrieren', 'ph.restartTour': 'Tour neu starten', 'ph.restartRun': 'Fahrt neu starten', 'ph.crazy': 'Wilde Fahrt', 'ph.editor': 'Level-Editor', 'ph.sounds': 'Klänge', 'ph.diag': 'Diagnose und Bericht',
   'ph.fullscreen': 'Vollbild ⛶', 'ph.camera': 'Kamera', 'ph.cabTilt': 'Neigung der Kabine', 'ph.minimap': 'Minikarte', 'ph.yes': 'ja', 'ph.no': 'nein', 'ph.version': 'Version {v}',
   'ph.camCockpit': 'Kamera: Kabine', 'ph.camChase': 'Kamera: von hinten', 'ph.home': 'Hauptmenü', 'ph.help': 'So fährst du', 'ph.advanced': 'Erweitert',
   'cam.cockpit': 'Kabine', 'cam.chase': 'von hinten', 'tilt.full': 'voll', 'tilt.half': 'halb', 'tilt.off': 'aus', 'set.tour': 'Route der Tour', 'title.creditsTitle': 'Quellen und Dank', 'title.creditsLink': 'Quellen',
@@ -71,7 +71,7 @@ export default {
   // ---- loading
   'st.textures': 'Texturen werden gezeichnet…', 'st.city': 'Die Stadt wird geladen…', 'st.terrain': 'Gelände…', 'st.photos': 'Fotos der Fassaden…', 'st.models': 'Sehenswürdigkeiten in 3D…', 'st.build': '{n} Häuser werden gebaut…', 'st.shaders': 'Licht und Farben…', 'st.ready': 'Fertig',
   // ---- the title screen
-  'btn.play': 'Spielen', 'btn.playKb': 'Spielen (Tastatur)', 'title.sub': 'ALICANTE', 'title.tag': 'Tuk-Tuk-Rennen durch die echten Straßen von Alicante', 'title.crazy': 'CRAZY TUK', 'title.crazySub': 'Rennen · Drift · Nitro · Trinkgeld',
+  'btn.play': 'Spielen', 'btn.playKb': 'Spielen (Tastatur)', 'title.sub': 'ALICANTE', 'title.tag': 'Tuk-Tuk-Rennen durch die echten Straßen von Alicante', 'title.crazy': 'WILDE FAHRT', 'title.crazySub': 'Rennen · Drift · Nitro · Trinkgeld',
   'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.settings': 'Einstellungen ⚙', 'title.help': 'Hilfe', 'title.rotate': '↻ Dreh das Handy quer und spiel los', 'title.level': 'Level', 'title.best': 'Rekord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · Fotos: Wikimedia Commons · 3D: Sketchfab · Klänge: Quellen',
   'tip.1': '<b>Tipp:</b> Triff das Tor genau in der Mitte: +25 € und eine Kombo.', 'tip.2': '<b>Tipp:</b> Mit der Handbremse kommt das Tuk-Tuk bei Tempo ins Rutschen. Lange Drifts bringen Geld.', 'tip.3': '<b>Tipp:</b> Nitro wirkt auch aus dem Stand, und nur damit fährst du über 70 km/h.',

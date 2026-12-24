@@ -559,7 +559,7 @@ function startArcade() {
   const level = raceCfg ? raceCfg.level : trialLevel || levelById(levelId);
   if (!level) { flash(t('msg.levelNotFound'), 5, '#ff7a5c'); return false; }
   try { run = new Arcade(level, { places: city.tour.places, spec: localizedSpec(), graph, drive: level.type === 'stay-on-road' ? getDrive() : null }, { facts: factsOf(getLang()), useRoute: false }); run.trial = !!trialLevel && !raceCfg; if (!raceCfg) run.estimatePar(); } catch (e) {
-    run = null; flash(`Crazy Tuk: ${e.message}`, 6, '#ff7a5c'); console.warn(e); return false;
+    run = null; flash(`${t('ph.crazy')}: ${e.message}`, 6, '#ff7a5c'); console.warn(e); return false;
   }
   tour = null; tourists.dispose();
   runCls = raceCfg ? raceCfg.cls : garage.cls; phys.T = offroad(tuned(ARCADE, garage.ups, runCls), garage.style.car);
@@ -1810,7 +1810,7 @@ const reportCtx = {
     version: VERSION,
     info: {
       'інтерфейс': `${UI}${IS_PHONE ? ' (телефон)' : ''}; ?bench ${benchOn ? benchPasses + ' пр.' : 'ні'}`,
-      'режим / камера': `${gameMode}${run ? ' (Crazy Tuk, ' + run.state + ')' : ''} / ${camMode}; нахил кабіни: ${tilt.label}`,
+      'режим / камера': `${gameMode}${run ? ' (шалена їзда, ' + run.state + ')' : ''} / ${camMode}; нахил кабіни: ${tilt.label}`,
       'місто': `${city.buildings.length} будинків, ${city.roads.length} вулиць; terrain=${terrainMode ? 'так' : 'ні'} tex=${texMode} photo=${photoMode} model=${modelMode}`,
       'завантаження': `усього ${(loadedAt / 1000).toFixed(1)} с від відкриття; місто ${buildMs.toFixed(0)} мс, шейдери ${compileMs.toFixed(0)} мс${tiles ? `, плитки ${tiles.ms.toFixed(0)} мс (${(tiles.bytes / 1048576).toFixed(1)} МБ)` : ''}`,
       'побудова міста': JSON.stringify(cityStats).slice(0, 400),

@@ -17,7 +17,7 @@ export default {
   'ev.hit': 'Hit!', 'ev.hitBurn': 'Hit! −{v}', 'ev.offRoadOn': 'Off the road!', 'ev.offRoadOff': 'Back on the road', 'ev.nearMiss': 'Near miss! +{v}',
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Back onto the road −3 s', 'ev.smashed': 'Smashed{x}! +{v}',
   // ---- messages
-  'msg.tourUnavailable': 'Tour unavailable', 'msg.levelNotFound': 'Crazy Tuk: level not found',
+  'msg.tourUnavailable': 'Tour unavailable', 'msg.levelNotFound': 'Level not found',
   'msg.againRun': 'Press again to restart the run', 'msg.againTour': 'Press again to start the tour', 'msg.backOnRoad': 'Back on the road',
   'msg.trial': 'Test drive. Back to the editor: menu ≡ → “Level editor” (PC: key E)', 'msg.tilt': 'Cab tilt: {v}', 'msg.stress': 'Load ×{n}', 'msg.stressOff': 'Load off',
   'msg.hz': 'Refresh 72 Hz (was {v} FPS)', 'msg.vignette': 'Vignette: {v}', 'msg.recentered': 'Seat re-centred', 'msg.steerHands': 'Steering: hands (hold both grips)', 'msg.steerStick': 'Steering: stick',
@@ -25,7 +25,7 @@ export default {
   'vr.hintHands': 'Hold both grips to steer, twist the right grip for gas', 'vr.hintStick': 'Gas: right trigger, brake: left trigger',
   'vr.center': 'Come back to the centre', 'vr.hands': 'Keep your hands to the sides', 'vr.grab': 'Grab the bar (grip)',
   // ---- records
-  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Crazy Tuk record: {v} · {stars} · {t}', 'best.none': 'Crazy Tuk: no record yet', 'best.noneShort': 'No record yet. Be the first!',
+  'best.text': 'Best: {stars} · {v} · {t}', 'best.arcade': 'Wild ride record: {v} · {stars} · {t}', 'best.none': 'Wild ride: no record yet', 'best.noneShort': 'No record yet. Be the first!',
   // ---- the real tour panel
   'tour.boardingLine': 'Pick-up · {v}', 'tour.waiting': 'Tourists waiting: {v}', 'tour.seating': 'Tourists getting in…', 'tour.approach': 'Approach slowly and stop in the yellow zone',
   'tour.leaving': 'Tourists getting off…', 'tour.factAhead': 'Fact on the way · stop {a}/{b} next', 'tour.finishLine': 'Finish — back to the hotel', 'tour.stop': 'Stop {a}/{b}',
@@ -49,7 +49,7 @@ export default {
   'tc.brake': 'BRAKE', 'tc.reverse': 'BACK', 'tc.gas': 'GAS', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
   // ---- phone interface: settings
     'set.steer': 'Steering', 'set.steerButtons': 'buttons', 'set.steerSlider': 'slider', 'set.gas': 'Gas pedal', 'set.gasAnalog': 'smooth', 'set.gasFull': 'full',
-  'set.level': 'Crazy Tuk level', 'set.autoGas': 'The tuk-tuk holds the gas itself', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Field of view',
+  'set.level': 'Wild ride level', 'set.autoGas': 'The tuk-tuk holds the gas itself', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Field of view',
   'set.res': 'Quality', 'set.resStd': 'normal', 'set.resHigh': 'high', 'set.resEco': 'economy',
   'set.time': 'Time of day (the game restarts)', 'set.timeEvening': 'Sunset', 'set.timeNavidad': 'Christmas evening', 'set.timeNoche': 'Christmas at night', 'set.timeDay': 'Day', 
   'set.vibration': 'Vibration', 'set.lookReturn': 'The view returns forward by itself', 'set.language': 'Language',
@@ -58,7 +58,7 @@ export default {
   'ph.fsNo': 'No full screen here. Open the game in Chrome.',
   'ph.fsBlocked': 'Full screen is not available here: {why}. Open the game in Chrome itself (⋮ → “Open in Chrome”) or add it to the home screen (⋮ → “Add to Home screen” / “Install app”).',
   'ph.pause': 'Pause', 'ph.resume': 'Resume ▶', 'ph.map': 'Full-screen map', 'ph.resetRoad': 'Back onto the road', 'ph.resetSureTour': 'Sure? In the tour −10 mood', 'ph.resetSure': 'Sure? Tap again',
-  'ph.recenter': 'Re-centre the view', 'ph.restartTour': 'Restart the tour', 'ph.restartRun': 'Restart the run', 'ph.crazy': 'Crazy Tuk', 'ph.editor': 'Level editor', 'ph.sounds': 'Sounds',
+  'ph.recenter': 'Re-centre the view', 'ph.restartTour': 'Restart the tour', 'ph.restartRun': 'Restart the run', 'ph.crazy': 'Wild ride', 'ph.editor': 'Level editor', 'ph.sounds': 'Sounds',
   'ph.diag': 'Diagnostics and report', 'ph.fullscreen': 'Full screen ⛶', 'ph.camera': 'Camera', 'ph.cabTilt': 'Cab tilt', 'ph.minimap': 'Minimap', 'ph.yes': 'yes', 'ph.no': 'no',
   'ph.version': 'version {v}', 'ph.camCockpit': 'Camera: cockpit', 'ph.camChase': 'Camera: behind', 'ph.home': 'Main menu', 'ph.help': 'How to drive', 'ph.advanced': 'Advanced',
   'cam.cockpit': 'cockpit', 'cam.chase': 'behind', 'tilt.full': 'full', 'tilt.half': 'half', 'tilt.off': 'off',
@@ -77,7 +77,7 @@ export default {
   // ---- loading and the title screen
   'st.textures': 'Drawing textures…', 'st.city': 'Loading the city…', 'st.terrain': 'Terrain…', 'st.photos': 'Facade photos…', 'st.models': '3D landmarks…', 'st.build': 'Building {n} houses…', 'st.shaders': 'Compiling shaders…',
   'st.ready': 'Ready', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
-  'title.sub': 'ALICANTE', 'title.tag': 'Tuk-tuk racing through the real streets of Alicante', 'title.crazy': 'CRAZY TUK', 'title.crazySub': 'race · drift · nitro · tips',
+  'title.sub': 'ALICANTE', 'title.tag': 'Tuk-tuk racing through the real streets of Alicante', 'title.crazy': 'WILD RIDE', 'title.crazySub': 'race · drift · nitro · tips',
   'title.tour': 'Real tour', 'title.tourSub': 'calm ride with tourists', 'title.free': 'Free ride', 'title.freeSub': 'ride about, pick people up',
   'title.settings': 'Settings ⚙', 'title.help': 'Help', 'title.rotate': '↻ Turn the phone sideways to play', 'title.level': 'Level', 'title.best': 'Best',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · photos: Wikimedia Commons · 3D: Sketchfab · sounds: credits',

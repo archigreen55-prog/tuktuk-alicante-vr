@@ -4,6 +4,7 @@
 //   node tools/set-site.mjs https://name.pages.dev       writes a new one; it must already open this game (--force: do not ask it)
 // Then: node tools/bump-version.mjs, node tools/check-all.mjs.
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fullName } from '../src/config.js';
 import { siteOf } from './lib/site.mjs';
 
 const now = siteOf(), [arg] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
@@ -12,7 +13,7 @@ const url = new URL(arg), next = url.origin;
 if (url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash) throw new Error(`an https address without a path is needed, not ${arg}`);
 if (!process.argv.includes('--force')) {
   const v = await fetch(`${next}/version.json`, { cache: 'no-store' }).then((r) => r.json()).catch(() => null), title = await fetch(`${next}/`).then((r) => r.text()).catch(() => '');
-  if (!v || !v.version || !title.includes('<title>Crazy Tuk: Alicante</title>')) throw new Error(`${next} does not open this game`);
+  if (!v || !v.version || !title.includes(`<title>${fullName()}</title>`)) throw new Error(`${next} does not open this game`);
   console.log(`${next} opens version ${v.version}`);
 }
 const put = (file, from, to) => { const s = readFileSync(file, 'utf8'); if (!s.includes(from)) throw new Error(`${file}: ${from} not found`); writeFileSync(file, s.replaceAll(from, to)); console.log(file); };

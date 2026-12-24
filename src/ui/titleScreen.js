@@ -1,6 +1,6 @@
 // The title screen and the loading screen (0.19.0, docs/plan-title-screen.md sections 1–2; the layout follows the mock-ups
 // docs/img/mock-title-landscape-en.png and mock-title-portrait-uk.png). One layer (#overlay) in two states: 'loading' (logo, progress bar,
-// a rotating tip) and 'menu' (the big Crazy Tuk button with the level line under it, Real tour and Free ride at its side, the record
+// a rotating tip) and 'menu' (the big button of the arcade ride with the level line under it, Real tour and Free ride at its side, the record
 // pill, EN | UA, Settings, Help). The background: a static picture (assets/title-bg.webp) until the city is built, then the live 3D city
 // behind a translucent shade (main.js places the camera while the screen is open). The rules and the first picture of the loading state are in index.html:
 // it stands before this file has arrived, and this module goes on from the share it has reached (window.__boot). Portrait on a phone: one column, the big button full
@@ -12,6 +12,7 @@ import { t, getLang, setLang, LANGS } from '../i18n.js';
 import { fillSettingsPanel } from './settingsPanel.js';
 import { fillHelpTables } from './help.js';
 import { bookPill } from './bookButton.js';
+import { GAME } from '../config.js';
 
 const CSS = /* css */ `
 #overlay.ts.live { background: transparent; } #overlay.ts.live .ts-bg { opacity: 0; }
@@ -53,13 +54,13 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-help { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
 #overlay.ts .ts-help h3 { margin: 8px 0 2px; font-size: 15px; color: #cfe3f5; }
 #overlay.ts .ts-help table { border-collapse: collapse; font-size: 12.5px; width: 100%; }
-#overlay.ts .ts-help td { padding: 2px 8px 2px 0; vertical-align: top; } #overlay.ts .ts-help td:first-child { color: #ffd166; white-space: nowrap; font-weight: 600; }
+#overlay.ts .ts-help td { padding: 2px 8px 2px 0; vertical-align: top; } #overlay.ts .ts-help td:first-child { width: 116px; color: #ffd166; font-weight: 600; }
 #overlay.ts .ts-creditsFull { font-size: 13px; line-height: 1.5; color: #cfe3f5; } #overlay.ts .ts-creditsFull a { color: #ffd166; }
 #overlay.ts.garage .ts-mid, #overlay.ts.garage .ts-top, #overlay.ts.garage .ts-bottom, #overlay.ts.garage .ts-shade { display: none; }
 @media (orientation: landscape) and (max-width: 700px) { #overlay.ts .ts-side { width: 138px; } #overlay.ts .ts-big { width: 200px; } }
 /* a phone on its side: the logo on one line, everything above the bottom bar */
 @media (orientation: landscape) and (max-height: 480px) {
-  #overlay.ts .ts-menu { gap: 5px; } #overlay.ts .ts-side { gap: 8px; } #overlay.ts .ts-big { min-height: 88px; padding: 6px 14px; } #overlay.ts .ts-under { flex-wrap: nowrap; margin-top: 2px; } #overlay.ts .ts-under > * { white-space: nowrap; }
+  #overlay.ts .ts-menu { gap: 5px; } #overlay.ts .ts-side { gap: 8px; } #overlay.ts .ts-big { min-height: 88px; padding: 6px 14px; } #overlay.ts .ts-menu, #overlay.ts .ts-under { max-width: 100%; } #overlay.ts .ts-under { flex-wrap: nowrap; margin-top: 2px; } #overlay.ts .ts-under > * { flex: none; white-space: nowrap; } #overlay.ts .ts-under .ts-best { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   #overlay.ts .ts-bottom { align-items: center; padding: 0 14px 2px; } #overlay.ts .ts-credits { white-space: nowrap; }
 }
 @media (orientation: landscape) and (max-height: 350px) {
@@ -162,7 +163,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   const garageLine = () => { garSub.textContent = t('title.garageSub', { v: `${api.wallet ? api.wallet() : 0} €` }); };
   function refreshBest() { goOn.style.display = api.canResume && api.canResume() ? '' : 'none'; best.textContent = api.best ? api.best() : ''; garageLine(); }
   function relabel() {
-    name.textContent = t('title.crazy'); sub.textContent = t('title.sub'); tag.textContent = t('title.tag');
+    name.textContent = GAME.name.toUpperCase(); sub.textContent = GAME.city && t('title.sub'); tag.textContent = t('title.tag');
     bigTxt.textContent = '🛺 ' + t('title.crazy'); bigSub.textContent = t('title.crazySub');
     tourTxt.textContent = '🏛 ' + t('title.tour'); tourSub.textContent = t('title.tourSub');
     raceTxt.textContent = '🏁 ' + t('title.race'); raceSub.textContent = t('title.raceSub'); garTxt.textContent = '🔧 ' + t('title.garage'); garageLine();

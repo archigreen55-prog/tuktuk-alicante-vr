@@ -131,7 +131,7 @@ export function createArcadeHud({ onAgain, onTour, showSpeed }) {
     summary(r, { gates, best, isRecord, tourTitle }) {
       sum.innerHTML = '';
       const c = el('div', 'card', null, sum);
-      const h = el('h2', null, r.state === 'timeout' ? t('sum.timeout') : t('sum.finish'), c); el('small', null, `Crazy Tuk · ${tourTitle}`, h);
+      const h = el('h2', null, r.state === 'timeout' ? t('sum.timeout') : t('sum.finish'), c); el('small', null, `${t('ph.crazy')} · ${tourTitle}`, h);
       el('div', 'big', euro(r.tips), c);
       el('div', 'stars', '★'.repeat(r.stars) + '☆'.repeat(5 - r.stars), c);
       if (isRecord) el('div', 'rec', t('sum.record'), c);
