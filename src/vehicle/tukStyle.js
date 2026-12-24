@@ -3,7 +3,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { STYLE, cleanStyle } from './style.js';
-import { BLANCO } from './blanco.js';
 
 const UA = [0x0057b7, 0xffd700], BULBS = [0xff4040, 0xffd23c, 0x44e05a, 0x4aa8ff, 0xff5fd0];
 let glowTex = null;
@@ -18,8 +17,8 @@ function glowTexture() {
 export class TukStyle {
   // geo: the merged body (aSlot says which paint a vertex takes); ext: m the body is longer than the short one; shine: shineMaterial()
   constructor(group, geo, ext, shine) { this.group = group; this.ext = ext; this.shine = shine; this.key = ''; this.extras = []; this.setBody(geo, 'tuk', 0); }
-  // another body (tuktuk.js setCar): painted again by the next set()
-  setBody(geo, car, lift) { this.geo = geo; this.car = car; this.lift = lift; this.key = ''; }
+  // another body (tuktuk.js setCar): painted again by the next set(). model: the one a vehicle of fleet.js is built on
+  setBody(geo, car, lift, model = null) { this.geo = geo; this.car = car; this.lift = lift; this.model = model; this.key = ''; }
 
   // locked: seen in the garage before it is bought: all paint is grey
   set(style, name = '', locked = false) {
@@ -36,8 +35,8 @@ export class TukStyle {
   copyPaint(geo) { const a = geo.attributes.color, slot = geo.attributes.aSlot.array; for (let v = 0; v < a.count; v++) { const q = this.col[slot[v]]; if (q) a.setXYZ(v, q.r, q.g, q.b); } a.needsUpdate = true; }
 
   build(s, hex, name) {
-    const fixed = this.car === 'limo' || this.car === 'blanco';   // drawn after photos: no livery, nothing on the roof
-    const paint = [], glow = [], rear = this.car === 'blanco' ? BLANCO.tail : 1.48 + this.ext, midZ = 0.65 + this.ext / 2, len = 1.55 + this.ext, roofZ = 0.22 + this.ext / 2, roofLen = 2.7 + this.ext;
+    const M = this.model, fixed = this.car === 'limo' || !!M;   // drawn after photos: no livery, nothing on the roof
+    const paint = [], glow = [], rear = M ? M.tail : 1.48 + this.ext, midZ = 0.65 + this.ext / 2, len = 1.55 + this.ext, roofZ = 0.22 + this.ext / 2, roofLen = 2.7 + this.ext;
     const add = (list, geo, color, x, y, z, rx = 0, ry = 0, rz = 0) => {
       const g = geo.index ? geo.toNonIndexed() : geo; g.deleteAttribute('uv'); g.rotateX(rx); g.rotateY(ry); g.rotateZ(rz); g.translate(x, y, z);
       const c = new THREE.Color(color), a = new Float32Array(g.attributes.position.count * 3); for (let i = 0; i < a.length; i += 3) { a[i] = c.r; a[i + 1] = c.g; a[i + 2] = c.b; }
@@ -73,7 +72,7 @@ export class TukStyle {
       m.rotation.x = -Math.PI / 2; m.position.set(0, 0.09 - this.lift, 0.6); m.renderOrder = 2;
     }
     if (glow.length) mesh(mergeGeometries(glow), new THREE.MeshBasicMaterial({ vertexColors: true }), 'glow');
-    if (this.car === 'blanco') name = name || 'ALICANTE';   // it has a place for a plate: never a real number
+    if (M) name = name || 'ALICANTE';   // it has a place for a plate: never a real number
     if (name) {   // the plate at the back: the chase camera always sees it
       const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
       const limo = this.car === 'limo'; g.fillStyle = limo ? '#1747a6' : '#fff'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1747a6'; g.fillRect(0, 0, 26, 64); g.strokeStyle = '#15181c'; g.lineWidth = 5; g.strokeRect(2, 2, 252, 60);
@@ -81,7 +80,7 @@ export class TukStyle {
       g.fillStyle = limo ? '#fff' : '#15181c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 141, 35);
       const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
       const m = mesh(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map }), 'plate'); m.userData.own = true; m.position.set(0, 0.96, rear + 0.034); if (limo) { m.position.set(-0.12, 0.405, rear + 0.068); m.scale.setScalar(0.72); }   // the blue plate of a taxi, low on the bumper
-      if (this.car === 'blanco') { m.position.set(0, 0.632, rear + 0.012); m.scale.set(0.73, 0.68, 1); }   // under its own lamp
+      if (M) { m.position.set(0, M.plate.y, rear + M.plate.z); m.scale.set(M.plate.w / 0.72, M.plate.h / 0.18, 1); }   // under its own lamp
     }
   }
 }
