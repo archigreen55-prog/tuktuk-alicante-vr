@@ -257,7 +257,7 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 <script>
 (function () {
   var q = new URLSearchParams(location.search), home = /^\/(es|en|de|uk)?$/.test(location.pathname);
-  if (/^#[ktr]=/.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
+  if (/^#([ktr]|tuk)=/i.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
 })();
 (function () {   // the language of the browser, as in the game (src/i18n.js); hidden until the texts are changed, the script at the end of the page does it
   var all = (navigator.languages || [navigator.language || 'en']).map(function (x) { return x.slice(0, 2).toLowerCase(); }), l = all.indexOf('uk') >= 0 ? 'uk' : all.filter(function (x) { return /^(es|en|de)$/.test(x); })[0];

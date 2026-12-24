@@ -4,6 +4,8 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { GAME, SITE, fullName, shareUrl, sitePage } from '../src/config.js';
 import { CARDS, SERVER } from '../server/links.js';
+import { STYLE, CAR_PRICE, carHash, carOfHash, garage } from '../src/vehicle/style.js';
+import { FLEET } from '../src/vehicle/fleet.js';
 import { onRequest } from '../functions/q/[card].js';
 import { meta, named, siteOf } from './lib/site.mjs';
 let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
@@ -38,6 +40,14 @@ check(sitePage('de', {}, at('https://someone.github.io/game/'), NEW) === `${NEW}
 check(sitePage('uk', { from: 'tuk-es', see: ['castle', 'mercado'], ticket: true }, at(`${NEW}/play`), NEW) === `${NEW}/uk?game=tuk-es&see=castle,mercado#tour`, 'to the ticket with the card and the places he has seen');
 check(sitePage('en', {}, at('https://someone.github.io/game/'), '') === null && sitePage('en', {}, at('https://private.example/a/b.html'), '') === null, 'no way to a page that is not there');
 check(sitePage('en', {}, at('http://localhost:8787/play'), NEW) === 'http://localhost:8787/en?game=1' && sitePage('en', {}, at('http://localhost:8787/'), NEW) === null, "a developer's machine keeps to itself");
+
+// the link that opens the game on one vehicle: a driver sends his own round (docs/fleet.md)
+const cars = STYLE.car.map(([id]) => id), car = (id) => cars.indexOf(id), hashes = cars.map((_, i) => carHash(i));
+check(new Set(hashes).size === cars.length && hashes.every((h, i) => carOfHash(h) === i && /^#tuk=[a-z0-9-]+$/.test(h)), 'every vehicle has a link of its own, in plain letters', FLEET.map((f) => carHash(car(f.id))).join(' '));
+check(carHash(car('blanco')) === '#tuk=alicante-tours-nl' && carOfHash('#TUK=Alicante-Tours-NL') === car('blanco'), 'a link that has been sent leads to the same vehicle for ever');
+check(['', '#', '#tuk=', '#tuk=nobody', '#k=AB2C', '#t=1'].every((h) => carOfHash(h) === -1 && !garage.takeHash(h)) && garage.style.car === 0, 'any other link leaves him his own vehicle');
+check(garage.takeHash('#tuk=alicante-tours-nl') && garage.style.car === car('blanco') && garage.style.body === 0, 'he sits in the vehicle of the link, the rest of his garage stays');
+check(CAR_PRICE[car('monster')] > 0 && !garage.takeHash('#tuk=monster') && garage.style.car === car('blanco'), 'a vehicle that costs money is not given away by a link');
 
 // the server
 check(JSON.parse(text('data/races/index.json')).live === SERVER.replace(/^http/, 'ws') && text('stats.html').includes(`HOME = '${SERVER}'`), 'one address of the server', SERVER);

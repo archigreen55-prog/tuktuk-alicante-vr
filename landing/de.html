@@ -257,7 +257,7 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 <script>
 (function () {
   var q = new URLSearchParams(location.search), home = /^\/(es|en|de|uk)?$/.test(location.pathname);
-  if (/^#[ktr]=/.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
+  if (/^#([ktr]|tuk)=/i.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
 })();
 </script>
 </head>

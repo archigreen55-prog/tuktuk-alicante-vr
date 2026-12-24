@@ -52,7 +52,7 @@ const KEEP = `
 // address is for the server: from both to the site
 const FORWARD = (site, path) => `(function () {
   var q = new URLSearchParams(location.search), home = /^\\/(es|en|de|uk)?$/.test(location.pathname);
-  if (/^#[ktr]=/.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
+  if (/^#([ktr]|tuk)=/i.test(location.hash) || ['from', 'place', 'mode', 'level', 'tour', 'time', 'look', 'editor', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
 ${site ? `  else if (/\\.(github\\.io|workers\\.dev)$/.test(location.hostname)) location.replace('${site}/${path}' + location.search + location.hash);\n` : ''}})();`;
 const CHOOSE = `
 (function () {   // the language of the browser, as in the game (src/i18n.js); hidden until the texts are changed, the script at the end of the page does it
