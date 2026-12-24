@@ -1,6 +1,7 @@
-// The markup of the landing page (tools/make-landing.mjs). The page is a tuk-tuk: the green roof with its fringe on top, the windscreen with the wiper, the yellow
+// The markup of the landing page (tools/make-landing.mjs). The page is a tuk-tuk in the colours of the logo: the blue roof with its fringe on top, the windscreen with the wiper, the yellow
 // dashboard with the two ways on (play, book), the windows with the game, the city outside, and the back with the number plate. Every text carries its key in
 // data-t, so that page.js can change the language in place.
+import { LOGO } from './logo.mjs';
 import { LANGS, PLACES, PHOTOS, LICENCES } from './text.mjs';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -38,7 +39,7 @@ ${LANGS.map(([l]) => `<link rel="alternate" hreflang="${l}" href="${at(l)}">`).j
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${{ es: 'es_ES', en: 'en_GB', de: 'de_DE', uk: 'uk_UA' }[lang]}">
 <meta name="twitter:card" content="summary_large_image">
-` : ''}<meta name="theme-color" content="#0E5A3C">
+` : ''}<meta name="theme-color" content="#1B45F0">
 ${base ? `<link rel="icon" href="../assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
 ` : ''}<link rel="preload" as="font" type="font/woff2" href="font/dela-${lang === 'uk' ? 'cyrillic' : 'latin'}.woff2" crossorigin>
@@ -52,7 +53,7 @@ ${first}
 <body>
 <header class="roof">
   <div class="roof-in">
-    <a class="logo" href="#top" aria-label="${esc(data.name)}">${esc(data.name.toUpperCase())}</a>
+    <a class="logo" href="#top" aria-label="${esc(data.name)}">${data.name === LOGO.of ? LOGO.svg : esc(data.name.toUpperCase())}</a>
     <a class="btn play go" id="go" href="${play()}" data-play tabindex="-1">${PLAY}${T('play.short')}</a>
     <label class="lang"><span aria-hidden="true">${LANGS.find((l) => l[0] === lang)[1]}</span><select ${A('lang', 'aria-label')}>${LANGS.map(([l, , n]) => `<option value="${l}"${l === lang ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
   </div>

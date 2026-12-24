@@ -2,7 +2,7 @@
 @font-face{font-family:Dela;src:url(font/dela-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
 @font-face{font-family:Onest;src:url(font/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
 @font-face{font-family:Onest;src:url(font/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
-:root{--sun:#FFC629;--roof:#0E5A3C;--sea:#00567A;--ink:#14241D;--rose:#A8425A;--slate:#23313A;--sand:#F6EFE2;--head:Dela,"Arial Black",system-ui,sans-serif;--text:Onest,system-ui,sans-serif;--pad:16px;--top:56px}
+:root{--sun:#FFC229;--roof:#1B45F0;--sea:#1B45F0;--ink:#0B1F4B;--rose:#A8425A;--slate:#23313A;--sand:#F6EFE2;--head:Dela,"Arial Black",system-ui,sans-serif;--text:Onest,system-ui,sans-serif;--pad:16px;--top:56px;--logo:32px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 22px);-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 var(--text)}
@@ -28,7 +28,7 @@ h3{font-size:20px;line-height:1.25;font-weight:750}
 /* the roof with its fringe */
 .roof{position:sticky;top:0;z-index:20;overflow-x:clip;background:var(--roof);color:#fff}
 .roof-in{display:flex;align-items:center;gap:10px;height:var(--top);max-width:1240px;margin:0 auto;padding:0 var(--pad)}
-.logo{margin-right:auto;font:400 20px/1 var(--head);letter-spacing:.01em;color:#fff;text-decoration:none;padding:12px 0}
+.logo{margin-right:auto;min-width:0;font:400 20px/1 var(--head);color:#fff;text-decoration:none;padding:8px 0}.logo svg{display:block;height:var(--logo);width:auto;max-width:100%}
 .btn.go{flex:none;min-height:44px;padding:6px 16px;font-size:16px;background:var(--sun);color:var(--ink);gap:9px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
 .btn.go svg{width:14px;height:14px}.btn.play.go svg{color:var(--ink)}
 .past .btn.go{flex:none;opacity:1;visibility:visible}
@@ -37,14 +37,14 @@ h3{font-size:20px;line-height:1.25;font-weight:750}
 .lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.lang select option{color:#000}
 .lang:focus-within{outline:3px solid #fff;border-radius:8px}
 .roof :focus-visible{outline-color:#fff}
-.fringe{position:absolute;left:-20px;right:-20px;top:100%;height:15px;pointer-events:none;transform-origin:50% 0;transform:skewX(var(--sway,0deg));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Cpath d='M0 0v1.5a13 12 0 0 0 26 0V0z' fill='%23fff'/%3E%3Cpath d='M0 0h26a13 10 0 0 1-26 0z' fill='%230E5A3C'/%3E%3C/svg%3E") 50% 0/26px 15px repeat-x}
+.fringe{position:absolute;left:-20px;right:-20px;top:100%;height:15px;pointer-events:none;transform-origin:50% 0;transform:skewX(var(--sway,0deg));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Cpath d='M0 0v1.5a13 12 0 0 0 26 0V0z' fill='%23fff'/%3E%3Cpath d='M0 0h26a13 10 0 0 1-26 0z' fill='%231B45F0'/%3E%3C/svg%3E") 50% 0/26px 15px repeat-x}
 
 /* the cab: windscreen and dashboard */
 .cab{background:var(--sun);padding:21px 10px 0;overflow:hidden}
 .glass{--a:7deg;position:relative;overflow:hidden;aspect-ratio:1.4;border:7px solid var(--ink);border-radius:26px 26px 14px 14px;background:#8fb7cf;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .glass .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .glass .true{clip-path:polygon(50% 100%,58.8% 0,0 0,0 100%)}
-.side{position:absolute;top:10px;padding:5px 11px;border-radius:7px;background:rgba(20,36,29,.82);color:#fff;font-weight:650;font-size:14px;line-height:1.3;transition:opacity .2s;pointer-events:none}
+.side{position:absolute;top:10px;padding:5px 11px;border-radius:7px;background:rgba(11,31,75,.82);color:#fff;font-weight:650;font-size:14px;line-height:1.3;transition:opacity .2s;pointer-events:none}
 .side.a{left:10px}.side.b{right:10px}.side.off{opacity:0}
 .wiper{position:absolute;left:50%;bottom:-9px;width:0;height:104%;transform:rotate(var(--a));transform-origin:50% 100%;pointer-events:none}
 .wiper i,.wiper b{position:absolute;background:var(--ink);box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
@@ -66,9 +66,9 @@ h3{font-size:20px;line-height:1.25;font-weight:750}
 .w figcaption{padding-top:12px;display:grid;gap:3px}
 .w:not(.big){display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}.w:not(.big) figcaption{padding:0}
 .hold{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
-.hold i{width:30px;height:30px;border-radius:50%;background:rgba(20,36,29,.78) linear-gradient(#fff,#fff) 10px 50%/3.5px 12px no-repeat;position:relative}
+.hold i{width:30px;height:30px;border-radius:50%;background:rgba(11,31,75,.78) linear-gradient(#fff,#fff) 10px 50%/3.5px 12px no-repeat;position:relative}
 .hold i::after{content:"";position:absolute;left:16.5px;top:9px;width:3.5px;height:12px;background:#fff}
-.hold[aria-pressed=true] i{background:rgba(20,36,29,.78)}.hold[aria-pressed=true] i::after{left:11px;top:8px;width:0;height:0;background:none;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
+.hold[aria-pressed=true] i{background:rgba(11,31,75,.78)}.hold[aria-pressed=true] i::after{left:11px;top:8px;width:0;height:0;background:none;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
 
 /* the paving of the Explanada */
 .waves{height:66px;background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='66'%3E%3Cg fill='none' stroke-width='11'%3E%3Cpath d='M-30 5.5q15-14 30 0t30 0 30 0 30 0 30 0 30 0' stroke='%23A8425A'/%3E%3Cpath d='M-30 27.5q15-14 30 0t30 0 30 0 30 0 30 0 30 0' stroke='%2323313A'/%3E%3Cpath d='M-30 49.5q15-14 30 0t30 0 30 0 30 0 30 0 30 0' stroke='%23A8425A'/%3E%3C/g%3E%3C/svg%3E") 50% 4px/120px 66px repeat-x}
@@ -101,16 +101,16 @@ h3{font-size:20px;line-height:1.25;font-weight:750}
 .chips button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 12px 6px 14px;border:0;border-radius:10px;background:var(--sun);font-weight:650;font-size:16px;line-height:1.2;text-align:left}
 .chips button::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
 .opts{display:flex;gap:7px}
-.opt{position:relative;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:0;padding:5px 7px;border:2px solid #B9C6C0;border-radius:10px;background:#fff;font-weight:600;font-size:15.5px;line-height:1.2;text-align:center;touch-action:manipulation;cursor:pointer}
+.opt{position:relative;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:0;padding:5px 7px;border:2px solid #BCC5DA;border-radius:10px;background:#fff;font-weight:600;font-size:15.5px;line-height:1.2;text-align:center;touch-action:manipulation;cursor:pointer}
 .opt[aria-pressed=true],.opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.opt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
 .opt:focus-within{outline:3px solid var(--sea);outline-offset:2px}
-.stub{position:relative;display:grid;gap:12px;margin:4px -18px 0;padding:22px 18px 0;border-top:3px dashed #B9C6C0}
+.stub{position:relative;display:grid;gap:12px;margin:4px -18px 0;padding:22px 18px 0;border-top:3px dashed #BCC5DA}
 .stub::before,.stub::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--sea)}.stub::before{left:-14px}.stub::after{right:-14px}
 .lbl{font-size:16px;font-weight:700;line-height:1.3}
 .bubble{padding:12px 14px;border-radius:4px 14px 14px 14px;background:#DDF3D0;font-size:15.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;display:grid;gap:10px}
 #theirs{padding-top:9px;border-top:1px solid #A9CC97;font-size:14.5px}#theirs:empty{display:none}
-.fine{font-size:14.5px;line-height:1.45;color:#3F5049}
+.fine{font-size:14.5px;line-height:1.45;color:#3D4A6B}
 
 /* short questions */
 .asks{padding:52px 0 60px}
@@ -130,7 +130,7 @@ h3{font-size:20px;line-height:1.25;font-weight:750}
 
 /* the way to WhatsApp, always at hand beside the places */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--sun);transform:translateY(110%);visibility:hidden;transition:transform .22s,visibility .22s}
-.bar.on{transform:none;visibility:visible}.bar p{font-weight:700;font-size:16px;line-height:1.25}.bar .btn{min-height:50px;padding:8px 16px;font-size:16.5px}
+.bar.on{transform:none;visibility:visible}.bar p{font-weight:700;font-size:15.5px;line-height:1.25;text-wrap:balance}.bar .btn{flex:none;min-height:50px;padding:8px 14px;gap:9px;font-size:16.5px;white-space:nowrap}
 
 @media (min-width:640px){
   :root{--pad:24px}
@@ -147,11 +147,10 @@ h3{font-size:20px;line-height:1.25;font-weight:750}
   .acts{grid-template-columns:1fr;justify-content:stretch;max-width:360px}
 }
 @media (min-width:760px) and (max-height:480px){
-  :root{--top:48px}.cab{padding-top:24px;column-gap:24px}.logo{font-size:18px}.dash{gap:7px}.sub{font-size:16px}.note{font-size:14px}.btn{min-height:48px}.acts{gap:8px}h1{font-size:25px}.cab::after{height:12px;background-size:12px 12px}.glass{margin-bottom:14px;border-width:5px;min-width:0;width:calc((100svh - var(--top) - 56px)*1.4)}.dash{padding-bottom:14px}
+  :root{--top:48px;--logo:28px}.cab{padding-top:24px;column-gap:24px}.dash{gap:7px}.sub{font-size:16px}.note{font-size:14px}.btn{min-height:48px}.acts{gap:8px}h1{font-size:25px}.cab::after{height:12px;background-size:12px 12px}.glass{margin-bottom:14px;border-width:5px;min-width:0;width:calc((100svh - var(--top) - 56px)*1.4)}.dash{padding-bottom:14px}
 }
 @media (min-width:980px){
-  :root{--pad:32px;--top:64px}
-  .logo{font-size:24px}
+  :root{--pad:32px;--top:64px;--logo:40px}
   .sub{font-size:21px}
   .game,.asks{padding:88px 0}.city{padding:72px 0 96px}
   .game .wide{gap:34px}

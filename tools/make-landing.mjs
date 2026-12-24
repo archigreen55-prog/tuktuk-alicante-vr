@@ -42,7 +42,7 @@ export async function build({ booking = BOOKING, site = SITE, preview = false } 
 }
 
 // only for the page that is shown before a release: what it is for a search among such pages, and what has been marked outlives a new version of it
-const SEARCH = 'Landing page of Alicantuk, a browser game about driving a tuk-tuk through Alicante. A visitor starts the game or puts together a real tuk-tuk tour: places, day, people, and a ready WhatsApp message. It looks like a yellow tuk-tuk with a green fringed roof; a windscreen wiper compares a photo of the Explanada with the game. Also: home page, booking page, website.';
+const SEARCH = 'Landing page of Alicantuk, a browser game about driving a tuk-tuk through Alicante. A visitor starts the game or puts together a real tuk-tuk tour: places, day, people, and a ready WhatsApp message. It looks like a yellow tuk-tuk with a blue fringed roof; a windscreen wiper compares a photo of the Explanada with the game. Also: home page, booking page, website.';
 const KEEP = `
 
 { const h = window.claude && claude.hot, back = (d) => { if (!d || !d.picked) return; picked.splice(0, 9, ...d.picked); Object.assign(ask, d.ask); speak(d.lang); };
