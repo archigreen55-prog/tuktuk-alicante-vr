@@ -97,6 +97,7 @@ import { createDiagUI } from './diag/ui.js';
 import { TouchControls } from './input/touchControls.js';
 import { verticalFov, orbitDrag, lookReturn } from './input/touchMath.js';
 import './ui/press.js';
+import { saw } from './game/seen.js';
 import { createPhoneUi } from './ui/phoneUi.js';
 import { screenReport } from './ui/screenMode.js';
 
@@ -871,6 +872,7 @@ function fareEvent(ev) {
   else if (ev.type === 'take') { arcadeSound.play('gate.good'); buzz(40); driver.cheer(); }
   else if (ev.type === 'go') { arcadeHud.flashText(t('fare.go.' + fares.tour.kind), '#ffd166'); passengers('cheer'); }
   else if (ev.type === 'see') {   // slowly past a sight: photos, its name and a line about it
+    saw(ev.id);
     placeDetail.flash(); arcadeSound.play('photo.click', {}, 0); setTimeout(() => { if (fares && fares.tour) arcadeSound.play('photo.click', {}, 0); }, 900); buzz(30); passengers('cheer', 2.5);
     const facts = factsOf(getLang()), f = facts && facts[ev.id]; fareCard = { id: `${fares.tour.seed}.${ev.id}`, title: `📸 ${placeName(ev.id)}`, text: (f && (f.fact || f.text || (typeof f === 'string' ? f : ''))) || '', until: clock.t + 5 };
   } else if (ev.type === 'late') arcadeHud.flashText(t('fare.late'), '#ff7a5c');
@@ -969,6 +971,7 @@ function handleRunEvents() {
     frameTag += `${ev.type}${ev.kind ? ':' + ev.kind : ''} `;
     // an exact gate: the body cheer (a voice only once there is a cheer file; the scream is gone for good, 0.19.1)
     if (race && ev.type === 'gate' && ev.kind === 'missed') setTimeout(() => arcadeHud.pop(t('race.miss', { s: 10 }), '#ff7a5c'), 0);
+    if (ev.type === 'gate' && ev.kind !== 'missed' && ev.kind !== 'skipped' && city.tour.places[run.gates[ev.index].id]) saw(run.gates[ev.index].id);
     if (ev.type === 'gate') { if (arcadeFx) { arcadeFx.beacon.flash(run.gates[ev.index], ev.kind, groundY(run.gates[ev.index].p[0], run.gates[ev.index].p[1])); arcadeHud.flashScreen(); } arcadeHud.flashGate(ev); arcadeHud.bonusTime(ev.time); arcadeSound.gate(ev.kind); if (ev.kind === 'exact') driver.cheer(); else if (ev.kind === 'missed') driver.shake(); else if (ev.kind !== 'skipped') driver.nod(); if (ev.kind !== 'missed' && ev.kind !== 'skipped') buzz(40); if (ev.kind === 'exact') passengers('cheer', 1.5, arcadeSound.has('tourist.cheer') ? 'cheer' : null); else if (ev.kind === 'good') passengers('laugh'); }
     else if (ev.type === 'hit') { arcadeHud.flashText(ev.burnt > 0.5 ? t('ev.hitBurn', { v: euroWhole(ev.burnt) }) : t('ev.hit')); passengers('gasp'); driver.hit(ev.impact / 8); }
     else if (ev.type === 'offRoad') { arcadeHud.flashText(t(ev.on ? 'ev.offRoadOn' : 'ev.offRoadOff'), ev.on ? '#ff5a3c' : '#9be08a'); if (ev.on) { buzz(60); arcadeSound.play('hit.light', {}, 0.3); passengers('gasp', 2.5); driver.shake(); } }
@@ -1047,7 +1050,8 @@ function handleTourEvents() {
     else if (ev.type === 'dropoff') tourists.dropOff(tour.start.look);
     else if (ev.type === 'summary') { saveBest(tour.result); count('end'); }
     else if (ev.type === 'oy') shout(horn, tour.group);
-    else if (ev.type === 'stop') { photoMoment(); const pl = city.tour.places[ev.id]; if (pl) { const side = tuk.group.worldToLocal(tmpV.set(pl.look ? pl.look[0] : pl.p[0], 0, pl.look ? pl.look[1] : pl.p[1])).x < 0 ? -1 : 1; driver.point(side, 1.6); } }   // the guide shows the landmark
+    else if (ev.type === 'pass') saw(ev.id);
+    else if (ev.type === 'stop') { saw(ev.id); photoMoment(); const pl = city.tour.places[ev.id]; if (pl) { const side = tuk.group.worldToLocal(tmpV.set(pl.look ? pl.look[0] : pl.p[0], 0, pl.look ? pl.look[1] : pl.p[1])).x < 0 ? -1 : 1; driver.point(side, 1.6); } }   // the guide shows the landmark
   }
   tour.events = [];
 }

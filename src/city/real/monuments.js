@@ -92,7 +92,7 @@ export const MONUMENTS = [
   ['canalejas', -15.2, 418.2, -0.55, canalejas, 7.3], ['dog a', -32.3, 436.1, 2.0, dogOnFoot, 1, 0.6], ['dog b', -21.4, 443.3, 1.2, dogOnFoot, 1, 0.6], ['dog c', -38.3, 469.7, 2.2, dogOnFoot, 1, 0.6],
   ['lion a', -96.8, 522.2, -2.56, lionOnFoot, 1.2, 0.6], ['lion b', -103.9, 533.1, -2.56, lionOnFoot, 1.2, 0.6],   // at the gate to Carrer de Bilbao, from street photos
   ['flautist', -59.7, 487.7, 0.6, flautist, 3.8, 0.7], ['maisonnave', -254.1, 245.9, 1.05, maisonnave, 1.8, 0.75], ['aguadora', 89, 262, 2.6, waterCarrier, 5.7, 0.8], ['miro', 96, 277, 2.6, miro, 0.7, 0.6], ['cross', -237, 272.6, 1.05, cross, 2.4],
-  ['icarus', 459, 246, 1.9, icarus, 0], ['adivinador', 514, 189, 0.4, divine, 1.3], ['bulls', 75.5, -700, 0.5, bulls, 9.3], ['foguerer', 83, -648, 1.2, foguerer, 4.5], ['campoamor', -18, -864, 0.3, campoamor, 0.9, 0.6], ['constitution', 133, -95, -1.2, constitution, 0],
+  ['icarus', 459, 246, 1.9, icarus, 0], ['adivinador', 514, 189, 3.02, divine, 1.3], ['bulls', 75.5, -700, 0.5, bulls, 9.3], ['foguerer', 83, -648, 1.2, foguerer, 4.5], ['campoamor', -18, -864, 0.3, campoamor, 0.9, 0.6], ['constitution', 133, -95, -1.2, constitution, 0],
   ['angels', 562.5, 177, 1.27, guardian, 0.8, 0.55], ['caidos aire', 519.6, 166.6, 1.8, conscripts, 1.9, 0.6], ['varela', 213.4, 291.6, 2.6, varela, 0.6, 0.6], ['jorge juan', 38, 456, -2.5, bustOn(1.7, 0.4, GREY, { hair: 1 }, 'vertex', BRONZE), 0.6], ['dickson', 489, 243, 2.2, dickson, 1.1, 0.6], ['dario', 660, -16, 0.8, dario, 0.6, 0.6],
   ...STATUES, ...CARTELS,
 ];

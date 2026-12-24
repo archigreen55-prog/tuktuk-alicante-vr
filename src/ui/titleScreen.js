@@ -14,6 +14,8 @@ import { fillHelpTables } from './help.js';
 import { bookPill } from './bookButton.js';
 import { poster } from './poster.js';
 import { loadSetting, saveSetting } from '../settings.js';
+import { cameFrom } from '../count.js';
+import { sitePage } from '../config.js';
 
 const CSS = /* css */ `
 #overlay.ts { --sun: #ffc229; --ink: #0b1f4b; --roof: #1b45f0; --tile: #1637cc; --pale: #ccd8ff; --side: max(16px, env(safe-area-inset-right)); --left: max(16px, env(safe-area-inset-left)); }
@@ -24,6 +26,8 @@ const CSS = /* css */ `
 #overlay.ts .ts-shade { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; background: linear-gradient(rgba(11, 31, 75, .62), transparent 27%), linear-gradient(0deg, rgba(11, 31, 75, .66), transparent 24%), linear-gradient(90deg, transparent 34%, rgba(11, 31, 75, .5) 62%); } #overlay.ts.open .ts-shade { opacity: 1; }
 #overlay.ts .ts-glow { position: absolute; left: calc(var(--x) - 1.1 * var(--m)); top: calc(var(--y) - (1.1 + var(--up, 0)) * var(--m)); width: calc(2.2 * var(--m)); height: calc(2.2 * var(--m)); opacity: 0; background: radial-gradient(closest-side, rgba(255, 236, 190, .95), rgba(255, 205, 90, .38) 22%, rgba(255, 194, 41, 0) 68%); } #overlay.ts.open .ts-glow { opacity: .8; animation: ts-glow 3.4s ease-in-out infinite alternate; } @keyframes ts-glow { to { opacity: .55; } }
 #overlay.ts .ts-top { position: absolute; left: var(--left); top: 56px; z-index: 3; display: none; } #overlay.ts.open .ts-top { display: block; }
+#overlay.ts .ts-logo a { position: absolute; inset: -8px; display: none; } #overlay.ts.open .ts-logo a { display: block; }
+#overlay.ts .ts-about { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 15px; border-radius: 8px; background: rgba(11, 31, 75, .72); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
 /* the menu: battlements and a wall */
 #overlay.ts .ts-menu { position: absolute; right: var(--side); bottom: 0; z-index: 4; width: min(53%, 620px); display: flex; flex-direction: column; gap: 7px; transform: translateY(105%); transition: transform .62s cubic-bezier(.2, .9, .3, 1.03); } #overlay.ts.open .ts-menu { transform: none; }
 #overlay.ts .ts-crown { position: relative; } #overlay.ts .ts-crown i { display: flex; justify-content: space-between; height: 13px; } #overlay.ts .ts-crown i b { width: 15.5%; border-radius: 4px 4px 0 0; background: var(--sun); }
@@ -120,7 +124,9 @@ export function createTitleScreen({ root, api, isPhone }) {
 
   const tag = find('.ts-tag'), stage = find('.ts-stage'), tip = find('.ts-tip'), fill = find('.ts-fill');   // they stand already (index.html)
   const shade = el('div', 'ts-shade'); root.insertBefore(shade, find('.ts-sign')); const glow = el('div', 'ts-glow', null, root);
-  const top = el('div', 'ts-top', null, root); bookPill(top);
+  // the way out to the landing page, where there is one beside the game: the name, and under it the button of the real tour or, while no tour can be booked, "About the game"
+  const home = () => sitePage(getLang(), { from: cameFrom() }), word = home() && el('a', null, null, find('.ts-logo')); if (word) { word.tabIndex = -1; word.ariaHidden = 'true'; }
+  const top = el('div', 'ts-top', null, root), about = !bookPill(top) && home() && el('a', 'ts-about', '', top);
   // menu
   const menu = el('div', 'ts-menu', null, root); menu.style.display = 'none';
   const offer = el('div', 'ts-offer', null, menu);
@@ -162,6 +168,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   function relabel() {
     tag.textContent = t('title.tag'); bigTxt.textContent = t('title.crazy'); levelSel.setAttribute('aria-label', t('title.level'));
     for (const [q, name, sub] of [[tour, 'title.tour', 'title.tourSub'], [race, 'title.race', 'title.raceSub'], [free, 'title.free', 'title.freeSub'], [town, 'town.title', 'title.townSub'], [friends, 'title.friends', 'title.friendsSub'], [garage, 'title.garage']]) { q.name.nodeValue = t(name); if (sub) q.sub.textContent = t(sub); }
+    if (word) word.href = home(); if (about) { about.href = home(); about.textContent = t('title.about'); }
     garageLine(); goTxt.textContent = api.resumeLabel ? api.resumeLabel() : t('title.resume');
     setBtn.textContent = setTitle.textContent = t('title.settings'); helpBtn.textContent = t('title.help'); helpTitle.textContent = t('ph.help'); creditsTitle.textContent = t('title.creditsTitle');
     credits.textContent = ''; credits.append(`v${api.version} · © OpenStreetMap contributors · © IGN · `);

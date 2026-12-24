@@ -1,7 +1,8 @@
-// What the game counts (0.68.0), to know whether the printed cards bring guests: the menu was reached, a ride began, a ride was finished, the booking button was
-// pressed. Each at most once per visit, together with the card the guest came from (?from=tuk-de, put there by /q/<card>, server/links.js); and once how
-// smoothly the game ran. The server (server/count.js) keeps only sums per day. Nothing is stored on the device, there is no key of the player and nothing about him:
-// so no cookie banner. Not counted: the owner's own devices (the hidden editor is on there), test robots, a copy of the game without a server.
+// What the game counts (0.68.0), to know whether the printed cards bring guests: the menu was reached, a ride began, a ride was finished, WhatsApp was opened for
+// a booking. Each at most once per visit, together with where the guest came from: a card (?from=tuk-de, put there by /q/<card>, server/links.js) or the landing page
+// (?from=page), which counts its own steps in the same way (tools/landing/page.js). And once how smoothly the game ran. The server (server/count.js) keeps only sums
+// per day. Nothing is stored on the device, there is no key of the player and nothing about him: so no cookie banner. Not counted: the owner's own devices (the hidden
+// editor is on there), test robots, a copy of the game without a server.
 import { loadSetting } from './settings.js';
 
 const S = { url: undefined, from: '', phone: false, version: '', wait: [], sent: new Set() };
@@ -15,6 +16,7 @@ function send(m) {
   const text = JSON.stringify({ ...m, from: S.from });   // a string is sent as text/plain: no question to the server before it, and it still leaves when the page is being closed
   if (!(navigator.sendBeacon && navigator.sendBeacon(S.url, text))) fetch(S.url, { method: 'POST', body: text, keepalive: true, mode: 'no-cors' }).catch(() => {});
 }
+export const cameFrom = () => S.from;
 // e: 'open' | 'play' | 'end' | 'book'
 export function count(e) { if (S.sent.has(e)) return; S.sent.add(e); send({ e }); }
 
