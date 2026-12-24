@@ -1,7 +1,7 @@
 # Pages for Google
 
 People look for "msc divina alicante" or "basilica santa maria alicante" and should find a page of ours, and from it the way into the game or to a real tour.
-Each page is one file with its own words in `tools/pages/`, and stands on the site in Spanish, English and German. **No page goes on the site without the owner's yes.**
+Each page is one file with its own words in `tools/pages/`, and stands on the site in Spanish, English and German. **No page goes on the site without the owner's yes.** The 29 pages of 24 December 2026 have it: they go out together with the game's own address.
 
 | What | Where |
 | --- | --- |
@@ -19,8 +19,11 @@ Each page is one file with its own words in `tools/pages/`, and stands on the si
 ```
 node tools/build-pages.mjs --out <folder>       # the pages with their addresses, hreflang, data for Google and sitemap.xml
 node tools/build-pages.mjs --sample <folder>    # the same as pieces for a private preview, with Ukrainian
+node tools/build-pages.mjs --here               # into the repository itself: es/, en/, de/, sitemap.xml, robots.txt
 node tools/test-pages.mjs                       # builds them and reads them back
 ```
+
+While `SITE` in `src/config.js` is empty there are no pages in the repository. `tools/set-site.mjs` writes the address and builds them with it, so they go out in the same release as the address, and the ten places of the landing page get a link to their page. From then on run `--here` after a change of the stories, of the hours in `tools/pages/` or of the number: `test-pages` says when it has been forgotten. A stop with a last day leaves the page by itself on the phone; the next build takes it out of the file.
 
 The name of the game, its address and the WhatsApp number come from `src/config.js`. Without a number there is no tour button.
 

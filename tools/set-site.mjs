@@ -1,5 +1,6 @@
 // The address for everybody, written into every place that names it: SITE in src/config.js (links to friends, the way back to the landing page, the pages the server lets in),
-// the previews for messengers in index.html (the game, at /play there), README.md and the landing page, which is built again. docs/address.md tells the whole move.
+// the previews for messengers in index.html (the game, at /play there), README.md, the landing page, which is built again, and the pages for Google, which are built into the
+// repository (es/, en/, de/, sitemap.xml, robots.txt). docs/address.md tells the whole move.
 //   node tools/set-site.mjs                              shows the address in use
 //   node tools/set-site.mjs https://name.pages.dev       writes a new one; it must already open this game (--force: do not ask it)
 // Then: node tools/bump-version.mjs, node tools/check-all.mjs.
@@ -22,3 +23,4 @@ put('src/config.js', `export const SITE = '${now.site}';`, `export const SITE = 
 put('index.html', `"${now.game}"`, `"${next}/play"`); put('index.html', `${now.base}/`, `${next}/`);
 put('README.md', `${now.base}/`, `${next}/`);
 execFileSync(process.execPath, ['tools/make-landing.mjs'], { stdio: 'inherit' });   // in a process of its own: it reads the new address
+execFileSync(process.execPath, ['tools/build-pages.mjs', '--here'], { stdio: 'inherit' });

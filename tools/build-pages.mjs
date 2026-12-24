@@ -1,10 +1,12 @@
 // Builds the pages that people find in Google: one about a place, one about a call of a ship, each in Spanish, English and German.
 //   node tools/build-pages.mjs --out <folder>            the pages as they will stand on the site (es/…, en/…, de/…, assets/pages/, sitemap.xml)
+//   node tools/build-pages.mjs --here                    into the repository itself, for the address in SITE: tools/set-site.mjs runs it; again after the texts, hours or the number change
+//   --today 2027-03-01                                    the day by which a stop with a last day is still there; --here notes it in sitemap.xml, so that the test builds the same
 //   node tools/build-pages.mjs --sample <folder>         the same pages as pieces for the private preview, with Ukrainian and with the buttons that wait for a number
 //   --site https://name.pages.dev                        the address; without it SITE of src/config.js, and without that the address of today
 //   --landed                                             as if the landing page stood at the root already (docs/address.md); it is seen by itself from _redirects
 // The texts about the things to see are data/stories.json, everything else is in tools/pages/<page>.mjs. The name of the game and the number for the tours come from src/config.js.
-import { readFileSync, writeFileSync, mkdirSync, cpSync, copyFileSync, existsSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, cpSync, copyFileSync, existsSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path'; import { fileURLToPath } from 'node:url';
 import * as config from '../src/config.js';
 import { body, data, NAMES } from './pages/template.mjs'; import { waves } from './pages/draw.mjs';
@@ -15,6 +17,9 @@ import basilica from './pages/basilica.mjs'; import divina from './pages/msc-div
 const { GAME, SITE, bookingLink } = config;
 const HERE = dirname(fileURLToPath(import.meta.url)), ROOT = join(HERE, '..'), arg = (n) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : null; };
 const TODAY = 'https://archigreen55-prog.github.io/tuktuk-alicante-vr', site = (arg('site') || SITE || TODAY).replace(/\/$/, '');
+const here = process.argv.includes('--here'), today = arg('today') || new Date().toISOString().slice(0, 10);
+// in the repository they are public at once, so only with our own address in them
+if (here && (!SITE || arg('site'))) { console.error('the pages stand in the repository only with the address of src/config.js: node tools/set-site.mjs https://name.pages.dev'); process.exit(1); }
 // The landing page at the root and the game at /play: then every button leads to the site itself, whichever copy of the page is open
 const landed = process.argv.includes('--landed') || (site !== TODAY && existsSync(join(ROOT, '_redirects')) && /^\/play\s/m.test(readFileSync(join(ROOT, '_redirects'), 'utf8')));
 const query = (o) => { const s = Object.entries(o).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&'); return s && `?${s}`; };
@@ -35,7 +40,7 @@ const spot = (id) => { const s = spotList.find((s) => s.id === id); return [Math
 const slug = (p) => p.path.en.split('/').at(-2), others = (p) => CALLS.filter((q) => q !== p).map((q) => [q.date, q.ship, q.port.join('–'), q.id]);
 // the calls whose walk comes past a place (the points of city-view.json)
 const ships = (keys) => CALLS.filter((q) => q.stops.some((s) => s.n && keys.includes(s.key))).map((q) => [q.date, q.ship, q.port.join('–'), q.id]);
-const context = (lang, o) => ({ lang, name: GAME.name, story, spot, air, ships, has: (id) => !!byId[id], hasStory: (id) => !!(PHOTOS[id] || (stories.get(id) || {}).photo), city: (p) => cityView(view, p, p.stops.filter((s) => s.n).map((s) => p[lang].labels[s.n])), root: site + '/', share: `${site}/assets/pages/share.jpg`, ...o });
+const context = (lang, o) => ({ lang, today, name: GAME.name, story, spot, air, ships, has: (id) => !!byId[id], hasStory: (id) => !!(PHOTOS[id] || (stories.get(id) || {}).photo), city: (p) => cityView(view, p, p.stops.filter((s) => s.n).map((s) => p[lang].labels[s.n])), root: site + '/', share: `${site}/assets/pages/share.jpg`, ...o });
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 // one more guest of these pages: only a sum of the day, as on the landing page; not robots, not the owner's own devices, not once more on the next page
@@ -48,9 +53,14 @@ function head(c, page, url, css) {
   return `<!doctype html>\n<html lang="${c.lang}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(t.title)}</title>\n<meta name="description" content="${esc(t.desc)}">\n<link rel="canonical" href="${url}">\n${landed ? HOME : ''}${alt}\n<meta name="theme-color" content="#0a64b4">\n<meta property="og:type" content="article">\n<meta property="og:site_name" content="${esc(GAME.name)}">\n<meta property="og:title" content="${esc(t.title)}">\n<meta property="og:description" content="${esc(t.desc)}">\n<meta property="og:url" content="${url}">\n<meta property="og:image" content="${c.share}">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta property="og:locale" content="${{ es: 'es_ES', en: 'en_GB', de: 'de_DE' }[c.lang]}">\n<meta name="twitter:card" content="summary_large_image">\n<link rel="icon" href="data:,">\n<link rel="preload" as="font" type="font/woff2" href="${c.font}900.woff2" crossorigin>\n${pre}\n<style>${css}</style>\n<script type="application/ld+json">${JSON.stringify(data(c, page, url)).replace(/</g, '\\u003c')}</script>\n</head>\n`;
 }
 
-const out = arg('out'), sample = arg('sample');
+const out = here ? ROOT : arg('out'), sample = arg('sample');
 if (out) {
   const dir = resolve(out), done = [], used = new Set();
+  // a page that is gone or has a new address does not stay behind in the repository
+  if (here) for (const l of LANGS) if (existsSync(join(dir, l))) for (const f of readdirSync(join(dir, l))) {
+    const old = join(dir, l, f, 'index.html');
+    if (!PAGES.some((p) => p.path[l] === `${l}/${f}/`) && existsSync(old) && readFileSync(old, 'utf8').includes('<link rel="canonical"')) rmSync(join(dir, l, f), { recursive: true });
+  }
   for (const p of PAGES) for (const lang of LANGS) {
     const path = p.path[lang], up = '../'.repeat(path.split('/').length - 1), img = `${up}assets/pages/`, page = { ...p, t: p[lang], ships: p.kind === 'liner' ? others(p) : null };
     const c = context(lang, { ...ways(lang, up), slug: slug(p), img, font: img + 'font/', photo: (id) => { const q = PHOTOS[id] || story(id).photo; used.add(q.src); return { src: up + q.src, credit: q.credit }; }, page: (q, l) => { const g = typeof q === 'string' ? byId[q] : byId[q.id]; return up + g.path[l]; } }), url = `${site}/${path}`;
@@ -60,10 +70,11 @@ if (out) {
   }
   const urls = PAGES.flatMap((p) => LANGS.map((l) => `<url><loc>${site}/${p.path[l]}</loc><lastmod>${p.checked}</lastmod>${LANGS.map((k) => `<xhtml:link rel="alternate" hreflang="${k}" href="${site}/${p.path[k]}"/>`).join('')}</url>`));
   const FRONT = ['', ...LANGS, 'uk'], front = landed ? FRONT.map((l) => `<url><loc>${site}/${l}</loc>${FRONT.map((k) => `<xhtml:link rel="alternate" hreflang="${k || 'x-default'}" href="${site}/${k}"/>`).join('')}</url>`).join('\n') : `<url><loc>${site}/</loc></url>`;
-  writeFileSync(join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${front}\n${urls.join('\n')}\n</urlset>\n`);
+  writeFileSync(join(dir, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<!-- built ${today}: tools/build-pages.mjs -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${front}\n${urls.join('\n')}\n</urlset>\n`);
   if (site !== TODAY) writeFileSync(join(dir, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`);   // read only at the root of a domain
   if (existsSync(join(ROOT, 'assets/pages')) && resolve(ROOT) !== dir) { cpSync(join(ROOT, 'assets/pages'), join(dir, 'assets/pages'), { recursive: true }); for (const f of used) { mkdirSync(dirname(join(dir, f)), { recursive: true }); copyFileSync(join(ROOT, f), join(dir, f)); } }
-  for (const [p, n] of done) console.log(p, `${(n / 1024).toFixed(0)} KB`);
+  if (here) console.log(`${done.length} pages for Google: es/, en/, de/, sitemap.xml, robots.txt (${site})`);
+  else for (const [p, n] of done) console.log(p, `${(n / 1024).toFixed(0)} KB`);
 }
 if (sample) {
   const dir = resolve(sample); mkdirSync(join(dir, 'page'), { recursive: true }); mkdirSync(join(dir, 'img/st'), { recursive: true }); const key = (p) => (p === basilica || p.id === basilica.id ? 'basilica' : slug(p));
@@ -74,4 +85,4 @@ if (sample) {
   writeFileSync(join(dir, 'page.css'), css('font/', PAGES).replace(/src:url\(font\/(\d+)\.woff2\) format\("woff2"\)\}/g, 'src:url(font/$1.woff2) format("woff2");unicode-range:U+0000-024F,U+2000-206F,U+20AC,U+2212}@font-face{font-family:"Alegreya Sans";font-weight:$1;font-display:swap;src:url(font/$1-cyr.woff2) format("woff2");unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1}'));
   writeFileSync(join(dir, 'page.js'), js(PAGES)); console.log('sample', dir);
 }
-if (!out && !sample) { console.log('say --out <folder> or --sample <folder>'); process.exitCode = 1; }
+if (!out && !sample) { console.log('say --out <folder>, --here or --sample <folder>'); process.exitCode = 1; }

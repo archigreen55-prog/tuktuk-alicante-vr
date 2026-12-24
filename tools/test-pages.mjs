@@ -67,4 +67,18 @@ for (const f of ['msc-divina.mjs', ...readdirSync(join(HERE, 'pages/calls')).map
     let j = full.indexOf(a, place), k = full.indexOf(b, j + 1), sum = 0; ok(`${who}: is on the walk`, j >= 0 && k > j, p.walk); for (let q = j; q < k; q++) sum += step(full[q], full[q + 1]); place = j; ok(`${who}: ${s.m} m to the next stop`, Math.abs(sum - s.m) <= Math.max(70, sum * 0.08), `${sum} m by the streets`);
   }
 }
+// the pages in the repository (build-pages.mjs --here): none while there is no address of our own, then exactly what the builder makes of today's texts, hours and number
+if (own) {
+  const ROOT = join(HERE, '..'), { SITE } = await import('../src/config.js'), LANGS = ['es', 'en', 'de'], text = (f) => (existsSync(f) ? readFileSync(f, 'utf8') : null);
+  const pagesIn = (d) => LANGS.flatMap((l) => (existsSync(join(d, l)) ? readdirSync(join(d, l)).map((f) => `${l}/${f}/index.html`) : [])).sort();
+  const there = pagesIn(ROOT), map = text(join(ROOT, 'sitemap.xml'));
+  if (!SITE) ok('no pages in the repository while there is no address', !there.length && map === null, there.slice(0, 3).join(' '));
+  else {
+    const at = mkdtempSync(join(tmpdir(), 'pages-')), day = /<!-- built (\d{4}-\d\d-\d\d)/.exec(map || '');
+    execFileSync(process.execPath, [join(HERE, 'build-pages.mjs'), '--out', at, '--site', SITE, ...(day ? ['--today', day[1]] : [])], { stdio: 'ignore' });
+    const fresh = pagesIn(at), old = [...new Set([...fresh, ...there, 'sitemap.xml', 'robots.txt'])].filter((f) => text(join(at, f)) !== text(join(ROOT, f)));
+    ok('the pages in the repository are those of today: node tools/build-pages.mjs --here', !old.length, `${old.length} differ: ${old.slice(0, 3).join(' ')}`);
+    rmSync(at, { recursive: true, force: true });
+  }
+}
 console.log(bad ? `${bad} of ${n} checks failed` : `${files.length} pages, ${n} checks passed`); process.exitCode = bad ? 1 : 0;
