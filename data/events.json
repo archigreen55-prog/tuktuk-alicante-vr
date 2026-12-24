@@ -436,6 +436,126 @@
      "url": "https://www.alicante.es/es/noticias/calendario-laboral-2027-ciudad-alicante"
     }
    ]
+  },
+  {
+   "id": "alba2027",
+   "icon": "🖼️",
+   "poster": "cuadro",
+   "from": "2026-12-04T10:00",
+   "to": "2027-03-28T14:00",
+   "story": "cigarreras",
+   "cartel": {
+    "title": "CASA DE ALBA",
+    "date": "4 DIC – 28 MARZO",
+    "lines": [
+     "Durero, Ribera, Ingres, Sorolla",
+     "Las Cigarreras, lunes cerrado"
+    ]
+   },
+   "uk": {
+    "name": "Скарби дому Альба",
+    "when": "4 грудня – 28 березня, крім понеділків",
+    "place": "Las Cigarreras, Casa de la Misericordia",
+    "text": [
+     "Понад 180 речей із палаців герцогів Альба: Дюрер, Рібера, Енгр, Соролья й лист Говарда Картера, який відкрив гробницю Тутанхамона.",
+     "Відчинено з 10:00 до 20:00, у неділю до 14:00; у неділю та у вівторок по обіді вхід безкоштовний, поки є місця."
+    ]
+   },
+   "en": {
+    "name": "Treasures of the Albas",
+    "when": "4 December – 28 March, closed on Mondays",
+    "place": "Las Cigarreras, Casa de la Misericordia",
+    "text": [
+     "More than 180 pieces from the palaces of the Dukes of Alba: Dürer, Ribera, Ingres, Sorolla and a letter from Howard Carter, who found the tomb of Tutankhamun.",
+     "Open from 10:00 to 20:00, on Sundays until 14:00; Sundays and Tuesday afternoons are free while there is room."
+    ]
+   },
+   "es": {
+    "name": "Arte de la Casa de Alba",
+    "when": "4 de diciembre – 28 de marzo, lunes cerrado",
+    "place": "Las Cigarreras, Casa de la Misericordia",
+    "text": [
+     "Más de 180 piezas de los palacios de los duques de Alba: Durero, Ribera, Ingres, Sorolla y una carta de Howard Carter, el descubridor de la tumba de Tutankamón.",
+     "Abre de 10:00 a 20:00 y los domingos hasta las 14:00; los domingos y los martes por la tarde la entrada es gratuita hasta completar aforo."
+    ]
+   },
+   "de": {
+    "name": "Schätze des Hauses Alba",
+    "when": "4. Dezember – 28. März, montags geschlossen",
+    "place": "Las Cigarreras, Casa de la Misericordia",
+    "text": [
+     "Über 180 Stücke aus den Palästen der Herzöge von Alba: Dürer, Ribera, Ingres, Sorolla und ein Brief von Howard Carter, dem Entdecker des Grabes von Tutanchamun.",
+     "Geöffnet von 10:00 bis 20:00 Uhr, sonntags bis 14:00 Uhr; sonntags und dienstagnachmittags ist der Eintritt frei, solange Platz ist."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Ayuntamiento de Alicante: ‘Cigarreras. Grandes Exposiciones’ abre sus puertas",
+     "url": "https://www.alicante.es/es/noticias/cigarrerasgrandes-exposiciones-abre-sus-puertas-mano-coleccion-casa-alba"
+    }
+   ]
+  },
+  {
+   "id": "oro2027",
+   "icon": "🌞",
+   "poster": "oro",
+   "from": "2026-06-29T10:00",
+   "to": "2027-05-02T14:00",
+   "story": "marq",
+   "cartel": {
+    "title": "ORO DE COLOMBIA",
+    "date": "29 JUN – 2 MAYO",
+    "lines": [
+     "El oro y el universo, en el MARQ",
+     "157 piezas de oro, lunes cerrado"
+    ]
+   },
+   "uk": {
+    "name": "Золото Колумбії",
+    "when": "29 червня – 2 травня, крім понеділків",
+    "place": "археологічний музей MARQ",
+    "text": [
+     "291 знахідка з Музею золота в Боготі, 157 із них золоті: маски, нагрудні прикраси, люди-кажани й шамани в польоті.",
+     "Відчинено з 10:00 до 19:00, у неділю до 14:00; на виставку потрібен окремий квиток."
+    ]
+   },
+   "en": {
+    "name": "Gold of Colombia",
+    "when": "29 June – 2 May, closed on Mondays",
+    "place": "MARQ, the archaeological museum",
+    "text": [
+     "291 finds from the Gold Museum in Bogotá, 157 of them gold: masks, breastplates, bat-men and shamans in flight.",
+     "Open from 10:00 to 19:00, on Sundays until 14:00; the exhibition has its own ticket."
+    ]
+   },
+   "es": {
+    "name": "El oro y el universo",
+    "when": "29 de junio – 2 de mayo, lunes cerrado",
+    "place": "MARQ, Museo Arqueológico de Alicante",
+    "text": [
+     "291 piezas del Museo del Oro de Bogotá, 157 de ellas de oro: máscaras, pectorales, hombres murciélago y chamanes en vuelo.",
+     "Abre de 10:00 a 19:00 y los domingos hasta las 14:00; la exposición tiene su propia entrada."
+    ]
+   },
+   "de": {
+    "name": "Gold aus Kolumbien",
+    "when": "29. Juni – 2. Mai, montags geschlossen",
+    "place": "MARQ, das archäologische Museum",
+    "text": [
+     "291 Funde aus dem Goldmuseum in Bogotá, 157 davon aus Gold: Masken, Brustschmuck, Fledermausmenschen und Schamanen im Flug.",
+     "Geöffnet von 10:00 bis 19:00 Uhr, sonntags bis 14:00 Uhr; die Ausstellung hat eine eigene Eintrittskarte."
+    ]
+   },
+   "sources": [
+    {
+     "title": "Alicante Turismo: Gold and the Universe at the MARQ",
+     "url": "https://alicanteturismo.com/en/?p=321392"
+    },
+    {
+     "title": "MARQ: El oro y el universo. Saberes indígenas de Colombia",
+     "url": "https://www.marqalicante.com/colombia-el-oro-y-el-universo/"
+    }
+   ]
   }
  ]
 }
