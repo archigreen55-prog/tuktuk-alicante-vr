@@ -21,7 +21,7 @@ export default {
     faq: [
       ['Can I swim here in winter?', 'Yes, the beach never closes. From December to March the water is about 14 to 16 °C, and outside the Easter holidays there are no lifeguards.'],
       ['Is it far from the cruise ship?', 'About 1.3 kilometres from the terminal, 17 minutes on foot.'],
-      ['Where do you see the castle best?', 'From the middle of the beach. From there you can also make out the Moor’s Face in the rock.'],
+      ['Where do you see the castle best?', 'From anywhere on the sand. For the Moor’s Face in the rock stand at the end by the port: further along, the tall houses hide it.'],
       ['Can I get to the water in a wheelchair?', 'At access 8 a walkway crosses the sand all year round. From 1 July to 15 September helpers at access 13 take people into the water from 10:00 to 18:00, and there are parking spaces for disabled drivers next to it.'],
     ],
   },
@@ -40,7 +40,7 @@ export default {
     faq: [
       ['¿Me puedo bañar en invierno?', 'Sí, la playa no cierra nunca. De diciembre a marzo el agua está a unos 14 a 16 °C y, salvo en Semana Santa, no hay socorristas.'],
       ['¿Está lejos del crucero?', 'A unos 1,3 kilómetros de la terminal, 17 minutos a pie.'],
-      ['¿Desde dónde se ve mejor el castillo?', 'Desde el centro de la playa. Desde allí también se distingue la Cara del Moro en la roca.'],
+      ['¿Desde dónde se ve mejor el castillo?', 'Desde cualquier punto de la arena. Para ver la Cara del Moro en la roca, ponte en el extremo del puerto: más adelante la tapan los edificios altos.'],
       ['¿Puedo llegar al agua en silla de ruedas?', 'En el acceso 8 hay una pasarela sobre la arena todo el año. Del 1 de julio al 15 de septiembre, en el acceso 13, hay personal que ayuda a entrar en el agua de 10:00 a 18:00, con aparcamiento adaptado al lado.'],
     ],
   },
@@ -59,7 +59,7 @@ export default {
     faq: [
       ['Kann man hier im Winter baden?', 'Ja, der Strand schließt nie. Von Dezember bis März hat das Wasser etwa 14 bis 16 °C, und außerhalb der Osterferien gibt es keine Rettungsschwimmer.'],
       ['Ist es weit vom Kreuzfahrtschiff?', 'Rund 1,3 Kilometer vom Terminal, 17 Minuten zu Fuß.'],
-      ['Von wo sieht man die Burg am besten?', 'Von der Mitte des Strandes. Von dort erkennst du auch das Gesicht des Mauren im Fels.'],
+      ['Von wo sieht man die Burg am besten?', 'Von überall auf dem Sand. Für das Gesicht des Mauren im Fels stell dich ans Ende beim Hafen: Weiter hinten verdecken es die hohen Häuser.'],
       ['Komme ich mit dem Rollstuhl ans Wasser?', 'Am Zugang 8 führt das ganze Jahr ein Steg über den Sand. Vom 1. Juli bis 15. September helfen am Zugang 13 Betreuer von 10:00 bis 18:00 ins Wasser, daneben gibt es Behindertenparkplätze.'],
     ],
   },
@@ -78,7 +78,7 @@ export default {
     faq: [
       ['Чи можна тут купатися взимку?', 'Так, пляж ніколи не зачиняють. Із грудня до березня вода має десь 14–16 °C, і рятувальників, крім великодніх свят, немає.'],
       ['Чи далеко від лайнера?', 'Близько 1,3 кілометра від причалу, 17 хвилин пішки.'],
-      ['Звідки найкраще видно замок?', 'Із середини пляжу. Звідти на скелі видно й обличчя мавра.'],
+      ['Звідки найкраще видно замок?', 'З будь-якого місця на піску. А щоб побачити на скелі обличчя мавра, стань у кінці біля порту: далі його затуляють високі будинки.'],
       ['Чи дістануся до води на візку?', 'Біля входу 8 через пісок увесь рік лежить настил. З 1 липня до 15 вересня біля входу 13 помічники з 10:00 до 18:00 допомагають зайти у воду, поруч є місця для машин людей з інвалідністю.'],
     ],
   },

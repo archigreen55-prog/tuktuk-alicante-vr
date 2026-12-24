@@ -19,7 +19,7 @@ export default call({
     dayIntro: 'Not quite six kilometres: the sights before one, the pleasure after.',
     s: {
       off: 'Begin with the sea. Walk along the quay, turn right at Puerta del Mar, and a quarter of an hour after leaving the ship you have sand under your shoes.',
-      beach: 'Stand in the middle of the beach and look at the rock under the castle: a forehead, a nose, a chin. This is the Moor’s Face. The legend says a caliph turned to stone here out of grief for his daughter Cántara and the man she loved, Alí. Say Alí and Cántara in one breath and you almost hear Alicante.',
+      beach: 'Go down to the water at the near end of the beach, turn round and look at the rock under the castle: a forehead, a nose, a chin. This is the Moor’s Face. The legend says a caliph turned to stone here out of grief for his daughter Cántara and the man she loved, Alí. Say Alí and Cántara in one breath and you almost hear Alicante.',
       lift: 'The entrance is across the road from the beach and opens at ten. €2.70 there and back, free from 65 with your ID.',
       castle: 'Free. There are three levels, with the oldest parts at the top. In clear weather you can see the island of Tabarca from there, and to the left of it nothing but sea.',
       cruz: 'In a week or so the neighbours will dress these lanes with crosses of flowers, and at the feast somebody will have to break a clay jug, a botijo. Today it is quiet: white walls, blue frames, flowerpots.',
@@ -42,7 +42,7 @@ export default call({
     dayIntro: 'Algo menos de seis kilómetros: las visitas antes de la una y el placer después.',
     s: {
       off: 'Empieza por el mar. Sigue el muelle, gira a la derecha en la Puerta del Mar y, un cuarto de hora después de bajar del barco, tienes arena bajo los zapatos.',
-      beach: 'Ponte en medio de la playa y mira la roca bajo el castillo: una frente, una nariz, una barbilla. Es la Cara del Moro. Dice la leyenda que un califa se volvió piedra aquí, de pena por su hija Cántara y por Alí, el hombre al que ella quería. Di Alí y Cántara de un tirón y casi oirás Alicante.',
+      beach: 'Baja hasta el agua en el primer tramo de la playa, date la vuelta y mira la roca bajo el castillo: una frente, una nariz, una barbilla. Es la Cara del Moro. Dice la leyenda que un califa se volvió piedra aquí, de pena por su hija Cántara y por Alí, el hombre al que ella quería. Di Alí y Cántara de un tirón y casi oirás Alicante.',
       lift: 'La entrada está frente a la playa, cruzando la avenida, y abre a las diez. Ida y vuelta, 2,70 €; desde los 65 años, gratis con un documento de identidad.',
       castle: 'Gratis. Tiene tres niveles, con lo más antiguo arriba. Con tiempo claro se ve desde allí la isla de Tabarca y, a su izquierda, solo mar.',
       cruz: 'Dentro de una semana, más o menos, los vecinos vestirán estas calles con cruces de flores, y en la fiesta alguien tendrá que romper un botijo. Hoy hay calma: paredes blancas, marcos azules, macetas.',
@@ -65,7 +65,7 @@ export default call({
     dayIntro: 'Knapp sechs Kilometer: vor eins die Sehenswürdigkeiten, danach das Vergnügen.',
     s: {
       off: 'Beginn mit dem Meer. Geh am Kai entlang, an der Puerta del Mar rechts, und eine Viertelstunde nach dem Schiff hast du Sand unter den Schuhen.',
-      beach: 'Stell dich mitten auf den Strand und sieh dir den Fels unter der Burg an: Stirn, Nase, Kinn. Das ist das Gesicht des Mauren. Der Sage nach wurde hier ein Kalif zu Stein, aus Kummer um seine Tochter Cántara und Alí, den Mann, den sie liebte. Sprich Alí und Cántara in einem Atemzug, und du hörst fast Alicante.',
+      beach: 'Geh gleich am Anfang des Strandes ans Wasser, dreh dich um und sieh dir den Fels unter der Burg an: Stirn, Nase, Kinn. Das ist das Gesicht des Mauren. Der Sage nach wurde hier ein Kalif zu Stein, aus Kummer um seine Tochter Cántara und Alí, den Mann, den sie liebte. Sprich Alí und Cántara in einem Atemzug, und du hörst fast Alicante.',
       lift: 'Der Eingang liegt gegenüber vom Strand, auf der anderen Straßenseite, und öffnet um zehn. Hin und zurück 2,70 €, ab 65 mit Ausweis kostenlos.',
       castle: 'Eintritt frei. Es gibt drei Ebenen, die ältesten Teile liegen oben. Bei klarem Wetter siehst du von dort die Insel Tabarca und links davon nur noch Meer.',
       cruz: 'In etwa einer Woche schmücken die Nachbarn diese Gassen mit Kreuzen aus Blumen, und auf dem Fest muss jemand einen Tonkrug zerschlagen, einen Botijo. Heute ist es ruhig: weiße Wände, blaue Rahmen, Blumentöpfe.',
@@ -88,7 +88,7 @@ export default call({
     dayIntro: 'Трохи менше шести кілометрів: до першої місто, після першої втіха.',
     s: {
       off: 'Почни з моря. Іди вздовж причалу, на Puerta del Mar праворуч, і за чверть години від корабля в тебе під ногами пісок.',
-      beach: 'Стань посеред пляжу й подивися на скелю під замком: чоло, ніс, підборіддя. Це Обличчя мавра. За легендою, тут скам’янів халіф, з горя за дочкою Кантарою й Алі, якого вона кохала. Вимов Алі й Кантара одним подихом і почуєш майже Аліканте.',
+      beach: 'Підійди до води на початку пляжу, обернися й подивися на скелю під замком: чоло, ніс, підборіддя. Це Обличчя мавра. За легендою, тут скам’янів халіф, з горя за дочкою Кантарою й Алі, якого вона кохала. Вимов Алі й Кантара одним подихом і почуєш майже Аліканте.',
       lift: 'Вхід навпроти пляжу, через дорогу, відчиняють о десятій. Туди й назад 2,70 €, від 65 років із документом безплатно.',
       castle: 'Вхід безплатний. Рівнів три, найстаріше нагорі. За ясної погоди звідти видно острів Табарка, а ліворуч від нього саме море.',
       cruz: 'Десь за тиждень сусіди приберуть ці вулички хрестами з квітів, а на святі комусь доведеться розбити глиняний глек, ботіхо. Сьогодні тут тихо: білі стіни, сині рами, вазони.',
