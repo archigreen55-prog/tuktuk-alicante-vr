@@ -2,7 +2,7 @@
 // checkEvents(data, { ids: the stories an event may lead to, posters: the drawings of src/ui/posters.js }) returns { errors: [text], notes: [text], n }
 // By hand, also beside the common file: node check-events.mjs events.json
 import { readFileSync } from 'node:fs';
-const LANGS = ['uk', 'en', 'es', 'de'], OFFICIAL = /(^|\.)(alicante\.es|alicanteturismo\.com|spain\.info|comunitatvalenciana\.com|puertoalicante\.com|theoceanrace\.com|alicantepuertodesalida\.com|semanasantaalicante\.com|hogueras\.es|mediamaratondealicante\.com)$/, WHEN = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
+const LANGS = ['uk', 'en', 'es', 'de'], OFFICIAL = /(^|\.)(alicante\.es|alicanteturismo\.com|spain\.info|comunitatvalenciana\.com|puertoalicante\.com|theoceanrace\.com|alicantepuertodesalida\.com|semanasantaalicante\.com|hogueras\.es|mediamaratondealicante\.com|marqalicante\.com)$/, WHEN = /^\d{4}-\d\d-\d\dT\d\d:\d\d$/;
 const real = (s) => { const d = new Date(s + ':00Z'); return WHEN.test(s || '') && !Number.isNaN(+d) && d.toISOString().slice(0, 16) === s; }, day = (s) => String(+s.slice(8, 10)), has = (text, n) => new RegExp(`(^|\\D)${n}(\\D|$)`).test(text);
 export function checkEvents(data, { ids = null, posters = null } = {}) {
   const errors = [], notes = [], seen = new Set(), list = (data && data.events) || []; if (data.zone !== 'Europe/Madrid') errors.push('zone'); if (!(data.days >= 1 && data.days <= 60)) errors.push('days');
