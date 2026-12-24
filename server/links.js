@@ -2,8 +2,10 @@
 // Paper cannot be changed, this table can: a card leads where the line below says, from the next release on. The name of a card is <where it lies>-<its language>
 // and is also what the counter remembers (?from=, src/count.js): tuk = in the tuk-tuk, port = at the ship. A new card = a new line; never remove one that has been printed.
 export const SERVER = 'https://crazy-tuk.archigreen55.workers.dev';   // the Worker: rooms, town, table, sums; the same as "live" in data/races/index.json
-const game = (from, lang) => `/?from=${from}&lang=${lang}`;
+const GAME = '/play', game = (from, lang) => `${GAME}?from=${from}&lang=${lang}`;   // straight into the game, not to the landing page at the root: every step more loses guests
 export const CARDS = Object.fromEntries(['tuk', 'port'].flatMap((place) => ['es', 'en', 'de'].map((lang) => [`${place}-${lang}`, game(`${place}-${lang}`, lang)])));
 
 // where a card leads: [its name or 'other', the address]; an unknown card still opens the game
-export function follow(id) { const c = String(id || '').toLowerCase(); return Object.hasOwn(CARDS, c) ? [c, CARDS[c]] : ['other', '/']; }
+export function follow(id) { const c = String(id || '').toLowerCase(); return Object.hasOwn(CARDS, c) ? [c, CARDS[c]] : ['other', GAME]; }
+// what the counter takes for ?from=: a card, 'page', the landing page (tools/landing/page.js), or 'google', the pages about places and ships (docs/pages.md)
+export const isSource = (id) => id === 'page' || id === 'google' || Object.hasOwn(CARDS, id);

@@ -17,7 +17,7 @@ a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px
 <body>
 <h1>ALICANTUK</h1>
 <p>There is no such page here, but the game is one tap away.</p>
-<a href="/">To the game</a>
+<a href="/play">To the game</a>
 <script>
 const T = { uk: ['Такої сторінки тут немає, але до гри один дотик.', 'До гри'], es: ['Aquí no existe esa página, pero el juego está a un toque.', 'Al juego'], de: ['Diese Seite gibt es hier nicht, aber das Spiel ist nur einen Fingertipp entfernt.', 'Zum Spiel'] };
 const l = (navigator.languages || [navigator.language || 'en']).map((x) => x.slice(0, 2).toLowerCase()).find((x) => x === 'en' || T[x]), a = document.querySelector('a');

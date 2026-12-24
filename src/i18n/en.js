@@ -81,7 +81,7 @@ export default {
   'st.ready': 'Let’s go!', 'btn.play': 'Play', 'btn.playKb': 'Play (keyboard)',
   'title.sub': 'ALICANTE', 'title.tag': 'Tuk-tuk racing through the real streets of Alicante', 'title.crazy': 'WILD RIDE', 'title.crazySub': 'race · drift · nitro · tips',
   'title.tour': 'Real tour', 'title.tourSub': 'calm ride with tourists', 'title.free': 'Free ride', 'title.freeSub': 'ride about, pick people up',
-  'title.settings': 'Settings', 'title.help': 'Help', 'title.level': 'Level', 'title.best': 'Best',
+  'title.about': 'About', 'title.settings': 'Settings', 'title.help': 'Help', 'title.level': 'Level', 'title.best': 'Best',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · photos: Wikimedia Commons · 3D: Sketchfab · sounds: credits',
   'tip.1': '<b>Tip:</b> hit the gate dead-centre for +25 € and a combo.', 'tip.2': '<b>Tip:</b> the handbrake at speed makes the tuk-tuk slide. Long slides pay.',
   'tip.3': '<b>Tip:</b> nitro works from a standstill too, and it is the only way above 70 km/h.', 'tip.4': '<b>Tip:</b> passing a wall closely at speed without touching it pays.',

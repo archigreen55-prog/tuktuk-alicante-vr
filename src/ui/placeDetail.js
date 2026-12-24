@@ -120,7 +120,7 @@ export function createPlaceDetail({ setPaused, book = () => null, onMap = null, 
       const foot = el('div', 'pd-foot', null, text), to = (id, sign) => { const q = id && B.text(id); if (!q) return; const b = el('button', null, sign < 0 ? `‹ ${q.name || q.title}` : `${q.name || q.title} ›`, foot); b.addEventListener('click', () => { B.stop(); api.show(q); }); };
       if (!pl.events) to(B.step(pl.id, -1), -1); if (onMap && !story.room) { const b = el('button', null, `🗺 ${t(pl.events ? 'ag.map' : 'sto.map')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onMap(story.at[0], story.at[1], pl.id); }); } if (story.album) { const b = el('button', null, `⛪ ${t('sto.inside')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); B.album(story.album); }); } if (!pl.events) to(B.step(pl.id, 1), 1); else { const b = el('button', null, t('sto.album'), foot); b.addEventListener('click', () => { B.stop(); doClose(false); B.album(); }); }
       if (onGo && canGo(story)) { const b = el('button', 'go', `🛺 ${t('sto.go2')}`, foot); b.addEventListener('click', () => { B.stop(); doClose(false); onGo(pl.id); }); }
-      if (!pl.events) bookPill(foot, { text: 'book.see', place: pl.real });   // he has read about it: the way to the real tuk-tuk
+      if (!pl.events) bookPill(foot, { text: 'book.see', place: pl.real, id: pl.id });   // he has read about it: the way to the real tuk-tuk
     }
     voice(); text.scrollTop = 0;
   }
