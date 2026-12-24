@@ -5,11 +5,11 @@ export default {
   // averages of ten years; strips in months from 1 January: lifeguards, help into the water, dogs
   block: { kind: 'wave', sea: [14.9, 14.2, 14.6, 16.1, 19.1, 22.9, 26.2, 27.2, 25.6, 22.8, 19.1, 16.4], strips: [[[5, 8.5]], [[6, 8.5]], [[0, 2.03], [10, 12]]] },
   walks: [['lift', 261], ['santaMaria', 437], ['casaCarbonell', 441], ['townHall', 475], ['explanada', 546], ['terminal', 1269]], pass: ['beach'],
-  sources: [['Ayuntamiento de Alicante', 'https://www.alicante.es/es/node/49380'], ['Ayuntamiento de Alicante, socorrismo', 'https://www.alicante.es/es/noticias/alicante-da-inicio-temporada-alta-playas-servicio-diario-socorrismo'], ['Ayuntamiento de Alicante, fuegos artificiales', 'https://www.alicante.es/es/node/49079'], ['SeaTemperature.info', 'https://seatemperature.info/alicante-water-temperature.html']],
+  sources: [['Ayuntamiento de Alicante', 'https://www.alicante.es/es/node/49380'], ['Ayuntamiento de Alicante, plan de la playa', 'https://www.alicante.es/sites/default/files/documentos/202110/plan-s-y-s-playa-postiguet.pdf'], ['Ayuntamiento de Alicante, socorrismo', 'https://www.alicante.es/es/noticias/alicante-da-inicio-temporada-alta-playas-servicio-diario-socorrismo'], ['Ayuntamiento de Alicante, fuegos artificiales', 'https://www.alicante.es/es/node/49079'], ['SeaTemperature.info', 'https://seatemperature.info/alicante-water-temperature.html']],
   en: {
     title: 'Postiguet Beach, Alicante: sea temperature and what to know', desc: 'How warm the sea is month by month, when lifeguards are on duty, where to get into the water with a wheelchair and how far the beach is from the ship.',
     h1: 'Postiguet Beach', lead: 'The beach in the middle of town, with a castle above it. Swim, look for the Moor’s Face in the rock and take the lift to the top: it all fits into one morning.', go: 'What to look for', alt: 'Postiguet Beach from the air: a strip of sand between the blue sea and the bare mountain with Santa Bárbara Castle on top',
-    facts: [['Entry', 'Free', 'Open day and night'], ['Sand', 'Light and fine', 'About 900 metres long, 50 wide'], ['Lifeguards', '10:00–20:00', 'Every day, 1 June to mid-September'], ['From the ship', '17 minutes', '1.3 kilometres on foot from the cruise terminal']],
+    facts: [['Entry', 'Free', 'Open day and night'], ['Sand', 'Light and fine', 'About 800 metres long, 50 wide'], ['Lifeguards', '10:00–20:00', 'Every day, 1 June to mid-September'], ['From the ship', '17 minutes', '1.3 kilometres on foot from the cruise terminal']],
     note: 'Checked on 24 December 2026. The beach flies the Blue Flag, and in September 2026 its water was rated excellent.',
     stops: 'Five things to find here', stopsIntro: 'Walking the whole beach takes twelve minutes. The poet is at the town end, the bronze woman a little beyond the lift.',
     labels: { postiguet: 'The sand', dario: 'The poet', caradelmoro: 'Moor’s Face', lift: 'Lift', despertar: 'Awakening' },
@@ -28,7 +28,7 @@ export default {
   es: {
     title: 'Playa del Postiguet: temperatura del mar y qué saber antes', desc: 'Cómo está el agua cada mes, cuándo hay socorristas, por dónde se entra al mar en silla de ruedas y cuánto se tarda a pie desde el crucero hasta la arena.',
     h1: 'Playa del Postiguet', lead: 'La playa del centro, con un castillo encima. Un baño, la Cara del Moro en la roca y el ascensor hasta la cima: todo cabe en una mañana.', go: 'Qué buscar', alt: 'La playa del Postiguet desde el aire: una franja de arena entre el mar azul y el monte pelado con el castillo de Santa Bárbara en lo alto',
-    facts: [['Entrada', 'Gratis', 'Abierta día y noche'], ['Arena', 'Clara y fina', 'Unos 900 metros de largo y 50 de ancho'], ['Socorristas', '10:00–20:00', 'A diario, del 1 de junio a mediados de septiembre'], ['Desde el crucero', '17 minutos', '1,3 kilómetros a pie desde la terminal']],
+    facts: [['Entrada', 'Gratis', 'Abierta día y noche'], ['Arena', 'Clara y fina', 'Unos 800 metros de largo y 50 de ancho'], ['Socorristas', '10:00–20:00', 'A diario, del 1 de junio a mediados de septiembre'], ['Desde el crucero', '17 minutos', '1,3 kilómetros a pie desde la terminal']],
     note: 'Datos comprobados el 24 de diciembre de 2026. La playa tiene Bandera Azul, y en septiembre de 2026 su agua se calificó de excelente.',
     stops: 'Cinco cosas que buscar aquí', stopsIntro: 'Recorrer la playa entera lleva doce minutos. El poeta está en el lado del centro; la mujer de bronce, un poco más allá del ascensor.',
     labels: { postiguet: 'La arena', dario: 'El poeta', caradelmoro: 'Cara del Moro', lift: 'Ascensor', despertar: 'Despertar' },
@@ -47,7 +47,7 @@ export default {
   de: {
     title: 'Strand Postiguet in Alicante: Wassertemperatur und Tipps', desc: 'Wie warm das Meer in jedem Monat ist, wann Rettungsschwimmer da sind, wo man mit dem Rollstuhl ins Wasser kommt und wie weit es vom Schiff aus ist.',
     h1: 'Strand Postiguet', lead: 'Der Strand mitten in der Stadt, mit einer Burg darüber. Schwimmen, im Fels das Gesicht des Mauren suchen, mit dem Aufzug nach oben: Alles passt in einen Vormittag.', go: 'Was es zu entdecken gibt', alt: 'Der Strand Postiguet aus der Luft: ein Streifen Sand zwischen dem blauen Meer und dem kahlen Berg mit der Burg Santa Bárbara',
-    facts: [['Eintritt', 'Frei', 'Tag und Nacht offen'], ['Sand', 'Hell und fein', 'Rund 900 Meter lang, 50 breit'], ['Rettungsschwimmer', '10:00–20:00', 'Täglich, 1. Juni bis Mitte September'], ['Vom Schiff', '17 Minuten', '1,3 Kilometer zu Fuß vom Kreuzfahrtterminal']],
+    facts: [['Eintritt', 'Frei', 'Tag und Nacht offen'], ['Sand', 'Hell und fein', 'Rund 800 Meter lang, 50 breit'], ['Rettungsschwimmer', '10:00–20:00', 'Täglich, 1. Juni bis Mitte September'], ['Vom Schiff', '17 Minuten', '1,3 Kilometer zu Fuß vom Kreuzfahrtterminal']],
     note: 'Geprüft am 24. Dezember 2026. Der Strand trägt die Blaue Flagge, und im September 2026 wurde sein Wasser mit „ausgezeichnet“ bewertet.',
     stops: 'Fünf Dinge zum Entdecken', stopsIntro: 'Der ganze Strand ist zu Fuß in zwölf Minuten geschafft. Der Dichter steht am Ende zur Stadt hin, die Frau aus Bronze ein Stück hinter dem Aufzug.',
     labels: { postiguet: 'Der Sand', dario: 'Der Dichter', caradelmoro: 'Gesicht des Mauren', lift: 'Aufzug', despertar: 'Erwachen' },
@@ -66,7 +66,7 @@ export default {
   uk: {
     title: 'Пляж Постігет в Аліканте: температура моря й поради', desc: 'Яке море щомісяця, коли на пляжі є рятувальники, де до води можна дістатися на візку й скільки йти сюди пішки від круїзного лайнера.',
     h1: 'Пляж Постігет', lead: 'Пляж посеред міста, а над ним замок. Скупатися, знайти на скелі обличчя мавра й піднятися ліфтом на вершину: усе це вміщається в один ранок.', go: 'Що тут шукати', alt: 'Пляж Постігет із повітря: смуга піску між синім морем і голою горою із замком Санта-Барбара',
-    facts: [['Вхід', 'Безплатний', 'Відкрито вдень і вночі'], ['Пісок', 'Світлий і дрібний', 'Близько 900 метрів завдовжки, 50 завширшки'], ['Рятувальники', '10:00–20:00', 'Щодня з 1 червня до середини вересня'], ['Від лайнера', '17 хвилин', '1,3 кілометра пішки від причалу']],
+    facts: [['Вхід', 'Безплатний', 'Відкрито вдень і вночі'], ['Пісок', 'Світлий і дрібний', 'Близько 800 метрів завдовжки, 50 завширшки'], ['Рятувальники', '10:00–20:00', 'Щодня з 1 червня до середини вересня'], ['Від лайнера', '17 хвилин', '1,3 кілометра пішки від причалу']],
     note: 'Звірено 24 грудня 2026 року. Над пляжем Блакитний прапор, а у вересні 2026 року його воду оцінили як відмінну.',
     stops: 'П’ять речей, які варто знайти', stopsIntro: 'Пройти весь пляж можна за дванадцять хвилин. Поет стоїть з боку центру, бронзова жінка трохи далі за ліфт.',
     labels: { postiguet: 'Пісок', dario: 'Поет', caradelmoro: 'Обличчя мавра', lift: 'Ліфт', despertar: 'Пробудження' },
