@@ -12,7 +12,8 @@ import { t, getLang, setLang, LANGS } from '../i18n.js';
 import { fillSettingsPanel } from './settingsPanel.js';
 import { fillHelpTables } from './help.js';
 import { bookPill } from './bookButton.js';
-import { GAME } from '../config.js';
+import { cameFrom } from '../count.js';
+import { GAME, sitePage } from '../config.js';
 
 const CSS = /* css */ `
 #overlay.ts.live { background: transparent; } #overlay.ts.live .ts-bg { opacity: 0; }
@@ -41,7 +42,8 @@ const CSS = /* css */ `
 #overlay.ts .ts-bottom { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 4px 14px 9px; font-size: 12px; color: #e3edf7; text-shadow: 0 1px 3px #000; z-index: 1; }
 #overlay.ts .ts-credits { line-height: 1.3; } #overlay.ts .ts-credits button { color: #ffd166; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; text-decoration: underline; text-shadow: inherit; }
 #overlay.ts .ts-small { display: flex; gap: 14px; align-items: center; white-space: nowrap; }
-#overlay.ts .ts-small button { font: 600 13px system-ui, sans-serif; padding: 6px 4px; min-height: 32px; border: 0; background: none; color: #e3edf7; text-shadow: 0 1px 3px #000; cursor: pointer; touch-action: manipulation; }
+#overlay.ts .ts-small button, #overlay.ts .ts-small a { font: 600 13px system-ui, sans-serif; padding: 6px 4px; min-height: 32px; border: 0; background: none; color: #e3edf7; text-shadow: 0 1px 3px #000; cursor: pointer; touch-action: manipulation; }
+#overlay.ts .ts-small a { display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; } #overlay.ts a.ts-logo { color: inherit; text-decoration: none; }
 #overlay.ts #vrbutton { position: static !important; width: auto !important; left: auto !important; bottom: auto !important; margin: 0 !important; font: 700 13px system-ui, sans-serif !important; padding: 6px 12px !important; border-radius: 10px !important; border: 1px solid rgba(255, 209, 102, .7) !important; color: #ffd166 !important; background: rgba(16, 22, 28, .6) !important; opacity: 1 !important; }
 html.ui-phone #overlay.ts #vrbutton { display: none !important; }
 #overlay.ts .ts-rotate { display: none; }
@@ -73,7 +75,7 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
   #overlay.ts .ts-big { width: 320px; min-height: 140px; font-size: 32px; } #overlay.ts .ts-big small { font-size: 15px; }
   #overlay.ts .ts-side { width: 220px; } #overlay.ts .ts-mid-btn { min-height: 64px; font-size: 19px; } #overlay.ts .ts-mid-btn small { font-size: 13px; }
   #overlay.ts .ts-level { font-size: 15px; } #overlay.ts .ts-best { font-size: 16px; padding: 8px 20px; }
-  #overlay.ts .ts-bottom { font-size: 14px; padding: 4px 20px 12px; } #overlay.ts .ts-small button { font-size: 15px; }
+  #overlay.ts .ts-bottom { font-size: 14px; padding: 4px 20px 12px; } #overlay.ts .ts-small button, #overlay.ts .ts-small a { font-size: 15px; }
   #overlay.ts .ts-top { padding: 14px 20px 0; font-size: 14px; }
 }
 /* portrait: one column (the mock-up docs/img/mock-title-portrait-uk.png) */
@@ -84,7 +86,7 @@ html.ui-phone #overlay.ts #vrbutton { display: none !important; }
   #overlay.ts .ts-side { flex-direction: row; width: 100%; gap: 12px; } #overlay.ts .ts-mid-btn { flex: 1; min-height: 76px; }
   #overlay.ts .ts-best { width: 100%; box-sizing: border-box; padding: 10px 16px; font-size: 15px; }
   #overlay.ts .ts-rotate { display: block; margin-top: auto; width: 100%; box-sizing: border-box; padding: 14px 16px; border: 2px dashed rgba(255, 255, 255, .7); border-radius: 16px; background: rgba(16, 22, 28, .45); font: 700 15px/1.3 system-ui, sans-serif; color: #fff; text-align: center; text-shadow: 0 1px 4px #000; }
-  #overlay.ts .ts-bottom { align-items: flex-start; } #overlay.ts .ts-credits { max-width: 62%; } #overlay.ts .ts-small { flex-direction: column; align-items: flex-end; gap: 2px; white-space: normal; }
+  #overlay.ts .ts-bottom { align-items: flex-start; } #overlay.ts .ts-credits { max-width: 62%; } #overlay.ts .ts-small { flex-direction: column; align-items: flex-end; gap: 2px; white-space: normal; } #overlay.ts .ts-small a { display: none; }   /* no room for a third row: the name leads to the same page */
   #overlay.ts .ts-help { grid-template-columns: 1fr; }
 }
 `;
@@ -104,7 +106,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   const langBox = el('div', 'ts-lang', null, top);
   const langBtns = LANGS.map(([id, label]) => { const b = el('button', null, label, langBox); b.dataset.lang = id; b.addEventListener('click', () => { setLang(id); }); return b; });
   const mid = el('div', 'ts-mid', null, root);
-  const logo = el('div', 'ts-logo', null, mid);
+  const home = () => sitePage(getLang(), { from: cameFrom() }), logo = el(home() ? 'a' : 'div', 'ts-logo', null, mid);   // the name leads to the landing page, where there is one
   const name = el('div', 'ts-name', '', logo);
   const sub = el('div', 'ts-sub', '', logo); const tag = el('div', 'ts-tag', '', logo);
   // loading
@@ -138,10 +140,11 @@ export function createTitleScreen({ root, api, isPhone }) {
   const goOn = el('button', 'ts-friends', ''); goOn.id = 'resumeBtn'; goOn.style.display = 'none'; menu.insertBefore(goOn, row); goOn.addEventListener('click', (e) => api.resume(e));   // after a reload in the middle of a free ride
   const best = el('div', 'ts-best', '', under); best.id = 'best';
   const rotate = el('div', 'ts-rotate', '', menu);
-  // bottom bar: the short credits (the full list in a drawer), Settings, Help, the VR button
+  // bottom bar: the short credits (the full list in a drawer), the landing page, Settings, Help, the VR button
   const bottom = el('div', 'ts-bottom', null, root);
   const credits = el('div', 'ts-credits', null, bottom);
   const small = el('div', 'ts-small', null, bottom);
+  const about = home() && el('a', null, '', small);
   const setBtn = el('button', null, '', small); setBtn.id = 'settingsBtn'; setBtn.addEventListener('click', () => openDrawer(settings));
   const helpBtn = el('button', null, '', small); helpBtn.id = 'helpBtn'; helpBtn.addEventListener('click', () => openDrawer(help));
   // drawers
@@ -171,6 +174,7 @@ export function createTitleScreen({ root, api, isPhone }) {
     goOn.textContent = '▶ ' + (api.resumeLabel ? api.resumeLabel() : t('title.resume'));
     town.textContent = '🌍 ' + t('town.title'); friends.textContent = '👥 ' + t('title.friends');
     rotate.textContent = t('title.rotate');
+    if (about) { logo.href = about.href = home(); about.textContent = t('title.about'); }
     setBtn.textContent = t('title.settings'); helpBtn.textContent = t('title.help');
     setTitle.textContent = t('title.settings').replace(' ⚙', ''); helpTitle.textContent = t('ph.help'); creditsTitle.textContent = t('title.creditsTitle');
     credits.textContent = ''; credits.append('© OpenStreetMap contributors · © IGN · ');

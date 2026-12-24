@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Alicantuk: гра, у якій ти їздиш Аліканте на тук‑туку</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Безкоштовна гра в браузері: їдь тук‑туком справжніми вулицями Аліканте. Нічого не треба встановлювати.">
+<link rel="canonical" href="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/uk">
+<link rel="alternate" hreflang="es" href="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/es">
+<link rel="alternate" hreflang="en" href="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/en">
+<link rel="alternate" hreflang="de" href="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/de">
+<link rel="alternate" hreflang="uk" href="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/uk">
+<link rel="alternate" hreflang="x-default" href="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Alicantuk">
+<meta property="og:title" content="Alicantuk: гра, у якій ти їздиш Аліканте на тук‑туку">
+<meta property="og:description" content="Безкоштовна гра в браузері: їдь тук‑туком справжніми вулицями Аліканте. Нічого не треба встановлювати.">
+<meta property="og:url" content="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/uk">
+<meta property="og:image" content="https://archigreen55-prog.github.io/tuktuk-alicante-vr/landing/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E5A3C">
+<link rel="icon" href="../assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<link rel="preload" as="font" type="font/woff2" href="font/dela-cyrillic.woff2" crossorigin>
+<style>
+@font-face{font-family:Dela;src:url(font/dela-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Dela;src:url(font/dela-cyrillic.woff2) format("woff2");font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+@font-face{font-family:Onest;src:url(font/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:Onest;src:url(font/onest-cyrillic.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+2116}
+:root{--sun:#FFC629;--roof:#0E5A3C;--sea:#00567A;--ink:#14241D;--rose:#A8425A;--slate:#23313A;--sand:#F6EFE2;--head:Dela,"Arial Black",system-ui,sans-serif;--text:Onest,system-ui,sans-serif;--pad:16px;--top:56px}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 22px);-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.5 var(--text)}
+h1,h2,h3,h4,p,ul,figure,fieldset{margin:0;padding:0;border:0}ul{list-style:none}
+img,video{display:block;width:100%;height:auto}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:inherit}
+h1,h2{font-family:var(--head);font-weight:400;text-wrap:balance}
+h1{font-size:clamp(28px,8vw,33px);line-height:1.14}
+h2{font-size:clamp(26px,7vw,46px);line-height:1.14}
+h3{font-size:20px;line-height:1.25;font-weight:750}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wide{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.say{max-width:640px;display:grid;gap:12px}
+[hidden]{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:56px;padding:10px 22px;border-radius:12px;font-weight:750;font-size:18px;line-height:1.2;text-align:center;text-decoration:none;color:#fff;touch-action:manipulation}
+.btn svg{flex:none;width:18px;height:18px}
+.btn.play{background:var(--ink)}.btn.play svg{color:var(--sun)}
+.btn.book{background:var(--sea)}.btn.book svg{width:23px;height:23px}
+.btn:active{transform:translateY(2px)}
+
+/* the roof with its fringe */
+.roof{position:sticky;top:0;z-index:20;overflow-x:clip;background:var(--roof);color:#fff}
+.roof-in{display:flex;align-items:center;gap:10px;height:var(--top);max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.logo{margin-right:auto;font:400 20px/1 var(--head);letter-spacing:.01em;color:#fff;text-decoration:none;padding:12px 0}
+.btn.go{flex:none;min-height:44px;padding:6px 16px;font-size:16px;background:var(--sun);color:var(--ink);gap:9px;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.btn.go svg{width:14px;height:14px}.btn.play.go svg{color:var(--ink)}
+.past .btn.go{flex:none;opacity:1;visibility:visible}
+.lang{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:44px;height:44px;font-weight:700;font-size:16px}
+.lang::after{content:"";width:8px;height:8px;margin-top:-4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lang select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.lang select option{color:#000}
+.lang:focus-within{outline:3px solid #fff;border-radius:8px}
+.roof :focus-visible{outline-color:#fff}
+.fringe{position:absolute;left:-20px;right:-20px;top:100%;height:15px;pointer-events:none;transform-origin:50% 0;transform:skewX(var(--sway,0deg));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='15'%3E%3Cpath d='M0 0v1.5a13 12 0 0 0 26 0V0z' fill='%23fff'/%3E%3Cpath d='M0 0h26a13 10 0 0 1-26 0z' fill='%230E5A3C'/%3E%3C/svg%3E") 50% 0/26px 15px repeat-x}
+
+/* the cab: windscreen and dashboard */
+.cab{background:var(--sun);padding:21px 10px 0;overflow:hidden}
+.glass{--a:7deg;position:relative;overflow:hidden;aspect-ratio:1.4;border:7px solid var(--ink);border-radius:26px 26px 14px 14px;background:#8fb7cf;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.glass .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.glass .true{clip-path:polygon(50% 100%,58.8% 0,0 0,0 100%)}
+.side{position:absolute;top:10px;padding:5px 11px;border-radius:7px;background:rgba(20,36,29,.82);color:#fff;font-weight:650;font-size:14px;line-height:1.3;transition:opacity .2s;pointer-events:none}
+.side.a{left:10px}.side.b{right:10px}.side.off{opacity:0}
+.wiper{position:absolute;left:50%;bottom:-9px;width:0;height:104%;transform:rotate(var(--a));transform-origin:50% 100%;pointer-events:none}
+.wiper i,.wiper b{position:absolute;background:var(--ink);box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.wiper i{left:-3px;bottom:0;width:6px;height:52%;border-radius:3px}
+.wiper b{left:-4.5px;bottom:20%;width:9px;height:77%;border-radius:5px}
+.knob{position:absolute;left:-24px;bottom:46%;width:48px;height:48px;padding:0;border:3px solid var(--ink);border-radius:50%;background:var(--sun);color:var(--ink);display:grid;place-items:center;pointer-events:auto;cursor:grab;touch-action:pan-y}
+.knob svg{width:26px;height:15px;transform:rotate(calc(-1*var(--a)))}
+.knob:focus-visible{outline:4px solid #fff;outline-offset:0;border-radius:50%}
+.dash{margin:14px -10px 0;padding:34px var(--pad) 26px;display:grid;gap:12px;background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/20px 20px repeat-x var(--sun)}
+.sub{font-size:18px;line-height:1.42;font-weight:550;text-wrap:pretty}
+.acts{display:grid;gap:10px;margin-top:4px}
+.note{font-size:15px;line-height:1.4}
+
+/* the windows: the game */
+.game{padding:52px 0 56px}
+.game .wide{display:grid;gap:26px}
+.windows{display:grid;gap:26px}
+.pane{position:relative;overflow:hidden;border:5px solid var(--ink);border-radius:18px;background:var(--ink)}
+.w figcaption{padding-top:12px;display:grid;gap:3px}
+.w:not(.big){display:grid;grid-template-columns:44% 1fr;gap:16px;align-items:center}.w:not(.big) figcaption{padding:0}
+.hold{position:absolute;right:4px;bottom:4px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.hold i{width:30px;height:30px;border-radius:50%;background:rgba(20,36,29,.78) linear-gradient(#fff,#fff) 10px 50%/3.5px 12px no-repeat;position:relative}
+.hold i::after{content:"";position:absolute;left:16.5px;top:9px;width:3.5px;height:12px;background:#fff}
+.hold[aria-pressed=true] i{background:rgba(20,36,29,.78)}.hold[aria-pressed=true] i::after{left:11px;top:8px;width:0;height:0;background:none;border:solid transparent;border-width:7px 0 7px 11px;border-left-color:#fff}
+
+/* the paving of the Explanada */
+.waves{height:66px;background:var(--sand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='66'%3E%3Cg fill='none' stroke-width='11'%3E%3Cpath d='M-30 5.5q15-14 30 0t30 0 30 0 30 0 30 0 30 0' stroke='%23A8425A'/%3E%3Cpath d='M-30 27.5q15-14 30 0t30 0 30 0 30 0 30 0 30 0' stroke='%2323313A'/%3E%3Cpath d='M-30 49.5q15-14 30 0t30 0 30 0 30 0 30 0 30 0' stroke='%23A8425A'/%3E%3C/g%3E%3C/svg%3E") 50% 4px/120px 66px repeat-x}
+
+/* outside: the city and the ticket */
+.city{background:var(--sea);color:#fff;padding:46px 0 60px}
+.city :focus-visible{outline-color:var(--sun)}
+.trip{display:grid;gap:30px;margin-top:24px}
+.places{display:flex;gap:14px;margin:0 calc(-1*var(--pad));padding:4px var(--pad) 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);overscroll-behavior-x:contain;scrollbar-width:none}.places::-webkit-scrollbar{display:none}
+.place{flex:none;width:234px;scroll-snap-align:start;display:flex;flex-direction:column;gap:8px}
+.pick{display:block;width:100%;padding:0;border:0;background:none;color:inherit;text-align:left;touch-action:manipulation}
+.ph{position:relative;display:block}.ph img{border-radius:14px;aspect-ratio:3/3.7;object-fit:cover;transition:box-shadow .15s}
+.pick strong{display:block;padding-top:10px;font-size:19px;line-height:1.25;font-weight:750}
+.place p{font-size:15.5px;line-height:1.45}
+.drive{margin-top:auto;align-self:start;display:inline-flex;align-items:center;min-height:44px;font-weight:650;font-size:16px;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.mark{position:absolute;left:10px;right:10px;bottom:10px;display:flex}
+.mark span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 12px;border-radius:10px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;line-height:1.2}
+.mark .no::before{content:"";flex:none;width:14px;height:14px;background:linear-gradient(currentColor,currentColor) 50%/14px 2.5px no-repeat,linear-gradient(currentColor,currentColor) 50%/2.5px 14px no-repeat}
+.mark .yes{background:var(--sun)}.mark .yes::before{content:"";flex:none;width:8px;height:14px;margin:-4px 3px 0 3px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(42deg)}
+[aria-pressed=false] .yes,[aria-pressed=true] .no{display:none}
+.pick[aria-pressed=true] img{box-shadow:0 0 0 5px var(--sun)}
+
+.ticket{position:relative;align-self:start;background:#fff;color:var(--ink);border-radius:16px;padding:22px 18px 20px;display:grid;gap:18px}
+.ticket :focus-visible{outline-color:var(--sea)}
+.ticket h3{font:400 24px/1.2 var(--head)}
+.ask{display:grid;gap:8px;min-width:0}
+.ask h4,.ask legend{padding:0;font-size:16px;line-height:1.3;font-weight:700}.ask legend{margin-bottom:8px}
+.none{font-size:15.5px;line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:6px 12px 6px 14px;border:0;border-radius:10px;background:var(--sun);font-weight:650;font-size:16px;line-height:1.2;text-align:left}
+.chips button::after{content:"";flex:none;width:13px;height:13px;background:linear-gradient(45deg,transparent 44%,currentColor 44% 56%,transparent 56%),linear-gradient(-45deg,transparent 44%,currentColor 44% 56%,transparent 56%)}
+.opts{display:flex;gap:7px}
+.opt{position:relative;flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:46px;min-width:0;padding:5px 7px;border:2px solid #B9C6C0;border-radius:10px;background:#fff;font-weight:600;font-size:15.5px;line-height:1.2;text-align:center;touch-action:manipulation;cursor:pointer}
+.opt[aria-pressed=true],.opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.opt input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.opt input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.opt:focus-within{outline:3px solid var(--sea);outline-offset:2px}
+.stub{position:relative;display:grid;gap:12px;margin:4px -18px 0;padding:22px 18px 0;border-top:3px dashed #B9C6C0}
+.stub::before,.stub::after{content:"";position:absolute;top:-14px;width:26px;height:26px;border-radius:50%;background:var(--sea)}.stub::before{left:-14px}.stub::after{right:-14px}
+.lbl{font-size:16px;font-weight:700;line-height:1.3}
+.bubble{padding:12px 14px;border-radius:4px 14px 14px 14px;background:#DDF3D0;font-size:15.5px;line-height:1.45;white-space:pre-line;overflow-wrap:anywhere;display:grid;gap:10px}
+#theirs{padding-top:9px;border-top:1px solid #A9CC97;font-size:14.5px}#theirs:empty{display:none}
+.fine{font-size:14.5px;line-height:1.45;color:#3F5049}
+
+/* short questions */
+.asks{padding:52px 0 60px}
+.asks .wide{display:grid;gap:18px}
+.asks details{border-top:2px solid var(--ink)}.asks details:last-child{border-bottom:2px solid var(--ink)}
+.asks summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:12px 0;font-weight:700;font-size:18px;line-height:1.3;cursor:pointer;list-style:none}.asks summary::-webkit-details-marker{display:none}
+.asks summary::after{content:"";flex:none;width:11px;height:11px;margin:-6px 4px 0 0;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(45deg)}.asks [open] summary::after{transform:rotate(225deg);margin-top:6px}
+.asks details p{padding:0 40px 20px 0;max-width:640px}
+
+/* the back of the tuk-tuk */
+.rear{background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 0 0/20px 20px repeat-x var(--sun);padding:52px 0 40px}
+.rear .wide{display:grid;gap:26px;justify-items:center}
+.plate{display:inline-flex;border:4px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff;font:400 26px/1 var(--head)}
+.plate i{display:flex;align-items:flex-end;padding:6px 9px;background:#1546A0;color:#fff;font:700 13px/1 var(--text)}.plate span{padding:11px 16px 12px}
+.legal{width:100%;max-width:640px;display:grid;gap:8px;font-size:15px;line-height:1.5}
+.legal summary{display:inline-block;min-height:44px;padding:10px 0;font-weight:650;cursor:pointer;text-decoration:underline;text-underline-offset:4px}.legal li{padding:4px 0}.legal ul{padding-top:6px}
+
+/* the way to WhatsApp, always at hand beside the places */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:3px solid var(--sun);transform:translateY(110%);visibility:hidden;transition:transform .22s,visibility .22s}
+.bar.on{transform:none;visibility:visible}.bar p{font-weight:700;font-size:16px;line-height:1.25}.bar .btn{min-height:50px;padding:8px 16px;font-size:16.5px}
+
+@media (min-width:640px){
+  :root{--pad:24px}
+  .windows{grid-template-columns:1fr 1fr}.w.big{grid-column:1/-1}.w:not(.big){display:block}.w:not(.big) figcaption{padding-top:12px}
+  .acts{grid-template-columns:auto auto;justify-content:start}
+}
+/* a phone held sideways, a tablet, a computer: the windscreen beside the dashboard */
+@media (min-width:760px){
+  .cab{padding:32px var(--pad) 0;display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,1fr);align-items:center;column-gap:36px;max-width:none}
+  .glass{justify-self:end;width:min(100%,calc((100svh - var(--top) - 80px)*1.4),760px);min-width:300px;margin-bottom:26px}
+  .dash{margin:0;padding:0 0 26px;background:none;max-width:460px}
+  .cab::after{content:"";grid-column:1/-1;height:20px;margin:0 calc(-1*var(--pad));background:repeating-conic-gradient(var(--ink) 0 25%,#fff 0 50%) 50% 0/20px 20px repeat-x}
+  h1{font-size:clamp(26px,3.9vw,54px);line-height:1.1}
+  .acts{grid-template-columns:1fr;justify-content:stretch;max-width:360px}
+}
+@media (min-width:760px) and (max-height:480px){
+  :root{--top:48px}.cab{padding-top:24px;column-gap:24px}.logo{font-size:18px}.dash{gap:7px}.sub{font-size:16px}.note{font-size:14px}.btn{min-height:48px}.acts{gap:8px}h1{font-size:25px}.cab::after{height:12px;background-size:12px 12px}.glass{margin-bottom:14px;border-width:5px;min-width:0;width:calc((100svh - var(--top) - 56px)*1.4)}.dash{padding-bottom:14px}
+}
+@media (min-width:980px){
+  :root{--pad:32px;--top:64px}
+  .logo{font-size:24px}
+  .sub{font-size:21px}
+  .game,.asks{padding:88px 0}.city{padding:72px 0 96px}
+  .game .wide{gap:34px}
+  .windows{grid-template-columns:2.06fr 1fr;grid-template-rows:auto auto;gap:26px 30px}.w.big{grid-column:1;grid-row:1/3}
+  .say p{font-size:19px}
+  .game .btn{justify-self:start;min-width:300px}
+  .trip:not(.solo){grid-template-columns:minmax(0,1fr) 400px;gap:44px}
+  .places{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 18px;margin:0;padding:4px 0;overflow:visible}.place{width:auto}
+  .mark{left:8px;right:8px;bottom:8px}.mark span{padding:5px 11px 5px 10px;font-size:15px}
+  .ticket{position:sticky;top:calc(var(--top) + 26px)}
+  .asks .wide{grid-template-columns:1fr 1.7fr;gap:40px}
+  .bar{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), home = /^\/(es|en|de|uk)?$/.test(location.pathname);
+  if (/^#[ktr]=/.test(location.hash) || ['from', 'place', 'mode', 'pwa', 'autostart'].some(function (k) { return q.has(k); })) location.replace((home ? '/play' : '../') + location.search + location.hash);
+})();
+</script>
+</head>
+<body>
+<header class="roof">
+  <div class="roof-in">
+    <a class="logo" href="#top" aria-label="Alicantuk">ALICANTUK</a>
+    <a class="btn play go" id="go" href="play?lang=uk" data-play tabindex="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C5.9 1.3 5 1.8 5 2.6z" fill="currentColor"/></svg><span data-t="play.short">Грати</span></a>
+    <label class="lang"><span aria-hidden="true">UA</span><select aria-label="Мова" data-a="aria-label:lang"><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option><option value="uk" selected>Українська</option></select></label>
+  </div>
+  <div class="fringe" aria-hidden="true"></div>
+</header>
+
+<main id="top">
+<section class="cab">
+  <div class="glass" id="glass">
+    <img class="shot" src="img/glass-game-s.webp" srcset="img/glass-game-s.webp 1040w, img/glass-game-l.webp 1600w" sizes="(min-width: 760px) 60vw, 100vw" width="1040" height="743" alt="Та сама алея у грі" data-a="alt:alt.game" fetchpriority="high">
+    <img class="shot true" src="img/glass-real-s.webp" srcset="img/glass-real-s.webp 1040w, img/glass-real-l.webp 1600w" sizes="(min-width: 760px) 60vw, 100vw" width="1040" height="743" alt="Explanada de España: алея пальм і хвиляста мозаїка, фотографія" data-a="alt:alt.real">
+    <span class="side a" data-t="real">Насправді</span><span class="side b" data-t="game">У грі</span>
+    <div class="wiper"><i></i><b></b><button type="button" class="knob" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-label="Двірник: веди його, щоб порівняти гру зі справжнім містом" data-a="aria-label:wiper"><svg viewBox="0 0 28 16" aria-hidden="true"><path d="M8 2 2 8l6 6M20 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  </div>
+  <div class="dash">
+    <h1 data-t="h1">Проїдься по Аліканте на тук‑туку</h1>
+    <p class="sub" data-t="sub">Безкоштовна гра справжніми вулицями міста.</p>
+    <div class="acts">
+      <a class="btn play" href="play?lang=uk" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C5.9 1.3 5 1.8 5 2.6z" fill="currentColor"/></svg><span data-t="play">Грати безкоштовно</span></a>
+    </div>
+    <p class="note" id="note" data-t="note">Відкривається просто в браузері, на телефоні й комп’ютері.</p>
+  </div>
+</section>
+
+<section class="game" id="game">
+  <div class="wide">
+    <div class="say"><h2 data-t="g.h">Місто у грі справжнє</h2><p data-t="g.p">Вулиці й будинки стоять там, де й насправді. Торкнися будинку чи статуї, і гра розповість їхню історію.</p></div>
+    <div class="windows">
+      <figure class="w big"><div class="pane"><video muted loop playsinline preload="none" width="720" height="404" poster="img/ride.webp" data-src="img/ride.mp4" aria-label="Запис із гри: тук‑тук мчить Рамблою" data-a="aria-label:g.race.alt"></video><button type="button" class="hold" id="hold" aria-pressed="false" aria-label="Зупинити відео" data-a="aria-label:pause"><i></i></button></div><figcaption><h3 data-t="g.race">Перегони</h3><p data-t="g.race.p">Проти суперників або з друзями: надішли їм посилання.</p></figcaption></figure>
+      <figure class="w"><div class="pane"><img src="img/tour.webp" width="800" height="600" loading="lazy" alt="Кадр із гри: жовтий тук‑тук із пасажирами біля ратуші" data-a="alt:g.tour.alt"></div><figcaption><h3 data-t="g.tour">Тур із пасажирами</h3><p data-t="g.tour.p">Вези гостей від пам’ятки до пам’ятки, без поспіху.</p></figcaption></figure>
+      <figure class="w"><div class="pane"><img src="img/fly.webp" width="800" height="600" loading="lazy" alt="Кадр із гри: політ над білими будинками Санта-Крус до замку" data-a="alt:g.fly.alt"></div><figcaption><h3 data-t="g.fly">Пішки й у повітрі</h3><p data-t="g.fly.p">Вийди з тук‑тука й злети на ранці до самого замку.</p></figcaption></figure>
+    </div>
+    <a class="btn play" href="play?lang=uk" data-play><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.6v14.8c0 .8.9 1.3 1.6.8l11-7.4c.6-.4.6-1.2 0-1.6l-11-7.4C5.9 1.3 5 1.8 5 2.6z" fill="currentColor"/></svg><span data-t="play">Грати безкоштовно</span></a>
+  </div>
+</section>
+
+<div class="waves" aria-hidden="true"></div>
+
+<section class="city" id="real">
+  <div class="wide">
+    <div class="say"><h2 data-t="r.h">Є куди поїхати</h2><p id="rp" data-t="r.p">Кожне з цих місць стоїть і в грі. Торкнись, і поїдеш просто туди.</p></div>
+    <div class="trip solo">
+      <ul class="places" id="places">
+        <li class="place" data-id="explanada">
+          <div class="pick"><span class="ph"><img src="img/explanada.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="explanada">Еспланада</strong></div>
+          <p data-f="explanada">Головний променад Аліканте: чотири ряди пальм уздовж порту і хвиляста мозаїка під ногами з мільйонів мармурових плиток.</p>
+          <a class="drive" href="play?lang=uk&amp;place=explanada" data-play="place=explanada"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="castle">
+          <div class="pick"><span class="ph"><img src="img/castle.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="castle">Замок Санта-Барбара</strong></div>
+          <p data-f="castle">Фортеця на вершині гори Бенакантіль, 166 метрів над морем.</p>
+          <a class="drive" href="play?lang=uk&amp;place=castle" data-play="place=castle"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="santacruzbarrio">
+          <div class="pick"><span class="ph"><img src="img/santacruzbarrio.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="santacruzbarrio">Квартал Санта-Крус</strong></div>
+          <p data-f="santacruzbarrio">Санта-Крус це старий квартал на схилі гори, під самим замком: білі стіни, сині рами й горщики з квітами просто на вулиці.</p>
+          <a class="drive" href="play?lang=uk&amp;place=santacruzbarrio" data-play="place=santacruzbarrio"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="mercado">
+          <div class="pick"><span class="ph"><img src="img/mercado.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="mercado">Центральний ринок</strong></div>
+          <p data-f="mercado">Центральний ринок Аліканте, відкритий у 1922 році в стилі модерну.</p>
+          <a class="drive" href="play?lang=uk&amp;place=mercado" data-play="place=mercado"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="casaCarbonell">
+          <div class="pick"><span class="ph"><img src="img/casaCarbonell.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="casaCarbonell">Каса Карбонель</strong></div>
+          <p data-f="casaCarbonell">Розкішний білий палац 1920-х років на березі моря, на початку Explanada de España.</p>
+          <a class="drive" href="play?lang=uk&amp;place=casaCarbonell" data-play="place=casaCarbonell"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="santaMaria">
+          <div class="pick"><span class="ph"><img src="img/santaMaria.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="santaMaria">Базиліка Санта-Марія</strong></div>
+          <p data-f="santaMaria">Найстаріший храм Аліканте.</p>
+          <a class="drive" href="play?lang=uk&amp;place=santaMaria" data-play="place=santaMaria"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="luceros">
+          <div class="pick"><span class="ph"><img src="img/luceros.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="luceros">Площа Лусерос</strong></div>
+          <p data-f="luceros">Кругла площа з фонтаном 1931 року і чотирма кіньми, біля яких граються діти.</p>
+          <a class="drive" href="play?lang=uk&amp;place=luceros" data-play="place=luceros"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+        <li class="place" data-id="postiguet">
+          <div class="pick"><span class="ph"><img src="img/postiguet.webp" width="480" height="640" loading="lazy" alt=""></span><strong data-n="postiguet">Пляж Постігет</strong></div>
+          <p data-f="postiguet">Міський пляж просто в центрі, під горою із замком Санта-Барбара.</p>
+          <a class="drive" href="play?lang=uk&amp;place=postiguet" data-play="place=postiguet"><span data-t="r.drive">Проїхати у грі</span></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="asks">
+  <div class="wide">
+    <h2 data-t="q.h">Коротко про головне</h2>
+    <div class="list">
+      <details open><summary><span data-t="q.1">Гра справді безкоштовна?</span></summary><p data-t="a.1">Так. Без реклами, без реєстрації, без покупок.</p></details>
+      <details><summary><span data-t="q.2">Що треба встановити?</span></summary><p data-t="a.2">Нічого. Гра відкривається в браузері, до меню завантажується приблизно 4 МБ.</p></details>
+      <details><summary><span data-t="q.3">На якому телефоні вона піде?</span></summary><p data-t="a.3">Гру зроблено для Android і для комп’ютера. На iPhone ми її ще не перевіряли. Телефон тримай боком.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="rear">
+  <div class="wide">
+    <p class="plate"><i aria-hidden="true">E</i><span>ALICANTUK</span></p>
+    <div class="legal">
+      <p data-t="f.count">Без cookies. Рахуємо лише, скільки людей зайшло за день.</p>
+      <p data-t="f.map">Карта: © OpenStreetMap contributors. Рельєф: © IGN (CNIG).</p>
+      <details><summary><span data-t="f.photos">Автори фотографій</span></summary><p data-t="f.cut">Фотографії обрізано й зменшено.</p><ul><li><a href="https://commons.wikimedia.org/wiki/File:Explanada_de_Espa%C3%B1a_Alicante_1.jpg">Explanada de España</a>: kallerna, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Alicante_-_Castillo_de_Santa_B%C3%A1rbara_22.11.2010_16.JPG">Castillo de Santa Bárbara</a>: Michael Kranewitter, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Calle_San_Rafael,_Alicante.jpg">Barrio de Santa Cruz</a>: Varondán, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mercado_Central_de_Alicante_03.jpg">Mercado Central</a>: Varondán, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Casa_Carbonell_2017.jpg">Casa Carbonell</a>: Choinowski, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bas%C3%ADlica_de_Santa_Mar%C3%ADa,_Alicante,_Espa%C3%B1a,_2014-07-04,_DD_41.JPG">Basílica de Santa María</a>: Diego Delso, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/Category:Plaza_de_los_Luceros,_Alicante">Plaza de los Luceros</a>: Joanbanjo, <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Playa_del_Postiguet_2.jpg">Playa del Postiguet</a>: kallerna, <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li></ul></details>
+    </div>
+  </div>
+</footer>
+
+
+<script type="application/json" id="data">{"name":"Alicantuk","langs":{"es":"ES","en":"EN","de":"DE","uk":"UA"},"who":{"c":"","n":""},"phone":"","text":{"es":{"doc.title":"Alicantuk: el juego para recorrer Alicante en tuk‑tuk","doc.desc":"Juego gratis en el navegador: conduce un tuk‑tuk por las calles reales de Alicante. Sin instalar nada.","pause":"Parar el vídeo","b.n":"Sitios elegidos: {v}","lang":"Idioma","play":"Jugar gratis","play.short":"Jugar","h1":"Recorre Alicante en tuk‑tuk","sub":"Un juego gratis por las calles reales de la ciudad.","note":"Se abre en el navegador, en el móvil y en el ordenador.","wiper":"Limpiaparabrisas: muévelo para comparar el juego con la ciudad real","real":"De verdad","game":"En el juego","alt.real":"Explanada de España: el paseo de palmeras con su mosaico de olas, fotografía","alt.game":"El mismo paseo en el juego","g.h":"La ciudad del juego es la de verdad","g.p":"Las calles y los edificios están donde están en la realidad. Toca un edificio o una estatua y el juego te cuenta su historia.","g.race":"Carreras","g.race.p":"Contra rivales o con amigos: mándales un enlace.","g.race.alt":"Vídeo del juego: el tuk‑tuk corre por la Rambla","g.tour":"Tour con pasajeros","g.tour.p":"Llévalos de un monumento a otro, sin prisa.","g.tour.alt":"Imagen del juego: un tuk‑tuk amarillo con pasajeros junto al Ayuntamiento","g.fly":"A pie y por el aire","g.fly.p":"Baja del tuk‑tuk y vuela con el jetpack hasta el castillo.","g.fly.alt":"Imagen del juego: vuelo sobre las casas blancas de Santa Cruz hacia el castillo","r.h":"Hay mucho que ver","r.p":"Todos estos sitios están también en el juego. Toca uno y vas directo hasta allí.","r.came":"Estos sitios los acabas de ver en el juego. ¿Quieres verlos en persona?","r.add":"Añadir al tour","r.on":"En tu tour","r.drive":"Ir en el juego","t.h":"Tu tour","t.see":"Quiero ver","t.none":"Aún no has marcado nada. También vale: la empresa te propone la ruta.","t.drop":"Quitar {v}","t.day":"Qué día","t.today":"Hoy","t.tomorrow":"Mañana","t.date":"Otro día","t.when":"Cuándo","t.am":"Por la mañana","t.pm":"Por la tarde","t.eve":"Por la noche","t.long":"Cuánto tiempo","t.30":"30 minutos","t.60":"1 hora","t.90":"1 hora y media","t.people":"Cuántos sois","t.msg":"Este es el mensaje que recibe la empresa","t.keep":"Esta página no guarda nada de esto.","m.hi":"¡Hola! Quiero un tour en tuk‑tuk. Os escribo desde la web de {v}.","m.see":"Quiero ver","m.day":"Día","m.long":"Duración","m.people":"Somos","q.h":"Lo que hay que saber","q.1":"¿El juego es gratis de verdad?","a.1":"Sí. Sin anuncios, sin registro y sin compras.","q.2":"¿Hay que instalar algo?","a.2":"No. Se abre en el navegador; hasta el menú se descargan unos 4 MB.","q.3":"¿En qué móvil funciona?","a.3":"Está hecho para Android y para ordenador. En iPhone todavía no lo hemos probado. Pon el móvil en horizontal.","q.4":"¿Cuánto cuesta el tour de verdad?","a.4":"El precio te lo dice la empresa por WhatsApp. Es uno por todo el tuk‑tuk, no por persona.","q.5":"¿Quién conduce?","f.map":"Mapa: © OpenStreetMap contributors. Relieve: © IGN (CNIG).","f.photos":"Autores de las fotografías","f.cut":"Las fotografías están recortadas y reducidas.","f.count":"Sin cookies. Solo contamos cuántas personas entran al día.","sum.book":"Reservar el tour real","book.how":"Se abre WhatsApp con un mensaje listo. La empresa de tuk‑tuks te contesta allí: la hora, la ruta y el precio.","book.open":"Abrir WhatsApp","book.who":"Organiza, vende y realiza el tour {c}, NIF {n}. Somos intermediarios: mostramos el tour y enviamos tu reserva. {c} te da el recibo y responde del servicio."},"en":{"doc.title":"Alicantuk: the game where you drive a tuk‑tuk through Alicante","doc.desc":"A free browser game: drive a tuk‑tuk through the real streets of Alicante. Nothing to install.","pause":"Pause the video","b.n":"Places chosen: {v}","lang":"Language","play":"Play for free","play.short":"Play","h1":"See Alicante by tuk‑tuk","sub":"A free game through the real streets of the city.","note":"Opens in your browser, on a phone or a computer.","wiper":"Windscreen wiper: move it to compare the game with the real city","real":"Real life","game":"In the game","alt.real":"Explanada de España: the palm avenue with its wave mosaic, a photograph","alt.game":"The same avenue in the game","g.h":"The city in the game is the real one","g.p":"Streets and buildings stand where they stand in real life. Tap a building or a statue and the game tells you its story.","g.race":"Races","g.race.p":"Against rivals, or with friends: send them a link.","g.race.alt":"A clip from the game: the tuk‑tuk races down the Rambla","g.tour":"A tour with passengers","g.tour.p":"Take them from sight to sight, in no hurry.","g.tour.alt":"From the game: a yellow tuk‑tuk with passengers by the Town Hall","g.fly":"On foot and in the air","g.fly.p":"Step out of the tuk‑tuk and fly up to the castle with a jetpack.","g.fly.alt":"From the game: flying over the white houses of Santa Cruz to the castle","r.h":"Plenty of places to go","r.p":"Every one of these places is in the game too. Tap one and drive straight there.","r.came":"You have just seen these places in the game. Want to see them in person?","r.add":"Add to my tour","r.on":"In your tour","r.drive":"Go there in the game","t.h":"Your tour","t.see":"I would like to see","t.none":"Nothing marked yet. That is fine too: the company will suggest a route.","t.drop":"Remove {v}","t.day":"Which day","t.today":"Today","t.tomorrow":"Tomorrow","t.date":"Another day","t.when":"When","t.am":"Morning","t.pm":"Afternoon","t.eve":"Evening","t.long":"How long","t.30":"30 minutes","t.60":"1 hour","t.90":"1.5 hours","t.people":"How many of you","t.msg":"This is the message the company gets","t.keep":"This page stores none of it.","m.hi":"Hello! I would like a tuk‑tuk tour. I am writing from the {v} website.","m.see":"I would like to see","m.day":"Day","m.long":"Length","m.people":"People","q.h":"Good to know","q.1":"Is the game really free?","a.1":"Yes. No ads, no sign-up, nothing to buy.","q.2":"Do I have to install anything?","a.2":"No. It opens in the browser; about 4 MB are downloaded before the menu.","q.3":"Which phones does it run on?","a.3":"It is made for Android and for computers. We have not tested it on an iPhone yet. Hold the phone sideways.","q.4":"What does the real tour cost?","a.4":"The company tells you the price on WhatsApp. It is one price for the whole tuk‑tuk, not per person.","q.5":"Who drives?","f.map":"Map: © OpenStreetMap contributors. Terrain: © IGN (CNIG).","f.photos":"Photo credits","f.cut":"The photographs are cropped and made smaller.","f.count":"No cookies. We only count how many people visit in a day.","sum.book":"Book the real tour","book.how":"WhatsApp opens with a ready message. The tuk‑tuk company answers you there: the time, the route, the price.","book.open":"Open WhatsApp","book.who":"This tour is organised, sold and operated by {c}, tax ID {n}. We only show the tour and pass on your booking. {c} gives you the receipt and is responsible for the ride."},"de":{"doc.title":"Alicantuk: das Spiel, in dem du mit dem Tuk‑Tuk durch Alicante fährst","doc.desc":"Kostenloses Browserspiel: Fahr mit dem Tuk‑Tuk durch die echten Straßen von Alicante. Ohne Installation.","pause":"Video anhalten","b.n":"Gewählte Orte: {v}","lang":"Sprache","play":"Kostenlos spielen","play.short":"Spielen","h1":"Mit dem Tuk‑Tuk durch Alicante","sub":"Ein kostenloses Spiel in den echten Straßen der Stadt.","note":"Öffnet sich im Browser, auf dem Handy und am Computer.","wiper":"Scheibenwischer: bewege ihn und vergleiche das Spiel mit der echten Stadt","real":"In echt","game":"Im Spiel","alt.real":"Explanada de España: die Palmenallee mit dem Wellenmosaik, Fotografie","alt.game":"Dieselbe Allee im Spiel","g.h":"Die Stadt im Spiel ist die echte","g.p":"Straßen und Häuser stehen dort, wo sie wirklich stehen. Tippe auf ein Haus oder eine Statue, und das Spiel erzählt dir die Geschichte dazu.","g.race":"Rennen","g.race.p":"Gegen Rivalen oder mit Freunden: schick ihnen einen Link.","g.race.alt":"Aufnahme aus dem Spiel: Das Tuk‑Tuk rast über die Rambla","g.tour":"Tour mit Fahrgästen","g.tour.p":"Bring sie in aller Ruhe von einer Sehenswürdigkeit zur nächsten.","g.tour.alt":"Bild aus dem Spiel: ein gelbes Tuk‑Tuk mit Fahrgästen vor dem Rathaus","g.fly":"Zu Fuß und in der Luft","g.fly.p":"Steig aus und flieg mit dem Jetpack hinauf zur Burg.","g.fly.alt":"Bild aus dem Spiel: Flug über die weißen Häuser von Santa Cruz zur Burg","r.h":"Hier geht es hin","r.p":"Alle diese Orte gibt es auch im Spiel. Tippe auf einen und fahr direkt hin.","r.came":"Diese Orte hast du gerade im Spiel gesehen. Möchtest du sie in echt sehen?","r.add":"Zur Tour hinzufügen","r.on":"In deiner Tour","r.drive":"Im Spiel hinfahren","t.h":"Deine Tour","t.see":"Ich möchte sehen","t.none":"Noch nichts markiert. Auch gut: Das Unternehmen schlägt dir eine Route vor.","t.drop":"{v} entfernen","t.day":"Welcher Tag","t.today":"Heute","t.tomorrow":"Morgen","t.date":"Anderer Tag","t.when":"Wann","t.am":"Vormittags","t.pm":"Nachmittags","t.eve":"Abends","t.long":"Wie lange","t.30":"30 Minuten","t.60":"1 Stunde","t.90":"1,5 Stunden","t.people":"Wie viele seid ihr","t.msg":"Diese Nachricht bekommt das Unternehmen","t.keep":"Diese Seite speichert nichts davon.","m.hi":"Hallo! Ich möchte eine Tuk‑Tuk-Tour machen. Ich schreibe von der {v}-Website.","m.see":"Ich möchte sehen","m.day":"Tag","m.long":"Dauer","m.people":"Personen","q.h":"Kurz erklärt","q.1":"Ist das Spiel wirklich kostenlos?","a.1":"Ja. Keine Werbung, keine Anmeldung, keine Käufe.","q.2":"Muss ich etwas installieren?","a.2":"Nein. Es öffnet sich im Browser; bis zum Menü werden etwa 4 MB geladen.","q.3":"Auf welchem Handy läuft es?","a.3":"Es ist für Android und für den Computer gemacht. Auf dem iPhone haben wir es noch nicht getestet. Halte das Handy quer.","q.4":"Was kostet die echte Tour?","a.4":"Den Preis nennt dir das Unternehmen auf WhatsApp. Er gilt für das ganze Tuk‑Tuk, nicht pro Person.","q.5":"Wer fährt?","f.map":"Karte: © OpenStreetMap contributors. Gelände: © IGN (CNIG).","f.photos":"Bildnachweise","f.cut":"Die Fotografien sind beschnitten und verkleinert.","f.count":"Ohne Cookies. Wir zählen nur, wie viele Menschen am Tag vorbeischauen.","sum.book":"Echte Tour buchen","book.how":"WhatsApp öffnet sich mit einer fertigen Nachricht. Das Tuk‑Tuk-Unternehmen antwortet dir dort: Uhrzeit, Route, Preis.","book.open":"WhatsApp öffnen","book.who":"Diese Tour organisiert, verkauft und fährt {c}, NIF {n}. Wir zeigen die Tour nur und geben deine Anfrage weiter. {c} gibt dir die Quittung und ist für die Fahrt verantwortlich."},"uk":{"doc.title":"Alicantuk: гра, у якій ти їздиш Аліканте на тук‑туку","doc.desc":"Безкоштовна гра в браузері: їдь тук‑туком справжніми вулицями Аліканте. Нічого не треба встановлювати.","pause":"Зупинити відео","b.n":"Обрано місць: {v}","lang":"Мова","play":"Грати безкоштовно","play.short":"Грати","h1":"Проїдься по Аліканте на тук‑туку","sub":"Безкоштовна гра справжніми вулицями міста.","note":"Відкривається просто в браузері, на телефоні й комп’ютері.","wiper":"Двірник: веди його, щоб порівняти гру зі справжнім містом","real":"Насправді","game":"У грі","alt.real":"Explanada de España: алея пальм і хвиляста мозаїка, фотографія","alt.game":"Та сама алея у грі","g.h":"Місто у грі справжнє","g.p":"Вулиці й будинки стоять там, де й насправді. Торкнися будинку чи статуї, і гра розповість їхню історію.","g.race":"Перегони","g.race.p":"Проти суперників або з друзями: надішли їм посилання.","g.race.alt":"Запис із гри: тук‑тук мчить Рамблою","g.tour":"Тур із пасажирами","g.tour.p":"Вези гостей від пам’ятки до пам’ятки, без поспіху.","g.tour.alt":"Кадр із гри: жовтий тук‑тук із пасажирами біля ратуші","g.fly":"Пішки й у повітрі","g.fly.p":"Вийди з тук‑тука й злети на ранці до самого замку.","g.fly.alt":"Кадр із гри: політ над білими будинками Санта-Крус до замку","r.h":"Є куди поїхати","r.p":"Кожне з цих місць стоїть і в грі. Торкнись, і поїдеш просто туди.","r.came":"Ці місця ти щойно бачив у грі. Хочеш побачити їх наживо?","r.add":"Додати в тур","r.on":"У твоєму турі","r.drive":"Проїхати у грі","t.h":"Твій тур","t.see":"Хочу побачити","t.none":"Поки нічого не позначено. Можна й так: маршрут підкаже компанія.","t.drop":"Прибрати {v}","t.day":"Який день","t.today":"Сьогодні","t.tomorrow":"Завтра","t.date":"Інший день","t.when":"Коли","t.am":"Вранці","t.pm":"Вдень","t.eve":"Увечері","t.long":"Скільки часу","t.30":"30 хвилин","t.60":"1 година","t.90":"1,5 години","t.people":"Скільки вас","t.msg":"Таке повідомлення отримає компанія","t.keep":"Сайт нічого з цього не зберігає.","m.hi":"Добрий день! Хочу тур на тук‑туку. Пишу із сайту {v}.","m.see":"Хочу побачити","m.day":"День","m.long":"Тривалість","m.people":"Нас","q.h":"Коротко про головне","q.1":"Гра справді безкоштовна?","a.1":"Так. Без реклами, без реєстрації, без покупок.","q.2":"Що треба встановити?","a.2":"Нічого. Гра відкривається в браузері, до меню завантажується приблизно 4 МБ.","q.3":"На якому телефоні вона піде?","a.3":"Гру зроблено для Android і для комп’ютера. На iPhone ми її ще не перевіряли. Телефон тримай боком.","q.4":"Скільки коштує справжній тур?","a.4":"Ціну каже компанія у WhatsApp. Вона одна за весь тук‑тук, а не з людини.","q.5":"Хто везе?","f.map":"Карта: © OpenStreetMap contributors. Рельєф: © IGN (CNIG).","f.photos":"Автори фотографій","f.cut":"Фотографії обрізано й зменшено.","f.count":"Без cookies. Рахуємо лише, скільки людей зайшло за день.","sum.book":"Забронювати справжній тур","book.how":"Відкриється WhatsApp із готовим повідомленням. Компанія з тук‑туками відповість там: час, маршрут, ціна.","book.open":"Відкрити WhatsApp","book.who":"Тур організовує, продає і проводить {c}, NIF {n}. Ми лише посередник: показуємо тур і передаємо бронювання. Чек дає і за поїздку відповідає {c}."}},"places":{"explanada":{"real":"Explanada de España","es":["La Explanada","El gran paseo de Alicante: cuatro hileras de palmeras junto al puerto y, bajo los pies, un mosaico de olas hecho con millones de teselas de mármol."],"en":["The Explanada","Alicante's main promenade: four rows of palm trees along the harbour and a wavy mosaic underfoot made of millions of marble tiles."],"de":["Die Explanada","Alicantes große Promenade: vier Reihen Palmen am Hafen und unter den Füßen ein Wellenmosaik aus Millionen von Marmorsteinchen."],"uk":["Еспланада","Головний променад Аліканте: чотири ряди пальм уздовж порту і хвиляста мозаїка під ногами з мільйонів мармурових плиток."]},"castle":{"real":"Castillo de Santa Bárbara","es":["Castillo Santa Bárbara","Una fortaleza en lo alto del monte Benacantil, a 166 metros sobre el mar."],"en":["Santa Bárbara Castle","A fortress on top of Mount Benacantil, 166 metres above the sea."],"de":["Burg Santa Bárbara","Eine Festung auf dem Gipfel des Benacantil, 166 Meter über dem Meer."],"uk":["Замок Санта-Барбара","Фортеця на вершині гори Бенакантіль, 166 метрів над морем."]},"santacruzbarrio":{"real":"Barrio de Santa Cruz","es":["Barrio de Santa Cruz","Santa Cruz es un barrio antiguo en la ladera, justo debajo del castillo: paredes blancas, marcos azules y macetas de flores en plena calle."],"en":["Santa Cruz quarter","Santa Cruz is an old quarter on the slope right under the castle: white walls, blue frames and pots of flowers out in the street."],"de":["Viertel Santa Cruz","Santa Cruz ist ein altes Viertel am Hang, direkt unter der Burg: weiße Wände, blaue Rahmen und Blumentöpfe mitten auf der Gasse."],"uk":["Квартал Санта-Крус","Санта-Крус це старий квартал на схилі гори, під самим замком: білі стіни, сині рами й горщики з квітами просто на вулиці."]},"mercado":{"real":"Mercado Central","es":["Mercado Central","El Mercado Central de Alicante, abierto en 1922, de estilo modernista."],"en":["Central Market","Alicante's central market, opened in 1922 in the Art Nouveau style."],"de":["Zentralmarkt","Der Zentralmarkt von Alicante, 1922 im Jugendstil eröffnet."],"uk":["Центральний ринок","Центральний ринок Аліканте, відкритий у 1922 році в стилі модерну."]},"casaCarbonell":{"real":"Casa Carbonell","es":["Casa Carbonell","Un magnífico palacio blanco de los años veinte frente al mar, donde empieza la Explanada de España."],"en":["Casa Carbonell","A magnificent white palace from the 1920s on the seafront, at the start of the Explanada de España."],"de":["Casa Carbonell","Ein prächtiger weißer Palast aus den 1920er-Jahren direkt am Meer, am Anfang der Explanada de España."],"uk":["Каса Карбонель","Розкішний білий палац 1920-х років на березі моря, на початку Explanada de España."]},"santaMaria":{"real":"Basílica de Santa María","es":["Basílica de Santa María","La iglesia más antigua de Alicante."],"en":["Santa María Basilica","The oldest church in Alicante."],"de":["Basilika Santa María","Die älteste Kirche Alicantes."],"uk":["Базиліка Санта-Марія","Найстаріший храм Аліканте."]},"luceros":{"real":"Plaza de los Luceros","es":["Plaza de los Luceros","Una plaza redonda con una fuente de 1931 y cuatro caballos con niños que juegan a su alrededor."],"en":["Luceros Square","A round square with a fountain from 1931 and four horses with children playing around them."],"de":["Luceros-Platz","Ein runder Platz mit einem Brunnen von 1931 und vier Pferden, um die herum Kinder spielen."],"uk":["Площа Лусерос","Кругла площа з фонтаном 1931 року і чотирма кіньми, біля яких граються діти."]},"postiguet":{"real":"Playa del Postiguet","es":["Playa del Postiguet","La playa urbana, en pleno centro, al pie del monte del castillo de Santa Bárbara."],"en":["Postiguet Beach","The city beach right in the centre, under the mountain with Santa Bárbara Castle."],"de":["Strand Postiguet","Der Stadtstrand mitten im Zentrum, am Fuß des Berges mit der Burg Santa Bárbara."],"uk":["Пляж Постігет","Міський пляж просто в центрі, під горою із замком Санта-Барбара."]}},"names":"names.json","count":"https://crazy-tuk.archigreen55.workers.dev/count"}</script>
+<script>
+// The landing page (tools/landing): the language, the wiper, the ticket and its message, the way into the game. Nothing is stored and nothing is sent but what the guest
+// himself sends from his WhatsApp; the numbers of visitors go to the counter as sums of the day (server/count.js).
+const D = JSON.parse(document.getElementById('data').textContent), $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const query = new URLSearchParams(location.search), atHome = D.home !== false && /^\/(es|en|de|uk)?$/.test(location.pathname);   // on the address of the game itself: / and /es
+const game = query.get('game'), from = game === null ? 'page' : game === '1' ? '' : game;   // he comes out of the game (sitePage in src/config.js): the card that has led him there, or '1' for none
+let lang = root.lang;
+const t = (key, v = {}) => String((D.text[lang] || D.text.en)[key] ?? key).replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
+
+// ---- the language: every text of the page has its key
+const PLAY = D.play || (atHome ? '/play' : '../');
+const playHref = (extra) => { const q = new URLSearchParams(extra); q.set('lang', lang); if (atHome && from) q.set('from', from); return `${PLAY}?${q}`; };
+function speak(l, byHand = false) {
+  if (!D.text[l]) return; lang = root.lang = l;
+  for (const e of $$('[data-t]')) e.textContent = t(e.dataset.t, D.who);
+  for (const e of $$('[data-a]')) { const [name, key] = e.dataset.a.split(/:(.*)/); e.setAttribute(name, t(key)); }
+  for (const e of $$('[data-n]')) e.textContent = D.places[e.dataset.n][l][0];
+  for (const e of $$('[data-f]')) e.textContent = D.places[e.dataset.f][l][1];
+  for (const e of $$('[data-play]')) e.href = playHref(e.dataset.play);
+  document.title = t('doc.title'); $('.lang span').textContent = D.langs[l]; $('.lang select').value = l;
+  if (byHand && atHome) history.replaceState(null, '', `/${l}${location.search}${location.hash}`);
+  ticket();
+}
+$('.lang select').addEventListener('change', (e) => speak(e.target.value, true));
+
+// ---- the wiper: the ray from the foot of the glass parts the photograph (left) from the game (right); angle in degrees from upright
+const glass = $('#glass'), photo = $('.true', glass), knob = $('.knob', glass), END = 80;
+let angle = 0, sweep = 0;
+function wipe(a) {
+  angle = Math.max(-END, Math.min(END, a)); const w = glass.clientWidth, h = glass.clientHeight, k = Math.tan(angle * Math.PI / 180), x = w / 2 + h * k, pc = (px, py) => `${(px / w * 100).toFixed(2)}% ${(py / h * 100).toFixed(2)}%`;
+  const at = x > w ? [pc(w, h - w / 2 / k), '100% 0', '0 0'] : x < 0 ? [pc(0, h + w / 2 / k)] : [pc(x, 0), '0 0'];
+  photo.style.clipPath = `polygon(50% 100%, ${at.join(', ')}, 0 100%)`; glass.style.setProperty('--a', `${angle.toFixed(2)}deg`);
+  knob.setAttribute('aria-valuenow', Math.round((angle + END) / END * 50)); $('.side.a').classList.toggle('off', x < w * .34); $('.side.b').classList.toggle('off', x > w * .74);
+}
+const point = (e) => { cancelAnimationFrame(sweep); const r = glass.getBoundingClientRect(); wipe(Math.atan2(e.clientX - r.left - r.width / 2, Math.max(r.bottom - e.clientY, r.height * .3)) * 180 / Math.PI); };
+let grip = null;   // a finger that goes down the page is not for the wiper: it takes hold only after a move to the side
+glass.addEventListener('pointerdown', (e) => { if (e.button) return; grip = { x: e.clientX, y: e.clientY, on: e.pointerType === 'mouse' }; glass.setPointerCapture(e.pointerId); if (grip.on) point(e); });
+glass.addEventListener('pointermove', (e) => { if (!grip || !glass.hasPointerCapture(e.pointerId)) return; const dx = Math.abs(e.clientX - grip.x), dy = Math.abs(e.clientY - grip.y); if (!grip.on && dx > 6 && dx > dy) grip.on = true; if (grip.on) point(e); });
+for (const end of ['pointerup', 'pointercancel']) glass.addEventListener(end, () => { grip = null; });
+glass.addEventListener('click', (e) => { if (e.detail) point(e); });
+knob.addEventListener('keydown', (e) => { const d = { ArrowLeft: -6, ArrowDown: -6, ArrowRight: 6, ArrowUp: 6, Home: -999, End: 999 }[e.key]; if (!d) return; e.preventDefault(); cancelAnimationFrame(sweep); wipe(angle + d); });
+addEventListener('resize', () => wipe(angle));
+const REST = 7, START = -72; wipe(calm ? REST : START);
+// once, when both pictures are there: the game, one stroke of the wiper, and the real street is behind it
+if (!calm) Promise.all($$('.shot', glass).map((i) => i.decode())).then(() => {
+  const path = [[0, START], [.5, START], [1.4, 66], [2.2, REST]], from = performance.now(), ease = (x) => x * x * (3 - 2 * x);
+  const step = (now) => { const s = Math.max(0, (now - from) / 1000), i = path.findIndex(([at]) => at > s); if (i < 0) return wipe(REST); const [a, p] = path[i - 1] || path[0], [b, q] = path[i]; wipe(p + (q - p) * ease((s - a) / (b - a || 1))); sweep = requestAnimationFrame(step); };
+  sweep = requestAnimationFrame(step);
+}).catch(() => wipe(REST));
+
+// ---- the roof: the way into the game stays at hand once the big button is gone, and the fringe swings with the road
+new IntersectionObserver(([e]) => { const past = !e.isIntersecting && e.boundingClientRect.top < 100; root.classList.toggle('past', past); $('#go').tabIndex = past ? 0 : -1; }, { rootMargin: '-60px 0px 0px' }).observe($('.dash .play'));
+if (!calm) {
+  let last = scrollY, sway = 0, speed = 0, run = false; const fringe = $('.fringe');
+  const swing = () => { speed = (speed - sway * .09) * .9; sway += speed; fringe.style.setProperty('--sway', `${sway.toFixed(2)}deg`); if (Math.abs(sway) + Math.abs(speed) > .05) requestAnimationFrame(swing); else { run = false; fringe.style.setProperty('--sway', '0deg'); } };
+  addEventListener('scroll', () => { speed += Math.max(-2.4, Math.min(2.4, (last - scrollY) * .03)); last = scrollY; if (!run) { run = true; requestAnimationFrame(swing); } }, { passive: true });
+}
+
+// ---- the film: only while it is seen, and never on a connection that is being spared
+const film = $('video'), hold = $('#hold'), spare = navigator.connection && (navigator.connection.saveData || /2g/.test(navigator.connection.effectiveType || ''));
+let stopped = calm || spare;
+const roll = (seen) => { hold.setAttribute('aria-pressed', stopped); if (seen && !stopped) { if (!film.src) film.src = film.dataset.src; film.play().catch(() => {}); } else film.pause(); };
+new IntersectionObserver(([e]) => { film.seen = e.isIntersecting; roll(film.seen); }, { threshold: .35 }).observe(film);
+hold.addEventListener('click', () => { stopped = !stopped; roll(true); });
+
+// ---- the ticket: what is marked goes into the message, nothing has to be
+const picked = [], ask = {}, form = $('#tour');
+const names = {};   // places of the game beyond the eight of the page, in Spanish: fetched only for a guest who comes with them
+const real = (id) => (D.places[id] ? D.places[id].real : names[id]), nameOf = (id, l) => (D.places[id] ? D.places[id][l][0] : names[id]);
+const dayOf = (v) => { const d = new Date(); if (v === '1') d.setDate(d.getDate() + 1); return v === 'date' ? new Date(`${ask.date}T12:00`) : d; };
+const dated = (l, long) => dayOf(ask.day).toLocaleDateString({ en: 'en-GB', uk: 'uk-UA' }[l] || l, long ? { day: 'numeric', month: 'long' } : { day: 'numeric', month: 'numeric' });
+function message(l) {
+  const w = (key, v) => String(D.text[l][key]).replace('{v}', v), out = [w('m.hi', D.name)];
+  if (picked.length) out.push(`${w('m.see')}: ${picked.map(real).join(', ')}`);
+  const day = ask.day && [ask.day === '0' ? `${w('t.today').toLowerCase()}, ${dated(l)}` : ask.day === '1' ? `${w('t.tomorrow').toLowerCase()}, ${dated(l)}` : dated(l, true), ask.when && w(`t.${ask.when}`).toLowerCase()].filter(Boolean).join(', ');
+  if (day || ask.when) out.push(`${w('m.day')}: ${day || w(`t.${ask.when}`).toLowerCase()}`);
+  if (ask.long) out.push(`${w('m.long')}: ${w(`t.${ask.long}`)}`);
+  if (ask.people) out.push(`${w('m.people')}: ${ask.people}`);
+  return out;
+}
+function ticket() {
+  if (!form) return;
+  for (const p of $$('.place')) $('.pick', p).setAttribute('aria-pressed', picked.includes(p.dataset.id));
+  $('#none').hidden = picked.length > 0;
+  $('#chips').replaceChildren(...picked.map((id) => { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.textContent = nameOf(id, lang); b.setAttribute('aria-label', t('t.drop', { v: nameOf(id, lang) })); b.addEventListener('click', () => { toggle(id); const next = $('#chips button') || $('#tour .opt'); if (next) next.focus({ preventScroll: true }); }); li.append(b); return li; }));
+  for (const g of $$('[data-ask]')) for (const o of $$('.opt', g)) { const on = ask[g.dataset.ask] === o.dataset.v; if (o.tagName === 'BUTTON') o.setAttribute('aria-pressed', on); else o.classList.toggle('on', on); }
+  $('#dateText').textContent = ask.day === 'date' ? dated(lang, true) : t('t.date');
+  const mine = message(lang).join('\n'), es = lang === 'es' ? '' : message('es').join('\n'), href = `https://wa.me/${D.phone}?text=${encodeURIComponent((es ? `${mine}\n\n${es}` : mine).replace(/\u2011/g, '-'))}`;
+  $('#mine').textContent = mine; $('#theirs').textContent = es; $('#send').href = $('#barGo').href = href; $('#barT').textContent = picked.length ? t('b.n', { v: picked.length }) : t('t.h');
+}
+function toggle(id) { const i = picked.indexOf(id); if (i < 0) picked.push(id); else picked.splice(i, 1); count('ask'); ticket(); }
+if (form) {
+  for (const p of $$('.place')) $('.pick', p).addEventListener('click', () => toggle(p.dataset.id));
+  for (const g of $$('[data-ask]')) g.addEventListener('click', (e) => { const o = e.target.closest('button.opt'); if (!o) return; ask[g.dataset.ask] = ask[g.dataset.ask] === o.dataset.v ? undefined : o.dataset.v; count('ask'); ticket(); });
+  const date = $('#date'), iso = (d) => new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); date.min = iso(new Date()); date.max = iso(new Date(Date.now() + 366 * 864e5));
+  date.addEventListener('change', () => { ask.date = date.value; ask.day = date.value ? 'date' : undefined; count('ask'); ticket(); });
+  form.addEventListener('submit', (e) => e.preventDefault());
+  for (const a of [$('#send'), $('#barGo')]) a.addEventListener('click', () => count('book'));
+  // the bar with WhatsApp: beside the places and the ticket, until its own button is on the screen
+  let near = false, own = false; const bar = () => $('#bar').classList.toggle('on', near && !own);
+  new IntersectionObserver(([e]) => { near = e.isIntersecting; bar(); }, { rootMargin: '-35% 0px -35% 0px' }).observe($('.trip'));
+  new IntersectionObserver(([e]) => { own = e.isIntersecting; bar(); }).observe($('#send'));
+  // from the game: ?see=mercado,townHall, the places he asks about on the way
+  const see = (query.get('see') || '').split(',').filter((id) => /^[\w-]{2,40}$/.test(id)).slice(0, 12), take = () => { for (const id of see) if (real(id) && !picked.includes(id)) picked.push(id); const n = $('#rp'); if (picked.length) n.dataset.t = 'r.came'; speak(lang); };
+  if (see.length) (see.every((id) => D.places[id]) ? Promise.resolve() : fetch(D.names).then((r) => r.json()).then((o) => Object.assign(names, o))).catch(() => {}).then(take);
+}
+
+// ---- the counter: the page was opened by a new guest, the ticket was opened out of the game or begun here, WhatsApp was opened; only sums of the day, as in the game (src/count.js)
+const sent = new Set();
+function count(e) {
+  if (!D.count || !atHome || navigator.webdriver || sent.has(e)) return; sent.add(e);
+  const text = JSON.stringify({ e, from }); if (!(navigator.sendBeacon && navigator.sendBeacon(D.count, text))) fetch(D.count, { method: 'POST', body: text, keepalive: true, mode: 'no-cors' }).catch(() => {});
+}
+if (game === null) count('page'); else if (form && location.hash === '#tour') count('ask');
+
+if (root.dataset.own) speak(root.dataset.own); else speak(lang);
+root.style.visibility = '';
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# The address for everybody (docs/address.md): the landing page at the root, the game at /play. 200 = the file is given under this address; the first line that fits counts.
+# Read by Cloudflare, Pages and Worker alike. GitHub Pages does not know it: there the game stays at the root and the page in landing/.
+/ /landing/ 200
+/play / 200
+/play/ /play 301
+/es /landing/es 200
+/en /landing/en 200
+/de /landing/de 200
+/uk /landing/uk 200
+/names.json /landing/names.json 200
+/manifest.webmanifest /landing/manifest.webmanifest 200
+/img/* /landing/img/:splat 200
+/font/* /landing/font/:splat 200

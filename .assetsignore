@@ -8,7 +8,6 @@ docs
 server
 functions
 tools
-landing
 package.json
 package-lock.json
 wrangler.jsonc

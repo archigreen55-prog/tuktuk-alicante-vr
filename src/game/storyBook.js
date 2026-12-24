@@ -9,6 +9,7 @@ import { Stories, NEAR, GAZE, TAP, sentences } from './stories.js';
 import { Agenda } from './agenda.js';
 import { Calm } from './calm.js';
 import { StoryMarks } from './storyMarks.js';
+import { saw } from './seen.js';
 import { Narrator } from '../audio/narrator.js';
 import { createStoryUi } from '../ui/storyUi.js';
 import { createAim } from '../ui/aim.js';
@@ -47,7 +48,7 @@ export function createStoryBook(g) {
   const away = (s) => (s.room ? (room && room.id === s.room ? 0 : 1e9) : S.distance(s, me().x, me().z)), me = () => (g.foot.on ? g.foot : g.phys);
   // read or heard where it stands: the tick, the money, and more for a whole group
   function find(id) {
-    const s = S && S.byId.get(id); if (!s || found.has(id) || away(s) > HERE) return; found.add(id); saveSetting('stories.found', [...found]); const all = S.group(s.group), n = all.filter((q) => found.has(q.id)).length, whole = n === all.length; g.earn(PRIZE.one + (whole ? PRIZE.group : 0)); g.sound(whole ? 'combo' : 'gate.exact'); g.buzz(whole ? 80 : 30);
+    const s = S && S.byId.get(id); if (!s) return; if (!s.live) saw(((s.room && S.outside(s)) || s).id); if (found.has(id) || away(s) > HERE) return; found.add(id); saveSetting('stories.found', [...found]); const all = S.group(s.group), n = all.filter((q) => found.has(q.id)).length, whole = n === all.length; g.earn(PRIZE.one + (whole ? PRIZE.group : 0)); g.sound(whole ? 'combo' : 'gate.exact'); g.buzz(whole ? 80 : 30);
     g.flash(whole ? t('sto.whole', { g: t('sto.g.' + s.group), v: PRIZE.one + PRIZE.group }) : t('sto.found', { v: PRIZE.one, g: t('sto.g.' + s.group), n, m: all.length }), whole ? 5 : 3, '#6fe06f');
   }
   // part: false the short text, true the long one, 'all' both (the card); a recording holds the short text only

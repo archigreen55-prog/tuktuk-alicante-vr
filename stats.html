@@ -31,7 +31,7 @@
   .hero b { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
   .hero span { font-size: 16px; line-height: 1.3; }
   .hero small { display: block; color: var(--soft); font-size: 14px; }
-  /* the way of a guest: a line with four stops, the last one is the real tour */
+  /* the way of a guest: a line with its stops, the last one is the real tour */
   .way { list-style: none; margin: 0; padding: 0; }
   .way li { position: relative; display: grid; grid-template-columns: 18px 1fr auto; column-gap: 12px; padding-bottom: 16px; }
   .way li:last-child { padding-bottom: 0; }
@@ -86,7 +86,8 @@ let key = location.hash.slice(1); try { if (key) localStorage.setItem(KEEP, key)
 if (location.hash) history.replaceState(null, '', location.pathname);
 
 const PERIODS = [[1, 'Сьогодні'], [7, '7 днів'], [30, '30 днів'], [0, 'Увесь час']], MONTH = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
-const WAY = [['open', 'Відкрили гру'], ['play', 'Поїхали'], ['end', 'Доїхали до фінішу'], ['book', 'Натиснули «Забронювати»']], PLACE = { tuk: 'Тук-тук', port: 'Порт' }, LANG = { es: 'іспанська', en: 'англійська', de: 'німецька', uk: 'українська' };
+// the way of a guest: [event, its name, the event it is compared with]. came: a scanned card, the landing page opened, the game opened without either
+const WAY = [['came', 'Прийшли'], ['open', 'Відкрили гру', 'came'], ['play', 'Поїхали', 'open'], ['end', 'Доїхали до фінішу', 'play'], ['ask', 'Почали складати тур', 'came'], ['book', 'Відкрили WhatsApp', 'ask']], PLACE = { tuk: 'Тук-тук', port: 'Порт' }, LANG = { es: 'іспанська', en: 'англійська', de: 'німецька', uk: 'українська' };
 const RIDE = [[55, 'Плавно', '55 і більше'], [45, 'Майже плавно', '45 або 50'], [30, 'Терпимо', 'від 30 до 40'], [0, 'Смикається', 'менше 30']];
 let days = 7, device = 'phone', data = null;
 
@@ -94,7 +95,7 @@ const el = (tag, text, cls, ...kids) => { const n = document.createElement(tag);
 const num = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, '\u202f'), pct = (a, b) => (b ? `${Math.round((a / b) * 100)} %` : '');
 const shift = (day, n) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 864e5).toISOString().slice(0, 10), nice = (day) => `${+day.slice(8)} ${MONTH[+day.slice(5, 7) - 1]}`;
 const many = (n, one, few, lots) => (n % 10 === 1 && n % 100 !== 11 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : lots);
-const cardName = (id) => { if (!id) return 'Без картки'; if (id === 'other') return 'Інша адреса'; const m = /^(.+)-([a-z]{2})$/.exec(id); return m ? `${PLACE[m[1]] || m[1]}, ${LANG[m[2]] || m[2]}` : id; };
+const cardName = (id) => { if (!id) return 'Без картки'; if (id === 'page') return 'Лендінг'; if (id === 'other') return 'Інша адреса'; const m = /^(.+)-([a-z]{2})$/.exec(id); return m ? `${PLACE[m[1]] || m[1]}, ${LANG[m[2]] || m[2]}` : id; };
 const bar = (part) => { const m = el('div', null, 'm'), u = el('u'); u.style.width = `${Math.round(part * 1000) / 10}%`; m.append(u); return m; };
 const total = (rows) => rows.reduce((s, r) => s + r.n, 0), median = (rows, f) => { const L = [...rows].sort((a, b) => a[f] - b[f]); let left = total(L) / 2; for (const r of L) if ((left -= r.n) <= 0) return r[f]; return 0; };
 
@@ -107,22 +108,22 @@ function columns(title, list) {   // list: [label, value]
 }
 
 function draw() {
-  const app = $('app'), since = days ? shift(data.today, 1 - days) : '', V = data.visit.filter((r) => r.day >= since), sum = (e, src) => total(V.filter((r) => r.e === e && (src === undefined || r.src === src))), n = Object.fromEntries(WAY.map(([e]) => [e, sum(e)])); app.replaceChildren();
+  const app = $('app'), since = days ? shift(data.today, 1 - days) : '', V = data.visit.filter((r) => r.day >= since), is = (r, e) => (e === 'came' ? r.e === 'scan' || r.e === 'page' || (r.e === 'open' && !r.src) : r.e === e), sum = (e, src) => total(V.filter((r) => is(r, e) && (src === undefined || r.src === src))), n = Object.fromEntries(WAY.map(([e]) => [e, sum(e)])); app.replaceChildren();
   for (const b of $('chips').children) b.setAttribute('aria-pressed', String(+b.dataset.d === days));
 
   // the way of a guest
   const way = el('ol', null, 'way'), most = Math.max(1, ...Object.values(n));
-  WAY.forEach(([e, name], i) => { const li = el('li', null, '', el('i'), el('em', name), el('b', num(n[e])), bar(n[e] / most)); if (i && n[WAY[i - 1][0]]) li.append(el('small', `${pct(n[e], n[WAY[i - 1][0]])} від попередньої зупинки`)); way.append(li); });
-  const hero = el('p', null, 'hero', el('b', num(n.book)), el('span', many(n.book, 'гість натиснув «Забронювати»', 'гості натиснули «Забронювати»', 'гостей натиснули «Забронювати»'), '', el('small', n.open ? `з ${num(n.open)}, хто відкрив гру` : 'гру за цей час ще ніхто не відкрив')));
+  for (const [e, name, of] of WAY) { const li = el('li', null, '', el('i'), el('em', name), el('b', num(n[e])), bar(n[e] / most)); if (n[of]) li.append(el('small', `${pct(n[e], n[of])} від ${of === 'came' ? 'усіх, хто прийшов' : 'попередньої зупинки'}`)); way.append(li); }
+  const hero = el('p', null, 'hero', el('b', num(n.book)), el('span', many(n.book, 'гість відкрив WhatsApp, щоб забронювати', 'гості відкрили WhatsApp, щоб забронювати', 'гостей відкрили WhatsApp, щоб забронювати'), '', el('small', n.came ? `з ${num(n.came)}, хто прийшов` : 'за цей час ще ніхто не прийшов')));
   app.append(el('section', null, '', hero, way));
 
   // the cards
-  const ids = [...new Set(V.map((r) => r.src))].sort((a, b) => sum('book', b) - sum('book', a) || sum('open', b) - sum('open', a)), cards = el('section', null, '', el('h2', 'Звідки прийшли'), el('p', 'Кожна картка з QR має своє ім\'я', 'sub'));
+  const ids = [...new Set(V.map((r) => r.src))].sort((a, b) => sum('book', b) - sum('book', a) || sum('open', b) - sum('open', a)), cards = el('section', null, '', el('h2', 'Звідки прийшли'), el('p', 'Кожна картка з QR має своє ім\'я. Лендінг це ті, хто прийшов на головну сторінку', 'sub'));
   if (!ids.length) cards.append(el('p', 'Тут з\'явиться рядок для кожної картки, щойно її відсканують.', 'note'));
   else {
-    const T = el('table'), row = (name, f, cls) => { const tr = el('tr', null, cls, el('td', name)); for (const e of ['scan', ...WAY.map((w) => w[0])]) { const v = f(e); tr.append(el('td', v === null ? '' : num(v), v ? '' : 'o')); } return tr; }, head = el('tr'); for (const h of ['Картка', 'Скан', 'Гра', 'Їхали', 'Фініш', 'Бронь']) { const th = el('th', h); th.scope = 'col'; head.append(th); }
-    T.append(el('thead', null, '', head), el('tbody', null, '', ...ids.map((id) => row(cardName(id), (e) => (e === 'scan' && !id ? null : sum(e, id)))), ...(ids.length > 1 ? [row('Разом', (e) => sum(e), 'sum')] : []))); cards.append(el('div', null, 'wide', T));
-    const S = sum('scan'), O = total(V.filter((r) => r.e === 'open' && r.src)); if (S >= 10) { const p = el('p', `Зі сканів картки до гри дочекалися ${pct(Math.min(O, S), S)}. Решта закрила сторінку, поки гра завантажувалася.`, 'note'); p.style.margin = '12px 0 0'; cards.append(p); }
+    const T = el('table'), row = (name, f, cls) => { const tr = el('tr', null, cls, el('td', name)); for (const e of ['came', 'open', 'play', 'end', 'book']) { const v = f(e); tr.append(el('td', num(v), v ? '' : 'o')); } return tr; }, head = el('tr'); for (const h of ['Звідки', 'Прийшли', 'Гра', 'Їхали', 'Фініш', 'Бронь']) { const th = el('th', h); th.scope = 'col'; head.append(th); }
+    T.append(el('thead', null, '', head), el('tbody', null, '', ...ids.map((id) => row(cardName(id), (e) => sum(e, id))), ...(ids.length > 1 ? [row('Разом', (e) => sum(e), 'sum')] : []))); cards.append(el('div', null, 'wide', T));
+    const S = sum('scan'), O = total(V.filter((r) => r.e === 'open' && r.src && r.src !== 'page')); if (S >= 10) { const p = el('p', `Зі сканів картки до гри дочекалися ${pct(Math.min(O, S), S)}. Решта закрила сторінку, поки гра завантажувалася.`, 'note'); p.style.margin = '12px 0 0'; cards.append(p); }
   }
   app.append(cards);
 
@@ -130,7 +131,7 @@ function draw() {
   const first = days ? shift(data.today, 1 - Math.max(7, days)) : [data.visit[0] ? data.visit[0].day : data.today, shift(data.today, -6)].sort()[0], list = []; for (let d = first; d <= data.today; d = shift(d, 1)) list.push(d);
   const step = list.length > 45 ? 7 : 1, parts = []; for (let i = list.length; i > 0; i -= step) parts.unshift(list.slice(Math.max(0, i - step), i));
   const by = (e) => parts.map((p) => [p.length > 1 ? `${nice(p[0])} – ${nice(p[p.length - 1])}` : nice(p[0]), total(data.visit.filter((r) => r.e === e && r.day >= p[0] && r.day <= p[p.length - 1]))]);
-  app.append(el('section', null, '', el('h2', step > 1 ? 'По тижнях' : 'По днях'), el('p', 'Торкнись стовпчика, щоб побачити число', 'sub'), columns('Відкрили гру', by('open')), columns('Натиснули «Забронювати»', by('book'))));
+  app.append(el('section', null, '', el('h2', step > 1 ? 'По тижнях' : 'По днях'), el('p', 'Торкнись стовпчика, щоб побачити число', 'sub'), ...(sum('page') ? [columns('Відкрили лендінг', by('page'))] : []), columns('Відкрили гру', by('open')), columns('Відкрили WhatsApp', by('book'))));
 
   // how smoothly it runs
   const P = data.pace.filter((r) => r.day >= since && r.d === device), N = total(P), pace = el('section', null, '', el('h2', 'Чи плавно їде гра'), el('p', 'Кадри за секунду, середнє за хвилину їзди', 'sub')), seg = el('div', null, 'seg');

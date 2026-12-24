@@ -1,0 +1,54 @@
+// The landing page (tools/make-landing.mjs, tools/landing/): the built files are those of the sources, every language says everything, the pictures are there, the booking appears
+// only with the number, the company and its tax number together, and the addresses of docs/address.md lead where they should (_redirects, the script in the head of the page).
+//   node tools/test-landing.mjs
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { GAME } from '../src/config.js';
+import { LANGS, PLACES, TEXT } from './landing/text.mjs';
+import { build } from './make-landing.mjs';
+import { meta, siteOf } from './lib/site.mjs';
+let bad = 0; const check = (c, m, x = '') => { if (!c) bad++; console.log(c ? 'ok  ' : 'FAIL', m, x); };
+const text = (f) => readFileSync(f, 'utf8'), langs = LANGS.map(([l]) => l), NEW = 'https://name.pages.dev', WHO = { whatsapp: '+34 600 000 000', company: 'Tuk Uno S.L.', nif: 'B00000000' };
+
+// the files
+const built = await build(), stale = Object.entries(built).filter(([f, s]) => !existsSync(`landing/${f}`) || text(`landing/${f}`) !== s).map(([f]) => f);
+check(!stale.length, 'landing/ is what the sources give (node tools/make-landing.mjs)', stale.join(' '));
+const pages = Object.entries(built).filter(([f]) => f.endsWith('.html')), used = new Set(pages.flatMap(([, s]) => s.match(/(?:img|font)\/[\w-]+\.\w+/g))), kept = ['img', 'font'].flatMap((d) => readdirSync(`landing/${d}`).map((f) => `${d}/${f}`));
+check([...used].every((f) => existsSync(`landing/${f}`)), 'every picture and font is there', used.size); check(kept.every((f) => used.has(f) || f.endsWith('.txt')), 'and none is left over', kept.filter((f) => !used.has(f)).join(' '));
+const first = pages.map(([, s]) => s.length + ['img/glass-game-s.webp', 'img/glass-real-s.webp', 'font/dela-cyrillic.woff2', 'font/onest-cyrillic.woff2'].reduce((n, f) => n + statSync(`landing/${f}`).size, 0));
+check(Math.max(...first) < 560e3, 'what a phone loads before it is scrolled is light', `${Math.round(Math.max(...first) / 1024)} KB`);
+
+// the words
+const keys = (l) => Object.keys(TEXT[l]).sort().join(' '), odd = langs.filter((l) => keys(l) !== keys(langs[0])), empty = langs.flatMap((l) => Object.entries(TEXT[l]).filter(([, s]) => !String(s).trim()).map(([k]) => `${l} ${k}`));
+check(!odd.length && !empty.length, 'every language has every text', [...odd, ...empty].join(' '));
+const stories = new Map(JSON.parse(text('data/stories.json')).stories.map((s) => [s.id, s])); check(PLACES.every(([id]) => stories.has(id) && langs.every((l) => stories.get(id)[l])), 'every place has its story in every language', PLACES.length);
+const dir = { ...JSON.parse(built['names.json']), ...Object.fromEntries(PLACES) }; check([...stories.keys()].every((id) => /^[\w-]{2,40}$/.test(id) && dir[id]), 'any place of the game can be written into the ticket', Object.keys(dir).length);
+
+// the booking
+const seen = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, ' '), full = await build({ booking: WHO });
+check(langs.every((l) => { const s = full[`${l}.html`]; return s.includes('id="tour"') && s.includes('"phone":"34600000000"') && seen(s).includes(WHO.company) && seen(s).includes(WHO.nif); }), 'with the number, the company and its tax number there is a ticket, and it says who drives');
+for (const lost of Object.keys(WHO)) { const s = await build({ booking: { ...WHO, [lost]: '' } }); check(langs.every((l) => !s[`${l}.html`].includes('id="tour"') && !/WhatsApp/i.test(seen(s[`${l}.html`]))), `without ${lost} the page is about the game alone`); }
+
+// the addresses
+const rules = text('_redirects').split('\n').map((l) => l.replace(/#.*/, '').trim().split(/\s+/)).filter((r) => r.length === 3), to = (p) => { for (const [a, b, code] of rules) if (a === p || (a.endsWith('*') && p.startsWith(a.slice(0, -1)))) return [b.replace(':splat', p.slice(a.length - 1)), +code]; return null; };
+check(String(to('/')) === '/landing/,200' && String(to('/play')) === '/,200' && String(to('/play/')) === '/play,301', 'the page is at the root and the game at /play');
+check(langs.every((l) => String(to(`/${l}`)) === `/landing/${l},200`) && [...used, 'names.json', 'manifest.webmanifest'].every((f) => String(to(`/${f}`)) === `/landing/${f},200`), 'its languages and files are found there too');
+check(!['img', 'font', 'play', 'names.json', ...langs].some((f) => existsSync(f)), 'the game has no file that these addresses would hide'); check(!text('.assetsignore').split('\n').includes('landing'), 'the server gives the page away');
+const app = JSON.parse(built['manifest.webmanifest']), own = JSON.parse(text('manifest.webmanifest'));
+check(app.start_url.startsWith(app.scope) && app.scope === '/play' && app.name === own.name && app.icons.length === own.icons.length && app.icons.every((i) => i.src.startsWith('/') && existsSync(i.src.slice(1))), 'the installed icon opens the game');
+const site = await build({ site: NEW, booking: WHO }), head = (l) => Object.fromEntries([...site[l ? `${l}.html` : 'index.html'].matchAll(/<(?:meta property|link rel)="(og:url|og:image|canonical)" (?:content|href)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+check(['', ...langs].every((l) => { const h = head(l); return h.canonical === `${NEW}/${l}` && h['og:url'] === `${NEW}/${l}` && h['og:image'] === `${NEW}/landing/img/og.jpg`; }), 'the previews for messengers name the address of the page');
+check(Object.values(site).every((s) => !/archigreen/i.test(s.replace(/"count":"[^"]*"/, ''))), 'nothing on it names the account of the owner');
+const old = siteOf(); check(old.site ? meta('landing/index.html').canonical === `${old.site}/` : meta('landing/index.html').canonical === `${old.base}/landing/`, 'the built page names its address', meta('landing/index.html').canonical);
+
+// the script in its head: the old addresses of the game go on into the game, the others stay
+function goes(files, page, address) {
+  const at = new URL(address), run = /<script>\n([\s\S]*?)\n<\/script>/.exec(files[page])[1]; let out = null;
+  new Function('location', 'navigator', 'document', run)({ pathname: at.pathname, search: at.search, hash: at.hash, hostname: at.hostname, replace: (x) => { out = x; } }, { languages: ['de-DE'] }, { documentElement: { dataset: {}, style: {} } }); return out;
+}
+const G = 'https://someone.github.io/game/landing/', bare = await build({ site: '' });
+check(goes(built, 'index.html', `${NEW}/#k=AB2C`) === '/play#k=AB2C' && goes(built, 'index.html', `${NEW}/?from=tuk-es&lang=es`) === '/play?from=tuk-es&lang=es' && goes(built, 'index.html', `${NEW}/?pwa=1`) === '/play?pwa=1', 'a link to a friend, a printed card and an old icon reach the game');
+check([`${NEW}/`, `${NEW}/?utm_source=tiktok`, `${NEW}/?game=tuk-es&see=castle#tour`].every((a) => goes(built, 'index.html', a) === null) && goes(built, 'es.html', `${NEW}/es?game=1#tour`) === null, 'a guest of the page stays on it');
+check(goes(bare, 'index.html', G) === null && goes(bare, 'index.html', `${G}#t=1`) === '../#t=1', 'on GitHub Pages the game is one folder up');
+check(goes(site, 'es.html', `${G}es`) === `${NEW}/es` && goes(site, 'index.html', 'https://live.someone.workers.dev/?utm_source=x') === `${NEW}/?utm_source=x` && goes(site, 'index.html', `${NEW}/`) === null, 'once the address is set, the others lead to it');
+check(pages.every(([, s]) => s.includes(GAME.name.toUpperCase())), 'it is called as the game', GAME.name);
+console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);
