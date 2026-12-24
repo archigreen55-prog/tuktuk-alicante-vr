@@ -4,6 +4,7 @@
 // road ribbons (the height grid + 6 cm) were two different surfaces that crossed each other, and on a phone
 // GPU their depth values fought (docs/report-phone-f1.md, section 4).
 // The mask is drawn slightly SMALLER than the layers (`erode`), so no hole can appear at their edge.
+// The shader cuts at 0.72, not at one half: the soft edge of a texel (1.1 m) wanders by up to a quarter of a metre.
 import * as THREE from 'three';
 
 const SIDEWALK = { primary: 3.5, primary_link: 2, secondary: 3, secondary_link: 2, tertiary: 2.5, tertiary_link: 2, residential: 2, unclassified: 2, busway: 2.5 };
@@ -82,7 +83,7 @@ export function discardInFootprint(material, mask) {
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFoot = (position.xz - uFootRect.xy) * uFootRect.zw;');
     sh.fragmentShader = sh.fragmentShader
       .replace('#include <common>', '#include <common>\nvarying vec2 vFoot;\nuniform sampler2D uFoot;')
-      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat footMask = texture2D(uFoot, vFoot).r;\nif (footMask > 0.5 && vFoot.x >= 0.0 && vFoot.x <= 1.0 && vFoot.y >= 0.0 && vFoot.y <= 1.0) discard;')
+      .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nfloat footMask = texture2D(uFoot, vFoot).r;\nif (footMask > 0.72 && vFoot.x >= 0.0 && vFoot.x <= 1.0 && vFoot.y >= 0.0 && vFoot.y <= 1.0) discard;')
       // the underside of the ground is lit like its top: it only shows through the thin gap under a road edge
       .replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\n#ifdef DOUBLE_SIDED\nnormal = normalize(vNormal);\n#endif');
   };
