@@ -185,6 +185,8 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 .bar .wow{left:4px;bottom:88%;font-size:14.5px}.bar .wow b{background:var(--yel)}
 .face{position:absolute;left:8px;bottom:calc(6px + env(safe-area-inset-bottom));width:74px}
 
+@media (max-width:411px){.bar{padding-left:76px;gap:8px}.face{width:64px}.bar p{min-width:0;font-size:14px}.bar .btn{padding:6px 14px;font-size:15px}.bar .btn>svg{display:none}}
+@media (max-width:345px){.bar p{display:none}.opts{flex-wrap:wrap}}
 @media (max-width:379px){.btn small{font-size:12px}.yes .btn{font-size:16px;padding-left:12px;gap:8px}.say{font-size:17.5px}.where{font-size:13.5px}.pen{font-size:24px}}
 @media (max-width:759px) and (max-height:700px){.hero{padding-top:4px}h1{margin-bottom:8px}.frame{aspect-ratio:1.56}.me{width:41%}.ten{margin-top:30px}.ten button{height:38px}.say{min-height:2.7em;margin-top:8px}.yes{margin-top:7px}.yes .btn{min-height:56px;padding-top:5px;padding-bottom:5px}}
 @media (min-width:640px){
