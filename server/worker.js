@@ -11,7 +11,7 @@ export { Town } from './town.js';
 export { Count } from './count.js';
 
 // pages that may use it: the public game on both its addresses, this worker's own copy, a developer's machine
-const GAME = ['https://archigreen55-prog.github.io', SITE];
+const GAME = ['https://archigreen55-prog.github.io', SITE || 'https://alicantuk.pages.dev'];   // SITE is still empty while the owner makes the new address: the town and the races work there from its first minute
 const allowed = (origin, self) => { try { const u = new URL(origin); return GAME.includes(u.origin) || u.host === self || ['localhost', '127.0.0.1', 'game.local'].includes(u.hostname); } catch { return false; } };
 
 export default {
