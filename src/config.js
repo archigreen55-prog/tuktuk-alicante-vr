@@ -8,7 +8,7 @@ export const fullName = ({ name, city } = GAME) => (city ? `${name}: ${city}` : 
 // The address for everybody, without a slash at the end ('https://name.pages.dev', docs/address.md): the landing page is at its root and the game at /play (_redirects).
 // Links to friends lead there from every public copy. Empty = every copy gives its own address. Not by hand: node tools/set-site.mjs <address> writes it here, into the
 // previews for messengers and into the landing page.
-export const SITE = '';
+export const SITE = 'https://alicantuk.pages.dev';
 const PUBLIC = /\.(github\.io|workers\.dev|pages\.dev)$/, LOCAL = /^(localhost|127\.0\.0\.1)$/;
 // a link to give away; hash: '#k=<room>', '#t=<town>', '#r=<race>'. A private copy or a developer's machine always gives itself
 export function shareUrl(hash, at = location, site = SITE) {

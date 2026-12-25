@@ -3,7 +3,7 @@
 Ride a tuk-tuk through the real centre of Alicante (Explanada de España, Rambla de Méndez Núñez,
 Mercado Central, the port) in the browser — on Meta Quest 3 via WebXR, or on a laptop with the keyboard.
 
-**Play:** https://archigreen55-prog.github.io/tuktuk-alicante-vr/
+**Play:** https://alicantuk.pages.dev/
 
 Status: prototype (stages 0–5 and 6a of [docs/plan.md](docs/plan.md), [docs/plan-stage-6.md](docs/plan-stage-6.md)): city
 from OpenStreetMap, keyboard driving, collisions, WebXR on Quest 3 with controllers, hands-on-handlebar steering, a comfort
