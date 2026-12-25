@@ -1818,7 +1818,7 @@ if (tourSpec && graph) titleSpot();
 arcadeSound.musicPlayer.set('menu');
 const soundTap = () => { horn.wake(); arcadeSound.musicPlayer.tapped(); };
 for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, soundTap, { capture: true, passive: true });
-document.addEventListener('visibilitychange', () => { const off = document.hidden && !inVR; if (off) horn.sleep(); else horn.wake(); arcadeSound.musicPlayer.setHidden(off); });
+document.addEventListener('visibilitychange', () => { const off = document.hidden && !inVR; if (off) horn.sleep(); else horn.wake(); arcadeSound.musicPlayer.setHidden(off); if (off && touch) touch.unlockGas(); });   // and the latched gas: the tuk-tuk must not drive off by itself on coming back
 title.onLang = () => { placeCredits(); if (tour && gameMode === 'tour' && tour.state === 'waiting') { startTour(); if (title.isOpen) titleSpot(); } placeAttr(); };
 placeAttr();
 // Esc on a PC: the pause menu (a second Esc closes it, Help closes first); the title is reached through "Main menu"
