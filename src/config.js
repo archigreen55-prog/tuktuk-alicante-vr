@@ -9,6 +9,8 @@ export const fullName = ({ name, city } = GAME) => (city ? `${name}: ${city}` : 
 // Links to friends lead there from every public copy. Empty = every copy gives its own address. Not by hand: node tools/set-site.mjs <address> writes it here, into the
 // previews for messengers and into the landing page.
 export const SITE = 'https://alicantuk.pages.dev';
+// the proof for Google Search Console that the site is the owner's (its "HTML tag" way), put on the home page of the site. Google reads it again now and then: keep it
+export const GOOGLE_VERIFY = 'oABZCVOrVKMAcYLcTz749kGCL0JKczl9wrzakSBKpts';
 const PUBLIC = /\.(github\.io|workers\.dev|pages\.dev)$/, LOCAL = /^(localhost|127\.0\.0\.1)$/;
 // a link to give away; hash: '#k=<room>', '#t=<town>', '#r=<race>'. A private copy or a developer's machine always gives itself
 export function shareUrl(hash, at = location, site = SITE) {

@@ -5,7 +5,7 @@
 import { cpSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { BOOKING, GAME, SITE, hasTicket } from '../src/config.js';
+import { BOOKING, GAME, GOOGLE_VERIFY, SITE, hasTicket } from '../src/config.js';
 import { LANGS, PLACES, TEXT } from './landing/text.mjs';
 import { page } from './landing/page.mjs';
 import { siteOf } from './lib/site.mjs';
@@ -44,7 +44,7 @@ export async function build({ booking = BOOKING, site = SITE, preview = false } 
   if (preview) return { 'index.html': make('uk', '', '', `<meta name="claude:search" content="${SEARCH}">\n`) };
   const out = { 'names.json': `${JSON.stringify(Object.fromEntries(Object.values(stories).filter((s) => !places[s.id]).map((s) => [s.id, (s.es || s.en || s.uk).name || (s.es || s.en || s.uk).title])), null, 0).replace(/","/g, '",\n"')}\n` };
   for (const [l] of LANGS) out[`${l}.html`] = make(l, l, FORWARD(site, l));
-  out['index.html'] = make('en', '', FORWARD(site, '') + CHOOSE);
+  out['index.html'] = make('en', '', FORWARD(site, '') + CHOOSE, GOOGLE_VERIFY ? `<meta name="google-site-verification" content="${GOOGLE_VERIFY}">\n` : '');
   // the installed icon opens the game, not this page; the page itself is outside of the app, so out of the game it opens over it and closes back into it
   const app = JSON.parse(read('manifest.webmanifest')); Object.assign(app, { id: '/play', start_url: '/play?pwa=1', scope: '/play', icons: app.icons.map((i) => ({ ...i, src: `/${i.src}` })) });
   out['manifest.webmanifest'] = `${JSON.stringify(app, null, 2)}\n`;
