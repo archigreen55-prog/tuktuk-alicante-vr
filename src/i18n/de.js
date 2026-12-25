@@ -19,7 +19,7 @@ export default {
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Zurück auf die Straße −3 s', 'ev.smashed': 'Umgefahren{x}! +{v}',
   // ---- messages
   'msg.tourUnavailable': 'Tour nicht verfügbar', 'msg.levelNotFound': 'Level nicht gefunden',
-  'msg.againRun': 'Noch einmal drücken: Fahrt neu starten', 'msg.againTour': 'Noch einmal drücken: Tour starten', 'msg.backOnRoad': 'Wieder auf der Straße',
+  'msg.againRun': 'Noch einmal drücken: Fahrt neu starten', 'msg.againTour': 'Noch einmal drücken: Tour starten', 'msg.gasLock': 'Gas bleibt an: HAND halten und driften. Pedal antippen: aus', 'msg.backOnRoad': 'Wieder auf der Straße',
   'msg.trial': 'Testfahrt. Zurück zum Editor: Menü ≡ → „Level-Editor“ (PC: Taste E)', 'msg.tilt': 'Neigung der Kabine: {v}', 'msg.stress': 'Last ×{n}', 'msg.stressOff': 'Last aus',
   'msg.hz': 'Bildrate 72 Hz (vorher {v} FPS)', 'msg.vignette': 'Vignette: {v}', 'msg.recentered': 'Sitz neu zentriert', 'msg.steerHands': 'Lenken: Hände (beide Griffe halten)', 'msg.steerStick': 'Lenken: Stick',
   'msg.nitroTo': 'NITRO! bis {v} km/h', 'msg.nitroCharge': 'Nitro lädt: {s} s', 'msg.nitroForward': 'Nitro nur bei Vorwärtsfahrt', 'msg.hitReset': 'Rums! Zurück auf die Straße',
@@ -48,7 +48,7 @@ export default {
   'map.me': '◎ Zu mir', 'map.title': 'Karte · Spiel pausiert', 'map.tap': 'Tippe auf ein Bild oder eine Nadel und lies die Geschichte', 'map.book': 'Alle Geschichten',
   'map.sea': 'Mittelmeer', 'map.km': '1 km', 'map.m': '{n} m', 'map.north': '↑ N', 'map.editor': 'Level-Editor',
   // ---- the buttons on the phone
-  'tc.brake': 'BREMSE', 'tc.reverse': 'ZURÜCK', 'tc.gas': 'GAS', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
+  'tc.brake': 'BREMSE', 'tc.reverse': 'ZURÜCK', 'tc.gas': 'GAS', 'tc.auto': 'AUTO', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
   // ---- settings
   'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Level der wilden Fahrt',
   'set.autoGas': 'Das Tuk-Tuk gibt selbst Gas', 'set.sound': 'Ton', 'set.music': 'Musik', 'set.fov': 'Blickfeld', 'set.res': 'Bildqualität', 'set.resStd': 'normal', 'set.resHigh': 'hoch', 'set.resEco': 'sparsam',

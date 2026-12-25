@@ -19,7 +19,7 @@ export default {
   'ev.drift': '¡Derrape {s} s! +{v}', 'ev.stuck': 'De vuelta a la calle −3 s', 'ev.smashed': '¡Derribado{x}! +{v}',
   // ---- messages
   'msg.tourUnavailable': 'Tour no disponible', 'msg.levelNotFound': 'Nivel no encontrado',
-  'msg.againRun': 'Pulsa otra vez para empezar de nuevo', 'msg.againTour': 'Pulsa otra vez para empezar el tour', 'msg.backOnRoad': 'De vuelta en la calle',
+  'msg.againRun': 'Pulsa otra vez para empezar de nuevo', 'msg.againTour': 'Pulsa otra vez para empezar el tour', 'msg.gasLock': 'Acelera solo: mantén MANO y derrapa. Toca el pedal para apagarlo', 'msg.backOnRoad': 'De vuelta en la calle',
   'msg.trial': 'Prueba. Volver al editor: menú ≡ → «Editor de niveles» (PC: tecla E)', 'msg.tilt': 'Inclinación de la cabina: {v}', 'msg.stress': 'Carga ×{n}', 'msg.stressOff': 'Carga desactivada',
   'msg.hz': 'Pantalla a 72 Hz (antes {v} FPS)', 'msg.vignette': 'Viñeta: {v}', 'msg.recentered': 'Asiento centrado', 'msg.steerHands': 'Dirección: manos (sujeta los dos mandos)', 'msg.steerStick': 'Dirección: stick',
   'msg.nitroTo': '¡NITRO! hasta {v} km/h', 'msg.nitroCharge': 'Cargando nitro: {s} s', 'msg.nitroForward': 'El nitro solo funciona hacia delante', 'msg.hitReset': '¡Golpe! De vuelta a la calle',
@@ -48,7 +48,7 @@ export default {
   'map.me': '◎ A mi sitio', 'map.title': 'Mapa · juego en pausa', 'map.tap': 'Toca un dibujo o un pin y lee su historia', 'map.book': 'Todas las historias',
   'map.sea': 'Mar Mediterráneo', 'map.km': '1 km', 'map.m': '{n} m', 'map.north': '↑ N', 'map.editor': 'Editor de niveles',
   // ---- the buttons on the phone
-  'tc.brake': 'FRENO', 'tc.reverse': 'ATRÁS', 'tc.gas': 'GAS', 'tc.hand': 'MANO', 'tc.nitro': 'NITRO', 'tc.nitroActive': '¡NITRO!',
+  'tc.brake': 'FRENO', 'tc.reverse': 'ATRÁS', 'tc.gas': 'GAS', 'tc.auto': 'AUTO', 'tc.hand': 'MANO', 'tc.nitro': 'NITRO', 'tc.nitroActive': '¡NITRO!',
   // ---- settings
   'set.steer': 'Dirección', 'set.steerButtons': 'botones', 'set.steerSlider': 'deslizador', 'set.gas': 'Acelerador', 'set.gasAnalog': 'gradual', 'set.gasFull': 'a fondo', 'set.level': 'Nivel del tour loco',
   'set.autoGas': 'El tuk-tuk acelera solo', 'set.sound': 'Sonido', 'set.music': 'Música', 'set.fov': 'Campo de visión', 'set.res': 'Calidad', 'set.resStd': 'normal', 'set.resHigh': 'alta', 'set.resEco': 'ahorro',

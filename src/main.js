@@ -507,6 +507,7 @@ setCamMode(camMode);
 
 // Nearest road vertex where the tuk-tuk fits (away from the play-area edge); heading along the road.
 function resetToRoad() {
+  if (touch) touch.unlockGas();
   if (race) race.tip.reset();
   let best = null, bestD = Infinity;
   const edge = phys.T.edgeZone + 5;
@@ -995,6 +996,7 @@ function handleRunEvents() {
 
 function setGameMode(mode) {
   foot.end(); endFares(); endMission();
+  if (touch) touch.unlockGas();
   gameMode = mode === 'race' ? 'arcade' : mode === 'mission' || mode === 'town' ? 'free' : mode;
   if (mode === 'mission' || mode === 'town') raceCfg = null; else if (mode !== 'race') { raceCfg = null; saveSetting('mode', mode); }
   if (mode === 'arcade' || mode === 'race') { if (!startArcade()) gameMode = 'free'; }
@@ -1341,6 +1343,7 @@ function frame(now, xrFrame) {
   } else { hornHeld = false; hornSynth = false; horn.set(input.horn); }
   if (window.__autopilot) window.__autopilot(input, phys, clock.t);
   input.cruiseKmh = 0; input.slideBoost = false; if (!run) phys.T = calmProfile();
+  if (touch) latchedGas(onFoot);
   if (run) {
     // Crazy Tuk: the throttle is automatic (the tuk-tuk keeps 60+ km/h unless braking), the countdown holds it still,
     // after the finish it rolls out on the brake
@@ -1586,6 +1589,7 @@ function frame(now, xrFrame) {
     arcadeFx.arrow.update(frameDt, onFoot ? foot.x : x, onFoot ? foot.walker.y : groundY(x, z), onFoot ? foot.z : z, own || mission.running ? a : null, onFoot ? foot.cam.yaw : h, camera.position.x, camera.position.y, camera.position.z);
     arcadeFx.drift.update(frameDt, { x, z, heading: h, groundAt: groundY, sliding, amount: Math.min(1, phys.slipSpeed / 9), cam: camera, viewH: renderer.domElement.height });
   }
+  freeDrift(frameDt, x, z, h);
   comfort.update(frameDt, phys, Math.max(impact, verge), (inVR || vignetteOnDesktop) && camMode === 'cockpit', cab.pitchRate, phys.nitro.active);
 
   if (traffic) {   // moving cars, in the free ride only: the races, the tours and the mission count on empty streets
@@ -1680,6 +1684,28 @@ function setTour(id) {
   tourId = id; saveSetting('tourId', id); if (gameMode === 'tour') startTour(); updateBestLabel();
   return true;
 }
+// the gas latched by a swipe up on the pedal (touchControls.js), for drifts outside Crazy Tuk's own auto-gas: the brake holds it back, a stop switches it off,
+// and so does a guest who has said yes (the tuk-tuk must stand for him)
+let gasLockWas = false;
+function latchedGas(onFoot) {
+  touch.setLockable(!!phys.T.arcade && !onFoot && !foot.leaving && !title.isOpen);
+  if (touch.gasLock && fares && fares.still) { touch.unlockGas(); input.throttle = touch.gas; }
+  if (touch.gasLock && input.brake > 0) { input.throttle = 0; if (Math.abs(phys.forwardSpeed) < 1.5) touch.unlockGas(); }
+  if (touch.gasLock && !gasLockWas) {   // what it is for, the first times on a device
+    const n = loadSetting('gas.told', 0) || 0; if (n < 3) { saveSetting('gas.told', n + 1); flash(t('msg.gasLock'), 4.5); }
+  }
+  gasLockWas = touch.gasLock;
+}
+// the smoke and the tyre marks of a drift in the free ride too (in a run, a mission and a guest's tour they are drawn with their beacons above)
+function freeDrift(dt, x, z, h) {
+  if (run || mission || (fares && fares.tour)) return;
+  const here = gameMode === 'free' && !tour && !inVR && !benchOn && !title.isOpen;
+  if (!arcadeFx) { if (!here || !(input.handbrake || (touch && touch.gasLock))) return; arcadeFx = new ArcadeFx(scene); arcadeFx.precompile(renderer, scene, camera); }
+  if (arcadeFx.on !== here) arcadeFx.enable(here);
+  if (!here) return;
+  const sliding = !foot.on && phys.slipSpeed > ARCADE.driftSmoke && phys.grip < 0.8 && Math.abs(phys.forwardSpeed) > 6;
+  arcadeFx.drift.update(dt, { x, z, heading: h, groundAt: groundY, sliding, amount: Math.min(1, phys.slipSpeed / 9), cam: camera, viewH: renderer.domElement.height });
+}
 // settings kept for every viewer: auto-gas (Crazy Tuk), sound, music (the phone's menu rows and the title's rows use the same keys)
 function applyAutoGas() { if (touch && run) touch.setAutoGas(!manualGas()); }
 function applySound() {
@@ -1733,7 +1759,7 @@ const canGo = () => gameMode === 'free' && !mission && !race && !tour && !run &&
 // a road sign between the camera, 7 m behind (x, z), and what it looks at along (ux, uz)
 const signInView = (x, z, ux, uz) => !!signs && signs.signs.some(([, sx, sz]) => { const a = (sx - x) * ux + (sz - z) * uz + 7, b = Math.abs((sx - x) * uz - (sz - z) * ux); return a > 0 && a < 13 && b < 0.7 + a * 0.09; });
 function goThere(id) {
-  const p = canGo() && stories.halt(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6 && !signInView(x, z, ux, uz)); if (!p) return false; if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
+  const p = canGo() && stories.halt(id, (x, z, h) => phys.fits(x, z, h) && x > bounds.minX + 30 && x < bounds.maxX - 30 && z > bounds.minZ + 30 && z < bounds.maxZ - 30, (x, z, ux, uz) => freeBack(world, x, z, ux, uz, 7.5) > 6 && !signInView(x, z, ux, uz)); if (!p) return false; if (touch) touch.unlockGas(); if (fullMap.isOpen) fullMap.close(); foot.end(); phys.teleport(p[0], p[1], p[2]); cab.snap = true; chaseInit = false; trail.length = 0; trailLast = null; stories.offer(id);
   // the camera turns to the thing and looks up at it; it goes back behind the tuk-tuk by itself on the way
   const s = stories.data.byId.get(stories.current); if (s && s.at) { const turn = Math.atan2(-(s.at[0] - p[0]), -(s.at[1] - p[1])) - p[2], tall = s.ground + s.h - groundY(p[0], p[1]) > 5; lookYaw = Math.atan2(Math.sin(turn), Math.cos(turn)); lookPitch = tall ? 0.2 : 0; lookIdle = 0; if (touch) Object.assign(touch, { yaw: lookYaw, pitch: lookPitch, idle: 0, centring: false });
     gaze = { x: s.at[0], z: s.at[1], y: s.ground + Math.min(s.h, 24) * 0.6, yaw: lookYaw, pitch: lookPitch, k: 0, go: false }; }   // a small thing too: the line of its story would lie over it
@@ -1792,7 +1818,7 @@ if (tourSpec && graph) titleSpot();
 arcadeSound.musicPlayer.set('menu');
 const soundTap = () => { horn.wake(); arcadeSound.musicPlayer.tapped(); };
 for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, soundTap, { capture: true, passive: true });
-document.addEventListener('visibilitychange', () => { const off = document.hidden && !inVR; if (off) horn.sleep(); else horn.wake(); arcadeSound.musicPlayer.setHidden(off); });
+document.addEventListener('visibilitychange', () => { const off = document.hidden && !inVR; if (off) horn.sleep(); else horn.wake(); arcadeSound.musicPlayer.setHidden(off); if (off && touch) touch.unlockGas(); });   // and the latched gas: the tuk-tuk must not drive off by itself on coming back
 title.onLang = () => { placeCredits(); if (tour && gameMode === 'tour' && tour.state === 'waiting') { startTour(); if (title.isOpen) titleSpot(); } placeAttr(); };
 placeAttr();
 // Esc on a PC: the pause menu (a second Esc closes it, Help closes first); the title is reached through "Main menu"
