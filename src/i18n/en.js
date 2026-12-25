@@ -19,7 +19,7 @@ export default {
   'ev.drift': 'Drift {s} s! +{v}', 'ev.stuck': 'Back onto the road −3 s', 'ev.smashed': 'Smashed{x}! +{v}',
   // ---- messages
   'msg.tourUnavailable': 'Tour unavailable', 'msg.levelNotFound': 'Level not found',
-  'msg.againRun': 'Press again to restart the run', 'msg.againTour': 'Press again to start the tour', 'msg.backOnRoad': 'Back on the road',
+  'msg.againRun': 'Press again to restart the run', 'msg.againTour': 'Press again to start the tour', 'msg.gasLock': 'Auto gas on: hold HAND and drift. Tap the pedal to switch it off', 'msg.backOnRoad': 'Back on the road',
   'msg.trial': 'Test drive. Back to the editor: menu ≡ → “Level editor” (PC: key E)', 'msg.tilt': 'Cab tilt: {v}', 'msg.stress': 'Load ×{n}', 'msg.stressOff': 'Load off',
   'msg.hz': 'Refresh 72 Hz (was {v} FPS)', 'msg.vignette': 'Vignette: {v}', 'msg.recentered': 'Seat re-centred', 'msg.steerHands': 'Steering: hands (hold both grips)', 'msg.steerStick': 'Steering: stick',
   'msg.nitroTo': 'NITRO! up to {v} km/h', 'msg.nitroCharge': 'Nitro charging: {s} s', 'msg.nitroForward': 'Nitro only when driving forward', 'msg.hitReset': 'Hit! Back onto the road',
@@ -47,7 +47,7 @@ export default {
   // ---- full-screen map
   'map.me': '◎ To me', 'map.title': 'Map · game paused', 'map.tap': 'Tap a picture or a pin to read its story', 'map.book': 'All stories', 'map.sea': 'Mediterranean Sea', 'map.km': '1 km', 'map.m': '{n} m', 'map.north': '↑ N', 'map.editor': 'Level editor',
   // ---- touch controls
-  'tc.brake': 'BRAKE', 'tc.reverse': 'BACK', 'tc.gas': 'GAS', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
+  'tc.brake': 'BRAKE', 'tc.reverse': 'BACK', 'tc.gas': 'GAS', 'tc.auto': 'AUTO', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
   // ---- phone interface: settings
     'set.steer': 'Steering', 'set.steerButtons': 'buttons', 'set.steerSlider': 'slider', 'set.gas': 'Gas pedal', 'set.gasAnalog': 'smooth', 'set.gasFull': 'full',
   'set.level': 'Wild ride level', 'set.autoGas': 'The tuk-tuk holds the gas itself', 'set.sound': 'Sound', 'set.music': 'Music', 'set.fov': 'Field of view',

@@ -19,6 +19,9 @@ const CSS = /* css */ `
 @keyframes tc-hint { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 209, 102, .0); } 50% { box-shadow: 0 0 0 8px rgba(255, 209, 102, .55); } }
 .tc-lab { position: relative; font-size: clamp(10px, calc(var(--k) * 14px), 14px); letter-spacing: 0; text-shadow: 0 1px 2px #000; pointer-events: none; }
 .tc-gas { right: var(--edge); bottom: 18px; width: calc(var(--k) * 100px); height: calc(var(--k) * 150px); }
+.tc-gas.lock { background: rgba(255, 209, 102, .5); border-color: #ffd166; }
+.tc-lockhint { position: absolute; left: 0; right: 0; top: 6px; font-size: 11px; opacity: .8; text-shadow: 0 1px 2px #000; pointer-events: none; display: none; }
+.tc-root.lockable .tc-lockhint { display: block; }
 .tc-brake { right: calc(var(--edge) + var(--k) * 114px); bottom: 18px; width: calc(var(--k) * 84px); height: calc(var(--k) * 120px); }
 .tc-hand { right: calc(var(--edge) + var(--k) * 114px); bottom: calc(18px + var(--k) * 130px); width: calc(var(--k) * 84px); height: calc(var(--k) * 50px); }
 .tc-nitro { right: calc(var(--edge) + var(--k) * 14px); bottom: calc(18px + var(--k) * 160px); width: calc(var(--k) * 72px); height: calc(var(--k) * 72px); border-radius: 50%; border-width: 0; background: conic-gradient(var(--ring, #4cc36b) calc(var(--p, 100) * 1%), rgba(16, 22, 28, .55) 0); }
@@ -56,6 +59,7 @@ const CSS = /* css */ `
 .tc-root.full .tc-fs { display: none; }   /* the game is an app without the bars of the browser: nothing to switch */
 `;
 
+const LOCK_UP = 22;   // px above the gas pedal: a finger that slides this far up latches the gas
 // pointer capture keeps a finger on its control wherever it slides (it can fail for a pointer that is already gone)
 const capture = (el, id) => { try { el.setPointerCapture(id); } catch { /* the pointer ended meanwhile */ } };
 
@@ -68,7 +72,7 @@ export class TouchControls {
     this.visible = false;
     // state read by read()
     this.steerDir = 0; this.steer = 0; this.sliderOn = false; this.sliderValue = 0;
-    this.gas = 0; this.brakeHeld = false; this.brakeT = 0; this.hand = false; this.nitro = false; this.horn = false; this.back = false;
+    this.gas = 0; this.gasLock = false; this.lockable = false; this.brakeHeld = false; this.brakeT = 0; this.hand = false; this.nitro = false; this.horn = false; this.back = false;
     // look
     this.yaw = 0; this.pitch = 0; this.idle = 9; this.drag = null; this.centring = false;
     this.build();
@@ -91,14 +95,14 @@ export class TouchControls {
     this.track = mk('tc-track', null, this.zone); this.knob = mk('tc-knob', null, this.zone);
     // pedals and buttons
     this.brakeEl = mk('tc-pedal tc-brake'); this.brakeFill = mk('tc-fill', null, this.brakeEl); this.brakeLab = mk('tc-lab', t('tc.brake'), this.brakeEl);
-    this.gasEl = mk('tc-pedal tc-gas'); this.gasFill = mk('tc-fill', null, this.gasEl); this.gasLab = mk('tc-lab', t('tc.gas'), this.gasEl);
+    this.gasEl = mk('tc-pedal tc-gas'); this.gasFill = mk('tc-fill', null, this.gasEl); this.gasLab = mk('tc-lab', t('tc.gas'), this.gasEl); this.lockTip = mk('tc-lockhint', '▲ ' + t('tc.auto'), this.gasEl);
     this.handEl = mk('tc-btn tc-hand'); this.handLab = mk('tc-lab', t('tc.hand'), this.handEl);
     this.nitroEl = mk('tc-btn tc-nitro'); this.nitroLab = mk('tc-lab', t('tc.nitro'), this.nitroEl);
     this.hornEl = mk('tc-btn tc-horn', '📯');
     this.backEl = mk('tc-btn tc-back', '⟲');
     this.ctrEl = mk('tc-btn tc-ctr', '⌖'); this.ctrEl.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); this.buzz(8); this.centring = true; });
     this.speedEl = mk('tc-speed'); this.speedNum = mk('', '0', this.speedEl, 'b'); this.kmhLab = mk('', t('hud.kmh'), this.speedEl, 'span');
-    addEventListener('tuktuk-lang', () => { this.revOn = null; this.gasLab.textContent = t('tc.gas'); this.handLab.textContent = t('tc.hand'); this.kmhLab.textContent = t('hud.kmh'); });
+    addEventListener('tuktuk-lang', () => { this.revOn = null; this.paintGas(); this.handLab.textContent = t('tc.hand'); this.kmhLab.textContent = t('hud.kmh'); });
     this.menuEl = mk('tc-btn tc-sm tc-menu', '≡'); this.mapEl = mk('tc-btn tc-sm tc-map', '🗺'); this.camEl = mk('tc-btn tc-sm tc-cam', '📷'); this.fsEl = mk('tc-btn tc-sm tc-fs', '⛶');
     this.bindZone(); this.bindHold(this.brakeEl, (on) => { this.brakeHeld = on; }, true); this.bindGas();
     this.bindHold(this.handEl, (on) => { this.hand = on; }); this.bindHold(this.nitroEl, (on) => { this.nitro = on; });
@@ -127,8 +131,19 @@ export class TouchControls {
     this.rects = null;
   }
   // Crazy Tuk: the throttle is automatic, the pedal is hidden (brake, handbrake and nitro stay)
-  setAutoGas(on) { this.autoGas = !!on; this.gasEl.style.display = on ? 'none' : ''; this.root.classList.toggle('auto', !!on); if (on) this.gas = 0; }
+  setAutoGas(on) { this.autoGas = !!on; this.gasEl.style.display = on ? 'none' : ''; this.root.classList.toggle('auto', !!on); if (on) { this.gas = 0; this.unlockGas(); } }
   setArcade(on) { this.root.classList.toggle('arc', !!on); if (!on) this.setAutoGas(false); }
+  // a swipe up off the gas pedal latches the gas (the free ride, Crazy Tuk with the pedal): the thumb is then free for the handbrake, for a drift.
+  // A tap on the pedal, a stop on the brake (main.js) or releaseAll() (menu, pause, on foot) let it go
+  setLockable(on) { if (on === this.lockable) return; this.lockable = on; this.root.classList.toggle('lockable', on); if (!on) this.unlockGas(); }
+  lockGas() { if (this.gasLock || !this.lockable) return; this.gasLock = true; this.buzz(30); this.paintGas(); }
+  unlockGas() { if (!this.gasLock) return; this.gasLock = false; this.paintGas(); }
+  paintGas() {
+    this.gasEl.classList.toggle('lock', this.gasLock);
+    this.gasFill.style.height = this.gasLock ? '0' : `${Math.round(this.gas * 100)}%`;
+    this.gasLab.textContent = this.gasLock ? '🔒 ' + t('tc.auto') : t('tc.gas');
+    this.lockTip.textContent = this.gasLock ? '' : '▲ ' + t('tc.auto');
+  }
   setVisible(v) { this.visible = v; this.root.style.display = v ? '' : 'none'; this.look.style.display = v ? '' : 'none'; if (!v) this.releaseAll(); }
 
   // ---------------------------------------------------------------- pointers
@@ -158,9 +173,13 @@ export class TouchControls {
   }
   bindGas() {
     const el = this.gasEl; let id = null;
-    const apply = (e) => { const r = el.getBoundingClientRect(); this.gas = gasFromY(e.clientY, r.top, r.bottom, this.cfg.gas); this.gasFill.style.height = `${Math.round(this.gas * 100)}%`; };
+    const apply = (e) => {
+      if (this.gasLock) return;
+      const r = el.getBoundingClientRect(); this.gas = gasFromY(e.clientY, r.top, r.bottom, this.cfg.gas); this.gasFill.style.height = `${Math.round(this.gas * 100)}%`;
+      if (e.type === 'pointermove' && e.clientY < r.top - LOCK_UP) this.lockGas();
+    };
     const end = () => { this.gas = 0; id = null; el.classList.remove('on'); this.gasFill.style.height = '0'; };
-    el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); capture(el, e.pointerId); id = e.pointerId; el.classList.add('on'); apply(e); });
+    el.addEventListener('pointerdown', (e) => { e.preventDefault(); e.stopPropagation(); capture(el, e.pointerId); id = e.pointerId; el.classList.add('on'); this.unlockGas(); apply(e); });
     el.addEventListener('pointermove', (e) => { if (id === e.pointerId) apply(e); });
     for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) el.addEventListener(ev, (e) => { if (id === e.pointerId) end(); });
   }
@@ -195,7 +214,7 @@ export class TouchControls {
 
   // all fingers up (pause, window hidden): nothing may stay pressed
   releaseAll() {
-    this.steerDir = 0; this.steer = 0; this.sliderOn = false; this.sliderValue = 0; this.gas = 0; this.brakeHeld = false; this.brakeT = 0;
+    this.steerDir = 0; this.steer = 0; this.sliderOn = false; this.sliderValue = 0; this.gas = 0; this.unlockGas(); this.brakeHeld = false; this.brakeT = 0;
     this.hand = this.nitro = this.horn = this.back = false; this.drag = null; this.zonePtr = null;
     if (this.root) for (const e of this.root.querySelectorAll('.on')) e.classList.remove('on');
     if (this.gasFill) this.gasFill.style.height = '0';
@@ -211,7 +230,7 @@ export class TouchControls {
       this.steer = steerRamp(this.steer, this.steerDir, dt);
       if (this.steerDir !== 0 || this.steer !== 0) out.steer = this.steer;
     }
-    if (!this.autoGas) out.throttle = Math.max(out.throttle, this.gas);
+    if (!this.autoGas) out.throttle = Math.max(out.throttle, this.gasLock ? 1 : this.gas);
     this.brakeT = this.brakeHeld ? this.brakeT + dt : 0;
     const br = brakeRamp(this.brakeT);
     out.brake = Math.max(out.brake, br);
