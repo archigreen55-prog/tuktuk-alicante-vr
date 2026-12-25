@@ -2,7 +2,7 @@
 // only with the number, the company and its tax number together, and the addresses of docs/address.md lead where they should (_redirects, the script in the head of the page).
 //   node tools/test-landing.mjs
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { GAME } from '../src/config.js';
+import { GAME, GOOGLE_VERIFY } from '../src/config.js';
 import { LANGS, LICENCES, PHOTOS, PLACES, TEXT } from './landing/text.mjs';
 import { build } from './make-landing.mjs';
 import { meta, siteOf } from './lib/site.mjs';
@@ -55,6 +55,7 @@ check(app.start_url.startsWith(app.scope) && app.scope === '/play' && app.name =
 const site = await build({ site: NEW, booking: WHO }), head = (l) => Object.fromEntries([...site[l ? `${l}.html` : 'index.html'].matchAll(/<(?:meta property|link rel)="(og:url|og:image|canonical)" (?:content|href)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
 check(['', ...langs].every((l) => { const h = head(l); return h.canonical === `${NEW}/${l}` && h['og:url'] === `${NEW}/${l}` && h['og:image'] === `${NEW}/landing/img/og.jpg`; }), 'the previews for messengers name the address of the page');
 check(Object.values(site).every((s) => !/archigreen/i.test(s.replace(/"count":"[^"]*"/, ''))), 'nothing on it names the account of the owner');
+check(!GOOGLE_VERIFY || built['index.html'].includes(`<meta name="google-site-verification" content="${GOOGLE_VERIFY}">`), 'the home page keeps the proof for Google Search Console');
 const old = siteOf(); check(old.site ? meta('landing/index.html').canonical === `${old.site}/` : meta('landing/index.html').canonical === `${old.base}/landing/`, 'the built page names its address', meta('landing/index.html').canonical);
 
 // the script in its head: the old addresses of the game go on into the game, the others stay
