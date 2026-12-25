@@ -80,9 +80,10 @@ function carbonellWall(k, W, kind, entrance, seed) {
   cols.forEach(([u, w, bal], i) => {
     Y.f.forEach(([y0, y1], f) => { const shut = (seed * 7 + i * 5 + f * 3) % 6 === 0; add(upper, hole(u, w, y0, y1, kind === 'bay' && f === 2 ? 0.3 : 0), { leaves: shut ? 'closed' : bal ? 'out' : null, leaf: kind === 'back' ? 0.4 : 0.3 }); });
     if (kind === 'back') { add(upper, hole(u, w, ...Y.f4), {}); add(upper, hole(u, w, ...Y.f5), { leaves: 'closed' }); return; }
-    if (kind === 'middle') { if (i % 2) for (const h of triple(u, 0.5, Y.f4[0] + 0.2, Y.f4[1], 0)) add(upper, h); else add(upper, hole(u, 1.25, ...Y.f4), { leaves: 'out' }); }
+    if (kind === 'middle') add(upper, hole(u, 1.25, ...Y.f4), { leaves: null });
     else add(upper, hole(u, w, ...Y.f4), { leaves: bal && i % 2 === 0 ? 'out' : null });
-    if (kind === 'middle' || (bal === 2 && /^wing/.test(kind))) for (const h of triple(u, kind === 'middle' ? 0.82 : 0.62, ...Y.f5, kind === 'middle' ? 0.36 : 0)) add(upper, h);
+    if ((kind === 'middle' && i > 0 && i < 4) || (bal === 2 && /^wing/.test(kind))) for (const h of triple(u, kind === 'middle' ? 0.74 : 0.62, ...Y.f5, 0)) add(upper, h);
+    else if (kind === 'middle') add(upper, hole(u, 1.15, ...Y.f5), { leaves: null });
     else add(upper, hole(u, w, ...Y.f5, w > 1 ? 0.35 : 0), { leaves: null });
   });
   W.holes('plaster', 0, L, Y.slab - 0.5, Y.top, upper, CREAM);
@@ -96,12 +97,12 @@ function carbonellWall(k, W, kind, entrance, seed) {
     if (kind === 'middle') for (const i of [0, 2, 4]) W.balustrade(cols[i][0] - 1.5, cols[i][0] + 1.5, 7.62, 0.92, 0.85, CREAM, { piers: 1 }); else if (kind !== 'bay') W.balustrade(0.1, L - 0.1, 7.62, 0.92, 0.85, CREAM, { piers: 2 }); else for (const [u, w] of cols) W.rail(u - w / 2 - 0.12, u + w / 2 + 0.12, 7.62, 0.16, 0.85, IRON, false);
     cols.forEach(([u, w, bal], i) => {
       Y.f.forEach(([y0, y1], f) => { if (f && bal === 2) W.balcony(u - w / 2 - (f + i) % 2 * 0.15 - 0.45, u + w / 2 + (f + i) % 2 * 0.15 + 0.45, y0 - 0.06, 0.62, CREAM, IRON); else if (f) W.rail(u - w / 2 - 0.08, u + w / 2 + 0.08, y0, 0.12, 0.85, IRON, kind === 'bay'); if (!k.lite && (f < 2 || bal === 2)) { W.profile('trim', u - w / 2 - 0.2, u + w / 2 + 0.2, [[0, y1 + 0.12], [0.12, y1 + 0.2], [0.18, y1 + 0.32], [0, y1 + 0.36]], CREAM); if (w > 1) W.art('swag', u, y1 + 0.55, w * 0.95, 0.42, 0.06, CREAM); } });
-      if (kind === 'middle' && i % 2 === 0) W.balustrade(u - 1.2, u + 1.2, 19.4, 0.34, 0.8, CREAM, { piers: 1 }); else if (kind !== 'middle' && w > 1) W.balustrade(u - w * 0.62, u + w * 0.62, 19.4, 0.28, 0.75, CREAM, { piers: 1 });
-      if (kind === 'middle' || bal !== 2) W.rail(u - w * (kind === 'middle' ? 1.15 : 0.55), u + w * (kind === 'middle' ? 1.15 : 0.55), Y.f5[0], 0.1, 0.7, IRON, false);
+      if (kind === 'middle') { if (!i) W.balustrade(0.1, L - 0.1, 19.4, 0.34, 0.8, CREAM, { piers: 4 }); if (i === 0 || i === 4) W.balustrade(u - 1.0, u + 1.0, Y.f5[0] - 0.1, 0.3, 0.72, CREAM, { piers: 1 }); else for (const o of [-0.47, 0.47]) column(W, u + o, Y.f5[0], Y.f5[1] + 0.05, 0.1); if (!k.lite) W.art('swag', u, Y.f4[1] + 0.55, 1.5, 0.5, 0.06, CREAM); } else if (kind !== 'middle' && w > 1) W.balustrade(u - w * 0.62, u + w * 0.62, 19.4, 0.28, 0.75, CREAM, { piers: 1 });
+      if (kind === 'middle' || bal !== 2) W.rail(u - w * (kind === 'middle' && i > 0 && i < 4 ? 1.0 : 0.55), u + w * (kind === 'middle' && i > 0 && i < 4 ? 1.0 : 0.55), Y.f5[0], 0.1, 0.7, IRON, false); else for (const o of [-0.41, 0.41]) column(W, u + o, Y.f5[0], Y.f5[1] + 0.05, 0.09);
     });
     // giant order
-    if (kind === 'middle') for (let i = 0; i <= 5; i++) { const u = Math.max(0.35, Math.min(L - 0.35, (L * i) / 5)); W.pilaster(u, 0.4, 19.4, Y.c2 - 0.05, 0.14, CREAM); if (i && i < 5) W.art('medal', u, 16.9, 0.9, 1.0, 0.05, CREAM); }
-    if (kind === 'bay') for (const a of [0.185, 0.5, 0.815]) for (const o of a === 0.5 ? [-0.3, 0.3] : [0]) { W.pilaster(L * a + o, 0.42, 7.7, Y.c1 - 0.05, 0.2, CREAM); W.pilaster(L * a + o, 0.42, 19.4, Y.c2 - 0.05, 0.24, CREAM); }
+    if (kind === 'middle') for (let i = 0; i <= 5; i++) { const u = Math.max(0.35, Math.min(L - 0.35, (L * i) / 5)); for (const o of i && i < 5 ? [-0.24, 0.24] : [0]) W.pilaster(u + o, 0.34, 19.4, Y.c2 - 0.05, 0.16, CREAM); if (i && i < 5) W.art('medal', u, 16.9, 0.9, 1.0, 0.05, CREAM); }
+    if (kind === 'bay') for (const a of [0.185, 0.5, 0.815]) for (const o of a === 0.5 ? [-0.3, 0.3] : [0]) { W.pilaster(L * a + o, 0.42, 7.7, Y.c1 - 0.05, 0.2, CREAM); column(W, L * a + o, 19.4, Y.c2 - 0.05, 0.19); }
     if (/^wing/.test(kind)) { const s = kind === 'wingR' ? 1 : -1, c = L / 2 + s * L * 0.14; for (const o of [-1.75, 1.75]) { W.pilaster(c + o, 0.34, 19.4, Y.c2 - 0.05, 0.12, CREAM); W.art('medal', c + o, 16.6, 0.9, 1.3, 0.05, CREAM); } }
     if (kind === 'side') for (let i = 0; i <= cols.length; i++) W.pilaster(Math.max(0.3, Math.min(L - 0.3, (L * i) / cols.length)), 0.4, 19.4, Y.c2 - 0.05, 0.12, CREAM);
   }
@@ -109,8 +110,39 @@ function carbonellWall(k, W, kind, entrance, seed) {
   W.profile('trim', 0, L, [[0, 18.55], [0.1, 18.6], [0.14, 18.85], [0.42, 19.0], [0.5, 19.2], [0.5, 19.32], [0, 19.4]], CREAM);
   W.profile('trim', 0, L, [[0, 26.75], [0.12, 26.85], [0.16, 27.15], [0.55, 27.3], [0.66, 27.5], [0.66, 27.64], [0, 27.72]], CREAM);
   if (wide && !k.lite) for (let u = 0.25; u < L - 0.1; u += 0.55) W.box('trim', u, u + 0.18, 27.12, 27.3, 0.14, 0.42, CREAM);
-  W.balustrade(0, L, Y.top, 0.2, 1.0, CREAM, kind === 'return' ? { piers: 0 } : {});
+  if (kind === 'middle') loggia(W); else if (wide && kind !== 'side') parapet(W, 0, L, Y.top); else W.balustrade(0, L, Y.top, 0.2, 1.0, CREAM, kind === 'return' ? { piers: 0 } : {});
   if (kind === 'bay') { W.box('trim', L / 2 - 1.1, L / 2 + 1.1, Y.top, 30.6, -0.25, 0.24, CREAM); W.profile('trim', L / 2 - 1.3, L / 2 + 1.3, [[0, 30.5], [0.4, 30.65], [0.4, 30.85], [0, 30.9]], CREAM); W.art('coat', L / 2, 29.2, 1.7, 2.3, 0.28, CREAM); }
+}
+
+function column(W, u, y0, y1, r) {   // a round column standing clear of the wall
+  if (W.k.lite) { W.pilaster(u, r * 2.2, y0, y1, r, CREAM); return; }
+  const m = W.P(u, 0, r + 0.08); W.k.revolve('trim', m[0], m[2], W.base, [[r * 1.6, y0], [r * 1.6, y0 + 0.22], [r, y0 + 0.3], [r * 0.82, y1 - 0.45], [r * 1.25, y1 - 0.18], [r * 1.65, y1 - 0.12], [r * 1.65, y1]], 8, CREAM);
+}
+function parapet(W, u0, u1, y) {   // the solid stone parapet with carved panels that crowns the front
+  W.box('trim', u0, u1, y, y + 0.14, -0.14, 0.3, CREAM); W.box('trim', u0, u1, y + 0.14, y + 0.95, -0.02, 0.16, CREAM); W.box('trim', u0, u1, y + 0.95, y + 1.12, -0.12, 0.28, CREAM);
+  const n = Math.max(1, Math.round((u1 - u0) / 2.3)), s = (u1 - u0) / n;
+  for (let i = 0; i <= n; i++) W.box('trim', u0 + i * s - 0.16, u0 + i * s + 0.16, y + 0.14, y + 1.2, -0.04, 0.26, CREAM);
+  if (!W.k.lite) for (let i = 0; i < n; i++) W.art('swag', u0 + (i + 0.5) * s, y + 0.56, s - 0.6, 0.55, 0.18, CREAM);
+}
+const PINK = col('#f0c7b0', 1.05), DARK = col('#2a2220'), LOG = { y1: 30.35, cor: 30.7, top: 31.1 };
+function loggia(W) {
+  const k = W.k;   // the storey between the two domes: five arched groups of three windows, a parapet and two roof pavilions behind it (photo)
+  const L = W.L, holes = [], win = [], s = L / 5, w = Math.min(0.82, (s - 1.15) / 3);
+  for (let i = 0; i < 5; i++) { const u = (i + 0.5) * s; for (const j of [-1, 0, 1]) { const h = hole(u + j * (w + 0.14), w, Y.top + 0.1, j ? LOG.y1 - 0.2 : LOG.y1, j ? 0.2 : 0.32, 0.45); holes.push(h); win.push([h, { frame: col('#3b2a26'), shutter: BROWN, seed: i * 3 + j + 5, leaves: (i + j + 4) % 4 === 0 ? 'closed' : null }]); } }
+  W.holes('plaster', 0, L, Y.top, LOG.cor, holes, CREAM); for (const [h, o] of win) W.window(h, o);
+  for (let i = 0; i < 5; i++) { const u = (i + 0.5) * s, half = 1.5 * w + 0.22; if (!k.lite) { W.arch('trim', { u0: u - half, u1: u + half, y0: Y.top + 0.1, y1: LOG.y1 + 0.16, rise: 0.55, d: 0.1 }, 0.18, 0.1, CREAM); for (const j of [-1, 1]) column(W, u + j * (w / 2 + 0.07), Y.top + 0.1, LOG.y1 - 0.35, 0.07); W.rail(u - half + 0.1, u + half - 0.1, Y.top + 0.1, 0.14, 0.8, IRON, false); } }
+  for (let i = 0; i <= 5; i++) { const u = Math.max(0.28, Math.min(L - 0.28, i * s)); W.pilaster(u, 0.62, Y.top + 0.05, LOG.cor, 0.22, CREAM); if (!k.lite) { W.art('swag', u, 30.4, 0.75, 0.4, 0.28, CREAM); W.art('medal', u, 29.7, 0.46, 0.95, 0.28, CREAM); W.console(u, 0.5, 30.2, 30.6, 0.34, CREAM); } }
+  W.profile('trim', 0, L, [[0, 30.65], [0.14, 30.75], [0.2, 30.95], [0.52, 31.02], [0.52, 31.14], [0, 31.14]], CREAM);
+  parapet(W, 0, L, LOG.top);
+  // the body behind the front, then the two pink pavilions of the roof terrace
+  W.side('plaster', 0, Y.top, LOG.top + 0.6, -6.5, 0, -1, CREAM); W.side('plaster', L, Y.top, LOG.top + 0.6, -6.5, 0, 1, CREAM); W.flat('stone', 0, L, LOG.top, -6.5, 0, 1, col('#e8c6a6', 0.95));
+  const back = new Wall(k, { a: [W.P(L, 0, -6.5)[0], W.P(L, 0, -6.5)[2]], b: [W.P(0, 0, -6.5)[0], W.P(0, 0, -6.5)[2]] }, W.base); back.rect('plaster', 0, back.L, Y.top, LOG.top, 0, CREAM);
+  for (const [a, b] of [[0.07, 0.45], [0.55, 0.93]]) {
+    const u0 = L * a, u1 = L * b;
+    W.box('plaster', u0, u1, LOG.top, LOG.top + 2.45, -5.6, -2.4, PINK); W.box('trim', u0 - 0.3, u1 + 0.3, LOG.top + 2.45, LOG.top + 2.72, -5.8, -1.3, PINK);
+    for (let i = 0; i <= 3; i++) W.box('trim', u0 + (u1 - u0) * i / 3 - 0.09, u0 + (u1 - u0) * i / 3 + 0.09, LOG.top, LOG.top + 2.45, -1.6, -1.4, CREAM);
+    for (let i = 0; i < 3; i++) W.rect('vertex', u0 + (u1 - u0) * (i + 0.2) / 3, u0 + (u1 - u0) * (i + 0.8) / 3, LOG.top + 1.0, LOG.top + 2.15, -2.38, DARK);
+  }
 }
 
 function shopGlass(W, h, i) {   // an arch without a known shop: plain glass in a dark frame, or a closed grey shutter
@@ -145,6 +177,7 @@ function bigDome(k, c, base) {   // drum with windows, a scaled dome with round 
   k.revolve('trim', c[0], c[1], base, [[r, 35.2], [r + 0.12, 35.4], [r + 0.15, 35.9], [r + 0.5, 36.1], [r + 0.55, 36.4], [r - 0.1, 36.5], [r - 0.15, 37.0]], 28, CREAM);
   k.revolve('lm', c[0], c[1], base, [[3.2, 37.0], [3.22, 37.7], [3.05, 38.6], [2.65, 39.5], [2.0, 40.3], [1.2, 40.85], [0.8, 41.0]], 28, col('#fffaf0', 0.98), { region: CELL.scales, around: 4, smooth: true });
   if (!k.lite) for (let i = 0; i < 4; i++) { const t = Math.PI / 4 + (i * Math.PI) / 2, dx = Math.cos(t), dz = Math.sin(t), A = [c[0] + dx * 3.12 + dz * 0.8, c[1] + dz * 3.12 - dx * 0.8], B = [c[0] + dx * 3.12 - dz * 0.8, c[1] + dz * 3.12 + dx * 0.8], w = new Wall(k, { a: B, b: A }, base), f = w.n[0] * dx + w.n[1] * dz > 0 ? w : new Wall(k, { a: A, b: B }, base); f.art('medal', 0.8, 38.2, 1.1, 1.1, 0.12, CREAM); f.rect('vertex', 0.5, 1.1, 37.9, 38.5, 0.14, col('#4c4a48')); }
+  if (!k.lite) for (let i = 0; i < 4; i++) { const t = (i * Math.PI) / 2, dx = Math.cos(t), dz = Math.sin(t), A = [c[0] + dx * 3.16 + dz * 0.8, c[1] + dz * 3.16 - dx * 0.8], B = [c[0] + dx * 3.16 - dz * 0.8, c[1] + dz * 3.16 + dx * 0.8], w = new Wall(k, { a: B, b: A }, base), f = w.n[0] * dx + w.n[1] * dz > 0 ? w : new Wall(k, { a: A, b: B }, base); f.art('crest', 0.8, 38.1, 1.35, 1.5, 0.16, CREAM); f.art('swag', 0.8, 39.55, 1.5, 0.5, -0.45, CREAM); }
   k.revolve('trim', c[0], c[1], base, [[0.95, 40.9], [1.0, 41.1], [0.6, 41.3], [0.42, 42.1], [0.8, 42.4], [0.75, 42.6], [0.3, 42.9], [0.42, 43.3], [0.12, 43.7], [0.04, 44]], 12, col('#d6d1c5')); k.revolve('vertex', c[0], c[1], base, [[0.045, 43.8], [0.03, 49]], 5, IRON);
 }
 function carbonell(k, b, base) {
