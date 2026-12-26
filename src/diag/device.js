@@ -1,11 +1,28 @@
 // Device kind (phone / desktop) and the "turn the phone" guard. The kind is decided by the early script
 // in index.html (window.__diag.ui): a touch screen without hover is a phone; ?ui=phone / ?ui=desktop force it.
 import { t } from '../i18n.js';
-import { saveSetting } from '../settings.js';
+import { loadSetting, saveSetting } from '../settings.js';
 export const UI = (window.__diag && window.__diag.ui) || 'desktop';
 export const IS_PHONE = UI === 'phone';
 export const IPHONE = /iPhone|iPod/.test(navigator.userAgent);
 export const TURNED = !!(window.__diag && window.__diag.side);   // the page sideways.html holds the game in a frame and turns it
+
+// iPhone and iPad (an iPad says it is a Mac, but has a touch screen): the system closes a page that takes about a gigabyte, so they get smaller pictures
+// on the graphics chip (TEXTURE_MAX in main.js). ?lite=0 turns that off, for comparing.
+export const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+export const TEXTURE_MAX = IOS && new URLSearchParams(location.search).get('lite') !== '0' ? 512 : 0;   // 0: as large as they are
+
+// The second net for them: a start that the system cut short (the page died while loading: no pagehide) is remembered, and the next one takes the plain city
+// (?look=old), which needs a fifth of the graphics memory. Safari loads a dead page again by itself, so the guest only sees a longer loading.
+export function startWatch(version, now = Date.now()) {
+  if (!IOS) return { plain: false, up() {} };
+  const had = loadSetting('boot', null), plain = !!had && had.v === version && now - had.at < 24 * 3600e3 && (had.died || had.plain);
+  const mark = (o) => saveSetting('boot', { v: version, at: now, plain, ...o });
+  mark({ died: true });   // until something says otherwise
+  const left = () => mark({ died: false });
+  addEventListener('pagehide', left);   // he went away himself, or the page loads again on purpose
+  return { plain, up() { setTimeout(() => { removeEventListener('pagehide', left); mark({ died: false }); }, 8000); } };   // eight seconds of the game: it holds
+}
 
 // A full-screen "turn the phone" card while the phone is held upright. guard.portrait is read by the
 // game loop, which pauses meanwhile. Where the screen does not turn (the rotation lock of an iPhone, the browser inside an app) the page sideways.html turns the game instead:

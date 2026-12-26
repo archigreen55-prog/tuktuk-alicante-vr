@@ -57,7 +57,7 @@ import { Driver } from './game/driver.js';
 import { Minimap } from './ui/minimap.js';
 import { DesktopHud } from './ui/hud.js';
 import { clock as fmtClock, euro, euroWhole } from './ui/dashboard.js';
-import { IS_PHONE, UI, installRotateGuard } from './diag/device.js';
+import { IS_PHONE, UI, installRotateGuard, startWatch, TEXTURE_MAX } from './diag/device.js';
 import { t, pick, field, getLang } from './i18n.js';
 import { startCount, count, Pace } from './count.js';
 import { shareUrl } from './config.js';
@@ -110,11 +110,12 @@ let stress = Math.max(1, Math.round(+params.get('stress') || 1));
 // ?tex=0 plain vertex colours (0.5.0 look), ?tex=low facades only, default: everything textured
 const texMode = ['0', 'off', 'no'].includes(params.get('tex')) ? 'off' : params.get('tex') === 'low' ? 'low' : 'full';
 // ?look=old: the city as it was up to 0.24. The photoreal look is the default since 0.39.1, except in the Quest browser, where it was never measured.
-const LOOK = params.get('look') || (/OculusBrowser/.test(navigator.userAgent) ? 'old' : 'real');
+const boot = startWatch(VERSION);   // iPhone: a start that died takes the plain city the next time (src/diag/device.js)
+const LOOK = params.get('look') || (boot.plain || /OculusBrowser/.test(navigator.userAgent) ? 'old' : 'real');
 // ?photo=0: landmarks without photo facades (procedural walls, as in 0.7.0), for A/B FPS checks
 const photoMode = !['0', 'off', 'no'].includes(params.get('photo'));
 // ?model=0: without the 3D models (scans) of landmarks, for A/B FPS checks
-const modelMode = LOOK === 'real' ? params.get('model') === '1' : !['0', 'off', 'no'].includes(params.get('model'));
+const modelMode = boot.plain ? false : LOOK === 'real' ? params.get('model') === '1' : !['0', 'off', 'no'].includes(params.get('model'));
 // ?terrain=0: flat city (every height 0), for A/B comparison of FPS and driving
 const terrainMode = !['0', 'off', 'no'].includes(params.get('terrain'));
 // cab tilt with the road (plan-terrain.md 6): full / half / off, remembered
@@ -138,7 +139,7 @@ if (+params.get('nitro') > 0) TUNING.nitroMaxKmh = Math.min(160, +params.get('ni
 const $ = (id) => document.getElementById(id);
 // the loading screen (src/ui/titleScreen.js): the stage text and the share done (weights measured on the phone, docs/plan-title-screen.md 2)
 const G = {};   // filled when the game is up (play, levels, best...); the title screen calls through it
-const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
+const titleApi = { version: VERSION + (boot.plain ? ' · спрощене місто' : TEXTURE_MAX ? ' · iOS' : ''), canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
   tours: () => (G.tours ? G.tours() : []), tour: () => (G.tour ? G.tour() : ''), setTour: (id) => G.setTour && G.setTour(id), best: () => (G.best ? G.best() : ''), wallet: () => garage.wallet, hasTour: () => (G.hasTour ? G.hasTour() : true),
   get settingsDefs() { return G.settingsDefs ? G.settingsDefs() : []; }, get credit() { return G.credit ? G.credit() : ''; } };
 const title = createTitleScreen({ root: $('overlay'), isPhone: IS_PHONE, api: titleApi });
@@ -147,6 +148,7 @@ const shown = () => new Promise((go) => { requestAnimationFrame(() => setTimeout
 
 // ---------- renderer / scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' }); // antialias = MSAA 4x in XR too
+if (TEXTURE_MAX) renderer.capabilities.maxTextureSize = TEXTURE_MAX;   // three.js then shrinks every larger picture on its way to the graphics chip
 // Pixel ratio. PC / VR: min(devicePixelRatio, 1.5) as before. Phone: also a budget of pixels per frame (the GPU is the
 // limit there: 0.82 Mp in full screen cost ~20 % of the FPS on the castle climb that 0.63 Mp did not), "стандартна" 0.65 Mp;
 // ?mp=N sets the budget in megapixels, ?dpr=N the ratio itself.
@@ -1918,4 +1920,5 @@ G.vrButton = vrButton; title.ready(); title.relabel(); if ((performance.getEntri
 if (params.has('autostart')) play(titleBgMode);
 
 // test / debugging hook
+boot.up();
 window.__game = { stories, get walks() { return walks; }, traffic, get fares() { return fares; }, foot, pickView, tourists, tuk, real, border, get race() { return race; }, get live() { return live; }, get mission() { return mission; }, openRoom, openTown, raceUi, startRace, rivals, garage, title, play, goHome, localizedSpec, photoMoment, placeDetail, get run() { return run; }, horn, driver, get soundLab() { return soundLab; }, levels, setLevel, get levelEditor() { return levelEditor; }, get mineLevels() { return mineLevels; }, fullMap, tryLevel, get levelId() { return levelId; }, validateLevel, LEVEL, get smash() { return smash; }, smashPop, get fx() { return arcadeFx; }, arcadeSound, tourists, debugWalls, arcadeCam, startArcade, arcadeHud, fullMap, touch, get phone() { return phone; }, get paused() { return paused; }, set paused(v) { paused = v; }, frameStats, frameCap, get bench() { return bench; }, diagUI, benchStations, benchApi, rotateGuard, photos, models, terrain, groundY, get tilt() { return tilt; }, setTilt, get tour() { return tour; }, startTour, setGameMode, tourists, minimap, marker, graph, tourSpec, hud, tourPanel, THREE, renderer, scene, camera, phys, world, city, cityStats, perf, input, resetToRoad, setCamMode, tuk, xrRig, xrIn, comfort, bars, gpu, VERSION, tiles, texMode, look: (y, p) => { lookYaw = y; lookPitch = p; }, freeCam: (x, y, z, tx, ty, tz) => { setCamMode('free'); camera.position.set(x, y, z); camera.lookAt(tx, ty, tz); }, get stress() { return stress; }, get steeringMode() { return steeringMode; } };
