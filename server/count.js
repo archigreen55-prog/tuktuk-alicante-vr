@@ -4,7 +4,7 @@
 //   POST /count   { e: 'page' | 'open' | 'play' | 'end' | 'ask' | 'book', from } | { e: 'pace', d: 'phone' | 'pc', v: version, a: mean, m: the slowest 10 s }   -> 204
 //   GET  /count   with the header x-key: the sums, for stats.html. The repository is public, so only the SHA-256 of the key stands here
 // Since 0.101.0 two of the numbers are for everybody (src/crowd.js, tools/landing/page.js): who is playing now and how many rides have been begun so far.
-//   GET  /now     -> { now, played }; now is 0 while there are fewer than FEW players
+//   GET  /now     -> { now, played }; now is 0 while there are fewer than FEW players, played is 0 until it reaches MANY
 //   /here         a WebSocket that a game holds while somebody plays it: it sends 'p' every minute (answered without waking the object) and gets { now, played }
 //                 when the number of players changes. Nothing comes with it but the connection itself, and nothing of it is kept
 import { DurableObject } from 'cloudflare:workers';
@@ -12,7 +12,7 @@ import { isSource } from './links.js';
 
 export const KEY = '5df6fda1c5770a74b2abc77d7ee51299154a134a457fc86c15b7d5d3787a51ae';
 const EVENTS = ['page', 'open', 'play', 'end', 'ask', 'book'], LIMIT = 600;   // LIMIT: records a minute for everybody together, more is somebody playing with the address
-export const FEW = 3;   // fewer players than this are not told to the public: "1 is playing now" would be the guest himself
+export const FEW = 3, MANY = 100;   // small numbers are not told to the public: "1 is playing now" would be the guest himself, a few dozen rides look like nobody comes
 const SILENT = 150e3, FULL = 1000;   // a connection that has not said 'p' this long is gone; more than FULL at once is somebody playing with the address
 const today = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());   // 2026-12-23
 const five = (v) => Math.max(0, Math.min(240, Math.round(v / 5) * 5));
@@ -44,9 +44,9 @@ export class Count extends DurableObject {
     });
   }
   played() { return this.sql.exec("SELECT COALESCE(SUM(n), 0) AS n FROM visit WHERE e = 'play'").one().n; }
-  open() { const n = this.players().length; return { now: n >= FEW ? n : 0, played: this.played() }; }
+  open(n = this.players().length) { const all = this.played(); return { now: n >= FEW ? n : 0, played: all >= MANY ? all : 0 }; }   // the owner sees both from the first one, in stats.html
   tell() {
-    const list = this.players(), text = JSON.stringify({ now: list.length >= FEW ? list.length : 0, played: this.played() });
+    const list = this.players(), text = JSON.stringify(this.open(list.length));
     for (const ws of list) try { ws.send(text); } catch { /* closing */ }
   }
   async fetch() {

@@ -49,8 +49,9 @@ await wait(); const after = await sums();
 // who plays now (src/crowd.js, server/count.js): connections are counted, few of them are not told, and only rides begun make up the number for everybody
 {
   const now = async () => (await fetch(`${base}/now`, { cache: 'no-store' })).json(), had = await now();
-  check(Object.keys(had).join() === 'now,played' && had.played >= 1 && had.now === 0, 'everybody sees two numbers and nobody is playing', JSON.stringify(had));
-  await send({ e: 'play' }); check((await now()).played === had.played + 1, 'a ride begun adds one');
+  check(Object.keys(had).join() === 'now,played' && had.now === 0 && (had.played === 0 || had.played >= 100), 'everybody sees two numbers, nobody is playing and a small total is not told', JSON.stringify(had));
+  for (let i = 0; i < 100; i++) await send({ e: 'play' });
+  const many = (await now()).played; check(many >= 100, 'from a hundred rides the total is told', many); await send({ e: 'play' }); check((await now()).played === many + 1, 'a ride begun adds one');
   const heard = [], join = () => new Promise((yes, no) => { const w = new WebSocket(`${base.replace(/^http/, 'ws')}/here`, { headers: { origin: 'http://localhost' } }); w.onopen = () => yes(w); w.onerror = no; w.onmessage = (e) => heard.push(e.data); });   // as a browser does, the connection names where it comes from
   const two = [await join(), await join()]; await wait(); check((await now()).now === 0, 'two players are not told to everybody');
   const third = await join(); await wait(); check((await now()).now === 3 && JSON.parse(heard.filter((t) => t !== 'p').pop()).now === 3, 'three are, and they are told at once');
