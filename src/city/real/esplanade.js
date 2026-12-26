@@ -33,9 +33,13 @@ function canopy() {   // 5 x 3.4 m of canvas on four posts, falling to the path 
 }
 const planter = () => mergeGeometries([box(1.5, 0.5, 0.62, 0, 0.27, 0, '#dcd9d1'), box(1.36, 0.06, 0.5, 0, 0.5, 0, '#3a2c20')]);
 
+// the lamps of the walk (photo): a fluted grey post on a stepped base, a milky lantern wider at the top under a small cap
+const tube = (r0, r1, h, y, c, s = 8) => paint(new THREE.CylinderGeometry(r1, r0, h, s, 1, true).translate(0, y + h / 2, 0), c);
+const post = () => mergeGeometries([tube(0.27, 0.24, 0.16, 0, '#8e9092'), tube(0.21, 0.13, 0.3, 0.16, '#83868a'), tube(0.13, 0.15, 0.1, 0.46, '#83868a'), tube(0.11, 0.075, 0.42, 0.56, '#6d7175'), tube(0.075, 0.058, 2.95, 0.98, '#4b5054'), tube(0.058, 0.12, 0.2, 3.93, '#3c4043'), tube(0.3, 0.04, 0.2, 4.68, '#3c4043'), tube(0.04, 0.02, 0.16, 4.88, '#3c4043', 6)]);
+const lantern = () => new THREE.CylinderGeometry(0.27, 0.13, 0.56, 8, 1).translate(0, 4.41, 0);
 export const ESPLANADE = /Esplanada|Explanada/;
 export function esplanadeGeometry() {
-  return { hedge: leafy(1.6, 0.95, 0.75), hedgeCore: core(1.6, 0.95, 0.75), shrub: leafy(1.6, 0.36, 1.0), planter: planter(), planted: leafy(1.35, 0.5, 0.5, 0.5), table: table(), folded: folded(), canopy: canopy() };
+  return { post: post(), lantern: lantern(), hedge: leafy(1.6, 0.95, 0.75), hedgeCore: core(1.6, 0.95, 0.75), shrub: leafy(1.6, 0.36, 1.0), planter: planter(), planted: leafy(1.35, 0.5, 0.5, 0.5), table: table(), folded: folded(), canopy: canopy() };
 }
 // put(layer, x, z, turn, scale), free(x, z, d): no wall, no other street, no driver's line within d
 export function placeEsplanade({ city, H, put, free, wallFree, foot, lampAt, seats }) {
@@ -61,6 +65,23 @@ export function placeEsplanade({ city, H, put, free, wallFree, foot, lampAt, sea
         for (const d of [-1.25, 1.25]) { const [tx, tz] = at(s + d, hw + 2.6 + rand(k + d) * 0.5), t = turn + (rand(k + d * 3) - 0.5) * 0.3; put('table', tx, tz, t, 1); seats.push({ x: tx, z: tz, y: H(tx, tz) + 0.05, r: t }); }
         if (!east) { const [fx, fz] = at(s, hw + 3.4); put('folded', fx, fz, turn, 1); }
       }
+    }
+  }
+}
+
+// Two rows of lamps along the middle walk, just inside the palms, after the photo; the game's palm rows say where the walk is.
+const EVERY = 10.5;
+export function placeExplanadaLamps({ city, put, free, lampAt }) {
+  const e = city.plazas.find((p) => p.k === 'explanada'); if (!e) return;
+  const [cx, cz] = e.centre, c = Math.cos(e.axis), n = Math.sin(e.axis), palms = [];
+  for (let i = 0; i < city.palms.length; i += 2) { const dx = city.palms[i] - cx, dz = city.palms[i + 1] - cz, u = dx * c + dz * n, v = dz * c - dx * n; if (Math.abs(u) < 280 && Math.abs(v) < 16) palms.push([u, v]); }
+  // [the middle of a palm row, how far the lamp stands from it towards the walk]
+  for (const [row, step] of [[-6, 0.9], [4.5, -0.9]]) {
+    for (let u = -265; u < 265; u += EVERY) {
+      const near = palms.filter(([pu, pv]) => Math.abs(pu - u) < 8 && Math.abs(pv - row) < 2.2).map((q) => q[1]).sort((a, b) => a - b); if (!near.length) continue;
+      const v = near[near.length >> 1] + step, x = cx + u * c - v * n, z = cz + u * n + v * c;
+      if (!free(x, z)) continue;
+      put('walkLamp', x, z, 0, 1); lampAt(x, z);
     }
   }
 }
