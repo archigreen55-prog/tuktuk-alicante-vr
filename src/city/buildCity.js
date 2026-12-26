@@ -6,6 +6,7 @@
 // per-vertex attributes built here; ?tex=0 keeps the plain vertex-colour look.
 import * as THREE from 'three';
 import { splitCells, GeoBuilder, pairs, orient, rand } from './geo.js';
+import { follow, chain } from './drape.js';
 import { ZEBRA_DEPTH, BAY_W } from './tiles.js';
 import { facadeMaterial, roadMaterial, plazaMaterial, buildBuildingTable, buildingLayout, TPL, MARK_TEMPLATES, SHUTTER_COLORS } from './facades.js';
 import { PhotoBuilder, addPhotoBuilding, photoMaterial } from './landmarks.js';
@@ -148,7 +149,7 @@ export function buildCity(city, options = {}) {
     }
     if (city.zebras) for (const [x, z, dx, dz, hw] of city.zebras) if (!city.roads.some((r) => r.own && onLine(r.p, x, z))) {   // the real crossings (data/signs.json): three slices across, so that they follow the ground
       const P = (s, u) => { const px = x + dx * s - dz * u, pz = z + dz * s + dx * u; return [px, H(px, pz) + LIFT.zebra, pz]; }, A = (t, u) => [t, u, hw, 1], T = [TPL.ZEBRA], up = [0, 1, 0], col = c(COLORS.road.residential ?? 0x6c6f74), h = ZEBRA_DEPTH / 2;
-      for (let i = 0; i < 3; i++) { const a = hw - (2 * hw * i) / 3, b = hw - (2 * hw * (i + 1)) / 3; gb.tri(P(-h, a), P(-h, b), P(h, b), up, col, col, col, { aRoad: [A(0, a), A(0, b), A(1, b)], aTpl: T }); gb.tri(P(-h, a), P(h, b), P(h, a), up, col, col, col, { aRoad: [A(0, a), A(1, b), A(1, a)], aTpl: T }); } zebras++;
+      for (let i = 0; i < 3; i++) { const a = hw - (2 * hw * i) / 3, b = hw - (2 * hw * (i + 1)) / 3; zebraPiece(gb, H, [...P(-h, a), ...A(0, a)], [...P(-h, b), ...A(0, b)], [...P(h, b), ...A(1, b)], col, T); zebraPiece(gb, H, [...P(-h, a), ...A(0, a)], [...P(h, b), ...A(1, b)], [...P(h, a), ...A(1, a)], col, T); } zebras++;
     } else for (const z of zebraJobs) zebras += addZebras(gb, z);
     flatChunks(group, gb.build(), -16, 'roads', texGround ? roadMaterial(tiles) : null, 'roads', null);
     stats.roadTris = gb.triangles;
@@ -588,23 +589,26 @@ function addRibbon(gb, ptsIn, w, col, opts = {}) {
     R.push([rx, H(rx, rz) + lift, rz]);
     along.push(s);
   }
-  if (skirt) for (let i = 0; i < n - 1; i++) { skirt.push(L[i], L[i + 1]); skirt.push(R[i], R[i + 1]); }
-  if (skin) for (let i = 0; i < n - 1; i++) skin.push(L[i], R[i], R[i + 1], L[i], R[i + 1], L[i + 1]);
-  const A = (i, side) => [along[i], side * hw, roadHalf, fade[i]];
-  const T = [tpl];
+  const edge = (out, a, b) => { const q = chain(H, lift, a, b); for (let k = 1; k < q.length; k++) out.push(q[k - 1], q[k]); };
+  if (skirt) for (let i = 0; i < n - 1; i++) { edge(skirt, L[i], L[i + 1]); edge(skirt, R[i], R[i + 1]); }
+  // every piece follows the ground (drape.js): a vertex is [x, y, z, along, across, roadHalf, fade]
+  const V = (p, i, side) => [p[0], p[1], p[2], along[i], side * hw, roadHalf, fade[i]];
+  const put = (kind) => (a, b, c) => {
+    gb.tri(a, b, c, up, col, col, col, { aRoad: [a.slice(3), b.slice(3), c.slice(3)], aTpl: kind });
+    if (skin) skin.push(a.slice(0, 3), b.slice(0, 3), c.slice(0, 3));
+  };
+  const T = [tpl], body = put(T);
   for (let i = 0; i < n - 1; i++) {
-    gb.tri(L[i], R[i], R[i + 1], up, col, col, col, { aRoad: [A(i, 1), A(i, -1), A(i + 1, -1)], aTpl: T });
-    gb.tri(L[i], R[i + 1], L[i + 1], up, col, col, col, { aRoad: [A(i, 1), A(i + 1, -1), A(i + 1, 1)], aTpl: T });
+    follow(H, lift, V(L[i], i, 1), V(R[i], i, -1), V(R[i + 1], i + 1, -1), body);
+    follow(H, lift, V(L[i], i, 1), V(R[i + 1], i + 1, -1), V(L[i + 1], i + 1, 1), body);
   }
   const capTpl = [tpl >= 1 && tpl <= 6 ? TPL.ASPHALT : tpl];
+  const cap = put(capTpl), C = (x, z) => [x, H(x, z) + lift, z, 0, 0, roadHalf, 0];
   for (const p of [pts[0], pts[n - 1]]) {
     const seg = 8;
-    const y = H(p[0], p[1]) + lift;
     for (let k = 0; k < seg; k++) {
       const a0 = (k / seg) * Math.PI * 2, a1 = ((k + 1) / seg) * Math.PI * 2;
-      const q0 = [p[0] + Math.cos(a0) * hw, p[1] + Math.sin(a0) * hw], q1 = [p[0] + Math.cos(a1) * hw, p[1] + Math.sin(a1) * hw];
-      gb.tri([p[0], y, p[1]], [q0[0], H(q0[0], q0[1]) + lift, q0[1]], [q1[0], H(q1[0], q1[1]) + lift, q1[1]], up, col, col, col, { aRoad: [0, 0, roadHalf, 0], aTpl: capTpl });
-      if (skin) skin.push([p[0], y, p[1]], [q0[0], H(q0[0], q0[1]) + lift, q0[1]], [q1[0], H(q1[0], q1[1]) + lift, q1[1]]);
+      follow(H, lift, C(p[0], p[1]), C(p[0] + Math.cos(a0) * hw, p[1] + Math.sin(a0) * hw), C(p[0] + Math.cos(a1) * hw, p[1] + Math.sin(a1) * hw), cap);
     }
   }
 }
@@ -634,7 +638,7 @@ function ringEdges(out, ring, H, lift) {
     const a = ring[i], b = ring[(i + 1) % ring.length];
     const n = Math.max(1, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / RIBBON_STEP));
     let prev = [a[0], H(a[0], a[1]) + lift, a[1]];
-    for (let k = 1; k <= n; k++) { const t = k / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, q = [x, H(x, z) + lift, z]; out.push(prev, q); prev = q; }
+    for (let k = 1; k <= n; k++) { const t = k / n, x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t, q = [x, H(x, z) + lift, z], part = chain(H, lift, prev, q); for (let m = 1; m < part.length; m++) out.push(part[m - 1], part[m]); prev = q; }
   }
 }
 // A polygon cut into DRAPE_CELL squares, each piece triangulated with its vertices on the ground
@@ -648,7 +652,7 @@ export function drapePolygon(gb, ring, H, lift, col, aux = null) {
     const faces = THREE.ShapeUtils.triangulateShape(contour, []);
     for (const [i, j, k] of faces) {
       const P = (m) => [piece[m][0], H(piece[m][0], piece[m][1]) + lift, piece[m][1]];
-      gb.tri(P(i), P(j), P(k), up, col, col, col, aux);
+      follow(H, lift, P(i), P(j), P(k), (a, b, c) => gb.tri(a, b, c, up, col, col, col, aux));
     }
   };
   if (maxX - minX < DRAPE_CELL * 1.5 && maxZ - minZ < DRAPE_CELL * 1.5) { put(ring); return; }
@@ -705,6 +709,10 @@ function insertFades(pts, junctions) {
 }
 const onLine = (p, x, z) => { for (let i = 0; i + 3 < p.length; i += 2) { const dx = p[i + 2] - p[i], dz = p[i + 3] - p[i + 1], t = Math.max(0, Math.min(1, ((x - p[i]) * dx + (z - p[i + 1]) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - p[i] - dx * t, z - p[i + 1] - dz * t) < 1) return true; } return false; };
 // Zebra crossings on both arms next to a junction vertex, just outside the marking fade zone.
+// a piece of a crossing, cut like the road below it; a vertex is [x, y, z, ...aRoad]
+function zebraPiece(gb, H, a, b, c, col, T) {
+  follow(H, LIFT.zebra, a, b, c, (p, q, r) => gb.tri(p, q, r, [0, 1, 0], col, col, col, { aRoad: [p.slice(3), q.slice(3), r.slice(3)], aTpl: T }));
+}
 function addZebras(gb, { pts, i, hw, D, col, H = () => 0 }) {
   let count = 0;
   const up = [0, 1, 0];
@@ -718,8 +726,8 @@ function addZebras(gb, { pts, i, hw, D, col, H = () => 0 }) {
     const P = (s, side) => { const x = a[0] + ux * s + nx * side * hw, z = a[1] + uz * s + nz * side * hw; return [x, H(x, z) + LIFT.zebra, z]; };
     const A = (t, side) => [t, side * hw, hw, 1];
     const T = [TPL.ZEBRA];
-    gb.tri(P(s0, 1), P(s0, -1), P(s1, -1), up, col, col, col, { aRoad: [A(0, 1), A(0, -1), A(1, -1)], aTpl: T });
-    gb.tri(P(s0, 1), P(s1, -1), P(s1, 1), up, col, col, col, { aRoad: [A(0, 1), A(1, -1), A(1, 1)], aTpl: T });
+    zebraPiece(gb, H, [...P(s0, 1), ...A(0, 1)], [...P(s0, -1), ...A(0, -1)], [...P(s1, -1), ...A(1, -1)], col, T);
+    zebraPiece(gb, H, [...P(s0, 1), ...A(0, 1)], [...P(s1, -1), ...A(1, -1)], [...P(s1, 1), ...A(1, 1)], col, T);
     count++;
   }
   return count;

@@ -36,7 +36,7 @@ export function buildFootprintMask(city, terrain, { size = 2048, erode = 0.25, c
   let roads = 0;
   for (const r of city.roads) {
     if (r.own) continue;
-    const width = r.w + 2 * (SIDEWALK[r.k] || 0) - 2 * erode;
+    const full = r.w + 2 * (SIDEWALK[r.k] || 0), width = full < 5 ? full : full - 2 * erode;   // a narrow lane has no margin to give: the ground beside it can stand a metre high
     if (width < 0.4 || r.p.length < 4) continue;
     g.lineWidth = width;
     path(r.p, false);

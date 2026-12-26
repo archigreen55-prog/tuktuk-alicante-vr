@@ -3,6 +3,7 @@
 // look from a facade shader (wide.js) and instanced balconies, trees, lamps, cars and palms near the camera (wideProps.js).
 // &q=low: no bloom, a smaller shadow map (phones start with it).
 import * as THREE from 'three';
+import { buildWhiteLamps } from './whiteLamps.js';
 import { basilicaRoom } from './basilica.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
@@ -38,7 +39,7 @@ import { buildSigns } from './signs.js';
 import { buildTrafficView } from './trafficView.js';
 import { TOWERS, HEIGHTS, buildTowers } from './towers.js';
 import { PLAZA_MAR } from './plazaMarShape.js';
-import { buildPlazaMar } from './plazaMar.js';
+import { buildPlazaMar, cutPlazaMar } from './plazaMar.js';
 import { ARNICHES_YARD } from './arniches.js';
 import { levelDisc, levelPuertaMar, buildPuertaMar } from './puertaMar.js';
 import { claimBoulevard, buildBoulevard } from './boulevard.js';
@@ -88,7 +89,7 @@ export function prepareTerrain(terrain, city) {
 }
 const festive = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);   // December to Epiphany: the Christmas lights are up
 export const timeOfDay = () => loadSetting('look.time', festive() ? 'navidad' : 'evening');   // evening | navidad | noche | day: the settings menu
-export const realShore = () => ({ y: SEA_Y, cut: (g, city) => { cutShore(g, city); cutMushrooms(g); } });   // the water lies below the quays, the ground ends at them
+export const realShore = () => ({ y: SEA_Y, cut: (g, city) => { cutShore(g, city); cutMushrooms(g); cutPlazaMar(g); } });   // the water lies below the quays, the ground ends at them
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {
   const ids = new Set();
@@ -172,6 +173,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   const park = buildCanalejas({ H: groundY, mats, low, grass, earth, festive: !!T.night }), monuments = buildMonuments({ H: groundY, mats, low, sea: realShore().y }); laneSteps(city, groundY, paths); const walks = buildPaths({ H: groundY, mats, low, bounds, earth }); scene.add(park.group, monuments.group, walks.group); sent();
   sinkGround(scene, city, groundY);
   const lanes = buildLanes({ city, H: groundY, mats, low }); scene.add(lanes.group); wideProps.lamps.push(...lanes.lamps);
+  const promenade = buildWhiteLamps({ city, H: groundY, shine: T.lamps > 1 ? 2.2 : 0 }); scene.add(promenade.group); wideProps.lamps.push(...promenade.spots);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], palms: wideProps.lit, shops: placed, keepClear }) : null; if (xmas) scene.add(xmas.group);
   if (T.lamps > 1 && !T.night) {

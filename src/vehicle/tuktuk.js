@@ -8,6 +8,7 @@ import { TukStyle } from './tukStyle.js';
 import { buildShell, windscreen, finish, rbox, at, WHEEL_R, FRONT_Z } from './bodyShell.js';
 import { LIMO, limoDecals, limoGlass } from './limo.js';
 import { GT } from './gt.js';
+import { EURO } from './euro.js';
 import { fleetCar } from './fleet.js';
 import { MONSTER } from './otherCars.js';
 import { coarse } from './lod.js';
@@ -76,7 +77,7 @@ const bases = {}, LIFT = { monster: MONSTER.lift, sleigh: 0.1 }, ROLL = { monste
 // The models for the rows of fleet.js. A model: r (the wheels), tail (z of the back), seats, plate { y, z, w, h }, dash { y, z, tilt }, shadow [across, along, z],
 // roof [half the width, height, z, z] (its shade: shine.js), parts(list, row), glass(), decals(row, uniforms of shine.js)
 const SHADOW_Y = 0.095;   // m: above the asphalt of the real streets, which is drawn up to 8 cm over the ground the wheels stand on
-const MODELS = { gt: GT }, modelOf = (car) => { const f = fleetCar(car); return f ? MODELS[f.base] : null; }, DASH = { y: 1.134, z: -0.875, tilt: -0.45 };
+const MODELS = { gt: GT, euro: EURO }, modelOf = (car) => { const f = fleetCar(car); return f ? MODELS[f.base] : null; }, DASH = { y: 1.134, z: -0.875, tilt: -0.45 };
 function bodyGeometry(car) {
   if (bases[car]) return { ...bases[car], geo: bases[car].geo.clone() };
   const M = modelOf(car), own = [], shell = M ? { parts: own, ...M.parts(own, fleetCar(car)) } : buildShell({ slots: { body: C.body, bodyDark: C.bodyDark, roof: C.roof, rim: C.rim }, ext: REAR_EXT, benches: BENCH_Z, car }), sleigh = car === 'sleigh', trousers = sleigh ? 0xb5121f : C.trousers;
