@@ -20,6 +20,7 @@ import { mergePlaces, applyStories, arcadeLines } from './game/placesData.js';
 import { loadMine, saveMine } from './game/levelStore.js';
 import { editorEnabled } from './game/editorAccess.js';
 import { driveGraph } from './game/pathfind.js';
+import { createRoutePicker } from './ui/routePicker.js';
 import { createLevelEditor } from './ui/levelEditor.js';
 import { createSoundLab } from './ui/soundLab.js';
 import { ArcadeCam, freeBack, orbit } from './game/arcadeCam.js';
@@ -140,11 +141,11 @@ if (+params.get('nitro') > 0) TUNING.nitroMaxKmh = Math.min(160, +params.get('ni
 const $ = (id) => document.getElementById(id);
 // the loading screen (src/ui/titleScreen.js): the stage text and the share done (weights measured on the phone, docs/plan-title-screen.md 2)
 const G = {};   // filled when the game is up (play, levels, best...); the title screen calls through it
-const titleApi = { version: VERSION + (boot.plain ? ' · спрощене місто' : TEXTURE_MAX ? ' · iOS' : ''), canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
+const titleApi = { version: VERSION + (boot.plain ? ' · спрощене місто' : TEXTURE_MAX ? ' · iOS' : ''), canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id), openRoutes: (after) => G.openRoutes && G.openRoutes(after),
   tours: () => (G.tours ? G.tours() : []), tour: () => (G.tour ? G.tour() : ''), setTour: (id) => G.setTour && G.setTour(id), best: () => (G.best ? G.best() : ''), wallet: () => garage.wallet, hasTour: () => (G.hasTour ? G.hasTour() : true),
   get settingsDefs() { return G.settingsDefs ? G.settingsDefs() : []; }, get credit() { return G.credit ? G.credit() : ''; } };
 const title = createTitleScreen({ root: $('overlay'), isPhone: IS_PHONE, api: titleApi });
-const status = (text, frac) => { title.setProgress(frac, text); };
+const status = (key, frac, vars) => { title.setProgress(frac, key, vars); };   // key of src/i18n/*.js
 const shown = () => new Promise((go) => { requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 150); });   // the loading screen has drawn its last step: it goes on moving by itself while the page is busy
 
 // ---------- renderer / scene ----------
@@ -206,20 +207,20 @@ applyFov();
 
 // ---------- textures (drawn by code) ----------
 const ANISOTROPY = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-status(t('st.textures'), 0.02);
+status('st.textures', 0.02);
 const tiles = texMode === 'off' ? null : buildTiles(ANISOTROPY);
 if (params.has('tiles')) { showTilesPage(tiles || buildTiles(ANISOTROPY)); title.show(false); }
 if (tiles) console.log(`Tiles drawn in ${tiles.ms.toFixed(0)} ms, ${(tiles.bytes / 1048576).toFixed(1)} MB (+mips), anisotropy ${ANISOTROPY}`);
 
 // ---------- load city ----------
-status(t('st.city'), 0.05);
+status('st.city', 0.05);
 // city.json is the big file (a few MB): read it in chunks so the bar moves with the bytes
 const city = await (async () => {
   const res = await fetch(`data/city.json?v=${VERSION}`);
   const total = +res.headers.get('content-length') || 0;
   if (!res.body || !total) return res.json();
   const reader = res.body.getReader(), chunks = []; let got = 0;
-  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; status(t('st.city'), 0.05 + 0.12 * Math.min(1, got / total)); }
+  for (;;) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); got += value.length; status('st.city', 0.05 + 0.12 * Math.min(1, got / total)); }
   const buf = new Uint8Array(got); let o = 0; for (const c of chunks) { buf.set(c, o); o += c.length; }
   return JSON.parse(new TextDecoder().decode(buf));
 })();
@@ -279,7 +280,7 @@ if (tourError) console.warn(tourError);
 // terrain heights (data/terrain.bin, IGN MDT05): the ground, the roads and the physics read one grid
 let terrain = null;
 if (city.meta.terrain) {
-  status(t('st.terrain'), 0.18);
+  status('st.terrain', 0.18);
   terrain = Terrain.fromBin(city.meta.terrain, await (await fetch(`${city.meta.terrain.file}?v=${VERSION}`)).arrayBuffer());   // without it another game would open, the flat town of the first versions: then rather none (index.html tries again)
   if (!terrainMode) terrain = Terrain.flat(terrain);
 }
@@ -293,14 +294,14 @@ if (photoMode || modelMode) {
 }
 if (realLook && facadeSpec) for (const id of drawnIds()) delete facadeSpec[id];   // these are modelled in src/city/real: no photo walls and no scan
 if (photoMode && facadeSpec) {
-  status(t('st.photos'), 0.24);
+  status('st.photos', 0.24);
   try {
     photos = await loadPhotoFacades(city, facadeSpec, { version: VERSION, anisotropy: ANISOTROPY });
     if (photos) console.log(`Photo facades: ${photos.stats.photos} photos, atlas ${photos.stats.atlas} (${photos.stats.mb} MB with mips), ${photos.stats.ms} ms`);
   } catch (e) { console.warn(`photo facades: ${e.message}`); }
 }
 if (modelMode && facadeSpec) {
-  status(t('st.models'), 0.3);
+  status('st.models', 0.3);
   try {
     models = await loadModels(city, facadeSpec, { renderer, version: VERSION, groundY });
     if (models) console.log(`Landmark models: ${models.stats.models} models, ${models.stats.tris} triangles, ${models.stats.ms} ms`);
@@ -309,7 +310,7 @@ if (modelMode && facadeSpec) {
 // the tour card of a place shows who took the photos / made the scans of its building
 const placeCredits = () => { if (city.tour) for (const pl of Object.values(city.tour.places)) pl.credit = [creditLine(photos, pl.osm), modelCreditLine(models, pl.osm)].filter(Boolean).join(' · '); };
 placeCredits();   // the photo / scan credits of the landmark cards (in the language of the interface; redone on a language change)
-status(t('st.build', { n: city.buildings.length }), 0.36);
+status('st.build', 0.36, { n: city.buildings.length });
 await shown();
 const t0 = performance.now();
 // ?mask=0: ground drawn under the roads too (the 0.10.2 look), for A/B comparison
@@ -448,7 +449,7 @@ const buildMs = performance.now() - t0;
 console.log(`City built in ${buildMs.toFixed(0)} ms`, cityStats, `collision edges: ${world.edgeCount}`);
 // compile the shaders now (loading screen), not in the first frame
 if (window.__boot) window.__boot.local = true;   // from here on the start waits for the phone only, not for the network (the watch in index.html)
-status(t('st.shaders'), 0.86);
+status('st.shaders', 0.86);
 await shown();
 const tc0 = performance.now();
 renderer.compile(scene, camera);
@@ -1811,8 +1812,23 @@ function goHome(keep = false) {
   if (tourSpec && graph) setGameMode('tour'); else setGameMode('free');
   resume.forget(); title.show(true);
 }
+// the cards of the routes (src/ui/routePicker.js): for each level the way it goes along the streets, as the little map shows it
+const routeLines = new Map();   // the level as text -> { line, stopsAt }
+function routeOf(l) {
+  const key = JSON.stringify([l.start, l.items]); let r = routeLines.get(key); if (r) return r;
+  const places = city.tour.places, at = (it) => it.p || (it.place && places[it.place] && places[it.place].p), first = at(l.start || {});
+  const way = [first, ...l.items.map(at)].filter(Boolean), found = graph && way.length > 1 ? graph.routeVia(way) : null;
+  r = { line: found ? found.pts : way, stopsAt: l.items.filter((i) => i.k === 'gate' && !i.bonus && !i.finish).map(at).filter(Boolean) };
+  routeLines.set(key, r); return r;
+}
+const routeAbout = (id) => { const k = `route.about.${id}`, s = t(k); return s === k ? '' : s; };
+const routePicker = city.tour ? createRoutePicker({
+  city, current: () => levelId, pick: setLevel,
+  routes: () => levels.map((l) => ({ id: l.id, name: levelName(l), about: l.mine ? '' : routeAbout(l.id), minutes: l.time && l.time.par ? Math.round(l.time.par / 60) : 0, stops: l.items.filter((i) => i.k === 'gate' && !i.bonus).length, hard: l.group === 'hard', ...routeOf(l) })),
+}) : null;
+const openRoutes = (after) => { if (routePicker) routePicker.open(after); };
 Object.assign(G, {
-  play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel,
+  play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel, openRoutes,
   tours: () => (tourSpec ? tourSpec.tours.map((tr) => [tr.id, pick(tourTitleOf(tr))]) : []), tour: () => tourId, setTour,
   canResume: () => !!link || !!resume.offer, resume: (e) => (link ? linkRide(e) : resumeRide(e)), resumeLabel: () => { const q = link && stories.text(link); return q ? t('title.toPlace', { v: q.name }) : t('title.resume'); },
   best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef, fareDef, ...storyDefs],
@@ -1910,7 +1926,7 @@ if (IS_PHONE || benchOn || params.has('diag')) {
       setPaused: (p) => { paused = p; if (p) { foot.hush(); stories.hold(); } else { last = performance.now(); stories.goOn(); } },
       resetToRoad: () => { foot.end(); resetToRoad(); flash(t('msg.backOnRoad'), 2); },
       restartTour: () => { if (mission) flash(t('live.noRestart'), 2.5, '#ffd166'); else if (run) startArcade(); else if (gameMode !== 'tour') setGameMode('tour'); else startTour(); },
-      startArcade: () => setGameMode('arcade'), applyAutoGas, applySound, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), editorEnabled: () => !!levelEditor, soundLabEnabled: () => !!soundLab, openSoundLab: () => { if (soundLab) soundLab.open(); }, openEditor: () => { if (levelEditor) levelEditor.open(); }, level: () => levelId, setLevel,
+      startArcade: () => setGameMode('arcade'), applyAutoGas, applySound, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), editorEnabled: () => !!levelEditor, soundLabEnabled: () => !!soundLab, openSoundLab: () => { if (soundLab) soundLab.open(); }, openEditor: () => { if (levelEditor) levelEditor.open(); }, level: () => levelId, openRoutes: (after) => G.openRoutes && G.openRoutes(after),
       newTour: () => tourButton(),
       freeRide: () => setGameMode('free'),
       hasTour: () => !!tour || !!run, isArcade: () => !!run, hasTourSpec: () => !!(tourSpec && graph),

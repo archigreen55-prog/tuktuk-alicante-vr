@@ -5,7 +5,8 @@ export default {
   'hud.kmh': 'km/h', 'hud.m': 'm', 'hud.km': 'km', 'hud.s': 's', 'hud.go': '¡YA!',
   'hud.offRoad': '¡FUERA DE LA CALLE! Vuelve a la calzada', 'hud.atStake': ' +{v} en juego', 'hud.finish': '¡META!', 'hud.gateMissed': 'puerta fallada', 'hud.finishGate': 'Meta: {v}', 'hud.bonusGate': '★ Bonus: {v}', 'hud.bonusTaken': '¡BONUS!', 'hud.bonusSkipped': 'bonus saltado',
   'sum.timeout': 'Se acabó el tiempo', 'sum.finish': '¡Conseguido!', 'sum.record': '🏆 ¡Nuevo récord!', 'sum.yourBest': 'Tu récord: {v} · {stars}',
-  'sum.time': 'Tiempo', 'sum.timeLeft': ' · sobran {s} s → +{v}', 'lv.hard': 'Difícil', 'sum.gates': 'Puertas', 'sum.bonus': 'Puertas de bonus', 'sum.bonusLine': '{n} de {m}', 'sum.gatesLine': 'perfectas {e} · buenas {g} · dentro {o} · falladas {m} de {n}',
+  'route.pick': '¿Adónde vamos?', 'route.hard': '⛰ difícil', 'route.min': '≈{m} min', 'route.stops': 'paradas: {n}', 'route.about.centre': 'Explanada, ficus, Luceros y mercado', 'route.about.centre-mini': 'Ayuntamiento, mercado, Luceros, Rambla', 'route.about.short': 'Ayuntamiento, basílica, playa, mercado', 'route.about.castle': 'Playa, museo MARQ y subida al castillo', 'route.about.full': 'Todo junto: de la playa a Luceros',
+  'sum.time': 'Tiempo', 'sum.timeLeft': ' · sobran {s} s → +{v}', 'sum.gates': 'Puertas', 'sum.bonus': 'Puertas de bonus', 'sum.bonusLine': '{n} de {m}', 'sum.gatesLine': 'perfectas {e} · buenas {g} · dentro {o} · falladas {m} de {n}',
   'sum.max': 'Velocidad máxima', 'sum.hits': 'Golpes', 'sum.offRoad': 'Fuera de la calle', 'sum.offRoadLine': '{n} veces · {s} s · {v} quemados',
   'sum.skill': 'Destreza', 'sum.skillLine': 'derribados {sm} · por los pelos {nm} · derrape {d} s → {v}', 'sum.dist': 'Distancia', 'sum.notReached': 'sin llegar',
   'sum.again': 'Otra vez', 'sum.tour': 'Tour tranquilo', 'sum.book': 'Reservar el tour real', 'sum.trial': 'Prueba · ',
@@ -50,7 +51,7 @@ export default {
   // ---- the buttons on the phone
   'tc.brake': 'FRENO', 'tc.reverse': 'ATRÁS', 'tc.gas': 'GAS', 'tc.auto': 'AUTO', 'tc.hand': 'MANO', 'tc.nitro': 'NITRO', 'tc.nitroActive': '¡NITRO!',
   // ---- settings
-  'set.steer': 'Dirección', 'set.steerButtons': 'botones', 'set.steerSlider': 'deslizador', 'set.gas': 'Acelerador', 'set.gasAnalog': 'gradual', 'set.gasFull': 'a fondo', 'set.level': 'Nivel del tour loco',
+  'set.steer': 'Dirección', 'set.steerButtons': 'botones', 'set.steerSlider': 'deslizador', 'set.gas': 'Acelerador', 'set.gasAnalog': 'gradual', 'set.gasFull': 'a fondo', 'set.level': 'Ruta del tour loco',
   'set.autoGas': 'El tuk-tuk acelera solo', 'set.sound': 'Sonido', 'set.music': 'Música', 'set.fov': 'Campo de visión', 'set.res': 'Calidad', 'set.resStd': 'normal', 'set.resHigh': 'alta', 'set.resEco': 'ahorro',
   'set.time': 'Hora del día (el juego se reinicia)', 'set.timeEvening': 'Atardecer', 'set.timeNavidad': 'Noche de Navidad', 'set.timeNoche': 'Navidad de noche', 'set.timeDay': 'Día',
   'set.vibration': 'Vibración', 'set.lookReturn': 'La vista vuelve sola al frente', 'set.language': 'Idioma',
@@ -74,7 +75,7 @@ export default {
   'st.textures': 'Extendiendo el mosaico de la Explanada…', 'st.city': 'Plantando las palmeras…', 'st.terrain': 'Levantando el monte del castillo…', 'st.photos': 'Limpiando las ventanas…', 'st.models': 'Colocando los monumentos…', 'st.build': 'Construyendo {n} edificios…', 'st.shaders': 'Encendiendo el faro…', 'st.ready': '¡En marcha!',
   // ---- the title screen
   'btn.play': 'Jugar', 'btn.playKb': 'Jugar (teclado)', 'title.sub': 'ALICANTE', 'title.tag': 'Carreras en tuk-tuk por las calles reales de Alicante', 'title.crazy': 'TOUR LOCO', 'title.crazySub': 'carrera · derrapes · nitro · propinas',
-  'title.tour': 'Tour tranquilo', 'title.tourSub': 'paseo con pasajeros', 'title.free': 'Paseo libre', 'title.freeSub': 'conduce y recoge gente', 'title.playing': 'Jugando ahora: {n}', 'title.rides': 'Paseos en el juego: {n}', 'title.about': 'Sobre el juego', 'title.settings': 'Ajustes', 'title.help': 'Ayuda', 'title.level': 'Nivel', 'title.best': 'Récord',
+  'title.tour': 'Tour tranquilo', 'title.tourSub': 'paseo con pasajeros', 'title.free': 'Paseo libre', 'title.freeSub': 'conduce y recoge gente', 'title.playing': 'Jugando ahora: {n}', 'title.rides': 'Paseos en el juego: {n}', 'title.about': 'Sobre el juego', 'title.settings': 'Ajustes', 'title.help': 'Ayuda', 'title.level': 'Ruta', 'title.best': 'Récord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · fotos: Wikimedia Commons · 3D: Sketchfab · sonidos: créditos',
   'tip.1': '<b>Consejo:</b> cruza la puerta justo por el centro: +25 € y combo.', 'tip.2': '<b>Consejo:</b> con el freno de mano el tuk-tuk derrapa. Los derrapes largos dan dinero.', 'tip.3': '<b>Consejo:</b> el nitro también funciona en parado y es la única forma de pasar de 70 km/h.',
   'tip.4': '<b>Consejo:</b> pasar rápido y muy cerca de una pared sin tocarla da dinero.', 'tip.5': '<b>Consejo:</b> derribar conos y mesas da propina. Las paredes la quitan.', 'tip.6': '<b>Consejo:</b> en el tour tranquilo a los pasajeros les gusta la suavidad.',

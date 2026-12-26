@@ -5,9 +5,8 @@
 //            boot.stand(). The menu is the logo once more: the battlements are the button of the arcade ride, under them the wall with the other modes
 // A press on a mode lets the light of the headlamp fill the screen, the ride begins behind it (light.over). Portrait: the scene above, the menu under it; the game itself needs
 // landscape: phone.onStart asks for it.
-// api: { play(mode, e), levels() -> [[id, name]], level(), setLevel(id), tours() -> [[id, name]], tour(), setTour(id), best() -> string,
+// api: { play(mode, e), levels() -> [[id, name]], level(), openRoutes(after) (the cards of src/ui/routePicker.js), tours() -> [[id, name]], tour(), setTour(id), best() -> string,
 //        settingsDefs -> [{ label (key), options|check, get, set }], credit (html, the full credits), version, vrButton?, hasTour() }
-import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { t, getLang, setLang, LANGS } from '../i18n.js';
 import { fillSettingsPanel } from './settingsPanel.js';
 import { fillHelpTables } from './help.js';
@@ -19,7 +18,7 @@ import { sitePage } from '../config.js';
 
 const CSS = /* css */ `
 #overlay.ts { --sun: #ffc229; --ink: #0b1f4b; --roof: #1b45f0; --tile: #1637cc; --pale: #ccd8ff; --side: max(16px, env(safe-area-inset-right)); --left: max(16px, env(safe-area-inset-left)); }
-#overlay.ts button, #overlay.ts select { font-family: inherit; cursor: pointer; touch-action: manipulation; } #overlay.ts :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+#overlay.ts button { font-family: inherit; cursor: pointer; touch-action: manipulation; } #overlay.ts :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 #overlay.ts.open { background: none; } #overlay.ts.open .ts-sign, #overlay.ts.open .ts-art, #overlay.ts.open .ts-load, #overlay.ts.open .ts-tag { display: none; }
 #overlay.ts .ts-logo .a, #overlay.ts .ts-logo .w { transition: transform .6s cubic-bezier(.3, 0, .1, 1), opacity .3s .3s; } #overlay.ts:not(.open) .ts-logo .w { transition: none; }
 /* over the live city: a little night behind the logo, the credits and the menu */
@@ -36,8 +35,8 @@ const CSS = /* css */ `
 #overlay.ts .ts-big { flex: 1 1 0; min-width: min-content; display: flex; align-items: center; gap: 14px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; } #overlay.ts .ts-big::after { content: ""; position: absolute; inset: 0; border-radius: 8px; } #overlay.ts .ts-big svg { flex: none; width: 34px; height: 34px; }
 #overlay.ts .ts-big strong { display: block; font-weight: 800; font-size: 25px; line-height: 1.1; white-space: nowrap; } #overlay.ts .ts-big small { display: block; margin-top: 3px; font-weight: 600; font-size: 13px; line-height: 1.25; }
 #overlay.ts .ts-big:focus-visible { outline: none; } #overlay.ts .ts-big:focus-visible::after { outline: 3px solid #fff; outline-offset: 2px; } #overlay.ts .ts-crown:has(.ts-big:active) { --sun: #ffb400; } #overlay.ts .ts-big:disabled { opacity: .5; }
-#overlay.ts .ts-level { position: relative; z-index: 1; flex: 0 1 auto; min-width: 0; height: 44px; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 13px; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; } #overlay.ts .ts-level span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#overlay.ts .ts-level::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border: solid #ffc229; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); } #overlay.ts .ts-level select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; } #overlay.ts .ts-level select option { color: #000; } #overlay.ts .ts-level:focus-within { outline: 3px solid #fff; outline-offset: 2px; }
+#overlay.ts .ts-level { position: relative; z-index: 1; flex: 0 1 auto; min-width: 0; height: 46px; box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 0 13px; border: 0; border-radius: 8px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; line-height: 1.15; text-align: left; } #overlay.ts .ts-level > span { min-width: 0; display: flex; flex-direction: column; } #overlay.ts .ts-level small { font-weight: 600; font-size: 10.5px; color: var(--sun); } #overlay.ts .ts-level b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#overlay.ts .ts-level::after { content: ""; flex: none; width: 7px; height: 7px; margin-top: -4px; border: solid #ffc229; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 #overlay.ts .ts-wall { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr auto; gap: 7px; padding: 9px 9px 0; border-radius: 10px 10px 0 0; background: var(--roof); }
 #overlay.ts .ts-tile { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 58px; padding: 5px 5px 5px 10px; border: 0; border-radius: 8px; background: var(--tile); color: #fff; text-align: left; font-weight: 700; font-size: 14px; line-height: 1.15; } #overlay.ts .ts-tile svg { flex: none; width: 27px; height: 27px; } #overlay.ts .ts-tile span { min-width: 0; overflow-wrap: break-word; }
 #overlay.ts .ts-tile small { display: none; margin-top: 3px; font-weight: 500; font-size: 12.5px; line-height: 1.25; color: var(--pale); } #overlay.ts #garageBtn small { display: block; } #overlay.ts .ts-tile:active { background: #0f2a9c; } #overlay.ts .ts-tile:disabled { opacity: .45; }
@@ -66,7 +65,7 @@ const CSS = /* css */ `
 /* PC and tablets: everything a notch larger, with the words about each mode */
 @media (min-height: 560px) { #overlay.ts .ts-tile small { display: block; } }
 @media (min-width: 1000px) and (min-height: 560px) {
-  #overlay.ts .ts-menu { right: max(40px, 4vw); gap: 9px; } #overlay.ts .ts-crown i { height: 20px; } #overlay.ts .ts-crown i b { border-radius: 6px 6px 0 0; } #overlay.ts .ts-band { min-height: 104px; padding: 8px 22px 12px 26px; } #overlay.ts .ts-big { gap: 20px; } #overlay.ts .ts-big svg { width: 48px; height: 48px; } #overlay.ts .ts-big strong { font-size: 34px; } #overlay.ts .ts-big small { font-size: 15px; } #overlay.ts .ts-level { height: 48px; font-size: 16px; }
+  #overlay.ts .ts-menu { right: max(40px, 4vw); gap: 9px; } #overlay.ts .ts-crown i { height: 20px; } #overlay.ts .ts-crown i b { border-radius: 6px 6px 0 0; } #overlay.ts .ts-band { min-height: 104px; padding: 8px 22px 12px 26px; } #overlay.ts .ts-big { gap: 20px; } #overlay.ts .ts-big svg { width: 48px; height: 48px; } #overlay.ts .ts-big strong { font-size: 34px; } #overlay.ts .ts-big small { font-size: 15px; } #overlay.ts .ts-level { height: 56px; font-size: 17px; } #overlay.ts .ts-level small { font-size: 12.5px; }
   #overlay.ts .ts-wall { gap: 9px; padding: 14px 14px 4px; } #overlay.ts .ts-tile { min-height: 84px; padding: 10px 12px 10px 14px; gap: 13px; font-size: 17px; } #overlay.ts .ts-tile svg { width: 36px; height: 36px; } #overlay.ts .ts-tile small { font-size: 13.5px; } #overlay.ts .ts-small { min-height: 52px; } #overlay.ts .ts-small > button, #overlay.ts .ts-lang button { font-size: 15.5px; min-height: 44px; } #overlay.ts .ts-lang button { min-width: 44px; } #overlay.ts .ts-credits { left: 32px; bottom: 16px; font-size: 13.5px; } #overlay.ts .ts-top { left: 32px; top: 90px; }
 }
 /* upright. The heights are fixed: stand() in index.html leaves 356, 310 or 274 px for the menu, and the tuk-tuk stands right above it */
@@ -120,7 +119,7 @@ function createLight() {
 export function createTitleScreen({ root, api, isPhone }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const boot = window.__boot, find = (c) => root.querySelector(c), light = createLight();
-  const ui = { state: 'loading', open: true, progress: boot.share, tip: Math.floor(Math.random() * TIPS), onOpen: null, onClose: null, onLang: null, onLit: null, frames: 0, last: 0, readyAt: 0, lit: false, leaving: false, long: null, longAt: 0 };
+  const ui = { state: 'loading', open: true, progress: boot.share, tip: Math.floor(Math.random() * TIPS), onOpen: null, onClose: null, onLang: null, onLit: null, line: null, frames: 0, last: 0, readyAt: 0, lit: false, leaving: false, long: null, longAt: 0 };
   boot.draw = () => setProgress(boot.share);   // files that are still on the way
 
   const tag = find('.ts-tag'), stage = find('.ts-stage'), tip = find('.ts-tip'), fill = find('.ts-fill');   // they stand already (index.html)
@@ -138,9 +137,9 @@ export function createTitleScreen({ root, api, isPhone }) {
   const goOn = el('button', 'ts-more', null, offer); goOn.id = 'resumeBtn'; goOn.style.display = 'none'; goOn.innerHTML = icon('play'); const goTxt = el('span', null, '', goOn);   // after a reload in the middle of a free ride
   const crown = el('div', 'ts-crown', null, menu); crown.innerHTML = '<i><b></b><b></b><b></b><b></b></i>'; const band = el('div', 'ts-band', null, crown), big = el('button', 'ts-big', null, band); big.id = 'start'; big.innerHTML = `${icon('play')}<span><strong></strong><small id="best"></small></span>`;
   const bigTxt = big.querySelector('strong'), best = big.querySelector('small');
-  // the level of the arcade ride: the text shows it, an invisible select over it opens the list on a tap
-  const level = el('label', 'ts-level', null, band), levelTxt = el('span', null, '', level), levelSel = el('select', null, null, level); levelSel.id = 'levelSel';
-  levelSel.addEventListener('change', () => { if (unfoldIfHardRow(levelSel.value)) { fillPickers(); if (levelSel.showPicker) { try { levelSel.showPicker(); } catch (e) { /* no gesture */ } } return; } api.setLevel(levelSel.value); fillPickers(); refreshBest(); });
+  // the route of the arcade ride: the button shows it, a tap opens the cards with their maps
+  const level = el('button', 'ts-level', null, band), levelBox = el('span', null, null, level), levelCap = el('small', null, '', levelBox), levelTxt = el('b', null, '', levelBox); level.id = 'levelBtn'; level.type = 'button';
+  level.addEventListener('click', () => api.openRoutes(() => { fillPickers(); refreshBest(); }));
   const wall = el('div', 'ts-wall', null, menu);
   const tile = (id, pic, press) => { const b = el('button', 'ts-tile', null, wall); b.id = id; b.innerHTML = icon(pic) + '<span></span>'; const s = b.lastChild, name = document.createTextNode(''); s.append(name); const sub = el('small', null, '', s); b.addEventListener('click', press); return { b, name, sub }; };
   const race = tile('raceBtn', 'race', () => api.openRaces()), tour = tile('tourBtn', 'tour', (e) => leave((q) => api.play('tour', q), e)), free = tile('freeBtn', 'free', (e) => leave((q) => api.play('free', q), e));
@@ -164,14 +163,13 @@ export function createTitleScreen({ root, api, isPhone }) {
   function fillHelp() { fillHelpTables(helpBody, isPhone); }
   function fillPickers() {
     if (api.vrButton && api.vrButton.parentNode !== small) small.insertBefore(api.vrButton, langBox);   // the three.js VR button (it exists after the renderer)
-    const lv = api.levels(); levelSel.textContent = ''; for (const [id, nm, dis] of levelOptions(lv, api.level())) { const o = new Option(nm, id); o.disabled = !!dis; levelSel.add(o); } levelSel.value = api.level() || '';
-    levelTxt.textContent = (lv.find(([id]) => id === levelSel.value) || [, ''])[1];
+    levelTxt.textContent = (api.levels().find(([id]) => id === api.level()) || [, ''])[1];
     const has = api.hasTour ? api.hasTour() : true; for (const b of [big, tour.b, race.b, town.b, friends.b]) b.disabled = !has; level.style.display = has ? '' : 'none';
   }
   const garageLine = () => { garage.sub.textContent = t('title.garageSub', { v: `${api.wallet ? api.wallet() : 0} €` }); };
   function refreshBest() { goOn.style.display = api.canResume && api.canResume() ? '' : 'none'; best.textContent = (api.best && api.best()) || t('title.crazySub'); garageLine(); }
   function relabel() {
-    tag.textContent = t('title.tag'); bigTxt.textContent = t('title.crazy'); levelSel.setAttribute('aria-label', t('title.level'));
+    tag.textContent = t('title.tag'); bigTxt.textContent = t('title.crazy'); levelCap.textContent = t('title.level');
     for (const [q, name, sub] of [[tour, 'title.tour', 'title.tourSub'], [race, 'title.race', 'title.raceSub'], [free, 'title.free', 'title.freeSub'], [town, 'town.title', 'title.townSub'], [friends, 'title.friends', 'title.friendsSub'], [garage, 'title.garage']]) { q.name.nodeValue = t(name); if (sub) q.sub.textContent = t(sub); }
     if (word) word.href = home(); if (about) { about.href = home(); about.textContent = t('title.about'); }
     fillCrowd(); garageLine(); goTxt.textContent = api.resumeLabel ? api.resumeLabel() : t('title.resume');
@@ -180,18 +178,22 @@ export function createTitleScreen({ root, api, isPhone }) {
     const link = el('button', null, t('title.creditsLink'), credits); link.id = 'creditsBtn'; link.addEventListener('click', () => openDrawer(creditsDrawer));
     for (const b of langBtns) b.classList.toggle('on', b.dataset.lang === getLang());
     fillPickers(); refreshBest(); fillHelp(); if (settings.classList.contains('open')) fillSettings();
-    showTip();
+    if (!find('.ts-again')) showTip();
+    line();
   }
   function showTip() { tip.innerHTML = t(`tip.${(ui.tip % TIPS) + 1}`); }
   addEventListener('tuktuk-lang', () => { relabel(); if (ui.onLang) ui.onLang(); });
   relabel();
+  if (boot.lang) setLang(boot.lang); boot.onLang = setLang;   // the row of languages of the loading screen (index.html)
 
   // The progress of the loading: never backwards. Twice the page stands still, while the city is built and while it is made ready for the screen. For these two stretches the bar
   // and the drawing are sent on their way at once, for as long as the stretch took the last time: they move without the page
   const LONG = [[0.36, 0.84, 'title.buildMs', 6000], [0.86, 0.98, 'title.lightMs', 2500]];   // from, to, where the time is kept, ms the first time
   const go = (to, ms = 0) => { fill.style.transition = ms ? `transform ${ms}ms cubic-bezier(.3, .1, .6, 1)` : ''; fill.style.transform = `scaleX(${to})`; if (poster) poster.grow(to, ms); };
-  function setProgress(frac, text) {
-    if (ui.state !== 'loading') return; ui.progress = Math.max(ui.progress, boot.share, Math.min(1, frac || 0)); if (text != null) stage.textContent = text;
+  // key, vars: the line about what is being done, kept so that a language picked on the way writes it anew
+  function line() { if (ui.line && !find('.ts-again')) stage.textContent = t(...ui.line); }
+  function setProgress(frac, key, vars) {
+    if (ui.state !== 'loading') return; ui.progress = Math.max(ui.progress, boot.share, Math.min(1, frac || 0)); if (key) { ui.line = [key, vars]; line(); }
     const L = LONG.find((q) => ui.progress >= q[0] && ui.progress < q[1]), now = performance.now(); if (L && L === ui.long) return;
     if (ui.long) saveSetting(ui.long[2], Math.round(now - ui.longAt)); ui.long = L; ui.longAt = now;
     if (L) go(L[1], Math.max(800, Math.min(20000, loadSetting(L[2], L[3])))); else go(ui.progress);
@@ -199,7 +201,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   const tipInterval = setInterval(() => { if (ui.state !== 'loading') return; ui.tip++; showTip(); }, 4500);
   function ready() {
     if (ui.state !== 'loading') return;
-    setProgress(1, t('st.ready')); boot.draw = null; ui.state = 'ready'; ui.readyAt = performance.now();
+    setProgress(1, 'st.ready'); boot.draw = null; ui.state = 'ready'; ui.readyAt = performance.now();
     dispatchEvent(new Event('tuktuk-ready'));   // index.html: the service worker may keep the files now
     if (!ui.open) stand();   // a ride began before the menu was there (?autostart, ?bench)
   }
@@ -240,6 +242,5 @@ export function createTitleScreen({ root, api, isPhone }) {
     set lamp(up) { if (up === ui.lamp) return; ui.lamp = up; glow.style.display = up == null ? 'none' : ''; glow.style.setProperty('--up', up || 0); },   // m above the headlamp of the A; null: this vehicle has none in the middle
     get isOpen() { return ui.open; }, get state() { return ui.state; },
     set onOpen(f) { ui.onOpen = f; }, set onClose(f) { ui.onClose = f; }, set onLang(f) { ui.onLang = f; }, set onLit(f) { ui.onLit = f; },
-    levelSel,
   };
 }

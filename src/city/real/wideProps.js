@@ -20,7 +20,7 @@ import { plantPlay, playGeometry } from './play.js';
 import { plantCruz } from './santaCruz.js';
 import { cartelFree } from './kiosk.js';
 import { plantPaths, benchGeometry } from './paths.js';
-import { placeEsplanade, esplanadeGeometry, ESPLANADE } from './esplanade.js';
+import { placeEsplanade, placeExplanadaLamps, esplanadeGeometry, ESPLANADE } from './esplanade.js';
 
 const THIN = ['pineFar', 'scrubFar'];   // on a phone the small plants of a far hill are left out, more of them with the distance
 const CELL = 80, SIZE = { lamp: 160, palm: 80, palmFar: 80, tree: 80, treeFar: 80, scrub: 80, scrubFar: 220, pine: 80, pineFar: 160, bigFig: 60, bigFigFar: 60, roundFig: 60, roundFigFar: 60 };   // m, the square cells of a layer (sparse layers: larger cells, fewer draw calls)
@@ -108,6 +108,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   // ---------- the Explanada ----------
   const seats = [], driven = (x, z, d) => { for (let i = -Math.ceil(d / 2); i <= Math.ceil(d / 2); i++) for (let j = -Math.ceil(d / 2); j <= Math.ceil(d / 2); j++) if (line.has((Math.round(x / 2) + i) + ',' + (Math.round(z / 2) + j))) return true; return false; };
   placeEsplanade({ city, H, put, wallFree: site.wallFree, free: (x, z, d) => okay(x, z) && site.crossFree(x, z, d) && !driven(x, z, 1.5), foot: (f) => footprints.push(f), lampAt: (x, z) => lamps.push([x, z]), seats });
+  placeExplanadaLamps({ city, put, free: (x, z) => site.wallFree(x, z, 1) && !driven(x, z, 1), lampAt: (x, z) => lamps.push([x, z]) });
   plantFigs(put, H, inCanalejas); plantCanalejas({ put, H, seats, lampAt: (x, z) => lamps.push([x, z]) }); plantPlay({ put, H, free: site.wallFree, foot: (f) => footprints.push(f) });
   plantCruz({ put });
   plantPaths({ put, H, site, lampAt: (x, z) => lamps.push([x, z]) });
@@ -119,10 +120,12 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
 
   // ---------- meshes ----------
   const G = propGeometry(low), box = ledgeGeometry(), rail = railGeometry(), D = low ? 0.75 : 1, near = (low ? FADE_LOW : FADE)[1];
+  // milk glass: pale by day, lit when the lamps of the town are
+  const milk = new THREE.MeshStandardMaterial({ color: 0xece9df, roughness: 0.3, emissive: 0xffd9a0, emissiveIntensity: Math.max(0.32, mats.glow.color.r - 0.4) });
   const E = esplanadeGeometry(), L = lampPost(), C = lucerosGeometry(G.palm.leaves);
   const PG = playGeometry(), fig = (kind, level) => { const g = figGeometry(kind, level, low); return [[g.wood, mats.bark], [g.leaves, mats.leaf]]; };
   const wide = { bench: [[[benchGeometry(), mats.vertex]], 100 * D], bigFig: [fig('big', 0), low ? 32 : 75], bigFigFar: [fig('big', 1), 420 * D, low ? 32 : 75], roundFig: [fig('round', 0), low ? 26 : 65], roundFigFar: [fig('round', 1), 420 * D, low ? 26 : 65], playTower: [[[PG.tower, mats.vertex]], 170 * D], playSwing: [[[PG.swing, mats.vertex]], 170 * D], playRider: [[[PG.rider, mats.vertex]], 110 * D], playFence: [[[PG.fence, mats.vertex, false]], 130 * D], playPad: [[[PG.pad, mats.vertex, false]], 260 * D],
-    topiary: [[[C.topiary, mats.leaf], [C.topiaryCore, mats.vertex, false]], 160 * D], cycas: [[[C.cycas, mats.frond]], 110 * D], hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D],
+    topiary: [[[C.topiary, mats.leaf], [C.topiaryCore, mats.vertex, false]], 160 * D], cycas: [[[C.cycas, mats.frond]], 110 * D], hedge: [[[E.hedge, mats.leaf, false], [E.hedgeCore, mats.vertex]], 200 * D], shrub: [[[E.shrub, mats.leaf, false]], 130 * D], planter: [[[E.planter, mats.vertex], [E.planted, mats.leaf, false]], 170 * D], table: [[[E.table, mats.vertex]], 100 * D], folded: [[[E.folded, mats.vertex]], 200 * D], canopy: [[[E.canopy, mats.cloth2]], 260 * D], ironLamp: [[[L.iron, mats.iron], [L.glow, mats.glow, false]], 200 * D], walkLamp: [[[E.post, mats.vertex], [E.lantern, milk, false]], 200 * D],
     box: [[[box, mats.trimBox]], near], walled: [[[walledGeometry(), mats.trimBox]], near], rail: [[[rail, mats.railWide, !low]], near], awning: [[[awningGeometry(), mats.awning]], 170 * D], toldo: [[[awningGeometry(), mats.awning, false]], near], tree: [[[G.trees[0].wood, mats.bark], [G.trees[0].leaves, mats.leaf]], 55], treeFar: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 230 * D, 55], lamp: [[[G.street.iron, mats.iron], [G.street.glow, mats.glow, false]], 230 * D], car: [[[G.car.body, mats.carPaint], [G.car.dark, mats.carDark]], 150 * D], palm: [[[G.palm.wood, mats.palmbark], [G.palm.leaves, mats.frond]], 75 * D], bush: [[[bushGeometry(), mats.leaf, false]], 130 * D], scrub: [[[bushGeometry(), mats.leaf, false]], low ? 45 : 80], scrubFar: [[[shrubFar(), pineMaterial(), false]], low ? 210 : 480, low ? 45 : 80], pine: [[[G.treeFar.wood, mats.bark], [G.treeFar.leaves, mats.leaf]], 60], pineFar: [[[pineFar(), pineMaterial(), false]], low ? 480 : 700, 60], palmFar: [[[G.palmFar.wood, mats.palmbark], [G.palmFar.leaves, mats.frond, false]], low ? 340 : 520, 75 * D] };
   const items = [];
   for (const [k, list] of cells.map) {
