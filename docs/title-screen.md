@@ -18,6 +18,7 @@
 | Літери, перший кадр, місце «А» на екрані (`window.__boot.stand()`) | `index.html`, стоять раніше за будь-який файл |
 | Намальована алея | `src/ui/poster.js`: ті самі пальми й смуги мозаїки, що на карті міста |
 | Меню, світло фари, стани `loading`, `ready`, `menu` | `src/ui/titleScreen.js` |
+| Вибір маршруту «Шаленої їзди»: картки з маленькою картою (з меню і з паузи) | `src/ui/routePicker.js`; куди веде маршрут: ключі `route.about.<id>` у `src/i18n/` |
 | Камера за меню, місце тук-тука | `titleView()`, `TITLE_SPOT`, `LAMP`, `LAMP_UP` у `src/main.js` |
 | Іконки гри | `node tools/make-icons.mjs` малює їх із того самого знака в `index.html` |
 | Картинка для WhatsApp | `assets/og-image.jpg`: ліворуч малюнок, праворуч справжній кадр з гри |

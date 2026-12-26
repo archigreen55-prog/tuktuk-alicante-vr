@@ -5,7 +5,8 @@ export default {
   'hud.kmh': 'km/h', 'hud.m': 'm', 'hud.km': 'km', 'hud.s': 's', 'hud.go': 'LOS!',
   'hud.offRoad': 'NEBEN DER STRASSE! Zurück auf die Fahrbahn', 'hud.atStake': ' +{v} im Spiel', 'hud.finish': 'ZIEL!', 'hud.gateMissed': 'Tor verpasst', 'hud.finishGate': 'Ziel: {v}', 'hud.bonusGate': '★ Bonus: {v}', 'hud.bonusTaken': 'BONUS!', 'hud.bonusSkipped': 'Bonus ausgelassen',
   'sum.timeout': 'Zeit abgelaufen', 'sum.finish': 'Geschafft!', 'sum.record': '🏆 Neuer Rekord!', 'sum.yourBest': 'Dein Rekord: {v} · {stars}',
-  'sum.time': 'Zeit', 'sum.timeLeft': ' · {s} s übrig → +{v}', 'lv.hard': 'Schwer', 'sum.gates': 'Tore', 'sum.bonus': 'Bonustore', 'sum.bonusLine': '{n} von {m}', 'sum.gatesLine': 'perfekt {e} · gut {g} · getroffen {o} · verpasst {m} von {n}',
+  'route.pick': 'Wohin geht’s?', 'route.hard': '⛰ schwer', 'route.min': '≈{m} Min.', 'route.stops': 'Stopps: {n}', 'route.about.centre': 'Explanada, Feigenbäume, Luceros, Markt', 'route.about.centre-mini': 'Rathaus, Markt, Luceros, Rambla', 'route.about.short': 'Rathaus, Basilika, Strand, Markt', 'route.about.castle': 'Strand, MARQ-Museum, hinauf zur Burg', 'route.about.full': 'Alles: vom Strand bis Luceros',
+  'sum.time': 'Zeit', 'sum.timeLeft': ' · {s} s übrig → +{v}', 'sum.gates': 'Tore', 'sum.bonus': 'Bonustore', 'sum.bonusLine': '{n} von {m}', 'sum.gatesLine': 'perfekt {e} · gut {g} · getroffen {o} · verpasst {m} von {n}',
   'sum.max': 'Höchsttempo', 'sum.hits': 'Zusammenstöße', 'sum.offRoad': 'Neben der Straße', 'sum.offRoadLine': '{n}-mal · {s} s · {v} verbrannt',
   'sum.skill': 'Können', 'sum.skillLine': 'umgefahren {sm} · knapp vorbei {nm} · Drift {d} s → {v}', 'sum.dist': 'Strecke', 'sum.notReached': 'nicht erreicht',
   'sum.again': 'Noch einmal', 'sum.tour': 'Stadttour', 'sum.book': 'Echte Tour buchen', 'sum.trial': 'Testfahrt · ',
@@ -50,7 +51,7 @@ export default {
   // ---- the buttons on the phone
   'tc.brake': 'BREMSE', 'tc.reverse': 'ZURÜCK', 'tc.gas': 'GAS', 'tc.auto': 'AUTO', 'tc.hand': 'HAND', 'tc.nitro': 'NITRO', 'tc.nitroActive': 'NITRO!',
   // ---- settings
-  'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Level der wilden Fahrt',
+  'set.steer': 'Lenken', 'set.steerButtons': 'Tasten', 'set.steerSlider': 'Schieber', 'set.gas': 'Gaspedal', 'set.gasAnalog': 'stufenlos', 'set.gasFull': 'voll', 'set.level': 'Route der wilden Fahrt',
   'set.autoGas': 'Das Tuk-Tuk gibt selbst Gas', 'set.sound': 'Ton', 'set.music': 'Musik', 'set.fov': 'Blickfeld', 'set.res': 'Bildqualität', 'set.resStd': 'normal', 'set.resHigh': 'hoch', 'set.resEco': 'sparsam',
   'set.time': 'Tageszeit (das Spiel startet neu)', 'set.timeEvening': 'Sonnenuntergang', 'set.timeNavidad': 'Weihnachtsabend', 'set.timeNoche': 'Weihnachten bei Nacht', 'set.timeDay': 'Tag',
   'set.vibration': 'Vibration', 'set.lookReturn': 'Der Blick geht von selbst nach vorn zurück', 'set.language': 'Sprache',
@@ -74,7 +75,7 @@ export default {
   'st.textures': 'Das Mosaik der Explanada wird ausgerollt…', 'st.city': 'Die Palmen werden gepflanzt…', 'st.terrain': 'Der Burgberg wird aufgeschüttet…', 'st.photos': 'Die Fenster werden geputzt…', 'st.models': 'Die Sehenswürdigkeiten werden aufgestellt…', 'st.build': '{n} Häuser werden gebaut…', 'st.shaders': 'Der Scheinwerfer geht an…', 'st.ready': 'Los geht’s!',
   // ---- the title screen
   'btn.play': 'Spielen', 'btn.playKb': 'Spielen (Tastatur)', 'title.sub': 'ALICANTE', 'title.tag': 'Tuk-Tuk-Rennen durch die echten Straßen von Alicante', 'title.crazy': 'WILDE FAHRT', 'title.crazySub': 'Rennen · Drift · Nitro · Trinkgeld',
-  'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.about': 'Über das Spiel', 'title.settings': 'Einstellungen', 'title.help': 'Hilfe', 'title.level': 'Level', 'title.best': 'Rekord',
+  'title.tour': 'Stadttour', 'title.tourSub': 'ruhige Fahrt mit Gästen', 'title.free': 'Freie Fahrt', 'title.freeSub': 'einfach herumfahren', 'title.about': 'Über das Spiel', 'title.settings': 'Einstellungen', 'title.help': 'Hilfe', 'title.level': 'Route', 'title.best': 'Rekord',
   'title.credits': '© OpenStreetMap contributors · © IGN (CNIG) · Fotos: Wikimedia Commons · 3D: Sketchfab · Klänge: Quellen',
   'tip.1': '<b>Tipp:</b> Triff das Tor genau in der Mitte: +25 € und eine Kombo.', 'tip.2': '<b>Tipp:</b> Mit der Handbremse kommt das Tuk-Tuk bei Tempo ins Rutschen. Lange Drifts bringen Geld.', 'tip.3': '<b>Tipp:</b> Nitro wirkt auch aus dem Stand, und nur damit fährst du über 70 km/h.',
   'tip.4': '<b>Tipp:</b> Knapp und schnell an einer Wand vorbei, ohne sie zu berühren, bringt Geld.', 'tip.5': '<b>Tipp:</b> Umgefahrene Hütchen und Tische bringen Trinkgeld. Wände kosten welches.', 'tip.6': '<b>Tipp:</b> Auf der Stadttour mögen es die Gäste sanft.',
