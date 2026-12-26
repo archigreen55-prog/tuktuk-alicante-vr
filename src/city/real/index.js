@@ -39,7 +39,7 @@ import { buildSigns } from './signs.js';
 import { buildTrafficView } from './trafficView.js';
 import { TOWERS, HEIGHTS, buildTowers } from './towers.js';
 import { PLAZA_MAR } from './plazaMarShape.js';
-import { buildPlazaMar } from './plazaMar.js';
+import { buildPlazaMar, cutPlazaMar } from './plazaMar.js';
 import { ARNICHES_YARD } from './arniches.js';
 import { levelDisc, levelPuertaMar, buildPuertaMar } from './puertaMar.js';
 import { claimBoulevard, buildBoulevard } from './boulevard.js';
@@ -89,7 +89,7 @@ export function prepareTerrain(terrain, city) {
 }
 const festive = (d = new Date()) => d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6);   // December to Epiphany: the Christmas lights are up
 export const timeOfDay = () => loadSetting('look.time', festive() ? 'navidad' : 'evening');   // evening | navidad | noche | day: the settings menu
-export const realShore = () => ({ y: SEA_Y, cut: (g, city) => { cutShore(g, city); cutMushrooms(g); } });   // the water lies below the quays, the ground ends at them
+export const realShore = () => ({ y: SEA_Y, cut: (g, city) => { cutShore(g, city); cutMushrooms(g); cutPlazaMar(g); } });   // the water lies below the quays, the ground ends at them
 // buildings with a wall on the street: this module draws them, buildCity leaves them out
 export function streetBuildings(city) {
   const ids = new Set();

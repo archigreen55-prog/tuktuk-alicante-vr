@@ -109,11 +109,14 @@ export function buildPyramid({ H, T }) {
     flat(u0 + 0.3, u1 - 0.3, y - 0.35, z0, z1, ROOF); for (const u of [u0, u1 - 0.3]) box(u, u + 0.3, y - 0.36, y + 0.02, z0, z1, PINK);
   }
   // the garden in front: a yellow wall with a red rail, lawns, trees
-  box(-62, 88, -1, 1.1, 36, 36.4, YELLOW); for (const h of [1.5, 1.95, 2.4]) box(-62, 88, h, h + 0.11, 36.15, 36.25, RED); for (let u = -62; u <= 88; u += 5) box(u - 0.09, u + 0.09, 1.1, 2.7, 36.1, 36.3, RED);
-  flat(-62, 88, 0.12, V1, 36, col('#cdb692')); for (const [a, b] of [[-60, -15], [0, 27], [43, 55], [70, 86]]) flat(a, b, 0.2, 2, 34, GREEN);
+  // the garden lies on the ground and ends before the service road of the house (local z 26 to 39); the wall stands beyond it
+  const floor = (u, z) => H(PYRAMID.x + (u + z) * Math.SQRT1_2, PYRAMID.z + (z - u) * Math.SQRT1_2) - group.position.y;
+  const lay = (u0, u1, y, z0, z1, c) => { const nu = Math.ceil((u1 - u0) / 3), nz = Math.ceil((z1 - z0) / 3); for (let i = 0; i < nu; i++) for (let j = 0; j < nz; j++) { const a = u0 + (u1 - u0) * i / nu, b = u0 + (u1 - u0) * (i + 1) / nu, p = z0 + (z1 - z0) * j / nz, q = z0 + (z1 - z0) * (j + 1) / nz; quad('plain', [[a, floor(a, p) + y, p], [b, floor(b, p) + y, p], [b, floor(b, q) + y, q], [a, floor(a, q) + y, q]], [0, 1, 0], c); } };
+  for (let u = -22; u < 88; u += 5) { const y = floor(u + 2.5, 42), e = Math.min(88, u + 5); box(u, e, y - 1, y + 1.1, 42, 42.4, YELLOW); for (const h of [1.5, 1.95, 2.4]) box(u, e, y + h, y + h + 0.11, 42.15, 42.25, RED); box(u - 0.09, u + 0.09, y + 1.1, y + 2.7, 42.1, 42.3, RED); }
+  lay(-62, 88, 0.08, V1, 23, col('#cdb692')); for (const [a, b] of [[-60, -15], [0, 27], [43, 55], [70, 86]]) lay(a, b, 0.14, 2, 22, GREEN);
   const blob = (u, y, z, r, h, seed, c) => { const g = new THREE.IcosahedronGeometry(1, 2), p = g.attributes.position, b = buf('plain'), k = b.p.length / 3; for (let i = 0; i < p.count; i++) { const q = [p.getX(i), p.getY(i), p.getZ(i)], j = 0.82 + 0.3 * rand(seed + Math.round(q[0] * 97) + Math.round(q[1] * 57) * 3 + Math.round(q[2] * 31) * 7), l = 0.62 + 0.42 * (q[1] * 0.5 + 0.5) + 0.12 * j; b.p.push(u + q[0] * r * j, y + q[1] * h * j, z + q[2] * r * j); b.n.push(...q); b.uv.push(0, 0); b.c.push(c.r * l, c.g * l, c.b * l); b.i.push(k + i); } };
-  const LEAF = [col('#5d7a36'), col('#6f8a3e'), col('#4c6a34')], tree = (u, z, r, s) => { box(u - 0.18, u + 0.18, 0, r * 1.5, z - 0.18, z + 0.18, col('#6b5642')); blob(u, r * 1.7, z, r, r * 0.8, s, LEAF[Math.floor(s) % 3]); blob(u + r * 0.6, r * 1.45, z + r * 0.3, r * 0.65, r * 0.55, s + 5, LEAF[Math.floor(s + 1) % 3]); };
-  let s = 1; for (const [a, b] of [[-58, -17], [2, 26], [44, 55], [71, 85]]) for (let u = a; u < b; u += 9) { tree(u + rand(s) * 4, 8 + rand(s + 0.5) * 20, 2.6 + rand(s + 0.2) * 1.4, s); s += 2; }
+  const LEAF = [col('#5d7a36'), col('#6f8a3e'), col('#4c6a34')], tree = (u, z, r, s) => { const y = floor(u, z); box(u - 0.18, u + 0.18, y - 0.3, y + r * 1.5, z - 0.18, z + 0.18, col('#6b5642')); blob(u, y + r * 1.7, z, r, r * 0.8, s, LEAF[Math.floor(s) % 3]); blob(u + r * 0.6, y + r * 1.45, z + r * 0.3, r * 0.65, r * 0.55, s + 5, LEAF[Math.floor(s + 1) % 3]); };
+  let s = 1; for (const [a, b] of [[-58, -17], [2, 26], [44, 55], [71, 85]]) for (let u = a; u < b; u += 9) { tree(u + rand(s) * 4, 6 + rand(s + 0.5) * 12, 2.6 + rand(s + 0.2) * 1.4, s); s += 2; }
   for (let u = -56; u < 84; u += 7.5) { s += 1; blob(u + rand(s) * 3, 4.4, -24 - rand(s + 0.3) * 4, 1, 4.6, s, LEAF[2]); }   // cypresses at the back
 
   // seen from the castle a kilometre away the haze must not swallow it: two thirds of the fog
