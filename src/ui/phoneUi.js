@@ -4,7 +4,6 @@
 // Controls themselves are in input/touchControls.js. This module never touches physics: it talks to main.js
 // through `api`.
 import { fillSettingsPanel } from './settingsPanel.js';
-import { levelOptions, unfoldIfHardRow } from './levelList.js';
 import { loadSetting, saveSetting } from '../settings.js';
 import { enterFullscreen, lockLandscape, keepAwake, fullscreenBlocker, hintFor, noFullscreenButton, isFullscreen, canInstall, install, onInstallChange, screenReport } from './screenMode.js';
 import { bookButton, bookPill } from './bookButton.js';
@@ -91,7 +90,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
   const defs = [
     { label: 'set.steer', group: 'drive', options: () => [['buttons', t('set.steerButtons')], ['slider', t('set.steerSlider')]], get: () => settings.steer, set: (v) => { saveSetting('phone.steer', v); touch.setConfig({ steer: v }); } },
     { label: 'set.gas', group: 'drive', options: () => [['analog', t('set.gasAnalog')], ['full', t('set.gasFull')]], get: () => settings.gas, set: (v) => { saveSetting('phone.gas', v); touch.setConfig({ gas: v }); } },
-    { label: 'set.level', group: 'level', options: () => levelOptions(api.levels ? api.levels() : [], api.level ? api.level() : ''), get: () => (api.level ? api.level() : ''), set: (v) => { if (unfoldIfHardRow(v)) return 'refill'; if (api.setLevel) api.setLevel(v); } },
+    { label: 'set.level', group: 'level', button: () => ((api.levels ? api.levels() : []).find(([id]) => id === api.level()) || [, ''])[1], open: (after) => api.openRoutes(after) },   // a button that opens the cards of the routes
     { label: 'set.autoGas', group: 'drive', check: true, get: () => loadSetting('arcade.manualGas', false) !== true, set: (v) => { saveSetting('arcade.manualGas', !v); api.applyAutoGas(); } },
     { label: 'set.sound', group: 'sound', check: true, get: () => loadSetting('sound.on', true) !== false, set: (v) => { saveSetting('sound.on', v); api.applySound(); } },
     { label: 'set.music', group: 'sound', check: true, get: () => loadSetting('music.on', true) !== false, set: (v) => { saveSetting('music.on', v); api.applySound(); } },
@@ -102,16 +101,17 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     { label: 'set.lookReturn', group: 'drive', check: true, get: () => settings.lookReturn, set: (v) => { saveSetting('phone.lookReturn', v); touch.setConfig({ lookReturn: v }); } },
   ];
   // the options of a row may be a function (the list of levels changes with the owner's levels)
-  const fillOptions = (input, d) => { input.textContent = ''; for (const [v, text, dis] of typeof d.options === 'function' ? d.options() : d.options) { const o = new Option(text, v); o.disabled = !!dis; input.add(o); } };
+  const fillOptions = (input, d) => { input.textContent = ''; for (const [v, text] of typeof d.options === 'function' ? d.options() : d.options) input.add(new Option(text, v)); };
   const addRow = (parent, d) => {
     const label = el('label', 'ph-only-label', null, parent); tx(label.appendChild(document.createTextNode('')), () => t(d.label));
     let input;
-    if (d.check) { input = el('input', null, null, label); input.type = 'checkbox'; input.checked = !!d.get(); input.addEventListener('change', () => d.set(input.checked)); }
+    if (d.button) { input = el('button', 'ph-btn', d.button(), label); input.type = 'button'; input.addEventListener('click', (e) => { e.preventDefault(); d.open(() => { input.textContent = d.button(); }); }); addEventListener('tuktuk-lang', () => { input.textContent = d.button(); }); }
+    else if (d.check) { input = el('input', null, null, label); input.type = 'checkbox'; input.checked = !!d.get(); input.addEventListener('change', () => d.set(input.checked)); }
     else {
       input = el('select', null, null, label);
       fillOptions(input, d);
       input.value = String(d.get());
-      input.addEventListener('change', () => { if (d.set(isNaN(+input.value) ? input.value : +input.value) === 'refill') { fillOptions(input, d); input.value = String(d.get()); if (input.showPicker) { try { input.showPicker(); } catch (e) { /* needs a user gesture: the change event is one, but not everywhere */ } } } });
+      input.addEventListener('change', () => { d.set(isNaN(+input.value) ? input.value : +input.value); });
       if (typeof d.options === 'function') addEventListener('tuktuk-lang', () => { const v = input.value; fillOptions(input, d); input.value = v; });
     }
     return input;
@@ -190,7 +190,7 @@ export function createPhoneUi({ touch: touchIn, api, pc = false }) {
     camSel.textContent = api.camLabel(); tiltBtn.textContent = api.tiltLabel(); mapBtn.textContent = t(api.mapOn() ? 'ph.yes' : 'ph.no');
     tourBtn.style.display = api.hasTourSpec() ? '' : 'none'; tourBtn.textContent = t(api.isArcade && api.isArcade() ? 'ph.restartRun' : 'ph.restartTour');
     homeBtn.style.display = api.goHome ? '' : 'none';
-    activeDefs.forEach((d, i) => { if (!d.check) { if (typeof d.options === 'function') fillOptions(rowEls[i], d); rowEls[i].value = String(d.get()); } else rowEls[i].checked = !!d.get(); });
+    activeDefs.forEach((d, i) => { if (d.button) rowEls[i].textContent = d.button(); else if (!d.check) { if (typeof d.options === 'function') fillOptions(rowEls[i], d); rowEls[i].value = String(d.get()); } else rowEls[i].checked = !!d.get(); });
     foot.innerHTML = footHtml();   // the sound credits arrive after the manifest
     soundBtn.style.display = api.soundLabEnabled && api.soundLabEnabled() ? '' : 'none';
     editorBtn.style.display = api.editorEnabled && api.editorEnabled() ? '' : 'none';

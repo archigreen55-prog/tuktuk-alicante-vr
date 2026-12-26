@@ -20,6 +20,7 @@ import { mergePlaces, applyStories, arcadeLines } from './game/placesData.js';
 import { loadMine, saveMine } from './game/levelStore.js';
 import { editorEnabled } from './game/editorAccess.js';
 import { driveGraph } from './game/pathfind.js';
+import { createRoutePicker } from './ui/routePicker.js';
 import { createLevelEditor } from './ui/levelEditor.js';
 import { createSoundLab } from './ui/soundLab.js';
 import { ArcadeCam, freeBack, orbit } from './game/arcadeCam.js';
@@ -138,7 +139,7 @@ if (+params.get('nitro') > 0) TUNING.nitroMaxKmh = Math.min(160, +params.get('ni
 const $ = (id) => document.getElementById(id);
 // the loading screen (src/ui/titleScreen.js): the stage text and the share done (weights measured on the phone, docs/plan-title-screen.md 2)
 const G = {};   // filled when the game is up (play, levels, best...); the title screen calls through it
-const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id),
+const titleApi = { version: VERSION, canResume: () => !!G.canResume && G.canResume(), resume: (e) => G.resume && G.resume(e), resumeLabel: () => (G.resumeLabel ? G.resumeLabel() : t('title.resume')), openRaces: () => G.openRaces && G.openRaces(), openFriends: () => G.openFriends && G.openFriends(), openTown: () => G.openTown && G.openTown(), openGarage: () => G.openGarage && G.openGarage(), get vrButton() { return G.vrButton; }, play: (m, e) => G.play && G.play(m, e), levels: () => (G.levels ? G.levels() : []), level: () => (G.level ? G.level() : ''), setLevel: (id) => G.setLevel && G.setLevel(id), openRoutes: (after) => G.openRoutes && G.openRoutes(after),
   tours: () => (G.tours ? G.tours() : []), tour: () => (G.tour ? G.tour() : ''), setTour: (id) => G.setTour && G.setTour(id), best: () => (G.best ? G.best() : ''), wallet: () => garage.wallet, hasTour: () => (G.hasTour ? G.hasTour() : true),
   get settingsDefs() { return G.settingsDefs ? G.settingsDefs() : []; }, get credit() { return G.credit ? G.credit() : ''; } };
 const title = createTitleScreen({ root: $('overlay'), isPhone: IS_PHONE, api: titleApi });
@@ -1807,8 +1808,23 @@ function goHome(keep = false) {
   if (tourSpec && graph) setGameMode('tour'); else setGameMode('free');
   resume.forget(); title.show(true);
 }
+// the cards of the routes (src/ui/routePicker.js): for each level the way it goes along the streets, as the little map shows it
+const routeLines = new Map();   // the level as text -> { line, stopsAt }
+function routeOf(l) {
+  const key = JSON.stringify([l.start, l.items]); let r = routeLines.get(key); if (r) return r;
+  const places = city.tour.places, at = (it) => it.p || (it.place && places[it.place] && places[it.place].p), first = at(l.start || {});
+  const way = [first, ...l.items.map(at)].filter(Boolean), found = graph && way.length > 1 ? graph.routeVia(way) : null;
+  r = { line: found ? found.pts : way, stopsAt: l.items.filter((i) => i.k === 'gate' && !i.bonus && !i.finish).map(at).filter(Boolean) };
+  routeLines.set(key, r); return r;
+}
+const routeAbout = (id) => { const k = `route.about.${id}`, s = t(k); return s === k ? '' : s; };
+const routePicker = city.tour ? createRoutePicker({
+  city, current: () => levelId, pick: setLevel,
+  routes: () => levels.map((l) => ({ id: l.id, name: levelName(l), about: l.mine ? '' : routeAbout(l.id), minutes: l.time && l.time.par ? Math.round(l.time.par / 60) : 0, stops: l.items.filter((i) => i.k === 'gate' && !i.bonus).length, hard: l.group === 'hard', ...routeOf(l) })),
+}) : null;
+const openRoutes = (after) => { if (routePicker) routePicker.open(after); };
 Object.assign(G, {
-  play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel,
+  play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel, openRoutes,
   tours: () => (tourSpec ? tourSpec.tours.map((tr) => [tr.id, pick(tourTitleOf(tr))]) : []), tour: () => tourId, setTour,
   canResume: () => !!link || !!resume.offer, resume: (e) => (link ? linkRide(e) : resumeRide(e)), resumeLabel: () => { const q = link && stories.text(link); return q ? t('title.toPlace', { v: q.name }) : t('title.resume'); },
   best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef, fareDef, ...storyDefs],
@@ -1906,7 +1922,7 @@ if (IS_PHONE || benchOn || params.has('diag')) {
       setPaused: (p) => { paused = p; if (p) { foot.hush(); stories.hold(); } else { last = performance.now(); stories.goOn(); } },
       resetToRoad: () => { foot.end(); resetToRoad(); flash(t('msg.backOnRoad'), 2); },
       restartTour: () => { if (mission) flash(t('live.noRestart'), 2.5, '#ffd166'); else if (run) startArcade(); else if (gameMode !== 'tour') setGameMode('tour'); else startTour(); },
-      startArcade: () => setGameMode('arcade'), applyAutoGas, applySound, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), editorEnabled: () => !!levelEditor, soundLabEnabled: () => !!soundLab, openSoundLab: () => { if (soundLab) soundLab.open(); }, openEditor: () => { if (levelEditor) levelEditor.open(); }, level: () => levelId, setLevel,
+      startArcade: () => setGameMode('arcade'), applyAutoGas, applySound, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), editorEnabled: () => !!levelEditor, soundLabEnabled: () => !!soundLab, openSoundLab: () => { if (soundLab) soundLab.open(); }, openEditor: () => { if (levelEditor) levelEditor.open(); }, level: () => levelId, openRoutes: (after) => G.openRoutes && G.openRoutes(after),
       newTour: () => tourButton(),
       freeRide: () => setGameMode('free'),
       hasTour: () => !!tour || !!run, isArcade: () => !!run, hasTourSpec: () => !!(tourSpec && graph),

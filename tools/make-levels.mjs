@@ -19,6 +19,8 @@ const own = index.levels.filter((l) => !tourIds.has(l.id));   // levels added by
 const prevOf = (id) => index.levels.find((l) => l.id === id) || {};
 // "hard" levels (a climb, hairpins) sit in the folded group "Складні" of the level list (0.20.1); the owner can move a level by editing "group" in the index
 const GROUP = { castle: 'hard', full: 'hard' };
+// the route of the wild ride may be called otherwise than the guided tour it is made from: the tour to the castle takes 30 minutes in real life, the ride about ten
+const TITLE = { castle: { uk: 'До замку', en: 'To the castle', es: 'Al castillo', de: 'Zur Burg' } };
 
 // one item per line: the file is read and corrected by people
 const text = (lv) => {
@@ -30,6 +32,7 @@ const text = (lv) => {
 const built = [];
 for (const t of spec.tours) {
   const lv = levelFromTour(spec, t.id, { vias: via[t.id] || null, par: par[t.id] || null });
+  if (TITLE[t.id]) lv.title = TITLE[t.id];
   const er = validateLevel(lv, { places: city.tour.places });
   if (er.length) throw new Error(`${t.id}: ${er.join('; ')}`);
   await writeFile(`data/levels/${t.id}.json`, text(lv));
