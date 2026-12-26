@@ -26,6 +26,7 @@ const CSS = /* css */ `
 #overlay.ts .ts-glow { position: absolute; left: calc(var(--x) - 1.1 * var(--m)); top: calc(var(--y) - (1.1 + var(--up, 0)) * var(--m)); width: calc(2.2 * var(--m)); height: calc(2.2 * var(--m)); opacity: 0; background: radial-gradient(closest-side, rgba(255, 236, 190, .95), rgba(255, 205, 90, .38) 22%, rgba(255, 194, 41, 0) 68%); } #overlay.ts.open .ts-glow { opacity: .8; animation: ts-glow 3.4s ease-in-out infinite alternate; } @keyframes ts-glow { to { opacity: .55; } }
 #overlay.ts .ts-top { position: absolute; left: var(--left); top: 56px; z-index: 3; display: none; } #overlay.ts.open .ts-top { display: block; }
 #overlay.ts .ts-logo a { position: absolute; inset: -8px; display: none; } #overlay.ts.open .ts-logo a { display: block; }
+#overlay.ts .ts-crowd { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; margin-top: 8px; pointer-events: none; } #overlay.ts .ts-crowd span { display: inline-flex; align-items: center; gap: 7px; padding: 4px 11px; border-radius: 14px; background: rgba(11, 31, 75, .72); color: #fff; font-weight: 700; font-size: 13px; line-height: 18px; font-variant-numeric: tabular-nums; } #overlay.ts .ts-crowd .now::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3ddc6a; box-shadow: 0 0 7px #3ddc6a; }
 #overlay.ts .ts-about { display: inline-flex; align-items: center; min-height: 40px; box-sizing: border-box; padding: 0 15px; border-radius: 8px; background: rgba(11, 31, 75, .72); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none; }
 /* the menu: battlements and a wall */
 #overlay.ts .ts-menu { position: absolute; right: var(--side); bottom: 0; z-index: 4; width: min(53%, 620px); display: flex; flex-direction: column; gap: 7px; transform: translateY(105%); transition: transform .62s cubic-bezier(.2, .9, .3, 1.03); } #overlay.ts.open .ts-menu { transform: none; }
@@ -70,7 +71,7 @@ const CSS = /* css */ `
 /* upright. The heights are fixed: stand() in index.html leaves 356, 310 or 274 px for the menu, and the tuk-tuk stands right above it */
 @media (orientation: portrait) {
   #overlay.ts .ts-shade { background: linear-gradient(rgba(11, 31, 75, .6), transparent 24%); }
-  #overlay.ts .ts-top { left: 0; right: 0; top: calc(5% + min(14.1vw, 76px) + 6px); text-align: center; }
+  #overlay.ts .ts-top { left: 0; right: 0; top: calc(5% + min(14.1vw, 76px) + 6px); text-align: center; } #overlay.ts .ts-crowd { flex-direction: row; flex-wrap: wrap; justify-content: center; padding: 0 10px; }
   #overlay.ts .ts-menu { left: 14px; right: 14px; width: auto; max-width: 640px; margin: 0 auto; } #overlay.ts .ts-band { height: 70px; min-height: 0; padding: 4px 13px 6px 15px; } #overlay.ts .ts-big { gap: 12px; } #overlay.ts .ts-big small { display: none; } #overlay.ts .ts-big strong { font-size: min(6.2vw, 30px); }
   #overlay.ts .ts-wall { grid-template: none; grid-template-columns: 1fr 1fr; padding-bottom: calc(24px + env(safe-area-inset-bottom)); } #overlay.ts .ts-tile { height: 58px; min-height: 0; font-size: 14.5px; } #overlay.ts .ts-tile small { font-size: 12px; line-height: 1.2; margin-top: 2px; }
   #overlay.ts .ts-small { min-height: 36px; padding: 0; } #overlay.ts .ts-credits { left: 0; right: 0; bottom: calc(7px + env(safe-area-inset-bottom)); max-width: none; text-align: center; color: var(--pale); font-size: 11.5px; }
@@ -126,6 +127,10 @@ export function createTitleScreen({ root, api, isPhone }) {
   // the way out to the landing page, where there is one beside the game: the name, and under it the button of the real tour or, while no tour can be booked, "About the game"
   const home = () => sitePage(getLang(), { from: cameFrom() }), word = home() && el('a', null, null, find('.ts-logo')); if (word) { word.tabIndex = -1; word.ariaHidden = 'true'; }
   const top = el('div', 'ts-top', null, root), about = !bookPill(top) && home() && el('a', 'ts-about', '', top);
+  // who plays now and how many rides there have been (src/crowd.js): under it, once the server has said
+  const crowd = el('div', 'ts-crowd', null, top), playing = el('span', 'now', '', crowd), rides = el('span', null, '', crowd); let numbers = { now: 0, played: 0 };
+  function fillCrowd() { for (const [e, key, n] of [[playing, 'title.playing', numbers.now], [rides, 'title.rides', numbers.played]]) { e.style.display = n > 0 ? '' : 'none'; e.textContent = t(key, { n: String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f') }); } }
+  ui.setCrowd = (c) => { numbers = c; fillCrowd(); };
   // menu
   const menu = el('div', 'ts-menu', null, root); menu.style.display = 'none';
   const offer = el('div', 'ts-offer', null, menu);
@@ -167,7 +172,7 @@ export function createTitleScreen({ root, api, isPhone }) {
     tag.textContent = t('title.tag'); bigTxt.textContent = t('title.crazy'); levelCap.textContent = t('title.level');
     for (const [q, name, sub] of [[tour, 'title.tour', 'title.tourSub'], [race, 'title.race', 'title.raceSub'], [free, 'title.free', 'title.freeSub'], [town, 'town.title', 'title.townSub'], [friends, 'title.friends', 'title.friendsSub'], [garage, 'title.garage']]) { q.name.nodeValue = t(name); if (sub) q.sub.textContent = t(sub); }
     if (word) word.href = home(); if (about) { about.href = home(); about.textContent = t('title.about'); }
-    garageLine(); goTxt.textContent = api.resumeLabel ? api.resumeLabel() : t('title.resume');
+    fillCrowd(); garageLine(); goTxt.textContent = api.resumeLabel ? api.resumeLabel() : t('title.resume');
     setBtn.textContent = setTitle.textContent = t('title.settings'); helpBtn.textContent = t('title.help'); helpTitle.textContent = t('ph.help'); creditsTitle.textContent = t('title.creditsTitle');
     credits.textContent = ''; credits.append(`v${api.version} · © OpenStreetMap contributors · © IGN · `);
     const link = el('button', null, t('title.creditsLink'), credits); link.id = 'creditsBtn'; link.addEventListener('click', () => openDrawer(creditsDrawer));
@@ -230,7 +235,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   });
 
   return {
-    setProgress, ready, show, refresh: () => { fillPickers(); refreshBest(); }, relabel,
+    setProgress, ready, show, setCrowd: ui.setCrowd, refresh: () => { fillPickers(); refreshBest(); }, relabel,
     openHelp: () => { show(true); openDrawer(help); },
     menuEl: menu, offerEl: offer, setGarage: (on) => { root.classList.toggle('garage', !!on); garageLine(); },
     drawn, stand: () => boot.stand(), get lit() { return ui.lit; },

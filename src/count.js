@@ -17,6 +17,7 @@ function send(m) {
   if (!(navigator.sendBeacon && navigator.sendBeacon(S.url, text))) fetch(S.url, { method: 'POST', body: text, keepalive: true, mode: 'no-cors' }).catch(() => {});
 }
 export const cameFrom = () => S.from;
+export const counted = () => !!S.url;
 // e: 'open' | 'play' | 'end' | 'book'
 export function count(e) { if (S.sent.has(e)) return; S.sent.add(e); send({ e }); }
 

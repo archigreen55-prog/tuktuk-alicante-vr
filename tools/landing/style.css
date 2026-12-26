@@ -67,6 +67,9 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 .cut{position:absolute;top:0;bottom:0;left:var(--x);width:5px;margin-left:-2.5px;background:#fff;box-shadow:0 0 12px rgba(111,220,255,.9)}
 .where{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px);padding:5px 11px 5px 8px;border-radius:9px;background:#fff;color:var(--ink);font-weight:800;font-size:14.5px;line-height:1.25;box-shadow:2px 4px 0 var(--drop);transform:rotate(-1.2deg);pointer-events:none}
 .where svg{flex:none;width:14px;height:17px;color:var(--red)}
+.crowd{position:absolute;left:10px;top:52px;display:flex;flex-direction:column;align-items:flex-start;gap:4px;pointer-events:none}.crowd[hidden],.crowd [hidden]{display:none}
+.crowd span{display:flex;align-items:center;gap:6px;padding:3px 9px;border-radius:12px;background:rgba(3,15,46,.78);font-weight:800;font-size:12px;line-height:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.crowd .now::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn)}
 .side{position:absolute;bottom:-15px;font-size:14.5px;line-height:1.3;transition:opacity .2s;pointer-events:none}.side.real{left:8px;transform:rotate(-3deg)}.side.game{right:8px;transform:rotate(2.4deg)}
 .noreal .side.real,.nogame .side.game{opacity:0}
 .me{position:absolute;left:var(--x);bottom:-30px;width:46%;max-width:300px;margin:0;padding:0;border:0;background:none;transform:translateX(-50%);cursor:grab;touch-action:pan-y}.me:active{cursor:grabbing}
@@ -209,14 +212,14 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
   h1{grid-column:2;grid-row:1;align-self:end;font-size:clamp(20px,2.55vw,32px);padding:0;margin:0 0 6px}
   .say{grid-column:2;grid-row:2;place-items:center start;text-align:left;padding:0;font-size:clamp(19px,2vw,25px);min-height:4.2em;margin-top:14px}
   .yes{grid-column:2;grid-row:3;align-self:start;max-width:420px}
-  .frame{aspect-ratio:1.4;border-width:6px;border-radius:20px}.side{font-size:19px;bottom:-19px}.me{bottom:-42px;width:40%}.where{font-size:17px;left:16px;top:16px}.pull{font-size:32px}
+  .frame{aspect-ratio:1.4;border-width:6px;border-radius:20px}.side{font-size:19px;bottom:-19px}.me{bottom:-42px;width:40%}.where{font-size:17px;left:16px;top:16px}.crowd{left:16px;top:66px}.crowd span{font-size:13.5px}.pull{font-size:32px}
   .ten{gap:8px;margin-top:50px}.ten button{height:64px}
 }
 @media (min-width:760px) and (max-height:480px){
   :root{--top:44px;--logo:26px}
   .hero{padding:4px 0 76px}.hero-in{column-gap:24px;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto 1fr}
   .show{width:calc((100svh - var(--top) - 34px)*1.42);max-width:46vw}.ten{grid-column:2;grid-row:4;gap:4px;margin-top:14px;max-width:470px}.ten button{height:42px}
-  .frame{border-width:4px}.side{font-size:13.5px;bottom:-13px}.me{bottom:-22px;width:42%}.where{font-size:14px;left:9px;top:9px}.pull{font-size:24px}
+  .frame{border-width:4px}.side{font-size:13.5px;bottom:-13px}.me{bottom:-22px;width:42%}.where{font-size:14px;left:9px;top:9px}.crowd{left:9px;top:45px}.pull{font-size:24px}
   h1{font-size:16.5px;margin:0;align-self:start}.say{font-size:16.5px;min-height:2.7em;margin-top:5px}.yes{margin-top:5px;max-width:470px}.yes .btn{min-height:50px;padding:5px 10px 5px 14px}.yes .btn small{font-size:12px;white-space:nowrap;letter-spacing:-.01em}
   .self{max-width:430px}
 }

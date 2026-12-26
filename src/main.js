@@ -61,6 +61,7 @@ import { clock as fmtClock, euro, euroWhole } from './ui/dashboard.js';
 import { IS_PHONE, UI, installRotateGuard, startWatch, TEXTURE_MAX } from './diag/device.js';
 import { t, pick, field, getLang } from './i18n.js';
 import { startCount, count, Pace } from './count.js';
+import { startCrowd } from './crowd.js';
 import { shareUrl } from './config.js';
 import { garage, tuned, offroad, CLASSES, cleanClass, cleanStyle, STYLE, carName, carHash } from './vehicle/style.js';
 import { fleetCar } from './vehicle/fleet.js';
@@ -742,6 +743,7 @@ async function sendAll(ids = raceTracks.flatMap((l) => CLASSES.map((_, c) => `${
 // the server's address: this page's own host when the server serves it, else data/races/index.json "live"; ?live=ws://localhost:8787 for tests
 const liveUrl = (() => { const q = params.get('live'); if (q && /^ws:\/\/(localhost|127\.0\.0\.1|game\.local)(:\d+)?$/.test(q)) return q; return /\.workers\.dev$/.test(location.host) ? `wss://${location.host}` : raceServer; })();
 startCount({ url: liveUrl ? liveUrl.replace(/^ws/, 'http') + '/count' : null, params, phone: IS_PHONE, version: VERSION, test: params.has('live') }); const pace = new Pace();
+startCrowd({ url: liveUrl, show: (c) => title.setCrowd(c) });
 let live = null, liveCfg = null, livePaid = null;   // liveCfg: the raceCfg of the live race on the screen; livePaid: { race, eur } the prize already given
 let liveCode = liveUrl ? cleanCode((/[#&]k=[A-Za-z0-9]+/.exec(location.hash) || [])[0]) : null;   // the page was opened from an invitation
 let liveTown = liveUrl ? +(/[#&]t=([1-9])\b/.exec(location.hash) || [])[1] || 0 : 0;   // the page was opened from an invitation into the common town
