@@ -119,7 +119,7 @@ function createLight() {
 export function createTitleScreen({ root, api, isPhone }) {
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
   const boot = window.__boot, find = (c) => root.querySelector(c), light = createLight();
-  const ui = { state: 'loading', open: true, progress: boot.share, tip: Math.floor(Math.random() * TIPS), onOpen: null, onClose: null, onLang: null, onLit: null, frames: 0, last: 0, readyAt: 0, lit: false, leaving: false, long: null, longAt: 0 };
+  const ui = { state: 'loading', open: true, progress: boot.share, tip: Math.floor(Math.random() * TIPS), onOpen: null, onClose: null, onLang: null, onLit: null, line: null, frames: 0, last: 0, readyAt: 0, lit: false, leaving: false, long: null, longAt: 0 };
   boot.draw = () => setProgress(boot.share);   // files that are still on the way
 
   const tag = find('.ts-tag'), stage = find('.ts-stage'), tip = find('.ts-tip'), fill = find('.ts-fill');   // they stand already (index.html)
@@ -175,18 +175,22 @@ export function createTitleScreen({ root, api, isPhone }) {
     const link = el('button', null, t('title.creditsLink'), credits); link.id = 'creditsBtn'; link.addEventListener('click', () => openDrawer(creditsDrawer));
     for (const b of langBtns) b.classList.toggle('on', b.dataset.lang === getLang());
     fillPickers(); refreshBest(); fillHelp(); if (settings.classList.contains('open')) fillSettings();
-    showTip();
+    if (!find('.ts-again')) showTip();
+    line();
   }
   function showTip() { tip.innerHTML = t(`tip.${(ui.tip % TIPS) + 1}`); }
   addEventListener('tuktuk-lang', () => { relabel(); if (ui.onLang) ui.onLang(); });
   relabel();
+  if (boot.lang) setLang(boot.lang); boot.onLang = setLang;   // the row of languages of the loading screen (index.html)
 
   // The progress of the loading: never backwards. Twice the page stands still, while the city is built and while it is made ready for the screen. For these two stretches the bar
   // and the drawing are sent on their way at once, for as long as the stretch took the last time: they move without the page
   const LONG = [[0.36, 0.84, 'title.buildMs', 6000], [0.86, 0.98, 'title.lightMs', 2500]];   // from, to, where the time is kept, ms the first time
   const go = (to, ms = 0) => { fill.style.transition = ms ? `transform ${ms}ms cubic-bezier(.3, .1, .6, 1)` : ''; fill.style.transform = `scaleX(${to})`; if (poster) poster.grow(to, ms); };
-  function setProgress(frac, text) {
-    if (ui.state !== 'loading') return; ui.progress = Math.max(ui.progress, boot.share, Math.min(1, frac || 0)); if (text != null) stage.textContent = text;
+  // key, vars: the line about what is being done, kept so that a language picked on the way writes it anew
+  function line() { if (ui.line && !find('.ts-again')) stage.textContent = t(...ui.line); }
+  function setProgress(frac, key, vars) {
+    if (ui.state !== 'loading') return; ui.progress = Math.max(ui.progress, boot.share, Math.min(1, frac || 0)); if (key) { ui.line = [key, vars]; line(); }
     const L = LONG.find((q) => ui.progress >= q[0] && ui.progress < q[1]), now = performance.now(); if (L && L === ui.long) return;
     if (ui.long) saveSetting(ui.long[2], Math.round(now - ui.longAt)); ui.long = L; ui.longAt = now;
     if (L) go(L[1], Math.max(800, Math.min(20000, loadSetting(L[2], L[3])))); else go(ui.progress);
@@ -194,7 +198,7 @@ export function createTitleScreen({ root, api, isPhone }) {
   const tipInterval = setInterval(() => { if (ui.state !== 'loading') return; ui.tip++; showTip(); }, 4500);
   function ready() {
     if (ui.state !== 'loading') return;
-    setProgress(1, t('st.ready')); boot.draw = null; ui.state = 'ready'; ui.readyAt = performance.now();
+    setProgress(1, 'st.ready'); boot.draw = null; ui.state = 'ready'; ui.readyAt = performance.now();
     dispatchEvent(new Event('tuktuk-ready'));   // index.html: the service worker may keep the files now
     if (!ui.open) stand();   // a ride began before the menu was there (?autostart, ?bench)
   }
