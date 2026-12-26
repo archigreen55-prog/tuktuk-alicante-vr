@@ -7,6 +7,18 @@ const game = query.get('game'), from = game === null ? 'page' : game === '1' ? '
 let lang = root.lang;
 const t = (key, v = {}) => String((D.text[lang] || D.text.en)[key] ?? key).replace(/\{(\w)\}/g, (_, k) => v[k] ?? '');
 
+// ---- who plays now and how many rides there have been, on the first picture (server/count.js, /now): asked when the page comes and once a minute while it is seen
+let crowd = { now: 0, played: 0 };
+function paintCrowd() {
+  const box = $('#crowd'); if (!box) return; let any = false;
+  for (const [e, key, n] of [[$('.now', box), 'crowd.now', crowd.now], [$('.all', box), 'crowd.played', crowd.played]]) { e.hidden = !(n > 0); any ||= n > 0; e.textContent = t(key, { n: String(n).replace(/\B(?=(\d{3})+$)/g, '\u202f') }); }
+  box.hidden = !any;
+}
+if (D.count) {
+  const ask = () => { if (!document.hidden) fetch(D.count.replace(/count$/, 'now')).then((r) => r.json()).then((o) => { if (Number.isFinite(o.now) && Number.isFinite(o.played)) { crowd = o; paintCrowd(); } }).catch(() => {}); };
+  ask(); setInterval(ask, 60e3); document.addEventListener('visibilitychange', ask);
+}
+
 // ---- the language: every text of the page has its key
 const PLAY = D.play || (atHome ? '/play' : '../');
 const playHref = (extra) => { const q = new URLSearchParams(extra); q.set('lang', lang); if (atHome && from) q.set('from', from); return `${PLAY}?${q}`; };
@@ -18,7 +30,7 @@ function speak(l, byHand = false) {
   for (const e of $$('[data-l]')) e.setAttribute('aria-label', D.places[e.dataset.l][l]);
   for (const e of $$('[data-play]')) e.href = playHref(e.dataset.play);
   for (const e of $$('[data-about]')) e.href = D.about[e.dataset.about][l];
-  document.title = t('doc.title'); $('.lang span').textContent = D.langs[l]; $('.lang select').value = l; titles(front, here); say(line.dataset.t);
+  document.title = t('doc.title'); $('.lang span').textContent = D.langs[l]; $('.lang select').value = l; titles(front, here); say(line.dataset.t); paintCrowd();
   if (byHand && atHome) history.replaceState(null, '', `/${l}${location.search}${location.hash}`);
   ticket();
 }
