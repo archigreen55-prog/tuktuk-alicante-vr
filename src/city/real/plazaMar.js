@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { rand } from '../geo.js';
 import { Kit, col } from './kit.js';
 import { car } from './props.js';
+import { drapePolygon } from '../buildCity.js';
 import { CAR_PARK, EDGE, LEVEL, AXIS, toWorld, toLocal } from './plazaMarShape.js';
 
 const LOW = 10.4, MID = 15.8, HIGH = 22.6, DECK2 = 9.4, FOOT = 24, W = 1024;   // metres above the car park: first and second cornice, the cinemas, the upper car park; how far the walls go down
@@ -27,6 +28,12 @@ function sheet() {
   g.fillStyle = '#33343a'; g.fillRect(0, 860, 420, 150); g.fillStyle = '#8c8d92'; for (let i = 0; i < 7; i++) g.fillRect(12 + i * 60, 870 + (i % 3) * 16, 34, 110 - (i % 3) * 16); text('MODA', 210, 935, 92, '#fff', 'center');
   g.fillStyle = '#6a4a86'; g.fillRect(440, 910, 60, 40); g.fillStyle = '#e2c04a'; g.fillRect(440, 950, 60, 70);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// the ground mesh is simplified and may stand above the car park where its rim comes down: none is drawn under it
+export function cutPlazaMar(g) {
+  g.beginPath(); CAR_PARK.forEach(([x, z], i) => (i ? g.lineTo(x, z) : g.moveTo(x, z))); g.closePath();
+  g.fillStyle = '#fff'; g.fill(); g.strokeStyle = '#000'; g.lineWidth = 0.5; g.stroke();
 }
 
 export function buildPlazaMar({ H, mats, low, T }) {
@@ -89,9 +96,13 @@ export function buildPlazaMar({ H, mats, low, T }) {
   sign('cinema', [27.6, 7], [17.6, 7], 12.4, 15.1, NW, 0.9); sign('name', [9.2, 27], [9.2, 60], MID + 0.5, MID + 5.2, SW, 0); for (let v = 28; v < 60; v += 4) steel(9.8, v, MID - 0.6, MID + 4.4); sign('shop', [16.6, 113], [16.6, 129.5], LOW + 0.4, LOW + 4.9, SW, 0); for (let v = 115; v < 130; v += 4) steel(17.2, v, LOW - 0.6, LOW + 3.4);
 
   // ---- both car parks: tar, white lines between the bays, cars
-  const cars = [], paint = ['#d8dadc', '#f1f1ee', '#8d9196', '#3b3f45', '#b3252b', '#2b4a7c', '#c9c4b8', '#1f2226'], ring = CAR_PARK.map(([x, z]) => [x, z]); k.polygon('asphalt', ring, Y + 0.035, ONE);
-  const bays = (y, u0, u1, v, s, seed) => { for (let u = u0, i = 0; u <= u1 + 0.01; u += 2.5, i++) { flat('vertex', u - 0.06, u + 0.06, Math.min(v, v + s * 4.8), Math.max(v, v + s * 4.8), y, LINE); if (u + 2 < u1 && rand(seed + i * 1.7) < 0.5) cars.push([u + 1.25, v + s * 2.4, y, 0, paint[Math.floor(rand(seed + i) * 8)]]); } };
-  const rows = (y, v0, v1, u, s, seed) => { for (let v = v0, i = 0; v <= v1 + 0.01; v += 2.5, i++) { flat('vertex', Math.min(u, u + s * 4.8), Math.max(u, u + s * 4.8), v - 0.06, v + 0.06, y, LINE); if (v + 2 < v1 && rand(seed + i * 1.7) < 0.55) cars.push([u + s * 2.4, v + 1.25, y, Math.PI / 2, paint[Math.floor(rand(seed + i) * 8)]]); } };
+  const cars = [], paint = ['#d8dadc', '#f1f1ee', '#8d9196', '#3b3f45', '#b3252b', '#2b4a7c', '#c9c4b8', '#1f2226'], ring = CAR_PARK.map(([x, z]) => [x, z]);
+  // its rim comes down to the ways that lead up to it: on a flat plate at the level of the doors the tuk-tuk drove under the tar
+  { const n = [0, 1, 0], tar = { tri: (u, v, w) => k.quad('asphalt', [u, v, w, w], [n, n, n, n], [u, v, w, w].flatMap((q) => [q[0] / 3, q[2] / 3]), ONE) }; for (const lift of [0.05, -0.3]) drapePolygon(tar, ring, H, lift, ONE); }   // the second one lies under the first: a hairline crack shows tar, not the void
+  // on the lower car park the lines and the parked cars lie on the ground like its tar; the upper one is a deck
+  const lie = (u, v, y) => (y > 1 ? y : H(...toWorld(u, v)) - Y + y), line = (u0, u1, v0, v1, y) => { const n = [0, 1, 0]; k.quad('vertex', [[u0, v0], [u1, v0], [u1, v1], [u0, v1]].map(([u, v]) => P(u, v, lie(u, v, y))), [n, n, n, n], [0, 0, 1, 0, 1, 1, 0, 1], LINE); };
+  const bays = (y, u0, u1, v, s, seed) => { for (let u = u0, i = 0; u <= u1 + 0.01; u += 2.5, i++) { line(u - 0.06, u + 0.06, Math.min(v, v + s * 4.8), Math.max(v, v + s * 4.8), y); if (u + 2 < u1 && rand(seed + i * 1.7) < 0.5) cars.push([u + 1.25, v + s * 2.4, lie(u + 1.25, v + s * 2.4, y), 0, paint[Math.floor(rand(seed + i) * 8)]]); } };
+  const rows = (y, v0, v1, u, s, seed) => { for (let v = v0, i = 0; v <= v1 + 0.01; v += 2.5, i++) { line(Math.min(u, u + s * 4.8), Math.max(u, u + s * 4.8), v - 0.06, v + 0.06, y); if (v + 2 < v1 && rand(seed + i * 1.7) < 0.55) cars.push([u + s * 2.4, v + 1.25, lie(u + s * 2.4, v + 1.25, y), Math.PI / 2, paint[Math.floor(rand(seed + i) * 8)]]); } };
   // upper: the aisles of the map run across it every 16 metres
   for (let u = 62; u < 200; u += 16.5) { rows(DECK2 + 0.03, 66, 120, u, -1, u); rows(DECK2 + 0.03, 66, 120, u, 1, u + 7); }
   // lower: between the aisles in front of the south-west side; the rows are given by the lines of the map
