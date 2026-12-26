@@ -32,6 +32,9 @@ export class Count extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env); this.sql = ctx.storage.sql; this.minute = 0; this.used = 0;
     this.sql.exec('CREATE TABLE IF NOT EXISTS visit (day TEXT, e TEXT, src TEXT, n INTEGER, PRIMARY KEY (day, e, src)); CREATE TABLE IF NOT EXISTS pace (day TEXT, v TEXT, d TEXT, a INTEGER, m INTEGER, n INTEGER, PRIMARY KEY (day, v, d, a, m));');
+    // the rides of all time in one row: everybody asks for them, and summing the days every time would use up the free reads of the database as it grows
+    this.sql.exec('CREATE TABLE IF NOT EXISTS total (e TEXT PRIMARY KEY, n INTEGER)');
+    if (!this.sql.exec("SELECT n FROM total WHERE e = 'play'").toArray().length) this.sql.exec("INSERT INTO total SELECT 'play', COALESCE(SUM(n), 0) FROM visit WHERE e = 'play'");   // once: the days counted before this row was
     ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('p', 'p'));
   }
   // who holds a connection and has been heard of lately; a phone that lost the network does not say goodbye
@@ -43,7 +46,7 @@ export class Count extends DurableObject {
       try { ws.close(4000, 'silent'); } catch { /* gone */ } return false;
     });
   }
-  played() { return this.sql.exec("SELECT COALESCE(SUM(n), 0) AS n FROM visit WHERE e = 'play'").one().n; }
+  played() { return this.sql.exec("SELECT n FROM total WHERE e = 'play'").one().n; }
   open(n = this.players().length) { const all = this.played(); return { now: n >= FEW ? n : 0, played: all >= MANY ? all : 0 }; }   // the owner sees both from the first one, in stats.html
   tell() {
     const list = this.players(), text = JSON.stringify(this.open(list.length));
@@ -61,6 +64,7 @@ export class Count extends DurableObject {
     const now = Math.floor(Date.now() / 60000); if (now !== this.minute) { this.minute = now; this.used = 0; } if (++this.used > LIMIT) return false;
     if (q.e === 'pace') this.sql.exec('INSERT INTO pace VALUES (?, ?, ?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1', today(), q.v, q.d, q.a, q.m);
     else this.sql.exec('INSERT INTO visit VALUES (?, ?, ?, 1) ON CONFLICT DO UPDATE SET n = n + 1', today(), q.e, q.from);
+    if (q.e === 'play') this.sql.exec("UPDATE total SET n = n + 1 WHERE e = 'play'");
     return true;
   }
   sums() { return { today: today(), here: this.players().length, visit: this.sql.exec('SELECT day, e, src, n FROM visit ORDER BY day').toArray(), pace: this.sql.exec('SELECT day, v, d, a, m, n FROM pace ORDER BY day').toArray() }; }
