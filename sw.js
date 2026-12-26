@@ -6,7 +6,7 @@
 //   the other files      from memory at once, and a fresh copy for the next time
 // Not touched: version.json (the version guard in index.html), sound that is streamed, the live server, the counter, other pages and sites.
 // It also lets Chrome on Android offer "Install app". To switch it off for everybody: publish an sw.js that deletes the caches and passes everything on.
-const CACHE = 'crazy-tuk-1', HOME = new URL(self.registration.scope), OTHER = /^(version\.json|sw\.js|(live|town|board|count|stats|q|find|landing|docs)(\/|\.html|$)|assets\/audio\/music\/)/;
+const CACHE = 'crazy-tuk-1', HOME = new URL(self.registration.scope), OTHER = /^(version\.json|sw\.js|(live|town|board|count|now|here|stats|q|find|landing|docs)(\/|\.html|$)|assets\/audio\/music\/)/;
 const pathOf = (u) => u.pathname.slice(HOME.pathname.length), ours = (u) => u.origin === HOME.origin && u.pathname.startsWith(HOME.pathname) && !OTHER.test(pathOf(u));
 const SIDE = `${HOME.href}sideways.html`, PLAY = `${HOME.href}play`, PAGES = { '': HOME.href, 'index.html': HOME.href, play: PLAY, sideways: SIDE, 'sideways.html': SIDE };
 const keyOf = (u) => (u.searchParams.has('t') ? u.origin + u.pathname : u.href), pageOf = (u) => (Object.hasOwn(PAGES, pathOf(u)) ? PAGES[pathOf(u)] : null), isPage = (u) => pageOf(u) !== null;

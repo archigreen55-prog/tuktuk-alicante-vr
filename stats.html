@@ -31,6 +31,10 @@
   .hero b { font-size: 60px; line-height: 1; font-weight: 700; letter-spacing: -.03em; }
   .hero span { font-size: 16px; line-height: 1.3; }
   .hero small { display: block; color: var(--soft); font-size: 14px; }
+  /* the answers first: who plays now, who came, who opened the game, who rode */
+  .tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0; background: none; box-shadow: none; } @media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+  .tiles div { background: var(--card); border-radius: 16px; box-shadow: 0 0 0 1px var(--ring); padding: 12px 14px; } .tiles b { display: block; font-size: 34px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .tiles span { display: block; color: var(--soft); font-size: 14px; line-height: 1.3; }
+  .tiles .live b::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: 4px; border-radius: 50%; background: #2fbf5b; }
   /* the way of a guest: a line with its stops, the last one is the real tour */
   .way { list-style: none; margin: 0; padding: 0; }
   .way li { position: relative; display: grid; grid-template-columns: 18px 1fr auto; column-gap: 12px; padding-bottom: 16px; }
@@ -111,6 +115,10 @@ function draw() {
   const app = $('app'), since = days ? shift(data.today, 1 - days) : '', V = data.visit.filter((r) => r.day >= since), is = (r, e) => (e === 'came' ? r.e === 'scan' || r.e === 'page' || (r.e === 'open' && !r.src) : r.e === e), sum = (e, src) => total(V.filter((r) => is(r, e) && (src === undefined || r.src === src))), n = Object.fromEntries(WAY.map(([e]) => [e, sum(e)])); app.replaceChildren();
   for (const b of $('chips').children) b.setAttribute('aria-pressed', String(+b.dataset.d === days));
 
+  // the answers first: who plays at this very moment, and the visits of the chosen time
+  const tile = (v, name, cls) => el('div', null, cls, el('b', num(v)), el('span', name));
+  app.append(el('section', null, 'tiles', tile(data.here || 0, 'Грають зараз', 'live'), tile(n.came, 'Заходили на сайт'), tile(n.open, 'Відкрили гру'), tile(n.play, 'Сідали за кермо')));
+
   // the way of a guest
   const way = el('ol', null, 'way'), most = Math.max(1, ...Object.values(n));
   for (const [e, name, of] of WAY) { const li = el('li', null, '', el('i'), el('em', name), el('b', num(n[e])), bar(n[e] / most)); if (n[of]) li.append(el('small', `${pct(n[e], n[of])} від ${of === 'came' ? 'усіх, хто прийшов' : 'попередньої зупинки'}`)); way.append(li); }
@@ -160,6 +168,7 @@ async function load() {
 }
 for (const [d, name] of PERIODS) { const b = el('button', name); b.type = 'button'; b.dataset.d = d; b.onclick = () => { days = d; if (data) draw(); }; $('chips').append(b); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && data) load(); });
+setInterval(() => { if (!document.hidden && data && !document.querySelector('.cols .on')) load(); }, 60e3);   // who plays now changes; not under a finger on a column
 load();
 </script>
 </body>

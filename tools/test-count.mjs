@@ -30,6 +30,7 @@ if (base.startsWith('https')) {
   for (const [id, to] of Object.entries(CARDS)) { const r = await scan(id, { 'sec-fetch-mode': 'no-cors' }); check(r.status === 302 && r.to === to && r.keep === 'no-store', `the card ${id} leads to the game`, r.to || r.status); }   // asked as a script, so it is no scan
   check(await send({ e: 'open' }, { origin: 'https://evil.example' }) === 403, 'another site is refused');
   check((await fetch(`${base}/count`)).status === 403, 'the sums are not shown without the key');
+  const open = await fetch(`${base}/now`, { cache: 'no-store' }).then((r) => r.json()).catch(() => ({})); check(Number.isFinite(open.now) && Number.isFinite(open.played), 'the two numbers for everybody are there', JSON.stringify(open));
   console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);
 }
 { const r = await scan('port-de'); check(r.status === 302 && r.to === CARDS['port-de'] && r.keep === 'no-store', 'a card leads to the game in its language', r.to); }
@@ -45,12 +46,24 @@ check(await send({ e: 'open' }, { origin: 'https://evil.example' }) === 403, 'an
 check((await fetch(`${base}/count`)).status === 403 && (await fetch(`${base}/count`, { headers: { 'x-key': 'wrong' } })).status === 403, 'the sums are not shown without the key');
 check((await fetch(`${base}/count`, { method: 'DELETE' })).status === 405, 'nothing can be deleted from outside');
 await wait(); const after = await sums();
+// who plays now (src/crowd.js, server/count.js): connections are counted, few of them are not told, and only rides begun make up the number for everybody
+{
+  const now = async () => (await fetch(`${base}/now`, { cache: 'no-store' })).json(), had = await now();
+  check(Object.keys(had).join() === 'now,played' && had.played >= 1 && had.now === 0, 'everybody sees two numbers and nobody is playing', JSON.stringify(had));
+  await send({ e: 'play' }); check((await now()).played === had.played + 1, 'a ride begun adds one');
+  const heard = [], join = () => new Promise((yes, no) => { const w = new WebSocket(`${base.replace(/^http/, 'ws')}/here`, { headers: { origin: 'http://localhost' } }); w.onopen = () => yes(w); w.onerror = no; w.onmessage = (e) => heard.push(e.data); });   // as a browser does, the connection names where it comes from
+  const two = [await join(), await join()]; await wait(); check((await now()).now === 0, 'two players are not told to everybody');
+  const third = await join(); await wait(); check((await now()).now === 3 && JSON.parse(heard.filter((t) => t !== 'p').pop()).now === 3, 'three are, and they are told at once');
+  if (KEY) check((await sums()).here === 3, 'the owner sees the exact number');
+  third.send('p'); await wait(); check(heard.includes('p'), 'the sign of life is answered');
+  for (const w of [...two, third]) w.close(); await wait(); await wait(); check((await now()).now === 0, 'a player who leaves is not counted any more');
+}
 if (KEY) {
   check(!!after, 'the key opens the sums');
   const grew = (e, src) => of(after, e, src) - of(before, e, src);
   check(grew('scan', 'port-de') === 1 && grew('scan', 'other') === 1 && grew('scan', 'tuk-es') === 0, 'one scan is one scan, a preview in a messenger and a script are none', [grew('scan', 'port-de'), grew('scan', 'other'), grew('scan', 'tuk-es')].join(' '));
   check(grew('open', 'port-de') === 1 && grew('play', 'port-de') === 1 && grew('end', '') === 1 && grew('book', 'other') === 1 && grew('page', 'page') === 1 && grew('page', 'google') === 1 && grew('ask', 'tuk-de') === 1, 'the steps are counted by card');
   check(after.pace.some((r) => r.day === after.today && r.d === 'phone' && r.v === '0.68.0' && r.a === 45 && r.m === 30), 'frames a second are rounded to five');
-  check(Object.keys(after).join() === 'today,visit,pace' && Object.keys(after.visit[0]).join() === 'day,e,src,n' && Object.keys(after.pace[0]).join() === 'day,v,d,a,m,n', 'nothing but sums is kept');
+  check(Object.keys(after).join() === 'today,here,visit,pace' && Object.keys(after.visit[0]).join() === 'day,e,src,n' && Object.keys(after.pace[0]).join() === 'day,v,d,a,m,n', 'nothing but sums is kept');
 } else console.log('--   COUNT_KEY is not given: the sums are not checked');
 console.log(bad ? `${bad} FAILED` : 'ALL OK'); process.exit(bad ? 1 : 0);
