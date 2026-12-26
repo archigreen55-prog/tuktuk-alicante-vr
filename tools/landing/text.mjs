@@ -71,7 +71,7 @@ export const TEXT = {
     'q.3': 'На якому телефоні вона піде?', 'a.3': 'Гру зроблено для Android і для комп’ютера. На iPhone ми її ще не перевіряли. Телефон тримай боком, бо сторчма я не влізу.',
     'q.4': 'Скільки коштує справжній тур?', 'a.4': 'Залежить від того, скільки хвилин і яка компанія. Ціну бачиш на квитку ще до того, як писати.', 'a.4.noprice': 'Залежить від того, скільки хвилин і яка компанія. Ціну каже компанія у WhatsApp.', 'a.5.many': 'Та компанія, яку ти вибереш на квитку: вона продає тур, бере гроші, дає чек і везе. Ми лише посередник: показуємо тур і передаємо твоє повідомлення.',
     'q.5': 'Хто везе?',
-    'f.wake': 'Розбуди мене й поїхали', 'f.map': 'Карта: © OpenStreetMap contributors. Рельєф: © IGN (CNIG).', 'f.photos': 'Автори фотографій', 'f.cut': 'Фотографії обрізано й зменшено.', 'f.count': 'Без cookies. Рахуємо лише, скільки людей зайшло за день.',
+    'crowd.now': 'Зараз грають: {n}', 'crowd.played': 'Поїздок у грі: {n}', 'f.wake': 'Розбуди мене й поїхали', 'f.map': 'Карта: © OpenStreetMap contributors. Рельєф: © IGN (CNIG).', 'f.photos': 'Автори фотографій', 'f.cut': 'Фотографії обрізано й зменшено.', 'f.count': 'Без cookies і без імен. Рахуємо лише, скільки людей заходить і грає.',
   },
   es: {
     'doc.title': 'Alicantuk: Alicante en tuk-tuk, en el juego y de verdad', 'doc.title.solo': 'Alicantuk: el juego para recorrer Alicante en tuk-tuk',
@@ -117,7 +117,7 @@ export const TEXT = {
     'q.3': '¿En qué móvil funciona?', 'a.3': 'Está hecho para Android y para ordenador. En iPhone todavía no lo hemos probado. Pon el móvil en horizontal, que de pie no quepo.',
     'q.4': '¿Cuánto cuesta el tour de verdad?', 'a.4': 'Depende de cuánto dure y de la empresa. Ves el precio en el billete antes de escribir.', 'a.4.noprice': 'Depende de cuánto dure y de la empresa. El precio te lo dice la empresa por WhatsApp.', 'a.5.many': 'La empresa que elijas en el billete: ella vende el tour, cobra, da el recibo y te lleva. Somos intermediarios: mostramos el tour y enviamos tu mensaje.',
     'q.5': '¿Quién conduce?',
-    'f.wake': 'Despiértame y vámonos', 'f.map': 'Mapa: © OpenStreetMap contributors. Relieve: © IGN (CNIG).', 'f.photos': 'Autores de las fotografías', 'f.cut': 'Las fotografías están recortadas y reducidas.', 'f.count': 'Sin cookies. Solo contamos cuántas personas entran al día.',
+    'crowd.now': 'Jugando ahora: {n}', 'crowd.played': 'Paseos en el juego: {n}', 'f.wake': 'Despiértame y vámonos', 'f.map': 'Mapa: © OpenStreetMap contributors. Relieve: © IGN (CNIG).', 'f.photos': 'Autores de las fotografías', 'f.cut': 'Las fotografías están recortadas y reducidas.', 'f.count': 'Sin cookies y sin nombres. Solo contamos cuántas personas entran y juegan.',
   },
   en: {
     'doc.title': 'Alicantuk: Alicante by tuk-tuk, in the game and for real', 'doc.title.solo': 'Alicantuk: the game where you drive a tuk-tuk through Alicante',
@@ -163,7 +163,7 @@ export const TEXT = {
     'q.3': 'Which phones does it run on?', 'a.3': 'It is made for Android and for computers. We have not tested it on an iPhone yet. Hold the phone sideways, I don’t fit upright.',
     'q.4': 'What does the real tour cost?', 'a.4': 'It depends on how long and which company. You see the price on the ticket before you write.', 'a.4.noprice': 'It depends on how long and which company. The company tells you the price on WhatsApp.', 'a.5.many': 'The company you choose on the ticket: it sells the tour, takes the money, gives the receipt and drives you. We only show the tour and pass on your message.',
     'q.5': 'Who drives?',
-    'f.wake': 'Wake me up and let’s go', 'f.map': 'Map: © OpenStreetMap contributors. Terrain: © IGN (CNIG).', 'f.photos': 'Photo credits', 'f.cut': 'The photographs are cropped and made smaller.', 'f.count': 'No cookies. We only count how many people visit in a day.',
+    'crowd.now': 'Playing now: {n}', 'crowd.played': 'Rides in the game: {n}', 'f.wake': 'Wake me up and let’s go', 'f.map': 'Map: © OpenStreetMap contributors. Terrain: © IGN (CNIG).', 'f.photos': 'Photo credits', 'f.cut': 'The photographs are cropped and made smaller.', 'f.count': 'No cookies and no names. We only count how many people visit and play.',
   },
   de: {
     'doc.title': 'Alicantuk: Alicante im Tuk-Tuk, im Spiel und in echt', 'doc.title.solo': 'Alicantuk: das Spiel, in dem du mit dem Tuk-Tuk durch Alicante fährst',
@@ -209,6 +209,6 @@ export const TEXT = {
     'q.3': 'Auf welchem Handy läuft es?', 'a.3': 'Es ist für Android und für den Computer gemacht. Auf dem iPhone haben wir es noch nicht getestet. Halte das Handy quer, hochkant passe ich nicht drauf.',
     'q.4': 'Was kostet die echte Tour?', 'a.4': 'Das hängt von der Dauer und der Firma ab. Den Preis siehst du auf dem Ticket, bevor du schreibst.', 'a.4.noprice': 'Das hängt von der Dauer und der Firma ab. Den Preis nennt dir die Firma per WhatsApp.', 'a.5.many': 'Die Firma, die du auf dem Ticket wählst: Sie verkauft die Tour, kassiert, stellt die Quittung aus und fährt dich. Wir zeigen die Tour nur und leiten deine Nachricht weiter.',
     'q.5': 'Wer fährt?',
-    'f.wake': 'Weck mich, und los geht’s', 'f.map': 'Karte: © OpenStreetMap contributors. Gelände: © IGN (CNIG).', 'f.photos': 'Bildnachweise', 'f.cut': 'Die Fotografien sind beschnitten und verkleinert.', 'f.count': 'Ohne Cookies. Wir zählen nur, wie viele Menschen am Tag vorbeischauen.',
+    'crowd.now': 'Spielen gerade: {n}', 'crowd.played': 'Fahrten im Spiel: {n}', 'f.wake': 'Weck mich, und los geht’s', 'f.map': 'Karte: © OpenStreetMap contributors. Gelände: © IGN (CNIG).', 'f.photos': 'Bildnachweise', 'f.cut': 'Die Fotografien sind beschnitten und verkleinert.', 'f.count': 'Ohne Cookies und ohne Namen. Wir zählen nur, wie viele vorbeischauen und spielen.',
   },
 };

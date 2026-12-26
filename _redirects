@@ -3,6 +3,7 @@
 / /landing/ 200
 # A driver's own link: the game on his vehicle, and the counter knows where the guest came from (server/links.js). One line for each driver of src/vehicle/fleet.js
 /alicante-tours-nl /play?from=drv-alicante-tours-nl#tuk=alicante-tours-nl 302
+/vamos-city-tour /play?from=drv-vamos-city-tour#tuk=vamos-city-tour 302
 /play / 200
 /play/ /play 301
 /es /landing/es 200

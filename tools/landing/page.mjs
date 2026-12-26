@@ -98,6 +98,7 @@ ${PAINT}
         <div class="pair"><img class="g" sizes="${wide}" width="1040" height="743" alt=""><img class="r" sizes="${wide}" width="1040" height="743" alt=""></div>
         <i class="cut"></i>
       </div>
+      <p class="crowd" id="crowd" hidden><span class="now" hidden></span><span class="all" hidden></span></p>
       <p class="where">${PIN}<span id="where" data-n="${one}">${esc(names[one])}</span></p>
       ${label('real', 'span', 'side real')}${label('game', 'span', 'side game')}
       <button type="button" class="me" id="me" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" ${A('me', 'aria-label')}>${tuk.svg({ b: 1.2, t: -.1, y: .1 })}</button>
