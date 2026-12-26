@@ -75,14 +75,13 @@ export class TukStyle {
     if (glow.length) mesh(mergeGeometries(glow), new THREE.MeshBasicMaterial({ vertexColors: true }), 'glow');
     if (M) name = name || fleetCar(this.car)?.plate || 'ALICANTE';   // it has a place for a plate: the player's name, else the driver's word, never a real number
     if (name) {   // the plate at the back: the chase camera always sees it
-      const lines = name.split('\n'), two = lines.length > 1, H = two ? 144 : 64;   // a driver's word in two lines makes a taller plate
-      const cv = document.createElement('canvas'); cv.width = 256; cv.height = H; const g = cv.getContext('2d');
-      const limo = this.car === 'limo'; g.fillStyle = limo ? '#1747a6' : '#fff'; g.fillRect(0, 0, 256, H); g.fillStyle = '#1747a6'; g.fillRect(0, 0, 26, H); g.strokeStyle = '#15181c'; g.lineWidth = 5; g.strokeRect(2, 2, 252, H - 4);
-      g.fillStyle = limo ? '#fff' : '#15181c'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      lines.forEach((line, i) => { let px = two ? 60 : 44; do g.font = `800 ${px}px system-ui, sans-serif`; while (g.measureText(line).width > 210 && (px -= 2) > 14); g.fillText(line, 141, two ? 42 + i * 62 : 35); });
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
+      const limo = this.car === 'limo'; g.fillStyle = limo ? '#1747a6' : '#fff'; g.fillRect(0, 0, 256, 64); g.fillStyle = '#1747a6'; g.fillRect(0, 0, 26, 64); g.strokeStyle = '#15181c'; g.lineWidth = 5; g.strokeRect(2, 2, 252, 60);
+      let px = 44; do g.font = `800 ${px}px system-ui, sans-serif`; while (g.measureText(name).width > 210 && (px -= 2) > 14);
+      g.fillStyle = limo ? '#fff' : '#15181c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 141, 35);
       const map = new THREE.CanvasTexture(cv); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
       const m = mesh(new THREE.PlaneGeometry(0.72, 0.18), new THREE.MeshBasicMaterial({ map }), 'plate'); m.userData.own = true; m.position.set(0, 0.96, rear + 0.034); if (limo) { m.position.set(-0.12, 0.405, rear + 0.068); m.scale.setScalar(0.72); }   // the blue plate of a taxi, low on the bumper
-      if (M) { m.position.set(0, M.plate.y, rear + M.plate.z); m.scale.set(M.plate.w / 0.72, (two ? M.plate.w * H / 256 : M.plate.h) / 0.18, 1); }   // under its own lamp
+      if (M) { m.position.set(0, M.plate.y, rear + M.plate.z); m.scale.set(M.plate.w / 0.72, M.plate.h / 0.18, 1); }   // under its own lamp
     }
   }
 }
