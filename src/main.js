@@ -821,12 +821,20 @@ function endMission() {
 }
 // ---------- people on the street who want a tour (0.39.0): src/game/fares.js; in the free ride and in the common town ----------
 let fares = null, fareHud = false, fareCard = null;
-const offerUi = createOfferUi({ isPhone: IS_PHONE, onAnswer: (ok) => { buzz(20); if (fares && fares.answer(ok)) return; if (mission && mission.free) mission.answer(ok); }, onHaggle: () => { buzz(12); if (fares) { fares.haggle(); fareSaid = ''; } }, onTurn: (d) => { buzz(6); if (fares) fares.turn(d); }, onName: () => { buzz(20); if (fares) fares.name(); } });
+const offerUi = createOfferUi({ isPhone: IS_PHONE, onAnswer: (ok) => { buzz(20); if (!ok) faresOffHint(); if (fares && fares.answer(ok)) return; if (mission && mission.free) mission.answer(ok); }, onSwitch: () => { buzz(15); setFaresOn(!faresOn); }, onHaggle: () => { buzz(12); if (fares) { fares.haggle(); fareSaid = ''; } }, onTurn: (d) => { buzz(6); if (fares) fares.turn(d); }, onName: () => { buzz(20); if (fares) fares.name(); } });
 let fareSaid = '';   // what the people answered to his price
+// the tours switched off (0.99.0): he only wants to drive about, so nobody waits at the kerb and nobody asks; a tour already begun goes on. Kept on the device
+let faresOn = loadSetting('fares.on', true) !== false, faresAgain = false;
+function setFaresOn(on) {
+  faresOn = !!on; saveSetting('fares.on', faresOn); faresAgain = faresOn; if (!faresOn) { endFares(); saveSetting('fares.told', 9); }
+  if (!title.isOpen) flash(t(faresOn ? 'fare.switchOn' : 'fare.switchOff'), 4);
+}
+// he says no to somebody: the first few times the line tells him that there is a switch
+function faresOffHint() { const n = loadSetting('fares.told', 0) || 0; if (n >= 3) return; saveSetting('fares.told', n + 1); flash(t('fare.switchHint'), 4.5); }
 function offerFrame() {
   const o = fares && !paused && (fares.offer || (fares.yes != null && fares.groups.get(fares.yes))); 
   if (!o) {   // in the common town the people of the ship ask too: nobody gets in by himself
-    const a = mission && mission.free && !mission.over && !paused && mission.offer; offerUi.set(a ? { title: t('fare.ship'), text: t('fare.shipTo', { v: mission.g.title(mission.state.jobs[a.i].to) }) } : null); return;
+    const a = faresOn && mission && mission.free && !mission.over && !paused && mission.offer; offerUi.set(a ? { title: t('fare.ship'), text: t('fare.shipTo', { v: mission.g.title(mission.state.jobs[a.i].to) }) } : null); return;
   }
   if (!mission) flashT = 0;   // the hint gives way to the card
   const yes = fares.yes != null, K = FARE.kinds[o.kind], h = o.h, v = euroWhole(h.offer), talk = fares.talk != null;
@@ -847,14 +855,15 @@ if (touch) touch.hooks.tap = tapCity;
 function endFares() { offerUi.set(null); if (!fares) return; fares.end(); fares = null; if (fareHud) { fareHud = false; if (!mission) { arcadeHud.show(false); if (arcadeFx) arcadeFx.enable(false); } } }
 const indoorsAt = (x, z) => city.buildings.some(({ p }) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; });   // inside the outline of a building
 function fareFrame(dt) {
-  const on = gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen && (!mission || (mission.free && !mission.over)); if (!on) { endFares(); return; }
+  const on = gameMode === 'free' && !run && !tour && !inVR && !benchOn && !title.isOpen && (!mission || (mission.free && !mission.over)); offerUi.toggle(on && !(fares && fares.busy), faresOn); if (!on) { endFares(); return; }
+  if (!faresOn) { offerFrame(); return; }   // nobody at the kerb; in the common town the card of the ship's people stays away too
   if (!fares) {
     if (!arcadeFx) { arcadeFx = new ArcadeFx(scene); arcadeFx.precompile(renderer, scene, camera); }
     fares = new Fares({ places: city.tour.places, phys, tourists, group: () => new Tourists(scene, tuk.group, SEATS, groundY), sign: fareSign, fits: (x, z) => world.penetration(x, z, 0.7) === 0 && !indoorsAt(x, z), on: fareEvent },
       mission ? { list: () => (live && live.view && live.view.fares) || [], hail: (i) => live && live.say({ t: 'hail', i }) } : null);
-    if (!mission) { flash(t('fare.hint'), 5); if (camMode === 'cockpit') setCamMode('chase'); }   // from behind the people at the kerb are seen
+    if (!mission && !faresAgain) { flash(t('fare.hint'), 5); if (camMode === 'cockpit') setCamMode('chase'); }   // from behind the people at the kerb are seen
   }
-  const me = foot.on ? { x: foot.x, z: foot.z } : phys; fares.frame(dt, me, !mission || mission.idle, !foot.on); offerFrame();
+  faresAgain = false; const me = foot.on ? { x: foot.x, z: foot.z } : phys; fares.frame(dt, me, !mission || mission.idle, !foot.on); offerFrame();
   const show = !!fares && !!fares.tour; if (show !== fareHud) { fareHud = show; missionAim = '-'; if (!mission) { arcadeHud.setCountdown(null); arcadeHud.show(show); arcadeFx.enable(show); } }
 }
 const fareSign = (f, euro) => { const s = label(t('fare.sign.' + f.kind, { v: euroWhole(euro) }), true); s.scale.multiplyScalar(1.7); return s; };
@@ -1288,7 +1297,7 @@ function frame(now, xrFrame) {
 
   // one-shot keys
   if (keys.take('KeyR') && !foot.on) resetToRoad();
-  if (keys.take('KeyY') && !foot.on && !(fares && fares.answer(true)) && mission && mission.free) mission.answer(true);
+  if (keys.take('KeyY') && !foot.on && !(fares && fares.answer(true)) && faresOn && mission && mission.free) mission.answer(true);
   if (keys.take('KeyC') && !inVR && !foot.on) { setCamMode(camMode === 'cockpit' ? 'chase' : 'cockpit'); chaseInit = false; }
   if (keys.take('KeyF')) toggleStats();
   if (keys.take('KeyG')) nextStress();
@@ -1714,6 +1723,7 @@ function applySound() {
 }
 applySound();
 const storyDefs = [{ label: 'sto.hints', group: 'game', check: true, get: () => stories.hints, set: (v) => stories.setHints(!!v, true) }, { label: 'sto.marks', group: 'game', check: true, get: () => loadSetting('stories.marks', true) !== false, set: (v) => saveSetting('stories.marks', v) }, { label: 'sto.auto', group: 'sound', check: true, get: () => loadSetting('stories.auto', false) === true, set: (v) => saveSetting('stories.auto', v) }];
+const fareDef = { label: 'fare.setting', group: 'game', check: true, get: () => faresOn, set: (v) => setFaresOn(v) };
 const helpDef = { label: 'cls.help', group: 'drive', check: true, get: cornerHelp, set: (v) => saveSetting('race.help', v) };
 // the PC rows of the title's Settings drawer (the phone's are the phone menu's, phone.settingsDefs)
 const pcDefs = [
@@ -1801,7 +1811,7 @@ Object.assign(G, {
   play, levels: () => levels.map((l) => [l.id, levelName(l), l.group]), level: () => levelId, setLevel,
   tours: () => (tourSpec ? tourSpec.tours.map((tr) => [tr.id, pick(tourTitleOf(tr))]) : []), tour: () => tourId, setTour,
   canResume: () => !!link || !!resume.offer, resume: (e) => (link ? linkRide(e) : resumeRide(e)), resumeLabel: () => { const q = link && stories.text(link); return q ? t('title.toPlace', { v: q.name }) : t('title.resume'); },
-  best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef, ...storyDefs],
+  best: titleBest, hasTour: () => !!(tourSpec && graph), settingsDefs: () => [...(touch ? phone.settingsDefs.filter((d) => d.group !== 'level') : pcDefs), helpDef, fareDef, ...storyDefs],
   credit: fullCredit,
 });
 // on open: the menu track (Crazy Tuk keeps it on its countdown and summary)
@@ -1892,7 +1902,7 @@ if (IS_PHONE || benchOn || params.has('diag')) {
     touch, pc: !touch,
     api: {
       timeOfDay: realLook ? timeOfDay : null,
-      moreSettings: () => [helpDef, ...storyDefs],
+      moreSettings: () => [helpDef, fareDef, ...storyDefs],
       setPaused: (p) => { paused = p; if (p) { foot.hush(); stories.hold(); } else { last = performance.now(); stories.goOn(); } },
       resetToRoad: () => { foot.end(); resetToRoad(); flash(t('msg.backOnRoad'), 2); },
       restartTour: () => { if (mission) flash(t('live.noRestart'), 2.5, '#ffd166'); else if (run) startArcade(); else if (gameMode !== 'tour') setGameMode('tour'); else startTour(); },
