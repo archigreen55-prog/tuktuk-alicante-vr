@@ -10,7 +10,8 @@ export const TURNED = !!(window.__diag && window.__diag.side);   // the page sid
 // iPhone and iPad (an iPad says it is a Mac, but has a touch screen): the system closes a page that takes about a gigabyte, so they get smaller pictures
 // on the graphics chip (TEXTURE_MAX in main.js). ?lite=0 turns that off, for comparing.
 export const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
-export const TEXTURE_MAX = IOS && new URLSearchParams(location.search).get('lite') !== '0' ? 512 : 0;   // 0: as large as they are
+const lite = new URLSearchParams(location.search).get('lite');
+export const TEXTURE_MAX = lite === '1' || (IOS && lite !== '0') ? 512 : 0;   // 0: as large as they are; ?lite=1 tries it on any device
 
 // The second net for them: a start that the system cut short (the page died while loading: no pagehide) is remembered, and the next one takes the plain city
 // (?look=old), which needs a fifth of the graphics memory. Safari loads a dead page again by itself, so the guest only sees a longer loading.
