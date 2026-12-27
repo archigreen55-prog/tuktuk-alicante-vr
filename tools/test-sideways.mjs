@@ -7,8 +7,8 @@ const SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebK
 
 // ---- who is sent there
 const game = '/play?from=port-es&lang=es#room=ab12';
-function first({ ua = SAFARI, size = [390, 664], touch = true, online = true, side = null, parent = null, store = true } = {}) {
-  const at = new URL(game, SITE), w = { went: null, console, URL, URLSearchParams, performance: { now: () => 0 }, innerWidth: size[0], innerHeight: size[1], navigator: { userAgent: ua, onLine: online }, matchMedia: () => ({ matches: touch }), addEventListener() {}, setTimeout() {}, setInterval() {},
+function first({ ua = SAFARI, size = [390, 664], touch = true, hover = !touch, points = touch ? 5 : 0, screen = size, online = true, side = null, parent = null, store = true } = {}) {
+  const at = new URL(game, SITE), w = { went: null, console, URL, URLSearchParams, performance: { now: () => 0 }, innerWidth: size[0], innerHeight: size[1], navigator: { userAgent: ua, onLine: online, maxTouchPoints: points }, screen: { width: screen[0], height: screen[1] }, matchMedia: (q) => ({ matches: q === '(pointer: coarse)' ? touch : q === '(hover: none)' ? !hover : false }), addEventListener() {}, setTimeout() {}, setInterval() {},
     localStorage: { getItem: (k) => { if (!store) throw new Error('blocked'); return k === 'tuktuk.side' ? side : null; } }, location: { pathname: at.pathname, search: at.search, hash: at.hash, hostname: at.hostname, href: at.href, replace: (u) => { w.went = u; } },
     document: { documentElement: { classList: { add() {} } }, addEventListener() {}, createElement: () => ({ style: {} }) } };
   w.window = w; w.parent = parent || w; w.top = parent ? {} : w; vm.createContext(w); vm.runInContext(inline('index.html')[0], w); return w;
@@ -19,6 +19,17 @@ check(['FBAN/FBIOS', 'FB_IAB/FB4A', 'musical_ly_34', 'TikTok 34', 'Barcelona 385
 check(first({ side: 'true' }).went === there, 'unless the guest has said once that the screen does not turn'); check(!first({ side: 'true', online: false }).went, 'without internet the page of the game is enough: it is there for sure'); check(!first({ ua: INSTA, touch: false }).went, 'a computer never');
 w = first({ ua: INSTA, parent: { __sideways: { again: true } } }); check(!w.went && w.__diag.side && w.__diag.side.again, 'inside that page the game knows where it is and stays');
 w = first({ ua: INSTA, parent: new Proxy({}, { get() { throw new Error('another site'); } }) }); check(!w.went && w.__diag.side === null, 'in a frame of another site nothing is turned'); check(!first({ store: false }).went, 'a phone that keeps nothing for the page does not stop it');
+
+// ---- phone or computer (the same first script): the phone gets the pedals and the "turn the phone" card
+const SAMSUNG = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36', DESKTOP_SITE = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36';
+const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Safari/537.36', MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15';
+const ui = (o) => first(o).__diag.ui;
+check(ui({ ua: SAMSUNG, size: [384, 700], touch: false, hover: true, points: 5 }) === 'phone', 'a Samsung that says it has a mouse that hovers is still a phone');
+check(ui({ ua: DESKTOP_SITE, size: [980, 1780], screen: [384, 854], touch: false, hover: true, points: 5 }) === 'phone', 'a phone asked for the desktop site too');
+check(ui({ ua: DESKTOP_SITE, size: [980, 1780], screen: [980, 2180], touch: false, hover: true, points: 5 }) === 'phone', '... even when it says its screen is as wide as the page');
+check(ui({ ua: MAC, size: [980, 1740], screen: [390, 844], touch: false, hover: true, points: 5 }) === 'phone', 'an iPhone that calls itself a Mac');
+check(ui({ ua: WINDOWS, size: [1440, 800], screen: [1536, 864], touch: false, hover: true, points: 10 }) === 'desktop', 'a Windows computer with a touch screen stays a computer');
+check(ui({ ua: MAC, size: [1440, 800], touch: false }) === 'desktop' && ui({ ua: DESKTOP_SITE, size: [1440, 800], screen: [1920, 1080], touch: false }) === 'desktop', 'computers without a touch screen too');
 
 // ---- the page that turns it
 const css = (el) => `${el.style.width} ${el.style.height} ${el.style.transform}`;
