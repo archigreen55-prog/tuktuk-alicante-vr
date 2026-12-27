@@ -30,6 +30,7 @@ function sheet(lit) {
   const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
+const LOBBY = col('#ffd9a0'), LOBBY_LOW = col('#a8764a'), BLUE = col('#2f7fb5');
 const PEACH = col('#efc194', 1.12), BRICK = col('#bd7f62', 1.1), WHITE = col('#e9e9e5'), PANEL = col('#cfcec8'), DARK = col('#2a2e31'), STONE = col('#b9aa94'), GLASS = col('#34444e'), RAIL = col('#a9c3cd'), ONE = col('#ffffff');
 const area = (r) => r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0);
 // the walls of a footprint, left to right as seen from outside
@@ -69,10 +70,26 @@ function lucentum(k, ring, base) {
   k.polygon('vertex', ring, base + top + 0.3, col('#b5b3ac')); return top + 1.6;
 }
 
+// the two lower floors of the Meliá: a glazed lobby between white piers under a flat canopy, a row of windows over it (a guess, the photos show them from afar)
+function front(k, w) {
+  const n = Math.max(1, Math.round((w.L - 1) / 4.2)), d = (w.L - 1) / n;
+  if (k.lite) { w.rect('vertex', 0.5, w.L - 0.5, 0.35, 3.6, 0.04, GLASS); w.rect('vertex', 0.5, w.L - 0.5, 4.9, 6.5, 0.04, GLASS); w.box('vertex', 0, w.L, 3.75, 4.32, 0, w.L > 12 ? 1.6 : 0.5, WHITE); return; }   // from far off
+  w.box('vertex', 0, w.L, -1, 0.35, 0, 0.12, STONE);
+  for (let i = 0; i < n; i++) {
+    const u = 0.5 + i * d, a = u + 0.3, b = u + d - 0.3, lit = rand(i * 7.1 + w.o.a[0]);
+    w.rect('vertex', a, b, 0.35, 3.6, 0.04, GLASS); w.rect('lobby', a + 0.12, b - 0.12, 0.55, lit < 0.7 ? 3.35 : 1.5, 0.05, lit < 0.35 ? LOBBY : LOBBY_LOW);
+    for (const m of [(a + b) / 2, a, b - 0.08]) w.rect('vertex', m, m + 0.08, 0.35, 3.6, 0.07, PANEL); w.rect('vertex', a, b, 2.75, 2.83, 0.07, PANEL);
+    w.rect('vertex', a, b, 4.9, 6.5, 0.04, GLASS); w.rect('vertex', (a + b) / 2 - 0.04, (a + b) / 2 + 0.04, 4.9, 6.5, 0.05, PANEL); if (rand(i * 3.3 + w.o.a[1]) < 0.3) w.rect('lobby', a + 0.1, b - 0.1, 5.0, 6.4, 0.045, LOBBY_LOW);
+  }
+  for (let i = 0; i <= n; i++) w.box('vertex', 0.5 + i * d - 0.22, 0.5 + i * d + 0.22, 0, 3.9, 0, 0.3, WHITE);
+  w.box('vertex', 0, w.L, 3.75, 4.2, 0, w.L > 12 ? 1.6 : 0.5, WHITE); w.box('vertex', 0, w.L, 4.2, 4.32, 0, w.L > 12 ? 1.62 : 0.52, BLUE);
+}
+
 function melia(k, ring, base) {
   const G = 8, N = 5, step = 3.2, top = G + N * step, cx = 640, walls = wallsOf(k, ring, base); let best = null;
   for (const w of walls) {
-    const mid = (w.o.a[0] + w.o.b[0]) / 2, rooms = w.L > 25; w.rect('plaster', 0, w.L, -4, G - 0.4, 0, WHITE); if (w.L > 10) w.rect('vertex', 1.5, w.L - 1.5, 4.7, 5.6, 0.03, DARK); w.box('vertex', 0, w.L, G - 0.4, G, 0, rooms ? 1.3 : 0.2, WHITE);
+    const mid = (w.o.a[0] + w.o.b[0]) / 2, rooms = w.L > 25; w.rect('plaster', 0, w.L, -4, G - 0.4, 0, WHITE); w.box('vertex', 0, w.L, G - 0.4, G, 0, rooms ? 1.3 : 0.2, WHITE);
+    if (w.L > 6) front(k, w);
     if (!rooms) { tile(w, 0, w.L, G, step, N, 1, 2, 24); w.box('vertex', 0, w.L, top, top + 0.9, -0.2, 0.2, WHITE); continue; }
     tile(w, 0, w.L, G, step, N, 0, 2, 22); for (let f = 0; f < N; f++) { const y = G + f * step; if (f) w.box('vertex', 0, w.L, y - 0.35, y + 0.15, 0, 1.3, WHITE); w.rect('vertex', 0, w.L, y + 0.15, y + 1.0, 1.24, RAIL); } if (!k.lite) for (let j = 0, n = Math.round(w.L / 3.7); j <= n; j++) w.box('vertex', j * (w.L - 0.14) / n, j * (w.L - 0.14) / n + 0.14, G, top, 0, 1.2, WHITE);
     w.box('vertex', 0, w.L, top - 0.3, top + 0.9, -0.2, 1.4, WHITE); if (w.n[0] < -0.9 && mid < cx && (!best || w.L > best.L)) best = w;   // the longest wall towards the town carries the sign
@@ -83,7 +100,7 @@ function melia(k, ring, base) {
 }
 
 export function buildTowers({ city, H, mats, T, low }) {
-  const group = new THREE.Group(), items = [], stats = {}, map = sheet(false), towers = new THREE.MeshLambertMaterial({ map, color: new THREE.Color(1.3, 1.3, 1.3), vertexColors: true, alphaTest: 0.4, emissive: 0xffffff, emissiveMap: sheet(true), emissiveIntensity: T.windows * 0.8 }), all = { ...mats, towers };
+  const group = new THREE.Group(), items = [], stats = {}, map = sheet(false), towers = new THREE.MeshLambertMaterial({ map, color: new THREE.Color(1.3, 1.3, 1.3), vertexColors: true, alphaTest: 0.4, emissive: 0xffffff, emissiveMap: sheet(true), emissiveIntensity: T.windows * 0.8 }), lobby = new THREE.MeshBasicMaterial({ vertexColors: true, color: new THREE.Color().setScalar(Math.min(1, 0.12 + T.windows * 0.7)) }), all = { ...mats, towers, lobby };
   for (const [id, make] of [[RISCAL, riscal], [LUCENTUM, lucentum], [MELIA, melia]]) {
     const b = city.buildings.find((q) => q.id === id); if (!b) continue; const ring = pairs(b.p), base = Math.min(...ring.map((q) => H(...q))) - 0.1; stats[id] = [];
     const g = [false, true].map((lite) => { const k = new Kit(lite); make(k, ring, base); const m = k.build(all, 'real tower ' + id, lite); group.add(m); stats[id].push(m.userData.tris); return m; }), xs = ring.map((q) => q[0]), zs = ring.map((q) => q[1]);
