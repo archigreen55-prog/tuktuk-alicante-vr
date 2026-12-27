@@ -1,5 +1,6 @@
 // What stands on the streets and sticks out of the walls in the whole city (photoreal look): balconies, cornices, awnings, trees,
 // lamps, parked cars and palms. Everything is instanced in square cells; only the cells near the camera are drawn.
+import { plantPort } from './port.js';
 import { CONCHA } from './concha.js';
 import * as THREE from 'three';
 import { rand, pairs, orient } from '../geo.js';
@@ -112,6 +113,7 @@ export function buildWideProps({ scene, city, H, mats, axis, omit, photos, cuts,
   plantFigs(put, H, inCanalejas); plantCanalejas({ put, H, seats, lampAt: (x, z) => lamps.push([x, z]) }); plantPlay({ put, H, free: site.wallFree, foot: (f) => footprints.push(f) });
   plantCruz({ put });
   plantPaths({ put, H, site, lampAt: (x, z) => lamps.push([x, z]) });
+  plantPort({ city, H, put, wallFree: site.wallFree, foot: footprints, lampAt: (x, z) => lamps.push([x, z]), seats, keepClear });
   plantLuceros({ put }); plantPuertaMar({ put }); plantBoulevard({ put }); if (castle) plantCastle({ ...castle, city, put, H, site }); plantFort({ put, H, site, PINE, DARK, SCRUB });
   const expl = city.plazas.find((p) => p.k === 'explanada');
   for (let i = 0; i < city.palms.length; i += 2) { const x = city.palms[i], z = city.palms[i + 1]; if (nearFig(x, z, 5) || inBoulevard(x, z) || Math.hypot((x - 75.5) * 0.7, (z + 700) * 0.7) < 6.6) continue; if (acrossCanalejas(x, z)) { put('tree', x, z, rand(i) * 6, 1.0 + rand(i + 1) * 0.4); continue; } if (toAvenue(x, z) < 8) { put('tree', x, z, rand(i) * 6, (site.wallFree(x, z, 2.6) ? 0.8 : 0.6) + rand(i + 1) * 0.2); continue; } for (const l of ['palm', 'palmFar']) put(l, x, z, rand(i) * 6, 0.85 + rand(i + 1) * 0.4);

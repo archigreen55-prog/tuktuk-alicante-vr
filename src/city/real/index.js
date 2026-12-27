@@ -60,6 +60,7 @@ import { cruzSheet, rubbleSheet } from './santaCruzArt.js';
 import { QUARTER, closeFronts, laneSteps, sinkGround, buildLanes } from './santaCruz.js';
 import { levelCruz } from './cruzWays.js';
 import { cutMushrooms, buildMushrooms } from './mushrooms.js';
+import { levelPort, buildPort } from './port.js';
 import { SEA_Y, levelShore, cutShore, buildMarina } from './marina.js';
 import { viewPlanes } from './packed.js';
 import { ShadowCache } from './shadowCache.js';
@@ -82,6 +83,7 @@ export function prepareTerrain(terrain, city) {
   levelTerrain(terrain, axis);
   levelLuceros(terrain);
   levelShore(terrain, city);
+  levelPort(terrain);
   levelPuertaMar(terrain); levelDisc(terrain, -738, 277, 11, 15); claimBoulevard(city); claimCanalejas(city); levelFort(terrain, city); levelCliff(terrain, city); for (const b of city.buildings) if (HEIGHTS[b.id]) b.h = HEIGHTS[b.id];   // the map gives the Riscal 14 m
   levelSquare(terrain, city);   // last: it keeps a copy of the grid for the ground mesh
   castle = prepareCastle(terrain, city);   // after it: this one leaves the grid alone
@@ -173,6 +175,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   const park = buildCanalejas({ H: groundY, mats, low, grass, earth, festive: !!T.night }), monuments = buildMonuments({ H: groundY, mats, low, sea: realShore().y }); laneSteps(city, groundY, paths); const walks = buildPaths({ H: groundY, mats, low, bounds, earth }); scene.add(park.group, monuments.group, walks.group); sent();
   sinkGround(scene, city, groundY);
   const lanes = buildLanes({ city, H: groundY, mats, low }); scene.add(lanes.group); wideProps.lamps.push(...lanes.lamps);
+  const port = buildPort({ city, H: groundY, mats, low, grass, keepClear }); scene.add(port.group);
   const promenade = buildWhiteLamps({ city, H: groundY, shine: T.lamps > 1 ? 2.2 : 0 }); scene.add(promenade.group); wideProps.lamps.push(...promenade.spots);
   // warm light of the lamps and shop windows on the pavement: soft additive pools (no real light sources, they are dear on a phone)
   const xmas = T.night ? buildXmas({ city, H: groundY, low, lamps: [...props.lamps.map((l) => [l.x, l.z]), ...wideProps.lamps], palms: wideProps.lit, shops: placed, keepClear }) : null; if (xmas) scene.add(xmas.group);
@@ -227,7 +230,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
   // the still city never moves: three.js need not walk through its thousands of parts in every frame
   for (const o of [group, wideProps.group, landmarks.group, houses.group, luceros.group, puerta.group, boulevard.group, roofs.group, marina.group, mushrooms.group, cliff.group, park.group, monuments.group, walks.group, fort.group, granSol.group, towers.group, concha.group, pyramid.group, mall.group, lanes.group, roadSigns.group, shopFronts.group, scene.getObjectByName('buildings')]) if (o) o.updateMatrixWorld = () => {};
   function update(camera) {
-    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); mall.update(cp); puerta.update(cp); boulevard.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); walks.update(cp); { const high = cp.y - groundY(cp.x, cp.z) > 14 || cp.y > 45; for (const [o, x, z, r] of farRoads) o.visible = high || Math.hypot(cp.x - x, cp.z - z) - r < ROADS; } lanes.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
+    camera.updateWorldMatrix(true, false); camera.matrixWorldInverse.copy(camera.matrixWorld).invert(); camera.getWorldPosition(cp); camera.getWorldDirection(look); wideProps.update(cp); landmarks.update(cp); houses.update(cp); towers.update(cp); port.update(cp); mall.update(cp); puerta.update(cp); boulevard.update(cp); roadSigns.update(cp, performance.now() / 1000); luceros.update(cp); roofs.update(cp); mushrooms.update(cp); park.update(cp); walks.update(cp); { const high = cp.y - groundY(cp.x, cp.z) > 14 || cp.y > 45; for (const [o, x, z, r] of farRoads) o.visible = high || Math.hypot(cp.x - x, cp.z - z) - r < ROADS; } lanes.update(cp); monuments.update(cp); if (shopFronts.update) shopFronts.update(cp); if (xmas) xmas.update(cp);
     for (const l of cells) { let d = 1e9; for (const [x, z] of l.pts) d = Math.min(d, (cp.x - x) ** 2 + (cp.z - z) ** 2); l.on = d < (DETAIL + (l.on ? 8 : 0)) ** 2; for (const m of l.near) m.visible = l.on; if (l.far) l.far.visible = !l.on; }
     people.group.visible = axis.near(cp.x, cp.z).d < 220; guests.group.visible = seatNear(cp.x, cp.z, low ? 90 : 140);
     const planes = renderer.xr.isPresenting ? null : viewPlanes(camera); props.pack(planes, cp); marina.pack(planes, cp); crowd.pack(planes, cp); if (people.group.visible) people.pack(planes, cp); if (guests.group.visible) guests.pack(planes, cp);
@@ -259,7 +262,7 @@ export async function buildReal({ terrain = null, renderer, scene, city, groundY
     monumentSizes: monuments.sizes,   // { y, h, w } by name: src/game/stories.js
     shopList: placed, shadows, render, update, warm, people, crowd, wideCounts: wideProps, festive: !!xmas,   // the Christmas things stand in the streets
     walkable,
-    fences: [...square.fences, ...luceros.fences, ...walk.fences, ...mall.fences, ...lanes.fences, ...PALACE_FENCE],
+    fences: [...square.fences, ...luceros.fences, ...walk.fences, ...mall.fences, ...lanes.fences, ...port.fences, ...PALACE_FENCE],
     footprints: [ARNICHES_YARD, ...props.footprints, ...luceros.footprints, ...puerta.footprints, ...mushrooms.footprints, ...cliff.footprints, ...park.footprints, ...monuments.footprints, ...figPrints(), ...wideProps.footprints, ...(xmas ? xmas.footprints : [])],
     tick: (dt, x, z, reach) => {
       wide.tick(dt); luceros.tick(dt); puerta.tick(dt); park.tick(dt); if (xmas) xmas.tick(dt); crowd.tick(dt, x, z, reach);

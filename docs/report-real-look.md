@@ -315,6 +315,7 @@ Measured at 75 places of the streets (one every ~450 m of road, both ways), phon
 | 0.76.1, with its real hills | 378 | 430 | 677 | 759 | 225 | 320 |
 | 0.86.0, wider map, statues along the tours | 396 | 439 | 679 | 756 | 218 | 305 |
 | 0.86.1, coarser statues at q=low | 395 | 430 | 663 | 731 | 216 | 305 |
+| 0.103.0, the mole round the Meliá | 428 | 450 | 682 | 756 | 219 | 310 |
 
 The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
@@ -417,3 +418,9 @@ At q=low the bodies of the statues are cut coarser (cell 1.8 instead of 1.35 tim
 ### 0.86.2: slits of sky beside pavements
 
 At (67, −691.9) near the Plaza de Toros the sky showed between two pavements: the ground is cut by a mask of 1.1 m texels, and its soft edge reached past the pavement by some centimetres. The shader now cuts at 0.72 of the mask instead of 0.5 (`footprint.js`). Compared before and after at 12 places, three of them from high up: the slits I found are closed and nothing else changed.
+
+## 0.103.0: the mole round the Hotel Meliá (28.12.2026)
+
+- Tours, races and Wild ride start there, and the ground was bare. `port.js`: roads with markings and kerbs, the median, the roundabout with its fountain, the quay walk, palms, lamps, benches, café canopies and parked cars; the lower floors of the hotel are in `towers.js`. The grid of the height map is lowered to 2 m on the mole, where roofs read as hills.
+- Road lines from OpenStreetMap (ODbL); where the small things stand is a guess, and no photo of the place was checked.
+- Load at q=low against 0.102.3: by day the median 420 → 428 thousand triangles, the most 756 → 756; in the holiday evening 481 → 488 and 914 → 917. Beside the start up to 55 thousand more. Measured in a headless browser, not on a phone.
