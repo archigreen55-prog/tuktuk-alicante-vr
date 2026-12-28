@@ -1,7 +1,7 @@
 @font-face{font-family:Unbounded;src:url(font/unbounded-caps.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:Montserrat;src:url(font/montserrat.woff2) format("woff2");font-weight:500 800;font-display:swap}
 @font-face{font-family:Caveat;src:url(font/caveat.woff2) format("woff2");font-weight:700;font-display:swap}
-:root{--ink:#0b1330;--navy:#071c49;--yel:#ffe81a;--grn:#4fd08c;--red:#ff4b3e;--cy:#6fdcff;--head:Unbounded,Montserrat,system-ui,sans-serif;--text:Montserrat,system-ui,sans-serif;--pen:Caveat,"Segoe Print",cursive;--drop:rgba(2,8,28,.45);--pad:16px;--top:52px;--logo:30px}
+:root{--ink:#0b1330;--navy:#071c49;--yel:#ffc229;--grn:#4fd08c;--red:#ff4b3e;--cy:#6fdcff;--head:Unbounded,Montserrat,system-ui,sans-serif;--text:Montserrat,system-ui,sans-serif;--pen:Caveat,"Segoe Print",cursive;--drop:rgba(2,8,28,.45);--pad:16px;--top:52px;--logo:30px}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--top) + 8px);-webkit-text-size-adjust:100%;background:#0a0b2c}
 body{margin:0;color:#fff;font:600 17px/1.5 var(--text);overflow-x:clip}
@@ -87,7 +87,7 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 .yes .btn{padding:8px 8px 8px 14px;gap:9px;font-size:16.5px;letter-spacing:-.02em;border-radius:20px;min-height:62px;justify-content:flex-start}.yes .btn>svg{width:18px}.yes .btn:only-child{justify-content:center;font-size:19px}
 
 /* he shows himself: a yellow page with notes made with a marker; the nose is there to be pressed */
-.meet{--a:#ffe81a;--b:#ffdf1a;--c:#ffd21a;color:var(--ink);text-align:center;background:linear-gradient(rgba(11,19,48,.06) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(11,19,48,.06) 1px,transparent 1px) 50% 0/30px 30px,linear-gradient(var(--a),var(--b) 55%,var(--c))}
+.meet{--a:#ffcc33;--b:#ffc229;--c:#ffb81f;color:var(--ink);text-align:center;background:linear-gradient(rgba(11,19,48,.06) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(11,19,48,.06) 1px,transparent 1px) 50% 0/30px 30px,linear-gradient(var(--a),var(--b) 55%,var(--c))}
 .meet .rays{--at:330px}.meet .rays i{background:repeating-conic-gradient(rgba(255,255,255,.42) 0 10deg,transparent 0 20deg)}
 .meet .talk{margin-left:auto;margin-right:auto}.meet :focus-visible{outline-color:var(--ink)}
 .self{position:relative;max-width:620px;margin:0 auto;padding:74px 0 66px}
@@ -102,7 +102,7 @@ h1 .lb{display:block}h1 .lb+.lb{margin-top:.1em}
 .drive .wide{display:grid;justify-items:center}
 .drive .talk{text-align:center}
 .ride{position:relative;width:100%;max-width:600px;margin:38px 0 6px}
-.rays i{position:absolute;left:50%;top:var(--at,420px);width:1500px;height:1500px;margin:-750px;border-radius:50%;background:repeating-conic-gradient(rgba(255,232,26,.17) 0 12deg,transparent 0 18deg,rgba(111,220,255,.17) 0 30deg,transparent 0 36deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:rays 90s linear infinite;pointer-events:none}
+.rays i{position:absolute;left:50%;top:var(--at,420px);width:1500px;height:1500px;margin:-750px;border-radius:50%;background:repeating-conic-gradient(rgba(255,194,41,.17) 0 12deg,transparent 0 18deg,rgba(111,220,255,.17) 0 30deg,transparent 0 36deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:rays 90s linear infinite;pointer-events:none}
 @keyframes rays{to{transform:rotate(1turn)}}
 .phone{position:relative;width:93%;margin:0 auto;transform:rotate(-1.6deg);padding:2.6% 3.4%;border-radius:42px;border:4px solid #fff;background:var(--ink);box-shadow:4px 9px 0 rgba(2,8,28,.5),0 0 50px rgba(143,216,255,.45)}
 .scr{position:relative;overflow:hidden;border-radius:26px;background:#1c74b8}.scr video{aspect-ratio:840/386;object-fit:cover}
