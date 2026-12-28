@@ -316,6 +316,7 @@ Measured at 75 places of the streets (one every ~450 m of road, both ways), phon
 | 0.86.0, wider map, statues along the tours | 396 | 439 | 679 | 756 | 218 | 305 |
 | 0.86.1, coarser statues at q=low | 395 | 430 | 663 | 731 | 216 | 305 |
 | 0.103.0, the mole round the Meliá | 428 | 450 | 682 | 756 | 219 | 310 |
+| 0.103.1, the letters "tuk" in yellow (colours only) | 428 | 450 | 682 | 756 | 219 | 310 |
 
 The extra came from one place: from the outskirts the far copies of all 416 redrawn houses are in the picture, 200k triangles, most of them behind other houses. Now `houseBatch.js`
 sorts the triangles of a far copy by size, and the farther the house, the earlier its draw stops (from 200 m without parts shorter than 0.75 m, from 400 m 1.5 m, from 800 m 3 m;
